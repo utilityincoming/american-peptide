@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "public/pdf-workers/**",
     "next-env.d.ts",
   ]),
   {

@@ -1,5 +1,7 @@
 'use client'
 
+import { fmt, parsePositive } from '@/lib/calculator-input'
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Syringe, AlertTriangle, ArrowRight, Link2, Check } from 'lucide-react'
@@ -14,19 +16,6 @@ const VIAL_PRESETS = [1, 2, 5, 10, 15, 20, 30, 50]
 const DOSE_PRESETS = [100, 250, 500, 1000, 2000, 2500, 5000]
 const REF_VIALS = [2, 5, 10]
 const REF_WATERS = [1, 2, 3, 5]
-
-function parsePositive(s: string): number {
-  const n = parseFloat(s)
-  return Number.isFinite(n) && n > 0 ? n : 0
-}
-
-function fmt(n: number, decimals = 2): string {
-  if (!Number.isFinite(n) || n === 0) return '—'
-  return n.toLocaleString(undefined, {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: decimals,
-  })
-}
 
 export default function ReconstitutionCalculatorPage() {
   const [vialMg, setVialMg] = useState('5')

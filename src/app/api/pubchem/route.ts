@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { publicLookup } from '@/lib/public-lookup'
 
 interface PubChemProp {
   urn: { label: string; name?: string }
@@ -34,41 +35,19 @@ function findProp(props: PubChemProp[] | undefined, label: string, name?: string
 export async function GET(request: NextRequest) {
   const name = request.nextUrl.searchParams.get('name')?.trim()
 
-  if (!name) {
-    return Response.json({ error: 'name query parameter is required' }, { status: 400 })
+  if (!name || name.length > 200) {
+    return Response.json({ error: 'name must contain 1–200 characters' }, { status: 400 })
   }
 
-  const url = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/JSON`
-
-  const upstream = await fetch(url, { headers: { accept: 'application/json' } })
-
-  if (upstream.status === 404) {
-    return Response.json({ compounds: [] }, { status: 404 })
-  }
-
-  if (!upstream.ok) {
-    const text = await upstream.text()
-    return Response.json(
-      { error: `PubChem error (${upstream.status}): ${text.slice(0, 300)}` },
-      { status: upstream.status },
-    )
-  }
-
-  const data: PubChemResponse = await upstream.json()
-
-  if (data.Fault) {
-    return Response.json({ compounds: [] }, { status: 404 })
-  }
-
-  const compounds: CompoundResult[] = (data.PC_Compounds ?? []).slice(0, 12).map((c) => ({
-    cid: c.id.id.cid,
-    name:
-      findProp(c.props, 'IUPAC Name', 'Preferred') ??
-      findProp(c.props, 'IUPAC Name') ??
-      name,
-    molecularFormula: findProp(c.props, 'Molecular Formula'),
-    molecularWeight: findProp(c.props, 'Molecular Weight'),
-  }))
-
-  return Response.json({ compounds })
+  const url = new URL(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(name)}/JSON`)
+  return publicLookup(url, 86_400, (data: PubChemResponse) => {
+    if (data.Fault) return null
+    const compounds: CompoundResult[] = (data.PC_Compounds ?? []).slice(0, 12).map((c) => ({
+      cid: c.id.id.cid,
+      name: findProp(c.props, 'IUPAC Name', 'Preferred') ?? findProp(c.props, 'IUPAC Name') ?? name,
+      molecularFormula: findProp(c.props, 'Molecular Formula'),
+      molecularWeight: findProp(c.props, 'Molecular Weight'),
+    }))
+    return { compounds }
+  }, { compounds: [] })
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { fmt, parsePositive } from '@/lib/calculator-input'
+
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -49,19 +51,6 @@ const PEN_DOSE_PRESETS_MCG = [2500, 5000, 7500, 10000, 12500, 15000]
 type Measurement = 'mcg' | 'iu'
 type Mode = 'forward' | 'reverse'
 type Form = 'vial' | 'pen'
-
-function parsePositive(s: string): number {
-  const n = parseFloat(s)
-  return Number.isFinite(n) && n > 0 ? n : 0
-}
-
-function fmt(n: number, decimals = 2): string {
-  if (!Number.isFinite(n) || n === 0) return '—'
-  return n.toLocaleString(undefined, {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: decimals,
-  })
-}
 
 export default function CalculatorBetaPage() {
   const [measurement, setMeasurement] = useState<Measurement>('mcg')

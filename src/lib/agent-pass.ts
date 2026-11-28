@@ -11,8 +11,8 @@
 // is unlocked on the client's say-so.
 //
 // The code is derived deterministically from the session id (HMAC under the
-// Stripe secret), so reloading the success page re-issues the SAME code and the
-// plaintext is never stored — only its SHA-256, mapped to the expiry.
+// configured pass code secret for new checkouts, or the Stripe secret for
+// legacy checkouts). Only its SHA-256 is stored, mapped to the expiry.
 //
 // The pass is not auto-renewing; there is nothing to cancel. Refund/chargeback
 // revocation is manual (delete the `pass:<hash>` key) until a webhook is added.
@@ -21,27 +21,32 @@ import crypto from 'node:crypto'
 import { kv } from './kv'
 
 const STRIPE_KEY = process.env.STRIPE_SECRET_KEY?.trim() || ''
+// Keep this stable across deployments and Stripe credential rotations.
+const PASS_CODE_SECRET = process.env.AGENT_PASS_CODE_SECRET?.trim()
 const STRIPE_BASE = (process.env.STRIPE_API_BASE?.trim() || 'https://api.stripe.com').replace(/\/$/, '')
 // Account defaults from before 2026-03-25.dahlia reject ui_mode=hosted_page.
 const STRIPE_VERSION = '2026-09-30.endive'
 
-function envInt(name: string, fallback: number): number {
+function envInt(name: string, fallback: number, max: number): number {
   const raw = process.env[name]?.trim()
   const n = Number(raw)
-  return raw && Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback
+  return raw && /^\d+$/.test(raw) && Number.isSafeInteger(n) && n > 0 && n <= max ? n : fallback
 }
 
-export const PASS_PRICE_CENTS = envInt('AGENT_PASS_PRICE_CENTS', 1500)
-export const PASS_DAYS = envInt('AGENT_PASS_DAYS', 30)
+export const PASS_PRICE_CENTS = envInt('AGENT_PASS_PRICE_CENTS', 1500, 99_999_999)
+const MAX_PASS_DAYS = 3650
+export const PASS_DAYS = envInt('AGENT_PASS_DAYS', 30, MAX_PASS_DAYS)
 /** Every price the pass has sold at. claimSession matches amount against this
  *  set so a reprice does not strand a buyer who paid the previous price. */
 const PASS_SOLD_PRICES_CENTS = new Set([PASS_PRICE_CENTS, 1500, 2999])
 /** Fair-use guard per pass per UTC day, so one shared/leaked code can't run up
  *  an unbounded bill. Far above any individual's real use. */
-export const PASS_DAILY_MAX = envInt('AGENT_PASS_DAILY_MAX', 200)
+export const PASS_DAILY_MAX = envInt('AGENT_PASS_DAILY_MAX', 200, Number.MAX_SAFE_INTEGER)
 
 /** The paid option is offered only once Stripe is configured. */
-export const passSalesEnabled = Boolean(STRIPE_KEY)
+export const passSalesEnabled = Boolean(STRIPE_KEY) && (process.env.NODE_ENV !== 'production' || kv.persistent)
+const checkoutKey = (sessionId: string) => `pass-checkout:${sessionId}`
+const SESSION_ID = /^cs_[A-Za-z0-9_]{10,200}$/
 
 export const PASS_PRICE_LABEL = `$${(PASS_PRICE_CENTS / 100).toFixed(2)}`
 
@@ -186,6 +191,15 @@ export async function createCheckout(origin: string): Promise<string | null> {
     console.error(`[pass] stripe checkout create failed (${status})${detail ? ` ${detail}` : ''}`)
     return null
   }
+  if (kv.persistent) {
+    if (typeof data.id !== 'string' || !SESSION_ID.test(data.id)) return null
+    // Save the quoted terms before exposing the hosted payment URL.
+    await kv.set(checkoutKey(data.id), JSON.stringify({
+      amount: PASS_PRICE_CENTS,
+      days: PASS_DAYS,
+      stableCode: Boolean(PASS_CODE_SECRET),
+    }), (MAX_PASS_DAYS + 2) * 86_400)
+  }
   return data.url
 }
 
@@ -208,9 +222,9 @@ interface RetrievedSession {
  * recognized by the shape `createCheckout` actually creates: a one-time USD
  * charge at a price the pass has sold at, returning to `/research/pass`.
  */
-function isResearchPassSession(sessionId: string, s: RetrievedSession): boolean {
+function isResearchPassSession(sessionId: string, s: RetrievedSession, amount?: number): boolean {
   if (s.id !== sessionId || s.mode !== 'payment' || s.currency !== 'usd') return false
-  if (typeof s.amount_total !== 'number' || !PASS_SOLD_PRICES_CENTS.has(s.amount_total)) return false
+  if (typeof s.amount_total !== 'number' || (amount === undefined ? !PASS_SOLD_PRICES_CENTS.has(s.amount_total) : s.amount_total !== amount)) return false
   if (typeof s.success_url !== 'string') return false
   try {
     const url = new URL(s.success_url)
@@ -227,7 +241,7 @@ function isResearchPassSession(sessionId: string, s: RetrievedSession): boolean 
  */
 export async function claimSession(sessionId: string): Promise<ClaimResult> {
   if (!passSalesEnabled) return { ok: false, reason: 'unavailable' }
-  if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) return { ok: false, reason: 'invalid' }
+  if (!SESSION_ID.test(sessionId)) return { ok: false, reason: 'invalid' }
 
   let res: Awaited<ReturnType<typeof stripe>>
   try {
@@ -239,18 +253,25 @@ export async function claimSession(sessionId: string): Promise<ClaimResult> {
   if (!res.ok) return { ok: false, reason: 'unavailable' }
 
   const s = res.data as RetrievedSession
-  if (!isResearchPassSession(sessionId, s)) return { ok: false, reason: 'invalid' }
-  if (s.payment_status !== 'paid') return { ok: false, reason: 'unpaid' }
-
-  // The term runs from the purchase, not from whenever the page is (re)loaded.
-  const expMs = (s.created ?? Math.floor(Date.now() / 1000)) * 1000 + PASS_DAYS * 86_400_000
-  if (expMs <= Date.now()) return { ok: false, reason: 'expired' }
-
-  const code = codeForSession(sessionId)
   try {
+    const saved = await kv.get(checkoutKey(sessionId))
+    const terms = saved ? JSON.parse(saved) as { amount: number; days: number; stableCode: boolean } : null
+    if (!isResearchPassSession(sessionId, s, terms?.amount)) return { ok: false, reason: 'invalid' }
+    if (s.payment_status !== 'paid') return { ok: false, reason: 'unpaid' }
+    if (typeof s.created !== 'number' || !Number.isSafeInteger(s.created) || s.created <= 0) {
+      return { ok: false, reason: 'invalid' }
+    }
+    if (terms?.stableCode && !PASS_CODE_SECRET) return { ok: false, reason: 'unavailable' }
+
+    const code = codeForSession(sessionId, terms?.stableCode ? PASS_CODE_SECRET : STRIPE_KEY)
+    const expMs = s.created * 1000 + (terms?.days ?? PASS_DAYS) * 86_400_000
+    const existing = await lookupPass(code)
+    if (existing) return { ok: true, code, expiresAt: existing.expiresAt }
+    if (expMs <= Date.now()) return { ok: false, reason: 'expired' }
+
     await grantPass(code, expMs, sessionId)
+    return { ok: true, code, expiresAt: new Date(expMs).toISOString() }
   } catch {
     return { ok: false, reason: 'unavailable' }
   }
-  return { ok: true, code, expiresAt: new Date(expMs).toISOString() }
 }

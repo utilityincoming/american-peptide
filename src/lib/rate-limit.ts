@@ -92,6 +92,8 @@ async function upstashLimit(
   return { ok: true, limit, remaining: Math.max(0, limit - count), reset, retryAfter: 0 }
 }
 
+let nextFallbackWarning = 0
+
 /**
  * Check and consume one unit against the rate limit for `key`.
  * Falls back to the per-instance limiter if Redis is unavailable.
@@ -102,7 +104,11 @@ export async function rateLimit(key: string, opts: RateLimitOptions): Promise<Ra
     try {
       return await upstashLimit(key, opts)
     } catch {
-      // Fall through to in-memory rather than 500 the request.
+      const now = Date.now()
+      if (now >= nextFallbackWarning) {
+        nextFallbackWarning = now + 60_000
+        console.warn('[rate-limit] Redis unavailable; using per-instance limits.')
+      }
     }
   }
   sweepMemory()

@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { z } from 'zod'
 import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
 import { MODELS, shouldFailover } from '@/lib/models'
 import { reserveRun, meter, isOwnerBypass, isSameOriginBrowser, isLikelyBot } from '@/lib/agent-quota'
@@ -8,11 +9,13 @@ import { reserveRun, meter, isOwnerBypass, isSameOriginBrowser, isLikelyBot } fr
 
 const MAX_SEQUENCE_LEN = 200 // residues; longer designs aren't bench-realistic here
 
-interface AnalyzeBody {
-  sequence?: string
-  pH?: number
-  properties?: Record<string, string | number>
-}
+const analyzeBody = z.object({
+  sequence: z.string().max(MAX_SEQUENCE_LEN + 100).transform((value) => value.trim().toUpperCase())
+    .pipe(z.string().min(2).max(MAX_SEQUENCE_LEN).regex(/^[ACDEFGHIKLMNPQRSTVWY]+$/)),
+  pH: z.number().min(0).max(14).optional(),
+  properties: z.record(z.string().min(1).max(64), z.union([z.string().max(128), z.number()]))
+    .refine((value) => Object.keys(value).length <= 24).optional(),
+})
 
 export async function POST(request: NextRequest) {
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -40,20 +43,12 @@ export async function POST(request: NextRequest) {
     return tooManyRequests(rl, 'Too many analyses. Please wait a moment and try again.')
   }
 
-  let body: AnalyzeBody
-  try {
-    body = await request.json()
-  } catch {
-    return Response.json({ error: 'Invalid request body' }, { status: 400 })
+  const parsed = analyzeBody.safeParse(await request.json().catch(() => null))
+  if (!parsed.success) {
+    return Response.json({ error: 'Invalid sequence, pH, or computed properties.' }, { status: 400 })
   }
-
-  const sequence = (body.sequence ?? '')
-    .toUpperCase()
-    .replace(/[^ACDEFGHIKLMNPQRSTVWY]/g, '')
-    .slice(0, MAX_SEQUENCE_LEN)
-  if (sequence.length < 2) {
-    return Response.json({ error: 'A sequence of at least 2 residues is required.' }, { status: 400 })
-  }
+  const { sequence } = parsed.data
+  const body = parsed.data
 
   // Weekly free allowance (separate from the chat agent's; a Research Pass lifts both) + the shared site-wide
   // spend ceiling. Reserved only once the input is known to be valid.
@@ -104,12 +99,14 @@ Rules:
 - When comparing to known peptides, frame as similarity/precedent, never as a claim that the design IS that peptide.
 - Output clean markdown. No preamble like "Great question."`
 
+  const signal = AbortSignal.timeout(20_000)
   try {
     // Try each model in the failover chain; advance only on a retryable
     // upstream failure (model unavailable, overload, 5xx).
     for (const model of MODELS) {
       const response = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
+        signal,
         headers: {
           'Content-Type': 'application/json',
           'x-api-key': process.env.ANTHROPIC_API_KEY,
@@ -149,11 +146,11 @@ Rules:
     }
     await run.refund()
     return Response.json({ error: 'AI analysis service returned an error.' }, { status: 502, headers })
-  } catch (err) {
+  } catch {
     await run.refund()
     return Response.json(
-      { error: err instanceof Error ? err.message : 'Analysis request failed.' },
-      { status: 500 },
+      { error: signal.aborted ? 'AI analysis timed out.' : 'AI analysis service returned an error.' },
+      { status: signal.aborted ? 504 : 502, headers },
     )
   }
 }
