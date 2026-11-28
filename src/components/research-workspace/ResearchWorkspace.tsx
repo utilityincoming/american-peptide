@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
+import { parseComparisonIds } from '@/lib/comparison-ids'
 import { COMPARE, DESIGN_LAB, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import { useCallback } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
@@ -30,11 +31,7 @@ export default function ResearchWorkspace() {
   const router = useRouter()
   const pathname = usePathname()
   const tool = toolOf(params.get('tool'))
-  const ids = (params.get('ids') ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .slice(0, 4)
+  const ids = parseComparisonIds(params.get('ids') ?? undefined)
 
   const replace = useCallback(
     (next: URLSearchParams) => {

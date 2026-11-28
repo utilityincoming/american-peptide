@@ -1,5 +1,7 @@
 'use client'
 
+import { parsePositive } from '@/lib/calculator-input'
+
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -40,11 +42,6 @@ type Tab = 'log' | 'protocols' | 'stock'
 const COMPOUNDS = PEPTIDES.map((p) => ({ label: p.name, slug: p.slug })).sort((a, b) =>
   a.label.localeCompare(b.label),
 )
-
-function parsePositive(s: string): number {
-  const n = parseFloat(s)
-  return Number.isFinite(n) && n > 0 ? n : 0
-}
 
 function slugFor(label: string): string | undefined {
   const hit = COMPOUNDS.find((c) => c.label.toLowerCase() === label.trim().toLowerCase())

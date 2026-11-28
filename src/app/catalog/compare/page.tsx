@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonGuides from '@/components/ComparisonGuides'
 import { COMPARE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import { breadcrumbJsonLd } from '@/lib/schema'
@@ -13,20 +14,8 @@ import {
 } from '@/lib/peptides'
 
 const SITE = 'https://americanpeptide.com'
-const MAX_COMPARE = 4
-
 interface Props {
   searchParams: Promise<{ ids?: string | string[] }>
-}
-
-function parseIds(raw: string | string[] | undefined): string[] {
-  if (Array.isArray(raw)) raw = raw.join(',')
-  if (!raw) return []
-  return raw
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .slice(0, MAX_COMPARE)
 }
 
 function resolvePeptides(ids: string[]): Peptide[] {
@@ -47,7 +36,7 @@ export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
   const { ids } = await searchParams
-  const peptides = resolvePeptides(parseIds(ids))
+  const peptides = resolvePeptides(parseComparisonIds(ids))
   if (peptides.length < 2) {
     const title = COMPARE.label
     const description = COMPARE.description
@@ -79,7 +68,7 @@ export async function generateMetadata({
 
 export default async function ComparePage({ searchParams }: Props) {
   const { ids } = await searchParams
-  const peptides = resolvePeptides(parseIds(ids))
+  const peptides = resolvePeptides(parseComparisonIds(ids))
 
   const itemListLd =
     peptides.length >= 2

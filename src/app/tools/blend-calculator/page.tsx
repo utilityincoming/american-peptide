@@ -1,5 +1,7 @@
 'use client'
 
+import { fmt, parsePositive } from '@/lib/calculator-input'
+
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Blend, Plus, Trash2, AlertTriangle } from 'lucide-react'
@@ -27,19 +29,6 @@ const LEVEL_TEXT: Record<ScreenLevel, string> = {
   warn: 'text-amber-300',
   caution: 'text-amber-200/80',
   info: 'text-ink/60',
-}
-
-function parsePositive(s: string): number {
-  const n = parseFloat(s)
-  return Number.isFinite(n) && n > 0 ? n : 0
-}
-
-function fmt(n: number, decimals = 2): string {
-  if (!Number.isFinite(n) || n === 0) return '—'
-  return n.toLocaleString(undefined, {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: decimals,
-  })
 }
 
 export default function BlendCalculatorPage() {
