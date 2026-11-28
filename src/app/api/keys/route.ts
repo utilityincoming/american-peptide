@@ -13,6 +13,10 @@ export const runtime = 'nodejs'
 // ONCE and stored only as a hash; clients must save it. Optional { email,
 // label } in the body for attribution.
 export async function POST(req: NextRequest) {
+  if (process.env.NODE_ENV === 'production' && !kv.persistent) {
+    return NextResponse.json({ error: 'API key issuance is temporarily unavailable.' }, { status: 503, headers: CORS_HEADERS })
+  }
+
   const rl = await rateLimit(clientKey(req, 'keyissue'), { limit: 5, windowSec: 86400 })
   if (!rl.ok) {
     return tooManyRequests(rl, 'Too many keys requested from this address today. Try again tomorrow.')

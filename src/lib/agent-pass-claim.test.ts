@@ -117,8 +117,9 @@ describe('Research Pass checkout claim', () => {
 
   it('refuses a session whose pass term has already elapsed', async () => {
     const created = Math.floor(Date.now() / 1000) - 40 * 86_400
-    const { claimSession } = await load(paidSession({ created }))
-    expect(await claimSession(SESSION)).toEqual({ ok: false, reason: 'expired' })
+    const id = 'cs_test_expiredpass01'
+    const { claimSession } = await load(paidSession({ id, created }))
+    expect(await claimSession(id)).toEqual({ ok: false, reason: 'expired' })
   })
 
   it('maps Stripe 404 and 500 to invalid and unavailable', async () => {
@@ -128,6 +129,54 @@ describe('Research Pass checkout claim', () => {
     vi.resetModules()
     const down = await load({ error: { message: 'down' } }, 500)
     expect(await down.claimSession(SESSION)).toEqual({ ok: false, reason: 'unavailable' })
+  })
+
+  it('disables production sales without durable storage', async () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    const { createCheckout, passSalesEnabled, fetchMock } = await load({})
+    expect(passSalesEnabled).toBe(false)
+    expect(await createCheckout(ORIGIN)).toBeNull()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('honors the purchased terms and code after configuration changes', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://redis.example.test')
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'redis-test-token')
+    vi.stubEnv('AGENT_PASS_CODE_SECRET', 'stable-test-secret')
+    vi.stubEnv('AGENT_PASS_PRICE_CENTS', '1799')
+    vi.stubEnv('AGENT_PASS_DAYS', '7')
+
+    const id = 'cs_test_durablepass01'
+    const session = paidSession({ id, amount_total: 1799 })
+    const store = new Map<string, string>()
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === 'https://redis.example.test') {
+        const [command, key, value] = JSON.parse(String(init?.body)) as string[]
+        if (command === 'GET') return Response.json({ result: store.get(key) ?? null })
+        if (command === 'SET') {
+          store.set(key, value)
+          return Response.json({ result: 'OK' })
+        }
+      }
+      return Response.json(init?.method === 'POST'
+        ? { id, url: 'https://checkout.stripe.com/c/pay/cs_test' }
+        : session)
+    }))
+
+    const original = await import('./agent-pass')
+    expect(await original.createCheckout(ORIGIN)).toBe('https://checkout.stripe.com/c/pay/cs_test')
+
+    vi.resetModules()
+    vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_rotated')
+    vi.stubEnv('AGENT_PASS_PRICE_CENTS', '2500')
+    vi.stubEnv('AGENT_PASS_DAYS', '30')
+    const current = await import('./agent-pass')
+    const claimed = await current.claimSession(id)
+    expect(claimed).toEqual({
+      ok: true,
+      code: current.codeForSession(id, 'stable-test-secret'),
+      expiresAt: new Date((session.created + 7 * 86_400) * 1000).toISOString(),
+    })
   })
 
   it('does not call Stripe for a malformed session id', async () => {

@@ -31,6 +31,27 @@ const browser = await chromium.launch(
     : {},
 )
 
+if (process.env.NEXT_PUBLIC_PLATFORM === 'android') {
+  try {
+    const redirect = await fetch(origin + '/go/absim-peptides', {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(10_000),
+    })
+    assert.equal(redirect.status, 302)
+    assert.equal(new URL(redirect.headers.get('location'), origin).pathname, '/catalog')
+
+    const page = await browser.newPage()
+    await page.goto(origin + '/us-peptides')
+    await page.getByText('Reference edition', { exact: true }).waitFor()
+    assert.equal(await page.locator('a[href^="/go/"]').count(), 0)
+    await page.goto(origin + '/catalog/bpc-157')
+    assert.equal(await page.locator('a[href^="/go/"]').count(), 0)
+  } finally {
+    await browser.close()
+  }
+  process.exit(0)
+}
+
 try {
   for (const viewport of [{ width: 375, height: 640 }, { width: 1280, height: 900 }]) {
     const context = await browser.newContext({ viewport })

@@ -10,8 +10,8 @@
 // instances. Production MUST set Upstash. `kv.persistent` reflects which
 // backend is active so endpoints can warn honestly.
 
-const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL
-const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN
+const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/+$/, '')
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN?.trim()
 export const upstashEnabled = Boolean(UPSTASH_URL && UPSTASH_TOKEN)
 
 const runtime = globalThis as typeof globalThis & { __ampWarnedMissingRedis?: boolean }
