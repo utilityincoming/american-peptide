@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -12,15 +13,6 @@ import {
   Calendar,
   Info,
 } from 'lucide-react'
-import {
-  RadarChart,
-  Radar,
-  PolarGrid,
-  PolarAngleAxis,
-  ResponsiveContainer,
-  Tooltip,
-  Legend,
-} from 'recharts'
 import SourcingCard from '@/components/SourcingCard'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -58,12 +50,6 @@ interface PipelineEntry {
   phase: string
   indication: string
   status: 'active' | 'planned'
-}
-
-interface TooltipPayloadItem {
-  name: string
-  value: number
-  color: string
 }
 
 // ─── Static data ──────────────────────────────────────────────────────────────
@@ -150,15 +136,6 @@ const RECEPTORS: Receptor[] = [
     keyAgonist: 'None approved',
     maturity: 'preclinical',
   },
-]
-
-// Relative binding activity (0–100) for visualization — not exact Ki/EC50 values
-const RADAR_DATA = [
-  { receptor: 'MC1R', Setmelanotide: 18, Bremelanotide: 72, Afamelanotide: 95 },
-  { receptor: 'MC2R', Setmelanotide: 2,  Bremelanotide: 5,  Afamelanotide: 2  },
-  { receptor: 'MC3R', Setmelanotide: 38, Bremelanotide: 52, Afamelanotide: 22 },
-  { receptor: 'MC4R', Setmelanotide: 92, Bremelanotide: 82, Afamelanotide: 28 },
-  { receptor: 'MC5R', Setmelanotide: 14, Bremelanotide: 42, Afamelanotide: 16 },
 ]
 
 const PIPELINE: PipelineEntry[] = [
@@ -400,26 +377,28 @@ function ReceptorCard({ receptor }: { receptor: Receptor }) {
   )
 }
 
-function RadarTooltip({
-  active,
-  payload,
-  label,
-}: {
-  active?: boolean
-  payload?: TooltipPayloadItem[]
-  label?: string
-}) {
-  if (!active || !payload?.length) return null
+const ReceptorRadar = dynamic(() => import('./ReceptorRadar'), { ssr: false })
+
+function DeferredReceptorRadar() {
+  const container = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const element = container.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '240px' })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="rounded-xl border border-hairline-strong bg-panel p-3 text-xs shadow-xl">
-      <p className="mb-2 font-semibold text-ink">{label}</p>
-      {payload.map((p) => (
-        <div key={p.name} className="flex items-center gap-2 py-0.5">
-          <div className="h-2 w-2 flex-shrink-0 rounded-full" style={{ backgroundColor: p.color }} />
-          <span className="text-ink/50">{p.name}:</span>
-          <span className="ml-auto pl-3 text-ink">{p.value}</span>
-        </div>
-      ))}
+    <div ref={container} className="h-72 w-full md:h-[380px]">
+      {visible && <ReceptorRadar />}
     </div>
   )
 }
@@ -599,49 +578,7 @@ export default function MelanocortinPage() {
               Normalized relative values (0–100) for visualization only — not exact K<sub>i</sub> or
               EC<sub>50</sub> data.
             </p>
-            <div className="h-72 w-full md:h-[380px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart data={RADAR_DATA} margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
-                  <PolarGrid stroke="rgba(255,255,255,0.06)" />
-                  <PolarAngleAxis
-                    dataKey="receptor"
-                    tick={{ fill: 'rgba(255,255,255,0.55)', fontSize: 13, fontWeight: 600 }}
-                  />
-                  <Radar
-                    name="Setmelanotide"
-                    dataKey="Setmelanotide"
-                    stroke="#7EE0B5"
-                    fill="#7EE0B5"
-                    fillOpacity={0.13}
-                    strokeWidth={2}
-                  />
-                  <Radar
-                    name="Bremelanotide"
-                    dataKey="Bremelanotide"
-                    stroke="#818cf8"
-                    fill="#818cf8"
-                    fillOpacity={0.13}
-                    strokeWidth={2}
-                  />
-                  <Radar
-                    name="Afamelanotide"
-                    dataKey="Afamelanotide"
-                    stroke="#f59e0b"
-                    fill="#f59e0b"
-                    fillOpacity={0.13}
-                    strokeWidth={2}
-                  />
-                  <Tooltip content={<RadarTooltip />} />
-                  <Legend
-                    formatter={(value: string) => (
-                      <span style={{ color: 'rgba(255,255,255,0.55)', fontSize: '12px' }}>
-                        {value}
-                      </span>
-                    )}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
-            </div>
+            <DeferredReceptorRadar />
           </div>
         </section>
 

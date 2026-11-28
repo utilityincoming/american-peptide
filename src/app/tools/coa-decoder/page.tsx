@@ -25,7 +25,7 @@ import {
   type QuickEntryCoaInput,
 } from '@/lib/coa'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
-import { extractPdfText, SCANNED_PDF_MIN_NON_WS_CHARS } from '@/lib/coa-pdf'
+import { extractPdfText, renderPdfFirstPage, SCANNED_PDF_MIN_NON_WS_CHARS } from '@/lib/coa-pdf'
 
 const SAMPLE_COA = `CERTIFICATE OF ANALYSIS
 
@@ -89,30 +89,6 @@ const RUBRIC: { label: string; weight: number }[] = [
   { label: 'Test methods named', weight: 1 },
 ]
 
-async function extractPdfContent(file: File): Promise<{ text: string; nonWsCount: number; pdfBuffer: ArrayBuffer }> {
-  const pdfBuffer = await file.arrayBuffer()
-  const extracted = await extractPdfText(new File([pdfBuffer], file.name, { type: file.type }))
-  return { ...extracted, pdfBuffer }
-}
-
-async function renderPdfPage1ToCanvas(
-  pdfBuffer: ArrayBuffer,
-  canvas: HTMLCanvasElement,
-): Promise<void> {
-  const pdfjs = await import('pdfjs-dist')
-  pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
-  const doc = await pdfjs.getDocument({ data: pdfBuffer.slice(0) }).promise
-  const page = await doc.getPage(1)
-  const baseViewport = page.getViewport({ scale: 1 })
-  const scale = Math.min(2.0, Math.max(1.1, 760 / Math.max(1, baseViewport.width)))
-  const viewport = page.getViewport({ scale })
-  canvas.width = Math.floor(viewport.width)
-  canvas.height = Math.floor(viewport.height)
-  const canvasContext = canvas.getContext('2d')
-  if (!canvasContext) return
-  await page.render({ canvasContext, canvas, viewport }).promise
-}
-
 function reportToText(r: CoaReport): string {
   const lines: string[] = ['Peptide COA analysis — AmericanPeptide.com', '']
   if (r.detectedPeptide) lines.push(`Identified: ${r.detectedPeptide.name}`)
@@ -174,7 +150,7 @@ export default function CoaDecoderPage() {
     void (async () => {
       try {
         if (!cancelled && previewCanvasRef.current) {
-          await renderPdfPage1ToCanvas(scannedPdfBuffer, previewCanvasRef.current)
+          await renderPdfFirstPage(scannedPdfBuffer, previewCanvasRef.current)
         }
       } catch {
         // Preview rendering is best-effort; the manual quick-entry drawer still works.
@@ -204,7 +180,8 @@ export default function CoaDecoderPage() {
     try {
       setFileBusy(true)
       if (isPdf) {
-        const { text: extracted, nonWsCount, pdfBuffer } = await extractPdfContent(file)
+        const pdfBuffer = await file.arrayBuffer()
+        const { text: extracted, nonWsCount } = await extractPdfText(pdfBuffer)
         if (nonWsCount < SCANNED_PDF_MIN_NON_WS_CHARS) {
           setScannedPdfBuffer(pdfBuffer)
           setScannedPdfName(file.name)
