@@ -28,8 +28,8 @@ export async function POST(req: NextRequest) {
   } catch {
     // No body is fine — email/label are optional.
   }
-  const email = typeof body.email === 'string' ? body.email : ''
-  const label = typeof body.label === 'string' ? body.label : ''
+  const email = typeof body?.email === 'string' ? body.email : ''
+  const label = typeof body?.label === 'string' ? body.label : ''
 
   const { key, record } = await createKey({ tier: 'free', label, email })
 

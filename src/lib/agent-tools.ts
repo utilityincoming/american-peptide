@@ -418,6 +418,13 @@ async function searchUniprot(query: string): Promise<string> {
   return JSON.stringify({ source: 'UniProt', count: entries.length, entries })
 }
 
+function lookupTerm(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string' || value.length > maxLength || !value.trim()) {
+    throw new Error(`Expected a non-empty search string of at most ${maxLength} characters`)
+  }
+  return value.trim()
+}
+
 export async function executeAgentTool(
   name: string,
   input: Record<string, unknown>,
@@ -426,16 +433,16 @@ export async function executeAgentTool(
     let out: string
     switch (name) {
       case 'search_pubchem':
-        out = await searchPubchem(String(input.name ?? ''))
+        out = await searchPubchem(lookupTerm(input.name, 200))
         break
       case 'search_clinical_trials':
-        out = await searchTrials(String(input.query ?? ''))
+        out = await searchTrials(lookupTerm(input.query, 300))
         break
       case 'search_pubmed':
-        out = await searchPubmed(String(input.query ?? ''))
+        out = await searchPubmed(lookupTerm(input.query, 300))
         break
       case 'search_uniprot':
-        out = await searchUniprot(String(input.query ?? ''))
+        out = await searchUniprot(lookupTerm(input.query, 300))
         break
       case 'reconstitute_vial':
         out = computeReconstitution(input)

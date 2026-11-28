@@ -11,14 +11,15 @@ export async function POST(request: NextRequest) {
   let sequence = ''
   try {
     const body = await request.json()
-    sequence = String(body.sequence ?? '')
+    if (typeof body?.sequence === 'string' && body.sequence.length <= MAX_LEN + 100) {
+      sequence = body.sequence.trim().toUpperCase()
+    }
   } catch {
     return Response.json({ error: 'Invalid request body' }, { status: 400 })
   }
 
-  sequence = sequence.toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g, '')
-  if (sequence.length < 2) {
-    return Response.json({ error: 'A sequence of at least 2 residues is required.' }, { status: 400 })
+  if (sequence.length < 2 || !/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(sequence)) {
+    return Response.json({ error: 'Enter at least 2 residues using standard one-letter amino acid codes.' }, { status: 400 })
   }
   if (sequence.length > MAX_LEN) {
     return Response.json(

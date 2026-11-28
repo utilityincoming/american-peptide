@@ -306,9 +306,11 @@ Return findings for claims that are contradicted or unsupported by this evidence
 
   // Try each model in the failover chain; advance only on a retryable failure.
   let res: Response | null = null
+  const signal = AbortSignal.timeout(20_000)
   for (const model of MODELS) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
+      signal,
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': apiKey,
