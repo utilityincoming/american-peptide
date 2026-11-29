@@ -1,38 +1,18 @@
-// Browser-only PDF text extraction shared by the COA decoder and the batch analyzer.
-// A short text layer means the file is probably a scan. We do not OCR it.
+// Browser-only PDF helpers shared by the COA decoder and the batch analyzer.
+// Text extraction runs in a dedicated worker (src/lib/coa-pdf-client.ts).
+// Only the scanned-page preview renders here, because it needs a <canvas>.
 
-export const SCANNED_PDF_MIN_NON_WS_CHARS = 40
-
-async function openPdf(data: ArrayBuffer) {
-  const pdfjs = await import('pdfjs-dist')
-  pdfjs.GlobalWorkerOptions.workerSrc = `/pdf-workers/pdf.worker-${pdfjs.version}.min.mjs`
-  return pdfjs.getDocument({ data })
-}
-
-export async function extractPdfText(source: File | ArrayBuffer): Promise<{ text: string; nonWsCount: number }> {
-  // PDF.js transfers the buffer to its worker. Keep the caller's copy for preview.
-  const data = source instanceof ArrayBuffer ? source.slice(0) : await source.arrayBuffer()
-  const task = await openPdf(data)
-  try {
-    const doc = await task.promise
-    const pages: string[] = []
-    for (let i = 1; i <= doc.numPages; i++) {
-      const page = await doc.getPage(i)
-      const content = await page.getTextContent()
-      pages.push(content.items.map((item) => ('str' in item ? String(item.str) : '')).join(' '))
-    }
-    const text = pages.join('\n').trim()
-    return { text, nonWsCount: text.replace(/\s+/g, '').length }
-  } finally {
-    await task.destroy()
-  }
-}
+export { SCANNED_PDF_MIN_NON_WS_CHARS } from './coa-validation'
+export { extractPdfTextInWorker } from './coa-pdf-client'
 
 export async function renderPdfFirstPage(data: ArrayBuffer, canvas: HTMLCanvasElement): Promise<void> {
   const canvasContext = canvas.getContext('2d')
   if (!canvasContext) return
 
-  const task = await openPdf(data.slice(0))
+  const pdfjs = await import('pdfjs-dist')
+  // Bundled, version-matched pdf.js worker; no external CDN.
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
+  const task = pdfjs.getDocument({ data: data.slice(0) })
   try {
     const doc = await task.promise
     const page = await doc.getPage(1)
