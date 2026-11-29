@@ -35,7 +35,7 @@ export async function generateMetadata({
   const p = getPeptideBySlug(slug)
   if (!p) return {}
   return {
-    title: `${p.name} — Sources by Evidence Tier | AmericanPeptide.com`,
+    title: `${p.name} — Sources by Evidence Tier`,
     description: `Where to source ${p.name}, ranked by the provenance tier of each vendor's purity claim — a third-party COA outranks a vendor-reported number — with PubChem-verified chemistry and COA freshness. A trust layer, not a store.`,
     alternates: { canonical: `${SITE}/sources/${slug}` },
     openGraph: {

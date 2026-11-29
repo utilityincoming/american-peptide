@@ -1,5 +1,11 @@
 /** SEO titles and descriptions. Descriptions stay near 140–160 characters. */
 
+export const HOME_META = {
+  title: 'Cited US Peptide Research Reference | American Peptide',
+  description:
+    'Open peptide catalog, reconstitution calculator, and an AI agent drawing on PubChem, UniProt, ClinicalTrials.gov, and PubMed for citation-backed answers.',
+}
+
 const FEATURED = new Set([
   'semaglutide',
   'tirzepatide',

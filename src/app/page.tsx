@@ -1,4 +1,4 @@
-import { DESIGN_LAB, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
+import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, FlaskConical, Search, Sparkles, Syringe, Telescope } from 'lucide-react'
@@ -22,31 +22,22 @@ import ContourDivider from '@/components/ContourDivider'
 import CatalogMotif from '@/components/CatalogMotif'
 import HeroSequence from '@/components/HeroSequence'
 
-// Home-page metadata. The root layout's title is a generic "AI-Powered Peptide
-// Research"; here we override it with an intent-matched title/description that
-// front-loads the brand and the US-made angle the domain already earns
-// impressions for (brand + "american peptide company" + "made in the USA"
-// queries), so the home page competes for the click on those, not just on a
-// generic phrase.
-//
-// Note: Next does NOT deep-merge openGraph — a route that sets `openGraph`
-// replaces the layout's object wholesale (verified: pages with a custom
-// openGraph drop the layout's og:site_name / og:type). So we repeat type and
-// siteName here to keep the home page's social card complete and self-contained.
 export const metadata: Metadata = {
-  // Standalone title: the home page keeps its own brand treatment rather than
-  // the "<page> | AmericanPeptide.com" template from the root layout.
-  title: { absolute: 'American Peptide — Cited Research Reference, Not a Store' },
-  description:
-    'Cited peptide research reference: sequences, trial evidence, and lab tools for semaglutide, tirzepatide, BPC-157, and the open catalog. Not a store.',
+  title: { absolute: HOME_META.title },
+  description: HOME_META.description,
   alternates: { canonical: '/' },
+  // Next.js replaces these objects at the route level, so keep the card settings here.
   openGraph: {
     type: 'website',
+    locale: 'en_US',
     siteName: 'AmericanPeptide.com',
     url: '/',
-    title: 'American Peptide — Cited Research Reference, Not a Store',
-    description:
-      'Cited peptide research reference: sequences, trial evidence, and lab tools for semaglutide, tirzepatide, BPC-157, and the open catalog. Not a store.',
+    ...HOME_META,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@USPeptide',
+    ...HOME_META,
   },
 }
 
