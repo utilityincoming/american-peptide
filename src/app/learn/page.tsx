@@ -7,6 +7,7 @@ import {
   Compass,
   Factory,
   GraduationCap,
+  Layers,
 } from 'lucide-react'
 import Toolkit from '@/components/Toolkit'
 import { STAGES } from '@/lib/synthesis'
@@ -31,6 +32,14 @@ const RESOURCES = [
     description:
       'The chemistry of what can be combined and what degrades peptides — reconstitution, storage, and why blending un-characterized peptides multiplies risk.',
     meta: 'guide + beta tools',
+  },
+  {
+    href: '/learn/evidence-hierarchy',
+    Icon: Layers,
+    label: 'Evidence Hierarchy',
+    description:
+      'Learn how to weigh preclinical studies, clinical trials, and systematic reviews when evaluating peptide research.',
+    meta: 'study quality guide',
   },
   {
     href: '/research-areas',

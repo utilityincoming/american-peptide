@@ -822,6 +822,16 @@ export default function GLP1Page() {
                     sub: 'Full category',
                   },
                   {
+                    href: '/compare/semaglutide-vs-tirzepatide',
+                    label: 'Semaglutide vs Tirzepatide',
+                    sub: 'Compare mechanisms and clinical evidence',
+                  },
+                  {
+                    href: '/learn/evidence-hierarchy',
+                    label: 'Evidence Hierarchy',
+                    sub: 'How to weigh clinical study results',
+                  },
+                  {
                     href: '/trials',
                     label: 'GLP-1 Clinical Trials',
                     sub: 'Search ClinicalTrials.gov',

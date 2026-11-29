@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Fragment } from 'react'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { EvidenceLegend } from '@/components/evidence'
 
@@ -276,18 +277,31 @@ export default function EvidenceHierarchyPage() {
                   </thead>
                   <tbody className="divide-y divide-hairline">
                     {[
-                      { compounds: 'Semaglutide, Tirzepatide', level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Multiple large RCTs; head-to-head data' },
-                      { compounds: 'Tesamorelin', level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Approved for specific HIV-related indication only' },
-                      { compounds: 'PT-141 (Bremelanotide)', level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Approved for HSDD in premenopausal women' },
-                      { compounds: 'SS-31 / Elamipretide', level: 'Phase 2–3 (investigational)', color: '#FB923C', note: 'Clinical trials in mitochondrial disease; not approved' },
-                      { compounds: 'Retatrutide', level: 'Phase 2', color: '#FBBF24', note: 'Phase 2 weight-loss data; Phase 3 ongoing' },
-                      { compounds: 'Cagrilintide, CJC-1295', level: 'Phase 1–2', color: '#FBBF24', note: 'Human PK/PD data; limited efficacy trials' },
-                      { compounds: 'Semax, Selank', level: 'Clinical (Russia)', color: '#60A5FA', note: 'Approved in Russia; limited independent RCT data' },
-                      { compounds: 'BPC-157, TB-500, MOTS-c', level: 'Preclinical only', color: '#94A3B8', note: 'No completed controlled human trials' },
-                      { compounds: 'Epitalon, DSIP', level: 'Preclinical (limited)', color: '#94A3B8', note: 'Evidence concentrated or mechanistically incomplete' },
+                      { compounds: [{ label: 'Semaglutide', slug: 'semaglutide' }, { label: 'Tirzepatide', slug: 'tirzepatide' }], level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Multiple large RCTs; head-to-head data' },
+                      { compounds: [{ label: 'Tesamorelin', slug: 'tesamorelin' }], level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Approved for specific HIV-related indication only' },
+                      { compounds: [{ label: 'PT-141 (Bremelanotide)', slug: 'pt-141' }], level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Approved for HSDD in premenopausal women' },
+                      { compounds: [{ label: 'SS-31 / Elamipretide', slug: 'ss-31' }], level: 'Phase 2–3 (investigational)', color: '#FB923C', note: 'Clinical trials in mitochondrial disease; not approved' },
+                      { compounds: [{ label: 'Retatrutide', slug: 'retatrutide' }], level: 'Phase 2', color: '#FBBF24', note: 'Phase 2 weight-loss data; Phase 3 ongoing' },
+                      { compounds: [{ label: 'Cagrilintide', slug: 'cagrilintide' }, { label: 'CJC-1295', slug: 'cjc-1295-with-dac' }], level: 'Phase 1–2', color: '#FBBF24', note: 'Human PK/PD data; limited efficacy trials' },
+                      { compounds: [{ label: 'Semax', slug: 'semax' }, { label: 'Selank', slug: 'selank' }], level: 'Clinical (Russia)', color: '#60A5FA', note: 'Approved in Russia; limited independent RCT data' },
+                      { compounds: [{ label: 'BPC-157', slug: 'bpc-157' }, { label: 'TB-500', slug: 'tb-500' }, { label: 'MOTS-c', slug: 'mots-c' }], level: 'Preclinical only', color: '#94A3B8', note: 'No completed controlled human trials' },
+                      { compounds: [{ label: 'Epitalon', slug: 'epitalon' }, { label: 'DSIP', slug: 'dsip' }], level: 'Preclinical (limited)', color: '#94A3B8', note: 'Evidence concentrated or mechanistically incomplete' },
                     ].map((r) => (
-                      <tr key={r.compounds}>
-                        <td className="py-3 pr-6 font-medium text-ink/70">{r.compounds}</td>
+                      <tr key={r.compounds[0].slug}>
+                        <td className="py-3 pr-6 font-medium text-ink/70">
+                          {r.compounds.map(({ label, slug }, i) => (
+                            <Fragment key={slug}>
+                              {i > 0 && ', '}
+                              <Link
+                                href={`/catalog/${slug}`}
+                                prefetch={false}
+                                className="text-accent-blue underline underline-offset-2 hover:text-ink"
+                              >
+                                {label}
+                              </Link>
+                            </Fragment>
+                          ))}
+                        </td>
                         <td className="py-3 pr-6">
                           <span className="rounded-full px-2 py-0.5 text-[10px] font-medium"
                             style={{ backgroundColor: `${r.color}15`, color: r.color }}>
