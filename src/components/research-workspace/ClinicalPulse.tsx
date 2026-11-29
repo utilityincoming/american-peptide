@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { PhaseDistributionChart } from './LazyPropertyCharts'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import {
   filterIndexed,
@@ -313,15 +313,7 @@ export default function ClinicalPulse({
           <div className="grid gap-4 lg:grid-cols-2">
             <figure className="rounded-2xl border border-hairline bg-fill p-4">
               <figcaption className="mb-2 text-sm font-medium">Phase distribution</figcaption>
-              <ResponsiveContainer width="100%" height={240}>
-                <BarChart data={phases}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="phase" stroke="rgba(255,255,255,0.35)" fontSize={11} />
-                  <YAxis allowDecimals={false} stroke="rgba(255,255,255,0.35)" fontSize={11} width={28} />
-                  <Tooltip contentStyle={{ background: '#121816', border: '1px solid rgba(255,255,255,0.12)', fontSize: 12 }} />
-                  <Bar dataKey="count" fill="#7EE0B5" />
-                </BarChart>
-              </ResponsiveContainer>
+              <PhaseDistributionChart phases={phases} />
             </figure>
             <figure className="rounded-2xl border border-hairline bg-fill p-4">
               <figcaption className="mb-2 text-sm font-medium">Indication → phase</figcaption>

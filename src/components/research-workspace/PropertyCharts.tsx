@@ -14,11 +14,7 @@ import {
 } from 'recharts'
 import { chargeCurve, hydropathyWindow } from '@/lib/research-workspace/sequence'
 
-const COLORS = ['#7EE0B5', '#7DD3FC', '#C4B5FD', '#F9A8D4']
-
-export function seriesColor(index: number): string {
-  return COLORS[index % COLORS.length]
-}
+import { seriesColor } from './chart-colors'
 
 interface Chain {
   name: string
@@ -181,4 +177,18 @@ const tooltipStyle = {
   border: '1px solid rgba(255,255,255,0.12)',
   borderRadius: 8,
   fontSize: 12,
+}
+
+export function PhaseDistributionChart({ phases }: { phases: { phase: string; count: number }[] }) {
+  return (
+    <ResponsiveContainer width="100%" height={240}>
+      <BarChart data={phases}>
+        <CartesianGrid stroke="rgba(255,255,255,0.06)" />
+        <XAxis dataKey="phase" stroke="rgba(255,255,255,0.35)" fontSize={11} />
+        <YAxis allowDecimals={false} stroke="rgba(255,255,255,0.35)" fontSize={11} width={28} />
+        <Tooltip contentStyle={{ background: '#121816', border: '1px solid rgba(255,255,255,0.12)', fontSize: 12 }} />
+        <Bar dataKey="count" fill="#7EE0B5" />
+      </BarChart>
+    </ResponsiveContainer>
+  )
 }
