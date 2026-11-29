@@ -209,6 +209,8 @@ export interface AuditReport {
     schemaInvalidClaims: number
     normativeViolations: number
     staleWindowWarnings: number
+    staleWindowSourceCount: number
+    staleWindowsByField: Record<string, number>
     missingTimestampCount: number
     floorChecksPassed: number
     floorChecksFailed: number
@@ -568,13 +570,14 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   let schemaInvalidClaims = 0
   let normativeViolations = 0
   let staleWindowWarnings = 0
+  const staleWindowSources = new Set<string>()
+  const staleWindowsByField = new Map<string, number>()
   let missingTimestampCount = 0
 
   for (const item of auditedClaims) {
     const schemaErrs = validateAgainstJsonSchema(item.claim, item.sourceId)
     const normErrs = checkNormativeClaimRules(item.claim, item.sourceId, now)
 
-    // Deduplicate missing retrieved_at between schema error and normative warning
     if (schemaErrs.length === 0) {
       schemaValidClaims++
     } else {
@@ -591,6 +594,8 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
           missingTimestampCount++
         } else {
           staleWindowWarnings++
+          staleWindowSources.add(ne.sourceId)
+          staleWindowsByField.set(ne.field, (staleWindowsByField.get(ne.field) ?? 0) + 1)
         }
         issues.push(ne)
       }
@@ -738,6 +743,8 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
       schemaInvalidClaims,
       normativeViolations,
       staleWindowWarnings,
+      staleWindowSourceCount: staleWindowSources.size,
+      staleWindowsByField: Object.fromEntries(staleWindowsByField),
       missingTimestampCount,
       floorChecksPassed,
       floorChecksFailed,
@@ -772,7 +779,11 @@ function formatTerminalReport(report: AuditReport, topN: number): string {
   lines.push(`  Claims audited:     ${s.totalClaimsAudited} (${s.schemaValidClaims} schema-valid, ${s.schemaInvalidClaims} schema-invalid)`)
   lines.push(`  Floor invariants:   ${s.floorChecksPassed} passed, ${s.floorChecksFailed} failed`)
   lines.push(`  Normative errors:   ${s.normativeViolations} scope-note / floor violations`)
-  lines.push(`  Window findings:    ${s.staleWindowWarnings} expired window(s), ${s.missingTimestampCount} undated vendor COA record(s)`)
+  lines.push(`  Window findings:    ${s.staleWindowWarnings} overdue claim(s) across ${s.staleWindowSourceCount} source record(s)`)
+  for (const [field, count] of Object.entries(s.staleWindowsByField)) {
+    lines.push(`    • ${field}: ${count} overdue claim(s)`)
+  }
+  lines.push(`  Missing dates:      ${s.missingTimestampCount} vendor COA record(s)`)
   lines.push('')
   lines.push('── Coverage Summary (REF & 3P) ────────────────────────────────────────────')
   lines.push(`  REF (PubChem MW + Formula): ${s.refCompleteCount}/${s.totalCatalogCompounds} complete (${s.refMissingCount} missing REF)`)
