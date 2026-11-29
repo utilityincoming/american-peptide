@@ -405,8 +405,8 @@ html.theme-ready body * {
   font-size: .75rem;
 }
 
-[data-residue="nonpolar"] { --residue-ink: var(--accent); }
-html.light [data-residue="nonpolar"] { --residue-ink: #176343; }
+[data-residue="hydrophobic"] { --residue-ink: var(--accent); }
+html.light [data-residue="hydrophobic"] { --residue-ink: #176343; }
 [data-residue="polar"] { --residue-ink: var(--accent-blue); }
 [data-residue="acidic"] { --residue-ink: var(--accent-red); }
 [data-residue="basic"] { --residue-ink: var(--accent-purple); }
@@ -432,15 +432,6 @@ html.light [data-residue="nonpolar"] { --residue-ink: #176343; }
 }
 
 .residue-key:focus-visible { outline: 2px solid var(--residue-ink); outline-offset: 2px; }
-
-.residue-legend { display: inline-flex; align-items: center; gap: .3rem; }
-.residue-legend::before {
-  content: '';
-  width: .4rem;
-  height: .4rem;
-  border-radius: 50%;
-  background: var(--residue-ink);
-}
 
 .molecular-depiction { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 html.light .molecular-depiction { filter: none; mix-blend-mode: multiply; }
@@ -475,3 +466,13 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
   .hero-sequence .residue-strip { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .hero-sequence .residue-key { min-width: 0; }
 }
+
+[data-residue="special"] { --residue-ink: var(--accent-amber); }
+[data-residue="unknown"] { --residue-ink: var(--ink-muted); }
+.residue-mark { color: var(--residue-ink); }
+.residue-key[data-residue="hydrophobic"] { border-radius: .4rem; }
+.residue-key[data-residue="polar"] { border-style: dashed; }
+.residue-key[data-residue="basic"] { border-top-width: 3px; }
+.residue-key[data-residue="acidic"] { border-bottom-width: 3px; }
+.residue-key[data-residue="special"] { border-style: double; border-width: 3px; }
+.residue-key[data-residue="unknown"] { border-style: dotted; }

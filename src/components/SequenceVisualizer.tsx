@@ -1,0 +1,121 @@
+'use client'
+
+import { useId, useMemo, useState } from 'react'
+import { Copy } from 'lucide-react'
+import { inspectSequence, residueClasses } from '@/lib/sequence-visualizer'
+
+interface Props {
+  sequence?: string | null
+  structureHref?: string
+}
+
+export default function SequenceVisualizer({ sequence, structureHref }: Props) {
+  const id = useId()
+  const [selected, setSelected] = useState(0)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [notice, setNotice] = useState('')
+  const chain = useMemo(() => inspectSequence(sequence), [sequence])
+
+  async function copy(text: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(text)
+      setNotice(`${label} copied.`)
+    } catch {
+      setNotice('Clipboard unavailable. Select and copy the source notation below.')
+    }
+  }
+
+  if (!chain) {
+    return (
+      <div className="bench-well p-4 text-sm text-ink-muted">
+        <p>No linear unmodified sequence available.</p>
+        {structureHref && <a className="mt-1 inline-block text-accent underline underline-offset-4" href={structureHref}>View molecular structure &amp; formula</a>}
+        {sequence?.trim() && <code className="mt-2 block break-words font-scientific text-xs">{sequence}</code>}
+      </div>
+    )
+  }
+
+  const { residues, threeCopy } = chain
+  const selectedIndex = Math.min(selected, residues.length - 1)
+  const index = Math.min(hovered ?? selectedIndex, residues.length - 1)
+  const active = residues[index]
+  const describe = (i: number) => {
+    const residue = residues[i]
+    return `${i + 1}. ${residue.name} (${residue.three}) · ${residueClasses[residue.category].label}${residue.mass === null ? '' : ` · ${residue.mass.toFixed(5)} Da`}`
+  }
+  const endpoint = chain.nonlinear ? ['First listed', 'Last listed'] : ['N-terminus', 'C-terminus']
+
+  return (
+    <div className="bench-well p-3 sm:p-4">
+      <dl className="mb-3 grid grid-cols-3 gap-2 border-b border-hairline pb-3 text-xs text-ink-muted">
+        <div><dt>Residues</dt><dd className="font-scientific text-ink">{residues.length}</dd></div>
+        <div><dt>Est. charge at pH 7.4</dt><dd className="font-scientific text-ink">{chain.charge?.toFixed(2) ?? '—'}</dd></div>
+        <div><dt>Hydrophobic</dt><dd className="font-scientific text-ink">{chain.hydrophobicRatio === null ? '—' : `${(chain.hydrophobicRatio * 100).toFixed(0)}%`}</dd></div>
+      </dl>
+      <div className="mb-2 flex flex-wrap justify-between gap-1 font-scientific text-[11px] text-ink-muted">
+        <span>{endpoint[0]}{chain.nCap && ` · ${chain.nCap}`}</span>
+        <span>{endpoint[1]}{chain.cCap && ` · ${chain.cCap}`}</span>
+      </div>
+      <div className="residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
+        {residues.map((residue, i) => (
+          <button
+            key={i}
+            type="button"
+            data-residue={residue.category}
+            className="residue-key font-scientific"
+            tabIndex={i === selectedIndex ? 0 : -1}
+            aria-label={describe(i)}
+            aria-pressed={i === selectedIndex}
+            title={describe(i)}
+            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}
+            onPointerLeave={() => setHovered(null)}
+            onFocus={() => { setHovered(null); setSelected(i) }}
+            onClick={() => { setHovered(null); setSelected(i) }}
+            onKeyDown={(event) => {
+              if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+              event.preventDefault()
+              setHovered(null)
+              const next = event.key === 'Home' ? 0 : event.key === 'End' ? residues.length - 1
+                : (i + (event.key === 'ArrowRight' ? 1 : -1) + residues.length) % residues.length
+              event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+            }}
+          >
+            <span className="text-[9px]" aria-hidden="true">{residueClasses[residue.category].mark}</span>
+            <span className="break-all">{residue.label}</span>
+            <span className="text-[9px] text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
+          </button>
+        ))}
+      </div>
+      <p id={id} className="mt-3 border-t border-hairline pt-2 font-scientific text-xs leading-relaxed text-ink-muted">
+        <span className="font-semibold text-ink">{active.name} ({active.three})</span>
+        {' · '}{residueClasses[active.category].label}
+        {active.mass === null ? ' · Reference mass unavailable' : ` · ${active.mass.toFixed(5)} Da monoisotopic residue mass`}
+        {chain.pI !== null && <> · Estimated pI {chain.pI.toFixed(2)}</>}
+      </p>
+      {chain.annotation && <p className="mt-2 text-xs text-ink-muted">{chain.nonlinear ? 'Listed backbone: ' : 'Catalog note: '}{chain.annotation}</p>}
+      <details className="mt-3 text-xs text-ink-muted">
+        <summary className="w-fit cursor-pointer underline underline-offset-2">Residue class legend</summary>
+        <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+          {Object.entries(residueClasses).map(([category, group]) => (
+            <li key={category} data-residue={category} className="flex gap-1.5">
+              <span className="residue-mark font-scientific" aria-hidden="true">{group.mark}</span>
+              {group.label}{group.codes && ` (${group.codes})`}
+            </li>
+          ))}
+        </ul>
+      </details>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(chain.rawCopy, 'Sequence')}>
+          <Copy className="h-3.5 w-3.5" aria-hidden="true" />{chain.rawCopyLabel}
+        </button>
+        {threeCopy && (
+          <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(threeCopy, '3-letter sequence')}>
+            <Copy className="h-3.5 w-3.5" aria-hidden="true" />Copy 3-letter sequence
+          </button>
+        )}
+      </div>
+      <p role="status" className="mt-1 min-h-4 text-xs text-ink-muted">{notice}</p>
+      {sequence && <code className="block break-all font-scientific text-xs text-ink-muted">{sequence}</code>}
+    </div>
+  )
+}

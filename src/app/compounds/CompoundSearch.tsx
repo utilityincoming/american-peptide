@@ -1,9 +1,9 @@
 'use client'
 
-import MolecularDepiction from '@/components/MolecularDepiction'
+import StructureCard from '@/components/StructureCard'
 
 import { useState, useEffect } from 'react'
-import { Search, ExternalLink } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { Skeleton, SkeletonMolecule } from '@/components/Skeleton'
 
 interface Compound {
@@ -157,44 +157,10 @@ function CompoundCardSkeleton() {
 
 function CompoundCard({ compound }: { compound: Compound }) {
   return (
-    <div className="bench-panel flex flex-col overflow-hidden transition-colors hover:border-accent/20">
-      <div className="border-b border-hairline p-3">
-        <MolecularDepiction cid={compound.cid} formula={compound.molecularFormula} name={compound.name} />
-      </div>
-
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div>
-          <h3 className="line-clamp-2 text-sm font-medium leading-snug text-ink/90">
-            {compound.name}
-          </h3>
-          <p className="scientific-badge mt-1 text-ink-muted">CID {compound.cid}</p>
-        </div>
-
-        <div className="flex-1 space-y-1.5 text-xs">
-          {compound.molecularFormula && (
-            <div className="flex justify-between gap-2">
-              <span className="text-ink/55">Formula</span>
-              <span className="font-mono text-accent/90">{compound.molecularFormula}</span>
-            </div>
-          )}
-          {compound.molecularWeight && (
-            <div className="flex justify-between gap-2">
-              <span className="text-ink/55">MW</span>
-              <span className="font-scientific text-ink/70">{compound.molecularWeight} g/mol</span>
-            </div>
-          )}
-        </div>
-
-        <a
-          href={`https://pubchem.ncbi.nlm.nih.gov/compound/${compound.cid}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-1 flex items-center justify-center gap-1.5 rounded-lg border border-hairline py-2 text-xs text-ink/55 transition-colors hover:border-accent/25 hover:bg-accent/[0.05] hover:text-accent"
-        >
-          View on PubChem
-          <ExternalLink className="h-3 w-3" />
-        </a>
-      </div>
-    </div>
+    <article className="bench-panel flex flex-col gap-3 p-3">
+      <h3 className="text-sm font-semibold leading-snug">{compound.name}</h3>
+      <StructureCard cid={compound.cid} formula={compound.molecularFormula}
+        molecularWeight={compound.molecularWeight} name={compound.name} />
+    </article>
   )
 }
