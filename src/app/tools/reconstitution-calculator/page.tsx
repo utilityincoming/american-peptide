@@ -1,18 +1,20 @@
 'use client'
 
-import { fmt, parsePositive } from '@/lib/calculator-input'
+import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
+import U100Syringe from '@/components/U100Syringe'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Syringe, AlertTriangle, ArrowRight, Link2, Check } from 'lucide-react'
+import { Syringe, AlertTriangle, ArrowRight, Link2, ClipboardCopy } from 'lucide-react'
 import OfflineStatus from '@/components/OfflineStatus'
 import FaqAccordion from '@/components/FaqAccordion'
 import { RECON_FAQS } from './faqs'
-import { reconstitute } from '@/lib/reconstitution'
+import { mgToMcg, reconstitute } from '@/lib/reconstitution'
 import { RECON_PRESETS } from '@/lib/reconstitution-presets'
 import { getPeptideBySlug } from '@/lib/peptides'
 
-const VIAL_PRESETS = [1, 2, 5, 10, 15, 20, 30, 50]
+const VIAL_PRESETS = [2, 5, 10, 15]
+const WATER_PRESETS = [1, 2, 3]
 const DOSE_PRESETS = [100, 250, 500, 1000, 2000, 2500, 5000]
 const REF_VIALS = [2, 5, 10]
 const REF_WATERS = [1, 2, 3, 5]
@@ -20,6 +22,7 @@ const REF_WATERS = [1, 2, 3, 5]
 export default function ReconstitutionCalculatorPage() {
   const [vialMg, setVialMg] = useState('5')
   const [doseMcg, setDoseMcg] = useState('250')
+  const [concentrationDraft, setConcentrationDraft] = useState<string | null>(null)
   const [waterMl, setWaterMl] = useState('2')
   const [compoundCtx, setCompoundCtx] = useState<{
     slug: string
@@ -52,9 +55,8 @@ export default function ReconstitutionCalculatorPage() {
   // vial/dose/water params. This does not mark the page dirty, so an unshared
   // visit leaves the URL untouched.
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search)
-    const compoundSlug = sp.get('compound') ?? sp.get('pep')
-    const mwParam = sp.get('mw')
+    const state = parseBenchQuery(window.location.search)
+    const compoundSlug = state.compound
     if (compoundSlug) {
       const pep = getPeptideBySlug(compoundSlug)
       const preset = RECON_PRESETS.find((x) => x.slug === compoundSlug)
@@ -63,42 +65,30 @@ export default function ReconstitutionCalculatorPage() {
         setDoseMcg(String(preset.doseMcg))
         setWaterMl(String(preset.waterMl))
       }
-      const parsedMw = mwParam ? parsePositive(mwParam) : 0
       setCompoundCtx({
         slug: compoundSlug,
         name: pep?.name ?? preset?.name ?? compoundSlug,
-        mw: parsedMw > 0 ? parsedMw : pep?.molecularWeight,
+        mw: state.mw ?? pep?.molecularWeight,
       })
     }
-    const v = sp.get('vial')
-    const d = sp.get('dose')
-    const w = sp.get('water')
-    if (v && parsePositive(v)) setVialMg(v)
-    if (d && parsePositive(d)) setDoseMcg(d)
-    if (w && parsePositive(w)) setWaterMl(w)
+    if (state.vial !== undefined) setVialMg(state.vial)
+    if (state.dose !== undefined) setDoseMcg(state.dose)
+    if (state.water !== undefined) setWaterMl(state.water)
   }, [])
 
-  // Reflect current inputs back into the URL (replace, no history spam) so the
-  // configuration is shareable — but only once the user has interacted.
+  const query = serializeBenchQuery({
+    vial: vialMg, dose: doseMcg, water: waterMl,
+    compound: compoundCtx?.slug, mw: compoundCtx?.mw,
+  })
   useEffect(() => {
-    if (!dirty.current) return
-    const sp = new URLSearchParams()
-    if (compoundCtx) {
-      sp.set('compound', compoundCtx.slug)
-      if (compoundCtx.mw) sp.set('mw', String(compoundCtx.mw))
-    }
-    if (parsePositive(vialMg)) sp.set('vial', vialMg)
-    if (parsePositive(doseMcg)) sp.set('dose', doseMcg)
-    if (parsePositive(waterMl)) sp.set('water', waterMl)
-    const qs = sp.toString()
-    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
-  }, [vialMg, doseMcg, waterMl, compoundCtx])
+    if (dirty.current) window.history.replaceState(null, '', `?${query}${window.location.hash}`)
+  }, [query])
 
   const calc = useMemo(() => {
-    const vial = parsePositive(vialMg)
-    const dose = parsePositive(doseMcg)
-    const water = parsePositive(waterMl)
-    const vialMcg = vial * 1000
+    const vial = parseBenchNumber(vialMg)
+    const dose = parseBenchNumber(doseMcg)
+    const water = parseBenchNumber(waterMl)
+    const vialMcg = mgToMcg(vial)
     return {
       vial,
       dose,
@@ -108,12 +98,16 @@ export default function ReconstitutionCalculatorPage() {
     }
   }, [vialMg, doseMcg, waterMl])
 
+  const hasDraw = calc.unitsPerInjection > 0
+  const benchSummary = hasDraw
+    ? `${formatBenchValue(calc.vial)} mg vial + ${formatBenchValue(calc.water, 6, 1)} mL diluent = ${formatBenchValue(calc.concentrationPerMl)} mcg/mL → ${formatBenchValue(calc.dose)} mcg = ${formatBenchValue(calc.unitsPerInjection)} units (${formatBenchValue(calc.volumePerInjectionMl, 6, 2)} mL), ${formatBenchValue(calc.dosesPerVial)} doses/vial`
+    : ''
+
   const onConcentrationEdit = (raw: string) => {
-    const c = parseFloat(raw)
-    if (Number.isFinite(c) && c > 0 && calc.vialMcg > 0) {
-      const newWater = calc.vialMcg / (c * 10)
-      changeWater(newWater >= 0.01 ? newWater.toFixed(2) : '')
-    }
+    setConcentrationDraft(raw)
+    const concentration = parseBenchNumber(raw)
+    const water = concentration && calc.vialMcg ? String(Number((calc.vialMcg / concentration / 10).toPrecision(12))) : ''
+    if (parseBenchNumber(water)) changeWater(water)
   }
 
   return (
@@ -156,11 +150,18 @@ export default function ReconstitutionCalculatorPage() {
 
         {/* ── Inputs ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6 [&_:is(button,input):focus-visible]:outline-2 [&_:is(button,input):focus-visible]:outline-offset-2 [&_:is(button,input):focus-visible]:outline-accent">
-          <div className="mb-5 flex items-center justify-between gap-3">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
               Inputs
             </h2>
-            <CopyLinkButton />
+            <div className="flex flex-wrap gap-2">
+              <CopyButton label="Copy Share Link" icon={Link2} text={() => {
+                const url = new URL(window.location.href)
+                url.search = query
+                return url.href
+              }} />
+              <CopyButton label="Copy Bench Summary" icon={ClipboardCopy} text={() => benchSummary} disabled={!hasDraw} />
+            </div>
           </div>
 
           {compoundCtx && (
@@ -202,7 +203,7 @@ export default function ReconstitutionCalculatorPage() {
               value={vialMg}
               onChange={changeVial}
               presets={VIAL_PRESETS}
-              presetLabel={(n) => `${n}mg`}
+              presetLabel={(n) => `${n} mg`}
               onPreset={(n) => changeVial(String(n))}
             />
             <NumberField
@@ -219,62 +220,35 @@ export default function ReconstitutionCalculatorPage() {
               unit="mL"
               value={waterMl}
               onChange={changeWater}
-              hint="Edit either this OR the concentration below — they're linked."
+              presets={WATER_PRESETS}
+              presetLabel={(n) => `${n} mL`}
+              onPreset={(n) => changeWater(String(n))}
+              hint="Water volume and concentration update together."
             />
             <NumberField
               label="Desired concentration"
               unit="mcg per 0.1 mL"
-              value={
-                calc.concentrationPerTick > 0
-                  ? calc.concentrationPerTick.toFixed(2).replace(/\.?0+$/, '')
-                  : ''
-              }
+              value={concentrationDraft ?? (calc.concentrationPerTick ? String(Number(calc.concentrationPerTick.toPrecision(10))) : '')}
               onChange={onConcentrationEdit}
+              onBlur={() => setConcentrationDraft(null)}
               hint="Auto-calculated from water volume; type to override."
             />
           </div>
         </section>
 
-        {/* ── Results ── */}
-        <section className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultCard
-            label="Total water"
-            value={fmt(calc.water)}
-            unit="mL"
-          />
-          <ResultCard
-            label="Concentration"
-            value={fmt(calc.concentrationPerTick)}
-            unit="mcg / 0.1 mL"
-            highlight
-          />
-          <ResultCard
-            label="Doses per vial"
-            value={calc.dosesPerVial > 0 ? calc.dosesPerVial.toString() : '—'}
-            unit="injections"
-          />
-          <ResultCard
-            label="Volume per injection"
-            value={fmt(calc.volumePerInjectionMl, 3)}
-            unit={`mL · ${fmt(calc.unitsPerInjection, 1)} units`}
-            highlight
-          />
+        <section aria-label="Bench results" className="mb-6 grid gap-3 sm:grid-cols-3">
+          <ResultCard label="Concentration" value={calc.concentrationPerMl ? formatBenchValue(calc.concentrationPerMl) : '—'} unit="mcg/mL"
+            detail={calc.concentrationPerMl ? `${formatBenchValue(calc.concentrationPerMl / 100)} mcg/unit` : undefined} />
+          <ResultCard label="Draw volume" value={hasDraw ? formatBenchValue(calc.unitsPerInjection) : '—'} unit="units"
+            detail={hasDraw ? `${formatBenchValue(calc.volumePerInjectionMl, 6, 2)} mL` : undefined} highlight />
+          <ResultCard label="Total doses per vial" value={hasDraw ? formatBenchValue(calc.dosesPerVial) : '—'} unit="whole doses" />
         </section>
 
-        {/* ── Syringe diagram ── */}
-        <section className="bench-panel mb-6 p-5 md:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
-              U-100 Insulin Syringe
-            </h2>
-            <span className="font-scientific text-xs text-ink-muted">
-              {fmt(calc.unitsPerInjection, 1)} units · {fmt(calc.volumePerInjectionMl, 3)} mL
-            </span>
-          </div>
-          <SyringeDiagram units={calc.unitsPerInjection} />
-          <p className="mt-3 text-center text-[11px] text-ink/55">
-            Each tick = 1 unit (0.01 mL). Major labeled marks every 10 units (0.1 mL).
-          </p>
+        <section className="bench-panel mb-6 p-4 sm:p-6">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            U-100 Insulin Syringe
+          </h2>
+          <U100Syringe units={calc.unitsPerInjection} />
         </section>
 
         {/* ── Reference table ── */}
@@ -448,52 +422,47 @@ export default function ReconstitutionCalculatorPage() {
 // Sub-components
 // ─────────────────────────────────────────────────────────
 
-function CopyLinkButton() {
-  const [copied, setCopied] = useState(false)
+function CopyButton({ label, icon: Icon, text, disabled }: {
+  label: string
+  icon: typeof Link2
+  text: () => string
+  disabled?: boolean
+}) {
+  const [status, setStatus] = useState('')
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const copy = async () => {
-    const url = window.location.href
+  async function copy() {
+    const value = text()
+    let copied = false
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(value)
+      copied = true
     } catch {
-      // Fallback for insecure contexts / clipboard-blocked environments.
-      const el = document.createElement('textarea')
-      el.value = url
-      el.style.position = 'fixed'
-      el.style.opacity = '0'
-      document.body.appendChild(el)
-      el.select()
+      const input = document.createElement('textarea')
+      input.value = value
+      input.style.position = 'fixed'
+      input.style.opacity = '0'
+      document.body.appendChild(input)
+      input.select()
       try {
-        document.execCommand('copy')
+        copied = document.execCommand('copy')
       } catch {
-        /* no-op — copy unavailable */
+        copied = false
+      } finally {
+        input.remove()
       }
-      document.body.removeChild(el)
     }
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 2000)
+    setStatus(copied ? 'Copied' : 'Copy unavailable')
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setStatus(''), 2000)
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label="Copy a shareable link to this configuration"
-      className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
-        copied
-          ? 'border-accent/30 bg-accent/[0.08] text-accent'
-          : 'border-hairline-strong bg-fill text-ink/55 hover:border-accent/25 hover:text-ink/85'
-      }`}
-    >
-      {copied ? (
-        <>
-          <Check className="h-3.5 w-3.5" /> Copied
-        </>
-      ) : (
-        <>
-          <Link2 className="h-3.5 w-3.5" /> Copy link
-        </>
-      )}
+    <button type="button" onClick={copy} disabled={disabled} aria-label={label}
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-hairline-strong bg-fill px-3 text-xs font-medium text-ink hover:border-accent/40 disabled:opacity-50">
+      <Icon className="h-3.5 w-3.5" aria-hidden />
+      <span aria-live="polite">{status || label}</span>
     </button>
   )
 }
@@ -503,6 +472,7 @@ function NumberField({
   unit,
   value,
   onChange,
+  onBlur,
   hint,
   presets,
   presetLabel,
@@ -512,6 +482,7 @@ function NumberField({
   unit: string
   value: string
   onChange: (v: string) => void
+  onBlur?: () => void
   hint?: string
   presets?: number[]
   presetLabel?: (n: number) => string
@@ -531,10 +502,10 @@ function NumberField({
             <button
               key={n}
               type="button"
-              aria-pressed={String(n) === value}
+              aria-pressed={n === parseBenchNumber(value)}
               onClick={() => onPreset(n)}
-              className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
-                String(n) === value
+              className={`min-h-10 rounded-full border px-3 text-xs transition-colors ${
+                n === parseBenchNumber(value)
                   ? 'border-accent/30 bg-accent/[0.08] text-accent'
                   : 'border-hairline bg-fill text-ink/55 hover:border-hairline-strong hover:text-ink/85'
               }`}
@@ -549,6 +520,8 @@ function NumberField({
         aria-describedby={hintId}
         type="number"
         inputMode="decimal"
+        aria-invalid={(value !== '' && !parseBenchNumber(value)) || undefined}
+        onBlur={onBlur}
         min={0}
         step="any"
         value={value}
@@ -564,11 +537,13 @@ function ResultCard({
   label,
   value,
   unit,
+  detail,
   highlight,
 }: {
   label: string
   value: string
   unit: string
+  detail?: string
   highlight?: boolean
 }) {
   return (
@@ -583,70 +558,15 @@ function ResultCard({
         {label}
       </p>
       <p
-        className={`mt-1.5 font-mono text-2xl font-semibold tabular-nums leading-tight md:text-3xl ${
+        className={`mt-1.5 break-words font-mono text-2xl font-semibold tabular-nums leading-tight md:text-3xl ${
           highlight ? 'text-accent' : 'text-ink'
         }`}
       >
         {value}
       </p>
-      <p className="mt-0.5 text-[11px] text-ink/55">{unit}</p>
+      <p className="mt-0.5 text-xs tabular-nums text-ink/65">{unit}</p>
+      {detail && <p className="mt-2 text-xs tabular-nums text-ink-muted">{detail}</p>}
     </div>
-  )
-}
-
-function SyringeDiagram({ units }: { units: number }) {
-  const clamped = Math.max(0, Math.min(units, 100))
-  const start = 99
-  const width = 402
-  const y = 48
-  const height = 39
-  const x = (tick: number) => start + (tick / 100) * width
-  const marks = Array.from({ length: 101 }, (_, tick) => {
-    const length = tick % 10 === 0 ? 12 : tick % 5 === 0 ? 8 : 4
-    return `M${x(tick).toFixed(2)} ${y}v${length}`
-  }).join(' ')
-
-  return (
-    <figure className="bench-well p-2 sm:p-4">
-      <svg
-        viewBox="0 0 600 112"
-        className="block h-auto w-full text-ink"
-        role="img"
-        aria-label={`U-100 syringe diagram. ${clamped.toFixed(1)} units shown on the barrel. Dead space at the needle hub is schematic.`}
-      >
-        <g fill="none" stroke="var(--ink-muted)" strokeWidth="1.4">
-          <path d="M14 67.5H72M72 61h13l14-9v31l-14-9H72z" />
-          <path d="M501 61h67v13h-67m68-23h10v33h-10z" />
-          <path d="M79 59V29h-32" stroke="var(--accent-amber)" />
-        </g>
-        <circle cx="79" cy="67.5" r="3" fill="var(--accent-amber)" />
-        <text x="14" y="20" fill="var(--ink-muted)" className="font-scientific" fontSize="12">Dead space</text>
-
-        <rect x={start} y={y} width={width} height={height} rx="2" fill="var(--panel)" />
-        <g transform={`translate(${start} 0)`}>
-          <g className="syringe-fill" style={{ transform: `scaleX(${clamped / 100})` }}>
-            <path d={`M0 ${y}H${width}Q${width - 14} ${y + height / 2} ${width} ${y + height}H0Z`} fill="var(--accent)" fillOpacity=".30" />
-          </g>
-        </g>
-        {clamped > 0 && (
-          <path d={`M${x(clamped)} ${y + 2}v${height - 4}`} stroke="var(--accent)" strokeWidth="2" />
-        )}
-        <rect x={start} y={y} width={width} height={height} rx="2" fill="none" stroke="var(--ink-muted)" />
-        <path d={marks} fill="none" stroke="currentColor" strokeWidth="1" />
-        {Array.from({ length: 11 }, (_, tick) => tick * 10).map((tick) => (
-          <text key={tick} x={x(tick)} y="40" textAnchor="middle" fill="currentColor" className="font-scientific" fontSize="13">
-            {tick}
-          </text>
-        ))}
-        <text x="300" y="106" textAnchor="middle" fill="var(--ink-muted)" className="font-scientific" fontSize="12">
-          U-100 · barrel graduations
-        </text>
-      </svg>
-      <figcaption className="grid gap-2 border-t border-hairline px-2 pt-2 text-xs text-ink-muted sm:grid-cols-2">
-        <p><span className="font-medium text-ink">Draw volume</span> · shown by the colored fill</p>
-        <p><span className="font-medium text-ink">Dead space</span> · hub shown schematically, outside the scale</p>
-      </figcaption>
-    </figure>
   )
 }
 

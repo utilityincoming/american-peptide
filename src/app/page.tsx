@@ -1,3 +1,4 @@
+import U100Syringe from '@/components/U100Syringe'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -278,7 +279,7 @@ export default function HomePage() {
                 5&thinsp;mg vial · 2&thinsp;mL BAC water · 250&thinsp;mcg dose
               </p>
 
-              <ReconPreviewSyringe />
+              <U100Syringe units={10} />
 
               <div className="mt-4 grid grid-cols-3 gap-2">
                 <PreviewTile value="10" unit="syringe units" />
@@ -548,120 +549,5 @@ function PreviewTile({ value, unit }: { value: string; unit: string }) {
       </p>
       <p className="mt-1 text-[9px] leading-tight text-ink/55">{unit}</p>
     </div>
-  )
-}
-
-// Compact U-100 syringe drawn on a 0–20 unit scale (a zoomed view of the tool's
-// full 0–100 barrel) filled to 10 units — the payoff of the worked example.
-function ReconPreviewSyringe() {
-  const MAX = 20
-  const units = 10
-  const BX = 44 // barrel origin x
-  const BW = 250 // barrel width
-  const BY = 22 // barrel origin y
-  const BH = 24 // barrel height
-  const fillW = (units / MAX) * BW
-  const majors = [0, 5, 10, 15, 20]
-  const minors = Array.from({ length: MAX + 1 }, (_, i) => i).filter((i) => i % 5 !== 0)
-  const grey = 'rgba(120,130,150,'
-
-  return (
-    <svg
-      viewBox="0 0 350 74"
-      className="h-auto w-full"
-      role="img"
-      aria-label={`U-100 insulin syringe filled to ${units} units`}
-    >
-      {/* Plunger */}
-      <rect x="6" y="26" width="14" height="16" rx="2" fill={`${grey}0.55)`} />
-      <rect x="20" y="29" width="24" height="10" rx="1.5" fill={`${grey}0.4)`} />
-
-      {/* Barrel */}
-      <rect
-        x={BX}
-        y={BY}
-        width={BW}
-        height={BH}
-        rx="2"
-        fill="var(--panel)"
-        stroke={`${grey}0.35)`}
-        strokeWidth="1"
-      />
-
-      {/* Fill + caliper line */}
-      <rect x={BX} y={BY} width={fillW} height={BH} rx="2" fill="#7EE0B5" fillOpacity="0.28" />
-      <line
-        x1={BX + fillW}
-        y1={BY - 3}
-        x2={BX + fillW}
-        y2={BY + BH + 3}
-        stroke="#7EE0B5"
-        strokeWidth="1.5"
-      />
-
-      {/* Minor ticks */}
-      {minors.map((t) => {
-        const x = BX + (t / MAX) * BW
-        return (
-          <line key={`min-${t}`} x1={x} y1={BY} x2={x} y2={BY + 4} stroke={`${grey}0.35)`} strokeWidth="0.5" />
-        )
-      })}
-
-      {/* Major ticks + labels */}
-      {majors.map((t) => {
-        const x = BX + (t / MAX) * BW
-        return (
-          <g key={`maj-${t}`}>
-            <line x1={x} y1={BY} x2={x} y2={BY + 7} stroke={`${grey}0.6)`} strokeWidth="1" />
-            <text
-              x={x}
-              y={BY - 4}
-              textAnchor="middle"
-              className="fill-ink/40"
-              style={{ fontSize: '8px', fontFamily: 'monospace' }}
-            >
-              {t}
-            </text>
-          </g>
-        )
-      })}
-
-      {/* Needle hub + needle */}
-      <polygon
-        points={`${BX + BW},${BY} ${BX + BW + 12},${BY + 5} ${BX + BW + 12},${BY + BH - 5} ${BX + BW},${BY + BH}`}
-        fill={`${grey}0.5)`}
-      />
-      <line
-        x1={BX + BW + 12}
-        y1={BY + BH / 2}
-        x2={BX + BW + 52}
-        y2={BY + BH / 2}
-        stroke={`${grey}0.5)`}
-        strokeWidth="1.5"
-      />
-
-      {/* Dose label */}
-      <rect
-        x={BX + fillW - 20}
-        y={BY + BH + 6}
-        width="40"
-        height="15"
-        rx="3"
-        fill="#7EE0B5"
-        fillOpacity="0.15"
-        stroke="#7EE0B5"
-        strokeOpacity="0.4"
-        strokeWidth="0.75"
-      />
-      <text
-        x={BX + fillW}
-        y={BY + BH + 16}
-        textAnchor="middle"
-        className="fill-[#7EE0B5]"
-        style={{ fontSize: '9px', fontFamily: 'monospace', fontWeight: 600 }}
-      >
-        10 u
-      </text>
-    </svg>
   )
 }

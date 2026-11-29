@@ -31,33 +31,43 @@ export interface ReconResult {
   dosesPerVial: number
 }
 
+export const MCG_PER_MG = 1000
+export const U100_UNITS_PER_ML = 100
+
+export const mgToMcg = (mg: number) => mg * MCG_PER_MG
+export const mlToU100Units = (ml: number) => ml * U100_UNITS_PER_ML
+export const u100UnitsToMl = (units: number) => units / U100_UNITS_PER_ML
+
+function positiveFinite(value: number): number {
+  return Number.isFinite(value) && value > 0 ? value : 0
+}
+
+export function u100Scale(units: number) {
+  const draw = positiveFinite(units)
+  const capacity = (draw <= 30 ? 30 : draw <= 50 ? 50 : 100)
+  const warning = draw > 100 ? 'overflow' : draw > 0 && draw < 5 ? 'precision' : null
+  return { draw, capacity, fraction: Math.min(1, draw / capacity), warning }
+}
+
 export function reconstitute(input: ReconInput): ReconResult {
-  const { vialAmount, dose, waterMl } = input
-  const concentrationPerMl = waterMl > 0 ? vialAmount / waterMl : 0
-  const concentrationPerTick = concentrationPerMl / 10
-  const volumePerInjectionMl =
-    concentrationPerMl > 0 ? dose / concentrationPerMl : 0
-  const unitsPerInjection = volumePerInjectionMl * 100
-  const dosesPerVial = dose > 0 ? Math.floor(vialAmount / dose) : 0
+  const vial = positiveFinite(input.vialAmount)
+  const dose = positiveFinite(input.dose)
+  const water = positiveFinite(input.waterMl)
+  const concentrationPerMl = positiveFinite(vial / water)
+  const volumePerInjectionMl = positiveFinite(dose / concentrationPerMl)
+  const unitsPerInjection = positiveFinite(mlToU100Units(volumePerInjectionMl))
   return {
     concentrationPerMl,
-    concentrationPerTick,
-    volumePerInjectionMl,
+    concentrationPerTick: concentrationPerMl / 10,
+    volumePerInjectionMl: unitsPerInjection ? volumePerInjectionMl : 0,
     unitsPerInjection,
-    dosesPerVial,
+    dosesPerVial: positiveFinite(Math.floor(vial / dose)),
   }
 }
 
-/**
- * Reverse-solve the reconstitution volume (mL) needed so that `dose` draws
- * exactly `drawUnits` on a U-100 syringe. From:
- *   units = (dose / (vialAmount / water)) × 100
- *   water = vialAmount × (drawUnits × 0.01) / dose
- */
-export function solveWaterForDraw(
-  vialAmount: number,
-  dose: number,
-  drawUnits: number,
-): number {
-  return dose > 0 ? (vialAmount * (drawUnits * 0.01)) / dose : 0
+/** Solve for the diluent volume that gives the requested U-100 draw. */
+export function solveWaterForDraw(vialAmount: number, dose: number, drawUnits: number): number {
+  return positiveFinite(
+    (positiveFinite(vialAmount) / positiveFinite(dose)) * u100UnitsToMl(positiveFinite(drawUnits)),
+  )
 }
