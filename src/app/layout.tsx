@@ -41,10 +41,8 @@ const spectral = Spectral({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://americanpeptide.com'),
-  // Brand suffix lives here once. Child pages set only the descriptive part
-  // in their `title` string and Next.js appends " | AmericanPeptide.com".
-  // Pages that need a standalone title (home) use `title: { absolute }`;
-  // og/twitter titles are separate objects and intentionally omit the suffix.
+  // Child pages supply descriptive titles for this template.
+  // The homepage supplies an absolute title with its own brand suffix.
   title: {
     template: '%s | AmericanPeptide',
     default: 'AmericanPeptide.com — AI-Powered Peptide Research',
@@ -83,12 +81,7 @@ export const metadata: Metadata = {
     description:
       'AI-assisted research platform and open reference for peptide science — catalog, Peptide Agent, clinical trials, synthesis guides, and hands-on tools.',
   },
-  // Only the card type + handle are set site-wide. Title/description are left
-  // out on purpose: a per-route metadata object doesn't deep-merge twitter, so
-  // hard-coding them here would stamp the homepage's title on every page that
-  // doesn't set its own twitter block. With them absent, each page's Twitter
-  // card falls back to its own og:title/og:description (and the home page to
-  // the root openGraph above) — no per-page duplication needed.
+  // Routes without explicit Twitter copy can use their own Open Graph copy.
   twitter: {
     card: 'summary_large_image',
     site: '@USPeptide',
