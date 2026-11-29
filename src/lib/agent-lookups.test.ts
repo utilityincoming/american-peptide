@@ -31,6 +31,39 @@ describe('agent lookups', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it('shares in-flight requests for normalized queries and revalidates at the tool TTL', async () => {
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1000)
+    try {
+      let complete!: (response: Response) => void
+      const deferred = new Promise<Response>((resolve) => { complete = resolve })
+      const fetchMock = vi.fn()
+        .mockReturnValueOnce(deferred)
+        .mockImplementation(async () => Response.json({ studies: [] }))
+      vi.stubGlobal('fetch', fetchMock)
+
+      const search = (query: string) => executeAgentTool('search_clinical_trials', { query })
+      const first = search('  cache normalization fixture  ')
+      const duplicate = search('cache normalization fixture')
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      complete(Response.json({ studies: [] }))
+      const [initial, concurrent] = await Promise.all([first, duplicate])
+      expect(initial.isError).toBe(false)
+      expect(concurrent).toEqual(initial)
+
+      now.mockReturnValue(1000 + 3_600_000 - 1)
+      expect(await search('cache normalization fixture')).toEqual(initial)
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      expect((await search('cache distinct query fixture')).isError).toBe(false)
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+
+      now.mockReturnValue(1000 + 3_600_000)
+      expect(await search('cache normalization fixture')).toEqual(initial)
+      expect(fetchMock).toHaveBeenCalledTimes(3)
+    } finally {
+      now.mockRestore()
+    }
+  })
+
   it('coalesces simultaneous requests and expires the in-memory response', async () => {
     const now = vi.spyOn(Date, 'now').mockReturnValue(1000)
     try {

@@ -12,7 +12,7 @@ import {
   synthesisDifficulty,
 } from '@/lib/peptide-properties'
 import { mutationDeltas, sequenceCardMarkdown } from '@/lib/research-workspace/sequence'
-import { ChargeChart, HydropathyChart } from './PropertyCharts'
+import { ChargeChart, HydropathyChart } from './LazyPropertyCharts'
 
 const XP_KEY = 'amp-forge-xp'
 

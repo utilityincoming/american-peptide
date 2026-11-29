@@ -671,6 +671,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
             role: 'assistant',
             content: `The research model is briefly unavailable, but here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`,
             degraded: true,
+            provider: 'reference',
           },
         }
       }

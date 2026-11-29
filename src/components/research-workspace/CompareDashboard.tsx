@@ -8,7 +8,8 @@ import { toCompareRow } from '@/lib/research-workspace/catalog'
 import { loadCatalog, type CatalogRecord } from '@/lib/research-workspace/catalog-client'
 import { alignSequences, residueTokens, rowsToCsv, sequenceCardMarkdown } from '@/lib/research-workspace/sequence'
 import type { CompareRow } from '@/lib/research-workspace/types'
-import { ChargeChart, HydropathyChart, PropertyBars, seriesColor } from './PropertyCharts'
+import { ChargeChart, HydropathyChart, PropertyBars } from './LazyPropertyCharts'
+import { seriesColor } from './chart-colors'
 import MethodsPanel from './MethodsPanel'
 
 const MAX = 4
