@@ -262,12 +262,12 @@ export default function ReconstitutionCalculatorPage() {
         </section>
 
         {/* ── Syringe diagram ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <div className="mb-4 flex items-center justify-between">
+        <section className="bench-panel mb-6 p-5 md:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
               U-100 Insulin Syringe
             </h2>
-            <span className="font-mono text-xs text-ink/55">
+            <span className="font-scientific text-xs text-ink-muted">
               {fmt(calc.unitsPerInjection, 1)} units · {fmt(calc.volumePerInjectionMl, 3)} mL
             </span>
           </div>
@@ -596,149 +596,57 @@ function ResultCard({
 
 function SyringeDiagram({ units }: { units: number }) {
   const clamped = Math.max(0, Math.min(units, 100))
-  const VB_W = 600
-  const VB_H = 110
-  const BARREL_X = 90
-  const BARREL_W = 420
-  const BARREL_Y = 35
-  const BARREL_H = 32
-  const fillW = (clamped / 100) * BARREL_W
-
-  const majorTicks = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-  const minorTicks = Array.from({ length: 101 }, (_, i) => i).filter((i) => i % 10 !== 0)
-
-  const labelX = BARREL_X + fillW
-  const showLabel = clamped > 0
+  const start = 99
+  const width = 402
+  const y = 48
+  const height = 39
+  const x = (tick: number) => start + (tick / 100) * width
+  const marks = Array.from({ length: 101 }, (_, tick) => {
+    const length = tick % 10 === 0 ? 12 : tick % 5 === 0 ? 8 : 4
+    return `M${x(tick).toFixed(2)} ${y}v${length}`
+  }).join(' ')
 
   return (
-    <svg
-      viewBox={`0 0 ${VB_W} ${VB_H}`}
-      width={VB_W}
-      height={VB_H}
-      className="h-auto w-full text-ink"
-      role="img"
-      aria-label={`U-100 insulin syringe filled to ${clamped.toFixed(1)} units`}
-    >
-      {/* Plunger */}
-      <rect x="10" y="40" width="20" height="22" rx="3" fill="currentColor" fillOpacity=".7" />
-      <rect x="30" y="44" width="58" height="14" rx="2" fill="currentColor" fillOpacity=".35" />
-      <rect x="86" y="38" width="6" height="26" rx="1" fill="currentColor" fillOpacity=".7" />
-
-      {/* Barrel */}
-      <rect
-        x={BARREL_X}
-        y={BARREL_Y}
-        width={BARREL_W}
-        height={BARREL_H}
-        rx="2"
-        fill="var(--panel)"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-
-      {/* Fill */}
-      {clamped > 0 && (
-        <rect
-          x={BARREL_X}
-          y={BARREL_Y}
-          width={fillW}
-          height={BARREL_H}
-          rx="2"
-          fill="var(--accent)"
-          fillOpacity="0.28"
-        />
-      )}
-      {clamped > 0 && (
-        <line
-          x1={BARREL_X + fillW}
-          y1={BARREL_Y - 2}
-          x2={BARREL_X + fillW}
-          y2={BARREL_Y + BARREL_H + 2}
-          stroke="var(--accent)"
-          strokeWidth="1.5"
-        />
-      )}
-
-      {/* Minor ticks */}
-      <path
-        d={minorTicks.map((tick) => {
-          const x = BARREL_X + (tick / 100) * BARREL_W
-          return `M${x.toFixed(1)} ${BARREL_Y}v4`
-        }).join('')}
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity=".55"
-        strokeWidth=".5"
-      />
-
-      {/* Major ticks + labels */}
-      {majorTicks.map((t) => {
-        const x = BARREL_X + (t / 100) * BARREL_W
-        return (
-          <g key={`maj-${t}`}>
-            <line
-              x1={x}
-              y1={BARREL_Y}
-              x2={x}
-              y2={BARREL_Y + 8}
-              stroke="currentColor"
-              strokeWidth="1"
-            />
-            <text
-              x={x}
-              y={BARREL_Y - 4}
-              textAnchor="middle"
-              className="fill-ink/80"
-              style={{ fontSize: '9px', fontFamily: 'monospace' }}
-            >
-              {t}
-            </text>
-          </g>
-        )
-      })}
-
-      {/* Needle hub */}
-      <polygon
-        points={`${BARREL_X + BARREL_W},${BARREL_Y} ${BARREL_X + BARREL_W + 18},${BARREL_Y + 6} ${BARREL_X + BARREL_W + 18},${BARREL_Y + BARREL_H - 6} ${BARREL_X + BARREL_W},${BARREL_Y + BARREL_H}`}
-        fill="currentColor"
-      />
-      {/* Needle */}
-      <line
-        x1={BARREL_X + BARREL_W + 18}
-        y1={BARREL_Y + BARREL_H / 2}
-        x2={BARREL_X + BARREL_W + 80}
-        y2={BARREL_Y + BARREL_H / 2}
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-
-      {/* Dose label */}
-      {showLabel && (
-        <g>
-          <rect
-            x={Math.max(BARREL_X, Math.min(labelX - 24, BARREL_X + BARREL_W - 48))}
-            y={BARREL_Y + BARREL_H + 8}
-            width="48"
-            height="18"
-            rx="3"
-            fill="var(--accent)"
-            fillOpacity="0.15"
-            stroke="var(--accent)"
-            strokeOpacity="0.4"
-            strokeWidth="0.75"
-          />
-          <text
-            x={Math.max(BARREL_X + 24, Math.min(labelX, BARREL_X + BARREL_W - 24))}
-            y={BARREL_Y + BARREL_H + 21}
-            textAnchor="middle"
-            className="fill-accent"
-            style={{ fontSize: '11px', fontFamily: 'monospace', fontWeight: 600 }}
-          >
-            {clamped.toFixed(1)} u
-          </text>
+    <figure className="bench-well p-2 sm:p-4">
+      <svg
+        viewBox="0 0 600 112"
+        className="block h-auto w-full text-ink"
+        role="img"
+        aria-label={`U-100 syringe diagram. ${clamped.toFixed(1)} units shown on the barrel. Dead space at the needle hub is schematic.`}
+      >
+        <g fill="none" stroke="var(--ink-muted)" strokeWidth="1.4">
+          <path d="M14 67.5H72M72 61h13l14-9v31l-14-9H72z" />
+          <path d="M501 61h67v13h-67m68-23h10v33h-10z" />
+          <path d="M79 59V29h-32" stroke="var(--accent-amber)" />
         </g>
-      )}
-    </svg>
+        <circle cx="79" cy="67.5" r="3" fill="var(--accent-amber)" />
+        <text x="14" y="20" fill="var(--ink-muted)" className="font-scientific" fontSize="12">Dead space</text>
+
+        <rect x={start} y={y} width={width} height={height} rx="2" fill="var(--panel)" />
+        <g transform={`translate(${start} 0)`}>
+          <g className="syringe-fill" style={{ transform: `scaleX(${clamped / 100})` }}>
+            <path d={`M0 ${y}H${width}Q${width - 14} ${y + height / 2} ${width} ${y + height}H0Z`} fill="var(--accent)" fillOpacity=".30" />
+          </g>
+        </g>
+        {clamped > 0 && (
+          <path d={`M${x(clamped)} ${y + 2}v${height - 4}`} stroke="var(--accent)" strokeWidth="2" />
+        )}
+        <rect x={start} y={y} width={width} height={height} rx="2" fill="none" stroke="var(--ink-muted)" />
+        <path d={marks} fill="none" stroke="currentColor" strokeWidth="1" />
+        {Array.from({ length: 11 }, (_, tick) => tick * 10).map((tick) => (
+          <text key={tick} x={x(tick)} y="40" textAnchor="middle" fill="currentColor" className="font-scientific" fontSize="13">
+            {tick}
+          </text>
+        ))}
+        <text x="300" y="106" textAnchor="middle" fill="var(--ink-muted)" className="font-scientific" fontSize="12">
+          U-100 · barrel graduations
+        </text>
+      </svg>
+      <figcaption className="grid gap-2 border-t border-hairline px-2 pt-2 text-xs text-ink-muted sm:grid-cols-2">
+        <p><span className="font-medium text-ink">Draw volume</span> · shown by the colored fill</p>
+        <p><span className="font-medium text-ink">Dead space</span> · hub shown schematically, outside the scale</p>
+      </figcaption>
+    </figure>
   )
 }
 

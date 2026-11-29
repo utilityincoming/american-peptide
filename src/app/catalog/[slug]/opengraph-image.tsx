@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { ogImage, loadOgFonts, categoryAccent, OG_SIZE, OG_CONTENT_TYPE } from '@/lib/og'
 import { PEPTIDES, getPeptideBySlug } from '@/lib/peptides'
+import { catalogCodes } from '@/lib/peptide-properties'
 
 export const alt = 'AmericanPeptide.com catalog entry'
 export const size = OG_SIZE
@@ -19,11 +20,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const category = p?.categories?.[0]
   const fonts = await loadOgFonts()
 
-  // Fact chips — residue count, mass, FDA — so every card carries its own data.
-  const chips: string[] = []
-  if (p?.sequence) chips.push(`${p.sequence.length} residues`)
-  if (p?.molecularWeight) chips.push(`${Math.round(p.molecularWeight)} Da`)
-  if (p?.fdaApproved) chips.push('FDA-approved')
+  const sequence = p?.sequence ? catalogCodes(p.sequence).join('') : undefined
+  const chips = [p?.fdaApproved ? 'FDA-approved' : 'Research reference']
+  if (p?.molecularWeight) chips.push(`${p.molecularWeight.toLocaleString('en-US')} Da`)
+  if (sequence) chips.push(`${sequence.length} residues`)
 
   return new ImageResponse(
     ogImage({
@@ -31,8 +31,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       title: p?.name ?? 'Peptide',
       subtitle: p?.shortDescription,
       accent: categoryAccent(category),
-      sequence: p?.sequence,
-      residues: p?.sequence?.length,
+      sequence,
+      residues: sequence?.length,
       chips,
     }),
     { ...size, fonts },

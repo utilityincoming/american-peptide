@@ -66,13 +66,14 @@ jobs:
         run: node scripts/smoke-catalog.mjs
 
       # Crawl internal links only — external link rot is flaky in CI (rate
-      # limits, bot blocking) and would make this guard noisy. Fails on any
-      # broken internal link.
+      # limits, bot blocking) and would make this guard noisy. PubChem image
+      # proxy URLs have a local origin but still fetch the external upstream.
+      # Exclude those URLs while checking all other local links and assets.
       - name: Check internal links
         run: >-
           npx --yes linkinator http://localhost:3000/
           --recurse
-          --skip "^https?://(?!localhost)"
+          --skip "^https?://(?!localhost)|^http://localhost:3000/_next/image\?url=https%3A%2F%2Fpubchem\.ncbi\.nlm\.nih\.gov%2Frest%2Fpug%2Fcompound%2Fcid%2F[0-9]+%2FPNG%3Fimage_size%3D600x600&"
           --timeout 20000
 
       - name: Stop server

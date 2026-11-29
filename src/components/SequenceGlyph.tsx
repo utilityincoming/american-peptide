@@ -1,89 +1,83 @@
-// ── Primary-structure visual ────────────────────────────────────────────────
-// Draws a peptide's single-letter sequence as a serpentine backbone of residue
-// nodes, echoing the hero molecule and the share-image signature. Pure SVG,
-// server-renderable, theme-aware (uses currentColor/token accents), and
-// aria-labelled with the full sequence for screen readers.
+'use client'
 
-const VB_W = 760 // intrinsic viewBox width; the SVG scales to its container
-const PER_ROW = 18 // residues per row before wrapping (serpentine)
+import { useId, useMemo, useState } from 'react'
+import { AA_BY_CODE } from '@/lib/amino-acids'
+import { isoelectricPoint, parseCatalogChain } from '@/lib/peptide-properties'
 
-export default function SequenceGlyph({
-  sequence,
-  className = '',
-}: {
-  sequence: string
-  className?: string
-}) {
-  const residues = sequence.replace(/[^A-Za-z]/g, '').toUpperCase().split('')
-  const n = residues.length
-  if (n === 0) return null
+const classes = {
+  nonpolar: 'Hydrophobic',
+  polar: 'Polar',
+  acidic: 'Acidic',
+  basic: 'Basic',
+}
 
-  const cols = Math.min(n, PER_ROW)
-  const rows = Math.ceil(n / cols)
-  const stepX = VB_W / (cols + 1)
-  const rowH = Math.min(96, Math.max(58, stepX * 1.1))
-  const amp = rowH * 0.22
-  const r = Math.min(20, Math.max(9, stepX * 0.3))
-  const pad = r + 10
-  const vbH = Math.round(rows * rowH + pad)
+// Monoisotopic neutral residue masses in Da (free amino acid minus H₂O).
+const exactMass: Record<string, number> = {
+  A: 71.03711, R: 156.10111, N: 114.04293, D: 115.02694, C: 103.00919,
+  E: 129.04259, Q: 128.05858, G: 57.02146, H: 137.05891, I: 113.08406,
+  L: 113.08406, K: 128.09496, M: 131.04049, F: 147.06841, P: 97.05276,
+  S: 87.03203, T: 101.04768, W: 186.07931, Y: 163.06333, V: 99.06841,
+}
 
-  // Serpentine layout: even rows run left→right, odd rows right→left, so the
-  // backbone reads as one continuous chain across wraps.
-  const pts = residues.map((letter, i) => {
-    const row = Math.floor(i / cols)
-    const col = i % cols
-    const ltr = row % 2 === 0 ? col : cols - 1 - col
-    const x = Math.round(stepX * (ltr + 1))
-    const y = Math.round(pad / 2 + row * rowH + rowH / 2 + (i % 2 === 0 ? -amp : amp))
-    return { x, y, letter }
-  })
+export default function SequenceGlyph({ sequence }: { sequence: string }) {
+  const id = useId()
+  const [selected, setSelected] = useState(0)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const { residues, pi } = useMemo(() => {
+    const plain = /^[ACDEFGHIKLMNPQRSTVWY]+$/.test(sequence)
+    const residues = plain ? Array.from(sequence) : parseCatalogChain(sequence).codes
+    return { residues, pi: plain ? isoelectricPoint(residues).toFixed(2) : null }
+  }, [sequence])
+  if (!residues.length) return null
 
-  const fontSize = Math.round(r * 1.05)
+  const active = Math.min(hovered ?? selected, residues.length - 1)
+  const residue = AA_BY_CODE[residues[active]]
+  const describe = (index: number) => {
+    const aa = AA_BY_CODE[residues[index]]
+    return `${index + 1}. ${aa.name} (${aa.three}) · ${classes[aa.category]} · ${exactMass[aa.code].toFixed(5)} Da`
+  }
 
   return (
-    <svg
-      viewBox={`0 0 ${VB_W} ${vbH}`}
-      className={className}
-      width="100%"
-      role="img"
-      aria-label={`Primary structure: ${sequence} (${n} residues)`}
-    >
-      <defs>
-        <radialGradient id="sg-node" cx="36%" cy="30%" r="78%">
-          <stop offset="0%" stopColor="#b6f8e9" />
-          <stop offset="45%" stopColor="#7EE0B5" />
-          <stop offset="100%" stopColor="#0c6f59" />
-        </radialGradient>
-      </defs>
-
-      {/* Backbone bonds */}
-      <polyline
-        points={pts.map((p) => `${p.x},${p.y}`).join(' ')}
-        fill="none"
-        stroke="#7EE0B5"
-        strokeOpacity={0.5}
-        strokeWidth={Math.max(2, r * 0.3)}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Residue nodes + single-letter labels */}
-      {pts.map((p, i) => (
-        <g key={i}>
-          <circle cx={p.x} cy={p.y} r={r} fill="url(#sg-node)" />
-          <text
-            x={p.x}
-            y={p.y + fontSize * 0.34}
-            textAnchor="middle"
-            fontSize={fontSize}
-            fontWeight={700}
-            fill="#06201a"
-            style={{ fontFamily: 'var(--font-geist-mono), monospace' }}
+    <div className="bench-well p-3 sm:p-4">
+      <div className="residue-strip flex flex-wrap gap-1.5" role="group" aria-label="Primary sequence, N to C" aria-describedby={id}>
+        {residues.map((code, i) => (
+          <button
+            key={i}
+            type="button"
+            data-residue={AA_BY_CODE[code].category}
+            className="residue-key font-scientific"
+            tabIndex={i === selected ? 0 : -1}
+            aria-label={describe(i)}
+            aria-pressed={i === selected}
+            title={pi ? `${describe(i)} · Estimated backbone pI ${pi}` : describe(i)}
+            onPointerEnter={() => setHovered(i)}
+            onPointerLeave={() => setHovered(null)}
+            onFocus={() => setSelected(i)}
+            onClick={() => setSelected(i)}
+            onKeyDown={(event) => {
+              if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+              event.preventDefault()
+              setHovered(null)
+              const next = event.key === 'Home' ? 0 : event.key === 'End' ? residues.length - 1
+                : (i + (event.key === 'ArrowRight' ? 1 : -1) + residues.length) % residues.length
+              event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+            }}
           >
-            {p.letter}
-          </text>
-        </g>
-      ))}
-    </svg>
+            <span>{code}</span>
+            <span className="text-[9px] text-ink-muted">{i + 1}</span>
+          </button>
+        ))}
+      </div>
+      <p id={id} className="mt-3 border-t border-hairline pt-2 font-scientific text-xs leading-relaxed text-ink-muted">
+        <span className="font-semibold text-ink">{active + 1} {residue.three}</span>
+        {' · '}{classes[residue.category]}{' · '}{exactMass[residue.code].toFixed(5)} Da residue
+        {pi && <> · Estimated backbone pI {pi}</>}
+      </p>
+      <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-muted" aria-label="Residue classes">
+        {Object.entries(classes).map(([category, label]) => (
+          <li key={category} data-residue={category} className="residue-legend">{label}</li>
+        ))}
+      </ul>
+    </div>
   )
 }

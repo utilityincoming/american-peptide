@@ -1,0 +1,63 @@
+const previews: Record<string, { label: string; accent: string }> = {
+  '/research': { label: 'A research question connected to three citation records', accent: 'var(--accent)' },
+  '/compounds/builder': { label: 'A five-residue sequence builder with one residue selected', accent: 'var(--accent-purple)' },
+  '/trials': { label: 'A schematic trial pipeline from Phase 1 through Phase 3', accent: 'var(--accent-blue)' },
+  '/compounds': { label: 'A compound search field paired with a schematic structure and identifier', accent: 'var(--accent-amber)' },
+}
+
+export default function ResearchModulePreview({ href }: { href: string }) {
+  const preview = previews[href]
+  if (!preview) return null
+
+  return (
+    <svg
+      viewBox="0 0 280 106"
+      role="img"
+      aria-label={preview.label}
+      className="bench-well mb-4 block w-full"
+      style={{ color: preview.accent }}
+    >
+      <path d="M0 26.5H280M0 53.5H280M0 79.5H280M56.5 0V106M112.5 0V106M168.5 0V106M224.5 0V106" stroke="var(--hairline)" />
+      <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        {href === '/research' && <>
+          <rect x="20" y="37" width="94" height="32" rx="5" fill="var(--panel)" />
+          <path d="M114 53h28m0-29v58m0-58h25m-25 29h25m-25 29h25" />
+          {[14, 43, 72].map((y) => (
+            <g key={y}>
+              <rect x="167" y={y} width="92" height="20" rx="4" fill="var(--panel)" />
+              <path d={`M177 ${y + 10}h5m7 0h57`} strokeOpacity=".65" />
+            </g>
+          ))}
+        </>}
+        {href === '/compounds/builder' && <>
+          <path d="M34 48h211" strokeOpacity=".55" />
+          {['G', 'A', 'D', 'K', 'S'].map((code, i) => (
+            <g key={code}>
+              <rect x={24 + i * 49} y="29" width="37" height="38" rx="4" fill={i === 2 ? 'currentColor' : 'var(--panel)'} />
+              <text x={42.5 + i * 49} y="53" fill={i === 2 ? 'var(--surface)' : 'currentColor'} stroke="none" textAnchor="middle" fontSize="14" className="font-scientific">{code}</text>
+            </g>
+          ))}
+          <path d="M140 68v13h34" />
+        </>}
+        {href === '/trials' && <>
+          <path d="M27 75h228M48 65l40-13 40 4 43-22 57-12" />
+          {[[48, 65], [128, 56], [228, 22]].map(([x, y], i) => (
+            <g key={x}>
+              <circle cx={x} cy={y} r="4" fill="var(--panel)" />
+              <text x={x} y="93" fill="currentColor" stroke="none" textAnchor="middle" fontSize="10" className="font-scientific">Phase {i + 1}</text>
+            </g>
+          ))}
+        </>}
+        {href === '/compounds' && <>
+          <rect x="26" y="15" width="228" height="22" rx="4" fill="var(--panel)" />
+          <circle cx="40" cy="25" r="3.5" /><path d="m43 28 4 4m7-7h83" />
+          <path d="m52 65 17-10 17 10v19L69 94 52 84zM86 65l17-10 17 10v19l-17 10-17-10M58 68v13m14 7 9-6m14-19 9-5" />
+          <rect x="153" y="56" width="100" height="33" rx="4" fill="var(--panel)" />
+          <path d="M165 78h74" strokeOpacity=".6" />
+          <text x="165" y="71" fill="currentColor" stroke="none" fontSize="10" className="font-scientific">PubChem CID</text>
+        </>}
+      </g>
+      {href === '/research' && <text x="31" y="57" fill="currentColor" fontSize="10" className="font-scientific">Question</text>}
+    </svg>
+  )
+}

@@ -57,6 +57,8 @@ import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
 import SequenceGlyph from '@/components/SequenceGlyph'
+import MolecularDepiction from '@/components/MolecularDepiction'
+import { catalogCodes } from '@/lib/peptide-properties'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
   vendorHref,
@@ -239,6 +241,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <Link
                 key={cat}
                 href={`/catalog/category/${cat}`}
+                data-science-category={cat}
                 className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
               >
                 {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
@@ -329,7 +332,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {(peptide.sequence || hasIdentifiers || verification) && (
-              <section aria-labelledby="monograph-identity" className="border border-hairline bg-panel p-4 sm:p-6">
+              <section aria-labelledby="monograph-identity" className="bench-panel p-4 sm:p-6">
                 <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">
                   Identity
                 </h2>
@@ -338,7 +341,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     <figcaption className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <span className="text-sm font-medium">Primary structure</span>
                       <span className="font-scientific text-xs text-ink-muted">
-                        {peptide.sequence.replace(/[^A-Za-z]/g, '').length} residues
+                        {catalogCodes(peptide.sequence).length} residues
                       </span>
                     </figcaption>
                     <SequenceGlyph sequence={peptide.sequence} />
@@ -347,6 +350,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     </code>
                   </figure>
                 )}
+                <div className="mb-4">
+                  <MolecularDepiction
+                    cid={verification?.cid ?? peptide.pubchemCid}
+                    formula={peptide.molecularFormula}
+                    name={peptide.name}
+                  />
+                </div>
                 {hasIdentifiers && (
                   <dl className="grid gap-x-6 gap-y-4 border-t border-hairline pt-4 text-sm sm:grid-cols-2">
                     {peptide.molecularWeight && (
@@ -382,7 +392,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                             href={`https://pubchem.ncbi.nlm.nih.gov/compound/${peptide.pubchemCid}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-scientific text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="scientific-badge text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           >
                             {peptide.pubchemCid}
                             <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
@@ -398,7 +408,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                             href={`https://www.uniprot.org/uniprotkb/${peptide.uniprotId}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-scientific text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="scientific-badge text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           >
                             {peptide.uniprotId}
                             <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
@@ -690,7 +700,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                               </span>
                               <span className="mt-1 block text-[11px] text-ink/55">
                                 {[t.status, t.phase].filter(Boolean).map((item) => `${item} · `)}
-                                <span className="font-scientific">{t.nctId}</span>
+                                <span className="scientific-badge">{t.nctId}</span>
                               </span>
                             </a>
                           </li>
@@ -992,7 +1002,7 @@ function Row({
       <dd
         className={
           mono
-            ? 'break-all font-scientific text-sm text-ink'
+            ? 'scientific-badge break-all text-ink'
             : 'text-sm text-ink/85'
         }
       >

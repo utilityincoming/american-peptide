@@ -378,3 +378,100 @@ html.theme-ready body * {
     animation: none;
   }
 }
+
+/* Shared instrument surfaces and scientific readouts. */
+@utility bench-panel {
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--surface-deep) 24%, transparent);
+}
+
+@utility bench-well {
+  border: 1px solid var(--hairline);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+@utility scientific-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  border: 1px solid var(--hairline);
+  border-radius: .375rem;
+  padding: .125rem .375rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: .75rem;
+}
+
+[data-residue="nonpolar"] { --residue-ink: var(--accent); }
+html.light [data-residue="nonpolar"] { --residue-ink: #176343; }
+[data-residue="polar"] { --residue-ink: var(--accent-blue); }
+[data-residue="acidic"] { --residue-ink: var(--accent-red); }
+[data-residue="basic"] { --residue-ink: var(--accent-purple); }
+
+.residue-key {
+  display: grid;
+  min-width: 1.85rem;
+  min-height: 2.375rem;
+  place-content: center;
+  border: 1px solid color-mix(in srgb, var(--residue-ink) 35%, var(--hairline));
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--residue-ink) 9%, var(--surface));
+  color: var(--residue-ink);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.residue-key:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--residue-ink);
+  background: color-mix(in srgb, var(--residue-ink) 18%, var(--surface));
+}
+
+.residue-key:focus-visible { outline: 2px solid var(--residue-ink); outline-offset: 2px; }
+
+.residue-legend { display: inline-flex; align-items: center; gap: .3rem; }
+.residue-legend::before {
+  content: '';
+  width: .4rem;
+  height: .4rem;
+  border-radius: 50%;
+  background: var(--residue-ink);
+}
+
+.molecular-depiction { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+html.light .molecular-depiction { filter: none; mix-blend-mode: multiply; }
+
+.syringe-fill { transform-origin: left center; }
+.syringe-fill,
+html.theme-ready body .syringe-fill { transition: transform 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .syringe-fill,
+  html.theme-ready body .syringe-fill { transition: none; }
+}
+
+[data-science-category="metabolic"] { --category-ink: var(--accent); }
+html.light [data-science-category="metabolic"] { --category-ink: #176343; }
+[data-science-category="healing-repair"] { --category-ink: var(--accent-blue); }
+[data-science-category="longevity"] { --category-ink: var(--accent-purple); }
+[data-science-category="cognitive"] { --category-ink: var(--accent-indigo); }
+[data-science-category] {
+  color: var(--category-ink, var(--ink-muted));
+  border-color: color-mix(in srgb, var(--category-ink, var(--ink-muted)) 30%, var(--hairline));
+}
+
+:where(table, output, input[type="number"]) { font-variant-numeric: tabular-nums; }
+
+
+.hero-sequence .residue-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (width >= 32rem) {
+  .hero-sequence .residue-strip { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .hero-sequence .residue-key { min-width: 0; }
+}

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
-type IconProps = { className?: string }
+type IconProps = { className?: string; strokeWidth?: number }
 
-function IconFrame({ className, children }: IconProps & { children: ReactNode }) {
+function IconFrame({ className, children, strokeWidth = 1.75 }: IconProps & { children: ReactNode }) {
   return (
     <svg
       className={className}
@@ -11,7 +11,7 @@ function IconFrame({ className, children }: IconProps & { children: ReactNode })
       height="24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
