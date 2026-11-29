@@ -8,7 +8,7 @@ import RelatedCatalog from '@/components/RelatedCatalog'
 const SITE = 'https://americanpeptide.com'
 
 export const metadata: Metadata = {
-  title: 'Lab tools — COA batch review, catalog feed, sourcing intake',
+  title: 'Lab Tools — COA Review and Catalog Feed',
   description:
     'Research tools for reading certificates of analysis, querying the open catalog with a free API key, and previewing a submission against the published 100-point sourcing standard. Not a store and not medical advice.',
   alternates: { canonical: `${SITE}/tools/lab` },

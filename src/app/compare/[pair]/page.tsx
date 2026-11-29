@@ -30,20 +30,21 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   const c = getComparison(pair)
   if (!c) return { title: 'Not Found' }
   const url = `${SITE}/compare/${c.slug}`
+  const title = c.metaTitle
   return {
-    title: c.metaTitle,
+    title,
     description: c.metaDescription,
     keywords: c.keywords,
     alternates: { canonical: url },
     openGraph: {
-      title: `${c.aName} vs ${c.bName} — ${c.headline}`,
+      title,
       description: c.metaDescription,
       url,
       type: 'article',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${c.aName} vs ${c.bName} Research Comparison | AmericanPeptide.com`,
+      title,
       description: c.metaDescription,
     },
   }

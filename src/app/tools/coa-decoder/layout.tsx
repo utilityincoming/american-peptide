@@ -4,13 +4,15 @@ import RelatedCatalog from '@/components/RelatedCatalog'
 
 const SITE = 'https://americanpeptide.com'
 
+const title = 'Peptide COA Decoder'
+
 export const metadata: Metadata = {
-  title: 'COA decoder — purity, identity, endotoxin',
+  title,
   description:
     'Research tool that explains HPLC purity, mass-spec identity, and endotoxin fields on a peptide COA. Cited reference, not a store.',
   alternates: { canonical: `${SITE}/tools/coa-decoder` },
   openGraph: {
-    title: 'COA decoder — purity, identity, endotoxin',
+    title,
     description:
       'Research tool that explains HPLC purity, mass-spec identity, and endotoxin fields on a peptide COA. Cited reference, not a store.',
     url: `${SITE}/tools/coa-decoder`,
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 const jsonLd = webApplicationJsonLd({
-  name: 'Peptide COA Decoder',
+  name: title,
   description:
     'Paste a peptide Certificate of Analysis and get purity, identity, and endotoxin fields explained.',
   path: '/tools/coa-decoder',

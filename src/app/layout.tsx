@@ -12,6 +12,7 @@ import SectionNav from '@/components/SectionNav'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import ResearchUseGate from '@/components/ResearchUseGate'
 import JsonLd from '@/components/JsonLd'
+import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import { siteGraphJsonLd } from '@/lib/schema'
 import { THEME_COLOR } from '@/lib/theme'
 import { SPLASH_DEVICES, splashAsset } from '@/lib/ios-splash'
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   // Child pages supply descriptive titles for this template.
   // The homepage supplies an absolute title with its own brand suffix.
   title: {
-    template: '%s | AmericanPeptide',
+    template: SUBPAGE_TITLE_TEMPLATE,
     default: 'AmericanPeptide.com — AI-Powered Peptide Research',
   },
   description:
