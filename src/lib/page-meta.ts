@@ -19,21 +19,21 @@ const FEATURED = new Set([
 
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
   semaglutide:
-    'Semaglutide sequence, GLP-1 mechanism, and cited trial evidence in one research reference, with calculator and COA tools. Not a store. Research use only.',
+    'Review the semaglutide sequence, GLP-1 receptor activity, and cited clinical trial findings, with links to the research calculator and COA tools.',
   tirzepatide:
-    'Tirzepatide sequence, dual GIP/GLP-1 mechanism, and cited trial evidence in one research reference, with lab tools. Not a store. Research use only.',
+    'Explore the tirzepatide sequence, how it acts on GIP and GLP-1 receptors, and what published clinical trials report. Includes links to research tools.',
   retatrutide:
-    'Retatrutide sequence, triple-agonist mechanism, and cited trial evidence in one research reference, with lab tools. Not a store. Research use only.',
+    'Explore the retatrutide sequence, its activity at three receptors, and cited clinical trial evidence in an open peptide research reference with lab tools.',
   'bpc-157':
-    'BPC-157 sequence, proposed repair mechanisms, and cited preclinical notes in one research reference, with lab tools. Not a store. Research use only.',
+    'Review the BPC-157 sequence, proposed tissue repair mechanisms, and the scope of cited preclinical studies in an open peptide research reference.',
   'tb-500':
-    'TB-500 sequence, actin-related research, and cited evidence notes in one research reference, with calculator and COA tools. Not a store. Research use only.',
+    'Explore the TB-500 sequence, its relationship to thymosin beta-4, and cited notes on actin-related research. Includes links to calculator and COA tools.',
   'ghk-cu':
-    'GHK-Cu sequence, copper-peptide research, and cited evidence notes in one research reference, with COA and calculator tools. Not a store. Research use only.',
+    'Explore the GHK-Cu sequence, copper binding, and cited research on this copper peptide. The open reference links to the calculator and COA tools.',
   tesamorelin:
-    'Tesamorelin sequence, GHRH mechanism, and cited evidence notes in one research reference, with calculator and COA tools. Not a store. Research use only.',
+    'Review the tesamorelin sequence, GHRH receptor activity, and cited research findings. The open reference links to the peptide calculator and COA tools.',
   ipamorelin:
-    'Ipamorelin sequence, ghrelin-receptor research, and cited evidence notes in one research reference, with lab tools. Not a store. Research use only.',
+    'Review the ipamorelin sequence, ghrelin receptor activity, and cited evidence notes in an open peptide research reference with links to lab tools.',
 }
 
 export function isFeaturedMonograph(slug: string): boolean {
@@ -50,11 +50,12 @@ export function monographDescription(slug: string, fallback: string): string {
 }
 
 function trimDescription(text: string): string {
-  const suffix = ' Cited research reference, not a store.'
-  const room = 160 - suffix.length
-  const base = text.length <= room ? text : `${text.slice(0, room - 1).trimEnd()}…`
-  const combined = `${base}${suffix}`
-  return combined.length <= 165 ? combined : combined.slice(0, 160)
+  const limit = 155
+  if (text.length <= limit) return text
+
+  const prefix = text.slice(0, limit)
+  const lastSpace = prefix.lastIndexOf(' ')
+  return `${lastSpace > 0 ? prefix.slice(0, lastSpace) : prefix.slice(0, -1)}…`
 }
 
 export const COMPARE = {

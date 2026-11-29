@@ -84,16 +84,18 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   if (!peptide) return { title: 'Not Found' }
 
   const url = `${SITE}/catalog/${peptide.slug}`
+  const title = monographTitle(peptide.name, peptide.slug)
+  const description = monographDescription(peptide.slug, peptide.shortDescription)
   return {
-    title: monographTitle(peptide.name, peptide.slug),
-    description: monographDescription(peptide.slug, peptide.shortDescription),
+    title,
+    description,
     alternates: {
       canonical: url,
       types: { 'text/markdown': `${url}.md` },
     },
     openGraph: {
-      title: monographTitle(peptide.name, peptide.slug),
-      description: monographDescription(peptide.slug, peptide.shortDescription),
+      title,
+      description,
       url,
       type: 'article',
     },
