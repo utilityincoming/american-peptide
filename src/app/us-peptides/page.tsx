@@ -225,6 +225,7 @@ export default function MadeInUsaPage() {
               Independently Verified
             </span>
           </h1>
+          <p className="mb-3 text-base font-semibold text-ink">Earned in daylight, not claimed in forums.</p>
           <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
             AmericanPeptide does not sell peptides. We built a transparent
             100-point standard for where research-grade peptides come from — and

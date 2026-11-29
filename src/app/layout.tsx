@@ -6,6 +6,7 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
 import './globals.css'
 import Footer from '@/components/Footer'
+import FieldManualShortcut from '@/components/FieldManualShortcut'
 import HideOnAppRoute from '@/components/HideOnAppRoute'
 import SiteHeader from '@/components/SiteHeader'
 import SectionNav from '@/components/SectionNav'
@@ -191,6 +192,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${spectral.variable} antialiased`}
       >
         <ServiceWorkerRegistrar />
+        <FieldManualShortcut />
         <SiteHeader />
         <SectionNav />
         {children}
