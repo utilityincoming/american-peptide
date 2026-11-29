@@ -444,6 +444,17 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
     expect(floorCheck.floor).toBe('vendor_reported')
   })
 
+  it('counts multiple overdue claim fields on one source record separately', () => {
+    const afterPresetWindow = Date.parse(RECON_PRESETS_CURATED_AT) + 35 * 86_400_000
+    const { summary } = runEvidenceAudit(afterPresetWindow)
+    expect(summary.staleWindowsByField.common_vial_strength).toBeGreaterThan(0)
+    expect(summary.staleWindowsByField.typical_reconstitution_volume).toBeGreaterThan(0)
+    expect(summary.staleWindowWarnings).toBe(
+      Object.values(summary.staleWindowsByField).reduce((sum, count) => sum + count, 0),
+    )
+    expect(summary.staleWindowSourceCount).toBeLessThan(summary.staleWindowWarnings)
+  })
+
   it('produces a deterministic read-only audit report with GHK-Cu reconciliation and compound gaps', () => {
     const report = runEvidenceAudit(Date.parse('2026-11-01'))
     expect(report.schemaVersion).toBe('0.1.1')
