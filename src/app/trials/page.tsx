@@ -225,13 +225,13 @@ function StatusBadge({ status }: { status: string }) {
 
 function TrialCard({ trial }: { trial: Trial }) {
   return (
-    <div className="rounded-2xl border border-hairline bg-fill p-5 transition-colors hover:border-accent/20">
+    <div className="bench-panel p-5 transition-colors hover:border-accent/20">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <a
           href={`https://clinicaltrials.gov/study/${trial.nctId}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+          className="scientific-badge text-accent hover:underline"
         >
           {trial.nctId}
           <ExternalLink className="h-3 w-3" />

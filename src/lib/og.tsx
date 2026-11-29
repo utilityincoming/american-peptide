@@ -181,8 +181,8 @@ export function ogImage({
   chips?: string[]
 }): ReactElement {
   const nodeCount = residues ?? 6
-  const seqShown =
-    sequence && sequence.length > 44 ? `${sequence.slice(0, 44)}…` : sequence
+  const sequencePreview = sequence?.slice(0, 24)
+  const clipped = Boolean(sequence && sequence.length > 24)
 
   return (
     <div
@@ -231,7 +231,7 @@ export function ogImage({
         <div
           style={{
             display: 'flex',
-            fontSize: 72,
+            fontSize: title.length > 44 ? 56 : 72,
             fontWeight: 700,
             lineHeight: 1.04,
             letterSpacing: '-0.03em',
@@ -241,21 +241,28 @@ export function ogImage({
           {title}
         </div>
 
-        {seqShown && (
-          <div
-            style={{
-              display: 'flex',
-              marginTop: 26,
-              fontSize: 30,
-              letterSpacing: '0.14em',
-              color: accent,
-            }}
-          >
-            {seqShown}
+        {sequencePreview && (
+          <div style={{ display: 'flex', marginTop: 22, gap: 5 }}>
+            {Array.from(sequencePreview, (code, index) => (
+              <div key={index} style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: 32,
+                height: 38,
+                borderRadius: 5,
+                border: `1px solid ${accent}`,
+                backgroundColor: '#1A2822',
+                color: accent,
+                fontSize: 20,
+                fontWeight: 700,
+              }}>{code}</div>
+            ))}
+            {clipped && <div style={{ display: 'flex', alignItems: 'center', color: accent, fontSize: 22 }}>…</div>}
           </div>
         )}
 
-        {subtitle && !seqShown && (
+        {subtitle && !sequencePreview && (
           <div
             style={{
               display: 'flex',
@@ -283,8 +290,8 @@ export function ogImage({
 
       {/* Footer */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', fontSize: 26, color: 'rgba(255,255,255,0.5)' }}>
-          americanpeptide.com
+        <div style={{ display: 'flex', fontSize: 26, color: '#B0BCB6' }}>
+          AmericanPeptide.com
         </div>
         <div style={{ display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.35)' }}>
           Cited · chemistry-grade

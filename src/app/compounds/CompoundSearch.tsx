@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import MolecularDepiction from '@/components/MolecularDepiction'
 
 import { useState, useEffect } from 'react'
 import { Search, ExternalLink } from 'lucide-react'
@@ -156,24 +156,10 @@ function CompoundCardSkeleton() {
 }
 
 function CompoundCard({ compound }: { compound: Compound }) {
-  const [imgError, setImgError] = useState(false)
-
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-hairline bg-fill transition-colors hover:border-accent/20">
-      <div className="flex h-48 items-center justify-center border-b border-hairline bg-fill p-4">
-        {imgError ? (
-          <span className="text-xs text-ink/55">Structure unavailable</span>
-        ) : (
-          <Image
-            src={`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${compound.cid}/PNG?image_size=600x600`}
-            alt={`2D structure of ${compound.name}`}
-            width={160}
-            height={160}
-            className="h-auto max-h-full max-w-full rounded-md bg-white object-contain"
-            onError={() => setImgError(true)}
-            loading="lazy"
-          />
-        )}
+    <div className="bench-panel flex flex-col overflow-hidden transition-colors hover:border-accent/20">
+      <div className="border-b border-hairline p-3">
+        <MolecularDepiction cid={compound.cid} formula={compound.molecularFormula} name={compound.name} />
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
@@ -181,7 +167,7 @@ function CompoundCard({ compound }: { compound: Compound }) {
           <h3 className="line-clamp-2 text-sm font-medium leading-snug text-ink/90">
             {compound.name}
           </h3>
-          <p className="mt-0.5 font-mono text-[11px] text-ink/55">CID {compound.cid}</p>
+          <p className="scientific-badge mt-1 text-ink-muted">CID {compound.cid}</p>
         </div>
 
         <div className="flex-1 space-y-1.5 text-xs">
@@ -194,7 +180,7 @@ function CompoundCard({ compound }: { compound: Compound }) {
           {compound.molecularWeight && (
             <div className="flex justify-between gap-2">
               <span className="text-ink/55">MW</span>
-              <span className="font-mono text-ink/70">{compound.molecularWeight} g/mol</span>
+              <span className="font-scientific text-ink/70">{compound.molecularWeight} g/mol</span>
             </div>
           )}
         </div>

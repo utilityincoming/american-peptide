@@ -693,6 +693,7 @@ function PeptideCard({
           {peptide.categories.slice(0, 3).map((cat) => (
             <span
               key={cat}
+              data-science-category={cat}
               className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink/50"
             >
               {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
@@ -700,7 +701,7 @@ function PeptideCard({
           ))}
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[11px] text-ink/55">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[11px] text-ink/55 tabular-nums">
           <span className="inline-flex min-w-0 items-center gap-2">
             <span className="truncate">
               {peptide.molecularWeight

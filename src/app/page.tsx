@@ -21,6 +21,7 @@ import { DotField, Glow } from '@/components/Backdrop'
 import ContourDivider from '@/components/ContourDivider'
 import CatalogMotif from '@/components/CatalogMotif'
 import HeroSequence from '@/components/HeroSequence'
+import ResearchModulePreview from '@/components/ResearchModulePreview'
 
 export const metadata: Metadata = {
   title: { absolute: HOME_META.title },
@@ -370,6 +371,7 @@ export default function HomePage() {
                   {CATEGORIES.map((c) => (
                     <span
                       key={c.id}
+                      data-science-category={c.id}
                       className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink/50"
                     >
                       {c.label}
@@ -398,14 +400,14 @@ export default function HomePage() {
             <Link
               key={name}
               href={href}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-fill p-8 shadow-[0_1px_0_rgba(255,255,255,0.04)_inset] transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:bg-fill-strong hover:shadow-[0_18px_50px_-12px_rgba(126,224,181,0.14)]"
+              className="bench-panel group relative flex flex-col overflow-hidden p-5 transition-colors hover:border-accent/40 sm:p-6"
             >
               {/* Top accent line revealed on hover */}
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7EE0B5]/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
               {/* Icon */}
-              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
-                <Icon className="h-5 w-5" />
+              <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
+                <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
 
               {/* Module type */}
@@ -418,11 +420,13 @@ export default function HomePage() {
               {/* Name */}
               <h3 className="mb-3 text-xl font-semibold tracking-tight">{name}</h3>
 
+              <ResearchModulePreview href={href} />
+
               {/* Description */}
               <p className="flex-1 text-sm leading-relaxed text-ink/55">{description}</p>
 
               {/* Explore link */}
-              <div className="mt-6 flex translate-x-0 items-center gap-1.5 text-sm font-medium text-accent opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100">
+              <div className="mt-4 flex items-center gap-1.5 text-sm font-medium text-accent">
                 Explore module
                 <ArrowRight className="h-3.5 w-3.5" />
               </div>
