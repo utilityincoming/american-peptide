@@ -20,7 +20,9 @@ import {
   RECON_PRESET_GROUPS,
   type ReconPreset,
 } from '@/lib/reconstitution-presets'
-import { reconstitute, solveWaterForDraw } from '@/lib/reconstitution'
+import { parseBenchNumber } from '@/lib/bench-calculator'
+import U100Syringe from '@/components/U100Syringe'
+import { MCG_PER_MG, U100_UNITS_PER_ML, mgToMcg, reconstitute, solveWaterForDraw } from '@/lib/reconstitution'
 import PkCalculators from '@/components/PkCalculators'
 import OfflineStatus from '@/components/OfflineStatus'
 import { getPeptideBySlug, type Peptide } from '@/lib/peptides'
@@ -127,17 +129,17 @@ export default function CalculatorBetaPage() {
   const setDoseValue = isIu ? setDoseIu : setDoseMcg
 
   const calc = useMemo(() => {
-    const dose = parsePositive(doseValue)
-    const draw = parsePositive(drawUnits)
+    const dose = parseBenchNumber(doseValue)
+    const draw = parseBenchNumber(drawUnits)
     // Vial amount expressed in the dose unit: mcg (mg × 1000) or IU (as entered).
     const vialAmount = isIu
-      ? parsePositive(vialIu)
-      : parsePositive(vialMg) * 1000
+      ? parseBenchNumber(vialIu)
+      : mgToMcg(parseBenchNumber(vialMg))
 
     // Forward: user types the water/fill. Reverse: solve water for a target draw.
     const water = reverse
       ? solveWaterForDraw(vialAmount, dose, draw)
-      : parsePositive(waterMl)
+      : parseBenchNumber(waterMl)
 
     return {
       dose,
@@ -583,11 +585,8 @@ export default function CalculatorBetaPage() {
             <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
               U-100 Insulin Syringe
             </h2>
-            <span className="font-mono text-xs text-ink/55">
-              {fmt(calc.unitsPerInjection, 1)} units · {fmt(calc.volumePerInjectionMl, 3)} mL
-            </span>
           </div>
-          <SyringeDiagram units={calc.unitsPerInjection} />
+          <U100Syringe units={calc.unitsPerInjection} />
           <p className="mt-3 text-center text-[11px] text-ink/55">
             Each tick = 1 unit (0.01 mL). Major labeled marks every 10 units (0.1 mL).
           </p>
@@ -605,8 +604,8 @@ export default function CalculatorBetaPage() {
             Quick Converters
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Converter leftUnit="mg" rightUnit="mcg" factor={1000} />
-            <Converter leftUnit="mL" rightUnit="units" factor={100} />
+            <Converter leftUnit="mg" rightUnit="mcg" factor={MCG_PER_MG} />
+            <Converter leftUnit="mL" rightUnit="units" factor={U100_UNITS_PER_ML} />
             <Converter
               leftUnit="mg"
               rightUnit="IU"
@@ -1043,156 +1042,6 @@ function ConvInput({
       />
       <span className="shrink-0 text-[10px] text-ink/55">{unit}</span>
     </label>
-  )
-}
-
-function SyringeDiagram({ units }: { units: number }) {
-  const clamped = Math.max(0, Math.min(units, 100))
-  const VB_W = 600
-  const VB_H = 110
-  const BARREL_X = 90
-  const BARREL_W = 420
-  const BARREL_Y = 35
-  const BARREL_H = 32
-  const fillW = (clamped / 100) * BARREL_W
-
-  const majorTicks = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-  const minorTicks = Array.from({ length: 101 }, (_, i) => i).filter((i) => i % 10 !== 0)
-
-  const labelX = BARREL_X + fillW
-  const showLabel = clamped > 0
-
-  return (
-    <svg
-      viewBox={`0 0 ${VB_W} ${VB_H}`}
-      className="h-auto w-full"
-      role="img"
-      aria-label={`U-100 insulin syringe filled to ${clamped.toFixed(1)} units`}
-    >
-      {/* Plunger */}
-      <rect x="10" y="40" width="20" height="22" rx="3" fill="#2A3548" />
-      <rect x="30" y="44" width="58" height="14" rx="2" fill="#1A2336" />
-      <rect x="86" y="38" width="6" height="26" rx="1" fill="#3A4A66" />
-
-      {/* Barrel */}
-      <rect
-        x={BARREL_X}
-        y={BARREL_Y}
-        width={BARREL_W}
-        height={BARREL_H}
-        rx="2"
-        fill="var(--panel)"
-        stroke="#2A3548"
-        strokeWidth="1"
-      />
-
-      {/* Fill */}
-      {clamped > 0 && (
-        <rect
-          x={BARREL_X}
-          y={BARREL_Y}
-          width={fillW}
-          height={BARREL_H}
-          rx="2"
-          fill="#7EE0B5"
-          fillOpacity="0.28"
-        />
-      )}
-      {clamped > 0 && (
-        <line
-          x1={BARREL_X + fillW}
-          y1={BARREL_Y - 2}
-          x2={BARREL_X + fillW}
-          y2={BARREL_Y + BARREL_H + 2}
-          stroke="#7EE0B5"
-          strokeWidth="1.5"
-        />
-      )}
-
-      {/* Minor ticks */}
-      {minorTicks.map((t) => {
-        const x = BARREL_X + (t / 100) * BARREL_W
-        return (
-          <line
-            key={`min-${t}`}
-            x1={x}
-            y1={BARREL_Y}
-            x2={x}
-            y2={BARREL_Y + 4}
-            stroke="#3A4A66"
-            strokeWidth="0.5"
-          />
-        )
-      })}
-
-      {/* Major ticks + labels */}
-      {majorTicks.map((t) => {
-        const x = BARREL_X + (t / 100) * BARREL_W
-        return (
-          <g key={`maj-${t}`}>
-            <line
-              x1={x}
-              y1={BARREL_Y}
-              x2={x}
-              y2={BARREL_Y + 8}
-              stroke="#5A6B85"
-              strokeWidth="1"
-            />
-            <text
-              x={x}
-              y={BARREL_Y - 4}
-              textAnchor="middle"
-              className="fill-ink/40"
-              style={{ fontSize: '9px', fontFamily: 'monospace' }}
-            >
-              {t}
-            </text>
-          </g>
-        )
-      })}
-
-      {/* Needle hub */}
-      <polygon
-        points={`${BARREL_X + BARREL_W},${BARREL_Y} ${BARREL_X + BARREL_W + 18},${BARREL_Y + 6} ${BARREL_X + BARREL_W + 18},${BARREL_Y + BARREL_H - 6} ${BARREL_X + BARREL_W},${BARREL_Y + BARREL_H}`}
-        fill="#2A3548"
-      />
-      {/* Needle */}
-      <line
-        x1={BARREL_X + BARREL_W + 18}
-        y1={BARREL_Y + BARREL_H / 2}
-        x2={BARREL_X + BARREL_W + 80}
-        y2={BARREL_Y + BARREL_H / 2}
-        stroke="#5A6B85"
-        strokeWidth="1.5"
-      />
-
-      {/* Dose label */}
-      {showLabel && (
-        <g>
-          <rect
-            x={Math.max(BARREL_X, Math.min(labelX - 24, BARREL_X + BARREL_W - 48))}
-            y={BARREL_Y + BARREL_H + 8}
-            width="48"
-            height="18"
-            rx="3"
-            fill="#7EE0B5"
-            fillOpacity="0.15"
-            stroke="#7EE0B5"
-            strokeOpacity="0.4"
-            strokeWidth="0.75"
-          />
-          <text
-            x={Math.max(BARREL_X + 24, Math.min(labelX, BARREL_X + BARREL_W - 24))}
-            y={BARREL_Y + BARREL_H + 21}
-            textAnchor="middle"
-            className="fill-[#7EE0B5]"
-            style={{ fontSize: '11px', fontFamily: 'monospace', fontWeight: 600 }}
-          >
-            {clamped.toFixed(1)} u
-          </text>
-        </g>
-      )}
-    </svg>
   )
 }
 

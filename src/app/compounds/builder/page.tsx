@@ -1,6 +1,6 @@
 'use client'
 
-import { DESIGN_LAB, PEPTIDE_FORGE } from '@/lib/page-meta'
+import { DESIGN_LAB } from '@/lib/page-meta'
 
 import {
   useCallback,
@@ -280,7 +280,7 @@ export default function PeptideForgePage() {
               Forge a peptide, residue by residue
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/55 md:text-base">
-              {PEPTIDE_FORGE.description}{' '}
+              Strength is a sequence. Build it one residue at a time.{' '}
               <Link href={DESIGN_LAB.href} className="text-accent hover:underline">Calculate sequence properties in {DESIGN_LAB.label}</Link>.
             </p>
           </div>
