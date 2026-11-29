@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { NextRequest } from 'next/server'
 import { middleware } from './middleware'
 
@@ -55,6 +55,24 @@ describe('middleware host canonicalization', () => {
   it('lets the /go chokepoint through on the .net host', () => {
     const res = middleware(request('https://americanpeptide.net/go/abc', 'americanpeptide.net'))
     expect(res.headers.get('location')).toBeNull()
+  })
+
+  it.each(['web', 'android'])('routes the app host on the %s build', async (platform) => {
+    vi.stubEnv('NEXT_PUBLIC_PLATFORM', platform)
+    vi.resetModules()
+    try {
+      const { middleware: builtMiddleware } = await import('./middleware')
+      for (const path of ['/', '/manifest.json', '/.well-known/assetlinks.json', '/go/abc']) {
+        const res = builtMiddleware(request(`https://app.americanpeptide.com${path}`, 'app.americanpeptide.com'))
+        expect(res.status).toBe(platform === 'android' ? 200 : 308)
+        expect(res.headers.get('location')).toBe(
+          platform === 'android' ? null : `https://americanpeptide.com${path}`,
+        )
+      }
+    } finally {
+      vi.unstubAllEnvs()
+      vi.resetModules()
+    }
   })
 
   it('leaves americanpeptide.org untouched — it is a separate live site, not a redirect host', () => {

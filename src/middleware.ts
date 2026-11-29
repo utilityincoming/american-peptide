@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { IS_APP_BUILD } from './lib/platform'
 
 // americanpeptide.net is the dedicated OUTBOUND-REDIRECT host. It serves only
 // the /go/<id> affiliate chokepoint, so commercial outbound leaves through .net
@@ -11,10 +12,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 // or on Vercel preview hosts, so this is a no-op everywhere until .net is
 // attached to this project and its links are activated (see lib/redirect-origin).
 //
-// app.americanpeptide.com is RETIRED: it was the original Vercel project's
-// domain and still serves a stale build there. It is treated identically to
-// .net's redirect behavior (but without the /go carve-out, which it never
-// served) so any old link 308s to the canonical page on americanpeptide.com.
+// The Android TWA serves app.americanpeptide.com directly on its own build.
+// On web builds, old links to that host still redirect to the canonical site.
 //
 // americanpeptide.org is NOT in this list on purpose. It is a SEPARATE live
 // site with its own repository (utilityincoming/american-peptide-org) and its
@@ -32,7 +31,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 //
 // Stays middleware, not proxy. Next 16 proxy is Node-only; this host split
 // wants the Edge runtime, which middleware still provides.
-const REDIRECT_HOSTS = ['americanpeptide.net', 'app.americanpeptide.com']
+const OUTBOUND_HOST = 'americanpeptide.net'
+const REDIRECT_HOSTS = [OUTBOUND_HOST, ...(IS_APP_BUILD ? [] : ['app.americanpeptide.com'])]
 const CANONICAL_ORIGIN = 'https://americanpeptide.com'
 const CANONICAL_HOST = 'americanpeptide.com'
 
@@ -130,9 +130,9 @@ export function middleware(req: NextRequest) {
 
   // The one thing .net exists to serve: let the /go chokepoint run (it 302s out
   // to the vendor and records the no-PII referral click, same as on .com).
-  // app.americanpeptide.com never served /go, so it redirects there too.
+  // On web builds the app hostname redirects even for /go.
   if (
-    (host === REDIRECT_HOSTS[0] || host === `www.${REDIRECT_HOSTS[0]}`) &&
+    (host === OUTBOUND_HOST || host === `www.${OUTBOUND_HOST}`) &&
     (pathname === '/go' || pathname.startsWith('/go/'))
   ) {
     return NextResponse.next()
