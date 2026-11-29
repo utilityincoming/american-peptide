@@ -25,7 +25,8 @@ import {
   type QuickEntryCoaInput,
 } from '@/lib/coa'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
-import { extractPdfText, renderPdfFirstPage, SCANNED_PDF_MIN_NON_WS_CHARS } from '@/lib/coa-pdf'
+import { extractPdfTextInWorker, renderPdfFirstPage } from '@/lib/coa-pdf'
+import { MAX_COA_FILE_BYTES, validateCoaFile, validatePdfBuffer } from '@/lib/coa-validation'
 
 const SAMPLE_COA = `CERTIFICATE OF ANALYSIS
 
@@ -136,6 +137,11 @@ export default function CoaDecoderPage() {
   const [fileBusy, setFileBusy] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [pdfProgress, setPdfProgress] = useState<{ page: number; total: number } | null>(null)
+  const extractAbortRef = useRef<AbortController | null>(null)
+
+  // Terminate any in-flight PDF worker when the page unmounts.
+  useEffect(() => () => extractAbortRef.current?.abort(), [])
 
   // Scanned-PDF fallback state: client-only page-1 <canvas> preview + inline quick-entry drawer
   const [scannedPdfBuffer, setScannedPdfBuffer] = useState<ArrayBuffer | null>(null)
@@ -172,38 +178,70 @@ export default function CoaDecoderPage() {
     setReport(analyzeCoa(synthesized))
   }
 
+  function cancelFileRead() {
+    extractAbortRef.current?.abort()
+  }
+
+  function openScannedDrawer(pdfBuffer: ArrayBuffer, name: string) {
+    setScannedPdfBuffer(pdfBuffer)
+    setScannedPdfName(name)
+    setQuickDrawerOpen(true)
+    const stem = name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim()
+    const matchedCatalog = LISTED_PEPTIDES.find(
+      (p) =>
+        stem.toLowerCase().includes(p.slug.replace(/-/g, ' ')) ||
+        stem.toLowerCase().includes(p.name.toLowerCase()),
+    )
+    if (matchedCatalog) {
+      setQuickEntry((prev) => ({
+        ...prev,
+        peptideName: prev.peptideName || matchedCatalog.name,
+      }))
+    }
+  }
+
   async function handleFile(file: File | undefined) {
+    if (fileRef.current) fileRef.current.value = ''
     if (!file) return
     setError(null)
     setReport(null)
-    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+    const check = validateCoaFile(file)
+    if (!check.ok) {
+      setError(check.error)
+      return
+    }
+    extractAbortRef.current?.abort()
+    const controller = new AbortController()
+    extractAbortRef.current = controller
     try {
       setFileBusy(true)
-      if (isPdf) {
+      if (check.kind === 'pdf') {
         const pdfBuffer = await file.arrayBuffer()
-        const { text: extracted, nonWsCount } = await extractPdfText(pdfBuffer)
-        if (nonWsCount < SCANNED_PDF_MIN_NON_WS_CHARS) {
-          setScannedPdfBuffer(pdfBuffer)
-          setScannedPdfName(file.name)
-          setQuickDrawerOpen(true)
-          const stem = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim()
-          const matchedCatalog = LISTED_PEPTIDES.find(
-            (p) =>
-              stem.toLowerCase().includes(p.slug.replace(/-/g, ' ')) ||
-              stem.toLowerCase().includes(p.name.toLowerCase()),
-          )
-          if (matchedCatalog) {
-            setQuickEntry((prev) => ({
-              ...prev,
-              peptideName: prev.peptideName || matchedCatalog.name,
-            }))
+        const bytes = validatePdfBuffer(pdfBuffer, file.name)
+        if (!bytes.ok) {
+          setError(bytes.error)
+          return
+        }
+        // The worker takes ownership of its copy; keep ours for the scanned preview.
+        const result = await extractPdfTextInWorker(pdfBuffer.slice(0), {
+          signal: controller.signal,
+          name: file.name,
+          onProgress: (page, total) => setPdfProgress({ page, total }),
+        })
+        if (controller.signal.aborted && !result.ok && result.code === 'cancelled') return
+        if (!result.ok) {
+          if (result.code === 'scanned') {
+            setError(result.error)
+            openScannedDrawer(pdfBuffer, file.name)
+          } else {
+            setError(result.error)
           }
           return
         }
         setScannedPdfBuffer(null)
         setScannedPdfName(null)
         setQuickDrawerOpen(false)
-        setText(extracted)
+        setText(result.text)
       } else {
         setScannedPdfBuffer(null)
         setScannedPdfName(null)
@@ -213,7 +251,12 @@ export default function CoaDecoderPage() {
     } catch {
       setError('Could not read that file. Paste the COA text or use the manual quick-entry drawer below.')
     } finally {
-      setFileBusy(false)
+      // A newer upload may have superseded this one; leave its UI state alone.
+      if (extractAbortRef.current === controller) {
+        extractAbortRef.current = null
+        setPdfProgress(null)
+        setFileBusy(false)
+      }
     }
   }
 
@@ -298,7 +341,16 @@ export default function CoaDecoderPage() {
               />
               {fileBusy && (
                 <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/70 text-sm text-ink/70">
-                  Reading file…
+                  <span role="status">
+                    {pdfProgress ? `Reading PDF page ${pdfProgress.page} of ${pdfProgress.total}…` : 'Reading file…'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={cancelFileRead}
+                    className="ml-3 rounded-lg border border-hairline-strong px-2 py-1 text-xs text-ink/60 hover:text-ink"
+                  >
+                    Cancel
+                  </button>
                 </div>
               )}
             </div>
@@ -325,6 +377,7 @@ export default function CoaDecoderPage() {
                 <Upload className="h-4 w-4" />
                 Upload PDF
               </button>
+              <span className="text-xs text-ink/40">PDF or .txt, up to {MAX_COA_FILE_BYTES / (1024 * 1024)} MB / 20 pages. Read in your browser.</span>
               <button
                 onClick={() => setQuickDrawerOpen((v) => !v)}
                 className="rounded-xl border border-hairline-strong px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"

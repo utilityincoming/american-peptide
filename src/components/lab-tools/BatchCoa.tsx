@@ -1,7 +1,8 @@
 'use client'
 
-import { useDeferredValue, useMemo, useState } from 'react'
-import { SCANNED_PDF_MIN_NON_WS_CHARS, extractPdfText } from '@/lib/coa-pdf'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { extractPdfTextInWorker } from '@/lib/coa-pdf'
+import { validateCoaFile, validatePdfBuffer } from '@/lib/coa-validation'
 import { signalsForText, type PolicyFlags } from '@/lib/lab-tools/signals'
 import { ATTRIBUTION, rowsToCsv } from '@/lib/research-workspace/sequence'
 import MethodsPanel from '@/components/research-workspace/MethodsPanel'
@@ -19,6 +20,9 @@ export default function BatchCoa() {
   const [files, setFiles] = useState<Block[]>([])
   const [busy, setBusy] = useState(false)
   const [fileError, setFileError] = useState('')
+  const [progress, setProgress] = useState('')
+  const abortRef = useRef<AbortController | null>(null)
+  useEffect(() => () => abortRef.current?.abort(), [])
   const [policies, setPolicies] = useState<PolicyFlags>({ reshipPolicy: false, refundPolicy: false })
   const deferred = useDeferredValue(raw)
   const stamped = new Date().toISOString()
@@ -43,17 +47,45 @@ export default function BatchCoa() {
 
   async function onFiles(list: FileList | null) {
     if (!list?.length) return
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
     setBusy(true)
     setFileError('')
     const next: Block[] = []
+    const errors: string[] = []
     for (const file of Array.from(list).slice(0, 8)) {
+      if (controller.signal.aborted) break
+      const check = validateCoaFile(file)
+      if (!check.ok) {
+        errors.push(check.error)
+        continue
+      }
       try {
-        if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-          const extracted = await extractPdfText(file)
-          const note = extracted.nonWsCount < SCANNED_PDF_MIN_NON_WS_CHARS
-            ? 'PDF had almost no text layer. Treated as a scan, not scored as a readable COA.'
-            : 'PDF text extracted in the browser. Not uploaded.'
-          next.push({ id: `${file.name}-${file.size}`, label: file.name, text: extracted.text, note })
+        if (check.kind === 'pdf') {
+          const buffer = await file.arrayBuffer()
+          const bytes = validatePdfBuffer(buffer, file.name)
+          if (!bytes.ok) {
+            errors.push(bytes.error)
+            continue
+          }
+          const result = await extractPdfTextInWorker(buffer, {
+            signal: controller.signal,
+            name: file.name,
+            onProgress: (page, total) => setProgress(`${file.name}: page ${page} of ${total}`),
+          })
+          if (result.ok) {
+            next.push({ id: `${file.name}-${file.size}`, label: file.name, text: result.text, note: 'PDF text extracted in the browser. Not uploaded.' })
+          } else if (result.code === 'scanned') {
+            next.push({
+              id: `${file.name}-${file.size}`,
+              label: file.name,
+              text: '',
+              note: 'PDF had almost no text layer. Treated as a scan, not scored as a readable COA. Paste its text to score it.',
+            })
+          } else if (result.code !== 'cancelled') {
+            errors.push(`${file.name}: ${result.error}`)
+          }
         } else {
           next.push({
             id: `${file.name}-${file.size}`,
@@ -63,10 +95,14 @@ export default function BatchCoa() {
           })
         }
       } catch {
-        setFileError(`Could not read ${file.name}.`)
+        errors.push(`Could not read ${file.name}.`)
       }
     }
+    if (abortRef.current === controller) abortRef.current = null
+    if (controller.signal.aborted) return
+    setFileError(errors.join(' '))
     setFiles((current) => [...current, ...next].slice(0, 12))
+    setProgress('')
     setBusy(false)
   }
 
@@ -128,7 +164,7 @@ export default function BatchCoa() {
           Add PDF or text files
           <input type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple className="sr-only" onChange={(event) => onFiles(event.target.files)} />
         </label>
-        {busy && <span role="status">Reading files…</span>}
+        {busy && <span role="status">{progress ? `Reading ${progress}…` : 'Reading files…'}</span>}
         {fileError && <span role="alert" className="text-rose-300">{fileError}</span>}
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={policies.reshipPolicy} onChange={(event) => setPolicies((p) => ({ ...p, reshipPolicy: event.target.checked }))} />

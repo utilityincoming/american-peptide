@@ -1,4 +1,4 @@
-import { COMPARE, DESIGN_LAB, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
+import { DESIGN_LAB } from '@/lib/page-meta'
 import Link from 'next/link'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { BrandMark } from './BrandMark'
@@ -13,15 +13,8 @@ const LINKS = [
   // The sourcing link is web-only: the Play/TWA build ships no affiliate layer.
   ...(IS_APP_BUILD ? [] : [{ href: '/us-peptides', label: 'Buy Peptides' }]),
   { href: '/catalog', label: 'Catalog' },
-  { href: '/compounds', label: 'Compound Search' },
-  { href: '/tools', label: 'Tools' },
-  COMPARE,
   { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
-  { href: '/tools/coa-decoder', label: 'COA Decoder' },
-  { href: '/tools/lab', label: 'Lab Tools' },
   DESIGN_LAB,
-  PEPTIDE_FORGE,
-  RESEARCH_WORKSPACE,
   { href: '/developers', label: 'Developers / API' },
 ]
 
