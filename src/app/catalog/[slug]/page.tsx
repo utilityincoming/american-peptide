@@ -56,9 +56,8 @@ import PeptideStory from '@/components/PeptideStory'
 import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
-import SequenceGlyph from '@/components/SequenceGlyph'
-import MolecularDepiction from '@/components/MolecularDepiction'
-import { catalogCodes } from '@/lib/peptide-properties'
+import SequenceVisualizer from '@/components/SequenceVisualizer'
+import StructureCard from '@/components/StructureCard'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
   vendorHref,
@@ -126,10 +125,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const verification = getPubchemVerification(peptide.slug)
   const mwClaim = molecularWeightClaim(verification)
   const mfClaim = molecularFormulaClaim(verification)
-  const hasIdentifiers = Boolean(
-    peptide.molecularWeight || peptide.molecularFormula || peptide.cas ||
-    peptide.pubchemCid || peptide.uniprotId,
-  )
 
   const url = `${SITE}/catalog/${peptide.slug}`
   const nctIds = latest.trials.map((t) => t.nctId).filter(Boolean).slice(0, 3)
@@ -331,162 +326,110 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
-            {(peptide.sequence || hasIdentifiers || verification) && (
-              <section aria-labelledby="monograph-identity" className="bench-panel p-4 sm:p-6">
-                <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">
-                  Identity
-                </h2>
-                {peptide.sequence && (
-                  <figure className="mb-4">
-                    <figcaption className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="text-sm font-medium">Primary structure</span>
-                      <span className="font-scientific text-xs text-ink-muted">
-                        {catalogCodes(peptide.sequence).length} residues
-                      </span>
-                    </figcaption>
-                    <SequenceGlyph sequence={peptide.sequence} />
-                    <code className="mt-2 block break-all font-scientific text-sm text-ink">
-                      {peptide.sequence}
-                    </code>
-                  </figure>
-                )}
-                <div className="mb-4">
-                  <MolecularDepiction
-                    cid={verification?.cid ?? peptide.pubchemCid}
-                    formula={peptide.molecularFormula}
-                    name={peptide.name}
-                  />
-                </div>
-                {hasIdentifiers && (
-                  <dl className="grid gap-x-6 gap-y-4 border-t border-hairline pt-4 text-sm sm:grid-cols-2">
-                    {peptide.molecularWeight && (
-                      <Row
-                        label="Molecular weight"
-                        value={
-                          <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="font-scientific">{`${peptide.molecularWeight.toLocaleString()} Da`}</span>
-                            {mwClaim && <TierBadge claim={mwClaim} showDate />}
-                          </span>
-                        }
-                      />
-                    )}
-                    {peptide.molecularFormula && (
-                      <Row
-                        label="Molecular formula"
-                        value={
-                          <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="break-all font-scientific text-sm text-ink">
-                              {peptide.molecularFormula}
-                            </span>
-                            {mfClaim && <TierBadge claim={mfClaim} showDate />}
-                          </span>
-                        }
-                      />
-                    )}
-                    {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}
-                    {peptide.pubchemCid && (
-                      <Row
-                        label="PubChem CID"
-                        value={
-                          <a
-                            href={`https://pubchem.ncbi.nlm.nih.gov/compound/${peptide.pubchemCid}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="scientific-badge text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                          >
-                            {peptide.pubchemCid}
-                            <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-                          </a>
-                        }
-                      />
-                    )}
-                    {peptide.uniprotId && (
-                      <Row
-                        label="UniProt"
-                        value={
-                          <a
-                            href={`https://www.uniprot.org/uniprotkb/${peptide.uniprotId}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="scientific-badge text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                          >
-                            {peptide.uniprotId}
-                            <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-                          </a>
-                        }
-                      />
-                    )}
-                  </dl>
-                )}
-                {verification && (
-                  <div className="mt-5 border-t border-hairline pt-4">
-                    <div className="mb-2 flex items-center gap-2">
-                      <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={2} />
-                      <h3 className="text-sm font-semibold text-accent">Chemistry verified</h3>
-                    </div>
-                    <p className="text-sm leading-relaxed text-ink-muted">
-                      Cross-referenced against the PubChem reference record on{' '}
-                      <span className="text-ink/75">{verification.checkedAt}</span>
-                      {verification.molecularFormula ? (
-                        <>
-                          {' '}— formula{' '}
-                          <span className="font-mono text-ink/75">{verification.molecularFormula}</span>
-                        </>
-                      ) : null}
-                      .
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                      <a
-                        href={`https://pubchem.ncbi.nlm.nih.gov/compound/${verification.cid}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                      >
-                        Verify on PubChem · CID {verification.cid}
-                        <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-                      </a>
-                      <Link
-                        href="/methodology"
-                        className="inline-flex items-center gap-1 text-[13px] text-ink/50 transition-colors hover:text-accent"
-                      >
-                        How we verify
-                        <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-
-                {/* Stateless tool handoffs & zero-PII correction link */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4">
-                  {!preset && (
-                    <Link
-                      href={calcHandoffHref}
-                      className="group inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:underline"
-                    >
-                      <Syringe className="h-3.5 w-3.5 shrink-0" />
-                      Open in reconstitution calculator
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
+            <section aria-labelledby="monograph-identity" className="bench-panel p-4 sm:p-6">
+              <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
+              <div className="mb-4">
+                <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
+                <SequenceVisualizer sequence={peptide.sequence} structureHref="#monograph-structure" />
+              </div>
+              <StructureCard
+                id="monograph-structure"
+                cid={verification?.cid ?? peptide.pubchemCid}
+                formula={peptide.molecularFormula}
+                molecularWeight={peptide.molecularWeight}
+                name={peptide.name}
+                formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
+                weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
+              />
+              {(peptide.cas || peptide.uniprotId) && (
+                <dl className="mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
+                  {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}
+                  {peptide.uniprotId && (
+                    <Row
+                      label="UniProt"
+                      value={
+                        <a
+                          href={`https://www.uniprot.org/uniprotkb/${peptide.uniprotId}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="scientific-badge text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
+                          {peptide.uniprotId}
+                          <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+                        </a>
+                      }
+                    />
                   )}
+                </dl>
+              )}
+              {verification && (
+                <div className="mt-5 border-t border-hairline pt-4">
+                  <div className="mb-2 flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={2} />
+                    <h3 className="text-sm font-semibold text-accent">Chemistry verified</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    Cross-referenced against the PubChem reference record on{' '}
+                    <span className="text-ink/75">{verification.checkedAt}</span>
+                    {verification.molecularFormula ? (
+                      <>
+                        {' '}— formula{' '}
+                        <span className="font-mono text-ink/75">{verification.molecularFormula}</span>
+                      </>
+                    ) : null}
+                    .
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    <a
+                      href={`https://pubchem.ncbi.nlm.nih.gov/compound/${verification.cid}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      Verify on PubChem · CID {verification.cid}
+                      <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+                    </a>
+                    <Link
+                      href="/methodology"
+                      className="inline-flex items-center gap-1 text-[13px] text-ink/50 transition-colors hover:text-accent"
+                    >
+                      How we verify
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* Stateless tool handoffs & zero-PII correction link */}
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4">
+                {!preset && (
                   <Link
-                    href={agentHandoffHref}
+                    href={calcHandoffHref}
                     className="group inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:underline"
                   >
-                    <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                    Research {peptide.name} in Peptide Agent
+                    <Syringe className="h-3.5 w-3.5 shrink-0" />
+                    Open in reconstitution calculator
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                  <Link
-                    href={correctionHref}
-                    className="group inline-flex items-center gap-1.5 text-xs text-ink/55 transition-colors hover:text-accent"
-                  >
-                    <Flag className="h-3.5 w-3.5 shrink-0 text-ink/45 group-hover:text-accent" />
-                    Suggest correction / Flag citation
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </section>
-            )}
+                )}
+                <Link
+                  href={agentHandoffHref}
+                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:underline"
+                >
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  Research {peptide.name} in Peptide Agent
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href={correctionHref}
+                  className="group inline-flex items-center gap-1.5 text-xs text-ink/55 transition-colors hover:text-accent"
+                >
+                  <Flag className="h-3.5 w-3.5 shrink-0 text-ink/45 group-hover:text-accent" />
+                  Suggest correction / Flag citation
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </section>
 
             <Block title="Overview">
               <p className="text-sm leading-relaxed text-ink/65">
