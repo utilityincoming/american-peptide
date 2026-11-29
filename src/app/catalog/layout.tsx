@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
+import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
 export const metadata: Metadata = {
-  title: 'Peptide Catalog — 100+ Research Compounds',
+  title: {
+    default: 'Peptide Catalog — 100+ Research Compounds',
+    template: SUBPAGE_TITLE_TEMPLATE,
+  },
   description:
     'Browse 100+ research peptides — GLP-1 agonists, healing peptides, nootropics, longevity compounds, and more. Filter by category, indication, and FDA status. Free open reference.',
   alternates: { canonical: `${SITE}/catalog` },

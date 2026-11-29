@@ -53,7 +53,7 @@ export async function generateMetadata({
     }
   }
   const names = peptides.map((p) => p.name).join(' vs ')
-  const title = `Compare: ${names} — AmericanPeptide.com Catalog`
+  const title = `${names} — Catalog Comparison`
   const description = `Side-by-side comparison of ${names}: sequence, molecular weight, mechanism, synthesis difficulty, FDA status, and PubChem identifiers.`
   const url = `${SITE}${COMPARE.href}?ids=${peptides
     .map((p) => p.slug)

@@ -29,7 +29,7 @@ export async function generateMetadata({
   const term = getGlossaryTerm(slug)
   if (!term) return { title: 'Not Found' }
 
-  const title = `${term.term} — Peptide Glossary | AmericanPeptide.com`
+  const title = `${term.term} — Peptide Glossary`
   const url = `${SITE}/glossary/${term.slug}`
   return {
     title,

@@ -1,5 +1,7 @@
 /** SEO titles and descriptions. Descriptions stay near 140–160 characters. */
 
+export const SUBPAGE_TITLE_TEMPLATE = '%s | AmericanPeptide'
+
 export const HOME_META = {
   title: 'Cited US Peptide Research Reference | American Peptide',
   description:

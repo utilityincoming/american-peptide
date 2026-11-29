@@ -7,8 +7,10 @@ import { RECON_FAQS } from './faqs'
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/tools/reconstitution-calculator`
 
+const title = 'Peptide Reconstitution Calculator'
+
 export const metadata: Metadata = {
-  title: 'Reconstitution calculator — volume and dose',
+  title,
   description:
     'Research calculator for bacteriostatic water volume and concentration from vial size and target dose. Cited reference tool, not a store.',
   alternates: { canonical: url },
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
     'peptide mixing calculator',
   ],
   openGraph: {
-    title: 'Reconstitution calculator — volume and dose',
+    title,
     description:
       'Research calculator for bacteriostatic water volume and concentration from vial size and target dose. Cited reference tool, not a store.',
     url,
@@ -30,14 +32,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Reconstitution calculator — volume and dose',
+    title,
     description:
       'Research calculator for bacteriostatic water volume and concentration from vial size and target dose. Cited reference tool, not a store.',
   },
 }
 
 const jsonLd = webApplicationJsonLd({
-  name: 'Peptide Reconstitution Calculator',
+  name: title,
   description:
     'Calculate bacteriostatic water volume and concentration from vial size and target dose.',
   path: '/tools/reconstitution-calculator',
