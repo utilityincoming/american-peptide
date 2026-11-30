@@ -51,7 +51,7 @@ const AXES = [
     label: 'Pineal / telomere axis',
     color: '#F472B6',
     desc: 'Peptides derived from or studied in the context of the pineal gland and telomere maintenance — circadian regulation and cellular aging markers.',
-    peptides: ['Epitalon (telomerase activity, melatonin, circadian)'],
+    peptides: ['Epitalon (reported telomerase activity, circadian gene expression — preclinical)'],
   },
 ]
 
@@ -78,7 +78,7 @@ const COMPOUNDS = [
     slug: 'epitalon',
     name: 'Epitalon',
     axis: 'Pineal / telomere',
-    mechanism: 'Reported telomerase upregulation; melatonin / circadian modulation',
+    mechanism: 'Reported telomerase induction (cell culture); circadian gene expression (preclinical model)',
     evidence: 'Preclinical (concentrated)',
     color: '#F472B6',
     note: 'Tetrapeptide (Ala-Glu-Asp-Gly) designed from the pineal extract epithalamin. The 2003 telomerase report is from the originating group; a 2025 cell-culture study replicated telomere lengthening in vitro, including via ALT in cancer lines. Lifespan data remain single-tradition. No large human trials.',
