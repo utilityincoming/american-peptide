@@ -11,6 +11,7 @@ import FaqAccordion from '@/components/FaqAccordion'
 import { RECON_FAQS } from './faqs'
 import { mgToMcg, reconstitute } from '@/lib/reconstitution'
 import { RECON_PRESETS } from '@/lib/reconstitution-presets'
+import { SCOPE_NOTES } from '@/lib/evidence/types'
 import { getPeptideBySlug } from '@/lib/peptides'
 
 const VIAL_PRESETS = [2, 5, 10, 15]
@@ -243,6 +244,9 @@ export default function ReconstitutionCalculatorPage() {
             detail={hasDraw ? `${formatBenchValue(calc.volumePerInjectionMl, 6, 2)} mL` : undefined} highlight />
           <ResultCard label="Total doses per vial" value={hasDraw ? formatBenchValue(calc.dosesPerVial) : '—'} unit="whole doses" />
         </section>
+        <p className="-mt-3 mb-6 text-[10px] leading-relaxed text-ink/55">
+          {SCOPE_NOTES.reference} Laboratory research use only.
+        </p>
 
         <section className="bench-panel mb-6 p-4 sm:p-6">
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">

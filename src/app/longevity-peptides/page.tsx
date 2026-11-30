@@ -78,7 +78,7 @@ const COMPOUNDS = [
     slug: 'epitalon',
     name: 'Epitalon',
     axis: 'Pineal / telomere',
-    mechanism: 'Reported telomerase induction (cell culture); circadian gene expression (preclinical model)',
+    mechanism: 'Reported telomerase induction (cell culture); melatonin synthesis and circadian gene expression (preclinical models)',
     evidence: 'Preclinical (concentrated)',
     color: '#F472B6',
     note: 'Tetrapeptide (Ala-Glu-Asp-Gly) designed from the pineal extract epithalamin. The 2003 telomerase report is from the originating group; a 2025 cell-culture study replicated telomere lengthening in vitro, including via ALT in cancer lines. Lifespan data remain single-tradition. No large human trials.',
