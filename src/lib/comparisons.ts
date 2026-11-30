@@ -858,31 +858,31 @@ export const COMPARISONS: Comparison[] = [
     ],
     atAGlance: [
       { dim: 'Structure', a: 'Tetrapeptide (AEDG), pineal-derived', b: 'Mitochondrial-derived peptide (16 aa)' },
-      { dim: 'Primary mechanism', a: 'Telomerase upregulation → telomere length', b: 'Mitochondrial / AMPK metabolic regulation' },
+      { dim: 'Primary mechanism', a: 'Reported telomerase induction and telomere lengthening (cell culture)', b: 'Mitochondrial / AMPK metabolic regulation' },
       { dim: 'Longevity rationale', a: 'Replicative lifespan, circadian / pineal axis', b: 'Metabolic healthspan, exercise mimetic' },
       { dim: 'Originating research', a: 'Khavinson group (St. Petersburg)', b: 'Mitochondrial-derived-peptide field (USC / Cohen lab)' },
-      { dim: 'Evidence stage', a: 'Preclinical / early; limited Western RCTs', b: 'Preclinical (largely rodent / cell)' },
+      { dim: 'Evidence stage', a: 'Preclinical (cell culture, rodent); no large human trials', b: 'Preclinical (largely rodent / cell)' },
       { dim: 'Status', a: 'Research compound', b: 'Research compound' },
     ],
     proseSections: [
       {
         title: 'Two routes to the same banner',
         paragraphs: [
-          'Epitalon (AEDG), a pineal-derived tetrapeptide developed by Khavinson’s group, is studied for upregulating the telomerase catalytic subunit and lengthening telomeres. The 2003 fibroblast study (PMID 12937682) reported telomerase activity and about 33% longer mean telomeres; it did not show cells carried past the Hayflick limit. A 2025 cell-culture study from another laboratory (PMID 40908429) reported telomere lengthening via hTERT in normal lines and via ALT in breast-cancer lines. Its longevity rationale is telomere maintenance and the pineal / circadian axis.',
-          'MOTS-c is a mitochondrial-derived peptide studied for metabolic regulation — activating AMPK and acting as an exercise-mimetic signal that improves insulin sensitivity and metabolic flexibility in models. So the two address aging from opposite ends: Epitalon at the replicative / telomere level, MOTS-c at the mitochondrial / metabolic level.',
+          'Epitalon (AEDG), a pineal-derived tetrapeptide developed by Khavinson’s group, is studied for upregulating the telomerase catalytic subunit and lengthening telomeres. The 2003 fibroblast study (PMID 12937682) reported telomerase activity and about 33% longer mean telomeres; it did not show cells carried past the Hayflick limit. A 2025 cell-culture study from another laboratory (PMID 40908429) reported telomere lengthening via hTERT in normal lines and via ALT in breast-cancer lines. Its research rationale is telomere maintenance and the pineal / circadian axis; both rest on preclinical data.',
+          'MOTS-c is a mitochondrial-derived peptide studied for metabolic regulation — AMPK activation and an exercise-mimetic signal reported to shift insulin sensitivity and metabolic flexibility in animal models. So the two address aging from opposite ends: Epitalon at the replicative / telomere level, MOTS-c at the mitochondrial / metabolic level.',
         ],
       },
     ],
     verdict: {
       title: 'What the comparison comes down to',
       paragraphs: [
-        'These are not substitutes — they target different aging mechanisms. Epitalon’s draw is telomere maintenance (with the caveat that its evidence is concentrated in a single research tradition and lacks large Western RCTs); MOTS-c’s is mitochondrial / metabolic regulation (largely preclinical). Both are research compounds, neither is FDA-approved. This page is a research and educational reference.',
+        'These are not substitutes — they target different aging mechanisms. Epitalon is studied for telomere maintenance (preclinical; its evidence is concentrated in a single research tradition, and there are no large human trials); MOTS-c’s is mitochondrial / metabolic regulation (largely preclinical). Both are research compounds, neither is FDA-approved. This page is a research and educational reference.',
       ],
     },
     faqs: [
       { q: 'What is the difference between Epitalon and MOTS-c?', a: 'Epitalon (AEDG) is a pineal-derived tetrapeptide studied for telomerase upregulation and telomere length. MOTS-c is a mitochondrial-derived peptide studied for metabolic regulation via AMPK as an exercise-mimetic signal. They target different aging mechanisms.' },
-      { q: 'How strong is the evidence for each?', a: 'Epitalon’s research is concentrated in the Khavinson tradition with limited independent Western RCTs; MOTS-c data is largely preclinical (rodent and cell). Both should be read as early-stage.' },
-      { q: 'Can they be studied together?', a: 'Because they act on different mechanisms — telomere maintenance versus mitochondrial metabolism — they are studied as complementary longevity approaches rather than alternatives.' },
+      { q: 'How strong is the evidence for each?', a: 'Epitalon’s research is preclinical (cell culture and rodent) and concentrated in the Khavinson tradition, with one independent in-vitro replication (PMID 40908429) and no large human trials; MOTS-c data is largely preclinical (rodent and cell). Both should be read as early-stage.' },
+      { q: 'Can they be studied together?', a: 'Because they act on different mechanisms — telomere maintenance versus mitochondrial metabolism — they are distinct research questions. No study has tested them together, and nothing here is guidance for combined use. Research use only.' },
       { q: 'Are they FDA-approved?', a: 'No. Both are research compounds and not FDA-approved. This page is a research and educational reference, not medical advice.' },
     ],
     relatedAreas: ['longevity-aging', 'mitochondrial'],
