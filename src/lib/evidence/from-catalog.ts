@@ -111,7 +111,7 @@ export function identityClaims(peptide: Pick<Peptide, 'slug'>): Claim[] {
 const EXPLICIT_PRECLINICAL_RE =
   /\b(no\s+controlled\s+human|no\s+completed\s+human|evidence\s+base\s+is\s+preclinical|essentially\s+all\s+of\s+the\s+evidence\s+is\s+preclinical|preclinical\s+only|almost\s+entirely\s+preclinical|overwhelmingly\s+preclinical|remain[s]?\s+preclinical\s*\/\s*cosmetic)\b/i
 
-const HUMAN_CLINICAL_SIGNAL_RE =
+export const HUMAN_CLINICAL_SIGNAL_RE =
   /\b(Phase\s*[1234I]{1,3}\b|split-face\s+RCT|randomized\s+controlled\s+trial|REDEFINE|SURMOUNT|TRIUMPH|STEP[-\s]\d|COURAGE|EMBRAZE|NCT\d{8}|approved\s+in\s+(Russia|Japan|China|Europe|many\s+countries|several\s+countries)|used\s+clinically\s+in\s+Russia|early\s+human\s+study|human\s+studies|human\s+PK|historical[ly]?\s+(the\s+first\s+.*)?approved|approved\s+uses\s+\(historical\)|reached\s+late-stage\s+trials|clinical-trial\s+contexts|sarcoidosis-associated\s+small-fiber\s+neuropathy|hypothalamic\s+amenorrhea)\b/i
 
 /**
