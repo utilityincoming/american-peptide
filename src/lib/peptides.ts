@@ -1198,21 +1198,21 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'BPC-157',
     aliases: ['Body Protective Compound 157', 'PL 14736'],
     categories: ['healing-repair'],
-    shortDescription: 'Synthetic gastric pentadecapeptide investigated for tendon, ligament, and GI repair.',
+    shortDescription: 'Synthetic gastric pentadecapeptide investigated in cell and rodent models of tendon, ligament, and GI injury. Research use only.',
     description:
       'BPC-157 is a 15-amino-acid sequence derived from a protective protein found in human gastric juice. Preclinical work suggests pro-angiogenic and cytoprotective activity across tendon, ligament, muscle, and GI tissue.',
-    mechanism: 'Activates the VEGFR2–Akt–eNOS pathway (with upstream Src / Caveolin-1 signaling), driving nitric-oxide–dependent angiogenesis; also modulates growth-factor signaling and the gut–brain axis.',
+    mechanism: 'Reported in endothelial-cell and rodent studies to activate and up-regulate VEGFR2 with downstream Akt–eNOS signaling (PMID 27847966), and to drive tendon-fibroblast migration via FAK–paxillin (PMID 21030672). Proposed, not established in humans.',
     researchAreas: ['Tendinopathy', 'Wound healing', 'IBD models'],
     background: [
       'BPC-157 (Body Protective Compound-157) is a synthetic 15-amino-acid sequence derived from a protective protein identified in human gastric juice. It is studied as a cytoprotective and pro-angiogenic agent, with most of the interest centered on connective-tissue and gastrointestinal repair.',
       'Essentially all of the evidence is preclinical — cell cultures and rodent models — and BPC-157 is not approved by the FDA for any use. It is widely discussed in the tissue-repair literature but lacks the controlled human trials that characterize approved peptides, so model choice and endpoint definition are central caveats.',
     ],
     keyResearch: [
-      'Angiogenesis mechanism — repair effects are attributed largely to activation of the VEGFR2–Akt–eNOS pathway (with upstream Src / Caveolin-1 signaling), increasing nitric-oxide–dependent new-vessel formation in hypovascular tissue such as tendon.',
-      'Nitric-oxide modulation — the Sikiric research group first linked the gastric-protective effect to NO generation; subsequent L-NAME / L-arginine co-treatment studies support NO involvement across multiple tissue-injury models.',
-      'Tendon, ligament & GI repair — the most-replicated preclinical domains, spanning musculoskeletal injury and ulcer / inflammatory-bowel models.',
-      'Compared to TB-500 — both are studied as healing peptides but differ mechanistically: BPC-157 is perfusion-led (angiogenesis / NO) while TB-500 is migration-led (actin regulation), which is why the two are often examined together.',
-      'Evidence quality — extensive rodent data (much of it from a single research group) but no controlled human trials; not FDA-approved.',
+      'Angiogenesis mechanism — BPC-157 activated and up-regulated VEGFR2 with downstream Akt–eNOS signaling in endothelial cells, and increased vessel formation in a rat hind-limb ischemia model (Hsieh et al., J Mol Med 2017, PMID 27847966). Preclinical.',
+      'Nitric-oxide and growth-factor framing — the originating Zagreb (Sikiric) group reviews its NO and angiogenic growth-factor work across GI, tendon, ligament, muscle and bone models (Seiwerth et al., Curr Pharm Des 2018, PMID 29998800). Preclinical, and largely from one group.',
+      'Tendon models — faster healing of transected rat Achilles tendon (Staresinic et al., J Orthop Res 2003, PMID 14554208); tendon-fibroblast outgrowth, survival under oxidative stress, and migration via FAK–paxillin, from an independent Taiwanese group (Chang et al., J Appl Physiol 2011, PMID 21030672). Preclinical.',
+      'Mechanistic contrast with TB-500 — BPC-157 work centers on angiogenesis and NO signaling, TB-500 work on actin regulation. They are separate research questions, and nothing here is guidance on combining them.',
+      'Human data — a 2026 systematic review found three uncontrolled human reports (n=30 total: retrospective knee injections, retrospective intravesical use, a two-person intravenous safety pilot), judged poor quality with very-low certainty of evidence (Poolton et al., Acta Orthop Belg 2026, PMID 42885452). There are no controlled human trials, and BPC-157 is not FDA-approved.',
     ],
     faqs: [
       {
@@ -1229,7 +1229,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'What is the proposed mechanism?',
-        a: 'Studies point to upregulation of the VEGFR2 receptor and modulation of nitric-oxide and growth-factor pathways, though the mechanism is not fully established.',
+        a: 'Cell and rodent studies point to VEGFR2 activation and up-regulation (PMID 27847966) and to nitric-oxide and growth-factor pathways, though the mechanism is not established, and none of it has been shown in humans.',
       },
     ],
     molecularWeight: 1419.5,
@@ -1261,7 +1261,7 @@ const SEED_PEPTIDES: Peptide[] = [
       'Actin regulation — corresponds to the actin-binding motif of thymosin β4; promotes G-actin sequestration and the polymerization / depolymerization cycle that mobilizes cells to injury sites.',
       'Angiogenesis & re-epithelialization — thymosin β4 research reports accelerated wound closure in rodent full-thickness models, with increased collagen deposition and new-vessel growth.',
       'Cardiac & dermal repair — investigated in myocardial-injury and dermal wound models, and explored in hair-follicle biology.',
-      'Compared to BPC-157 — complementary mechanism: TB-500 is migration-led (actin / cell mobilization) while BPC-157 is perfusion-led (angiogenesis / NO).',
+      'Mechanistic contrast with BPC-157 — TB-500 work centers on actin regulation, BPC-157 work on angiogenesis and NO signaling. They are separate research questions, not guidance on combining them.',
       'Evidence quality — much of the data derives from thymosin β4 rather than the TB-500 fragment specifically; preclinical, not FDA-approved, and prohibited by WADA.',
     ],
     faqs: [
@@ -3137,20 +3137,21 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Thymalin',
     aliases: ['Thymulin (distinct)', 'Thymus polypeptide fraction'],
     categories: ['immune', 'bioregulator'],
-    shortDescription: 'Thymus-derived polypeptide complex — the founding tissue bioregulator (Cytomax) studied for immune restoration.',
+    shortDescription: 'Thymus-derived polypeptide complex — the founding tissue bioregulator (Cytomax), studied in the Russian literature for immune and aging endpoints. Research use only.',
     description:
-      'Thymalin is a polypeptide fraction extracted from calf thymus, developed by the St. Petersburg school of bioregulation as one of the original "Cytomax" tissue bioregulators. Russian clinical work studied it for restoring T-cell function in aging and immunodeficiency.',
-    mechanism: 'Reported normalization of T-lymphocyte populations and cytokine balance; tissue-specific immune regulation.',
+      'Thymalin is a polypeptide fraction extracted from calf thymus, developed by the St. Petersburg school of bioregulation as one of the original "Cytomax" tissue bioregulators. Russian clinical work from the originating group reports changes in immune indices in older people; that literature has not been independently replicated.',
+    mechanism: 'Proposed tissue-specific immune regulation; the originating group reports shifts in immune indices, and a 2023 cell study links its KE and EW dipeptide components to immune-related gene expression (PMID 37686182). Mechanism not established.',
     researchAreas: ['Immune modulation', 'Aging biology', 'Peptide bioregulators'],
     background: [
       'Thymalin is a peptide complex isolated from the thymus, introduced in the 1970s–80s as the prototype of the Cytomax class — animal-tissue peptide extracts intended to act as "bioregulators" of the organ they were drawn from. It is the historical anchor of the short-peptide bioregulator program later associated with Vladimir Khavinson.',
       'Unlike the defined short peptides that followed (Epitalon, Vesugen, Pinealon), Thymalin is a heterogeneous polypeptide fraction rather than a single synthetic sequence. Reported research framed it as restoring age- or stress-depleted thymic function. The evidence base is concentrated in Russian-language clinical literature with limited independent Western replication, and it is not FDA-approved.',
     ],
     keyResearch: [
-      'Immune restoration — Russian clinical studies reported normalization of T-lymphocyte subsets and immune indices in elderly and immunocompromised cohorts.',
-      'Aging / healthspan — long-term observational work from the originating group reported reduced morbidity and mortality endpoints when combined with the pineal preparation epithalamin; these reports are not independently replicated.',
+      'Immune indices — in a 266-person cohort of older people followed for 6–8 years, the originating group reported improved immune, cardiovascular and endocrine indices against a control group (Khavinson & Morozov, Neuro Endocrinol Lett 2003, PMID 14523363). The abstract does not describe randomization or blinding.',
+      'Mortality endpoints — the same cohort reported 2.0–2.1-fold lower mortality with Thymalin and 2.5-fold lower with Thymalin plus the pineal extract epithalamin, versus control (PMID 14523363; Russian-language version PMID 12577695). These are the originating group’s own figures and have not been independently replicated.',
       'Class context — Thymalin (a tissue extract) is the conceptual parent of the later synthetic Cytogen short peptides such as Vilon (Lys-Glu), a defined dipeptide studied for the same thymic axis.',
-      'Evidence quality — predominantly single-tradition, older, and often open-label; treat findings as preliminary.',
+      'Component dipeptides — the KE and EW dipeptides in the Thymalin preparation were studied for effects on immune-related gene expression and protein synthesis in cell models (Linkova et al., Int J Mol Sci 2023, PMID 37686182). Preclinical.',
+      'Evidence quality — predominantly single-tradition, older, and not described as blinded or randomized; treat findings as preliminary.',
     ],
     faqs: [
       {
@@ -3222,19 +3223,18 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Vilon',
     aliases: ['Lys-Glu', 'KE dipeptide'],
     categories: ['immune', 'bioregulator', 'longevity'],
-    shortDescription: 'Synthetic Lys-Glu dipeptide — the defined short-peptide successor to Thymalin, studied for immune and aging endpoints.',
+    shortDescription: 'Synthetic Lys-Glu dipeptide — the defined short-peptide successor to Thymalin, studied in cell and mouse models for chromatin and lifespan endpoints. Research use only.',
     description:
       'Vilon is a synthetic dipeptide (Lys-Glu) developed as a defined-sequence "Cytogen" successor to the thymic extract Thymalin. Russian research studied it as a tissue bioregulator of immune function and an aging-axis peptide.',
     mechanism: 'Proposed direct gene-regulatory binding (short peptide–DNA interaction) modulating immune-related gene expression.',
     researchAreas: ['Immune modulation', 'Aging biology', 'Peptide bioregulators'],
     background: [
       'Vilon is one of the simplest members of the Khavinson short-peptide bioregulator class — a two–amino-acid sequence (Lys-Glu) intended to reproduce, in a defined synthetic form, the immune-regulating activity attributed to the thymic extract Thymalin.',
-      'The class hypothesis is that such short peptides penetrate the cell and bind specific promoter regions of DNA, modulating transcription in a tissue-selective way. Reported studies examined effects on immune indices, chromatin activation, and lifespan in model organisms. As with the rest of the class, the literature is concentrated in one research tradition and lacks large independent trials; it is not FDA-approved.',
+      'The class hypothesis is that such short peptides penetrate the cell and bind specific promoter regions of DNA, modulating transcription in a tissue-selective way. Reported studies examined chromatin activation in cultured cells and lifespan in mice. As with the rest of the class, the literature is concentrated in one research tradition and lacks large independent trials; it is not FDA-approved.',
     ],
     keyResearch: [
-      'Gene-regulatory hypothesis — the originating group reported that Lys-Glu can interact with DNA and de-condense heterochromatin, proposed as the basis for transcriptional activation of age-silenced genes.',
-      'Immune indices — studied for normalization of immune and interferon parameters in aged animal models.',
-      'Lifespan models — reported increases in mean lifespan in rodents in originating-group studies; not independently replicated.',
+      'Chromatin — in cultured lymphocytes from people aged 75–88, Vilon decondensed facultative heterochromatin and nucleolus-organizer regions but, unlike Epitalon, not pericentromeric structural heterochromatin (Lezhava et al., Georgian Med News 2006, PMID 16705247). In vitro; proposed as the basis of the gene-regulatory hypothesis.',
+      'Mouse lifespan — in female CBA mice given Vilon from six months of age, the originating group reported longer lifespan and fewer spontaneous tumors, with no effect on estrous function or free-radical markers (Khavinson et al., Bull Exp Biol Med 2000, PMID 11140587; see also PMID 10944717). Not independently replicated.',
       'Evidence quality — single-tradition, mostly preclinical; findings are preliminary.',
     ],
     faqs: [
@@ -3259,17 +3259,18 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Vesugen',
     aliases: ['Lys-Glu-Asp', 'KED tripeptide'],
     categories: ['bioregulator', 'longevity'],
-    shortDescription: 'Synthetic Lys-Glu-Asp tripeptide studied as a vascular-axis bioregulator.',
+    shortDescription: 'Synthetic Lys-Glu-Asp tripeptide studied in cell models as a vascular-axis bioregulator. Research use only.',
     description:
       'Vesugen is a synthetic tripeptide (Lys-Glu-Asp) in the Khavinson short-peptide bioregulator series, studied for tissue-specific effects on the vascular wall and endothelium.',
     mechanism: 'Proposed gene-regulatory modulation of vascular/endothelial gene expression.',
     researchAreas: ['Vascular biology', 'Aging biology', 'Peptide bioregulators'],
     background: [
       'Vesugen (Lys-Glu-Asp) is the vascular-targeted member of the defined short-peptide bioregulator family. Each peptide in the series is associated with a specific tissue; Vesugen is framed around the blood-vessel wall and endothelial function.',
-      'Reported research examined endothelial markers and vascular-tone regulation in cell and animal models, consistent with the class hypothesis of tissue-selective transcriptional modulation. Evidence is concentrated in the originating research tradition, independent replication is limited, and it is not FDA-approved.',
+      'Reported research examined endothelial proliferation markers in cell culture and docking models, consistent with the class hypothesis of tissue-selective transcriptional modulation. Evidence is concentrated in the originating research tradition, independent replication is limited, and it is not FDA-approved.',
     ],
     keyResearch: [
-      'Vascular focus — studied for effects on endothelial cell function and markers of vascular regulation in preclinical models.',
+      'Endothelial proliferation — Vesugen raised the age-reduced proliferation marker Ki-67 in vascular endothelial and tissue-specific cell cultures from young and old animals, and docked to the MKI67 gene promoter in silico (Khavinson et al., Adv Gerontol 2014, PMID 25051766). Preclinical.',
+      'Atherosclerosis models — the same group reviews proposed molecular mechanisms of KED in atherosclerosis and restenosis models (Kozlov et al., Adv Gerontol 2016, PMID 28539025; Khavinson et al., Bull Exp Biol Med 2014, PMID 25408528). Preclinical.',
       'Class mechanism — proposed short peptide–DNA interaction driving tissue-selective gene expression, the shared hypothesis across the Vesugen/Pinealon/Cardiogen series.',
       'Evidence quality — single-tradition and largely preclinical; treat as preliminary.',
     ],
@@ -3295,7 +3296,7 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Pinealon',
     aliases: ['Glu-Asp-Arg', 'EDR tripeptide'],
     categories: ['cognitive', 'bioregulator'],
-    shortDescription: 'Synthetic Glu-Asp-Arg tripeptide studied as a brain/CNS bioregulator.',
+    shortDescription: 'Synthetic Glu-Asp-Arg tripeptide studied in cell and rodent models as a brain/CNS bioregulator. Research use only.',
     description:
       'Pinealon is a synthetic tripeptide (Glu-Asp-Arg) in the Khavinson short-peptide bioregulator series, studied for neuroprotective and CNS-directed effects.',
     mechanism: 'Proposed gene-regulatory modulation of neuronal gene expression; reported antioxidant / anti-apoptotic effects in neural models.',
@@ -3305,9 +3306,9 @@ const SEED_PEPTIDES: Peptide[] = [
       'Reported research examined protection of neurons against hypoxic and oxidative stress and effects on cognition in animal models. As with the rest of the class, the data originate largely from one research tradition, independent replication is limited, and it is not FDA-approved.',
     ],
     keyResearch: [
-      'Neuroprotection — studied for reduced neuronal apoptosis and oxidative damage under hypoxic/oxidative stress in cell and animal models.',
-      'Cognition — examined for effects on learning and behavioral endpoints in rodent models.',
-      'Class mechanism — proposed short peptide–DNA interaction modulating neuronal gene expression, shared with the wider bioregulator series.',
+      'Oxidative stress — in cell culture, Pinealon lowered free-radical levels and raised cell viability (Khavinson et al., Rejuvenation Res 2011, PMID 21978084). In rats, it was reported to protect offspring from prenatal hyperhomocysteinemia (Arutjunyan et al., Int J Clin Exp Med 2012, PMID 22567179).',
+      'Behavior in aged rats — behavioral and neurochemical endpoints were studied in 18-month-old rats under hypoxia and hypothermia (Mendzheritsky et al., Adv Gerontol 2015, PMID 28509493). No human cognition data are cited.',
+      'Class mechanism — proposed short peptide–DNA interaction modulating neuronal gene expression, examined for EDR in a gene-expression study framed around Alzheimer’s disease models (Khavinson et al., Molecules 2020, PMID 33396470). Proposed, not established.',
       'Evidence quality — single-tradition and largely preclinical; preliminary.',
     ],
     faqs: [
@@ -3317,7 +3318,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'What is it studied for?',
-        a: 'Neuroprotection under oxidative or hypoxic stress and cognition endpoints, mostly in preclinical models.',
+        a: 'Oxidative-stress and hypoxia endpoints in cell and rodent models, and behavior in aged rats. There are no cited human data.',
       },
       {
         q: 'How strong is the evidence?',
@@ -4112,21 +4113,21 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'DSIP',
     aliases: ['Delta Sleep-Inducing Peptide'],
     categories: ['cognitive'],
-    shortDescription: 'Endogenous nonapeptide first isolated for its sleep-promoting properties.',
+    shortDescription: 'Nonapeptide first isolated in 1977 in a search for a sleep factor; its link to sleep remains weakly documented. Research use only.',
     description:
-      'DSIP is a nine-amino-acid neuropeptide first isolated from rabbit cerebral venous blood. Reported effects span sleep architecture, stress response, and circadian rhythm modulation.',
+      'DSIP is a nine-amino-acid neuropeptide first isolated from rabbit cerebral venous blood. It was proposed as a sleep-promoting factor, but no gene, precursor protein or receptor has been identified, and the sleep hypothesis remains weak (PMID 16539679).',
     mechanism: 'Mechanism remains incompletely characterized; likely multimodal CNS modulation.',
     researchAreas: ['Sleep biology', 'Stress physiology'],
     background: [
-      'DSIP (Delta Sleep-Inducing Peptide) is a naturally occurring nine-amino-acid neuropeptide, first isolated in the 1970s from the blood of rabbits during induced sleep. Its name reflects the early observation that it promoted slow-wave (delta) sleep.',
-      'Decades of research have linked DSIP to sleep architecture, stress-response regulation, and circadian rhythm, but its precise mechanism and receptor remain incompletely characterized. It is a research compound and is not FDA-approved.',
+      'DSIP (Delta Sleep-Inducing Peptide) is a nine-amino-acid peptide characterized in 1977 by the Schoenenberger–Monnier group in Basel from the cerebral venous blood of rabbits in induced sleep (Schoenenberger et al., PNAS 1977, PMID 265572). Its name reflects the early observation that it promoted slow-wave (delta) EEG activity.',
+      'A 2006 review concludes that the DSIP–sleep link was never further characterized, partly because no DSIP gene, protein or receptor was isolated, and that in its authors’ rodent and rabbit work some synthetic analogues, not DSIP itself, promoted slow-wave sleep (Kovalzon & Strekalova, J Neurochem 2006, PMID 16539679). Human data are small and old: a 1987 double-blind, placebo-controlled study in 14 adults with chronic insomnia reported better sleep over seven nights (Schneider-Helmert, Eur Neurol 1987, PMID 3622582), and it has not been replicated at scale. In July 2026 the FDA Pharmacy Compounding Advisory Committee voted 7–6 against adding DSIP (as emideltide) to the 503A bulks list. It is a research compound and is not FDA-approved.',
     ],
     keyResearch: [
-      'Sleep architecture — studied for effects on slow-wave (delta) sleep.',
-      'Stress physiology — examined for interactions with the stress axis.',
-      'Circadian rhythm — investigated as a modulator of biological timing.',
-      'Uncharacterized mechanism — receptor and pathway not fully established.',
-      'Not FDA-approved — research compound.',
+      'Isolation — characterized in 1977 from rabbit cerebral venous blood as a candidate delta-sleep factor (PMID 265572).',
+      'Sleep — one small double-blind, placebo-controlled study in 14 adults with chronic insomnia (PMID 3622582); not replicated at scale.',
+      'Weak sleep-factor hypothesis — no gene, precursor or receptor identified, and some analogues, not DSIP itself, promoted slow-wave sleep in animal work (PMID 16539679).',
+      'Other reported effects — a 1986 review covers non-sleep effects and a possible, unestablished adrenergic mechanism (Graf & Kastin, Peptides 1986, PMID 3550726).',
+      'Regulatory — PCAC voted 7–6 against 503A inclusion in July 2026. Not FDA-approved; research compound.',
     ],
     faqs: [
       {
@@ -4135,11 +4136,11 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'How does DSIP work?',
-        a: 'Its mechanism is not fully characterized; it is thought to act through multiple central nervous system pathways rather than a single identified receptor.',
+        a: 'Its mechanism is not established. No receptor has been identified, and a 2006 review describes the sleep-factor hypothesis as poorly documented (PMID 16539679).',
       },
       {
         q: 'What is it studied for?',
-        a: 'Sleep architecture, stress physiology, and circadian rhythm modulation.',
+        a: 'Mainly slow-wave sleep, in animal work and one small 1987 human study (PMID 3622582). The evidence is old and limited.',
       },
       {
         q: 'Is it approved?',
