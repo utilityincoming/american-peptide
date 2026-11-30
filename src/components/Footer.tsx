@@ -52,19 +52,21 @@ export default function Footer() {
           ))}
         </nav>
 
-        <div className="border border-research-notice-border bg-research-notice px-5 py-4">
-          <p className="text-sm leading-relaxed text-research-notice-ink">
-            <span className="font-semibold">Research Disclaimer: </span>
-            AmericanPeptide.com is an AI-assisted computational research platform, not a
-            medical device or clinical decision-support system. All AI-generated outputs —
-            including peptide sequences, binding predictions, and literature syntheses —
-            are computational hypotheses requiring independent experimental validation.
-            This platform does not provide medical advice, diagnosis, or treatment
-            recommendations. Researchers must apply rigorous scientific judgment and comply
-            with applicable institutional and regulatory guidelines before acting on any
-            output.
-          </p>
-        </div>
+        <section aria-labelledby="footer-resource-heading" className="rounded-xl border border-hairline bg-panel px-4 py-4 sm:px-5">
+          <h2 id="footer-resource-heading" className="mb-2 text-sm font-semibold text-accent">
+            Using this resource
+          </h2>
+          <div className="max-w-[72ch] space-y-2 text-sm leading-relaxed text-ink-muted">
+            <p>
+              Explore peptide science through cited references, research tools, and AI-assisted
+              summaries. Check summaries against the original sources and validate computational
+              predictions independently before relying on them in your research.
+            </p>
+            <p>
+              AmericanPeptide is for research and education only and does not provide medical advice.
+            </p>
+          </div>
+        </section>
 
         <div className="flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
           <nav aria-label="About AmericanPeptide" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-muted">
