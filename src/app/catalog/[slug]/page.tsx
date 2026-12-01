@@ -59,7 +59,7 @@ import TrustSignalMatrix from '@/components/TrustSignalMatrix'
 import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
-import SequenceRibbon from '@/components/SequenceRibbon'
+import SequenceStrip from '@/components/SequenceStrip'
 import StructurePreview from '@/components/StructurePreview'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
@@ -340,9 +340,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
               <div className="mb-4">
                 <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
-                <SequenceRibbon sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+                <SequenceStrip sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
               </div>
-              <StructurePreview
+              <StructurePreview inlineOnly
                 peptide={peptide}
                 id="monograph-structure"
                 cid={verification?.cid ?? peptide.pubchemCid}

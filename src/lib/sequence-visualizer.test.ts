@@ -5,10 +5,10 @@ import { chargeAtPH } from './peptide-properties'
 describe('sequence inspection', () => {
   it.each([
     ['AVILMFYW', 'hydrophobic'],
-    ['STNQ', 'polar'],
+    ['STNQC', 'polar'],
     ['KRH', 'basic'],
     ['DE', 'acidic'],
-    ['CGP', 'special'],
+    ['GP', 'special'],
     ['XBZ?', 'unknown'],
   ])('classifies %s as %s', (codes, expected) => {
     expect(Array.from(codes, classifyResidue)).toEqual(Array(codes.length).fill(expected))

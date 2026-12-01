@@ -13,6 +13,7 @@ interface Props {
   formula?: string | null
   molecularWeight?: number | string | null
   peptide?: Specimen
+  inlineOnly?: boolean
   compact?: boolean
   name: string
   id?: string
@@ -20,7 +21,7 @@ interface Props {
   weightEvidence?: ReactNode
 }
 
-export default function StructurePreview({ peptide, compact, cid, formula, molecularWeight, name, id, formulaEvidence, weightEvidence }: Props) {
+export default function StructurePreview({ peptide, compact, inlineOnly, cid, formula, molecularWeight, name, id, formulaEvidence, weightEvidence }: Props) {
   const [failedCid, setFailedCid] = useState<typeof cid>()
   const [zoomOpen, setZoomOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -29,7 +30,7 @@ export default function StructurePreview({ peptide, compact, cid, formula, molec
   const heading = useId()
   const validCid = cid != null && /^[1-9]\d*$/.test(String(cid)) ? cid : null
   const complex = peptide?.components?.length || peptide?.syntheticFeatures?.some(f => /acylation|linker|recombinant|antibody|tissue extract|glycosylated|copper/i.test(f)) || /multi.chain|two.chain|conjugat|chain [AB]:/i.test(peptide?.sequence ?? '')
-  const hasImage = !complex && validCid !== null && failedCid !== validCid
+  const hasImage = !inlineOnly && !complex && validCid !== null && failedCid !== validCid
   const src = `${PUBCHEM}/rest/pug/compound/cid/${validCid}/PNG?image_size=600x600`
   const mass = typeof molecularWeight === 'number'
     ? molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 6 })
@@ -83,7 +84,7 @@ export default function StructurePreview({ peptide, compact, cid, formula, molec
         )}
       </div>
       <figcaption className="border-t border-hairline px-3 py-3">
-        <p className="mb-2 text-xs font-medium text-ink-muted">{hasImage ? 'PubChem 2D structure' : '2D structure unavailable'}</p>
+        <p className="mb-2 text-xs font-medium text-ink-muted">{hasImage ? 'PubChem 2D structure' : inlineOnly ? 'Catalog structure summary' : '2D structure unavailable'}</p>
         <dl className="grid gap-2 text-xs sm:grid-cols-2">
           <div className="min-w-0">
             <dt className="text-ink-muted">Molecular formula</dt>

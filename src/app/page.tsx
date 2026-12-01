@@ -16,7 +16,7 @@ import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
 import FaqAccordion from '@/components/FaqAccordion'
 import DynamicFaqs from '@/components/DynamicFaqs'
 import HeroSequence from '@/components/HeroSequence'
-import ResearchModulePreview from '@/components/ResearchModulePreview'
+import ModulePreviewSvg from '@/components/ModulePreviewSvg'
 
 export const metadata: Metadata = {
   title: { absolute: HOME_META.title },
@@ -210,7 +210,7 @@ export default function HomePage() {
                   <h3 className="text-base font-semibold">{name}</h3>
                   <ArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0 text-accent" />
                 </div>
-                <ResearchModulePreview href={href} />
+                <ModulePreviewSvg href={href} />
                 <p className="text-sm leading-relaxed text-ink-muted">{description}</p>
               </Link>
             ))}

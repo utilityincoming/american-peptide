@@ -42,6 +42,7 @@ export type SyntheticFeature =
   | 'Glycosylated'
   | 'Recombinant protein'
   | 'Monoclonal antibody'
+  | 'Antibody–peptide conjugate'
   | 'Tissue extract'
   | 'Small molecule'
 
@@ -863,6 +864,7 @@ const SEED_PEPTIDES: Peptide[] = [
   },
   {
     slug: 'maritide',
+    syntheticFeatures: ['Monoclonal antibody', 'Antibody–peptide conjugate'],
     name: 'MariTide',
     aliases: ['Maridebart cafraglutide', 'AMG 133'],
     categories: ['metabolic'],
