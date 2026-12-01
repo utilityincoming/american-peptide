@@ -44,12 +44,23 @@ describe('middleware host canonicalization', () => {
     expect(res.headers.get('location')).toBeNull()
   })
 
-  it('still 308s the .net outbound host to the apex for non-/go paths', () => {
+  it('still 308s the .net outbound host to the apex for editorial paths', () => {
     const res = middleware(
       request('https://americanpeptide.net/catalog/ghk-cu', 'americanpeptide.net'),
     )
     expect(res.status).toBe(308)
     expect(res.headers.get('location')).toBe('https://americanpeptide.com/catalog/ghk-cu')
+  })
+
+  it.each(['resource-hub', 'recent', 'agent'])('forwards %s handoffs directly from .net', surface => {
+    const res = middleware(request(
+      'https://americanpeptide.net/p/epitalon?code=wrong&utm_medium=' + surface, 'americanpeptide.net',
+    ))
+    expect(res.status).toBe(302)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(res.headers.get('location')).toBe(
+      'https://www.aminoclub.com/us/products/epithalon?code=AMERICANPEPTIDE&utm_source=americanpeptide&utm_medium=' + surface + '&utm_campaign=epitalon',
+    )
   })
 
   it('lets the /go chokepoint through on the .net host', () => {

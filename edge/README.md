@@ -1,6 +1,6 @@
 ## Amino Club redirects
 
-Deploy `redirect.ts` as the entry point of a Cloudflare module Worker. Bundle its relative import from `src/config/partnerRoutes.ts`. Bind the apex routes `americanpeptide.net/`, `americanpeptide.net/store`, `americanpeptide.net/p/*` and `americanpeptide.net/coa`. Existing `/go` routes have their own handler.
+The Next.js web middleware on americanpeptide.net already dispatches these routes to the shared handler when deployed. For a standalone Cloudflare deployment, use `redirect.ts` as the entry point of a Cloudflare module Worker. Bundle its relative import from `src/config/partnerRoutes.ts`. Bind the apex routes `americanpeptide.net/`, `americanpeptide.net/store`, `americanpeptide.net/p/*` and `americanpeptide.net/coa`. Existing `/go` routes have their own handler.
 
 Before enabling the site release, request `/p/epitalon?code=wrong&utm_medium=monograph` on the redirect host. Expect a 302 to the partner’s `/us/products/epithalon` path with one canonical code and a no-store header. Check regional latency on the deployed host. The handler does no upstream I/O.
 
