@@ -1,5 +1,5 @@
 import type { Peptide } from '@/lib/peptides'
-import { inspectSequence } from '@/lib/sequence-visualizer'
+import { catalogStructure, massPosition } from '@/lib/peptide-visuals'
 
 const motifs = {
   chain: 'M2 14l6-6 6 6 6-6',
@@ -9,29 +9,26 @@ const motifs = {
   antibody: 'M4 3l7 8 7-8M6 3l5 6 5-6M11 10v11',
 }
 
-export default function CatalogScaleGlyph({ peptide }: { peptide: Peptide }) {
-  const features = peptide.syntheticFeatures ?? []
-  const chain = inspectSequence(peptide.sequence, false)
-  const count = chain?.residues.length
-  const small = features.includes('Small molecule')
-  const antibody = features.includes('Monoclonal antibody')
-  const tail = features.includes('Fatty-acid acylation') || features.includes('Albumin-binding linker')
-  const loop = chain?.nonlinear || features.some(f => /cyclic|disulfide/i.test(f))
-  const motif = small ? 'ring' : antibody ? 'antibody' : tail ? 'tail' : loop ? 'loop' : count ? 'chain' : null
-  const tag = small ? 'Small molecule' : features.includes('Antibody–peptide conjugate') || tail ? 'Conjugate' : antibody ? 'Antibody' : count ? `${count} aa` : 'Length unavailable'
+export default function CatalogMassGlyph({ peptide }: { peptide: Peptide }) {
+  const { classification, motif, count } = catalogStructure(peptide)
+  const tags = [motif === 'antibody' && classification !== 'conjugate' ? 'Antibody' : classification?.replace('-', ' '),
+    count && `${count} aa`].filter(Boolean)
+  const tag = tags.join(' · ') || 'Length unavailable'
   const mass = peptide.molecularWeight
-  const position = mass && mass > 0 ? 5 + 210 * Math.min(1, Math.max(0, Math.log10(mass / 150) / 3)) : null
-  const weight = mass ? `${mass.toLocaleString('en-US', { maximumFractionDigits: 10 })} Da` : 'Mass unavailable'
+  const fraction = massPosition(mass)
+  const position = fraction === null ? null : 5 + 210 * fraction
+  const weight = mass && fraction !== null ? `${mass.toLocaleString('en-US', { maximumFractionDigits: 10 })} Da` : 'Mass unavailable'
   return <figure className="bench-well p-3 text-ink tabular-nums">
     <figcaption className="flex flex-wrap items-center justify-between gap-1 text-xs">
       <span className="font-scientific">{weight}</span>
       <span className="inline-flex items-center gap-1 rounded-full border border-hairline px-2">
         {motif && <svg viewBox="0 0 24 24" className="size-5 text-accent" role="img" aria-label={motif + ' motif'}><title>{`${motif} motif`}</title><path d={motifs[motif]} fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>}
-        {tag}
+        {tag.charAt(0).toUpperCase() + tag.slice(1)}
       </span>
     </figcaption>
     <svg viewBox="0 0 220 16" className="h-5 w-full" preserveAspectRatio="none" role="img" aria-label={`Logarithmic mass scale, 150 to 150,000 Da. ${weight}`}>
       <title>{`${peptide.name} molecular weight`}</title>
+      <desc>Equally spaced ticks represent tenfold increases in molecular weight.</desc>
       <path d="M5 10H215M5 6v8m70-8v8m70-8v8m70-8v8" fill="none" stroke="var(--ink-muted)" />
       {position !== null && <path transform={`translate(${position} 0)`} d="M-4 2h8l-4 9z" fill="var(--accent)" />}
     </svg>

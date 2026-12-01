@@ -1,10 +1,10 @@
-import CatalogScaleGlyph from './CatalogScaleGlyph'
+import CatalogMassGlyph from './CatalogMassGlyph'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { formulaParts } from '@/lib/chemical-formula'
-import SequenceStrip from './SequenceStrip'
+import SequencePropertyStrip from './SequencePropertyStrip'
 import StructureCard from './StructureCard'
 
 describe('catalog specimen rendering', () => {
@@ -16,7 +16,7 @@ describe('catalog specimen rendering', () => {
   })
 
   it('links from an absent sequence to the structure and formula', () => {
-    const html = renderToStaticMarkup(createElement(SequenceStrip, { structureHref: '#specimen' }))
+    const html = renderToStaticMarkup(createElement(SequencePropertyStrip, { structureHref: '#specimen' }))
     expect(html).toContain('No linear unmodified sequence available.')
     expect(html).toContain('href="#specimen"')
     expect(html).not.toContain('Copy 1-letter')
@@ -62,7 +62,7 @@ describe('catalog mass scale', () => {
     ['bimagrumab', 'Antibody'],
   ])('labels the structure class or residue count for %s', (slug, label) => {
     const peptide = getPeptideBySlug(slug)!
-    const html = renderToStaticMarkup(createElement(CatalogScaleGlyph, { peptide }))
+    const html = renderToStaticMarkup(createElement(CatalogMassGlyph, { peptide }))
     expect(html).toContain(label)
     expect(html).toContain('Logarithmic mass scale')
     expect(html).not.toContain('<img')

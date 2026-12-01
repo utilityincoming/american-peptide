@@ -10,8 +10,8 @@ interface Props {
   structureHref?: string
 }
 
-export default function SequenceStrip({ sequence, structureHref, features = [] }: Props) {
-  const [mode, setMode] = useState<'Default' | 'Side-Chain Chemistry' | 'Hydropathy'>('Default')
+export default function SequencePropertyStrip({ sequence, structureHref, features = [] }: Props) {
+  const [mode, setMode] = useState<'Sequence' | 'Chemistry' | 'Hydropathy'>('Sequence')
   const id = useId()
   const [selected, setSelected] = useState(0)
   const [hovered, setHovered] = useState<number | null>(null)
@@ -78,7 +78,7 @@ export default function SequenceStrip({ sequence, structureHref, features = [] }
         </div>
       )}
       <div role="group" aria-label="Residue coloring" className="mb-3 flex flex-wrap gap-1">
-        {(['Default', 'Side-Chain Chemistry', 'Hydropathy'] as const).map(option =>
+        {(['Sequence', 'Chemistry', 'Hydropathy'] as const).map(option =>
           <button type="button" key={option} aria-pressed={mode === option} onClick={() => setMode(option)}
             className="rounded-md border border-hairline px-2 py-1 text-xs text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
       </div>
@@ -87,7 +87,7 @@ export default function SequenceStrip({ sequence, structureHref, features = [] }
           <button
             key={i}
             type="button"
-            data-residue={mode === 'Default' ? 'neutral' : mode === 'Side-Chain Chemistry' ? residue.category
+            data-residue={mode === 'Sequence' ? 'neutral' : mode === 'Chemistry' ? residue.category
               : residue.hydropathy === null ? 'unknown' : residue.hydropathy > 0 ? 'hydrophobic' : 'polar'}
             className="residue-key font-scientific"
             tabIndex={i === selectedIndex ? 0 : -1}
@@ -107,7 +107,7 @@ export default function SequenceStrip({ sequence, structureHref, features = [] }
               event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
             }}
           >
-            <span className="text-[9px]" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Default' ? '·' : residueClasses[residue.category].mark}</span>
+            <span className="text-[9px]" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Sequence' ? '·' : residueClasses[residue.category].mark}</span>
             <span className="break-all">{residue.label}</span>
             <span className="text-[9px] text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
           </button>

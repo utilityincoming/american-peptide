@@ -1,6 +1,6 @@
 'use client'
 
-import CatalogScaleGlyph from '@/components/CatalogScaleGlyph'
+import CatalogMassGlyph from '@/components/CatalogMassGlyph'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -689,7 +689,7 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
-        <CatalogScaleGlyph peptide={peptide} />
+        <CatalogMassGlyph peptide={peptide} />
 
         <div className="flex flex-wrap gap-1.5">
           {peptide.categories.slice(0, 3).map((cat) => (
