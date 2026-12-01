@@ -493,6 +493,7 @@ export default function PeptideForgePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+            {sequenceString && <Link href={'/tools/coa-decoder?seq='+encodeURIComponent(sequenceString)+'#mass-lab'} className="my-2 inline-block text-accent underline">Inspect theoretical mass spectrum</Link>}
             {sequenceString && (
               <p className="mt-4 break-all rounded-lg border border-hairline bg-black/30 px-3 py-2 font-mono text-[11px] text-accent">
                 {sequenceString}

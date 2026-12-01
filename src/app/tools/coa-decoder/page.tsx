@@ -24,7 +24,8 @@ import {
   type FieldStatus,
   type QuickEntryCoaInput,
 } from '@/lib/coa'
-import { LISTED_PEPTIDES } from '@/lib/peptides'
+import AnalyticalMassLab from '@/components/AnalyticalMassLab'
+import { getPeptideBySlug, LISTED_PEPTIDES } from '@/lib/peptides'
 import { extractPdfTextInWorker, renderPdfFirstPage } from '@/lib/coa-pdf'
 import { MAX_COA_FILE_BYTES, validateCoaFile, validatePdfBuffer } from '@/lib/coa-validation'
 
@@ -876,6 +877,12 @@ export default function CoaDecoderPage() {
               </p>
             </div>
           )}
+          <AnalyticalMassLab editable
+            reportedPurity={report?.fields.find(f=>f.key==='purity')?.value}
+            reportedContent={report?.fields.find(f=>f.key==='peptideContent')?.value}
+            name={report?.detectedPeptide?.name}
+            raw={report?.detectedPeptide ? getPeptideBySlug(report.detectedPeptide.slug)?.sequence : undefined}
+            slug={report?.detectedPeptide?.slug} />
         </div>
       </section>
     </div>

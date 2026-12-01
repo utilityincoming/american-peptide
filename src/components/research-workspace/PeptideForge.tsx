@@ -210,6 +210,7 @@ export default function PeptideForge({
               >
                 Copy card
               </button>
+              {codes.length > 0 && codes.length <= 512 && <Link href={'/tools/coa-decoder?seq='+codes.join('')+'#mass-lab'} className="rounded-lg border border-hairline px-3 py-1.5 text-sm">Inspect theoretical mass spectrum</Link>}
               <Link href={agentHref} className="rounded-lg border border-hairline px-3 py-1.5 text-sm">
                 Open Peptide Agent
               </Link>
