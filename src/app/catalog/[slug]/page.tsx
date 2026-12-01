@@ -1,3 +1,5 @@
+import { componentBlendHref } from '@/lib/blend-math'
+import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import PartnerExit from '@/components/PartnerExit'
 import { RecordCompound } from '@/components/RecentPartnerAccess'
@@ -747,6 +749,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {partOfBlends.length > 0 && (
               <Block title="Found in these blends">
                 <div className="flex flex-wrap gap-2">
+                  {partOfBlends.map((b) => <Link key={b.slug + '-simulate'} className="text-sm underline" href={componentBlendHref(b.components ?? [])}>Simulate {b.name}</Link>)}
                   {partOfBlends.map((b) => (
                     <Link
                       key={b.slug}
@@ -927,6 +930,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </div>
           </aside>
         </div>
+        <CitationExportBar snapshot={{ title: peptide.name, path: `/catalog/${peptide.slug}`, references: [...references, ...latest.trials.map(t => ({ label: t.title, href: t.url })), ...latest.articles.map(a => ({ label: a.title, href: a.url }))], summary: { sequence: peptide.sequence, molecularWeightDa: peptide.molecularWeight, verification } }} />
         <RecordCompound slug={peptide.slug} />
         <PartnerExit slug={peptide.slug} />
       </section>

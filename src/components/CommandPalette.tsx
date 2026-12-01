@@ -23,10 +23,14 @@ import {
 } from 'lucide-react'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 
+import { commandFilters, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
+import MotifSnippet from './MotifSnippet'
+
 type ItemKind = 'peptide' | 'category' | 'page'
 
 interface CommandItem {
   id: string
+  hit?: MotifHit
   kind: ItemKind
   label: string
   subtitle?: string
@@ -240,11 +244,17 @@ interface Group {
 }
 
 function buildGroups(query: string): Group[] {
-  const q = query.trim().toLowerCase()
+  const { text, facets } = commandFilters(query)
+  const q = text.toLowerCase()
   const filter = (items: CommandItem[]) =>
     q ? items.filter((i) => i.keywords.includes(q)) : items
 
-  const peptides = filter(PEPTIDE_ITEMS)
+  const matches = searchSequences(text, facets.get('exact') === 'yes' ? 0 : 1)
+  const peptides = PEPTIDE_ITEMS.flatMap((item, index) => {
+    if (!matchesFacets(PEPTIDES[index], facets)) return []
+    const hit = matches.get(item.id.slice('peptide-'.length))
+    return hit || item.keywords.includes(q) ? [{ ...item, hit }] : []
+  })
   const categories = filter(CATEGORY_ITEMS)
   const pages = filter(
     PAGES.map((p) => ({
@@ -254,9 +264,9 @@ function buildGroups(query: string): Group[] {
   )
 
   return [
-    { title: 'Peptides', Icon: FlaskConical, items: q ? peptides : peptides.slice(0, 8) },
-    { title: 'Categories', Icon: Layers, items: categories },
-    { title: 'Pages', Icon: Compass, items: pages },
+    { title: 'Peptides', Icon: FlaskConical, items: q || facets.size ? peptides : peptides.slice(0, 8) },
+    { title: 'Categories', Icon: Layers, items: facets.size ? [] : categories },
+    { title: 'Pages', Icon: Compass, items: facets.size ? [] : pages },
   ].filter((g) => g.items.length > 0)
 }
 
@@ -403,7 +413,7 @@ export default function CommandPalette() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKey}
-                placeholder="Search peptides, categories, tools…"
+                placeholder="Search names, motifs, or filters like fda:yes…"
                 className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink/55 focus:outline-none"
                 aria-label="Search query"
                 aria-controls="cmd-results"
@@ -485,6 +495,7 @@ export default function CommandPalette() {
                                   </span>
                                 )}
                               </div>
+                              <MotifSnippet hit={item.hit} />
                               {item.subtitle && (
                                 <p className="mt-0.5 line-clamp-1 text-xs text-ink/55">
                                   {item.subtitle}
