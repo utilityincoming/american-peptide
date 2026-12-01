@@ -1,3 +1,4 @@
+import ComparisonProfiles from '@/components/ComparisonProfiles'
 import type { Metadata } from 'next'
 import { MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonGuides from '@/components/ComparisonGuides'
@@ -373,7 +374,10 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
     <>
       <section className="px-6 py-10 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <div className="overflow-x-auto rounded-2xl border border-hairline bg-fill">
+          <h2 className="mb-2 text-xl font-semibold">Molecular profiles</h2>
+          <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>
+          <ComparisonProfiles peptides={peptides} />
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-hairline bg-fill">
             <table className="w-full min-w-[720px] border-collapse text-left align-top">
               <thead>
                 <tr className="border-b border-hairline bg-fill">

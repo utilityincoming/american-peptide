@@ -1,5 +1,6 @@
 'use client'
 
+import ComparisonProfiles from '@/components/ComparisonProfiles'
 import CatalogMassGlyph from '@/components/CatalogMassGlyph'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
@@ -834,6 +835,10 @@ function CompareBar({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+      {canCompare && <details className="mx-auto max-h-[45dvh] max-w-6xl overflow-auto px-4 md:px-10">
+        <summary className="w-fit cursor-pointer py-2 text-xs font-medium text-accent">Preview selected profiles</summary>
+        <ComparisonProfiles peptides={peptides} />
+      </details>}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 md:px-10">
         <div className="flex items-center gap-2 text-xs text-ink/55">
           <GitCompareArrows className="h-4 w-4 text-accent" />

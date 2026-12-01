@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { barrelStart, barrelWidth, catalogStructure, massPosition, syringeTelemetry } from './peptide-visuals'
+import { sequenceProfile, barrelStart, barrelWidth, catalogStructure, massPosition, syringeTelemetry } from './peptide-visuals'
 import { inspectSequence } from './sequence-visualizer'
 
 describe('catalog telemetry', () => {
@@ -39,5 +39,21 @@ describe('syringe telemetry', () => {
     expect(syringeTelemetry(0.1 * 100).betweenTicks).toBe(false)
     expect(syringeTelemetry(31, 30)).toMatchObject({ warning: 'overflow', betweenTicks: false, fillPercent: 100 })
     expect(syringeTelemetry(NaN).fillPercent).toBe(0)
+  })
+})
+
+describe('comparison hydropathy profile', () => {
+  it('keeps missing positions as gaps on a fixed vertical scale', () => {
+    const profile = sequenceProfile('I?R')
+    expect(profile).toMatchObject({ length: 3, min: -4.5, max: 4.5 })
+    expect(profile.isolated).toHaveLength(2)
+    expect(profile.path.trim()).toBe('M0.00 5.00  M100.00 45.00')
+  })
+
+  it('centers a single residue and omits fabricated values for missing data', () => {
+    expect(sequenceProfile('G').isolated[0]?.x).toBe(50)
+    expect(sequenceProfile('??')).toMatchObject({ min: null, max: null })
+    expect(sequenceProfile().length).toBe(0)
+    expect(sequenceProfile('GG').path).toContain('L100.00')
   })
 })

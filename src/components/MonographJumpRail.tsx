@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function MonographJumpRail({ sections }: {
   sections: { id: string; label: string }[]
 }) {
+  const list = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(sections[0]?.id)
   useEffect(() => {
     const nodes = sections.flatMap(({ id }) => document.getElementById(id) ?? [])
@@ -30,11 +31,21 @@ export default function MonographJumpRail({ sections }: {
     }
   }, [sections])
 
+  useEffect(() => {
+    const rail = list.current
+    const link = rail?.querySelector('[aria-current="location"]')
+    if (!rail || !link || rail.scrollWidth <= rail.clientWidth) return
+    const bounds = rail.getBoundingClientRect()
+    const item = link.getBoundingClientRect()
+    if (item.left < bounds.left) rail.scrollLeft += item.left - bounds.left
+    else if (item.right > bounds.right) rail.scrollLeft += item.right - bounds.right
+  }, [active])
+
   return (
     <nav aria-label="On this monograph"
       className="sticky top-16 z-20 min-w-0 self-start border-b border-hairline bg-surface py-2 lg:top-24 lg:rounded-xl lg:border lg:p-2">
       <p className="hidden px-2 pb-2 text-xs font-semibold text-ink-muted lg:block">On this page</p>
-      <ul className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+      <ul ref={list} className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
         {sections.map(({ id, label }) => (
           <li key={id} className="shrink-0">
             <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}

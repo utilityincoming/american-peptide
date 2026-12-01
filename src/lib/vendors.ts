@@ -295,6 +295,12 @@ export function trustSignals(
   return TRUST_RUBRIC.map((r) => ({ ...r, earned: Boolean(v.trust[r.key]) }))
 }
 
+/** Evidence for a criterion, independent of the points awarded for it. */
+export function signalEvidence(vendor: Vendor, key: TrustSignalKey) {
+  if (!vendor.trust[key]) return 'Undocumented'
+  return vendor.trust.reportBackedChecks?.some(check => check === key) ? 'COA-backed' : 'Vendor-stated'
+}
+
 // ── Data ──────────────────────────────────────────────────────────────────────
 // Adding an affiliate program (keep the discipline — this is the trust standard):
 //   1. Capture the public homepage (`url`) AND the referral link separately.
