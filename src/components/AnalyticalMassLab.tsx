@@ -1,12 +1,14 @@
 'use client'
 
+import MassSpecVerificationSvg from './MassSpecVerificationSvg'
 import { useMemo, useState } from 'react'
 import { activeMass, massSpectrum, peakError, saltShift } from '@/lib/biophysics/mass'
-import { listedBackbone } from '@/lib/biophysics/model'
-import { calculatorHref, parseBenchNumber } from '@/lib/bench-calculator'
+import { catalogSequence, toolHref } from '@/lib/tool-handoff'
+import { parseBenchNumber } from '@/lib/bench-calculator'
 import { useAnalyticalQuery } from './useAnalyticalQuery'
 
 interface Props {
+  mw?: number
   raw?: string
   name?: string
   slug?: string
@@ -16,6 +18,7 @@ interface Props {
 }
 
 export default function AnalyticalMassLab({
+  mw,
   raw,
   name,
   slug,
@@ -24,16 +27,20 @@ export default function AnalyticalMassLab({
   reportedContent,
 }: Props) {
   const q = useAnalyticalQuery()
-  const custom = editable && q.seq
-  const sequence = custom || listedBackbone(raw)
+  const custom = editable && q.handoff.seq
+  const sequence = custom || catalogSequence(raw) || ''
   const model = useMemo(() => massSpectrum(sequence), [sequence])
-  const [salt, setSalt] = useState<keyof typeof saltShift>('Free base')
+  const salt = q.handoff.salt ?? 'Free base'
   const [adjust, setAdjust] = useState(false)
   const [gross, setGross] = useState('')
   const [purity, setPurity] = useState('')
   const [content, setContent] = useState('')
   const [deletions, setDeletions] = useState(true)
   const vial = adjust ? activeMass(Number(gross), Number(purity), Number(content)) : null
+  const state = {
+    seq: sequence, compound: custom ? q.handoff.compound : slug ?? q.handoff.compound, mw: custom ? q.handoff.mw : mw ?? q.handoff.mw,
+    salt, vial: adjust ? vial ?? undefined : editable ? q.handoff.vial : undefined,
+  }
   const ion = model?.ions[q.z - 1]
   const expected = q.neutral ? model?.mass : ion?.mz
   const error = expected && q.peak ? peakError(q.peak, expected) : null
@@ -43,7 +50,7 @@ export default function AnalyticalMassLab({
       : null
   const unit = q.neutral ? 'Da' : 'm/z'
   const field = 'rounded border border-hairline-strong bg-panel px-2 py-1 text-ink'
-  const label = custom ? 'Entered sequence' : (name ?? 'Sequence')
+  const label = custom ? q.handoff.compound ?? 'Entered sequence' : (name ?? 'Sequence')
   return (
     <section
       id="mass-lab"
@@ -51,22 +58,27 @@ export default function AnalyticalMassLab({
       aria-label="Analytical mass lab"
     >
       <h3 className="text-lg font-semibold">Analytical mass lab</h3>
+      <nav aria-label="Analytical tools" className="flex flex-wrap gap-4 text-accent underline">
+        {!editable && <a href={toolHref('coa', state)}>Verify in COA Decoder</a>}
+        {model && <a href={toolHref('forge', state)}>Open in PeptideForge</a>}
+        <a href={toolHref('calculator', state)}>Open in Calculator</a>
+      </nav>
       {editable && (
         <form
-          key={q.seq}
+          key={q.handoff.seq}
           className="flex flex-wrap items-end gap-2"
           onSubmit={(e) => {
             e.preventDefault()
-            q.update({ seq: String(new FormData(e.currentTarget).get('seq') ?? '').toUpperCase() })
+            q.update({ seq: String(new FormData(e.currentTarget).get('seq') ?? '').toUpperCase().replace(/^AC-/, 'Ac-'), compound: '', mw: '', vial: '' })
           }}
         >
           <label>
-            Standard one-letter sequence
+            One-letter sequence (optional Ac- and -NH2 caps)
             <input
               name="seq"
-              defaultValue={q.seq}
-              maxLength={512}
-              pattern="[ACDEFGHIKLMNPQRSTVWYacdefghiklmnpqrstvwy]*"
+              defaultValue={q.handoff.seq ?? ''}
+              maxLength={519}
+              pattern="([Aa][Cc]-)?[ACDEFGHIKLMNPQRSTVWYacdefghiklmnpqrstvwy]{1,512}(-[Nn][Hh]2)?"
               className={field + ' block'}
             />
           </label>
@@ -74,9 +86,12 @@ export default function AnalyticalMassLab({
         </form>
       )}
       <p className="text-ink-muted">
-        {label} · Linear, unmodified backbone model with free termini. Caps, conjugates, disulfides and
+        {label} · Linear backbone model with free termini unless Ac- or -NH2 is explicit. Conjugates, disulfides and
         annotated substitutions are excluded. A mass match alone cannot establish identity or purity.
       </p>
+      {editable && (q.handoff.mw || q.handoff.vial) && <p className="text-sm text-ink">
+        {[q.handoff.mw && `Reference molecular weight ${q.handoff.mw} Da`, q.handoff.vial && `Transferred vial mass ${q.handoff.vial} mg`].filter(Boolean).join(' · ')}
+      </p>}
       {raw && !custom && raw !== sequence && (
         <p className="break-words text-xs text-ink-muted">Catalog notation: {raw}</p>
       )}
@@ -91,7 +106,7 @@ export default function AnalyticalMassLab({
             <select
               className={field}
               value={salt}
-              onChange={(e) => setSalt(e.target.value as keyof typeof saltShift)}
+              onChange={(e) => q.update({ salt: e.target.value })}
             >
               {Object.keys(saltShift).map((s) => (
                 <option key={s}>{s}</option>
@@ -109,51 +124,7 @@ export default function AnalyticalMassLab({
                 {ion.z}+ · {ion.mz.toFixed(5)} m/z
               </span>
             </figcaption>
-            <svg
-              viewBox="0 0 520 105"
-              role="img"
-              aria-label="Theoretical positive ESI stick spectrum"
-              className="w-full max-w-2xl"
-            >
-              <title>Theoretical ion positions</title>
-              <desc>
-                Horizontal position represents m/z. Tall sticks are intact ions. Short sticks are
-                single-deletion candidates for the selected charge. Heights are schematic.
-              </desc>
-              <path d="M10 83H502" stroke="var(--ink-muted)" />
-              {deletions &&
-                ion.deletions.map((d) => {
-                  const x = 12 + (480 * d.mz) / model.ions[0].mz
-                  return <path key={d.code} d={`M${x} 82v-18`} stroke="var(--ink-muted)" />
-                })}
-              {model.ions.map((i) => {
-                const x = 12 + (480 * i.mz) / model.ions[0].mz
-                return (
-                  <g key={i.z}>
-                    <path
-                      d={`M${x} 82V26`}
-                      stroke={q.z === i.z ? 'var(--accent)' : 'var(--ink)'}
-                      strokeWidth={q.z === i.z ? 4 : 2}
-                    />
-                    <text x={x} y="20" fill="var(--ink)" textAnchor="middle" fontSize="12">
-                      {i.z}+
-                    </text>
-                  </g>
-                )
-              })}
-              {observedX !== null && (
-                <g stroke="var(--residue-special)">
-                  <path d={`M${observedX} 30v53`} strokeWidth="2" strokeDasharray="3 3" />
-                  <path d={`M${observedX - 4} 29l4-5 4 5-4 5z`} fill="var(--residue-special)" />
-                </g>
-              )}
-              <text x="12" y="100" fill="var(--ink-muted)" fontSize="11">
-                0
-              </text>
-              <text x="502" y="100" textAnchor="end" fill="var(--ink-muted)" fontSize="11">
-                {model.ions[0].mz.toFixed(2)} m/z
-              </text>
-            </svg>
+            <MassSpecVerificationSvg model={model} ion={ion} deletions={deletions} observedX={observedX} />
             {q.peak > 0 && !q.neutral && (
               <p className="text-xs text-ink-muted">
                 {observedX === null ? 'Observed peak above plotted range' : '◆ Observed peak'} · {q.peak} m/z
@@ -314,7 +285,7 @@ export default function AnalyticalMassLab({
           {vial !== null && parseBenchNumber(String(vial)) > 0 ? (
             <p>
               {vial.toPrecision(6)} mg ·{' '}
-              <a className="text-accent underline" href={calculatorHref({ vial: String(Number(vial.toPrecision(12))), compound: custom ? undefined : slug })}>
+              <a className="text-accent underline" href={toolHref('calculator', state)}>
                 Use adjusted mass in calculator
               </a>
             </p>
