@@ -1,3 +1,7 @@
+import { DESIGN_LAB, RESEARCH_WORKSPACE } from '@/lib/page-meta'
+
+const previewSurface = 'bench-well mb-4 aspect-[280/106] w-full'
+
 const previews: Record<string, { label: string; accent: string }> = {
   '/research': { label: 'A research question connected to three citation records', accent: 'var(--accent)' },
   '/compounds/builder': { label: 'A five-residue sequence builder with one residue selected', accent: 'var(--accent-purple)' },
@@ -6,6 +10,37 @@ const previews: Record<string, { label: string; accent: string }> = {
 }
 
 export default function ResearchModulePreview({ href }: { href: string }) {
+  if (href === DESIGN_LAB.href) {
+    return (
+      <div className={`${previewSurface} grid content-center gap-2 px-3 sm:px-4`} aria-hidden="true">
+        <div className="rounded-md border border-hairline bg-panel px-2 py-1 font-scientific text-xs tracking-widest text-accent">GADKS</div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {['Mass', 'Net charge', 'pI'].map((property) => (
+            <span key={property} className="rounded-md border border-hairline bg-panel px-1 py-1 text-center text-[10px] text-ink-muted">
+              {property}
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  if (href === RESEARCH_WORKSPACE.href) {
+    return (
+      <div className={`${previewSurface} grid content-center justify-center gap-1.5`} aria-hidden="true">
+        {['GADKS', 'GAEKS'].map((sequence) => (
+          <div key={sequence} className="grid grid-cols-5 gap-1.5 font-scientific text-xs">
+            {Array.from(sequence, (residue, index) => (
+              <span key={index}
+                className={`grid size-6 place-items-center rounded border ${index === 2 ? 'border-accent/40 bg-panel text-accent' : 'border-hairline text-ink-muted'}`}>
+                {residue}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   const preview = previews[href]
   if (!preview) return null
 
@@ -14,7 +49,7 @@ export default function ResearchModulePreview({ href }: { href: string }) {
       viewBox="0 0 280 106"
       role="img"
       aria-label={preview.label}
-      className="bench-well mb-4 block w-full"
+      className={`${previewSurface} block`}
       style={{ color: preview.accent }}
     >
       <path d="M0 26.5H280M0 53.5H280M0 79.5H280M56.5 0V106M112.5 0V106M168.5 0V106M224.5 0V106" stroke="var(--hairline)" />

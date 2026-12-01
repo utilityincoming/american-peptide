@@ -2,25 +2,19 @@ import U100Syringe from '@/components/U100Syringe'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, FlaskConical, Search, Sparkles, Syringe, Telescope } from 'lucide-react'
+import { ArrowRight, FlaskConical, Telescope } from 'lucide-react'
 import { ClinicalPulseIcon, CompoundSearchIcon, PeptideAgentIcon, PeptideForgeIcon } from '@/components/ResearchToolIcons'
 import {
-  PEPTIDES,
-  CATEGORIES,
   BROWSE_SPOTLIGHT,
   CATALOG_COUNT,
   CATEGORY_COUNT,
   CATALOG_FDA_APPROVED_COUNT,
   CATALOG_FULL_SEQUENCE_COUNT,
-  CATALOG_MORE_BEYOND_SPOTLIGHT_COUNT,
   getPeptideBySlug,
 } from '@/lib/peptides'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
 import FaqAccordion from '@/components/FaqAccordion'
 import DynamicFaqs from '@/components/DynamicFaqs'
-import { DotField, Glow } from '@/components/Backdrop'
-import ContourDivider from '@/components/ContourDivider'
-import CatalogMotif from '@/components/CatalogMotif'
 import HeroSequence from '@/components/HeroSequence'
 import ResearchModulePreview from '@/components/ResearchModulePreview'
 
@@ -50,29 +44,25 @@ const features = [
   {
     Icon: PeptideAgentIcon,
     name: 'Peptide Agent',
-    badge: 'AI Assistant',
     href: '/research',
     description:
-      'Ask in plain language and get citation-backed answers — the agent cross-references PubChem structures, ClinicalTrials.gov studies, and mechanisms into structured evidence.',
+      'Ask a research question and follow the citations to the source records.',
   },
   {
     Icon: PeptideForgeIcon,
     name: PEPTIDE_FORGE.label,
-    badge: 'Interactive Builder',
     href: PEPTIDE_FORGE.href,
     description: PEPTIDE_FORGE.description,
   },
   {
     Icon: FlaskConical,
     name: DESIGN_LAB.label,
-    badge: 'Sequence Properties',
     href: DESIGN_LAB.href,
     description: DESIGN_LAB.description,
   },
   {
     Icon: ClinicalPulseIcon,
     name: 'Clinical Trials',
-    badge: 'Trial Intelligence',
     href: '/trials',
     description:
       'Search ClinicalTrials.gov for peptide studies and open the official records.',
@@ -86,94 +76,54 @@ const features = [
   {
     Icon: CompoundSearchIcon,
     name: 'Compound Search',
-    badge: 'PubChem Explorer',
     href: '/compounds',
     description:
-      'Search PubChem for peptides and small molecules. Inspect 2D structures, molecular formulae, and weights, then jump straight to the underlying NIH compound record for deeper review.',
+      'Find structures, formulas, and molecular weights in PubChem and open the NIH record.',
   },
 ]
 
-// Lead with an owned metric (our cited catalog) so the row isn't three
-// borrowed public-database counts — the first number should be ours, the
-// scale of the sources we search backs it up.
 const stats = [
-  { value: `${CATALOG_COUNT}`, label: 'Entries listed in the catalog' },
-  { value: '400K+', label: 'Compounds searchable via PubChem' },
-  { value: '500K+', label: 'Clinical trials indexed' },
+  { value: CATALOG_COUNT, label: 'Catalog entries' },
+  { value: CATALOG_FULL_SEQUENCE_COUNT, label: 'Full sequences' },
+  { value: CATEGORY_COUNT, label: 'Research categories' },
 ]
 
-const steps = [
-  {
-    Icon: Search,
-    name: 'Search',
-    description:
-      'Query PubChem for compounds, ClinicalTrials.gov for studies, or ask the Peptide Agent in natural language.',
-  },
-  {
-    Icon: Sparkles,
-    name: 'Analyze',
-    description:
-      'Cross-reference structures, sponsors, phases, and mechanisms — surfaced as structured evidence with primary-source links.',
-  },
-  {
-    Icon: Telescope,
-    name: 'Discover',
-    description:
-      'Identify whitespace, candidate analogs, and emerging trial signals to guide your next experimental hypothesis.',
-  },
-]
+const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8'
+const textLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline'
+const primaryLink = 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-surface transition-opacity hover:opacity-90'
 
-// Section vertical rhythm: content sections use `pb-24` as the standard beat.
-// The hero uses a shorter opening interval on mobile; the
-// paired promo cards sit tight (`pb-12` then `pb-24`), and the last section
-// before the footer takes one larger `pb-32` break. Keep new sections on `pb-24`.
 export default function HomePage() {
   return (
-    <div className="home relative min-h-screen overflow-hidden bg-surface text-ink">
-
-      {/* ── Background layer ── */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 select-none">
-        <DotField size={28} intensity={0.12} />
-        <Glow className="-top-32 left-1/3 h-[500px] w-[500px] -translate-x-1/2" intensity={0.08} blur={140} />
-        <Glow className="top-2/3 right-1/4 h-96 w-96" intensity={0.04} blur={100} />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface/60" />
-      </div>
-
-      <section aria-labelledby="home-title" className="relative z-10 bg-surface">
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-10 md:px-6 md:pb-20 md:pt-20">
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <main className="home site-shell bg-surface text-ink">
+      <section aria-labelledby="home-title" className="border-b border-hairline bg-[radial-gradient(ellipse_at_top_right,var(--fill-strong),transparent_65%)]">
+        <div className={`${container} py-10 sm:py-14 lg:py-20`}>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
             <div>
-              <h1 id="home-title" className="mb-4 max-w-xl text-balance text-4xl font-medium leading-[1.05] md:text-6xl">
+              <h1 id="home-title" className="max-w-xl text-balance text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
                 A cited peptide reference
               </h1>
-              <p className="mb-6 max-w-lg text-base leading-relaxed text-ink-muted md:text-lg">
-                Look up peptide sequences and their sources, explore clinical trials, and use
-                research calculators. The Peptide Agent cites the sources behind its answers.
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted md:text-lg">
+                Look up peptide sequences and their sources, explore clinical trials, and calculate
+                sequence or solution properties. Follow the Peptide Agent&apos;s answers back to their sources.
               </p>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <Link
-                  href="/catalog"
-                  className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 py-2 text-sm font-semibold text-surface transition-colors hover:bg-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  Browse the catalog
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <div className="mt-6">
+                <Link href="/catalog" className={primaryLink}>
+                  Browse the catalog <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
-                <Link
-                  href="/tools/reconstitution-calculator"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  Open the calculator
-                </Link>
-                <Link
-                  href="/research"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  Ask the Peptide Agent
-                </Link>
+                <div className="mt-2 flex flex-wrap gap-x-5">
+                  <Link href="/tools/reconstitution-calculator" className={textLink}>Open the calculator</Link>
+                  <Link href="/research" className={textLink}>Ask the Peptide Agent</Link>
+                </div>
               </div>
+              <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-hairline pt-4 sm:gap-5">
+                {stats.map(({ value, label }) => (
+                  <div key={label} className="flex flex-col">
+                    <dt className="text-xs text-ink-muted sm:text-sm">{label}</dt>
+                    <dd className="order-first font-scientific text-xl font-semibold text-ink sm:text-2xl">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-
             {HERO_PEPTIDE?.sequence && (
               <HeroSequence
                 href={`/catalog/${HERO_PEPTIDE.slug}`}
@@ -182,372 +132,118 @@ export default function HomePage() {
               />
             )}
           </div>
-
-          <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-hairline pt-5 sm:gap-6 md:mt-12">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="flex flex-col">
-                <dt className="text-xs text-ink-muted md:text-sm">{label}</dt>
-                <dd className="order-first font-scientific text-xl font-semibold text-ink md:text-3xl">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
-      <ContourDivider className="mx-auto max-w-6xl px-6 py-2 md:px-10" />
-
-      {/* ── Reconstitution Calculator Spotlight ──
-          The bench tool people reach for daily. It gets its own real estate
-          right below the hero, with a live worked example that deep-links into
-          the exact configuration it shows. */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-12 md:px-10">
-        <div className="relative overflow-hidden rounded-3xl border border-accent/20 bg-gradient-to-br from-[#7EE0B5]/[0.08] via-[#7EE0B5]/[0.03] to-transparent p-8 md:p-12">
-          <DotField size={24} className="opacity-40" />
-          <Glow className="-bottom-32 -left-32 h-80 w-80" intensity={0.08} />
-
-          <div className="relative grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            {/* Left — copy + CTA */}
-            <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.10] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                <Syringe className="h-3 w-3" />
-                Bench tool · Works offline
-              </div>
-
-              <h2 className="mb-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-[40px]">
-                Every dose, down to the
-                <br />
-                <span className="text-accent">
-                  tick mark.
-                </span>
-              </h2>
-
-              <p className="mb-6 max-w-md text-[15px] leading-relaxed text-ink/55">
-                Enter the vial size, your target dose, and the bacteriostatic water
-                you&apos;re adding. Concentration, syringe units, and doses per vial
-                update as you type — then it draws the fill on a U-100 barrel so you
-                read it straight off the syringe.
-              </p>
-
-              {/* What you get */}
-              <div className="mb-7 flex flex-wrap gap-2">
-                {['Live U-100 syringe', 'Doses per vial', 'Shareable link', 'Installs offline'].map(
-                  (f) => (
-                    <span
-                      key={f}
-                      className="rounded-lg border border-hairline bg-fill px-2.5 py-1 text-[11px] text-ink/60"
-                    >
-                      {f}
-                    </span>
-                  ),
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link
-                  href="/tools/reconstitution-calculator"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[#7EE0B5] px-6 py-3 text-sm font-semibold text-[#0E1512] shadow-[0_0_0px_rgba(126,224,181,0)] transition-all hover:bg-[#A6F0CC] hover:shadow-[0_0_40px_rgba(126,224,181,0.35)]"
-                >
-                  <Syringe className="h-4 w-4" />
-                  Open the calculator
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  href="/tools/calculator-beta"
-                  className="text-xs text-ink/55 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/50"
-                >
-                  or try the beta — GLP-1 pen mode &amp; reverse-dose solver
-                </Link>
-              </div>
-            </div>
-
-            {/* Right — live worked example, deep-linked into the tool */}
+      <div className={`${container} space-y-12 py-10 sm:space-y-16 sm:py-14 lg:space-y-20`}>
+        <div className="grid items-stretch gap-4 lg:grid-cols-2">
+          <section aria-labelledby="home-calculator" className="bench-panel min-w-0 p-4 sm:p-6">
+            <h2 id="home-calculator" className="text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+              Reconstitution calculator
+            </h2>
+            <p className="mt-2 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
+              Calculate concentration and draw volume, then read the result on a scaled U-100 syringe.
+              The calculator works offline after an online visit.
+            </p>
             <Link
               href="/tools/reconstitution-calculator?vial=5&dose=250&water=2"
-              aria-label="Open this worked example in the reconstitution calculator: 5 mg vial, 2 mL bacteriostatic water, 250 mcg dose"
-              className="group relative block rounded-2xl border border-hairline bg-panel p-5 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.35)] transition-all hover:-translate-y-0.5 hover:border-accent/30 md:p-6"
+              className="bench-well group block p-3 sm:p-4"
             >
-              <div className="mb-4 flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/55">
-                  Worked example
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                  Open <ArrowRight className="h-3 w-3" />
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <span className="text-sm font-semibold">Worked example</span>
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-accent group-hover:underline">
+                  Open example <ArrowRight aria-hidden="true" className="size-4" />
                 </span>
               </div>
-
-              <p className="mb-4 font-mono text-[11px] text-ink/50">
-                5&thinsp;mg vial · 2&thinsp;mL BAC water · 250&thinsp;mcg dose
-              </p>
-
+              <p className="mb-3 text-xs font-scientific text-ink-muted">5 mg vial · 2 mL diluent · 250 mcg target</p>
               <U100Syringe units={10} />
-
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                <PreviewTile value="10" unit="syringe units" />
-                <PreviewTile value="20" unit="doses / vial" />
-                <PreviewTile value="250" unit="mcg / 0.1 mL" />
-              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-2">
+                <PreviewTile value="20" unit="whole doses per vial" />
+                <PreviewTile value="2,500" unit="mcg per mL" />
+              </dl>
             </Link>
-          </div>
-        </div>
-      </section>
+            <Link href="/tools/calculator-beta" className={`${textLink} mt-2`}>Pen and reverse calculations</Link>
+          </section>
 
-      {/* ── Catalog Spotlight ── */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24 md:px-10">
-        <Link
-          href="/catalog"
-          className="group relative block overflow-hidden rounded-3xl border border-accent/20 bg-gradient-to-br from-[#7EE0B5]/[0.08] via-[#7EE0B5]/[0.03] to-transparent p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_24px_80px_-16px_rgba(126,224,181,0.14)] md:p-12"
-        >
-          <DotField size={24} className="opacity-40" />
-          <Glow className="-right-32 -top-32 h-80 w-80 opacity-[0.08] transition-opacity duration-500 group-hover:opacity-[0.14]" />
-
-          <div className="relative grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            {/* Left column */}
-            <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.10] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                <Sparkles className="h-3 w-3" />
-                Now live
-              </div>
-
-              <h2 className="mb-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-[40px]">
-                The peptide reference
-                <br />
-                <span className="text-accent">
-                  catalog is live.
-                </span>
-              </h2>
-
-              <p className="mb-6 max-w-md text-[15px] leading-relaxed text-ink/55">
-                Browse {CATALOG_COUNT} research peptides across {CATEGORY_COUNT} categories — each
-                entry carries mechanism, sequence, and PubChem-enriched chemistry, with
-                manufacturing and quality context from the synthesis guide.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center gap-2 rounded-xl bg-[#7EE0B5] px-6 py-3 text-sm font-semibold text-[#0E1512] shadow-[0_0_0px_rgba(126,224,181,0)] transition-all group-hover:bg-[#A6F0CC] group-hover:shadow-[0_0_40px_rgba(126,224,181,0.35)]">
-                  Open Catalog
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-                <span className="text-xs text-ink/55">
-                  {CATALOG_FDA_APPROVED_COUNT} FDA-approved · {CATALOG_FULL_SEQUENCE_COUNT} with full sequence
-                </span>
-              </div>
-            </div>
-
-            {/* Right column — peptide preview chips */}
-            <div className="relative">
-              <div className="mb-3 flex items-center justify-between gap-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/75">
-                  Featured entries
-                </p>
-                <CatalogMotif category="metabolic" className="block h-auto w-32 text-accent" />
-              </div>
-              <div className="flex flex-wrap gap-2">
+          <section aria-labelledby="home-catalog" className="bench-panel min-w-0 p-4 sm:p-6">
+            <h2 id="home-catalog" className="text-2xl font-semibold tracking-tight sm:text-3xl">Peptide catalog</h2>
+            <p className="mt-2 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
+              Compare sequences, mechanisms, and chemical identifiers. Open an entry to review its evidence and source records.
+            </p>
+            <div className="bench-well p-3 sm:p-4">
+              <h3 className="mb-2 text-sm font-semibold">Featured entries</h3>
+              <ul className="grid grid-cols-2 gap-1.5">
                 {SPOTLIGHT_SLUGS.map((slug) => {
-                  const p = PEPTIDES.find((x) => x.slug === slug)
-                  if (!p) return null
+                  const peptide = getPeptideBySlug(slug)
+                  if (!peptide) return null
                   return (
-                    <span
-                      key={slug}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-fill px-2.5 py-1.5 text-xs text-ink/70 transition-colors group-hover:border-accent/20 group-hover:bg-fill-strong"
-                    >
-                      {p.name}
-                      {p.fdaApproved && (
-                        <span className="rounded border border-accent/25 bg-accent/[0.08] px-1 py-px text-[8px] font-semibold uppercase tracking-wider text-accent">
-                          FDA
-                        </span>
-                      )}
-                    </span>
+                    <li key={slug}>
+                      <Link href={`/catalog/${slug}`} className="group flex min-h-11 items-center justify-between gap-1.5 rounded-md border border-hairline bg-panel px-2 py-1.5 text-sm hover:border-accent/50">
+                        <span className="font-medium group-hover:text-accent group-hover:underline">{peptide.name}</span>
+                        <ArrowRight aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
+                      </Link>
+                    </li>
                   )
                 })}
-                <span className="inline-flex items-center rounded-lg border border-dashed border-hairline-strong bg-transparent px-2.5 py-1.5 text-xs text-ink/55">
-                  +{CATALOG_MORE_BEYOND_SPOTLIGHT_COUNT} more
-                </span>
-              </div>
-
-              <div className="mt-5 border-t border-hairline pt-4">
-                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/55">
-                  Categories
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {CATEGORIES.map((c) => (
-                    <span
-                      key={c.id}
-                      data-science-category={c.id}
-                      className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink/50"
-                    >
-                      {c.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </ul>
             </div>
+            <p className="mt-3 text-xs text-ink-muted">{CATALOG_FDA_APPROVED_COUNT} FDA-approved entries</p>
+            <Link href="/catalog" className={textLink}>View the full catalog <ArrowRight aria-hidden="true" className="size-4" /></Link>
+          </section>
+        </div>
+
+        <section id="features" aria-labelledby="home-tools">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-5 sm:mb-6">
+            <h2 id="home-tools" className="text-2xl font-semibold tracking-tight sm:text-3xl">Research tools</h2>
+            <Link href="/tools" className={textLink}>Browse all tools <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </div>
-        </Link>
-      </section>
-
-      {/* ── Feature Cards ── */}
-      <section id="features" className="relative z-10 mx-auto max-w-6xl px-6 pb-24 md:px-10">
-        <div className="mb-10 text-center">
-          <h2 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Research Modules
-          </h2>
-          <Link href="/tools" className="text-sm font-medium text-accent hover:underline">
-            Browse all tools
-          </Link>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ Icon, name, badge, href, description }) => (
-            <Link
-              key={name}
-              href={href}
-              className="bench-panel group relative flex flex-col overflow-hidden p-5 transition-colors hover:border-accent/40 sm:p-6"
-            >
-              {/* Top accent line revealed on hover */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7EE0B5]/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-              {/* Icon */}
-              <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
-                <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </div>
-
-              {/* Module type */}
-              {badge && (
-                <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-accent/60">
-                  {badge}
-                </p>
-              )}
-
-              {/* Name */}
-              <h3 className="mb-3 text-xl font-semibold tracking-tight">{name}</h3>
-
-              <ResearchModulePreview href={href} />
-
-              {/* Description */}
-              <p className="flex-1 text-sm leading-relaxed text-ink/55">{description}</p>
-
-              {/* Explore link */}
-              <div className="mt-4 flex items-center gap-1.5 text-sm font-medium text-accent">
-                Explore module
-                <ArrowRight className="h-3.5 w-3.5" />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ── How It Works ── */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24 md:px-10">
-        <div className="mb-10 text-center">
-          <h2 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">How It Works</h2>
-          <p className="text-sm text-ink/55 md:text-base">
-            Search → Analyze → Discover
-          </p>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {steps.map(({ Icon, name, description }, idx) => (
-            <div
-              key={name}
-              className="relative rounded-2xl border border-hairline bg-fill p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-hairline-strong hover:bg-fill"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/20 bg-accent/[0.08] text-accent">
-                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ Icon, name, href, description }) => (
+              <Link key={name} href={href} className="bench-panel group flex min-w-0 flex-col p-4 transition-colors hover:border-accent/50 sm:p-5">
+                <div className="mb-3 flex items-center gap-2.5">
+                  <Icon className="size-5 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                  <h3 className="text-base font-semibold">{name}</h3>
+                  <ArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0 text-accent" />
                 </div>
-                <span className="font-mono text-[11px] text-ink/55">
-                  Step {idx + 1}
-                </span>
-              </div>
-              <h3 className="mb-2 text-base font-semibold">{name}</h3>
-              <p className="text-sm leading-relaxed text-ink/55">{description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Sourcing Standard ── */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24 md:px-10">
-        <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-accent/15 bg-gradient-to-br from-[#7EE0B5]/[0.06] via-transparent to-transparent p-8 md:p-10">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-            <FlaskConical className="h-3 w-3" />
-            The US sourcing standard
+                <ResearchModulePreview href={href} />
+                <p className="text-sm leading-relaxed text-ink-muted">{description}</p>
+              </Link>
+            ))}
           </div>
-          <h2 className="mb-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-4xl">
-            Every source,{' '}
-            <span className="text-accent">
-              in the open.
-            </span>
-          </h2>
-          <p className="mb-6 max-w-2xl text-[15px] leading-relaxed text-ink/55 md:text-base">
-            The American labs worth knowing show their work — sequences traced,
-            testing published, out in the open. The US sourcing standard brings
-            them together and ranks them on exactly that, so the community built
-            on this science finds its sources by signal alone.
-          </p>
-          <Link
-            href="/us-peptides"
-            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-[#D2FBE6]"
-          >
-            Explore the US sourcing standard
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </section>
+        </section>
 
-      {/* ── FAQ ── */}
-      <section id="faq" className="relative z-10 mx-auto max-w-3xl px-6 pb-32 md:px-10">
-        <div className="mb-8 text-center">
-          <h2 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+        <section aria-labelledby="home-sourcing" className="bench-panel grid items-center gap-x-6 gap-y-3 p-4 sm:p-6 lg:grid-cols-[1fr_auto]">
+          <div>
+            <h2 id="home-sourcing" className="text-xl font-semibold tracking-tight sm:text-2xl">The US sourcing standard</h2>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
+              See how supplier listings are assessed against published lab evidence, including sequence traceability and testing.
+            </p>
+          </div>
+          <Link href="/us-peptides" className={textLink}>Explore the standard <ArrowRight aria-hidden="true" className="size-4" /></Link>
+        </section>
+
+        <section id="faq" aria-labelledby="home-faq" className="mx-auto max-w-3xl">
+          <h2 id="home-faq" className="mb-4 text-2xl font-semibold tracking-tight sm:mb-6 sm:text-3xl">
             Frequently asked questions
           </h2>
-          <p className="text-sm text-ink/55 md:text-base">
-            The essentials — and the Peptide Agent for everything else.
-          </p>
-        </div>
-
-        <FaqAccordion items={STATIC_FAQS} />
-
-        {/* Dynamic, usage-sourced group — popular Agent questions; self-hides
-            when empty and stays out of the JSON-LD above. */}
-        <DynamicFaqs />
-
-        {/* The "dynamic" path: anything not curated above routes to the Agent. */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-accent/20 bg-gradient-to-br from-[#7EE0B5]/[0.08] to-transparent px-6 py-5 text-center sm:flex-row sm:text-left">
-          <p className="text-sm text-ink/65">
-            Have a question that isn&apos;t here? Ask the Peptide Agent for a
-            citation-backed answer.
-          </p>
-          <Link
-            href="/research"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
-          >
-            <PeptideAgentIcon className="h-4 w-4" />
-            Ask the Agent
-          </Link>
-        </div>
-
-        {/* FAQPage structured data — curated/static questions only, so the
-            indexed schema stays stable. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd()) }}
-        />
-      </section>
-    </div>
+          <FaqAccordion items={STATIC_FAQS} />
+          <DynamicFaqs />
+          <div className="bench-panel mt-5 flex flex-wrap items-center justify-between gap-x-4 p-4">
+            <p className="text-sm text-ink-muted">Have another research question?</p>
+            <Link href="/research" className={textLink}>Ask the Peptide Agent <ArrowRight aria-hidden="true" className="size-4" /></Link>
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd()) }} />
+        </section>
+      </div>
+    </main>
   )
 }
 
-// ── Calculator spotlight preview ──────────────────────────────────────────
-// A static mirror of the tool's result cards, using the worked example
-// 5 mg vial · 2 mL BAC water · 250 mcg dose → 10 units, 20 doses, 250 mcg/0.1 mL.
 function PreviewTile({ value, unit }: { value: string; unit: string }) {
   return (
-    <div className="rounded-xl border border-hairline bg-fill px-2 py-2.5 text-center">
-      <p className="font-mono text-xl font-semibold leading-none tabular-nums text-accent">
-        {value}
-      </p>
-      <p className="mt-1 text-[9px] leading-tight text-ink/55">{unit}</p>
+    <div className="rounded-lg border border-hairline bg-panel p-2.5">
+      <dt className="text-xs text-ink-muted">{unit}</dt>
+      <dd className="font-scientific text-lg font-semibold text-ink">{value}</dd>
     </div>
   )
 }
