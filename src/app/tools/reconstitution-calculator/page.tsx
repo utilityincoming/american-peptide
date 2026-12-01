@@ -1,5 +1,6 @@
 'use client'
 
+import { parseToolState, toolHref, type ToolState } from '@/lib/tool-handoff'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
 import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
@@ -22,6 +23,7 @@ const REF_VIALS = [2, 5, 10]
 const REF_WATERS = [1, 2, 3, 5]
 
 export default function ReconstitutionCalculatorPage() {
+  const [source, setSource] = useState<ToolState>({})
   const [vialMg, setVialMg] = useState('5')
   const [doseMcg, setDoseMcg] = useState('250')
   const [concentrationDraft, setConcentrationDraft] = useState<string | null>(null)
@@ -57,6 +59,7 @@ export default function ReconstitutionCalculatorPage() {
   // vial/dose/water params. This does not mark the page dirty, so an unshared
   // visit leaves the URL untouched.
   useEffect(() => {
+    setSource(parseToolState(window.location.search))
     const state = parseBenchQuery(window.location.search)
     const compoundSlug = state.compound
     if (compoundSlug) {
@@ -78,10 +81,14 @@ export default function ReconstitutionCalculatorPage() {
     if (state.water !== undefined) setWaterMl(state.water)
   }, [])
 
-  const query = serializeBenchQuery({
+  const params = new URLSearchParams(serializeBenchQuery({
     vial: vialMg, dose: doseMcg, water: waterMl,
     compound: compoundCtx?.slug, mw: compoundCtx?.mw,
-  })
+  }))
+  if (source.seq) params.set('seq', source.seq)
+  if (source.salt) params.set('salt', source.salt)
+  if (source.mw) params.set('mw', String(source.mw))
+  const query = params.toString()
   useEffect(() => {
     if (dirty.current) window.history.replaceState(null, '', `?${query}${window.location.hash}`)
   }, [query])
@@ -238,6 +245,10 @@ export default function ReconstitutionCalculatorPage() {
           </div>
         </section>
 
+        {source.seq && <p className="mb-4 text-sm text-ink tabular-nums">
+          Analytical sequence · {source.salt ?? 'Free base'} ·{' '}
+          <Link className="underline" href={toolHref('coa', { ...source, vial: parseBenchNumber(vialMg) })}>Inspect mass spectrum</Link>
+        </p>}
         <section aria-label="Bench results" className="mb-6 grid gap-3 sm:grid-cols-3">
           <ResultCard label="Concentration" value={calc.concentrationPerMl ? formatBenchValue(calc.concentrationPerMl) : '—'} unit="mcg/mL"
             detail={calc.concentrationPerMl ? `${formatBenchValue(calc.concentrationPerMl / 100)} mcg/unit` : undefined} />

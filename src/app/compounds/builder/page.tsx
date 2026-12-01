@@ -1,5 +1,7 @@
 'use client'
 
+import { massSpectrum } from '@/lib/biophysics/mass'
+import { parseToolState, toolHref, type ToolState } from '@/lib/tool-handoff'
 import { DESIGN_LAB } from '@/lib/page-meta'
 
 import {
@@ -148,6 +150,7 @@ interface Persisted {
 
 export default function PeptideForgePage() {
   const [seq, setSeq] = useState<string[]>([])
+  const [source, setSource] = useState<ToolState>({})
   const [xp, setXp] = useState(0)
   const [completed, setCompleted] = useState<Set<string>>(new Set())
   const [flash, setFlash] = useState<Challenge | null>(null)
@@ -157,6 +160,11 @@ export default function PeptideForgePage() {
   // Hydrate from localStorage once.
   useEffect(() => {
     try {
+      const imported = parseToolState(window.location.search)
+      if (imported.seq) {
+        setSource(imported)
+        setSeq(imported.seq.replace(/^Ac-|-NH2$/g, '').split(''))
+      }
       const raw = window.localStorage.getItem(STORAGE_KEY)
       if (raw) {
         const parsed = JSON.parse(raw) as Persisted
@@ -241,9 +249,12 @@ export default function PeptideForgePage() {
   const { current, next, pct } = levelFor(xp)
   const doneCount = completed.size
   const sequenceString = seq.join('')
+  const original = source.seq?.replace(/^Ac-|-NH2$/g, '') === sequenceString
+  const workingState = original ? source : { seq: sequenceString }
+  const spectrum = useMemo(() => massSpectrum(workingState.seq ?? ''), [workingState.seq])
 
   return (
-    <div className="min-h-screen bg-surface text-ink">
+    <div className="min-h-screen bg-surface text-ink tabular-nums">
       {/* ── Page identity ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
@@ -368,7 +379,7 @@ export default function PeptideForgePage() {
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-ink/55">
+                  <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
                     H₂N–
                   </span>
                   {seq.map((code, i) => {
@@ -384,7 +395,7 @@ export default function PeptideForgePage() {
                       </span>
                     )
                   })}
-                  <span className="ml-1 font-mono text-[10px] uppercase tracking-wider text-ink/55">
+                  <span className="ml-1 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
                     –COOH
                   </span>
                 </div>
@@ -399,10 +410,11 @@ export default function PeptideForgePage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat label="Length" value={`${stats.length}`} unit="aa" />
             <Stat
-              label="Mass"
-              value={stats.mass ? stats.mass.toFixed(1) : '0'}
+              label="Average molecular mass"
+              value={spectrum?.average.toFixed(3) ?? '—'}
               unit="Da"
             />
+            <Stat label="Monoisotopic mass" value={spectrum?.mass.toFixed(5) ?? '—'} unit="Da" />
             <Stat label="GRAVY" value={stats.gravy.toFixed(2)} />
             <Stat
               label="Net charge"
@@ -481,7 +493,7 @@ export default function PeptideForgePage() {
                 </h2>
                 <p className="mt-1 max-w-md text-sm text-ink/55">
                   {seq.length >= 2
-                    ? `Your ${stats.length}-mer (~${stats.mass.toFixed(0)} Da) is a learning estimate. Browse the catalog for fully characterized peptides — chemistry, research context, and independently trust-ranked sources.`
+                    ? `Your ${stats.length}-mer (~${(spectrum?.average ?? stats.mass).toFixed(0)} Da) is a learning estimate. Browse the catalog for fully characterized peptides — chemistry, research context, and independently trust-ranked sources.`
                     : 'Build a sequence to see its mass and properties, then browse the catalog for fully characterized peptides and where to source them.'}
                 </p>
               </div>
@@ -493,7 +505,8 @@ export default function PeptideForgePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            {sequenceString && <Link href={'/tools/coa-decoder?seq='+encodeURIComponent(sequenceString)+'#mass-lab'} className="my-2 inline-block text-accent underline">Inspect theoretical mass spectrum</Link>}
+            {original && source.seq?.includes('-') && <p className="text-sm text-ink-muted">Masses include the imported terminal caps. The sequence diagram and other properties describe the uncapped backbone.</p>}
+            {sequenceString && sequenceString.length <= 512 && <Link href={toolHref('coa', workingState)} className="my-2 inline-block text-accent underline">Inspect theoretical mass spectrum</Link>}
             {sequenceString && (
               <p className="mt-4 break-all rounded-lg border border-hairline bg-black/30 px-3 py-2 font-mono text-[11px] text-accent">
                 {sequenceString}
@@ -582,12 +595,12 @@ function Stat({
 }) {
   return (
     <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-      <p className="text-[10px] uppercase tracking-wider text-ink/55">
+      <p className="text-[10px] uppercase tracking-wider text-ink-muted">
         {label}
       </p>
       <p className="mt-1 font-mono text-lg font-semibold text-ink">
         {value}
-        {unit && <span className="ml-1 text-xs text-ink/55">{unit}</span>}
+        {unit && <span className="ml-1 text-xs text-ink-muted">{unit}</span>}
       </p>
     </div>
   )

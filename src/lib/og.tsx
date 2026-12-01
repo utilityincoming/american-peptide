@@ -56,12 +56,14 @@ export function loadOgFonts() {
     fontsPromise = Promise.all([
       readFile(new URL('./fonts/SpaceGrotesk-400.woff', import.meta.url)),
       readFile(new URL('./fonts/SpaceGrotesk-700.woff', import.meta.url)),
+      readFile(new URL('./fonts/GreekLabels.woff', import.meta.url)),
     ])
       .then(
-        ([r, b]) =>
+        ([r, b, greek]) =>
           [
             { name: 'Space Grotesk', data: r, weight: 400 as const, style: 'normal' as const },
             { name: 'Space Grotesk', data: b, weight: 700 as const, style: 'normal' as const },
+            { name: 'Greek Labels', data: greek, weight: 400 as const, style: 'normal' as const },
           ],
       )
       .catch(() => [])
@@ -196,7 +198,7 @@ export function ogImage({
         padding: '72px',
         backgroundColor: '#121C18',
         color: '#F4F8F6',
-        fontFamily: '"Space Grotesk", sans-serif',
+        fontFamily: '"Space Grotesk", "Greek Labels", sans-serif',
       }}
     >
       {/* Molecular signature — faint peptide chain anchored bottom-right. */}
