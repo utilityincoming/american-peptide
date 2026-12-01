@@ -41,3 +41,19 @@ export function syringeTelemetry(units: number, selected?: U100Capacity) {
     Math.abs(scale.draw - Math.round(scale.draw)) > Number.EPSILON * Math.max(1, scale.draw) * 4
   return { ...scale, ticks, betweenTicks, fillPercent: scale.fraction * 100 }
 }
+
+/** Plot the listed backbone on fixed Kyte–Doolittle bounds; unknown positions break the line. */
+export function sequenceProfile(sequence?: string) {
+  const residues = inspectSequence(sequence, false)?.residues ?? []
+  const points = residues.map(({ hydropathy }, i) => hydropathy === null ? null : ({
+    x: residues.length === 1 ? 50 : 100 * i / (residues.length - 1),
+    y: 5 + (4.5 - hydropathy) * 40 / 9,
+    value: hydropathy,
+  }))
+  const path = points.map((point, i) => point
+    ? `${points[i - 1] ? 'L' : 'M'}${point.x.toFixed(2)} ${point.y.toFixed(2)}` : '').join(' ')
+  const isolated = points.filter((point, i) => point !== null && !points[i - 1] && !points[i + 1])
+  const values = points.flatMap(point => point ? [point.value] : [])
+  return { length: residues.length, path, isolated, min: values.length ? Math.min(...values) : null,
+    max: values.length ? Math.max(...values) : null }
+}

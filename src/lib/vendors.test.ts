@@ -4,6 +4,7 @@ import {
   getVendorsForPeptide,
   TRUST_WEIGHTS,
   trustScore,
+  signalEvidence,
   vendorTier,
   canSpotlight,
   vendorHref,
@@ -185,4 +186,15 @@ describe('affiliate deep links (live VENDORS data)', () => {
       expect(dest.search).toBe(home.search)
     },
   )
+})
+
+it('distinguishes report support from a stated criterion without changing its points', () => {
+  const vendor = mkVendor()
+  expect(signalEvidence(vendor, 'coaOnFile')).toBe('Undocumented')
+  vendor.trust.coaOnFile = true
+  const score = trustScore(vendor)
+  expect(signalEvidence(vendor, 'coaOnFile')).toBe('Vendor-stated')
+  vendor.trust.reportBackedChecks = ['coaOnFile']
+  expect(signalEvidence(vendor, 'coaOnFile')).toBe('COA-backed')
+  expect(trustScore(vendor)).toBe(score)
 })

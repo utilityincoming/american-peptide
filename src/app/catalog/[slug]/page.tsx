@@ -322,6 +322,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           <MonographJumpRail sections={[
             { id: 'identity', label: 'Identity' },
             { id: 'overview', label: 'Overview' },
+            ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
             { id: 'production', label: 'Production' },
             { id: 'sources', label: 'Sourcing' },
             { id: 'references', label: 'References' },
@@ -461,7 +462,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {peptide.mechanism && (
-              <Block title="Mechanism">
+              <Block id="mechanism" title="Mechanism">
                 <PathwayDiagram peptide={peptide} />
                 <p className="text-sm leading-relaxed text-ink/65">
                   {peptide.mechanism}
