@@ -2,7 +2,7 @@ import SyringeGauge from '@/components/SyringeGauge'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, FlaskConical, Telescope } from 'lucide-react'
+import { ArrowRight, Search, ChartNoAxesCombined, FlaskConical, Telescope } from 'lucide-react'
 import { ClinicalPulseIcon, CompoundSearchIcon, PeptideAgentIcon, PeptideForgeIcon } from '@/components/ResearchToolIcons'
 import {
   BROWSE_SPOTLIGHT,
@@ -195,6 +195,13 @@ export default function HomePage() {
             <h2 id="home-tools" className="text-2xl font-semibold tracking-tight sm:text-3xl">Research tools</h2>
             <Link href="/tools" className={textLink}>Browse all tools <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </div>
+          <nav aria-label="Research workflow" className="bench-well mb-4 flex flex-wrap items-center gap-3 p-3 text-sm">
+            <Link className="inline-flex items-center gap-2" href="/catalog"><Search aria-hidden="true" className="size-4 text-accent" />Search</Link>
+            <ArrowRight aria-hidden="true" className="size-3" />
+            <Link className="inline-flex items-center gap-2" href={RESEARCH_WORKSPACE.href}><ChartNoAxesCombined aria-hidden="true" className="size-4 text-accent" />Analyze</Link>
+            <ArrowRight aria-hidden="true" className="size-3" />
+            <Link className="inline-flex items-center gap-2" href="/research"><Telescope aria-hidden="true" className="size-4 text-accent" />Discover</Link>
+          </nav>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({ Icon, name, href, description }) => (
               <Link key={name} href={href} className="bench-panel group flex min-w-0 flex-col p-4 transition-colors hover:border-accent/50 sm:p-5">

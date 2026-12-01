@@ -52,14 +52,15 @@ import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import { getLatestResearch } from '@/lib/freshness'
 import AgentPrompt from '@/components/AgentPrompt'
+import PathwayDiagram from '@/components/PathwayDiagram'
 import PeptideStory from '@/components/PeptideStory'
 import MonographJumpRail from '@/components/MonographJumpRail'
-import TrustScoreBar from '@/components/TrustScoreBar'
+import TrustSignalMatrix from '@/components/TrustSignalMatrix'
 import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
 import SequenceRibbon from '@/components/SequenceRibbon'
-import StructureCard from '@/components/StructureCard'
+import StructurePreview from '@/components/StructurePreview'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
   vendorHref,
@@ -341,7 +342,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
                 <SequenceRibbon sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
               </div>
-              <StructureCard
+              <StructurePreview
+                peptide={peptide}
                 id="monograph-structure"
                 cid={verification?.cid ?? peptide.pubchemCid}
                 formula={peptide.molecularFormula}
@@ -460,6 +462,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.mechanism && (
               <Block title="Mechanism">
+                <PathwayDiagram peptide={peptide} />
                 <p className="text-sm leading-relaxed text-ink/65">
                   {peptide.mechanism}
                 </p>
@@ -1138,7 +1141,7 @@ function VendorCard({
       label: t.purityPct ? `Stated purity ≥ ${t.purityPct}%` : 'Stated purity',
       ok: Boolean(t.purityPct),
     },
-    { label: 'Per-lot COA available to customers', ok: t.coaOnFile },
+    { label: 'COA available to customers', ok: t.coaOnFile },
     { label: 'Reship on carrier loss', ok: t.reshipPolicy },
     { label: 'Published refund policy', ok: t.refundPolicy },
   ]
@@ -1179,7 +1182,7 @@ function VendorCard({
         </p>
       )}
 
-      <TrustScoreBar vendor={vendor} score={score} />
+      <TrustSignalMatrix vendor={vendor} score={score} />
       <ul className="mb-3 space-y-1.5 text-xs">
         {signals.map((s) => (
           <li key={s.label} className="flex items-start gap-2">

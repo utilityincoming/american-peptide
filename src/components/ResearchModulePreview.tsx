@@ -52,6 +52,7 @@ export default function ResearchModulePreview({ href }: { href: string }) {
       className={`${previewSurface} block`}
       style={{ color: preview.accent }}
     >
+      <title>{preview.label}</title>
       <path d="M0 26.5H280M0 53.5H280M0 79.5H280M56.5 0V106M112.5 0V106M168.5 0V106M224.5 0V106" stroke="var(--hairline)" />
       <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
         {href === '/research' && <>
@@ -75,8 +76,8 @@ export default function ResearchModulePreview({ href }: { href: string }) {
           <path d="M140 68v13h34" />
         </>}
         {href === '/trials' && <>
-          <path d="M27 75h228M48 65l40-13 40 4 43-22 57-12" />
-          {[[48, 65], [128, 56], [228, 22]].map(([x, y], i) => (
+          <path d="M48 52h180m-8-5 8 5-8 5" />
+          {[[48, 52], [128, 52], [228, 52]].map(([x, y], i) => (
             <g key={x}>
               <circle cx={x} cy={y} r="4" fill="var(--panel)" />
               <text x={x} y="93" fill="currentColor" stroke="none" textAnchor="middle" fontSize="10" className="font-scientific">Phase {i + 1}</text>
