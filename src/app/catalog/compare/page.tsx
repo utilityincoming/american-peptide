@@ -1,3 +1,4 @@
+import BiophysicalComparator from '@/components/BiophysicalComparator'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import type { Metadata } from 'next'
 import { MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
@@ -377,6 +378,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
           <h2 className="mb-2 text-xl font-semibold">Molecular profiles</h2>
           <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>
           <ComparisonProfiles peptides={peptides} />
+          <BiophysicalComparator entries={peptides.map(({name,slug,sequence})=>({name,slug,sequence}))} />
           <div className="mt-5 overflow-x-auto rounded-2xl border border-hairline bg-fill">
             <table className="w-full min-w-[720px] border-collapse text-left align-top">
               <thead>

@@ -60,6 +60,7 @@ import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
 import SequencePropertyStrip from '@/components/SequencePropertyStrip'
+import AnalyticalMassLab from '@/components/AnalyticalMassLab'
 import StructurePreview from '@/components/StructurePreview'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
@@ -353,6 +354,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
                 weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
               />
+              <AnalyticalMassLab raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
               {(peptide.cas || peptide.uniprotId) && (
                 <dl className="mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
                   {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}
