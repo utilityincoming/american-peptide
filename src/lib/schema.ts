@@ -1,3 +1,4 @@
+import { calculatorHref } from './bench-calculator'
 // Shared Schema.org / JSON-LD builders.
 //
 // Two jobs:
@@ -238,18 +239,13 @@ export function buildCalculatorHandoffUrl(opts: {
   preset?: { vialMg: number; doseMcg: number; waterMl: number } | null
   basePath?: string
 }): string {
-  const basePath = opts.basePath ?? '/tools/reconstitution-calculator'
-  const sp = new URLSearchParams()
-  sp.set('compound', opts.slug)
-  if (typeof opts.molecularWeight === 'number' && Number.isFinite(opts.molecularWeight)) {
-    sp.set('mw', String(opts.molecularWeight))
-  }
-  if (opts.preset) {
-    sp.set('vial', String(opts.preset.vialMg))
-    sp.set('dose', String(opts.preset.doseMcg))
-    sp.set('water', String(opts.preset.waterMl))
-  }
-  return `${basePath}?${sp.toString()}`
+  return calculatorHref({
+    compound: opts.slug,
+    mw: opts.molecularWeight,
+    vial: opts.preset?.vialMg.toString(),
+    dose: opts.preset?.doseMcg.toString(),
+    water: opts.preset?.waterMl.toString(),
+  }, opts.basePath)
 }
 
 /**
