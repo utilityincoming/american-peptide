@@ -1,6 +1,7 @@
 'use client'
 
 import { parseToolState, toolHref, type ToolState } from '@/lib/tool-handoff'
+import CitationExportBar from '@/components/CitationExportBar'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
 import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
@@ -249,6 +250,8 @@ export default function ReconstitutionCalculatorPage() {
           Analytical sequence · {source.salt ?? 'Free base'} ·{' '}
           <Link className="underline" href={toolHref('coa', { ...source, vial: parseBenchNumber(vialMg) })}>Inspect mass spectrum</Link>
         </p>}
+        <CitationExportBar snapshot={{ title: 'Reconstitution calculator', path: '/tools/reconstitution-calculator?' + query,
+          references: [{ label: 'U-100 conversion methodology', href: 'https://americanpeptide.com/tools/reconstitution-calculator' }], summary: { vialMg, waterMl, doseMcg, ...calc } }} />
         <section aria-label="Bench results" className="mb-6 grid gap-3 sm:grid-cols-3">
           <ResultCard label="Concentration" value={calc.concentrationPerMl ? formatBenchValue(calc.concentrationPerMl) : '—'} unit="mcg/mL"
             detail={calc.concentrationPerMl ? `${formatBenchValue(calc.concentrationPerMl / 100)} mcg/unit` : undefined} />

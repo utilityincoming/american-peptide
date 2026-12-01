@@ -45,17 +45,18 @@ export interface BlendResult {
 export const OVER_FRACTION_HIGHLIGHT = 0.02
 
 export const OVER_DELIVERY_NOTE =
-  'The shared draw delivers more than the intended dose of a non-limiting peptide because the dose count follows the scarcest component.'
+  'The component exceeds its target because the shared vial is divided into a whole number of draws determined by the scarcest component.'
 
 export function overDeliveryNote(overFraction: number): string | null {
   return overFraction > OVER_FRACTION_HIGHLIGHT ? OVER_DELIVERY_NOTE : null
 }
 
 export function blend(waterMl: number, rows: BlendComponent[]): BlendResult {
-  const water = waterMl > 0 ? waterMl : 0
+  const water = Number.isFinite(waterMl) && waterMl > 0 ? waterMl : 0
   const components: BlendComponentResult[] = rows.map((row) => {
-    const valid = row.massMg > 0 && row.doseMcg > 0
-    const standaloneDoses = valid ? (row.massMg * 1000) / row.doseMcg : 0
+    const ratio = (row.massMg * 1000) / row.doseMcg
+    const valid = Number.isFinite(ratio) && ratio > 0 && row.massMg > 0 && row.doseMcg > 0
+    const standaloneDoses = valid ? ratio : 0
     return {
       ...row,
       valid,
@@ -72,7 +73,10 @@ export function blend(waterMl: number, rows: BlendComponent[]): BlendResult {
   for (const c of components) {
     if (!c.valid || doses <= 0) continue
     c.deliveredMcg = (c.massMg * 1000) / doses
-    c.overFraction = (c.deliveredMcg - c.doseMcg) / c.doseMcg
+    const fraction = (c.deliveredMcg - c.doseMcg) / c.doseMcg
+    // Do not flag an exact decimal 2% boundary because of binary division noise.
+    c.overFraction = Math.abs(fraction - OVER_FRACTION_HIGHLIGHT) <= Number.EPSILON
+      ? OVER_FRACTION_HIGHLIGHT : fraction
   }
   return { waterMl: water, doses, drawMl, units: drawMl * 100, components }
 }

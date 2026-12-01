@@ -1,10 +1,12 @@
 'use client'
 
+import { matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
+import MotifSnippet from '@/components/MotifSnippet'
 import PartnerExit from '@/components/PartnerExit'
 import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import CatalogTelemetryBar from '@/components/CatalogTelemetryBar'
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -72,7 +74,7 @@ function getServerFilterSearch() {
 }
 
 function updateFilters(
-  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty', string | null>>,
+  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact', string | null>>,
   history: 'push' | 'replace' = 'push',
 ) {
   const url = new URL(window.location.href)
@@ -153,25 +155,25 @@ export default function CatalogPage() {
 
   const clearSelected = useCallback(() => setSelected([]), [])
 
-  const filtered = useMemo(() => {
-    const q = normalizeCatalogQuery(query)
-    // Browse (no query) shows the curated, listed set. A text query searches
-    // the full catalog so unlisted entries stay findable by name/alias.
-    const source = q ? PEPTIDES : LISTED_PEPTIDES
-    return source.filter((p) => {
-      if (active && !p.categories.includes(active)) return false
-      if (feature && !(p.syntheticFeatures ?? []).includes(feature)) return false
-      if (difficulty && p.synthesisDifficulty !== difficulty) return false
-      if (!q) return true
-      return matchesBrowseQuery(p, q)
-    })
-  }, [query, active, feature, difficulty])
+  const exact = params.get('exact') === '1'
+  const hits = searchSequences(query, exact ? 0 : 1)
+  const q = normalizeCatalogQuery(query)
+  // Browse (no query) shows the curated, listed set. A text query searches
+  // the full catalog so unlisted entries stay findable by name/alias.
+  const source = q ? PEPTIDES : LISTED_PEPTIDES
+  const filtered = source.filter((p) => {
+    if (active && !p.categories.includes(active)) return false
+    if (feature && !(p.syntheticFeatures ?? []).includes(feature)) return false
+    if (!matchesFacets(p, params)) return false
+    if (!q) return true
+    return hits.has(p.slug) || matchesBrowseQuery(p, q)
+  })
 
   function clearFilters() {
-    updateFilters({ q: null, category: null, synthesis: null, difficulty: null })
+    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null })
   }
 
-  const hasFilters = Boolean(normalizeCatalogQuery(query) || active || feature || difficulty)
+  const hasFilters = Boolean(normalizeCatalogQuery(query) || active || feature || difficulty || ['minDa','maxDa','exact','fda','sequence'].some(k => params.has(k)))
   const atCap = selected.length >= MAX_COMPARE
 
   return (
@@ -367,6 +369,18 @@ export default function CatalogPage() {
             ))}
           </div>
 
+          <details className="text-sm text-ink tabular-nums">
+            <summary className="cursor-pointer">Sequence and biochemical filters</summary>
+            <div className="my-3 flex flex-wrap gap-4">
+              {(['minDa', 'maxDa'] as const).map(k => <label key={k}>{k === 'minDa' ? 'Minimum' : 'Maximum'} mass (Da)
+                <input type="number" min="0" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value }, 'replace')} className="ml-2 w-24 border border-hairline bg-panel" /></label>)}
+              {(['fda','sequence'] as const).map(k => <label key={k}>{k === 'fda' ? 'FDA approved' : 'Sequence listed'}
+                <select className="ml-2 bg-panel" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value })}>
+                  <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option>
+                </select></label>)}
+              <label><input type="checkbox" checked={exact} onChange={e => updateFilters({ exact: e.target.checked ? '1' : null })} /> Exact motif only</label>
+            </div>
+          </details>
           {/* Synthesis facet stays closed until asked. A deep link that
               already names a grade or feature opens it. */}
           <div>
@@ -450,7 +464,7 @@ export default function CatalogPage() {
                       q: null,
                       category: null,
                       synthesis: null,
-                      difficulty: null,
+                      minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null,
                     })
                   }
                   className="text-accent/80 transition-colors hover:text-accent"
@@ -559,6 +573,7 @@ export default function CatalogPage() {
                           return (
                             <PeptideCard
                               key={p.slug}
+                              hit={hits.get(p.slug)}
                               peptide={p}
                               selected={isSelected}
                               disableAdd={atCap && !isSelected}
@@ -574,6 +589,7 @@ export default function CatalogPage() {
                           return (
                             <PeptideListRow
                               key={p.slug}
+                              hit={hits.get(p.slug)}
                               peptide={p}
                               selected={isSelected}
                               disableAdd={atCap && !isSelected}
@@ -621,11 +637,13 @@ function groupBrowse(list: Peptide[]): { label: string; items: Peptide[] }[] {
 }
 
 function PeptideCard({
+  hit,
   peptide,
   selected,
   disableAdd,
   onToggle,
 }: {
+  hit?: MotifHit
   peptide: Peptide
   selected: boolean
   disableAdd: boolean
@@ -694,6 +712,7 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
+        <MotifSnippet hit={hit} />
         <CatalogTelemetryBar peptide={peptide} />
 
         <div className="flex flex-wrap gap-1.5">
@@ -732,11 +751,13 @@ function PeptideCard({
 }
 
 function PeptideListRow({
+  hit,
   peptide,
   selected,
   disableAdd,
   onToggle,
 }: {
+  hit?: MotifHit
   peptide: Peptide
   selected: boolean
   disableAdd: boolean
@@ -771,6 +792,7 @@ function PeptideListRow({
               </span>
             )}
           </div>
+          <MotifSnippet hit={hit} />
           {peptide.aliases?.[0] && (
             <p className="truncate text-[11px] text-ink/50">
               aka {peptide.aliases[0]}
