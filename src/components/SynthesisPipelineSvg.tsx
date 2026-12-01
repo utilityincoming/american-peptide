@@ -2,7 +2,7 @@ import { ClipboardList, Layers3, Filter, FileCheck2 } from 'lucide-react'
 import type { Peptide } from '@/lib/peptides'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 
-export default function SynthesisFlowSvg({ peptide }: { peptide: Peptide }) {
+export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) {
   const chain = inspectSequence(peptide.sequence, false)
   const count = chain?.residues.length
   const alternative = peptide.components?.length || peptide.syntheticFeatures?.some((feature) =>

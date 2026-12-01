@@ -20,25 +20,19 @@ interface Props {
   searchParams: Promise<{ ids?: string | string[] }>
 }
 
-function resolvePeptides(ids: string[]): Peptide[] {
-  const seen = new Set<string>()
-  const out: Peptide[] = []
-  for (const id of ids) {
-    if (seen.has(id)) continue
-    const p = getPeptideBySlug(id)
-    if (p) {
-      out.push(p)
-      seen.add(id)
-    }
-  }
-  return out
+const catalogSlugs = new Set(PEPTIDES.map(p => p.slug))
+
+function resolvePeptides(raw: string | string[] | undefined): Peptide[] {
+  return parseComparisonIds(raw, catalogSlugs)
+    .map(getPeptideBySlug)
+    .filter((entry): entry is Peptide => Boolean(entry))
 }
 
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
   const { ids } = await searchParams
-  const peptides = resolvePeptides(parseComparisonIds(ids))
+  const peptides = resolvePeptides(ids)
   if (peptides.length < 2) {
     const title = COMPARE.label
     const description = COMPARE.description
@@ -70,7 +64,7 @@ export async function generateMetadata({
 
 export default async function ComparePage({ searchParams }: Props) {
   const { ids } = await searchParams
-  const peptides = resolvePeptides(parseComparisonIds(ids))
+  const peptides = resolvePeptides(ids)
 
   const itemListLd =
     peptides.length >= 2

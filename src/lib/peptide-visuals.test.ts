@@ -6,6 +6,9 @@ describe('catalog telemetry', () => {
   it('keeps invalid mass distinct from a clipped endpoint', () => {
     for (const mass of [undefined, NaN, Infinity, 0, -1]) expect(massPosition(mass)).toBeNull()
     expect(massPosition(15)).toBe(0)
+    expect(massPosition(150)).toBe(0)
+    expect(massPosition(150000)).toBe(1)
+    expect(massPosition(Math.sqrt(150 * 150000))).toBeCloseTo(0.5)
     expect(massPosition(1500)).toBeCloseTo(1 / 3)
     expect(massPosition(150001)).toBe(1)
   })

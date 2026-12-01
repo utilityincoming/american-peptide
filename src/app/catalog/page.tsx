@@ -1,5 +1,6 @@
 'use client'
 
+import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import CatalogMassGlyph from '@/components/CatalogMassGlyph'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
@@ -32,7 +33,7 @@ import {
 import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
 
-const MAX_COMPARE = 4
+const catalogSlugs = new Set(PEPTIDES.map(p => p.slug))
 const STORAGE_KEY = 'amp-catalog-compare-selected'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
@@ -100,6 +101,7 @@ export default function CatalogPage() {
   const [synthesisOverride, setSynthesisOverride] = useState<boolean | null>(null)
   const synthesisOpen = synthesisOverride ?? Boolean(feature || difficulty)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+  const [restored, setRestored] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
 
   const updateViewMode = useCallback((mode: 'grid' | 'list') => {
@@ -121,24 +123,24 @@ export default function CatalogPage() {
       if (!raw) return
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) {
-        const valid = parsed
-          .filter((s): s is string => typeof s === 'string')
-          .filter((s) => PEPTIDES.some((p) => p.slug === s))
-          .slice(0, MAX_COMPARE)
+        const valid = parseComparisonIds(parsed.filter((s): s is string => typeof s === 'string'), catalogSlugs)
         setSelected(valid)
       }
     } catch {
       /* ignore */
+    } finally {
+      setRestored(true)
     }
   }, [])
 
   useEffect(() => {
+    if (!restored) return
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(selected))
     } catch {
       /* ignore */
     }
-  }, [selected])
+  }, [restored, selected])
 
   const toggleSelected = useCallback((slug: string) => {
     setSelected((prev) => {
@@ -876,7 +878,7 @@ function CompareBar({
           </button>
           {canCompare ? (
             <Link
-              href={`/catalog/compare?ids=${selected.join(',')}`}
+              href={comparisonHref(selected)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-4 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
             >
               Compare

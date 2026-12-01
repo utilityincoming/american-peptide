@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import { activeMass, massSpectrum, peakError, saltShift } from '@/lib/biophysics/mass'
 import { listedBackbone } from '@/lib/biophysics/model'
-import { parseBenchNumber } from '@/lib/bench-calculator'
+import { calculatorHref, parseBenchNumber } from '@/lib/bench-calculator'
 import { useAnalyticalQuery } from './useAnalyticalQuery'
 
 interface Props {
@@ -34,8 +34,6 @@ export default function AnalyticalMassLab({
   const [content, setContent] = useState('')
   const [deletions, setDeletions] = useState(true)
   const vial = adjust ? activeMass(Number(gross), Number(purity), Number(content)) : null
-  const bench = new URLSearchParams({ vial: vial === null ? '' : String(Number(vial.toPrecision(12))) })
-  if (slug && !custom) bench.set('compound', slug)
   const ion = model?.ions[q.z - 1]
   const expected = q.neutral ? model?.mass : ion?.mz
   const error = expected && q.peak ? peakError(q.peak, expected) : null
@@ -316,7 +314,7 @@ export default function AnalyticalMassLab({
           {vial !== null && parseBenchNumber(String(vial)) > 0 ? (
             <p>
               {vial.toPrecision(6)} mg ·{' '}
-              <a className="text-accent underline" href={'/tools/reconstitution-calculator?' + bench}>
+              <a className="text-accent underline" href={calculatorHref({ vial: String(Number(vial.toPrecision(12))), compound: custom ? undefined : slug })}>
                 Use adjusted mass in calculator
               </a>
             </p>
