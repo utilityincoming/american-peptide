@@ -1,3 +1,5 @@
+import PartnerExit from '@/components/PartnerExit'
+import { RecordCompound } from '@/components/RecentPartnerAccess'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -926,6 +928,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </div>
           </aside>
         </div>
+        <RecordCompound slug={peptide.slug} />
+        <PartnerExit slug={peptide.slug} />
       </section>
     </div>
   )

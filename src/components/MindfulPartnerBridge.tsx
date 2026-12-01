@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { handoffUrl, partnerCode, partnerRoute, type PartnerSurface } from '@/config/partnerRoutes'
 import { trackHandoff } from '@/lib/handoffAnalytics'
 
+import { IS_APP_BUILD } from '@/lib/platform'
+
 interface Props {
   variant: PartnerSurface
   slug?: string
@@ -11,7 +13,11 @@ interface Props {
   vialSize?: number
 }
 
-export default function MindfulPartnerBridge({ variant, slug, compoundName, vialSize }: Props) {
+export default function MindfulPartnerBridge(props: Props) {
+  return IS_APP_BUILD ? null : <PartnerCard {...props} />
+}
+
+function PartnerCard({ variant, slug, compoundName, vialSize }: Props) {
   const card = useRef<HTMLElement>(null)
   const [online, setOnline] = useState(true)
   const [notice, setNotice] = useState('')
