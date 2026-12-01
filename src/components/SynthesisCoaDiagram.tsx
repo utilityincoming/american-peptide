@@ -2,7 +2,7 @@ import { ArrowRight, ClipboardList, Layers3, Filter, FileCheck2 } from 'lucide-r
 import type { Peptide } from '@/lib/peptides'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 
-export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) {
+export default function SynthesisCoaDiagram({ peptide }: { peptide: Peptide }) {
   const chain = inspectSequence(peptide.sequence, false)
   const count = chain?.residues.length
   const alternative = peptide.components?.length || peptide.syntheticFeatures?.some((feature) =>
@@ -10,13 +10,13 @@ export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) 
   )
   const stages = [
     { icon: ClipboardList, label: alternative ? 'Molecular spec' : 'Target spec & salt form', detail: count ? `${count} listed residues` : 'See catalog identity' },
-    { icon: Layers3, label: alternative ? 'Production route' : 'SPPS coupling cycles', detail: alternative ? 'See route notes' : count ? `${count} residues in spec` : 'Assembly stage' },
-    { icon: Filter, label: alternative ? 'Route-specific purification' : 'Prep-HPLC purification', detail: 'Purification check' },
+    { icon: Layers3, label: alternative ? 'Production route' : 'SPPS cycles', detail: alternative ? 'See route notes' : count ? `${count} residues in target` : 'Assembly stage' },
+    { icon: Filter, label: alternative ? 'Route-specific purification' : 'Prep-HPLC cut', detail: 'Purification check' },
     { icon: FileCheck2, label: alternative ? 'Identity and purity QC' : 'MS + analytical HPLC COA', detail: peptide.molecularWeight ? `${peptide.molecularWeight} Da reference` : 'Identity and purity' },
   ]
 
   return (
-    <figure className="bench-well mb-6 p-3">
+    <figure className="bench-well mb-6 p-3 tabular-nums">
       <figcaption className="mb-3 text-xs font-medium text-ink-muted">Production and verification overview</figcaption>
       <ol className="grid gap-2 md:grid-cols-4">
         {stages.map(({ icon: Icon, label, detail }, i) => (
@@ -33,6 +33,17 @@ export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) 
           </li>
         ))}
       </ol>
+      {!alternative && <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-hairline pt-3 text-xs text-ink">
+        <svg viewBox="0 0 190 60" role="img" aria-label="Illustrative analytical HPLC trace with a minor impurity peak and a main peak" className="h-16 w-48 max-w-full">
+          <title>Analytical HPLC peak identification example</title>
+          <path d="M4 4v51h180" stroke="var(--ink-muted)" fill="none" />
+          <path d="M5 51h39c5 0 6-11 9-11s4 11 9 11h43c9 0 11-44 16-44s7 44 17 44h44" stroke="var(--accent)" fill="none" strokeWidth="2"/>
+          <path d="M52 36l-6-11H24M125 7h39" fill="none" stroke="var(--ink-muted)" />
+          <text x="8" y="22" fontSize="11" fill="var(--ink)">Minor</text>
+          <text x="140" y="22" fontSize="11" fill="var(--ink)">Main</text>
+        </svg>
+        <p className="max-w-xs">Illustrative trace. A deletion impurity can produce a minor peak. Mass spectrometry helps confirm peak identity.</p>
+      </div>}
     </figure>
   )
 }

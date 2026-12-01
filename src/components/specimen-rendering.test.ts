@@ -1,8 +1,10 @@
+import CatalogScaleGlyph from './CatalogScaleGlyph'
+import { getPeptideBySlug } from '@/lib/peptides'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { formulaParts } from '@/lib/chemical-formula'
-import SequenceRibbon from './SequenceRibbon'
+import SequenceStrip from './SequenceStrip'
 import StructureCard from './StructureCard'
 
 describe('catalog specimen rendering', () => {
@@ -14,7 +16,7 @@ describe('catalog specimen rendering', () => {
   })
 
   it('links from an absent sequence to the structure and formula', () => {
-    const html = renderToStaticMarkup(createElement(SequenceRibbon, { structureHref: '#specimen' }))
+    const html = renderToStaticMarkup(createElement(SequenceStrip, { structureHref: '#specimen' }))
     expect(html).toContain('No linear unmodified sequence available.')
     expect(html).toContain('href="#specimen"')
     expect(html).not.toContain('Copy 1-letter')
@@ -48,6 +50,21 @@ describe('catalog structure preview', () => {
       peptide: { name: 'Fixture', sequence: 'GEPPPGKPADDAGLV', molecularWeight: 1419.54321, syntheticFeatures: ['Fatty-acid acylation'] },
     }))
     expect(html).toContain('15 aa · 1419.54321 Da · Fatty-acid acylation')
+    expect(html).not.toContain('<img')
+  })
+})
+
+describe('catalog mass scale', () => {
+  it.each([
+    ['5-amino-1mq', 'Small molecule'],
+    ['bpc-157', '15 aa'],
+    ['maritide', 'Conjugate'],
+    ['bimagrumab', 'Antibody'],
+  ])('labels the structure class or residue count for %s', (slug, label) => {
+    const peptide = getPeptideBySlug(slug)!
+    const html = renderToStaticMarkup(createElement(CatalogScaleGlyph, { peptide }))
+    expect(html).toContain(label)
+    expect(html).toContain('Logarithmic mass scale')
     expect(html).not.toContain('<img')
   })
 })

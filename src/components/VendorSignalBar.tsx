@@ -1,0 +1,13 @@
+import { trustSignals, type Vendor } from '@/lib/vendors'
+
+export default function VendorSignalBar({ vendor }: { vendor: Vendor }) {
+  const signals = trustSignals(vendor)
+  const label = signals.map(s => `${s.label}: ${s.earned ? s.pts : 0} of ${s.pts}`).join(', ')
+  return <svg viewBox="0 0 110 12" role="img" aria-label={label} className="h-3 w-24 text-accent">
+    <title>{`${vendor.name} transparency score breakdown`}</title>
+    {signals.map((signal, i) => {
+      const offset = signals.slice(0, i).reduce((x, s) => x + s.pts + 2, 1)
+      return <rect key={signal.key} x={offset} y="2" width={signal.pts} height="8" rx="2" stroke="currentColor" fill={signal.earned ? 'currentColor' : 'none'} />
+    })}
+  </svg>
+}

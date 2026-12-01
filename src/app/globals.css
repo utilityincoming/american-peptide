@@ -507,3 +507,4 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
 .residue-key:is(:hover, :focus-visible, [aria-pressed="true"]) {
   color: var(--ink-primary);
 }
+[data-residue="neutral"] { --residue-ink: var(--ink); }

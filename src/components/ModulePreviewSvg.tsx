@@ -1,15 +1,26 @@
 import { DESIGN_LAB, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 
-const previewSurface = 'bench-well mb-4 aspect-[280/106] w-full'
+import { sequenceStats } from '@/lib/amino-acids'
+
+import snapshot from '../../data/literature-snapshot.json'
+
+const trials = new Map(Object.values(snapshot.compounds).flatMap(compound =>
+  compound.trials.map(trial => [trial.nctId, trial] as const)))
+const phaseCounts = [1, 2, 3].map(phase =>
+  Array.from(trials.values()).filter(trial => trial.phase.includes(`PHASE${phase}`)).length)
+const maxCount = Math.max(1, ...phaseCounts)
+const forgeExample = Array.from('GADKS')
+const forgeStats = sequenceStats(forgeExample)
+const previewSurface = 'bench-well mb-4 aspect-[280/106] w-full tabular-nums'
 
 const previews: Record<string, { label: string; accent: string }> = {
   '/research': { label: 'A research question connected to three citation records', accent: 'var(--accent)' },
-  '/compounds/builder': { label: 'A five-residue sequence builder with one residue selected', accent: 'var(--accent-purple)' },
-  '/trials': { label: 'A schematic trial pipeline from Phase 1 through Phase 3', accent: 'var(--accent-blue)' },
+  '/compounds/builder': { label: 'GADKS sequence with calculated average molecular mass and net charge', accent: 'var(--accent-purple)' },
+  '/trials': { label: `Saved trial snapshot, ${snapshot.updatedAt.slice(0, 10)}. Phase 1 through 3 counts: ${phaseCounts.join(', ')}`, accent: 'var(--accent-blue)' },
   '/compounds': { label: 'A compound search field paired with a schematic structure and identifier', accent: 'var(--accent-amber)' },
 }
 
-export default function ResearchModulePreview({ href }: { href: string }) {
+export default function ModulePreviewSvg({ href }: { href: string }) {
   if (href === DESIGN_LAB.href) {
     return (
       <div className={`${previewSurface} grid content-center gap-2 px-3 sm:px-4`} aria-hidden="true">
@@ -67,20 +78,23 @@ export default function ResearchModulePreview({ href }: { href: string }) {
         </>}
         {href === '/compounds/builder' && <>
           <path d="M34 48h211" strokeOpacity=".55" />
-          {['G', 'A', 'D', 'K', 'S'].map((code, i) => (
+          {forgeExample.map((code, i) => (
             <g key={code}>
               <rect x={24 + i * 49} y="29" width="37" height="38" rx="4" fill={i === 2 ? 'currentColor' : 'var(--panel)'} />
               <text x={42.5 + i * 49} y="53" fill={i === 2 ? 'var(--surface)' : 'currentColor'} stroke="none" textAnchor="middle" fontSize="14" className="font-scientific">{code}</text>
             </g>
           ))}
-          <path d="M140 68v13h34" />
+          <text x="140" y="89" textAnchor="middle" stroke="none" fill="currentColor" fontSize="12">{forgeStats.mass.toFixed(2)} Da · net charge {forgeStats.netCharge}</text>
         </>}
         {href === '/trials' && <>
-          <path d="M48 52h180m-8-5 8 5-8 5" />
-          {[[48, 52], [128, 52], [228, 52]].map(([x, y], i) => (
-            <g key={x}>
-              <circle cx={x} cy={y} r="4" fill="var(--panel)" />
-              <text x={x} y="93" fill="currentColor" stroke="none" textAnchor="middle" fontSize="10" className="font-scientific">Phase {i + 1}</text>
+
+          <text x="15" y="18" fill="var(--ink-muted)" stroke="none" fontSize="11">Saved trials · {snapshot.updatedAt.slice(0, 10)}</text>
+          {phaseCounts.map((count, i) => (
+            <g key={i} transform={`translate(16 ${31 + i * 25})`}>
+              <text y="7" fill="currentColor" stroke="none" fontSize="11">Phase {i + 1}</text>
+              <rect x="56" width="162" height="8" rx="2" />
+              {count > 0 && <rect x="56" width={162 * count / maxCount} height="8" rx="2" fill="currentColor" />}
+              <text x="239" y="8" fill="currentColor" stroke="none" textAnchor="end" fontSize="12">{count}</text>
             </g>
           ))}
         </>}

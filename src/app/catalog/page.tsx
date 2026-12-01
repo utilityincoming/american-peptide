@@ -1,6 +1,6 @@
 'use client'
 
-import StructurePreview from '@/components/StructurePreview'
+import CatalogScaleGlyph from '@/components/CatalogScaleGlyph'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -689,7 +689,7 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
-        <StructurePreview compact peptide={peptide} name={peptide.name} cid={peptide.pubchemCid} />
+        <CatalogScaleGlyph peptide={peptide} />
 
         <div className="flex flex-wrap gap-1.5">
           {peptide.categories.slice(0, 3).map((cat) => (
@@ -705,11 +705,6 @@ function PeptideCard({
 
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[11px] text-ink/55 tabular-nums">
           <span className="inline-flex min-w-0 items-center gap-2">
-            <span className="truncate">
-              {peptide.molecularWeight
-                ? `${peptide.molecularWeight.toLocaleString()} Da`
-                : 'Reference entry'}
-            </span>
             {peptide.fdaApproved && (
               <span className="shrink-0 rounded-md border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent">
                 FDA

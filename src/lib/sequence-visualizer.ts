@@ -3,10 +3,10 @@ import { chargeAtPH, isoelectricPoint } from './peptide-properties'
 
 export const residueClasses = {
   hydrophobic: { label: 'Hydrophobic', codes: 'AVILMFYW', mark: '●' },
-  polar: { label: 'Polar uncharged', codes: 'STNQ', mark: '○' },
+  polar: { label: 'Polar uncharged', codes: 'STNQC', mark: '○' },
   basic: { label: 'Basic / positively charged', codes: 'KRH', mark: '+' },
   acidic: { label: 'Acidic / negatively charged', codes: 'DE', mark: '−' },
-  special: { label: 'Special / conformational', codes: 'CGP', mark: '◆' },
+  special: { label: 'Turn-prone (glycine / proline)', codes: 'GP', mark: '◆' },
   unknown: { label: 'Non-standard or unknown', codes: '', mark: '?' },
 }
 

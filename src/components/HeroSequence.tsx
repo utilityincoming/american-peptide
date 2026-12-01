@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import SequenceRibbon from './SequenceRibbon'
+import SequenceStrip from './SequenceStrip'
 
 export default function HeroSequence({ href, name, sequence }: {
   href: string
@@ -14,7 +14,7 @@ export default function HeroSequence({ href, name, sequence }: {
           <span className="font-semibold">{name} primary sequence</span>
         </div>
       </figcaption>
-      <div className="p-4 sm:p-6"><SequenceRibbon sequence={sequence} /></div>
+      <div className="p-4 sm:p-6"><SequenceStrip sequence={sequence} /></div>
       <div className="border-t border-hairline px-4 py-3 sm:px-6">
         <Link href={href} className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4">
           Read the {name} monograph

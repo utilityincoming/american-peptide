@@ -10,7 +10,8 @@ interface Props {
   structureHref?: string
 }
 
-export default function SequenceRibbon({ sequence, structureHref, features = [] }: Props) {
+export default function SequenceStrip({ sequence, structureHref, features = [] }: Props) {
+  const [mode, setMode] = useState<'Default' | 'Side-Chain Chemistry' | 'Hydropathy'>('Default')
   const id = useId()
   const [selected, setSelected] = useState(0)
   const [hovered, setHovered] = useState<number | null>(null)
@@ -56,7 +57,7 @@ export default function SequenceRibbon({ sequence, structureHref, features = [] 
   const endpoint = chain.nonlinear ? ['First listed', 'Last listed'] : ['N-terminus', 'C-terminus']
 
   return (
-    <div className="bench-well p-3 sm:p-4">
+    <div className="bench-well p-3 tabular-nums sm:p-4">
       <dl className="mb-3 grid grid-cols-3 gap-2 border-b border-hairline pb-3 text-xs text-ink-muted">
         <div><dt>Residues</dt><dd className="font-scientific text-ink">{residues.length}</dd></div>
         <div><dt>Est. charge at pH 7.4</dt><dd className="font-scientific text-ink">{chain.charge?.toFixed(2) ?? '—'}</dd></div>
@@ -76,15 +77,21 @@ export default function SequenceRibbon({ sequence, structureHref, features = [] 
           {structural.map((feature) => <span key={feature} className="scientific-badge">{feature}</span>)}
         </div>
       )}
+      <div role="group" aria-label="Residue coloring" className="mb-3 flex flex-wrap gap-1">
+        {(['Default', 'Side-Chain Chemistry', 'Hydropathy'] as const).map(option =>
+          <button type="button" key={option} aria-pressed={mode === option} onClick={() => setMode(option)}
+            className="rounded-md border border-hairline px-2 py-1 text-xs text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
+      </div>
       <div className="residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
         {residues.map((residue, i) => (
           <button
             key={i}
             type="button"
-            data-residue={residue.category}
+            data-residue={mode === 'Default' ? 'neutral' : mode === 'Side-Chain Chemistry' ? residue.category
+              : residue.hydropathy === null ? 'unknown' : residue.hydropathy > 0 ? 'hydrophobic' : 'polar'}
             className="residue-key font-scientific"
             tabIndex={i === selectedIndex ? 0 : -1}
-            aria-label={describe(i)}
+            aria-label={describe(i) + (residue.hydropathy === null ? '' : ` · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`)}
             aria-pressed={i === selectedIndex}
             title={residue.hydropathy === null ? describe(i) : `${describe(i)} · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}
@@ -100,7 +107,7 @@ export default function SequenceRibbon({ sequence, structureHref, features = [] 
               event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
             }}
           >
-            <span className="text-[9px]" aria-hidden="true">{residueClasses[residue.category].mark}</span>
+            <span className="text-[9px]" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Default' ? '·' : residueClasses[residue.category].mark}</span>
             <span className="break-all">{residue.label}</span>
             <span className="text-[9px] text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
           </button>
