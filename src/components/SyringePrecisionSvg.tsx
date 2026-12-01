@@ -2,16 +2,13 @@
 
 import { useState } from 'react'
 import { formatBenchValue } from '@/lib/bench-calculator'
-import { u100Scale, u100UnitsToMl, type U100Capacity } from '@/lib/reconstitution'
+import { u100UnitsToMl, type U100Capacity } from '@/lib/reconstitution'
 
-const START = 65
-const END = 530
-const WIDTH = END - START
+import { barrelStart as START, barrelWidth as WIDTH, syringeTelemetry } from '@/lib/peptide-visuals'
 
-export default function SyringeGauge({ units }: { units: number }) {
+export default function SyringePrecisionSvg({ units }: { units: number }) {
   const [selected, setSelected] = useState<U100Capacity | undefined>()
-  const { draw, capacity, fraction, warning } = u100Scale(units, selected)
-  const tickPosition = (tick: number) => START + tick * WIDTH / capacity
+  const { draw, capacity, fraction, warning, ticks, betweenTicks, fillPercent } = syringeTelemetry(units, selected)
   const scaleLabel = `${(capacity / 100).toFixed(1)} mL / ${capacity} units`
   const offset = fraction * WIDTH
   const mark = START + offset
@@ -26,10 +23,10 @@ export default function SyringeGauge({ units }: { units: number }) {
       : warning === 'precision'
       ? 'Low-volume draw: below 5 units, small reading errors have a larger effect on the measured volume.'
       : ''
-  const tone = warning === 'overflow' ? 'text-accent-red' : warning === 'precision' ? 'text-accent-amber' : 'text-accent'
+  const tone = warning === 'overflow' ? 'text-[var(--measurement-overflow)]' : warning === 'precision' ? 'text-[var(--measurement-caution)]' : 'text-[var(--measurement-ok)]'
 
   return (
-    <figure className="bench-well min-w-0 p-2 sm:p-4">
+    <figure className="bench-well min-w-0 p-2 tabular-nums sm:p-4">
       <label className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-medium text-ink-muted">
         Barrel size
         <select value={selected ?? ''} className="scientific-badge min-h-8 bg-panel text-ink"
@@ -42,6 +39,8 @@ export default function SyringeGauge({ units }: { units: number }) {
       </label>
       <svg viewBox="0 0 600 168" className={`block h-auto w-full ${tone}`} role="img"
         aria-label={`U-100 syringe. ${readout}. ${capacity} unit barrel. ${warningText}`.trim()}>
+        <title>U-100 barrel graduations and meniscus</title>
+        <desc>{`Scale in single units. Displayed fill: ${formatBenchValue(fillPercent)} percent.`}</desc>
         <g fill="none" stroke="var(--ink-muted)" strokeWidth="1.5">
           <path d="M5 100h35m0-7h12l13-8v30l-13-8H40Zm490-5h17v40h-17m17-11h28v-19h-28m28-8h10v35h-10Z" />
           <path d="M530 76v48" />
@@ -52,13 +51,12 @@ export default function SyringeGauge({ units }: { units: number }) {
             className="syringe-fill" style={{ transform: `scaleX(${fraction})` }} />
         </g>
         <rect x={START} y="79" width={WIDTH} height="42" rx="5" fill="none" stroke="var(--ink-muted)" />
-        <path d={Array.from({ length: capacity + 1 }, (_, tick) => tick % 10
-          ? `M${tickPosition(tick)} 121v${tick % 5 === 0 ? 9 : 5}` : '').join(' ')}
+        <path d={ticks.filter(t => t.unit % 10 !== 0).map(t => `M${t.x} 121v${t.length}`).join(' ')}
           fill="none" stroke="var(--ink-muted)" />
-        {Array.from({ length: capacity / 10 + 1 }, (_, i) => i * 10).map((tick) => (
+        {ticks.filter(t => t.unit % 10 === 0).map(({ x, unit: tick }) => (
           <g key={tick}>
-            <path d={`M${tickPosition(tick)} 121v13`} fill="none" stroke="var(--ink)" strokeWidth="1.6" />
-            <text x={tickPosition(tick)} y="153" textAnchor="middle" className="font-scientific"
+            <path d={`M${x} 121v13`} fill="none" stroke="var(--ink)" strokeWidth="1.6" />
+            <text x={x} y="153" textAnchor="middle" className="font-scientific"
               fontSize="15" fill="var(--ink)">{tick}</text>
           </g>
         ))}
@@ -78,6 +76,7 @@ export default function SyringeGauge({ units }: { units: number }) {
       </svg>
       <figcaption className="border-t border-hairline px-2 pt-2 text-xs text-ink-muted">
         <span className="tabular-nums">{scaleLabel} barrel · 1 unit = 0.01 mL</span>
+        {betweenTicks && <p>Between printed 1-unit graduations.</p>}
         {warningText && <p role="status" className={`mt-1 font-medium ${tone}`}>{warningText}</p>}
       </figcaption>
     </figure>

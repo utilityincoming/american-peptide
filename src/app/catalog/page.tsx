@@ -1,6 +1,9 @@
 'use client'
 
-import CatalogScaleGlyph from '@/components/CatalogScaleGlyph'
+import PartnerExit from '@/components/PartnerExit'
+import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
+import ComparisonProfiles from '@/components/ComparisonProfiles'
+import CatalogMassGlyph from '@/components/CatalogMassGlyph'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -31,7 +34,7 @@ import {
 import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
 
-const MAX_COMPARE = 4
+const catalogSlugs = new Set(PEPTIDES.map(p => p.slug))
 const STORAGE_KEY = 'amp-catalog-compare-selected'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
@@ -99,6 +102,7 @@ export default function CatalogPage() {
   const [synthesisOverride, setSynthesisOverride] = useState<boolean | null>(null)
   const synthesisOpen = synthesisOverride ?? Boolean(feature || difficulty)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+  const [restored, setRestored] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
 
   const updateViewMode = useCallback((mode: 'grid' | 'list') => {
@@ -120,24 +124,24 @@ export default function CatalogPage() {
       if (!raw) return
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) {
-        const valid = parsed
-          .filter((s): s is string => typeof s === 'string')
-          .filter((s) => PEPTIDES.some((p) => p.slug === s))
-          .slice(0, MAX_COMPARE)
+        const valid = parseComparisonIds(parsed.filter((s): s is string => typeof s === 'string'), catalogSlugs)
         setSelected(valid)
       }
     } catch {
       /* ignore */
+    } finally {
+      setRestored(true)
     }
   }, [])
 
   useEffect(() => {
+    if (!restored) return
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(selected))
     } catch {
       /* ignore */
     }
-  }, [selected])
+  }, [restored, selected])
 
   const toggleSelected = useCallback((slug: string) => {
     setSelected((prev) => {
@@ -587,6 +591,7 @@ export default function CatalogPage() {
 
           <div className="mt-14 border-t border-hairline pt-10">
             <OfflineReference />
+            <PartnerExit />
           </div>
         </div>
       </section>
@@ -689,7 +694,7 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
-        <CatalogScaleGlyph peptide={peptide} />
+        <CatalogMassGlyph peptide={peptide} />
 
         <div className="flex flex-wrap gap-1.5">
           {peptide.categories.slice(0, 3).map((cat) => (
@@ -833,7 +838,11 @@ function CompareBar({
     .filter((p): p is Peptide => Boolean(p))
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+    <div className="fixed inset-x-0 bottom-[var(--research-banner-height,0px)] z-40 max-h-[calc(100dvh-var(--research-banner-height,0px))] overflow-y-auto border-t border-hairline bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+      {canCompare && <details className="mx-auto max-h-[45dvh] max-w-6xl overflow-auto px-4 md:px-10">
+        <summary className="w-fit cursor-pointer py-2 text-xs font-medium text-accent">Preview selected profiles</summary>
+        <ComparisonProfiles peptides={peptides} />
+      </details>}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 md:px-10">
         <div className="flex items-center gap-2 text-xs text-ink/55">
           <GitCompareArrows className="h-4 w-4 text-accent" />
@@ -871,7 +880,7 @@ function CompareBar({
           </button>
           {canCompare ? (
             <Link
-              href={`/catalog/compare?ids=${selected.join(',')}`}
+              href={comparisonHref(selected)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-4 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
             >
               Compare

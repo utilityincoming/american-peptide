@@ -1,3 +1,6 @@
+import PartnerExit from '@/components/PartnerExit'
+import { RecordCompound } from '@/components/RecentPartnerAccess'
+import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -59,7 +62,8 @@ import TrustSignalMatrix from '@/components/TrustSignalMatrix'
 import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
-import SequenceStrip from '@/components/SequenceStrip'
+import SequencePropertyStrip from '@/components/SequencePropertyStrip'
+import AnalyticalMassLab from '@/components/AnalyticalMassLab'
 import StructurePreview from '@/components/StructurePreview'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
@@ -322,6 +326,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           <MonographJumpRail sections={[
             { id: 'identity', label: 'Identity' },
             { id: 'overview', label: 'Overview' },
+            ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
             { id: 'production', label: 'Production' },
             { id: 'sources', label: 'Sourcing' },
             { id: 'references', label: 'References' },
@@ -340,7 +345,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
               <div className="mb-4">
                 <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
-                <SequenceStrip sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+                <SequencePropertyStrip sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
               </div>
               <StructurePreview inlineOnly
                 peptide={peptide}
@@ -352,6 +357,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
                 weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
               />
+              <AnalyticalMassLab raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
               {(peptide.cas || peptide.uniprotId) && (
                 <dl className="mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
                   {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}
@@ -461,13 +467,15 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {peptide.mechanism && (
-              <Block title="Mechanism">
+              <Block id="mechanism" title="Mechanism">
                 <PathwayDiagram peptide={peptide} />
                 <p className="text-sm leading-relaxed text-ink/65">
                   {peptide.mechanism}
                 </p>
               </Block>
             )}
+
+            <MindfulPartnerBridge variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block title="Key research findings">
@@ -920,6 +928,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </div>
           </aside>
         </div>
+        <RecordCompound slug={peptide.slug} />
+        <PartnerExit slug={peptide.slug} />
       </section>
     </div>
   )

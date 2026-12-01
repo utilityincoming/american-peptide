@@ -1,7 +1,8 @@
 'use client'
 
+import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
-import SyringeGauge from '@/components/SyringeGauge'
+import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -252,8 +253,10 @@ export default function ReconstitutionCalculatorPage() {
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
             U-100 Insulin Syringe
           </h2>
-          <SyringeGauge units={calc.unitsPerInjection} />
+          <SyringePrecisionSvg units={calc.unitsPerInjection} />
         </section>
+
+        <MindfulPartnerBridge variant="calculator" slug={compoundCtx?.slug} compoundName={compoundCtx?.name} vialSize={parseBenchNumber(vialMg)} />
 
         {/* ── Reference table ── */}
         <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">

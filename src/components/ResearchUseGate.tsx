@@ -49,6 +49,7 @@ export default function ResearchUseGate() {
   const [showBanner, setShowBanner] = useState(false)
   // On-demand blocking modal, resolved by the awaiting research action.
   const [modal, setModal] = useState<{ resolve: (v: boolean) => void } | null>(null)
+  const bannerRef = useRef<HTMLDivElement>(null)
   const confirmRef = useRef<HTMLButtonElement | null>(null)
 
   // Decide whether to show the ambient banner, and keep it in sync if the
@@ -58,6 +59,22 @@ export default function ResearchUseGate() {
     sync()
     return subscribe(sync)
   }, [])
+
+  // Reserve the rendered banner height for fixed controls, including after
+  // text zoom, wrapping, or a viewport resize.
+  useEffect(() => {
+    const banner = bannerRef.current
+    if (!banner) return
+    const root = document.documentElement.style
+    const measure = () => root.setProperty('--research-banner-height', `${banner.offsetHeight}px`)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(banner)
+    return () => {
+      observer.disconnect()
+      root.removeProperty('--research-banner-height')
+    }
+  }, [showBanner, modal])
 
   // Register the imperative presenter so research actions can raise the modal.
   useEffect(() => {
@@ -116,15 +133,16 @@ export default function ResearchUseGate() {
     <>
       {showBanner && !modal && (
         <div
+          ref={bannerRef}
           role="region"
           aria-label={TITLE}
           className="fixed inset-x-0 bottom-0 z-[60] px-3 pb-3 sm:px-4 sm:pb-4"
         >
-          <div className="mx-auto flex w-full max-w-3xl items-center gap-3 rounded-xl border border-hairline bg-panel/95 p-3 shadow-[0_8px_30px_rgba(0,0,0,0.28)] backdrop-blur-sm sm:gap-3.5 sm:p-3.5">
+          <div className="mx-auto grid w-full max-w-3xl grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:gap-3 rounded-xl border border-hairline bg-panel/95 p-3 shadow-[0_8px_30px_rgba(0,0,0,0.28)] backdrop-blur-sm sm:gap-3.5 sm:p-3.5">
             <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent sm:inline-flex">
               <FlaskConical className="h-4 w-4" strokeWidth={1.75} />
             </div>
-            <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink/55">
+            <p className="col-span-2 min-w-0 flex-1 text-xs leading-relaxed text-ink-muted">
               <span className="font-semibold text-ink">{TITLE}.</span>{' '}
               A computational research &amp; educational reference —{' '}
               <span className="text-ink/80">not a medical device</span>. No medical advice,
@@ -139,7 +157,7 @@ export default function ResearchUseGate() {
             <button
               type="button"
               onClick={acknowledge}
-              className="shrink-0 rounded-lg bg-[#7EE0B5] px-3.5 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+              className="shrink-0 justify-self-start rounded-lg bg-[#7EE0B5] px-3.5 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
             >
               I understand
             </button>

@@ -37,6 +37,20 @@ export function serializeBenchQuery(state: BenchInputs & Pick<BenchState, 'compo
   return params.toString()
 }
 
+/** Only transfer supplied, valid values so the receiving preset can fill omitted fields. */
+export function calculatorHref(state: BenchState, route = '/tools/reconstitution-calculator'): string {
+  const params = new URLSearchParams()
+  if (state.compound && /^[a-z0-9][a-z0-9-]{0,99}$/i.test(state.compound)) {
+    params.set('compound', state.compound)
+    if (parseBenchNumber(String(state.mw))) params.set('mw', String(state.mw))
+  }
+  for (const field of fields) {
+    const value = state[field]
+    if (value && parseBenchNumber(value)) params.set(field, value)
+  }
+  return params.size ? route + '?' + params.toString() : route
+}
+
 export function formatBenchValue(value: number, digits = 4, minimum = 0): string {
   if (!Number.isFinite(value) || value < 0) return '—'
   if (value !== 0 && (value < 10 ** -digits || value >= 1e7)) return value.toExponential(3)

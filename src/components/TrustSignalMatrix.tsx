@@ -1,15 +1,12 @@
 import VendorSignalBar from './VendorSignalBar'
-import { trustSignals, type Vendor } from '@/lib/vendors'
+import { signalEvidence, trustSignals, type Vendor } from '@/lib/vendors'
 
 export default function TrustSignalMatrix({ vendor, score }: { vendor: Vendor; score: number }) {
   const signals = trustSignals(vendor)
-  const rows = signals.map(({ key, label, earned }) => ({
-    label,
-    status: !earned ? 'Undocumented'
-      : vendor.trust.reportBackedChecks?.some(check => check === key)
-        ? 'COA-backed' : 'Vendor-stated',
-    filled: earned ? vendor.trust.reportBackedChecks?.some(check => check === key) ? 14 : 7 : 0,
-  }))
+  const rows = signals.map(({ key, label, earned }) => {
+    const status: string = signalEvidence(vendor, key)
+    return { label, status, filled: status === 'COA-backed' ? 14 : earned ? 7 : 0 }
+  })
   const lab = vendor.trust.namedLab
   rows.push({ label: 'Named laboratory', status: lab ?? 'Undocumented', filled: lab ? 14 : 0 })
   return <figure className="bench-well mb-3 p-3">

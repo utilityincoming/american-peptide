@@ -1,3 +1,4 @@
+import { partnerRoutes, partnerCode } from '../config/partnerRoutes'
 // Vendor / affiliate directory for AmericanPeptide.com
 //
 // Forward-compatible scaffold for an affiliate-backed "where to source" layer.
@@ -295,6 +296,12 @@ export function trustSignals(
   return TRUST_RUBRIC.map((r) => ({ ...r, earned: Boolean(v.trust[r.key]) }))
 }
 
+/** Evidence for a criterion, independent of the points awarded for it. */
+export function signalEvidence(vendor: Vendor, key: TrustSignalKey) {
+  if (!vendor.trust[key]) return 'Undocumented'
+  return vendor.trust.reportBackedChecks?.some(check => check === key) ? 'COA-backed' : 'Vendor-stated'
+}
+
 // ── Data ──────────────────────────────────────────────────────────────────────
 // Adding an affiliate program (keep the discipline — this is the trust standard):
 //   1. Capture the public homepage (`url`) AND the referral link separately.
@@ -364,38 +371,8 @@ export const VENDORS: Vendor[] = [
       // doesn't say which fragment), ss-31 (not listed), the mists/blends, and
       // igf-1-lr3 / vip — listed there, but outside what 'all' covers (see below),
       // so this vendor never renders on those pages and a link would be dead data.
-      productUrls: {
-        'semaglutide': 'https://www.aminoclub.com/us/products/glp-1?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'tirzepatide': 'https://www.aminoclub.com/us/products/glp-2?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'retatrutide': 'https://www.aminoclub.com/us/products/glp-3?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'cagrilintide': 'https://www.aminoclub.com/us/products/cagrilintide?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'bpc-157': 'https://www.aminoclub.com/us/products/bpc-157?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'tb-500': 'https://www.aminoclub.com/us/products/tb-500?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'ghk-cu': 'https://www.aminoclub.com/us/products/ghk-cu?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'kpv': 'https://www.aminoclub.com/us/products/kpv?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'll-37': 'https://www.aminoclub.com/us/products/ll-37?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'sermorelin': 'https://www.aminoclub.com/us/products/sermorelin?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'ipamorelin': 'https://www.aminoclub.com/us/products/ipamorelin?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'tesamorelin': 'https://www.aminoclub.com/us/products/tesamorlin?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'mots-c': 'https://www.aminoclub.com/us/products/mots-c?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'nad-plus': 'https://www.aminoclub.com/us/products/nad-plus?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'aod-9604': 'https://www.aminoclub.com/us/products/aod-9604?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        '5-amino-1mq': 'https://www.aminoclub.com/us/products/5-amino-1mq?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'epitalon': 'https://www.aminoclub.com/us/products/epithalon?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'pinealon': 'https://www.aminoclub.com/us/products/pinealon?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'glutathione': 'https://www.aminoclub.com/us/products/glutathione?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'selank': 'https://www.aminoclub.com/us/products/selank?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'semax': 'https://www.aminoclub.com/us/products/semax?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'dsip': 'https://www.aminoclub.com/us/products/dsip?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'dihexa': 'https://www.aminoclub.com/us/products/dihexa?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'pt-141': 'https://www.aminoclub.com/us/products/pt-141?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'melanotan-1': 'https://www.aminoclub.com/us/products/melanotan-i?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'melanotan-2': 'https://www.aminoclub.com/us/products/melanotan-ii?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'thymosin-alpha-1': 'https://www.aminoclub.com/us/products/thymosin-alpha-1?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'ara-290': 'https://www.aminoclub.com/us/products/ara-290?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'snap-8': 'https://www.aminoclub.com/us/products/snap-8?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-        'ahk-cu': 'https://www.aminoclub.com/us/products/ahk-cu?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
-      },
+      productUrls: Object.fromEntries(Array.from(partnerRoutes, ([slug, route]) =>
+        [slug, `https://www.aminoclub.com${route.partnerPath}?utm_source=affiliate_marketing&code=${partnerCode}`])),
       code: 'AMERICANPEPTIDE',
       active: true,
     },

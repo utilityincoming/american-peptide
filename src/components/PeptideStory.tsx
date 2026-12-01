@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import SynthesisCoaDiagram from './SynthesisCoaDiagram'
+import SynthesisPipelineSvg from './SynthesisPipelineSvg'
 import {
   ArrowRight,
   Cpu,
@@ -35,7 +35,7 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
 
       <p className="mb-6 text-sm leading-relaxed text-ink/65">{story.intro}</p>
 
-      <SynthesisCoaDiagram peptide={peptide} />
+      <SynthesisPipelineSvg peptide={peptide} />
 
       <details><summary className="mb-4 cursor-pointer text-sm font-medium">Stage details and references</summary><ol className="relative space-y-5 border-l border-hairline pl-6">
         {story.beats.map((beat, i) => {

@@ -1,4 +1,5 @@
-import SyringeGauge from '@/components/SyringeGauge'
+import { calculatorHref } from '@/lib/bench-calculator'
+import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -148,13 +149,13 @@ export default function HomePage() {
             <div className="bench-well p-3 sm:p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <span className="text-sm font-semibold">Worked example</span>
-                <Link href="/tools/reconstitution-calculator?vial=5&dose=250&water=2"
+                <Link href={calculatorHref({ vial: '5', dose: '250', water: '2' })}
                   className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">
                   Open example <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               </div>
               <p className="mb-3 text-xs font-scientific text-ink-muted">5 mg vial · 2 mL diluent · 250 mcg target</p>
-              <SyringeGauge units={10} />
+              <SyringePrecisionSvg units={10} />
               <dl className="mt-3 grid grid-cols-2 gap-2">
                 <PreviewTile value="20" unit="whole doses per vial" />
                 <PreviewTile value="2,500" unit="mcg per mL" />

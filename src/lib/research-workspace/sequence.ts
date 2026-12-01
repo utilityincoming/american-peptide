@@ -91,17 +91,17 @@ export function residueTokens(raw: string): { label: string; standard: boolean }
   })
 }
 
-export function alignSequences(a: string[], b: string[]): DiffCell[] {
+export function alignSequences(a: string[], b: string[], substitution: (left: string, right: string) => number = (left, right) => left === right ? 1 : -1, gap = -1): DiffCell[] {
   const n = a.length
   const m = b.length
   const score = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0))
-  for (let i = 0; i <= n; i++) score[i][0] = -i
-  for (let j = 0; j <= m; j++) score[0][j] = -j
+  for (let i = 0; i <= n; i++) score[i][0] = i * gap
+  for (let j = 0; j <= m; j++) score[0][j] = j * gap
   for (let i = 1; i <= n; i++) {
     for (let j = 1; j <= m; j++) {
-      const diag = score[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 1 : -1)
-      const up = score[i - 1][j] - 1
-      const left = score[i][j - 1] - 1
+      const diag = score[i - 1][j - 1] + substitution(a[i - 1], b[j - 1])
+      const up = score[i - 1][j] + gap
+      const left = score[i][j - 1] + gap
       score[i][j] = Math.max(diag, up, left)
     }
   }
@@ -110,7 +110,7 @@ export function alignSequences(a: string[], b: string[]): DiffCell[] {
   let j = m
   while (i > 0 || j > 0) {
     if (i > 0 && j > 0) {
-      const diag = score[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 1 : -1)
+      const diag = score[i - 1][j - 1] + substitution(a[i - 1], b[j - 1])
       if (score[i][j] === diag) {
         const left = a[i - 1]
         const right = b[j - 1]
@@ -125,7 +125,7 @@ export function alignSequences(a: string[], b: string[]): DiffCell[] {
         continue
       }
     }
-    if (i > 0 && score[i][j] === score[i - 1][j] - 1) {
+    if (i > 0 && score[i][j] === score[i - 1][j] + gap) {
       cells.push({ a: a[i - 1], b: '·', kind: 'gap' })
       i--
     } else {
