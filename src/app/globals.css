@@ -3,11 +3,11 @@
 /* Shared theme roles. Dark basalt is the default; html.light applies the
    archival light palette. Category accents keep their existing semantic roles. */
 :root {
-  --ink: #F4F8F6;          /* soft white — easier on long reads than pure white */
-  --surface: #121C18;      /* page background — lifted basalt so green separates */
-  --surface-deep: #0A100E; /* deepest background (footers, code wells) */
-  --panel: #1A2822;        /* raised solid panels */
-  --accent: #7EE0B5;       /* leaf green — text, links, and filled controls */
+  --ink-primary: #F4F8F6;          /* soft white — easier on long reads than pure white */
+  --surface-base: #121C18;      /* page background — lifted basalt so green separates */
+  --surface-subtle: #0A100E; /* deepest background (footers, code wells) */
+  --surface-elevated: #1A2822;        /* raised solid panels */
+  --accent-primary: #7EE0B5;       /* leaf green — text, links, and filled controls */
   --accent-terra: #C97B4A; /* terracotta / canyon-clay brand accent */
   --accent-ocean: #4A90B8; /* two-oceans map blue, brand accent */
   /* Category accents — bright on dark; darkened in light for text contrast.
@@ -22,12 +22,12 @@
      same utility (border-hairline, bg-fill) reads correctly in both modes: a
      white wash on dark, a warm-ink wash on light (pitched stronger so it doesn't
      vanish on the near-white surface). They carry their own alpha — use without a modifier. */
-  --hairline: rgba(255, 255, 255, 0.07);        /* default border + divider */
+  --border-hairline: rgba(255, 255, 255, 0.07);        /* default border + divider */
   --hairline-strong: rgba(255, 255, 255, 0.12); /* emphasis border */
   --fill: rgba(255, 255, 255, 0.025);           /* subtle panel/control fill */
   --fill-strong: rgba(255, 255, 255, 0.05);     /* hover/active fill */
 
-  --ink-muted: #B0BCB6;
+  --ink-secondary: #B0BCB6;
   --research-notice: #282216;
   --research-notice-ink: #F4D69A;
   --research-notice-border: #775D31;
@@ -38,12 +38,12 @@
 }
 
 html.light {
-  --ink: #111315;
-  --ink-muted: #4C5054;
-  --surface: #F8F8F6;
-  --surface-deep: #EFEFEB;
-  --panel: #FFFFFF;
-  --accent: #1D4ED8;
+  --ink-primary: #111315;
+  --ink-secondary: #4C5054;
+  --surface-base: #F8F8F6;
+  --surface-subtle: #EFEFEB;
+  --surface-elevated: #FFFFFF;
+  --accent-primary: #1D4ED8;
   --research-notice: #FFF8E9;
   --research-notice-ink: #53370E;
   --research-notice-border: #C7A669;
@@ -54,10 +54,35 @@ html.light {
   --accent-purple: #7C3AED;
   --accent-amber: #9A6412; /* darker amber for legible text on light */
   --accent-red: #B14A3F;   /* darker clay-red for legible text on light */
-  --hairline: #D6D8D5;
+  --border-hairline: #D6D8D5;
   --hairline-strong: #898E88;
   --fill: #FFFFFF;
   --fill-strong: #EFEFEB;
+}
+
+:root, html.light {
+  --surface: var(--surface-base);
+  --panel: var(--surface-elevated);
+  --surface-deep: var(--surface-subtle);
+  --hairline: var(--border-hairline);
+  --ink: var(--ink-primary);
+  --ink-muted: var(--ink-secondary);
+  --accent: var(--accent-primary);
+  --residue-hydrophobic: var(--accent-primary);
+  --residue-polar: var(--accent-blue);
+  --residue-basic: var(--accent-purple);
+  --residue-acidic: var(--accent-red);
+  --residue-special: var(--accent-amber);
+  --tier-verified: var(--accent-primary);
+  --tier-reference: var(--ink-secondary);
+  --tier-provisional: var(--accent-amber);
+}
+
+html.light {
+  --residue-hydrophobic: #176343;
+  --residue-polar: #154CB8;
+  --residue-acidic: #973831;
+  --residue-special: #7A4D0D;
 }
 
 @theme inline {
@@ -95,6 +120,7 @@ html {
 }
 
 body {
+  font-variant-numeric: tabular-nums;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
@@ -405,11 +431,10 @@ html.theme-ready body * {
   font-size: .75rem;
 }
 
-[data-residue="hydrophobic"] { --residue-ink: var(--accent); }
-html.light [data-residue="hydrophobic"] { --residue-ink: #176343; }
-[data-residue="polar"] { --residue-ink: var(--accent-blue); }
-[data-residue="acidic"] { --residue-ink: var(--accent-red); }
-[data-residue="basic"] { --residue-ink: var(--accent-purple); }
+[data-residue="hydrophobic"] { --residue-ink: var(--residue-hydrophobic); }
+[data-residue="polar"] { --residue-ink: var(--residue-polar); }
+[data-residue="acidic"] { --residue-ink: var(--residue-acidic); }
+[data-residue="basic"] { --residue-ink: var(--residue-basic); }
 
 .residue-key {
   display: grid;
@@ -467,7 +492,7 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
   .hero-sequence .residue-key { min-width: 0; }
 }
 
-[data-residue="special"] { --residue-ink: var(--accent-amber); }
+[data-residue="special"] { --residue-ink: var(--residue-special); }
 [data-residue="unknown"] { --residue-ink: var(--ink-muted); }
 .residue-mark { color: var(--residue-ink); }
 .residue-key[data-residue="hydrophobic"] { border-radius: .4rem; }
@@ -476,3 +501,9 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
 .residue-key[data-residue="acidic"] { border-bottom-width: 3px; }
 .residue-key[data-residue="special"] { border-style: double; border-width: 3px; }
 .residue-key[data-residue="unknown"] { border-style: dotted; }
+
+
+.monograph-section { scroll-margin-top: 8rem; }
+.residue-key:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--ink-primary);
+}

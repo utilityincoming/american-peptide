@@ -12,19 +12,19 @@ export interface HueClasses {
 
 export const HUE_CLASSES: Record<TierHue, HueClasses> = {
   teal: {
-    text: 'text-accent',
+    text: 'text-[color:var(--tier-verified)]',
     fill: 'bg-accent/12',
     border: 'border-accent/30',
     dot: 'bg-accent',
   },
   slate: {
-    text: 'text-ink/75',
+    text: 'text-[color:var(--tier-reference)]',
     fill: 'bg-fill-strong',
     border: 'border-ink/20',
     dot: 'bg-ink/55',
   },
   amber: {
-    text: 'text-accent-amber',
+    text: 'text-[color:var(--tier-provisional)]',
     fill: 'bg-accent-amber/12',
     border: 'border-accent-amber/30',
     dot: 'bg-accent-amber',

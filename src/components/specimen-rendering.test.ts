@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { formulaParts } from '@/lib/chemical-formula'
-import SequenceVisualizer from './SequenceVisualizer'
+import SequenceRibbon from './SequenceRibbon'
 import StructureCard from './StructureCard'
 
 describe('catalog specimen rendering', () => {
@@ -14,7 +14,7 @@ describe('catalog specimen rendering', () => {
   })
 
   it('links from an absent sequence to the structure and formula', () => {
-    const html = renderToStaticMarkup(createElement(SequenceVisualizer, { structureHref: '#specimen' }))
+    const html = renderToStaticMarkup(createElement(SequenceRibbon, { structureHref: '#specimen' }))
     expect(html).toContain('No linear unmodified sequence available.')
     expect(html).toContain('href="#specimen"')
     expect(html).not.toContain('Copy 1-letter')

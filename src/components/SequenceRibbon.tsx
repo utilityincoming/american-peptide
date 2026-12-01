@@ -5,11 +5,12 @@ import { Copy } from 'lucide-react'
 import { inspectSequence, residueClasses } from '@/lib/sequence-visualizer'
 
 interface Props {
+  features?: readonly string[]
   sequence?: string | null
   structureHref?: string
 }
 
-export default function SequenceVisualizer({ sequence, structureHref }: Props) {
+export default function SequenceRibbon({ sequence, structureHref, features = [] }: Props) {
   const id = useId()
   const [selected, setSelected] = useState(0)
   const [hovered, setHovered] = useState<number | null>(null)
@@ -36,9 +37,18 @@ export default function SequenceVisualizer({ sequence, structureHref }: Props) {
   }
 
   const { residues, threeCopy } = chain
+  const structural = features.filter((feature) =>
+    /disulfide|cyclic|amide|acetylation|acylation|linker|glycosylated/i.test(feature),
+  )
+  const bridge = structural.some((feature) => /disulfide|cyclic/i.test(feature)) || chain.nonlinear
   const selectedIndex = Math.min(selected, residues.length - 1)
   const index = Math.min(hovered ?? selectedIndex, residues.length - 1)
   const active = residues[index]
+  const neighborhood = residues.slice(Math.max(0, index - 2), index + 3)
+  const localHydropathy = neighborhood.every((residue) => residue.hydropathy !== null)
+    ? neighborhood.reduce((sum, residue) => sum + (residue.hydropathy ?? 0), 0) / neighborhood.length
+    : null
+  const reportedBridge = chain.annotation?.match(/(\d+\s*[–-]\s*\d+)\s+disulfide/i)?.[1]
   const describe = (i: number) => {
     const residue = residues[i]
     return `${i + 1}. ${residue.name} (${residue.three}) · ${residueClasses[residue.category].label}${residue.mass === null ? '' : ` · ${residue.mass.toFixed(5)} Da`}`
@@ -56,6 +66,16 @@ export default function SequenceVisualizer({ sequence, structureHref }: Props) {
         <span>{endpoint[0]}{chain.nCap && ` · ${chain.nCap}`}</span>
         <span>{endpoint[1]}{chain.cCap && ` · ${chain.cCap}`}</span>
       </div>
+      {(bridge || structural.length > 0) && (
+        <div className="mb-2 flex flex-wrap items-center gap-2" aria-label="Catalog structural features">
+          {bridge && <svg viewBox="0 0 36 15" className="h-4 w-9 text-accent-blue" role="img" aria-label="Bridge or cyclic topology reported">
+            <path d="M3 12Q18-7 33 12" fill="none" stroke="currentColor" strokeDasharray="3 2" />
+            <circle cx="3" cy="12" r="2" fill="currentColor" /><circle cx="33" cy="12" r="2" fill="currentColor" />
+          </svg>}
+          {reportedBridge && <span className="scientific-badge">Disulfide {reportedBridge}</span>}
+          {structural.map((feature) => <span key={feature} className="scientific-badge">{feature}</span>)}
+        </div>
+      )}
       <div className="residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
         {residues.map((residue, i) => (
           <button
@@ -66,7 +86,7 @@ export default function SequenceVisualizer({ sequence, structureHref }: Props) {
             tabIndex={i === selectedIndex ? 0 : -1}
             aria-label={describe(i)}
             aria-pressed={i === selectedIndex}
-            title={describe(i)}
+            title={residue.hydropathy === null ? describe(i) : `${describe(i)} · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}
             onPointerLeave={() => setHovered(null)}
             onFocus={() => { setHovered(null); setSelected(i) }}
@@ -86,10 +106,12 @@ export default function SequenceVisualizer({ sequence, structureHref }: Props) {
           </button>
         ))}
       </div>
-      <p id={id} className="mt-3 border-t border-hairline pt-2 font-scientific text-xs leading-relaxed text-ink-muted">
+      <p id={id} className="mt-3 rounded-md border border-hairline bg-panel px-2.5 py-2 font-scientific text-xs leading-relaxed text-ink-muted">
         <span className="font-semibold text-ink">{active.name} ({active.three})</span>
         {' · '}{residueClasses[active.category].label}
         {active.mass === null ? ' · Reference mass unavailable' : ` · ${active.mass.toFixed(5)} Da monoisotopic residue mass`}
+        {active.hydropathy !== null && <> · Kyte–Doolittle {active.hydropathy.toFixed(1)}</>}
+        {localHydropathy !== null && <> · Local mean {localHydropathy.toFixed(1)} ({neighborhood.length} residues)</>}
         {chain.pI !== null && <> · Estimated pI {chain.pI.toFixed(2)}</>}
       </p>
       {chain.annotation && <p className="mt-2 text-xs text-ink-muted">{chain.nonlinear ? 'Listed backbone: ' : 'Catalog note: '}{chain.annotation}</p>}

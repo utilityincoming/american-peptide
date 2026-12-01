@@ -42,10 +42,12 @@ function positiveFinite(value: number): number {
   return Number.isFinite(value) && value > 0 ? value : 0
 }
 
-export function u100Scale(units: number) {
+export type U100Capacity = 30 | 50 | 100
+
+export function u100Scale(units: number, selectedCapacity?: U100Capacity) {
   const draw = positiveFinite(units)
-  const capacity = (draw <= 30 ? 30 : draw <= 50 ? 50 : 100)
-  const warning = draw > 100 ? 'overflow' : draw > 0 && draw < 5 ? 'precision' : null
+  const capacity = selectedCapacity ?? (draw <= 30 ? 30 : draw <= 50 ? 50 : 100)
+  const warning = draw > capacity ? 'overflow' : draw > 0 && draw < 5 ? 'precision' : null
   return { draw, capacity, fraction: Math.min(1, draw / capacity), warning }
 }
 

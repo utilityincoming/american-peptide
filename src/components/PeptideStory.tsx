@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SynthesisSchematic from './SynthesisSchematic'
 import {
   ArrowRight,
   Cpu,
@@ -22,7 +23,7 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
   const story = buildPeptideStory(peptide)
 
   return (
-    <div className="rounded-2xl border border-accent/15 bg-gradient-to-br from-[#7EE0B5]/[0.05] to-transparent p-6 md:p-7">
+    <div id="production" className="monograph-section rounded-2xl border border-accent/15 bg-gradient-to-br from-[#7EE0B5]/[0.05] to-transparent p-6 md:p-7">
       <div className="mb-3 flex items-center gap-2.5">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
           <Sparkles className="h-4 w-4" strokeWidth={1.75} />
@@ -33,6 +34,8 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
       </div>
 
       <p className="mb-6 text-sm leading-relaxed text-ink/65">{story.intro}</p>
+
+      <SynthesisSchematic peptide={peptide} />
 
       <ol className="relative space-y-5 border-l border-hairline pl-6">
         {story.beats.map((beat, i) => {

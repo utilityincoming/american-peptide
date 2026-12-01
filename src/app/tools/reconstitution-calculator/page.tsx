@@ -1,7 +1,7 @@
 'use client'
 
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
-import U100Syringe from '@/components/U100Syringe'
+import SyringeGauge from '@/components/SyringeGauge'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -252,7 +252,7 @@ export default function ReconstitutionCalculatorPage() {
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
             U-100 Insulin Syringe
           </h2>
-          <U100Syringe units={calc.unitsPerInjection} />
+          <SyringeGauge units={calc.unitsPerInjection} />
         </section>
 
         {/* ── Reference table ── */}
