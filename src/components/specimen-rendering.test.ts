@@ -40,3 +40,14 @@ describe('catalog specimen rendering', () => {
     expect(html).toContain('rel="noopener noreferrer"')
   })
 })
+
+describe('catalog structure preview', () => {
+  it('uses the backbone and full catalog mass for a conjugate with a CID', () => {
+    const html = renderToStaticMarkup(createElement(StructureCard, {
+      name: 'Fixture', cid: 123, compact: true,
+      peptide: { name: 'Fixture', sequence: 'GEPPPGKPADDAGLV', molecularWeight: 1419.54321, syntheticFeatures: ['Fatty-acid acylation'] },
+    }))
+    expect(html).toContain('15 aa · 1419.54321 Da · Fatty-acid acylation')
+    expect(html).not.toContain('<img')
+  })
+})

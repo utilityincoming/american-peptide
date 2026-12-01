@@ -1,6 +1,6 @@
 'use client'
 
-import MoleculeFingerprint from '@/components/MoleculeFingerprint'
+import StructurePreview from '@/components/StructurePreview'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -29,7 +29,6 @@ import {
   type SynthesisDifficulty,
 } from '@/lib/peptides'
 import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
-import CatalogMotif from '@/components/CatalogMotif'
 import OfflineReference from '@/components/OfflineReference'
 
 const MAX_COMPARE = 4
@@ -690,7 +689,7 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
-        <MoleculeFingerprint sequence={peptide.sequence} syntheticFeatures={peptide.syntheticFeatures} />
+        <StructurePreview compact peptide={peptide} name={peptide.name} cid={peptide.pubchemCid} />
 
         <div className="flex flex-wrap gap-1.5">
           {peptide.categories.slice(0, 3).map((cat) => (
@@ -728,29 +727,6 @@ function PeptideCard({
           </span>
         </div>
 
-      {BROWSE_SPOTLIGHT.some((slug) => slug === peptide.slug) && peptide.categories[0] && (
-        <CatalogMotif category={peptide.categories[0]} className="block h-auto w-32 text-accent" />
-      )}
-
-      <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-hairline pb-3 text-xs text-ink/75">
-        {peptide.categories.slice(0, 3).map((cat) => (
-          <li key={cat}>{CATEGORIES.find((c) => c.id === cat)?.label ?? cat}</li>
-        ))}
-        <li className="font-mono tabular-nums">
-          {peptide.molecularWeight
-            ? `${peptide.molecularWeight.toLocaleString()} Da`
-            : 'Reference entry'}
-        </li>
-        {peptide.fdaApproved && (
-          <li className="rounded-md border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-accent">
-            FDA approved
-          </li>
-        )}
-      </ul>
-
-      <p className="line-clamp-3 text-[13px] leading-relaxed text-ink/75">
-        {peptide.shortDescription}
-      </p>
     </div>
   )
 }

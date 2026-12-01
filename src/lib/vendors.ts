@@ -47,6 +47,9 @@ export function shipsToLabel(v: Vendor): string {
 }
 
 export interface VendorTrust {
+  /** Testing signals supported by externally checkable reports. */
+  reportBackedChecks?: readonly ('coaOnFile' | 'perBatchTesting' | 'thirdPartyTested')[]
+  namedLab?: string
   /** A third-party certificate of analysis is published / available on request. */
   coaOnFile: boolean
   /** Independent (not in-house) HPLC/MS purity testing. */
@@ -334,6 +337,8 @@ export const VENDORS: Vendor[] = [
     peptides: 'all',
     shipsTo: ['us'],
     trust: {
+      namedLab: 'MZ Biolabs / Janoshik',
+      reportBackedChecks: ['coaOnFile', 'perBatchTesting', 'thirdPartyTested'],
       // Sourced from the vendor's public claims + third-party COAs (MZ Biolabs /
       // Janoshik report numbers are independently verifiable). Not personally
       // confirmed, but COAs are externally checkable — stronger than self-report.
