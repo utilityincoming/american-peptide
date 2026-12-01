@@ -1,5 +1,6 @@
 'use client'
 
+import AgentPartnerFooter from '@/components/AgentPartnerFooter'
 import { useState, useRef, useEffect, useCallback, useReducer } from 'react'
 import { Send, SquarePen } from 'lucide-react'
 import { PeptideAgentIcon } from '@/components/ResearchToolIcons'
@@ -655,6 +656,8 @@ export default function ResearchPage() {
                     {msg.content}
                   </ReactMarkdown>
                 )}
+                {!loading && idx === messages.length - 1 && msg.role === 'assistant' && messages[idx - 1]?.role === 'user' &&
+                  <AgentPartnerFooter question={messages[idx - 1].content} answer={msg.content} />}
               </div>
             </div>
           ))}

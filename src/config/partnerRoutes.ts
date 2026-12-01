@@ -1,6 +1,6 @@
 export const partnerCode = 'AMERICANPEPTIDE'
 export const partnerOrigin = 'https://americanpeptide.net'
-export const surfaces = ['monograph', 'calculator', 'coa-decoder'] as const
+export const surfaces = ['monograph', 'calculator', 'coa-decoder', 'resource-hub', 'agent', 'recent'] as const
 export type PartnerSurface = typeof surfaces[number]
 
 interface PartnerRoute {
@@ -65,10 +65,10 @@ export function handoffUrl(surface: PartnerSurface, slug?: string) {
   const archive = surface === 'coa-decoder'
   const url = new URL(archive ? '/coa' : listed ? '/p/' + slug : '/store', partnerOrigin)
   url.searchParams.set('code', partnerCode)
-  if (listed || archive) {
+  if (listed || archive || surface === 'agent' || surface === 'resource-hub' || surface === 'recent') {
     url.searchParams.set('utm_source', 'americanpeptide')
     url.searchParams.set('utm_medium', surface)
-    url.searchParams.set('utm_campaign', listed && slug ? slug : 'coa-archive')
+    url.searchParams.set('utm_campaign', listed && slug ? slug : archive ? 'coa-archive' : 'store')
   }
   return url.href
 }

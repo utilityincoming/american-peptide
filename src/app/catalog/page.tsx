@@ -1,5 +1,6 @@
 'use client'
 
+import PartnerExit from '@/components/PartnerExit'
 import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import CatalogMassGlyph from '@/components/CatalogMassGlyph'
@@ -590,6 +591,7 @@ export default function CatalogPage() {
 
           <div className="mt-14 border-t border-hairline pt-10">
             <OfflineReference />
+            <PartnerExit />
           </div>
         </div>
       </section>

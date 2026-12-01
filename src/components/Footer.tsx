@@ -11,7 +11,7 @@ import { BrandMark } from './BrandMark'
 const LINKS = [
   { href: '/', label: 'Home' },
   // The sourcing link is web-only: the Play/TWA build ships no affiliate layer.
-  ...(IS_APP_BUILD ? [] : [{ href: '/us-peptides', label: 'Buy Peptides' }]),
+  ...(IS_APP_BUILD ? [] : [{ href: '/us-peptides', label: 'Buy Peptides' }, { href: '/buy', label: 'Partner resources' }]),
   { href: '/catalog', label: 'Catalog' },
   { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
   DESIGN_LAB,
