@@ -1,13 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { redirect as partnerRedirect } from '../edge/redirect'
 import { IS_APP_BUILD } from './lib/platform'
 
-// americanpeptide.net is the dedicated OUTBOUND-REDIRECT host. It serves only
-// the /go/<id> affiliate chokepoint, so commercial outbound leaves through .net
-// rather than the editorial americanpeptide.com domain — keeping the trust
-// domain's outbound link profile clean. Every other path on .net is a permanent
-// (308) redirect to the canonical .com equivalent, so the .net domain never
-// accrues a duplicate-content index of the main site.
-//
+// americanpeptide.net handles partner handoffs and /go referral links.
+// Other paths consolidate onto the editorial domain.
 // SAFE TO SHIP BEFORE DNS: the host check never matches on americanpeptide.com
 // or on Vercel preview hosts, so this is a no-op everywhere until .net is
 // attached to this project and its links are activated (see lib/redirect-origin).
@@ -128,14 +124,11 @@ export function middleware(req: NextRequest) {
     return NextResponse.next()
   }
 
-  // The one thing .net exists to serve: let the /go chokepoint run (it 302s out
-  // to the vendor and records the no-PII referral click, same as on .com).
-  // On web builds the app hostname redirects even for /go.
-  if (
-    (host === OUTBOUND_HOST || host === `www.${OUTBOUND_HOST}`) &&
-    (pathname === '/go' || pathname.startsWith('/go/'))
-  ) {
-    return NextResponse.next()
+  if (host === OUTBOUND_HOST || host === `www.${OUTBOUND_HOST}`) {
+    if (pathname === '/go' || pathname.startsWith('/go/')) return NextResponse.next()
+    if (!IS_APP_BUILD && (pathname === '/' || pathname === '/store' || pathname === '/coa' || pathname.startsWith('/p/'))) {
+      return partnerRedirect(req)
+    }
   }
 
   // Everything else consolidates to the canonical domain, preserving the path
