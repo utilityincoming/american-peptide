@@ -1,4 +1,4 @@
-import U100Syringe from '@/components/U100Syringe'
+import SyringeGauge from '@/components/SyringeGauge'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -145,23 +145,21 @@ export default function HomePage() {
               Calculate concentration and draw volume, then read the result on a scaled U-100 syringe.
               The calculator works offline after an online visit.
             </p>
-            <Link
-              href="/tools/reconstitution-calculator?vial=5&dose=250&water=2"
-              className="bench-well group block p-3 sm:p-4"
-            >
+            <div className="bench-well p-3 sm:p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <span className="text-sm font-semibold">Worked example</span>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-accent group-hover:underline">
+                <Link href="/tools/reconstitution-calculator?vial=5&dose=250&water=2"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">
                   Open example <ArrowRight aria-hidden="true" className="size-4" />
-                </span>
+                </Link>
               </div>
               <p className="mb-3 text-xs font-scientific text-ink-muted">5 mg vial · 2 mL diluent · 250 mcg target</p>
-              <U100Syringe units={10} />
+              <SyringeGauge units={10} />
               <dl className="mt-3 grid grid-cols-2 gap-2">
                 <PreviewTile value="20" unit="whole doses per vial" />
                 <PreviewTile value="2,500" unit="mcg per mL" />
               </dl>
-            </Link>
+            </div>
             <Link href="/tools/calculator-beta" className={`${textLink} mt-2`}>Pen and reverse calculations</Link>
           </section>
 

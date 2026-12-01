@@ -53,10 +53,12 @@ import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import { getLatestResearch } from '@/lib/freshness'
 import AgentPrompt from '@/components/AgentPrompt'
 import PeptideStory from '@/components/PeptideStory'
+import MonographJumpRail from '@/components/MonographJumpRail'
+import TrustScoreBar from '@/components/TrustScoreBar'
 import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
-import SequenceVisualizer from '@/components/SequenceVisualizer'
+import SequenceRibbon from '@/components/SequenceRibbon'
 import StructureCard from '@/components/StructureCard'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
@@ -315,7 +317,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
       {/* ── Body grid ── */}
       <section className="px-4 py-10 md:px-6 md:py-12">
-        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[125px_minmax(0,1fr)_300px] xl:gap-7">
+          <MonographJumpRail sections={[
+            { id: 'identity', label: 'Identity' },
+            { id: 'overview', label: 'Overview' },
+            { id: 'production', label: 'Production' },
+            { id: 'sources', label: 'Sourcing' },
+            { id: 'references', label: 'References' },
+          ]} />
           {/* Main column */}
           <div className="min-w-0 space-y-8">
             {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
@@ -326,11 +335,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
-            <section aria-labelledby="monograph-identity" className="bench-panel p-4 sm:p-6">
+            <section id="identity" aria-labelledby="monograph-identity" className="monograph-section bench-panel p-4 sm:p-6">
               <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
               <div className="mb-4">
                 <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
-                <SequenceVisualizer sequence={peptide.sequence} structureHref="#monograph-structure" />
+                <SequenceRibbon sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
               </div>
               <StructureCard
                 id="monograph-structure"
@@ -431,7 +440,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </div>
             </section>
 
-            <Block title="Overview">
+            <Block id="overview" title="Overview">
               <p className="text-sm leading-relaxed text-ink/65">
                 {peptide.description}
               </p>
@@ -834,40 +843,42 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             })()}
 
             {/* Sources panel — live trust-ranked vendors via generalized reconciliation helper, else status */}
-            {(() => {
-              const reconciliation = reconcileCompoundSources(peptide.slug)
-              // No vendors means two different things. On the Play build it's
-              // the whole directory being hidden; on the web it's a compound the
-              // peptide market doesn't supply. Same emptiness, opposite reasons.
-              if (!reconciliation.isReconciled)
-                return IS_APP_BUILD ? (
-                  <ReferenceEdition />
-                ) : (
-                  <ReferenceCompoundPanel peptide={peptide} />
+            <div id="sources" className="monograph-section">
+              {(() => {
+                const reconciliation = reconcileCompoundSources(peptide.slug)
+                // No vendors means two different things. On the Play build it's
+                // the whole directory being hidden; on the web it's a compound the
+                // peptide market doesn't supply. Same emptiness, opposite reasons.
+                if (!reconciliation.isReconciled)
+                  return IS_APP_BUILD ? (
+                    <ReferenceEdition />
+                  ) : (
+                    <ReferenceCompoundPanel peptide={peptide} />
+                  )
+                return (
+                  <div className="space-y-2">
+                    <SourcesPanel slug={peptide.slug} />
+                    {/* Deep link to the tiered sourcing aggregator — only where it
+                        exists, gated by the same rule /sources generates from. */}
+                    {reconciliation.hasSourcingPage && (
+                      <Link
+                        href={`/sources/${peptide.slug}`}
+                        className="flex items-center justify-between gap-2 rounded-2xl border border-accent/25 bg-accent/[0.05] px-5 py-3.5 text-sm font-medium text-accent transition-colors hover:bg-accent/[0.09]"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Layers className="h-4 w-4" strokeWidth={2} />
+                          Sources by evidence tier
+                        </span>
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                  </div>
                 )
-              return (
-                <div className="space-y-2">
-                  <SourcesPanel slug={peptide.slug} />
-                  {/* Deep link to the tiered sourcing aggregator — only where it
-                      exists, gated by the same rule /sources generates from. */}
-                  {reconciliation.hasSourcingPage && (
-                    <Link
-                      href={`/sources/${peptide.slug}`}
-                      className="flex items-center justify-between gap-2 rounded-2xl border border-accent/25 bg-accent/[0.05] px-5 py-3.5 text-sm font-medium text-accent transition-colors hover:bg-accent/[0.09]"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <Layers className="h-4 w-4" strokeWidth={2} />
-                        Sources by evidence tier
-                      </span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                </div>
-              )
-            })()}
+              })()}
+            </div>
 
             {/* Further reading — generated authoritative sources */}
-            <div className="rounded-2xl border border-hairline bg-fill p-5">
+            <div id="references" className="monograph-section rounded-2xl border border-hairline bg-fill p-5">
               <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-ink">
                 <BookOpen className="h-3.5 w-3.5" />
                 Further reading
@@ -912,14 +923,16 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 }
 
 function Block({
+  id,
   title,
   children,
 }: {
+  id?: string
   title: string
   children: React.ReactNode
 }) {
   return (
-    <div>
+    <div id={id} className={id ? 'monograph-section' : undefined}>
       <h2 className="mb-3 text-2xl font-semibold leading-tight text-ink">
         {title}
       </h2>
@@ -1148,9 +1161,7 @@ function VendorCard({
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <TierBadge claim={claim} showDate />
-          <span className="rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-semibold text-ink/70">
-            {score}/100
-          </span>
+
         </div>
       </div>
 
@@ -1168,6 +1179,7 @@ function VendorCard({
         </p>
       )}
 
+      <TrustScoreBar vendor={vendor} score={score} />
       <ul className="mb-3 space-y-1.5 text-xs">
         {signals.map((s) => (
           <li key={s.label} className="flex items-start gap-2">

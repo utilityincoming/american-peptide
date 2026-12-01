@@ -1,0 +1,49 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
+export default function MonographJumpRail({ sections }: {
+  sections: { id: string; label: string }[]
+}) {
+  const [active, setActive] = useState(sections[0]?.id)
+  useEffect(() => {
+    const nodes = sections.flatMap(({ id }) => document.getElementById(id) ?? [])
+    let frame = 0
+    const update = () => {
+      const header = document.querySelector('header.site-shell')
+      const line = Math.max(140, (header?.getBoundingClientRect().height ?? 64) + 72)
+      const positions = nodes.map((node) => ({ id: node.id, top: node.getBoundingClientRect().top }))
+      positions.sort((a, b) => a.top - b.top)
+      setActive((positions.filter(({ top }) => top <= line).at(-1) ?? positions[0])?.id)
+    }
+    const schedule = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [sections])
+
+  return (
+    <nav aria-label="On this monograph"
+      className="sticky top-16 z-20 min-w-0 self-start border-b border-hairline bg-surface py-2 lg:top-24 lg:rounded-xl lg:border lg:p-2">
+      <p className="hidden px-2 pb-2 text-xs font-semibold text-ink-muted lg:block">On this page</p>
+      <ul className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+        {sections.map(({ id, label }) => (
+          <li key={id} className="shrink-0">
+            <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+              className="block whitespace-nowrap rounded-md px-2.5 py-2 text-xs font-medium text-ink-muted hover:bg-fill-strong aria-[current=location]:bg-fill-strong aria-[current=location]:text-accent aria-[current=location]:underline">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

@@ -31,7 +31,7 @@ const residueMass: Record<string, number> = {
 
 const byThree = new Map(Object.values(AA_BY_CODE).map((aa) => [aa.three.toLowerCase(), aa.code]))
 
-export function inspectSequence(raw?: string | null) {
+export function inspectSequence(raw?: string | null, estimateCharge = true) {
   const source = raw?.trim()
   if (!source) return null
   const text = source.split(/\r?\n/).filter((line) => !line.trimStart().startsWith('>')).join('\n').trim()
@@ -71,6 +71,7 @@ export function inspectSequence(raw?: string | null) {
       name: aa?.name ?? (/^[X?]$/i.test(token) ? 'Unknown residue' : 'Non-standard or ambiguous residue'),
       category,
       mass: aa ? residueMass[aa.code] : null,
+      hydropathy: aa?.hydropathy ?? null,
     }
   })
 
@@ -78,7 +79,7 @@ export function inspectSequence(raw?: string | null) {
   const complete = codes.length === residues.length
   const nonlinear = /cycl|stapl|lactam|disulfide|branched|cross.link/i.test(annotation ?? '')
   const backboneOnly = Boolean(annotation || !complete || cCap?.toUpperCase() === 'NHET')
-  const charge = backboneOnly ? null : chargeAtPH(codes, 7.4, { acetylN: Boolean(nCap), amideC: Boolean(cCap) })
+  const charge = backboneOnly || !estimateCharge ? null : chargeAtPH(codes, 7.4, { acetylN: Boolean(nCap), amideC: Boolean(cCap) })
 
   return {
     residues,

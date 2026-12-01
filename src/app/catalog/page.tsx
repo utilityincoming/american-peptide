@@ -1,5 +1,6 @@
 'use client'
 
+import MoleculeFingerprint from '@/components/MoleculeFingerprint'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -688,6 +689,8 @@ function PeptideCard({
       <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink/55">
           {peptide.shortDescription}
         </p>
+
+        <MoleculeFingerprint sequence={peptide.sequence} syntheticFeatures={peptide.syntheticFeatures} />
 
         <div className="flex flex-wrap gap-1.5">
           {peptide.categories.slice(0, 3).map((cat) => (

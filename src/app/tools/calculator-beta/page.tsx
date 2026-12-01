@@ -21,7 +21,7 @@ import {
   type ReconPreset,
 } from '@/lib/reconstitution-presets'
 import { parseBenchNumber } from '@/lib/bench-calculator'
-import U100Syringe from '@/components/U100Syringe'
+import SyringeGauge from '@/components/SyringeGauge'
 import { MCG_PER_MG, U100_UNITS_PER_ML, mgToMcg, reconstitute, solveWaterForDraw } from '@/lib/reconstitution'
 import PkCalculators from '@/components/PkCalculators'
 import OfflineStatus from '@/components/OfflineStatus'
@@ -586,7 +586,7 @@ export default function CalculatorBetaPage() {
               U-100 Insulin Syringe
             </h2>
           </div>
-          <U100Syringe units={calc.unitsPerInjection} />
+          <SyringeGauge units={calc.unitsPerInjection} />
           <p className="mt-3 text-center text-[11px] text-ink/55">
             Each tick = 1 unit (0.01 mL). Major labeled marks every 10 units (0.1 mL).
           </p>

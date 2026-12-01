@@ -38,6 +38,9 @@ describe('bench calculator conversions', () => {
     expect(u100Scale(100).warning).toBeNull()
     expect(u100Scale(100.01)).toMatchObject({ capacity: 100, fraction: 1, warning: 'overflow' })
     expect(u100Scale(NaN).fraction).toBe(0)
+    expect(u100Scale(31, 30)).toMatchObject({ capacity: 30, fraction: 1, warning: 'overflow' })
+    expect(u100Scale(25, 50)).toMatchObject({ capacity: 50, fraction: 0.5, warning: null })
+    expect(u100Scale(0.5, 100)).toMatchObject({ capacity: 100, fraction: 0.005, warning: 'precision' })
   })
 })
 
