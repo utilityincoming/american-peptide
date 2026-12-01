@@ -3,7 +3,7 @@
 import PartnerExit from '@/components/PartnerExit'
 import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
-import CatalogMassGlyph from '@/components/CatalogMassGlyph'
+import CatalogTelemetryBar from '@/components/CatalogTelemetryBar'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -694,7 +694,7 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
-        <CatalogMassGlyph peptide={peptide} />
+        <CatalogTelemetryBar peptide={peptide} />
 
         <div className="flex flex-wrap gap-1.5">
           {peptide.categories.slice(0, 3).map((cat) => (

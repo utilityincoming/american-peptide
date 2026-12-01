@@ -1,3 +1,4 @@
+import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import PartnerExit from '@/components/PartnerExit'
 import { RecordCompound } from '@/components/RecentPartnerAccess'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
@@ -7,7 +8,6 @@ import { notFound } from 'next/navigation'
 import {
   breadcrumbJsonLd,
   buildAgentHandoffUrl,
-  buildCalculatorHandoffUrl,
   buildCorrectionHandoffUrl,
   datasetJsonLd,
   faqPageJsonLd,
@@ -161,11 +161,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const headToHeads = comparisonsFor([peptide.slug]).slice(0, 2)
 
   const preset = reconPresetFor(peptide.slug)
-  const calcHandoffHref = buildCalculatorHandoffUrl({
-    slug: peptide.slug,
-    molecularWeight: peptide.molecularWeight,
-    preset,
-  })
+  const analyticalState = {
+    compound: peptide.slug, mw: peptide.molecularWeight, seq: catalogSequence(peptide.sequence),
+  }
+  const calcHandoffHref = toolHref('calculator', { ...analyticalState, vial: preset?.vialMg }, preset)
   const agentHandoffHref = buildAgentHandoffUrl({
     slug: peptide.slug,
     name: peptide.name,
@@ -283,7 +282,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             <Link href={calcHandoffHref} className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
               Reconstitution calculator
             </Link>
-            <Link href="/tools/coa-decoder" className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
+            <Link href={toolHref('coa', analyticalState)} className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
               COA decoder
             </Link>
             <Link href="/methodology" className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
@@ -357,7 +356,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
                 weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
               />
-              <AnalyticalMassLab raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
+              <AnalyticalMassLab mw={peptide.molecularWeight} raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
               {(peptide.cas || peptide.uniprotId) && (
                 <dl className="mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
                   {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}

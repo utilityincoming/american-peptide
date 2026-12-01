@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { listedBackbone, solutionProfile } from '@/lib/biophysics/model'
+import { listedBackbone, modifiedSolutionProfile } from '@/lib/biophysics/model'
 import { globalAlignment } from '@/lib/biophysics/alignment'
 import { useAnalyticalQuery } from './useAnalyticalQuery'
 
@@ -13,14 +13,16 @@ interface Entry {
 const colors = ['var(--accent)', 'var(--residue-acidic)', 'var(--residue-special)', 'var(--residue-basic)']
 const dashes = [undefined, '6 2', '2 2', '8 2 2 2']
 
-export default function BiophysicalComparator({ entries }: { entries: Entry[] }) {
+export default function CompareBiophysicsPanel({ entries }: { entries: Entry[] }) {
   const q = useAnalyticalQuery()
   const [window, setWindow] = useState(7)
   const models = useMemo(
     () =>
       entries.flatMap((e) => {
         const seq = listedBackbone(e.sequence)
-        return seq ? [{ ...e, seq, ...solutionProfile(seq, window) }] : []
+        return seq ? [{ ...e, seq, ...modifiedSolutionProfile(seq, window, {
+          acetylN: /^Ac\s*-/i.test(e.sequence ?? ''), amideC: /-\s*NH2$/i.test(e.sequence ?? ''),
+        }) }] : []
       }),
     [entries, window],
   )
@@ -46,7 +48,7 @@ export default function BiophysicalComparator({ entries }: { entries: Entry[] })
     >
       <h2 className="text-xl font-semibold">Biophysical comparator</h2>
       <p>
-        Estimates use the listed, unmodified backbone with free termini. Molecular modifications can change
+        Estimates include explicit Ac- and -NH2 termini on the listed backbone. Other modifications can change
         charge and pI.
       </p>
       {entries
@@ -113,7 +115,7 @@ export default function BiophysicalComparator({ entries }: { entries: Entry[] })
                   return (
                     <g key={m.slug} stroke={colors[i]} fill="none">
                       <polyline points={coords} strokeWidth="2" strokeDasharray={dashes[i]} />
-                      {charge && <circle cx={x(m.pi / 14)} cy={66} r="3" fill="var(--panel)" />}
+                      {charge && m.pi !== null && <circle cx={x(m.pi / 14)} cy={66} r="3" fill="var(--panel)" />}
                       {values.length === 1 && <circle cx={x(0.5)} cy={y(values[0], limit)} r="2" />}
                     </g>
                   )
@@ -135,7 +137,7 @@ export default function BiophysicalComparator({ entries }: { entries: Entry[] })
             <svg width="24" height="8" className="mr-2 inline" aria-hidden="true">
               <path d="M0 4h24" stroke={colors[i]} strokeWidth="2" strokeDasharray={dashes[i]} />
             </svg>
-            {m.name} · pI {m.pi.toFixed(2)} · charge {m.curve[Math.round(q.ph * 10)].charge.toFixed(2)} at pH{' '}
+            {m.name} · pI {m.pi?.toFixed(2) ?? 'no unique crossing'} · charge {m.curve[Math.round(q.ph * 10)].charge.toFixed(2)} at pH{' '}
             {q.ph.toFixed(1)}
           </li>
         ))}

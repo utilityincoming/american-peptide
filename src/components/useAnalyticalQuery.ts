@@ -1,5 +1,6 @@
 'use client'
 import { useSyncExternalStore } from 'react'
+import { parseToolState } from '@/lib/tool-handoff'
 import { analyticalQuery, writeQuery } from '@/lib/biophysics/query'
 
 function subscribe(update: () => void) {
@@ -21,5 +22,5 @@ export function useAnalyticalQuery() {
     history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash)
     window.dispatchEvent(new Event('analysis-query'))
   }
-  return { ...analyticalQuery(search), update }
+  return { ...analyticalQuery(search), handoff: parseToolState(search), update }
 }

@@ -30,10 +30,14 @@ export const saltShift = { 'Free base': 0, Acetate: 60.02112937, TFA: 113.992863
 const massOf = (atoms: number[], weights: number[]) => atoms.reduce((sum, n, i) => sum + n * weights[i], 0)
 
 export function massSpectrum(sequence: string) {
-  if (!/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(sequence)) return null
-  const atoms = [0, 2, 0, 1, 0]
+  const match = /^(Ac-)?([ACDEFGHIKLMNPQRSTVWY]+)(-NH2)?$/.exec(sequence)
+  if (!match) return null
+  const [, acetyl, backbone, amide] = match
+  // Terminal water, plus C2H2O for N-acetylation and NH minus O for C-amidation.
+  const atoms = [acetyl ? 2 : 0, 2 + (acetyl ? 2 : 0) + (amide ? 1 : 0), amide ? 1 : 0,
+    1 + (acetyl ? 1 : 0) - (amide ? 1 : 0), 0]
   const positions = new Map<string, number[]>()
-  Array.from(sequence).forEach((code, index) => {
+  Array.from(backbone).forEach((code, index) => {
     residues[code].forEach((n, i) => {
       atoms[i] += n
     })
@@ -47,7 +51,7 @@ export function massSpectrum(sequence: string) {
       z,
       mz: mass / z + proton,
       deletions:
-        sequence.length === 1
+        backbone.length === 1
           ? []
           : Array.from(positions, ([code, sites]) => ({
               code,

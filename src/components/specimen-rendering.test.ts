@@ -1,4 +1,4 @@
-import CatalogMassGlyph from './CatalogMassGlyph'
+import CatalogTelemetryBar from './CatalogTelemetryBar'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -62,7 +62,7 @@ describe('catalog mass scale', () => {
     ['bimagrumab', 'Antibody'],
   ])('labels the structure class or residue count for %s', (slug, label) => {
     const peptide = getPeptideBySlug(slug)!
-    const html = renderToStaticMarkup(createElement(CatalogMassGlyph, { peptide }))
+    const html = renderToStaticMarkup(createElement(CatalogTelemetryBar, { peptide }))
     expect(html).toContain(label)
     expect(html).toContain('Logarithmic mass scale')
     expect(html).not.toContain('<img')

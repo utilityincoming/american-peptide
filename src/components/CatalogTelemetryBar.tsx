@@ -9,7 +9,7 @@ const motifs = {
   antibody: 'M4 3l7 8 7-8M6 3l5 6 5-6M11 10v11',
 }
 
-export default function CatalogMassGlyph({ peptide }: { peptide: Peptide }) {
+export default function CatalogTelemetryBar({ peptide }: { peptide: Peptide }) {
   const { classification, motif, count } = catalogStructure(peptide)
   const tags = [motif === 'antibody' && classification !== 'conjugate' ? 'Antibody' : classification?.replace('-', ' '),
     count && `${count} aa`].filter(Boolean)
