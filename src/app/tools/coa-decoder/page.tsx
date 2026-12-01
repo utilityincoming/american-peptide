@@ -1,5 +1,6 @@
 'use client'
 
+import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -877,6 +878,8 @@ export default function CoaDecoderPage() {
               </p>
             </div>
           )}
+          {report && <MindfulPartnerBridge variant="coa-decoder" slug={report.detectedPeptide?.slug} />}
+
           <AnalyticalMassLab editable
             reportedPurity={report?.fields.find(f=>f.key==='purity')?.value}
             reportedContent={report?.fields.find(f=>f.key==='peptideContent')?.value}

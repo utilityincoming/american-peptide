@@ -1,5 +1,6 @@
 'use client'
 
+import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
 import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 
@@ -254,6 +255,8 @@ export default function ReconstitutionCalculatorPage() {
           </h2>
           <SyringePrecisionSvg units={calc.unitsPerInjection} />
         </section>
+
+        <MindfulPartnerBridge variant="calculator" slug={compoundCtx?.slug} compoundName={compoundCtx?.name} vialSize={parseBenchNumber(vialMg)} />
 
         {/* ── Reference table ── */}
         <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">

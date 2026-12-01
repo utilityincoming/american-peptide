@@ -1,3 +1,4 @@
+import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -471,6 +472,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 </p>
               </Block>
             )}
+
+            <MindfulPartnerBridge variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block title="Key research findings">
