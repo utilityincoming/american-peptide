@@ -1,8 +1,8 @@
-import { ArrowRight, ClipboardList, Layers3, Filter, FileCheck2 } from 'lucide-react'
+import { ClipboardList, Layers3, Filter, FileCheck2 } from 'lucide-react'
 import type { Peptide } from '@/lib/peptides'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 
-export default function SynthesisCoaDiagram({ peptide }: { peptide: Peptide }) {
+export default function SynthesisFlowSvg({ peptide }: { peptide: Peptide }) {
   const chain = inspectSequence(peptide.sequence, false)
   const count = chain?.residues.length
   const alternative = peptide.components?.length || peptide.syntheticFeatures?.some((feature) =>
@@ -21,14 +21,14 @@ export default function SynthesisCoaDiagram({ peptide }: { peptide: Peptide }) {
       <ol className="grid gap-2 md:grid-cols-4">
         {stages.map(({ icon: Icon, label, detail }, i) => (
           <li key={label} className="grid min-w-0 content-start gap-1 rounded-lg border border-hairline bg-panel p-2.5">
-            <span className="flex items-center justify-between gap-2 text-accent">
-              <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
-              <span className="flex items-center gap-1">
-                <span className="font-scientific text-[10px] text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
-                {i < stages.length - 1 && <ArrowRight aria-hidden="true" className="h-3 w-3 rotate-90 md:rotate-0" />}
-              </span>
-            </span>
-            <span className="text-xs font-semibold leading-snug">{label}</span>
+            <svg viewBox="0 0 120 32" role="img" aria-label={`Stage ${i + 1}: ${label}`} className="h-8 w-full text-accent">
+              <title>{`Stage ${i + 1}: ${label}`}</title>
+              <desc>{detail}</desc>
+              <circle cx="16" cy="16" r="14" fill="var(--panel)" stroke="currentColor" />
+              <Icon x="8" y="8" width="16" height="16" aria-hidden="true" strokeWidth={1.75} />
+              {i < stages.length - 1 && <path d="M32 16h79m-5-5 5 5-5 5" fill="none" stroke="currentColor" />}
+            </svg>
+            <span className="text-xs font-semibold leading-snug">{i + 1}. {label}</span>
             <span className="font-scientific text-[10px] leading-snug text-ink-muted">{detail}</span>
           </li>
         ))}
@@ -36,6 +36,7 @@ export default function SynthesisCoaDiagram({ peptide }: { peptide: Peptide }) {
       {!alternative && <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-hairline pt-3 text-xs text-ink">
         <svg viewBox="0 0 190 60" role="img" aria-label="Illustrative analytical HPLC trace with a minor impurity peak and a main peak" className="h-16 w-48 max-w-full">
           <title>Analytical HPLC peak identification example</title>
+          <desc>A schematic minor peak precedes a larger main peak. No batch measurements are shown.</desc>
           <path d="M4 4v51h180" stroke="var(--ink-muted)" fill="none" />
           <path d="M5 51h39c5 0 6-11 9-11s4 11 9 11h43c9 0 11-44 16-44s7 44 17 44h44" stroke="var(--accent)" fill="none" strokeWidth="2"/>
           <path d="M52 36l-6-11H24M125 7h39" fill="none" stroke="var(--ink-muted)" />

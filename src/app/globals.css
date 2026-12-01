@@ -68,6 +68,10 @@ html.light {
   --ink: var(--ink-primary);
   --ink-muted: var(--ink-secondary);
   --accent: var(--accent-primary);
+  --measurement-ok: var(--accent);
+  --measurement-caution: var(--residue-special);
+  --measurement-overflow: var(--residue-acidic);
+  --residue-neutral: var(--ink);
   --residue-hydrophobic: var(--accent-primary);
   --residue-polar: var(--accent-blue);
   --residue-basic: var(--accent-purple);
@@ -507,4 +511,4 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
 .residue-key:is(:hover, :focus-visible, [aria-pressed="true"]) {
   color: var(--ink-primary);
 }
-[data-residue="neutral"] { --residue-ink: var(--ink); }
+[data-residue="neutral"] { --residue-ink: var(--residue-neutral); }

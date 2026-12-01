@@ -1,4 +1,4 @@
-import SyringeGauge from '@/components/SyringeGauge'
+import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -154,7 +154,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="mb-3 text-xs font-scientific text-ink-muted">5 mg vial · 2 mL diluent · 250 mcg target</p>
-              <SyringeGauge units={10} />
+              <SyringePrecisionSvg units={10} />
               <dl className="mt-3 grid grid-cols-2 gap-2">
                 <PreviewTile value="20" unit="whole doses per vial" />
                 <PreviewTile value="2,500" unit="mcg per mL" />
