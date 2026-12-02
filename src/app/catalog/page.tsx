@@ -664,12 +664,13 @@ function PeptideCard({
             <Link
               href={`/catalog/${peptide.slug}`}
               aria-label={`View ${peptide.name}`}
+              aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
               className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-current after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
             >
               {peptide.name}
             </Link>
           </h3>
-          <MotifSnippet hit={hit} />
+          <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
           {peptide.aliases?.[0] && (
             <p className="mt-0.5 text-xs text-ink/70">aka {peptide.aliases[0]}</p>
           )}
@@ -773,6 +774,7 @@ function PeptideListRow({
       <Link
         href={`/catalog/${peptide.slug}`}
         aria-label={`View ${peptide.name}`}
+        aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
         className="absolute inset-0 z-0"
       />
       <div className="pointer-events-none relative z-10 flex min-w-0 flex-1 items-center gap-4">
@@ -792,7 +794,7 @@ function PeptideListRow({
               </span>
             )}
           </div>
-          <MotifSnippet hit={hit} />
+          <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
           {peptide.aliases?.[0] && (
             <p className="truncate text-[11px] text-ink/50">
               aka {peptide.aliases[0]}

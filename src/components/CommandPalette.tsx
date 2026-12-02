@@ -24,7 +24,7 @@ import {
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 
 import { commandFilters, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
-import MotifSnippet from './MotifSnippet'
+import MotifSnippet, { describeMotif } from './MotifSnippet'
 
 type ItemKind = 'peptide' | 'category' | 'page'
 
@@ -415,6 +415,9 @@ export default function CommandPalette() {
                 onKeyDown={onInputKey}
                 placeholder="Search names, motifs, or filters like fda:yes…"
                 className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink/55 focus:outline-none"
+                role="combobox"
+                aria-expanded="true"
+                aria-autocomplete="list"
                 aria-label="Search query"
                 aria-controls="cmd-results"
                 aria-activedescendant={
@@ -447,6 +450,7 @@ export default function CommandPalette() {
               ref={listRef}
               id="cmd-results"
               role="listbox"
+              aria-label="Search results"
               className="max-h-[60vh] overflow-y-auto px-2 py-2"
             >
               {flat.length === 0 ? (
@@ -473,6 +477,7 @@ export default function CommandPalette() {
                             key={item.id}
                             id={`cmd-${item.id}`}
                             role="option"
+                            aria-label={item.hit ? item.label + '. ' + describeMotif(item.hit) : undefined}
                             aria-selected={active}
                             data-cmd-index={idx}
                             onMouseEnter={() => setSelected(idx)}
