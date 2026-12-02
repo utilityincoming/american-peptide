@@ -552,6 +552,25 @@ export const VENDORS: Vendor[] = [
     notes:
       'Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
   },
+  {
+    id: 'biolongevity-labs',
+    name: 'BioLongevity Labs',
+    url: 'https://biolongevitylabs.com',
+    blurb: 'American Peptide referral partner.',
+    peptides: [],
+    shipsTo: [],
+    directoryListed: false,
+    trust: {
+      coaOnFile: false, thirdPartyTested: false, perBatchTesting: false,
+      reshipPolicy: false, refundPolicy: false,
+    },
+    affiliate: {
+      active: true,
+      trackedPath: '/go/biolongevity-labs',
+      url: 'https://biolongevitylabs.com/r/americanpeptide',
+      code: 'americanpeptide',
+    },
+  },
 ]
 
 // ── What "all" actually means ─────────────────────────────────────────────────
