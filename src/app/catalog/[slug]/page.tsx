@@ -246,7 +246,27 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       {/* ── Title block ── */}
       <section className="border-b border-hairline px-4 py-10 md:px-6 md:py-12">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+          <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">
+            {peptide.name}
+          </h1>
+          <p className="max-w-3xl text-base leading-relaxed text-ink md:text-lg">
+            <GlossaryText text={peptide.shortDescription} />
+          </p>
+          {/* Page-level evidence rollup (the Standard §3): the LOWEST tier among
+              the monograph's load-bearing figures, so a reader calibrates before
+              scrolling. Identity claims are excluded; a page with no empirical
+              figure shows no floor rather than borrowing one from its chemistry. */}
+          <EvidenceFloor
+            claims={catalogClaims(peptide)}
+            loadBearing={isLoadBearing}
+            className="mt-5"
+          />
+          {peptide.aliases && peptide.aliases.length > 0 && (
+            <p className="my-3 text-sm text-ink-muted">
+              Also known as {peptide.aliases.join(' · ')}
+            </p>
+          )}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             {peptide.categories.map((cat) => (
               <Link
                 key={cat}
@@ -264,17 +284,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
           </div>
 
-          <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">
-            {peptide.name}
-          </h1>
-          {peptide.aliases && peptide.aliases.length > 0 && (
-            <p className="mb-5 text-sm text-ink/55">
-              Also known as {peptide.aliases.join(' · ')}
-            </p>
-          )}
-          <p className="max-w-3xl text-base leading-relaxed text-ink/65 md:text-lg">
-            <GlossaryText text={peptide.shortDescription} />
-          </p>
           <nav aria-label="Explore" className="mt-5 flex flex-wrap gap-2 text-xs">
             {areas.map((area) => (
               <Link
@@ -310,15 +319,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Link>
             ))}
           </nav>
-          {/* Page-level evidence rollup (the Standard §3): the LOWEST tier among
-              the monograph's load-bearing figures, so a reader calibrates before
-              scrolling. Identity claims are excluded; a page with no empirical
-              figure shows no floor rather than borrowing one from its chemistry. */}
-          <EvidenceFloor
-            claims={catalogClaims(peptide)}
-            loadBearing={isLoadBearing}
-            className="mt-5"
-          />
           <LastUpdated
             date={latest.fetchedAt}
             label="Research refreshed"

@@ -669,6 +669,7 @@ function PeptideCard({
               {peptide.name}
             </Link>
           </h3>
+          <MotifSnippet hit={hit} />
           {peptide.aliases?.[0] && (
             <p className="mt-0.5 text-xs text-ink/70">aka {peptide.aliases[0]}</p>
           )}
@@ -712,7 +713,6 @@ function PeptideCard({
           {peptide.shortDescription}
         </p>
 
-        <MotifSnippet hit={hit} />
         <CatalogTelemetryBar peptide={peptide} />
 
         <div className="flex flex-wrap gap-1.5">
