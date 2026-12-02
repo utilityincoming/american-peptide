@@ -192,6 +192,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       label: 'UniProt entry',
       href: `https://www.uniprot.org/uniprotkb/${peptide.uniprotId}`,
     })
+  if (peptide.slug === 'apelin-13') {
+    references.push(
+      { label: 'Exercise, apelin and aging muscle (Vinel et al.)', href: 'https://pubmed.ncbi.nlm.nih.gov/30061698/' },
+      { label: 'Compare the receptor targets of retatrutide', href: '/catalog/retatrutide' },
+      { label: 'Elabela, another endogenous APJ agonist', href: '/catalog/elabela' },
+    )
+  }
   const pubmedSearch = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(peptide.name)}`
   const trialSearch = `https://clinicaltrials.gov/search?term=${encodeURIComponent(peptide.name)}`
   references.push(

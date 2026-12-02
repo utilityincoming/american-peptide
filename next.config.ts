@@ -77,6 +77,8 @@ const nextConfig: NextConfig = {
   // tool aliases (/design-lab, /coa-decoder) and /compounds/:slug → /catalog/:slug.
   async redirects() {
     return [
+      { source: '/catalog/apelin', destination: '/catalog/apelin-13', permanent: true },
+      { source: '/catalog/apelin.md', destination: '/catalog/apelin-13.md', permanent: true },
       {
         source: '/compare',
         destination: '/catalog/compare#comparison-guides',

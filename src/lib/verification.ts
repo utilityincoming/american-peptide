@@ -20,7 +20,7 @@ export const PUBCHEM_VERIFIED: Record<string, VerificationRecord> = {
   'ahk-cu': { cid: 168431292, molecularFormula: 'C15H24ClCuN6O4-', molecularWeight: 451.39, checkedAt: '2026-12-01' },
   'amylin': { cid: 16132430, molecularFormula: 'C165H261N51O55S2', molecularWeight: 3903.3, checkedAt: '2026-12-01' },
   'aod-9604': { cid: 71300630, molecularFormula: 'C78H123N23O23S2', molecularWeight: 1815.1, checkedAt: '2026-12-01' },
-  'apelin': { cid: 25078060, molecularFormula: 'C69H111N23O16S', molecularWeight: 1550.8, checkedAt: '2026-12-01' },
+  'apelin-13': { cid: 25078060, molecularFormula: 'C69H111N23O16S', molecularWeight: 1550.8, checkedAt: '2026-12-02' },
   'ara-290': { cid: 91810664, molecularFormula: 'C51H84N16O21', molecularWeight: 1257.3, checkedAt: '2026-12-01' },
   'argireline': { cid: 71587772, molecularFormula: 'C35H62N14O11S', molecularWeight: 887, checkedAt: '2026-12-01' },
   'bpc-157': { cid: 9941957, molecularFormula: 'C62H98N16O22', molecularWeight: 1419.5, checkedAt: '2026-12-01' },
