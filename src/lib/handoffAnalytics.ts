@@ -1,3 +1,4 @@
+import { trackReferralAction } from './referralActions'
 import { handoffUrl, partnerRoute, type PartnerSurface } from '../config/partnerRoutes'
 
 type EventName = 'partner_card_viewed' | 'partner_code_copied' | 'partner_redirect_clicked'
@@ -7,6 +8,9 @@ type EventName = 'partner_card_viewed' | 'partner_code_copied' | 'partner_redire
 export function trackHandoff(name: EventName, surface: PartnerSurface, slug?: string) {
   if (typeof window === 'undefined' || navigator.doNotTrack === '1' ||
       (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return
+  if ((surface === 'resource-hub' || surface === 'recent') && name !== 'partner_card_viewed') {
+    trackReferralAction(name, surface)
+  }
   const peptide_slug = partnerRoute(slug).inPartnerCatalog ? slug : 'unlisted'
   const props = { surface, peptide_slug, ...(name === 'partner_redirect_clicked'
     ? { destination_url: handoffUrl(surface, slug) } : {}) }

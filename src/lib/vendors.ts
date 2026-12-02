@@ -340,7 +340,7 @@ export const VENDORS: Vendor[] = [
     name: 'Amino Club',
     url: 'https://aminoclub.com',
     blurb:
-      'Our lead sourcing partner: a US research-peptide distributor where every batch ships a lot-matched third-party COA (MZ Biolabs / Janoshik) at ≥99% HPLC purity, backed by free reship on loss and a 60-day money-back guarantee.',
+      'Our lead sourcing partner: a US research-peptide distributor where every batch ships a lot-matched third-party COA (MZ Biolabs / Janoshik) at ≥99% HPLC purity, backed by free reshipment for packages lost in transit.',
     peptides: 'all',
     shipsTo: ['us'],
     trust: {
@@ -354,7 +354,7 @@ export const VENDORS: Vendor[] = [
       perBatchTesting: true, // tests every new batch, not a single "golden batch"
       purityPct: 99, // "≥99% baseline" HPLC
       reshipPolicy: true, // lost/damaged/stolen packages reshipped free
-      refundPolicy: true, // 60-day money-back guarantee
+      refundPolicy: false, // Published transit replacement terms do not establish a general refund guarantee.
     },
     affiliate: {
       trackedPath: '/go/amino-club',
@@ -377,7 +377,7 @@ export const VENDORS: Vendor[] = [
       active: true,
     },
     notes:
-      'COAs are independently verifiable via the Janoshik / MZ Biolabs report number on each certificate — confirm the report for your specific lot. 60-day money-back guarantee; change-of-mind returns are excluded.',
+      'COAs are independently verifiable via the Janoshik / MZ Biolabs report number on each certificate — confirm the report for your specific lot. The merchant offers a one-time replacement for documented transit damage and excludes research panel invoices from refunds.',
   },
   {
     id: 'absim-peptides',

@@ -50,7 +50,7 @@ describe('trustScore', () => {
   it('scores the two live vendors to their published values', () => {
     const amino = VENDORS.find((v) => v.id === 'amino-club')!
     const absim = VENDORS.find((v) => v.id === 'absim-peptides')!
-    expect(trustScore(amino)).toBe(100)
+    expect(trustScore(amino)).toBe(75)
     expect(trustScore(absim)).toBe(40)
   })
 
