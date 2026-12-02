@@ -130,6 +130,41 @@ export default function AnalyticalMassLab({
                 {observedX === null ? 'Observed peak above plotted range' : '◆ Observed peak'} · {q.peak} m/z
               </p>
             )}
+          {error && expected && (
+            <div role="status" className="rounded-lg border border-hairline bg-panel p-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <strong>{q.neutral ? 'Neutral mass comparison' : `Peak comparison · ${q.z}+`}</strong>
+                <button
+                  type="button"
+                  className="text-xs text-accent underline"
+                  onClick={() => {
+                    q.update({ peak: '' })
+                    requestAnimationFrame(() => document.getElementById('mass-lab-observed')?.focus())
+                  }}
+                >
+                  Clear peak
+                </button>
+              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+                {[
+                  ['Observed', `${q.peak} ${unit}`],
+                  ['Predicted', `${expected.toFixed(5)} ${unit}`],
+                  ['Observed − predicted', `${error.delta.toFixed(5)} ${unit}`],
+                  ['Relative error', `${error.ppm.toFixed(1)} ppm`],
+                ].map(([term, value]) => (
+                  <div key={term}>
+                    <dt className="text-ink-muted">{term === 'Observed' && observedX !== null && <span aria-hidden="true" style={{ color: 'var(--residue-special)' }}>◆ </span>}{term}</dt>
+                    <dd className="mt-1 break-words font-scientific">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {!q.neutral && (
+                <p className="mt-2 text-xs text-ink-muted">
+                  {(error.delta * q.z).toFixed(5)} Da neutral equivalent
+                </p>
+              )}
+            </div>
+          )}
           </figure>
           <div className="flex flex-wrap gap-2" role="group" aria-label="ESI charge state">
             {model.ions.map((i) => (
@@ -188,41 +223,7 @@ export default function AnalyticalMassLab({
             </label>
             <button className={field}>Check peak</button>
           </form>
-          {error && expected && (
-            <div role="status" className="rounded-lg border border-hairline bg-panel p-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <strong>{q.neutral ? 'Neutral mass comparison' : `Peak comparison · ${q.z}+`}</strong>
-                <button
-                  type="button"
-                  className="text-xs text-accent underline"
-                  onClick={() => {
-                    q.update({ peak: '' })
-                    requestAnimationFrame(() => document.getElementById('mass-lab-observed')?.focus())
-                  }}
-                >
-                  Clear peak
-                </button>
-              </div>
-              <dl className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
-                {[
-                  ['Observed', `${q.peak} ${unit}`],
-                  ['Predicted', `${expected.toFixed(5)} ${unit}`],
-                  ['Observed − predicted', `${error.delta.toFixed(5)} ${unit}`],
-                  ['Relative error', `${error.ppm.toFixed(1)} ppm`],
-                ].map(([term, value]) => (
-                  <div key={term}>
-                    <dt className="text-ink-muted">{term}</dt>
-                    <dd className="mt-1 break-words font-scientific">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {!q.neutral && (
-                <p className="mt-2 text-xs text-ink-muted">
-                  {(error.delta * q.z).toFixed(5)} Da neutral equivalent
-                </p>
-              )}
-            </div>
-          )}
+
           {deletions && (
             <details>
               <summary className="cursor-pointer">Deletion assignments at {q.z}+</summary>

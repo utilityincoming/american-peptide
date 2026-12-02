@@ -1,7 +1,7 @@
 import { PEPTIDES, type Peptide } from './peptides'
 import { inspectSequence } from './sequence-visualizer'
 
-export interface MotifHit { start: number; end: number; mismatch: number | null; text: string }
+export interface MotifHit { start: number; end: number; mismatch: number | null; query: string; text: string }
 
 // Coordinates are one-based, inclusive; uncharacterized residues break a match.
 export function motifHits(chain: string, query: string, tolerance: 0 | 1): MotifHit[] {
@@ -17,7 +17,7 @@ export function motifHits(chain: string, query: string, tolerance: 0 | 1): Motif
       if (code !== motif[j]) { differences++; mismatch = i + j + 1 }
       if (differences > tolerance) break
     }
-    if (differences <= tolerance) hits.push({ start: i + 1, end: i + motif.length, mismatch, text: chain.slice(i, i + motif.length) })
+    if (differences <= tolerance) hits.push({ start: i + 1, end: i + motif.length, mismatch, query: motif, text: chain.slice(i, i + motif.length) })
   }
   return hits.sort((a,b) => Number(a.mismatch !== null) - Number(b.mismatch !== null))
 }
