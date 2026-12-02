@@ -30,8 +30,9 @@ export default function StructurePreview({ peptide, compact, inlineOnly, cid, fo
   const heading = useId()
   const validCid = cid != null && /^[1-9]\d*$/.test(String(cid)) ? cid : null
   const complex = peptide?.components?.length || peptide?.syntheticFeatures?.some(f => /acylation|linker|recombinant|antibody|tissue extract|glycosylated|copper/i.test(f)) || /multi.chain|two.chain|conjugat|chain [AB]:/i.test(peptide?.sequence ?? '')
-  const hasImage = !inlineOnly && !complex && validCid !== null && failedCid !== validCid
-  const src = `${PUBCHEM}/rest/pug/compound/cid/${validCid}/PNG?image_size=600x600`
+  const localStructure = Number(validCid) === 25078060
+  const hasImage = (!inlineOnly || localStructure) && !complex && validCid !== null && failedCid !== validCid
+  const src = localStructure ? '/structures/apelin-13.webp' : `${PUBCHEM}/rest/pug/compound/cid/${validCid}/PNG?image_size=600x600`
   const mass = typeof molecularWeight === 'number'
     ? molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 6 })
     : molecularWeight?.trim() || null
@@ -43,7 +44,7 @@ export default function StructurePreview({ peptide, compact, inlineOnly, cid, fo
       return (
         <Image
           src={src}
-          alt={`PubChem 2D structure of ${name}`}
+          alt={localStructure ? 'Native Apelin-13 with N-terminal glutamine and a free C-terminal phenylalanine' : `PubChem 2D structure of ${name}`}
           width={size}
           height={size}
           className={compact ? "molecular-depiction mx-auto h-20 w-full object-contain" : `molecular-depiction mx-auto aspect-square w-full object-contain ${large ? 'max-w-[min(65vh,600px)]' : 'max-w-56'}`}

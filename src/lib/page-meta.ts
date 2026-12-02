@@ -20,6 +20,7 @@ const FEATURED = new Set([
 ])
 
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
+  'apelin-13': 'Explore Apelin-13, an endogenous peptide involved in APJ receptor signaling, cardiovascular physiology, metabolic regulation, and skeletal muscle research.',
   semaglutide:
     'Review the semaglutide sequence, GLP-1 receptor activity, and cited clinical trial findings, with links to the research calculator and COA tools.',
   tirzepatide:
@@ -43,6 +44,7 @@ export function isFeaturedMonograph(slug: string): boolean {
 }
 
 export function monographTitle(name: string, slug: string): string {
+  if (slug === 'apelin-13') return 'Apelin-13 Peptide | APJ Receptor & Metabolic Research'
   if (FEATURED.has(slug)) return `${name} — sequence, evidence, tools`
   return `${name} — sequence & mechanism`
 }
