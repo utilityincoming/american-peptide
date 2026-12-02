@@ -8,11 +8,11 @@ export default function PartnerExit({ slug }: { slug?: string }) {
   const bll = getVendor('biolongevity-labs')
   return (
     <footer className="mt-8 space-y-3 border-t border-hairline pt-4 text-sm text-ink">
-      {bll?.affiliate?.active && (
+      {slug && bll?.affiliate?.active && bll.affiliate.productUrls?.[slug] && (
         <section aria-label="Referral partner">
           <p className="font-semibold">Referral partner · {bll.name} (BLL)</p>
           <p>Use code <strong>{bll.affiliate.code}</strong> at checkout. American Peptide may earn a commission through this link.</p>
-          <a className="underline" href={vendorHref(bll)} rel="sponsored nofollow">Visit BioLongevity Labs</a>
+          <a className="underline" href={vendorHref(bll, slug)} rel="sponsored nofollow">View product at BioLongevity Labs</a>
         </section>
       )}
       <nav aria-label="Research next steps" className="flex flex-wrap gap-x-5 gap-y-2">
