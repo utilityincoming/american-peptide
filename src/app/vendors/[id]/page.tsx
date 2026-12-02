@@ -1,3 +1,4 @@
+import { ReviewPartnerLink } from '@/components/ReviewPartnerLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -96,6 +97,7 @@ export default async function VendorReviewPage({
   const affiliate = isAffiliate(v)
   const featured = canSpotlight(v) && (v.spotlight?.length ?? 0) > 0
   const href = vendorHref(v)
+  const VendorLink = v.id === 'amino-club' ? ReviewPartnerLink : 'a'
 
   // Data-driven verdict — composed from what the vendor actually earns, so a new
   // vendor gets an honest summary without hand-written prose. The per-vendor
@@ -320,6 +322,14 @@ export default async function VendorReviewPage({
                     )}
                   </p>
                   <p className="text-xs leading-relaxed text-ink/55">{s.body}</p>
+                  {v.id === 'amino-club' && (s.key === 'reshipPolicy' || s.key === 'refundPolicy') && (
+                    <p className="mt-1 text-xs">
+                      {s.key === 'reshipPolicy'
+                        ? 'Amino Club offers free reshipment for packages lost in transit.'
+                        : 'The FAQ offers a damage replacement and excludes research panel refunds. A general money-back guarantee could not be verified.'}
+                      {' '}<a className="underline" href="https://www.aminoclub.com/us">Merchant policy, reviewed December 1, 2026</a>
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -348,7 +358,7 @@ export default async function VendorReviewPage({
             You leave AmericanPeptide for the vendor&rsquo;s own site. Always request
             and match the third-party COA for your specific lot before any use.
           </p>
-          <a
+          <VendorLink
             href={href}
             target="_blank"
             rel="sponsored nofollow noopener"
@@ -356,7 +366,7 @@ export default async function VendorReviewPage({
           >
             Shop {v.name}
             <ArrowUpRight className="h-4 w-4" />
-          </a>
+          </VendorLink>
           {affiliate && (
             <AffiliateDisclosure className="mx-auto mt-4 max-w-lg !text-[11px]" />
           )}
