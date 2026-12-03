@@ -1,3 +1,4 @@
+import SharedSvgDefs from '@/components/graphics/SharedSvgDefs'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Space_Grotesk, Spectral } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
@@ -195,6 +196,7 @@ export default function RootLayout({
         <FieldManualShortcut />
         <SiteHeader />
         <SectionNav />
+        <SharedSvgDefs />
         {children}
         <HideOnAppRoute>
           <Footer />

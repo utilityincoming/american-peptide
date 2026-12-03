@@ -10,7 +10,7 @@ interface Entry {
   slug: string
   sequence?: string
 }
-const colors = ['var(--accent)', 'var(--residue-acidic)', 'var(--residue-special)', 'var(--residue-basic)']
+const colors = ['var(--gfx-accent)', 'var(--residue-acidic)', 'var(--residue-special)', 'var(--residue-basic)']
 const dashes = [undefined, '6 2', '2 2', '8 2 2 2']
 
 export default function CompareBiophysicsPanel({ entries }: { entries: Entry[] }) {
@@ -96,14 +96,14 @@ export default function CompareBiophysicsPanel({ entries }: { entries: Entry[] }
                     ? 'pH 0 to 14. Circles mark isoelectric points.'
                     : 'Position normalized from first to last residue. Edge windows contain fewer residues.'}
                 </desc>
-                <path d="M28 14v104h444M28 66h444" fill="none" stroke="var(--ink-muted)" />
+                <path d="M28 14v104h444M28 66h444" fill="none" stroke="var(--gfx-muted)" />
                 {[limit, 0, -limit].map((v) => (
-                  <text key={v} x="25" y={y(v, limit) + 4} fontSize="11" textAnchor="end" fill="var(--ink)">
+                  <text key={v} x="25" y={y(v, limit) + 4} fontSize="11" textAnchor="end" fill="var(--gfx-ink)">
                     {v}
                   </text>
                 ))}
                 {charge && (
-                  <path d={`M${x(q.ph / 14)} 14v104`} stroke="var(--ink-muted)" strokeDasharray="2 2" />
+                  <path d={`M${x(q.ph / 14)} 14v104`} stroke="var(--gfx-muted)" strokeDasharray="2 2" />
                 )}
                 {models.map((m, i) => {
                   const values = charge ? m.curve.map((pt) => pt.charge) : m.hydropathy.map((pt) => pt.kd)
@@ -120,10 +120,10 @@ export default function CompareBiophysicsPanel({ entries }: { entries: Entry[] }
                     </g>
                   )
                 })}
-                <text x="28" y="137" fill="var(--ink)" fontSize="12">
+                <text x="28" y="137" fill="var(--gfx-ink)" fontSize="12">
                   {charge ? 'pH 0' : 'First residue'}
                 </text>
-                <text x="472" y="137" textAnchor="end" fill="var(--ink)" fontSize="12">
+                <text x="472" y="137" textAnchor="end" fill="var(--gfx-ink)" fontSize="12">
                   {charge ? 'pH 14' : 'Last residue'}
                 </text>
               </svg>

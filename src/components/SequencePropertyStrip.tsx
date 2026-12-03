@@ -1,6 +1,7 @@
 'use client'
 
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
+import { downloadSequence } from './graphics/sequence-export'
 import { Copy } from 'lucide-react'
 import { inspectSequence, residueClasses } from '@/lib/sequence-visualizer'
 
@@ -12,6 +13,7 @@ interface Props {
 
 export default function SequencePropertyStrip({ sequence, structureHref, features = [] }: Props) {
   const [mode, setMode] = useState<'Sequence' | 'Chemistry' | 'Hydropathy'>('Sequence')
+  const strip = useRef<HTMLDivElement>(null)
   const id = useId()
   const [selected, setSelected] = useState(0)
   const [hovered, setHovered] = useState<number | null>(null)
@@ -70,6 +72,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
       {(bridge || structural.length > 0) && (
         <div className="mb-2 flex flex-wrap items-center gap-2" aria-label="Catalog structural features">
           {bridge && <svg viewBox="0 0 36 15" className="h-4 w-9 text-accent-blue" role="img" aria-label="Bridge or cyclic topology reported">
+            <title>Reported bridge or cyclic topology</title><desc>The arc denotes a structural feature listed for this entry.</desc>
             <path d="M3 12Q18-7 33 12" fill="none" stroke="currentColor" strokeDasharray="3 2" />
             <circle cx="3" cy="12" r="2" fill="currentColor" /><circle cx="33" cy="12" r="2" fill="currentColor" />
           </svg>}
@@ -82,7 +85,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
           <button type="button" key={option} aria-pressed={mode === option} onClick={() => setMode(option)}
             className="rounded-md border border-hairline px-2 py-1 text-xs text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
       </div>
-      <div className="residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
+      <div ref={strip} className="min-w-0 residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
         {residues.map((residue, i) => (
           <button
             key={i}
@@ -137,6 +140,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
         <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(chain.rawCopy, 'Sequence')}>
           <Copy className="h-3.5 w-3.5" aria-hidden="true" />{chain.rawCopyLabel}
         </button>
+        <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => strip.current && downloadSequence(strip.current, chain.rawCopy + ' · ' + mode)}>Export SVG</button>
         {threeCopy && (
           <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(threeCopy, '3-letter sequence')}>
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />Copy 3-letter sequence

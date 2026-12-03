@@ -29,8 +29,8 @@ export default function CatalogTelemetryBar({ peptide }: { peptide: Peptide }) {
     <svg viewBox="0 0 220 16" className="h-5 w-full" preserveAspectRatio="none" role="img" aria-label={`Logarithmic mass scale, 150 to 150,000 Da. ${weight}`}>
       <title>{`${peptide.name} molecular weight`}</title>
       <desc>Equally spaced ticks represent tenfold increases in molecular weight.</desc>
-      <path d="M5 10H215M5 6v8m70-8v8m70-8v8m70-8v8" fill="none" stroke="var(--ink-muted)" />
-      {position !== null && <path transform={`translate(${position} 0)`} d="M-4 2h8l-4 9z" fill="var(--accent)" />}
+      <path vectorEffect="non-scaling-stroke" aria-hidden="true" d="M5.5 10.5H215.5M5 6v8m70-8v8m70-8v8m70-8v8" fill="none" stroke="var(--gfx-muted)" />
+      {position !== null && <path transform={`translate(${position} 0)`} d="M-4 2h8l-4 9z" fill="var(--gfx-accent)" />}
     </svg>
     <div className="flex justify-between font-scientific text-[10px] text-ink-muted"><span>150 Da</span><span>150,000 Da</span></div>
   </figure>
