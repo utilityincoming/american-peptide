@@ -65,6 +65,9 @@ jobs:
       - name: Smoke test the catalog
         run: node scripts/smoke-catalog.mjs
 
+      - name: Check keyboard motif search
+        run: node scripts/smoke-motif-search.mjs
+
       - name: Check analytical tool handoffs
         run: node scripts/smoke-analytical-handoffs.mjs
 
