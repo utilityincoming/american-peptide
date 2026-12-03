@@ -512,3 +512,15 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
   color: var(--ink-primary);
 }
 [data-residue="neutral"] { --residue-ink: var(--residue-neutral); }
+
+:root, [data-theme] {
+  --gfx-ink: var(--ink);
+  --gfx-muted: var(--ink-muted);
+  --gfx-grid: var(--hairline-strong);
+  --gfx-accent: var(--accent);
+}
+
+svg[role="img"] {
+  shape-rendering: geometricPrecision;
+  font-variant-numeric: tabular-nums;
+}

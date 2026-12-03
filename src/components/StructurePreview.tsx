@@ -58,15 +58,17 @@ export default function StructurePreview({ peptide, compact, inlineOnly, cid, fo
     const identity = formula || (validCid ? `CID ${validCid}` : 'Formula unavailable')
     return (
       <svg viewBox="0 0 360 160" role="img" aria-label={`Molecular specimen for ${name}: ${identity}, ${mass ? `${mass} grams per mole` : 'mass unavailable'}`}
-        className="mx-auto w-full max-w-sm font-scientific">
-        <path d="M20 34V20h14m292 0h14v14M20 126v14h14m292 0h14v-14" fill="none" stroke="var(--ink-muted)" />
-        <path d="M40 102h280" stroke="var(--hairline-strong)" />
-        <text x="180" y="79" textAnchor="middle" fill="var(--ink)" fontSize={Math.min(22, 485 / Math.max(identity.length, 1))}>
+        className="mx-auto aspect-[360/160] w-full max-w-sm font-scientific">
+        <title>{name} molecular identity</title>
+        <desc>{identity}</desc>
+        <path aria-hidden="true" d="M20 34V20h14m292 0h14v14M20 126v14h14m292 0h14v-14" fill="none" stroke="var(--gfx-muted)" />
+        <path d="M40 102h280" stroke="var(--gfx-grid)" />
+        <text x="180" y="79" textAnchor="middle" fill="var(--gfx-ink)" fontSize={Math.min(22, 485 / Math.max(identity.length, 1))}>
           {parts.length > 0 ? parts.map(({ text, subscript }, index) => (
             <tspan key={index} baselineShift={subscript ? 'sub' : 'baseline'} fontSize={subscript ? '75%' : '100%'}>{text}</tspan>
           )) : identity}
         </text>
-        <text x="180" y="124" textAnchor="middle" fill="var(--ink-muted)" fontSize="13">{mass ? `${mass} g/mol` : 'Mass unavailable'}</text>
+        <text x="180" y="124" textAnchor="middle" fill="var(--gfx-muted)" fontSize="13">{mass ? `${mass} g/mol` : 'Mass unavailable'}</text>
       </svg>
     )
   }

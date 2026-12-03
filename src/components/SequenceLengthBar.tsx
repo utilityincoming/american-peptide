@@ -17,7 +17,7 @@ export default function SequenceLengthBar({ peptide }: { peptide: Specimen }) {
     <svg viewBox="0 0 256 12" className="mb-1 h-3 w-full text-accent" preserveAspectRatio="none" role="img" aria-label={label}>
       <title>{`${peptide.name} backbone`}</title><desc>{count ? 'Each mark represents one listed residue, up to 64.' : 'No parsed sequence available.'}</desc>
       <path d="M1 6H255" stroke="currentColor" strokeOpacity=".35" strokeDasharray={count ? undefined : '2 4'} />
-      {Array.from({ length: Math.min(count ?? 0, 64) }, (_, i) => <rect key={i} x={i * 4} y="2" width="3" height="8" fill="currentColor" />)}
+      {count ? <path aria-hidden="true" fill="currentColor" d={Array.from({ length: Math.min(count, 64) }, (_, i) => `M${i * 4} 2h3v8h-3z`).join(' ')} /> : null}
     </svg>
     <figcaption className="font-scientific text-xs">{label}</figcaption>
   </figure>

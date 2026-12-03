@@ -68,6 +68,9 @@ jobs:
       - name: Check keyboard motif search
         run: node scripts/smoke-motif-search.mjs
 
+      - name: Verify standalone sequence graphics
+        run: node scripts/smoke-svg-export.mjs
+
       - name: Check analytical tool handoffs
         run: node scripts/smoke-analytical-handoffs.mjs
 

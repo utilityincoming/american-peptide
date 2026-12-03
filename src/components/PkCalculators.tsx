@@ -199,6 +199,7 @@ function PkCurveSvg({
 
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
+        style={{ aspectRatio: `${VB_W}/${VB_H}` }}
         className="h-auto w-full"
         role="img"
         aria-label={
@@ -207,6 +208,7 @@ function PkCurveSvg({
             : `Pharmacokinetic single-dose decay curve with half-life ${fmtDuration(halfLifeHours)}`
         }
       >
+        <title>{mode === 'accumulation' ? 'Modeled accumulation' : 'Modeled single-dose decay'}</title>
         {/* Highlighted Steady-State Window */}
         {ssX !== null && (
           <g>
@@ -215,7 +217,7 @@ function PkCurveSvg({
               y={PAD_T}
               width={Math.max(0, PAD_L + PLOT_W - ssX)}
               height={PLOT_H}
-              fill="var(--accent)"
+              fill="var(--gfx-accent)"
               fillOpacity="0.10"
             />
             <line
@@ -223,7 +225,7 @@ function PkCurveSvg({
               y1={PAD_T}
               x2={ssX}
               y2={PAD_T + PLOT_H}
-              stroke="var(--accent)"
+              stroke="var(--gfx-accent)"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
@@ -246,7 +248,7 @@ function PkCurveSvg({
               y={PAD_T}
               width={Math.max(0, c97X - c90X)}
               height={PLOT_H}
-              fill="var(--accent)"
+              fill="var(--gfx-accent)"
               fillOpacity="0.10"
             />
             <line
@@ -254,7 +256,7 @@ function PkCurveSvg({
               y1={PAD_T}
               x2={c90X}
               y2={PAD_T + PLOT_H}
-              stroke="var(--accent)"
+              stroke="var(--gfx-accent)"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
@@ -373,10 +375,10 @@ function PkCurveSvg({
         })}
 
         {/* Shaded area under curve + main curve polyline */}
-        <path d={areaPath} fill="var(--accent)" fillOpacity="0.12" />
+        <path d={areaPath} fill="var(--gfx-accent)" fillOpacity="0.12" />
         <polyline
           fill="none"
-          stroke="var(--accent)"
+          stroke="var(--gfx-accent)"
           strokeWidth="1.75"
           strokeLinejoin="round"
           strokeLinecap="round"
