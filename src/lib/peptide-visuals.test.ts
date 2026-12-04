@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { sequenceProfile, barrelStart, barrelWidth, catalogStructure, massPosition, syringeTelemetry } from './peptide-visuals'
+import { sequenceProfile, barrelStart, barrelWidth, catalogStructure, formatFillPercent, massPosition, massScaleLabel, structureGlyph, synthesisSchematic, syringeTelemetry } from './peptide-visuals'
+import { getPeptideBySlug } from './peptides'
 import { inspectSequence } from './sequence-visualizer'
 
 describe('catalog telemetry', () => {
@@ -20,10 +21,55 @@ describe('catalog telemetry', () => {
     expect(catalogStructure({ components: ['a', 'b'] }).classification).toBeNull()
   })
 
+  it('picks a motif glyph from the structural class', () => {
+    expect(structureGlyph({ sequence: 'A', syntheticFeatures: ['Small molecule'] })).toBe('ring')
+    expect(structureGlyph({ sequence: 'A'.repeat(15) })).toBe('chain')
+    expect(structureGlyph({ sequence: 'A'.repeat(50) })).toBe('ribbon')
+    expect(structureGlyph({ sequence: 'AAA', syntheticFeatures: ['Fatty-acid acylation'] })).toBe('conjugate')
+    expect(structureGlyph({ syntheticFeatures: ['Monoclonal antibody'] })).toBe('antibody')
+    expect(structureGlyph({ components: ['a', 'b'] })).toBeNull()
+  })
+
+  it('names the log scale without repeating the tick legend', () => {
+    expect(massScaleLabel(4113.64)).toBe('Molecular weight 4,113.6 Da on 150 to 150,000 Da log scale')
+    expect(massScaleLabel(undefined)).toContain('unavailable')
+  })
+
   it('reports chemistry and hydropathy for each parsed residue, retaining unknowns', () => {
     expect(inspectSequence('GE?')?.residues.map(r => [r.category, r.hydropathy])).toEqual([
       ['special', -0.4], ['acidic', -3.5], ['unknown', null],
     ])
+  })
+})
+
+describe('fill percentage', () => {
+  it('rounds repeating binary fractions to one decimal percent', () => {
+    expect(formatFillPercent(100 / 3)).toBe('33.3%')
+    expect(formatFillPercent(50)).toBe('50%')
+    expect(formatFillPercent(100)).toBe('100%')
+    expect(formatFillPercent(Number.NaN)).toBe('—')
+  })
+})
+
+describe('synthesis schematic', () => {
+  it('fills SPPS cycle count and reference mass for a short peptide', () => {
+    const peptide = getPeptideBySlug('bpc-157')!
+    const steps = synthesisSchematic(peptide)
+    expect(steps.map((step) => step.title)).toEqual([
+      'Spec & Salt Form',
+      'SPPS Cycles 15',
+      'Prep-HPLC Cut',
+      'MS + Analytical HPLC COA',
+    ])
+    expect(steps[0].detail).toBe('15 residues')
+    expect(steps[3].detail).toMatch(/Da$/)
+  })
+
+  it('keeps a small molecule off the SPPS title', () => {
+    const steps = synthesisSchematic(getPeptideBySlug('5-amino-1mq')!)
+    expect(steps.map((step) => step.title).join(' ')).not.toContain('SPPS')
+    expect(steps).toHaveLength(4)
+    expect(steps[3].detail).toMatch(/Da$/)
   })
 })
 

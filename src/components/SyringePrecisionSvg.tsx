@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { formatBenchValue } from '@/lib/bench-calculator'
 import { u100UnitsToMl, type U100Capacity } from '@/lib/reconstitution'
 
-import { barrelStart as START, barrelWidth as WIDTH, syringeTelemetry } from '@/lib/peptide-visuals'
+import { barrelStart as START, barrelWidth as WIDTH, formatFillPercent, syringeTelemetry } from '@/lib/peptide-visuals'
 
 export default function SyringePrecisionSvg({ units }: { units: number }) {
   const [selected, setSelected] = useState<U100Capacity | undefined>()
@@ -41,7 +41,7 @@ export default function SyringePrecisionSvg({ units }: { units: number }) {
       <svg viewBox="0 0 600 168" className={`block aspect-[600/168] h-auto w-full ${tone}`} role="img"
         aria-label={`U-100 syringe. ${readout}. ${capacity} unit barrel. ${warningText}`.trim()}>
         <title>U-100 barrel graduations and meniscus</title>
-        <desc>{`Scale in single units. Displayed fill: ${formatBenchValue(fillPercent)} percent.`}</desc>
+        <desc>{`Scale in single units. Displayed fill: ${formatFillPercent(fillPercent)}.`}</desc>
         <g fill="none" stroke="var(--gfx-muted)" strokeWidth="1.5">
           <path d="M5 100h35m0-7h12l13-8v30l-13-8H40Zm490-5h17v40h-17m17-11h28v-19h-28m28-8h10v35h-10Z" />
           <path d="M530 76v48" />
@@ -57,7 +57,7 @@ export default function SyringePrecisionSvg({ units }: { units: number }) {
         {ticks.filter(t => t.unit % 10 === 0).map(({ x, unit: tick }) => (
           <g key={tick}>
             <path aria-hidden="true" vectorEffect="non-scaling-stroke" d={`M${snapTick(x)} 121v13`} fill="none" stroke="var(--gfx-ink)" strokeWidth="1.6" />
-            <text x={x} y="153" textAnchor="middle" className="font-scientific"
+            <text x={snapTick(x)} y="153" textAnchor="middle" className="font-scientific"
               fontSize="15" fill="var(--gfx-ink)">{tick}</text>
           </g>
         ))}
@@ -76,7 +76,7 @@ export default function SyringePrecisionSvg({ units }: { units: number }) {
           className="font-scientific tabular-nums" fill="var(--gfx-ink)">{readout}</text>
       </svg>
       <figcaption className="border-t border-hairline px-2 pt-2 text-xs text-ink-muted">
-        <span className="tabular-nums">{scaleLabel} barrel · 1 unit = 0.01 mL</span>
+        <span className="tabular-nums">{scaleLabel} barrel · 1 unit = 0.01 mL · Fill {formatFillPercent(fillPercent)}</span>
         {betweenTicks && <p>Between printed 1-unit graduations.</p>}
         {warningText && <p role="status" className={`mt-1 font-medium ${tone}`}>{warningText}</p>}
       </figcaption>

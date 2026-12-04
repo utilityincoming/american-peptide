@@ -14,7 +14,7 @@ const forgeStats = sequenceStats(forgeExample)
 const previewSurface = 'bench-well mb-4 aspect-[280/106] w-full tabular-nums'
 
 const previews: Record<string, { label: string; accent: string }> = {
-  '/research': { label: 'A research question connected to three citation records', accent: 'var(--accent)' },
+  '/research': { label: 'Citation-linked query trace: a research question connected to PubMed, PubChem, and ClinicalTrials.gov records', accent: 'var(--accent)' },
   '/compounds/builder': { label: 'GADKS sequence with calculated average molecular mass and net charge', accent: 'var(--accent-purple)' },
   '/trials': { label: `Saved trial snapshot, ${snapshot.updatedAt.slice(0, 10)}. Phase 1 through 3 counts: ${phaseCounts.join(', ')}`, accent: 'var(--accent-blue)' },
   '/compounds': { label: 'A compound search field paired with a schematic structure and identifier', accent: 'var(--accent-amber)' },
@@ -69,10 +69,10 @@ export default function ModulePreviewSvg({ href }: { href: string }) {
         {href === '/research' && <>
           <rect x="20" y="37" width="94" height="32" rx="5" fill="var(--panel)" />
           <path d="M114 53h28m0-29v58m0-58h25m-25 29h25m-25 29h25" />
-          {[14, 43, 72].map((y) => (
-            <g key={y}>
+          {([['PubMed', 14], ['PubChem', 43], ['Trials', 72]] as const).map(([label, y]) => (
+            <g key={label}>
               <rect x="167" y={y} width="92" height="20" rx="4" fill="var(--panel)" />
-              <path d={`M177 ${y + 10}h5m7 0h57`} strokeOpacity=".65" />
+              <text x="177" y={y + 14} fill="currentColor" stroke="none" fontSize="9" className="font-scientific">{label}</text>
             </g>
           ))}
         </>}

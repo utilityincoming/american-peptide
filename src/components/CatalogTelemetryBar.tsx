@@ -1,16 +1,12 @@
 import type { Peptide } from '@/lib/peptides'
-import { catalogStructure, massPosition } from '@/lib/peptide-visuals'
+import { catalogStructure, massPosition, massScaleLabel, structureGlyph } from '@/lib/peptide-visuals'
+import StructureMotifIcon from './StructureMotifIcon'
 
-const motifs = {
-  chain: 'M2 14l6-6 6 6 6-6',
-  loop: 'M2 17l5-5a6 6 0 1 1 9 0l5 5M8 10h7',
-  tail: 'M2 7l4 4 4-4 4 4 4-4 4 4M10 7v10l4 3',
-  ring: 'M4 7l7-4 7 4v9l-7 4-7-4z',
-  antibody: 'M4 3l7 8 7-8M6 3l5 6 5-6M11 10v11',
-}
+export const MASS_SCALE_LEGEND = 'Equally spaced ticks represent tenfold increases in molecular weight.'
 
 export default function CatalogTelemetryBar({ peptide }: { peptide: Peptide }) {
   const { classification, motif, count } = catalogStructure(peptide)
+  const glyph = structureGlyph(peptide)
   const tags = [motif === 'antibody' && classification !== 'conjugate' ? 'Antibody' : classification?.replace('-', ' '),
     count && `${count} aa`].filter(Boolean)
   const tag = tags.join(' · ') || 'Length unavailable'
@@ -22,13 +18,13 @@ export default function CatalogTelemetryBar({ peptide }: { peptide: Peptide }) {
     <figcaption className="flex flex-wrap items-center justify-between gap-1 text-xs">
       <span className="font-scientific">{weight}</span>
       <span className="inline-flex items-center gap-1 rounded-full border border-hairline px-2">
-        {motif && <svg viewBox="0 0 24 24" className="size-5 text-accent" role="img" aria-label={motif + ' motif'}><title>{`${motif} motif`}</title><path d={motifs[motif]} fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>}
+        {glyph && <StructureMotifIcon glyph={glyph} />}
         {tag.charAt(0).toUpperCase() + tag.slice(1)}
       </span>
     </figcaption>
-    <svg viewBox="0 0 220 16" className="h-5 w-full" preserveAspectRatio="none" role="img" aria-label={`Logarithmic mass scale, 150 to 150,000 Da. ${weight}`}>
+    <svg viewBox="0 0 220 16" className="h-5 w-full" preserveAspectRatio="none" role="img"
+      aria-label={massScaleLabel(mass)} aria-describedby="catalog-mass-legend">
       <title>{`${peptide.name} molecular weight`}</title>
-      <desc>Equally spaced ticks represent tenfold increases in molecular weight.</desc>
       <path vectorEffect="non-scaling-stroke" aria-hidden="true" d="M5.5 10.5H215.5M5 6v8m70-8v8m70-8v8m70-8v8" fill="none" stroke="var(--gfx-muted)" />
       {position !== null && <path transform={`translate(${position} 0)`} d="M-4 2h8l-4 9z" fill="var(--gfx-accent)" />}
     </svg>

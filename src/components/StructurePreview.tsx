@@ -21,7 +21,7 @@ interface Props {
   weightEvidence?: ReactNode
 }
 
-export default function StructurePreview({ peptide, compact, inlineOnly, cid, formula, molecularWeight, name, id, formulaEvidence, weightEvidence }: Props) {
+export default function CompoundStructureCard({ peptide, compact, inlineOnly, cid, formula, molecularWeight, name, id, formulaEvidence, weightEvidence }: Props) {
   const [failedCid, setFailedCid] = useState<typeof cid>()
   const [zoomOpen, setZoomOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -31,8 +31,11 @@ export default function StructurePreview({ peptide, compact, inlineOnly, cid, fo
   const validCid = cid != null && /^[1-9]\d*$/.test(String(cid)) ? cid : null
   const complex = peptide?.components?.length || peptide?.syntheticFeatures?.some(f => /acylation|linker|recombinant|antibody|tissue extract|glycosylated|copper/i.test(f)) || /multi.chain|two.chain|conjugat|chain [AB]:/i.test(peptide?.sequence ?? '')
   const localStructure = Number(validCid) === 25078060
-  const hasImage = (!inlineOnly || localStructure) && !complex && validCid !== null && failedCid !== validCid
-  const src = localStructure ? '/structures/apelin-13.webp' : `${PUBCHEM}/rest/pug/compound/cid/${validCid}/PNG?image_size=600x600`
+  const hasImage = (localStructure || !complex) && validCid !== null && failedCid !== validCid
+  // PubChem's CID SVG route returns 400 for these peptide records. The PNG depiction is the asset that actually renders, with the sequence diagram as fallback.
+  const src = localStructure
+    ? '/structures/apelin-13.webp'
+    : `${PUBCHEM}/rest/pug/compound/cid/${validCid}/PNG?image_size=600x600`
   const mass = typeof molecularWeight === 'number'
     ? molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 6 })
     : molecularWeight?.trim() || null
@@ -42,15 +45,18 @@ export default function StructurePreview({ peptide, compact, inlineOnly, cid, fo
     if (hasImage) {
       const size = large ? 600 : 256
       return (
-        <Image
-          src={src}
-          alt={localStructure ? 'Native Apelin-13 with N-terminal glutamine and a free C-terminal phenylalanine' : `PubChem 2D structure of ${name}`}
-          width={size}
-          height={size}
-          className={compact ? "molecular-depiction mx-auto h-20 w-full object-contain" : `molecular-depiction mx-auto aspect-square w-full object-contain ${large ? 'max-w-[min(65vh,600px)]' : 'max-w-56'}`}
-          onError={() => setFailedCid(validCid)}
-          loading="lazy"
-        />
+        <span className={`inline-flex rounded-lg bg-white p-2 ring-1 ring-black/15 ${compact ? 'w-full' : large ? 'max-w-[min(65vh,600px)]' : 'max-w-56'}`}>
+          {/* Same-origin optimizer URL. A direct PubChem img is blocked by img-src. */}
+          <Image
+            src={src}
+            alt={localStructure ? 'Native Apelin-13 with N-terminal glutamine and a free C-terminal phenylalanine' : `PubChem 2D structure of ${name}`}
+            width={size}
+            height={size}
+            className={`mx-auto aspect-square w-full bg-white object-contain ${compact ? 'h-20' : ''}`}
+            onError={() => setFailedCid(validCid)}
+            loading="lazy"
+          />
+        </span>
       )
     }
 

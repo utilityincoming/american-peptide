@@ -218,14 +218,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="home-sourcing" className="bench-panel grid items-center gap-x-6 gap-y-3 p-4 sm:p-6 lg:grid-cols-[1fr_auto]">
+        <section aria-labelledby="home-sourcing" className="bench-panel grid items-center gap-4 p-4 sm:p-6 lg:grid-cols-[1fr_16rem]">
           <div>
             <h2 id="home-sourcing" className="text-xl font-semibold tracking-tight sm:text-2xl">The US sourcing standard</h2>
             <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
               See how supplier listings are assessed against published lab evidence, including sequence traceability and testing.
             </p>
+            <Link href="/us-peptides" className={`${textLink} mt-3`}>Explore the standard <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </div>
-          <Link href="/us-peptides" className={textLink}>Explore the standard <ArrowRight aria-hidden="true" className="size-4" /></Link>
+          <SourcingStandardPreview />
         </section>
 
         <section id="faq" aria-labelledby="home-faq" className="mx-auto max-w-3xl">
@@ -242,6 +243,27 @@ export default function HomePage() {
         </section>
       </div>
     </main>
+  )
+}
+
+function SourcingStandardPreview() {
+  const filled = [true, true, true, false, false]
+  return (
+    <figure className="bench-well p-3 tabular-nums">
+      <figcaption className="mb-2 flex justify-between text-[10px] font-medium text-ink-muted">
+        <span>3P verified</span>
+        <span>VEN stated</span>
+      </figcaption>
+      <svg viewBox="0 0 160 28" role="img" className="h-7 w-full text-accent"
+        aria-label="Verification bar. Solid segments are third-party 3P evidence. Outlined segments are vendor-stated VEN claims.">
+        <title>3P versus VEN verification</title>
+        <desc>Solid segments are verified third-party signals. Outlined segments are unverified vendor claims.</desc>
+        {filled.map((solid, i) => (
+          <rect key={i} x={4 + i * 32} y="4" width="26" height="20" rx="3"
+            fill={solid ? 'currentColor' : 'none'} stroke="currentColor" />
+        ))}
+      </svg>
+    </figure>
   )
 }
 

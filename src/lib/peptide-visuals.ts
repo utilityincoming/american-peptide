@@ -8,6 +8,64 @@ export function massPosition(mass?: number) {
   return Math.min(1, Math.max(0, Math.log10(mass / 150) / 3))
 }
 
+export type StructureGlyph = 'ring' | 'chain' | 'ribbon' | 'conjugate' | 'antibody'
+
+/** Glyph beside a catalog structural-class label. */
+export function structureGlyph(peptide: Pick<Peptide, 'sequence' | 'syntheticFeatures' | 'components'>): StructureGlyph | null {
+  const { classification, motif } = catalogStructure(peptide)
+  if (motif === 'antibody') return 'antibody'
+  if (classification === 'small-molecule' || motif === 'ring') return 'ring'
+  if (classification === 'conjugate' || motif === 'tail') return 'conjugate'
+  if (classification === 'polypeptide') return 'ribbon'
+  if (classification === 'short-peptide' || motif === 'chain' || motif === 'loop') return 'chain'
+  return null
+}
+
+/** Screen-reader name for a catalog mass tick, e.g. "Molecular weight 4,113.6 Da on 150 to 150,000 Da log scale". */
+export function massScaleLabel(mass?: number) {
+  const scale = 'on 150 to 150,000 Da log scale'
+  if (!mass || mass <= 0 || !Number.isFinite(mass)) return `Molecular weight unavailable ${scale}`
+  const shown = mass.toLocaleString('en-US', { maximumFractionDigits: 1 })
+  return `Molecular weight ${shown} Da ${scale}`
+}
+
+/** One-decimal fill for a U-100 barrel, e.g. 33.333… → "33.3%". */
+export function formatFillPercent(value: number): string {
+  if (!Number.isFinite(value) || value < 0) return '—'
+  const rounded = Math.round(Math.min(100, value) * 10) / 10
+  return `${Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1)}%`
+}
+
+export interface SynthesisStep {
+  title: string
+  detail: string
+}
+
+/** Four production stages for the monograph schematic. Non-SPPS entries keep a route-neutral title. */
+export function synthesisSchematic(peptide: Pick<Peptide, 'sequence' | 'syntheticFeatures' | 'components' | 'molecularWeight'>): SynthesisStep[] {
+  const chain = inspectSequence(peptide.sequence, false)
+  const count = chain?.residues.length
+  const mass = peptide.molecularWeight && Number.isFinite(peptide.molecularWeight)
+    ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 1 })} Da`
+    : 'Mass listed in catalog identity'
+  const alternative = Boolean(peptide.components?.length) || peptide.syntheticFeatures?.some((feature) =>
+    /recombinant|monoclonal|tissue extract|small molecule/i.test(feature))
+  if (alternative) {
+    return [
+      { title: 'Molecular spec', detail: count ? `${count} listed residues` : 'See catalog identity' },
+      { title: 'Production route', detail: 'See route notes' },
+      { title: 'Route-specific purification', detail: 'Purification check' },
+      { title: 'Identity and purity QC', detail: mass },
+    ]
+  }
+  return [
+    { title: 'Spec & Salt Form', detail: count ? `${count} residues` : 'Sequence in catalog identity' },
+    { title: count ? `SPPS Cycles ${count}` : 'SPPS Cycles', detail: count ? `${count} coupling cycles` : 'Assembly stage' },
+    { title: 'Prep-HPLC Cut', detail: 'Preparative purification' },
+    { title: 'MS + Analytical HPLC COA', detail: mass },
+  ]
+}
+
 export function catalogStructure(peptide: Pick<Peptide, 'sequence' | 'syntheticFeatures' | 'components'>) {
   const chain = inspectSequence(peptide.sequence, false)
   const count = chain?.residues.length
