@@ -329,7 +329,7 @@ export default function CatalogPage() {
       </section>
 
       {/* ── Filters ── */}
-      <section className="border-b border-hairline bg-surface/95 px-6 py-4 md:sticky md:top-0 md:z-30 md:px-10">
+      <section className="border-b border-hairline bg-surface px-6 py-4 md:sticky md:top-[60px] md:z-30 md:px-10">
         <div className="mx-auto max-w-6xl space-y-3">
           {/* Search */}
           <div className="relative">
