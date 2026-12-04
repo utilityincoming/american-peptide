@@ -64,7 +64,9 @@ describe('catalog mass scale', () => {
     const peptide = getPeptideBySlug(slug)!
     const html = renderToStaticMarkup(createElement(CatalogTelemetryBar, { peptide }))
     expect(html).toContain(label)
-    expect(html).toContain('Logarithmic mass scale')
+    expect(html).toContain('Molecular weight')
+    expect(html).toContain('log scale')
+    expect(html).not.toContain('Equally spaced ticks')
     expect(html).not.toContain('<img')
   })
 })

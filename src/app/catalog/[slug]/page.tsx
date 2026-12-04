@@ -66,7 +66,8 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
 import SequencePropertyStrip from '@/components/SequencePropertyStrip'
 import AnalyticalMassLab from '@/components/AnalyticalMassLab'
-import StructurePreview from '@/components/StructurePreview'
+import CompoundStructureCard from '@/components/StructurePreview'
+import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import {
   vendorHref,
@@ -355,7 +356,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
                 <SequencePropertyStrip sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
               </div>
-              <StructurePreview inlineOnly
+              <CompoundStructureCard inlineOnly
                 peptide={peptide}
                 id="monograph-structure"
                 cid={verification?.cid ?? peptide.pubchemCid}
@@ -1168,8 +1169,8 @@ function VendorCard({
 
   return (
     <div className={isFirst ? '' : 'border-t border-hairline pt-4'}>
-      <div className="mb-1 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="mb-1 flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span className="text-sm font-semibold">{vendor.name}</span>
           {badge === 'best' && (
             <span className="rounded-full border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-accent">
@@ -1182,11 +1183,12 @@ function VendorCard({
             </span>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          <TierBadge claim={claim} showDate />
-
-        </div>
       </div>
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+          <span className="font-scientific text-xs tabular-nums">{score}/100</span>
+          <VendorSignalBar vendor={vendor} />
+          <TierBadge claim={claim} showDate />
+        </div>
 
       <p className="mb-3 text-xs leading-relaxed text-ink/55">{vendor.blurb}</p>
 

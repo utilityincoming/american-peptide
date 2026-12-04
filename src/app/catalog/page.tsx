@@ -5,7 +5,7 @@ import MotifSnippet from '@/components/MotifSnippet'
 import PartnerExit from '@/components/PartnerExit'
 import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
-import CatalogTelemetryBar from '@/components/CatalogTelemetryBar'
+import CatalogTelemetryBar, { MASS_SCALE_LEGEND } from '@/components/CatalogTelemetryBar'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
@@ -433,12 +433,16 @@ export default function CatalogPage() {
         </div>
       </section>
 
+      <p id="catalog-mass-legend" className="mx-auto max-w-6xl px-6 pt-4 text-[11px] leading-snug text-ink/70 md:px-10">
+        {MASS_SCALE_LEGEND}
+      </p>
+
       {/* ── Grid ── */}
       <section
         className={
           selected.length > 0
-            ? 'px-6 pb-28 pt-12 md:px-10'
-            : 'px-6 py-12 md:px-10'
+            ? 'px-6 pb-28 pt-4 md:px-10'
+            : 'px-6 pb-12 pt-4 md:px-10'
         }
       >
         <div className="mx-auto max-w-6xl">
