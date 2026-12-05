@@ -39,9 +39,13 @@ export default function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => {
+  // Close the mobile menu on navigation (adjusting state during render, not
+  // in an effect, so the closed menu paints in the same pass).
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
     setOpen(false)
-  }, [pathname])
+  }
 
   // Publish the live header height as a CSS variable so full-height app views
   // (e.g. the /research chat shell) can size themselves to the remaining
