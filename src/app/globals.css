@@ -462,6 +462,10 @@ html.theme-ready body * {
 
 .residue-key:focus-visible { outline: 2px solid var(--residue-ink); outline-offset: 2px; }
 
+/* Warning copy. Translucent amber-200 fails on the light surface; amber-800 fails on basalt. */
+.caution-ink { color: #F3E2B8; }
+html.light .caution-ink { color: #7A4108; }
+
 .molecular-depiction { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 html.light .molecular-depiction { filter: none; mix-blend-mode: multiply; }
 
