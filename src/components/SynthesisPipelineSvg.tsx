@@ -22,12 +22,8 @@ export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) 
       <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {steps.map(({ title, detail }, i) => (
           <li key={title} className="grid min-w-0 content-start gap-1 rounded-lg border border-hairline bg-panel p-2.5">
-            <svg viewBox="0 0 120 36" role="img" aria-label={`Stage ${i + 1}: ${title}. ${detail}`} className="h-9 w-full text-accent">
-              <title>{`${i + 1}. ${title}`}</title>
-              <desc>{detail}</desc>
-              <circle cx="16" cy="18" r="11" fill="none" stroke="currentColor" />
-              <text x="16" y="22" textAnchor="middle" fontSize="11" fill="currentColor" stroke="none" className="font-scientific">{i + 1}</text>
-              <path d={marks[i]} transform="translate(36 4)" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+            <svg viewBox="0 0 36 32" aria-hidden="true" className="h-7 w-9 text-accent">
+              <path d={marks[i]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
             </svg>
             <span className="text-xs font-semibold leading-snug">{i + 1}. {title}</span>
             <span className="font-scientific text-[10px] leading-snug text-ink-muted">{detail}</span>

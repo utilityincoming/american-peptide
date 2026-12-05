@@ -1178,7 +1178,7 @@ function VendorCard({
             </span>
           )}
           {badge === 'featured' && (
-            <span className="rounded-full border border-amber-400/30 bg-amber-400/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-300/90">
+            <span className="caution-ink rounded-full border border-amber-700/40 bg-amber-400/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide">
               Featured partner · paid
             </span>
           )}
@@ -1193,7 +1193,7 @@ function VendorCard({
       <p className="mb-3 text-xs leading-relaxed text-ink/55">{vendor.blurb}</p>
 
       {badge === 'featured' && vendor.affiliate?.offer && (
-        <p className="mb-3 rounded-lg border border-amber-400/30 bg-amber-400/[0.08] px-3 py-2.5 text-sm font-semibold text-amber-200">
+        <p className="caution-ink mb-3 rounded-lg border border-amber-700/35 bg-amber-400/15 px-3 py-2.5 text-sm font-semibold">
           {vendor.affiliate.offer}
         </p>
       )}
@@ -1258,7 +1258,7 @@ function VendorCard({
         ))}
 
       {vendor.notes && (
-        <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-400/70">
+        <p className="caution-ink mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed">
           <Info className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
           <span>{vendor.notes}</span>
         </p>
