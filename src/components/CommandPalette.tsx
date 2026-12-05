@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  useSyncExternalStore,
 } from 'react'
 import { useRouter } from 'next/navigation'
 import {
@@ -281,9 +282,12 @@ export default function CommandPalette() {
   const groups = useMemo(() => buildGroups(query), [query])
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups])
 
-  useEffect(() => {
+  // A new query restarts the selection at the top (adjusted during render).
+  const [selectedFor, setSelectedFor] = useState(query)
+  if (selectedFor !== query) {
+    setSelectedFor(query)
     setSelected(0)
-  }, [query])
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -321,12 +325,15 @@ export default function CommandPalette() {
     }
   }, [open])
 
-  useEffect(() => {
+  // Closing clears the query, so the palette reopens fresh.
+  const [wasOpen, setWasOpen] = useState(open)
+  if (wasOpen !== open) {
+    setWasOpen(open)
     if (!open) {
       setQuery('')
       setSelected(0)
     }
-  }, [open])
+  }
 
   useEffect(() => {
     if (!open) return
@@ -553,12 +560,14 @@ function Hint({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   )
 }
 
+const noopSubscribe = () => () => {}
+
 function SearchTrigger({ onOpen }: { onOpen: () => void }) {
-  const [isMac, setIsMac] = useState(false)
-  useEffect(() => {
-    const ua = navigator.userAgent || navigator.platform || ''
-    setIsMac(/Mac|iPhone|iPad|iPod/i.test(ua))
-  }, [])
+  const isMac = useSyncExternalStore(
+    noopSubscribe,
+    () => /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent || navigator.platform || ''),
+    () => false,
+  )
 
   return (
     <>

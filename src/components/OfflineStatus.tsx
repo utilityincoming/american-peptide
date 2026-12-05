@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useOnline } from '@/lib/use-hydrated'
 import {
   CheckCircle2,
   CloudOff,
@@ -17,46 +18,56 @@ interface InstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
+const noopSubscribe = () => () => {}
+const STANDALONE_QUERY = '(display-mode: standalone)'
+
+// Already running as an installed PWA?
+function isStandalone(): boolean {
+  return (
+    window.matchMedia(STANDALONE_QUERY).matches ||
+    // iOS Safari
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  )
+}
+
+function subscribeStandalone(onChange: () => void) {
+  const mq = window.matchMedia(STANDALONE_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
 export default function OfflineStatus() {
-  const [cacheState, setCacheState] = useState<CacheState>('registering')
-  const [online, setOnline] = useState(true)
+  // What the active service worker reported; 'unsupported' and dev are known
+  // up front and derived below rather than set in an effect.
+  const [swState, setSwState] = useState<CacheState>('registering')
+  const swSupported = useSyncExternalStore(
+    noopSubscribe,
+    () => 'serviceWorker' in navigator,
+    () => true,
+  )
+  const cacheState: CacheState = !swSupported
+    ? 'unsupported'
+    : process.env.NODE_ENV !== 'production'
+      ? 'ready' // no SW is registered in development
+      : swState
+  const online = useOnline()
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(
     null,
   )
-  const [installed, setInstalled] = useState(false)
+  const [installedNow, setInstalledNow] = useState(false)
+  const standalone = useSyncExternalStore(subscribeStandalone, isStandalone, () => false)
+  const installed = installedNow || standalone
 
   // Register the service worker. In dev (next dev) we skip — service workers
   // in development mode interfere with HMR and Next.js's runtime chunks.
   useEffect(() => {
-    if (typeof window === 'undefined') return
-    if (!('serviceWorker' in navigator)) {
-      setCacheState('unsupported')
-      return
-    }
-    if (process.env.NODE_ENV !== 'production') {
-      // In dev, just report ready (no SW is registered in development).
-      setCacheState('ready')
-      return
-    }
+    if (!('serviceWorker' in navigator)) return
+    if (process.env.NODE_ENV !== 'production') return
     // Registration is handled site-wide by ServiceWorkerRegistrar; here we just
     // wait for the active worker and report readiness.
     navigator.serviceWorker.ready
-      .then(() => setCacheState('ready'))
-      .catch(() => setCacheState('error'))
-  }, [])
-
-  // Online / offline tracking.
-  useEffect(() => {
-    if (typeof navigator === 'undefined') return
-    setOnline(navigator.onLine)
-    const goOnline = () => setOnline(true)
-    const goOffline = () => setOnline(false)
-    window.addEventListener('online', goOnline)
-    window.addEventListener('offline', goOffline)
-    return () => {
-      window.removeEventListener('online', goOnline)
-      window.removeEventListener('offline', goOffline)
-    }
+      .then(() => setSwState('ready'))
+      .catch(() => setSwState('error'))
   }, [])
 
   // Install-prompt capture (Chrome/Edge desktop + Android).
@@ -66,17 +77,9 @@ export default function OfflineStatus() {
       setInstallEvent(e as InstallPromptEvent)
     }
     const onInstalled = () => {
-      setInstalled(true)
+      setInstalledNow(true)
       setInstallEvent(null)
     }
-
-    // Already running as a standalone PWA?
-    const standalone =
-      typeof window !== 'undefined' &&
-      (window.matchMedia('(display-mode: standalone)').matches ||
-        // iOS Safari
-        (navigator as Navigator & { standalone?: boolean }).standalone === true)
-    if (standalone) setInstalled(true)
 
     window.addEventListener('beforeinstallprompt', onBeforeInstall)
     window.addEventListener('appinstalled', onInstalled)
@@ -91,7 +94,7 @@ export default function OfflineStatus() {
     try {
       await installEvent.prompt()
       const { outcome } = await installEvent.userChoice
-      if (outcome === 'accepted') setInstalled(true)
+      if (outcome === 'accepted') setInstalledNow(true)
       setInstallEvent(null)
     } catch {
       /* user cancelled */

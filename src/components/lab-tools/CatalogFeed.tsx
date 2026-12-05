@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import { CATEGORIES } from '@/lib/peptides'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
@@ -41,7 +42,7 @@ export default function CatalogFeed() {
   const [views, setViews] = useState<SavedView[]>([])
   const [viewName, setViewName] = useState('')
 
-  useEffect(() => {
+  useLoadOnHydrate(() => {
     setApiKey(localStorage.getItem(KEY) ?? '')
     try {
       const raw = localStorage.getItem(VIEWS)
@@ -49,7 +50,7 @@ export default function CatalogFeed() {
     } catch {
       setViews([])
     }
-  }, [])
+  })
 
   async function run(event?: React.FormEvent) {
     event?.preventDefault()
