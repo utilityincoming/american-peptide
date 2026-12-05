@@ -12,5 +12,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // Reuse workers across files (~1.8s faster). Tests must not leak module state.
+    isolate: false,
   },
 })
