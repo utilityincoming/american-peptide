@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { useLoadOnHydrate, useOnline } from '@/lib/use-hydrated'
 import { Check, CloudDownload, Loader2, WifiOff } from 'lucide-react'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
@@ -33,7 +34,7 @@ interface SavedRecord {
 
 export default function OfflineReference() {
   const [ready, setReady] = useState(false)
-  const [online, setOnline] = useState(true)
+  const online = useOnline()
   const [status, setStatus] = useState<Status>('idle')
   const [saved, setSaved] = useState<SavedRecord | null>(null)
 
@@ -54,20 +55,8 @@ export default function OfflineReference() {
     }
   }, [])
 
-  useEffect(() => {
-    if (typeof navigator !== 'undefined') setOnline(navigator.onLine)
-    const on = () => setOnline(true)
-    const off = () => setOnline(false)
-    window.addEventListener('online', on)
-    window.addEventListener('offline', off)
-    return () => {
-      window.removeEventListener('online', on)
-      window.removeEventListener('offline', off)
-    }
-  }, [])
-
   // Restore prior "saved" state.
-  useEffect(() => {
+  useLoadOnHydrate(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY)
       if (raw) {
@@ -80,7 +69,7 @@ export default function OfflineReference() {
     } catch {
       /* ignore */
     }
-  }, [])
+  })
 
   // Listen for the SW's completion message.
   useEffect(() => {

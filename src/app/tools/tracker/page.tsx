@@ -2,7 +2,8 @@
 
 import { parsePositive } from '@/lib/calculator-input'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import {
   NotebookPen,
@@ -76,7 +77,6 @@ const INTERVAL_PRESETS = [
 
 export default function TrackerPage() {
   const [tab, setTab] = useState<Tab>('log')
-  const [mounted, setMounted] = useState(false)
   const [log, setLog] = useState<LogEntry[]>([])
   const [protocols, setProtocols] = useState<Protocol[]>([])
   const [vials, setVials] = useState<Vial[]>([])
@@ -88,10 +88,7 @@ export default function TrackerPage() {
     setVials(t.vials)
   }
 
-  useEffect(() => {
-    setMounted(true)
-    refresh()
-  }, [])
+  const mounted = useLoadOnHydrate(refresh)
 
   function handleExport() {
     const blob = new Blob([exportTracker()], { type: 'application/json' })

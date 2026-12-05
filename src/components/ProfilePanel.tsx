@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import { SlidersHorizontal, X } from 'lucide-react'
 
 // Reader-profile editor for the Peptide Agent. Persists to localStorage under
@@ -85,8 +86,8 @@ export default function ProfilePanel() {
   const [compoundsInput, setCompoundsInput] = useState('')
   const ref = useRef<HTMLDivElement>(null)
 
-  // Load once on mount.
-  useEffect(() => {
+  // Load once after hydration.
+  const loaded = useLoadOnHydrate(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (raw) {
@@ -100,11 +101,14 @@ export default function ProfilePanel() {
     } catch {
       /* absent or malformed — start empty */
     }
-  }, [])
+  })
 
   // Persist whenever the structured profile changes. An empty profile clears
   // the key entirely so no stale `context.profile` is sent.
   useEffect(() => {
+    // Until loaded, `profile` is the empty default: writing it would erase the
+    // stored profile.
+    if (!loaded) return
     try {
       const clean: Profile = {}
       if (profile.expertise) clean.expertise = profile.expertise
@@ -117,7 +121,7 @@ export default function ProfilePanel() {
     } catch {
       /* storage unavailable — ignore */
     }
-  }, [profile])
+  }, [profile, loaded])
 
   // Close on outside click / Escape.
   useEffect(() => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   FlaskConical,
@@ -21,6 +21,7 @@ import {
   getSavedDesigns,
   type SavedDesign,
 } from '@/lib/workspace'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 
 interface ResearchItem {
   id: string
@@ -40,53 +41,55 @@ export default function WorkspacePage() {
   const [data, setData] = useState<Record<string, WatchedPeptide>>({})
   const [seen, setSeen] = useState<Record<string, Set<string>>>({})
   const [designs, setDesigns] = useState<SavedDesign[]>([])
-  const [loading, setLoading] = useState(true)
-  const [ready, setReady] = useState(false)
+  // Watchlist as read at load: the freshness fetch covers these, and removing
+  // a peptide afterwards doesn't refetch.
+  const [loadedSlugs, setLoadedSlugs] = useState<string[] | null>(null)
+  const [fetched, setFetched] = useState(false)
+  const loading = !fetched
 
-  const load = useCallback(async () => {
+  const ready = useLoadOnHydrate(() => {
     const wl = getWatchlist()
     setSlugs(wl)
+    setLoadedSlugs(wl)
     setDesigns(getSavedDesigns())
     setSeen(Object.fromEntries(wl.map((s) => [s, getSeen(s)])))
-    setReady(true)
-    if (wl.length === 0) {
-      setLoading(false)
-      return
-    }
-    try {
-      const res = await fetch(`/api/freshness?slugs=${encodeURIComponent(wl.join(','))}`)
-      const json = await res.json()
-      const map: Record<string, WatchedPeptide> = {}
-      for (const r of json.results ?? []) {
-        const items: ResearchItem[] = [
-          ...r.trials.map((t: { nctId: string; title: string; status: string | null; phase: string | null }) => ({
-            id: t.nctId,
-            title: t.title,
-            meta: [t.status, t.phase, t.nctId].filter(Boolean).join(' · '),
-            url: `https://clinicaltrials.gov/study/${t.nctId}`,
-            kind: 'trial' as const,
-          })),
-          ...r.articles.map((a: { pmid: string; title: string; journal: string | null; date: string | null }) => ({
-            id: a.pmid,
-            title: a.title,
-            meta: [a.journal, a.date, `PMID ${a.pmid}`].filter(Boolean).join(' · '),
-            url: `https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,
-            kind: 'article' as const,
-          })),
-        ]
-        map[r.slug] = { slug: r.slug, name: r.name, items }
-      }
-      setData(map)
-    } catch {
-      /* freshness unavailable — show watchlist without research */
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+  })
 
   useEffect(() => {
-    load()
-  }, [load])
+    if (!loadedSlugs || loadedSlugs.length === 0) return
+    const wl = loadedSlugs
+    ;(async () => {
+      try {
+        const res = await fetch(`/api/freshness?slugs=${encodeURIComponent(wl.join(','))}`)
+        const json = await res.json()
+        const map: Record<string, WatchedPeptide> = {}
+        for (const r of json.results ?? []) {
+          const items: ResearchItem[] = [
+            ...r.trials.map((t: { nctId: string; title: string; status: string | null; phase: string | null }) => ({
+              id: t.nctId,
+              title: t.title,
+              meta: [t.status, t.phase, t.nctId].filter(Boolean).join(' · '),
+              url: `https://clinicaltrials.gov/study/${t.nctId}`,
+              kind: 'trial' as const,
+            })),
+            ...r.articles.map((a: { pmid: string; title: string; journal: string | null; date: string | null }) => ({
+              id: a.pmid,
+              title: a.title,
+              meta: [a.journal, a.date, `PMID ${a.pmid}`].filter(Boolean).join(' · '),
+              url: `https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,
+              kind: 'article' as const,
+            })),
+          ]
+          map[r.slug] = { slug: r.slug, name: r.name, items }
+        }
+        setData(map)
+      } catch {
+        /* freshness unavailable — show watchlist without research */
+      } finally {
+        setFetched(true)
+      }
+    })()
+  }, [loadedSlugs])
 
   function remove(slug: string) {
     removeWatch(slug)
