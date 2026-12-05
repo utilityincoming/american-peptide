@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Activity, TimerReset, GitCompareArrows, DollarSign, AlertTriangle, Plus, X, FlaskConical } from 'lucide-react'
 import {
@@ -403,11 +403,13 @@ function SteadyStateLab({ initialSlug }: { initialSlug?: string }) {
   const [slug, setSlug] = useState(defaultSlug)
   const [interval, setInterval] = useState('168')
 
-  useEffect(() => {
-    if (initialSlug && PK_LIST.some((r) => r.slug === initialSlug)) {
-      setSlug(initialSlug)
-    }
-  }, [initialSlug])
+  // A new initialSlug from the parent re-selects that record (adjusted during
+  // render, not in an effect).
+  const [slugFrom, setSlugFrom] = useState(initialSlug)
+  if (slugFrom !== initialSlug) {
+    setSlugFrom(initialSlug)
+    if (initialSlug && PK_LIST.some((r) => r.slug === initialSlug)) setSlug(initialSlug)
+  }
 
   const rec = getPk(slug)
   const hl = rec?.halfLifeHours ? halfLifeMidpoint(rec.halfLifeHours) : 0
@@ -478,11 +480,13 @@ function ClearanceLab({ initialSlug }: { initialSlug?: string }) {
       : (PK_LIST[0]?.slug ?? '')
   const [slug, setSlug] = useState(defaultSlug)
 
-  useEffect(() => {
-    if (initialSlug && PK_LIST.some((r) => r.slug === initialSlug)) {
-      setSlug(initialSlug)
-    }
-  }, [initialSlug])
+  // A new initialSlug from the parent re-selects that record (adjusted during
+  // render, not in an effect).
+  const [slugFrom, setSlugFrom] = useState(initialSlug)
+  if (slugFrom !== initialSlug) {
+    setSlugFrom(initialSlug)
+    if (initialSlug && PK_LIST.some((r) => r.slug === initialSlug)) setSlug(initialSlug)
+  }
 
   const rec = getPk(slug)
   const hl = rec?.halfLifeHours ? halfLifeMidpoint(rec.halfLifeHours) : 0

@@ -2,7 +2,8 @@
 
 import { fmt, parsePositive } from '@/lib/calculator-input'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import {
   Syringe,
@@ -70,7 +71,7 @@ export default function CalculatorBetaPage() {
   const [copied, setCopied] = useState(false)
 
   // Prefill from a shared link or ?compound=<slug>&mw=<value> catalog handoff.
-  useEffect(() => {
+  useLoadOnHydrate(() => {
     const p = new URLSearchParams(window.location.search)
     // A ?compound= or ?pep= slug seeds the vial/water/dose from the catalog preset
     // and hydrates catalog metadata + evidence tier badges; explicit params below
@@ -113,7 +114,7 @@ export default function CalculatorBetaPage() {
       if (v) setVialMg(v)
       if (d) setDoseMcg(d)
     }
-  }, [])
+  })
 
   const isIu = measurement === 'iu'
   // Pens are a peptide (mcg) format only — IU biologics don't ship this way.
