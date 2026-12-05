@@ -7,6 +7,7 @@ import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuer
 import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import { Syringe, AlertTriangle, ArrowRight, Link2, ClipboardCopy } from 'lucide-react'
 import OfflineStatus from '@/components/OfflineStatus'
@@ -59,7 +60,7 @@ export default function ReconstitutionCalculatorPage() {
   // Hydrate state from the URL once, on mount, from explicit compound/mw and
   // vial/dose/water params. This does not mark the page dirty, so an unshared
   // visit leaves the URL untouched.
-  useEffect(() => {
+  useLoadOnHydrate(() => {
     setSource(parseToolState(window.location.search))
     const state = parseBenchQuery(window.location.search)
     const compoundSlug = state.compound
@@ -80,7 +81,7 @@ export default function ReconstitutionCalculatorPage() {
     if (state.vial !== undefined) setVialMg(state.vial)
     if (state.dose !== undefined) setDoseMcg(state.dose)
     if (state.water !== undefined) setWaterMl(state.water)
-  }, [])
+  })
 
   const params = new URLSearchParams(serializeBenchQuery({
     vial: vialMg, dose: doseMcg, water: waterMl,
