@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { THEME_COLOR } from '@/lib/theme'
 
@@ -9,16 +9,25 @@ type Theme = 'light' | 'dark'
 // Reads the theme the no-flash script (in layout.tsx) already applied to <html>,
 // then lets the user flip it. Choice is persisted to localStorage; absent a
 // stored choice the script falls back to the OS preference.
+function readTheme(): Theme {
+  return document.documentElement.classList.contains('light') ? 'light' : 'dark'
+}
+
+function subscribeTheme(onChange: () => void) {
+  const mo = new MutationObserver(onChange)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => mo.disconnect()
+}
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('dark')
-  const [mounted, setMounted] = useState(false)
+  // <html>'s class list is the source of truth; the server renders the dark
+  // placeholder (it can't know the stored/OS preference).
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => 'dark' as Theme)
 
   useEffect(() => {
-    setTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark')
     // Enable color transitions only after first paint, so the initial load
     // doesn't animate from the wrong colors.
     document.documentElement.classList.add('theme-ready')
-    setMounted(true)
   }, [])
 
   function toggle() {
@@ -33,12 +42,9 @@ export default function ThemeToggle() {
     } catch {
       /* storage may be unavailable (private mode); the in-page toggle still works */
     }
-    setTheme(next)
   }
 
-  // Render a stable placeholder until mounted to avoid hydration mismatch
-  // (server can't know the client's stored/OS preference).
-  const isLight = mounted && theme === 'light'
+  const isLight = theme === 'light'
 
   return (
     <button

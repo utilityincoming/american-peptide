@@ -1,25 +1,24 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { Star, Check } from 'lucide-react'
 import { isWatched, toggleWatch } from '@/lib/workspace'
+import { useHydrated } from '@/lib/use-hydrated'
 
 // Adds/removes a peptide from the personal workspace watchlist (localStorage).
 // Rendered as a client island on the (server-rendered) catalog detail page.
 export default function WatchButton({ slug }: { slug: string }) {
-  const [watched, setWatched] = useState(false)
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    setWatched(isWatched(slug))
-    setReady(true)
-  }, [slug])
+  const ready = useHydrated()
+  // A click's result, remembered per slug; otherwise read storage (client only).
+  const [toggled, setToggled] = useState<{ slug: string; watched: boolean } | null>(null)
+  const watched =
+    toggled?.slug === slug ? toggled.watched : ready ? isWatched(slug) : false
 
   return (
     <div className="mt-5 flex flex-wrap items-center gap-3">
       <button
-        onClick={() => setWatched(toggleWatch(slug))}
+        onClick={() => setToggled({ slug, watched: toggleWatch(slug) })}
         aria-pressed={watched}
         className={
           'inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-medium transition-colors ' +
