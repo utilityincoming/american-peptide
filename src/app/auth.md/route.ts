@@ -1,16 +1,6 @@
 import { API_SITE } from '@/lib/catalog-api'
 import { TIERS } from '@/lib/api-keys'
 
-// GET /auth.md — agent authentication & registration discovery (the auth.md
-// convention; the surface isitagentready.com probes for `authMd`).
-//
-// This API is OPEN and keyless by default, so there is no OAuth authorization
-// server and we deliberately publish NO /.well-known/oauth-protected-resource
-// or /.well-known/oauth-authorization-server — advertising OAuth metadata the
-// site doesn't have would be false. Instead this is the self-contained variant:
-// it names the agent audience, the self-serve registration endpoint, the
-// supported credential methods, and how credentials are used.
-
 export const dynamic = 'force-static'
 
 const anon = TIERS.anonymous
@@ -34,9 +24,9 @@ An optional, free, self-serve API key raises the limits and attributes usage.
 There are **no user accounts, no OAuth/OIDC, and no paywall on the base data**
 (all catalog data is CC BY 4.0).
 
-Because there is no authorization server, this site publishes no OAuth Protected
-Resource Metadata (\`/.well-known/oauth-protected-resource\`) and no Authorization
-Server Metadata. Credentials are plain bearer API keys.
+The [protected resource metadata](${API_SITE}/.well-known/oauth-protected-resource)
+lists header-based bearer credentials. Its authorization server and scope lists
+are empty because agents obtain optional API keys directly from this service.
 
 ## Access tiers
 
