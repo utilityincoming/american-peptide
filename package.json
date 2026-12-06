@@ -42,11 +42,12 @@
     "@types/node": "^22",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9",
     "eslint-config-next": "^16.5.0",
     "playwright": "^1.65.2",
     "tailwindcss": "^4",
-    "typescript": "^5.9.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.2"
   }
 }

@@ -6,7 +6,11 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
 
 ## Tech Stack
 - Framework: Next.js 16 with App Router
-- Language: TypeScript (strict mode)
+- Language: TypeScript (strict mode). TypeScript 7 (native compiler) runs
+  `tsc` / `npm run typecheck`; the `typescript` package itself is aliased to
+  `@typescript/typescript6` because TS 7 ships no JS API yet and
+  typescript-eslint and Next's build import it. Keep both aliases in
+  package.json until typescript-eslint supports TS 7 (expected with 7.1).
 - Styling: Tailwind CSS
 - Charts: Recharts
 - Icons: Lucide React

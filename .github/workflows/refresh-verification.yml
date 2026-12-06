@@ -71,7 +71,7 @@ jobs:
         run: node scripts/check-verification-delta.mjs --summary /tmp/manifest-delta.md
 
       - name: Typecheck the new manifest
-        run: node node_modules/typescript/bin/tsc --noEmit
+        run: npm run typecheck
 
       - name: Rebuild with the new manifest
         run: npm run build
