@@ -20,9 +20,9 @@
  * visitors who already acknowledged are never re-prompted.
  */
 
-export const STORAGE_KEY = 'amp-research-ack'
-// Bump to re-prompt all users if the acknowledgment wording materially changes.
-export const ACK_VERSION = '1'
+import { ACK_VERSION, STORAGE_KEY } from './research-ack-keys'
+
+export { ACK_VERSION, STORAGE_KEY }
 
 type Listener = () => void
 const listeners = new Set<Listener>()

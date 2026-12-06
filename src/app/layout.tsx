@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
+import { Suspense } from 'react'
 import './globals.css'
 import Footer from '@/components/Footer'
 import FieldManualShortcut from '@/components/FieldManualShortcut'
@@ -18,6 +19,7 @@ import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import { siteGraphJsonLd } from '@/lib/schema'
 import { THEME_COLOR } from '@/lib/theme'
 import { SPLASH_DEVICES, splashAsset } from '@/lib/ios-splash'
+import { ACK_VERSION, STORAGE_KEY } from '@/lib/research-ack-keys'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -148,7 +150,8 @@ export default function RootLayout({
         />
         {/* No-flash theme: apply the stored/OS preference before first paint,
             so light-mode users never see a dark flash. Default is dark. Also
-            syncs the mobile browser-chrome color to the resolved theme. */}
+            syncs the mobile browser-chrome color to the resolved theme, and
+            marks visitors who acknowledged the research-use notice. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -167,6 +170,13 @@ export default function RootLayout({
                   document.head.appendChild(meta);
                 }
                 meta.content = light ? '${THEME_COLOR.light}' : '${THEME_COLOR.dark}';
+                // The research-use banner is server-rendered so first-time
+                // visitors see it with the first paint; hide it before paint
+                // for anyone who already acknowledged (ResearchUseGate).
+                try {
+                  if (localStorage.getItem('${STORAGE_KEY}') === '${ACK_VERSION}')
+                    document.documentElement.setAttribute('data-research-ack', '');
+                } catch {}
               })();
             `,
           }}
@@ -201,7 +211,11 @@ export default function RootLayout({
         <HideOnAppRoute>
           <Footer />
         </HideOnAppRoute>
-        <ResearchUseGate />
+        {/* Own Suspense boundary: React hydrates the server-rendered notice as
+            a separate unit instead of inside the page's main hydration task. */}
+        <Suspense>
+          <ResearchUseGate />
+        </Suspense>
         <Analytics />
         <SpeedInsights />
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}

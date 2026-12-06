@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { FlaskConical, X } from 'lucide-react'
 import {
   ensureResearchAck,
@@ -40,35 +40,37 @@ function DisclaimerBody() {
  *  2. A blocking modal raised on demand the first time a viewer starts a
  *     research action (AI chat, peptide analysis) without having acknowledged.
  *
- * Returning visitors who already acknowledged see neither. Renders nothing on
- * the server / until mounted, so it never blocks SEO crawling or causes a
- * hydration mismatch.
+ * Returning visitors who already acknowledged see neither. The banner is
+ * server-rendered so first-time visitors get it with the first paint rather
+ * than after hydration (it was the largest late-painting element on lighter
+ * pages). For visitors who already acknowledged, the root layout's pre-paint
+ * script sets `data-research-ack` on <html> and CSS hides the banner, and
+ * after hydration it is removed. It is fixed-position, so it never shifts
+ * layout either way.
  */
 export default function ResearchUseGate() {
-  // Ambient banner visibility.
-  const [showBanner, setShowBanner] = useState(false)
+  // Ambient banner visibility: shown on the server and during hydration, then
+  // follows the stored acknowledgment (and updates when it is granted).
+  const showBanner = useSyncExternalStore(subscribe, () => !hasAcked(), () => true)
   // On-demand blocking modal, resolved by the awaiting research action.
   const [modal, setModal] = useState<{ resolve: (v: boolean) => void } | null>(null)
   const bannerRef = useRef<HTMLDivElement>(null)
   const confirmRef = useRef<HTMLButtonElement | null>(null)
 
-  // Decide whether to show the ambient banner, and keep it in sync if the
-  // acknowledgment is granted elsewhere (e.g. via the modal).
-  useEffect(() => {
-    const sync = () => setShowBanner(!hasAcked())
-    sync()
-    return subscribe(sync)
-  }, [])
-
   // Reserve the rendered banner height for fixed controls, including after
-  // text zoom, wrapping, or a viewport resize.
+  // text zoom, wrapping, or a viewport resize. The observer's first callback
+  // delivers the initial size after the browser's own layout, so nothing here
+  // forces a synchronous layout during hydration (costly on large pages such
+  // as /catalog); the property is only rewritten when the height changes.
   useEffect(() => {
     const banner = bannerRef.current
     if (!banner) return
     const root = document.documentElement.style
-    const measure = () => root.setProperty('--research-banner-height', `${banner.offsetHeight}px`)
-    measure()
-    const observer = new ResizeObserver(measure)
+    const observer = new ResizeObserver(([entry]) => {
+      const height = `${Math.round(entry.borderBoxSize?.[0]?.blockSize ?? banner.offsetHeight)}px`
+      if (root.getPropertyValue('--research-banner-height') !== height)
+        root.setProperty('--research-banner-height', height)
+    })
     observer.observe(banner)
     return () => {
       observer.disconnect()
@@ -136,6 +138,7 @@ export default function ResearchUseGate() {
           ref={bannerRef}
           role="region"
           aria-label={TITLE}
+          data-research-banner
           className="fixed inset-x-0 bottom-0 z-[60] px-3 pb-3 sm:px-4 sm:pb-4"
         >
           <div className="mx-auto grid w-full max-w-3xl grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:gap-3 rounded-xl border border-hairline bg-panel/95 p-3 shadow-[0_8px_30px_rgba(0,0,0,0.28)] backdrop-blur-sm sm:gap-3.5 sm:p-3.5">
@@ -151,7 +154,7 @@ export default function ResearchUseGate() {
                 href="/methodology"
                 className="whitespace-nowrap text-ink/60 underline underline-offset-2 hover:text-ink"
               >
-                Learn more
+                Our methodology
               </a>
             </p>
             <button
