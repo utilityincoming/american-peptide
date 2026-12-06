@@ -143,10 +143,13 @@ export default function RootLayout({
         {/* Site-wide entity graph: the Organization + the WebSite it publishes,
             linked by @id and referenced from every page's structured data. */}
         <JsonLd data={siteGraphJsonLd()} />
+        {/* Ahrefs Web Analytics loads once the browser is idle, after the page
+            is interactive: as beforeInteractive it cost ~150-200 ms of
+            blocking time on every page under Lighthouse's mobile profile. */}
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="+EVPxf544kFD7R+vw7EIjQ"
-          strategy="beforeInteractive"
+          strategy="lazyOnload"
         />
         {/* No-flash theme: apply the stored/OS preference before first paint,
             so light-mode users never see a dark flash. Default is dark. Also
