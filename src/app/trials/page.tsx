@@ -1,21 +1,13 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useReducer, useState } from 'react'
 import { Search, ExternalLink, Users } from 'lucide-react'
 import { ClinicalPulseIcon } from '@/components/ResearchToolIcons'
 import { Skeleton } from '@/components/Skeleton'
-
-interface Trial {
-  nctId: string
-  title: string
-  status: string
-  phases: string[]
-  sponsor: string | null
-  enrollment: number | null
-}
+import { lastData, pendingQuery, searchReducer, type SearchState } from '@/lib/search-flow'
+import { searchTrials, type Trial, type TrialResults } from '@/lib/search-client'
 
 type Filter = 'all' | 'recruiting' | 'completed' | 'phase1' | 'phase2' | 'phase3'
-type Status = 'idle' | 'loading' | 'success' | 'error'
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -26,45 +18,33 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'phase3', label: 'Phase 3' },
 ]
 
+const INITIAL_QUERY = 'peptide therapeutics'
+
 export default function TrialsPage() {
-  const [query, setQuery] = useState('peptide therapeutics')
-  const [submitted, setSubmitted] = useState('peptide therapeutics')
-  const [trials, setTrials] = useState<Trial[]>([])
-  const [totalCount, setTotalCount] = useState(0)
-  const [status, setStatus] = useState<Status>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
+  const [query, setQuery] = useState(INITIAL_QUERY)
+  const [search, dispatch] = useReducer(
+    searchReducer<TrialResults>,
+    INITIAL_QUERY,
+    (query): SearchState<TrialResults> => ({ status: 'loading', query, previous: null }),
+  )
+  const status = search.status
+  const results = lastData(search)
+  const trials = useMemo(() => results?.trials ?? [], [results])
+  const totalCount = results?.totalCount ?? 0
+  const errorMsg = search.status === 'error' ? search.error : ''
   const [filter, setFilter] = useState<Filter>('all')
 
+  // Fetch whenever a query is loading; dispatch only from the async result.
+  const pending = pendingQuery(search)
   useEffect(() => {
-    if (!submitted) return
-
+    if (!pending) return
     const controller = new AbortController()
-    setStatus('loading')
-
     ;(async () => {
-      try {
-        const res = await fetch(
-          `/api/trials?query=${encodeURIComponent(submitted)}`,
-          { signal: controller.signal },
-        )
-        const data = await res.json()
-        if (!res.ok) {
-          setErrorMsg(data.error || 'Search failed')
-          setStatus('error')
-          return
-        }
-        setTrials(data.trials ?? [])
-        setTotalCount(data.totalCount ?? 0)
-        setStatus('success')
-      } catch (err) {
-        if ((err as Error).name === 'AbortError') return
-        setErrorMsg(err instanceof Error ? err.message : 'Network error')
-        setStatus('error')
-      }
+      const event = await searchTrials(pending, controller.signal)
+      if (event) dispatch(event)
     })()
-
     return () => controller.abort()
-  }, [submitted])
+  }, [pending])
 
   const filtered = useMemo(() => {
     if (filter === 'all') return trials
@@ -79,7 +59,7 @@ export default function TrialsPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = query.trim()
-    if (trimmed) setSubmitted(trimmed)
+    if (trimmed) dispatch({ type: 'started', query: trimmed })
   }
 
   return (

@@ -2,73 +2,41 @@
 
 import StructureCard from '@/components/StructureCard'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Skeleton, SkeletonMolecule } from '@/components/Skeleton'
-
-interface Compound {
-  cid: number
-  name: string
-  molecularFormula: string | null
-  molecularWeight: string | null
-}
-
-type Status = 'idle' | 'loading' | 'success' | 'empty' | 'error'
+import { idleSearch, pendingQuery, searchReducer, type SearchState } from '@/lib/search-flow'
+import { searchCompounds, type Compound } from '@/lib/search-client'
 
 export default function CompoundSearch() {
   const [query, setQuery] = useState('')
-  const [debounced, setDebounced] = useState('')
-  const [results, setResults] = useState<Compound[]>([])
-  const [status, setStatus] = useState<Status>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
+  const [search, dispatch] = useReducer(searchReducer<Compound[]>, idleSearch as SearchState<Compound[]>)
+  const status = search.status
+  const results = search.status === 'success' ? search.data : []
+  const errorMsg = search.status === 'error' ? search.error : ''
 
+  // Debounce typing into search events (dispatched from the timer, not the
+  // effect body). An empty box clears the results.
   useEffect(() => {
-    const t = setTimeout(() => setDebounced(query.trim()), 300)
+    const trimmed = query.trim()
+    const t = setTimeout(
+      () => dispatch(trimmed ? { type: 'started', query: trimmed } : { type: 'cleared' }),
+      300,
+    )
     return () => clearTimeout(t)
   }, [query])
 
+  // Fetch whenever a query is loading; dispatch only from the async result.
+  const pending = pendingQuery(search)
   useEffect(() => {
-    if (!debounced) {
-      setStatus('idle')
-      setResults([])
-      return
-    }
-
+    if (!pending) return
     const controller = new AbortController()
-    setStatus('loading')
-
     ;(async () => {
-      try {
-        const res = await fetch(
-          `/api/pubchem?name=${encodeURIComponent(debounced)}`,
-          { signal: controller.signal },
-        )
-
-        if (res.status === 404) {
-          setResults([])
-          setStatus('empty')
-          return
-        }
-
-        const data = await res.json()
-
-        if (!res.ok) {
-          setErrorMsg(data.error || 'Search failed')
-          setStatus('error')
-          return
-        }
-
-        setResults(data.compounds ?? [])
-        setStatus(data.compounds?.length ? 'success' : 'empty')
-      } catch (err) {
-        if ((err as Error).name === 'AbortError') return
-        setErrorMsg(err instanceof Error ? err.message : 'Network error')
-        setStatus('error')
-      }
+      const event = await searchCompounds(pending, controller.signal)
+      if (event) dispatch(event)
     })()
-
     return () => controller.abort()
-  }, [debounced])
+  }, [pending])
 
   return (
     <div>
