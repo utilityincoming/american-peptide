@@ -13,6 +13,7 @@ import Toolkit from '@/components/Toolkit'
 import { STAGES } from '@/lib/synthesis'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { GLOSSARY } from '@/lib/glossary'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -65,6 +66,7 @@ export const metadata: Metadata = {
     'Start here to understand research peptides: how they’re manufactured, what they’re studied for, and the terminology that lets you read a certificate of analysis with confidence.',
   alternates: { canonical: `${SITE}/learn` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Learn — Peptide Science, Synthesis & Terminology',
     description:
       'Understand research peptides: how they’re made, what they’re studied for, and the terminology to read a COA with confidence.',
@@ -139,7 +141,7 @@ export default function LearnPage() {
               science behind the vial
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Everything you need to evaluate research peptides like a
             professional — how they’re manufactured, what they’re studied for,
             and the terminology that turns a certificate of analysis from
@@ -164,7 +166,7 @@ export default function LearnPage() {
                 <h2 className="text-base font-semibold tracking-tight">
                   {label}
                 </h2>
-                <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink/55">
+                <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink-subtle">
                   {meta}
                 </span>
               </div>

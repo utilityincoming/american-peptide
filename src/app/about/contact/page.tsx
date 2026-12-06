@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import ContactForm from '@/components/ContactForm'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     'Reach the AmericanPeptide.com team: Peptide Agent feedback, catalog corrections, data and API questions, partnership and supplier inquiries, or press.',
   alternates: { canonical: `${SITE}/about/contact` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Contact AmericanPeptide.com',
     description:
       'Peptide Agent feedback, catalog corrections, data questions, and partnership inquiries.',
@@ -32,7 +34,7 @@ export default function ContactPage() {
         >
           About
         </Link>
-        <ChevronRight className="h-3.5 w-3.5 text-ink/55" />
+        <ChevronRight className="h-3.5 w-3.5 text-ink-subtle" />
         <span className="font-medium text-ink">Contact</span>
       </header>
 
@@ -42,7 +44,7 @@ export default function ContactPage() {
           <h1 className="mb-3 text-3xl font-bold leading-[1.1] tracking-tight md:text-4xl">
             Get in touch
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle">
             We read everything. Corrections and Peptide Agent feedback get
             answered first — they make the platform better for everyone. For a
             real-time loop, the{' '}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     'Deep-dive reference for melanocortin receptor agonists — FDA-approved drugs (bremelanotide, setmelanotide, afamelanotide), MC1R–MC5R receptor biology, and the investigational pipeline.',
   alternates: { canonical: `${SITE}/melanocortin` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Melanocortin Agonist Research Hub',
     description:
       'FDA-approved melanocortin drugs, MC1R–MC5R receptor biology, binding profiles, and the clinical pipeline.',

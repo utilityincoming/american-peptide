@@ -14,6 +14,7 @@ import SourcingCard from '@/components/SourcingCard'
 import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
 import { getVendorsForPeptide } from '@/lib/vendors'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
     'mounjaro peptide',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title:
       'GLP-1 Peptides — Semaglutide, Tirzepatide & Incretin Agonist Research',
     description:
@@ -378,7 +380,7 @@ export default function GLP1Page() {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/"
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Home
         </Link>
@@ -409,12 +411,12 @@ export default function GLP1Page() {
               Research Guide
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Mechanism-first reference for the incretin agonist class —
             semaglutide, tirzepatide, retatrutide, and beyond. Clinical data,
             synthesis complexity, and the biology behind the headline numbers.
           </p>
-          <p className="mt-3 text-xs text-ink/55">
+          <p className="mt-3 text-xs text-ink-subtle">
             Research reference only. Not medical advice, dosing guidance, or an
             offer for sale.
           </p>
@@ -428,7 +430,7 @@ export default function GLP1Page() {
 
             {/* The Incretin Axis */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 The Incretin Axis
               </h2>
               <div className="space-y-4 text-sm leading-relaxed text-ink/65">
@@ -464,7 +466,7 @@ export default function GLP1Page() {
 
             {/* Agonism Hierarchy */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 The Agonism Hierarchy
               </h2>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -511,8 +513,8 @@ export default function GLP1Page() {
                     >
                       {tier.label}
                     </p>
-                    <p className="mb-2 text-xs text-ink/55">{tier.drugs}</p>
-                    <p className="text-xs leading-relaxed text-ink/55">
+                    <p className="mb-2 text-xs text-ink-subtle">{tier.drugs}</p>
+                    <p className="text-xs leading-relaxed text-ink-subtle">
                       {tier.desc}
                     </p>
                   </div>
@@ -522,13 +524,13 @@ export default function GLP1Page() {
 
             {/* Comparison Table */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Compound comparison
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-sm">
                   <thead>
-                    <tr className="border-b border-hairline text-left text-xs text-ink/55">
+                    <tr className="border-b border-hairline text-left text-xs text-ink-subtle">
                       <th className="pb-3 pr-4 font-medium">Compound</th>
                       <th className="pb-3 pr-4 font-medium">Targets</th>
                       <th className="pb-3 pr-4 font-medium">Class</th>
@@ -558,7 +560,7 @@ export default function GLP1Page() {
                             >
                               {a.name}
                             </span>
-                            <span className="text-xs text-ink/55">
+                            <span className="text-xs text-ink-subtle">
                               {a.brands}
                             </span>
                           </Link>
@@ -566,7 +568,7 @@ export default function GLP1Page() {
                         <td className="py-3 pr-4 font-mono text-xs text-ink/60">
                           {a.targets}
                         </td>
-                        <td className="py-3 pr-4 text-xs text-ink/55">
+                        <td className="py-3 pr-4 text-xs text-ink-subtle">
                           {a.class}
                         </td>
                         <td className="py-3 pr-4">
@@ -575,7 +577,7 @@ export default function GLP1Page() {
                               Approved
                             </span>
                           ) : (
-                            <span className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] font-medium text-ink/55">
+                            <span className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] font-medium text-ink-subtle">
                               Inv.
                             </span>
                           )}
@@ -589,7 +591,7 @@ export default function GLP1Page() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-xs text-ink/55">
+              <p className="mt-3 text-xs text-ink-subtle">
                 Weight-reduction figures are primary endpoint means from
                 pivotal trials; individual responses vary. Not a basis for
                 clinical decisions.
@@ -598,10 +600,10 @@ export default function GLP1Page() {
 
             {/* How to read the headline number */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 How to read a weight-loss number
               </h2>
-              <p className="mb-5 text-xs text-ink/55">
+              <p className="mb-5 text-xs text-ink-subtle">
                 The same trial reports more than one figure, and the gap between
                 them is not a rounding error
               </p>
@@ -626,7 +628,7 @@ export default function GLP1Page() {
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full min-w-[420px] text-sm">
                   <thead>
-                    <tr className="border-b border-hairline text-left text-xs text-ink/55">
+                    <tr className="border-b border-hairline text-left text-xs text-ink-subtle">
                       <th className="pb-3 pr-4 font-medium">
                         TRIUMPH-1, 80 weeks
                       </th>
@@ -694,10 +696,10 @@ export default function GLP1Page() {
 
             {/* Synthesis Complexity */}
             <section>
-              <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Synthesis complexity
               </h2>
-              <p className="mb-6 text-xs text-ink/55">
+              <p className="mb-6 text-xs text-ink-subtle">
                 Why research-grade purity is difficult and expensive to achieve
               </p>
               <div className="space-y-4 text-sm leading-relaxed text-ink/65">
@@ -734,7 +736,7 @@ export default function GLP1Page() {
 
             {/* FAQ */}
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Frequently asked questions
               </h2>
               <div className="space-y-6">
@@ -746,7 +748,7 @@ export default function GLP1Page() {
                     <p className="mb-2 text-sm font-semibold text-ink/90">
                       {faq.q}
                     </p>
-                    <p className="text-sm leading-relaxed text-ink/55">
+                    <p className="text-sm leading-relaxed text-ink-subtle">
                       {faq.a}
                     </p>
                   </div>
@@ -757,7 +759,7 @@ export default function GLP1Page() {
             {/* Disclaimer */}
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-              <div className="text-xs leading-relaxed text-ink/55">
+              <div className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 This page is computational and educational content produced by
                 AmericanPeptide.com. It does not constitute medical advice,
@@ -774,7 +776,7 @@ export default function GLP1Page() {
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             {/* Catalog links */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Catalog entries
               </p>
               <div className="space-y-2">
@@ -791,7 +793,7 @@ export default function GLP1Page() {
                       >
                         {a.name}
                       </p>
-                      <p className="text-xs text-ink/55">{a.class}</p>
+                      <p className="text-xs text-ink-subtle">{a.class}</p>
                     </div>
                     <ChevronRight className="h-3.5 w-3.5 text-ink/25 transition-colors group-hover:text-accent" />
                   </Link>
@@ -801,7 +803,7 @@ export default function GLP1Page() {
 
             {/* Related pages */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Related resources
               </p>
               <div className="space-y-2">
@@ -856,7 +858,7 @@ export default function GLP1Page() {
                       <p className="text-sm font-medium text-ink/70 transition-colors group-hover:text-ink">
                         {link.label}
                       </p>
-                      <p className="text-xs text-ink/55">{link.sub}</p>
+                      <p className="text-xs text-ink-subtle">{link.sub}</p>
                     </div>
                     <ChevronRight className="h-3.5 w-3.5 text-ink/20 transition-colors group-hover:text-ink/50" />
                   </Link>
@@ -924,7 +926,7 @@ export default function GLP1Page() {
               <p className="mb-1 text-sm font-semibold text-ink/80">
                 Ask the Peptide Agent
               </p>
-              <p className="mb-4 text-xs leading-relaxed text-ink/55">
+              <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
                 Get citation-backed answers about GLP-1 mechanisms, trial
                 data, and synthesis — powered by PubMed, PubChem, and
                 ClinicalTrials.gov.
@@ -957,7 +959,7 @@ function ReferenceEdition() {
       <p className="mb-1 text-sm font-semibold text-accent">
         Reference edition
       </p>
-      <p className="mb-4 text-xs leading-relaxed text-ink/55">
+      <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
         This edition is a research reference only — no supplier listings or
         pricing. AmericanPeptide never sells peptides; sourcing is handled on the
         web through an independently trust-ranked vendor directory.

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import LastUpdated from '@/components/LastUpdated'
 import { freshnessProps } from '@/lib/schema'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 const UPDATED = '2026-09-13'
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
     'preserve muscle semaglutide tirzepatide',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Muscle Preservation on GLP-1s — The Activin/Myostatin Axis',
     description:
       'Why a quarter to 40% of GLP-1 weight loss is lean mass, and the activin/myostatin axis studied to keep the muscle — a research reference.',
@@ -195,7 +197,7 @@ const TONE: Record<
   },
   stopped: {
     label: 'Halted',
-    className: 'bg-fill-strong text-ink/55',
+    className: 'bg-fill-strong text-ink-subtle',
     Icon: Ban,
   },
 }
@@ -275,7 +277,7 @@ export default function MusclePreservationPage() {
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">Home</Link>
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">Home</Link>
         <span className="text-ink/20">/</span>
         <span className="truncate text-sm font-medium">Muscle Preservation</span>
       </header>
@@ -303,17 +305,17 @@ export default function MusclePreservationPage() {
               weight you lose
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             GLP-1 drugs settled how <em>much</em> weight comes off. The open
             question now is <em>what kind</em> — because a large share of that
             loss is muscle, not fat. This is the research frontier built to
             keep the muscle: the activin/myostatin axis, and the antibodies
             being tested on top of the incretins.
           </p>
-          <p className="mt-3 text-xs text-ink/55">
+          <p className="mt-3 text-xs text-ink-subtle">
             Research reference only. Not medical advice, dosing guidance, or an offer for sale.
           </p>
-          <LastUpdated date={UPDATED} className="mt-4 text-[11px] text-ink/55" />
+          <LastUpdated date={UPDATED} className="mt-4 text-[11px] text-ink-subtle" />
         </div>
       </section>
 
@@ -323,7 +325,7 @@ export default function MusclePreservationPage() {
 
             {/* ── The problem ── */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 The quality-of-weight-loss problem
               </h2>
               <div className="space-y-3 text-sm leading-relaxed text-ink/65">
@@ -350,7 +352,7 @@ export default function MusclePreservationPage() {
 
               {/* fat vs lean split — a simple, honest visual */}
               <div className="mt-6 rounded-xl border border-hairline bg-fill p-5">
-                <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                   A typical GLP-1 weight-loss split
                 </p>
                 <div className="flex h-8 w-full overflow-hidden rounded-lg">
@@ -367,7 +369,7 @@ export default function MusclePreservationPage() {
                     ~25–40% lean
                   </div>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-ink/55">
+                <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
                   Proportions vary by drug, dose, and study — tirzepatide’s
                   SURMOUNT-1 DXA substudy put lean mass near the low end (~25%),
                   while some semaglutide substudies land higher. The goal of the
@@ -378,10 +380,10 @@ export default function MusclePreservationPage() {
 
             {/* ── The axis — SVG figure ── */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 One control system: the activin/myostatin axis
               </h2>
-              <p className="mb-6 text-xs text-ink/55">
+              <p className="mb-6 text-xs text-ink-subtle">
                 Nearly every muscle-preservation agent acts somewhere along this
                 single signaling path — the body’s brake on muscle growth
               </p>
@@ -456,7 +458,7 @@ export default function MusclePreservationPage() {
                   </text>
                 </svg>
               </figure>
-              <figcaption className="mt-2 text-[11px] leading-relaxed text-ink/55">
+              <figcaption className="mt-2 text-[11px] leading-relaxed text-ink-subtle">
                 Myostatin and activin A are TGF-β-family brakes on muscle; they
                 converge on the ActRII receptor and Smad2/3. Each numbered point
                 is where a drug class intervenes — detailed below.
@@ -465,7 +467,7 @@ export default function MusclePreservationPage() {
 
             {/* ── The four intervention classes ── */}
             <section>
-              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Four ways to release the brake
               </h2>
               <div className="grid gap-5 sm:grid-cols-2">
@@ -486,10 +488,10 @@ export default function MusclePreservationPage() {
                         {c.label}
                       </p>
                     </div>
-                    <p className="mb-4 text-xs leading-relaxed text-ink/55">{c.how}</p>
+                    <p className="mb-4 text-xs leading-relaxed text-ink-subtle">{c.how}</p>
                     <ul className="space-y-1">
                       {c.members.map((m) => (
-                        <li key={m} className="flex gap-2 text-xs text-ink/55">
+                        <li key={m} className="flex gap-2 text-xs text-ink-subtle">
                           <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-ink/25" />
                           {m}
                         </li>
@@ -502,10 +504,10 @@ export default function MusclePreservationPage() {
 
             {/* ── The evidence — converging readouts ── */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 What the trials show
               </h2>
-              <p className="mb-6 text-xs text-ink/55">
+              <p className="mb-6 text-xs text-ink-subtle">
                 Four independent Phase 2 programs, one direction: keep the muscle, shift the loss onto fat
               </p>
               <div className="space-y-4">
@@ -519,7 +521,7 @@ export default function MusclePreservationPage() {
                       <p className="text-sm font-semibold transition-colors group-hover:text-accent" style={{ color: r.color }}>
                         {r.agent}
                       </p>
-                      <span className="text-[11px] text-ink/55">{r.trial}</span>
+                      <span className="text-[11px] text-ink-subtle">{r.trial}</span>
                     </div>
                     <p className="text-xs leading-relaxed text-ink/60">{r.finding}</p>
                   </Link>
@@ -527,7 +529,7 @@ export default function MusclePreservationPage() {
               </div>
               <div className="mt-4 flex gap-2 rounded-xl border border-hairline bg-fill p-4">
                 <TrendingDown className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
-                <p className="text-xs leading-relaxed text-ink/55">
+                <p className="text-xs leading-relaxed text-ink-subtle">
                   <strong className="text-ink/70">The through-line:</strong> in
                   every readout, blocking the axis on top of a GLP-1 drug moved
                   the loss off muscle and onto fat. The gains are real and
@@ -540,7 +542,7 @@ export default function MusclePreservationPage() {
 
             {/* ── The pipeline ── */}
             <section>
-              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 The pipeline — honestly
               </h2>
               <div className="space-y-4">
@@ -557,7 +559,7 @@ export default function MusclePreservationPage() {
                           <p className="text-sm font-semibold text-ink/90 transition-colors group-hover:text-accent">
                             {p.name}
                           </p>
-                          <p className="text-xs text-ink/55">
+                          <p className="text-xs text-ink-subtle">
                             {p.target} · {p.sponsor}
                           </p>
                         </div>
@@ -566,7 +568,7 @@ export default function MusclePreservationPage() {
                           {p.status}
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed text-ink/55">{p.note}</p>
+                      <p className="text-xs leading-relaxed text-ink-subtle">{p.note}</p>
                     </Link>
                   )
                 })}
@@ -575,7 +577,7 @@ export default function MusclePreservationPage() {
 
             {/* ── The honest state / what's accessible ── */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Where this actually stands
               </h2>
               <div className="space-y-3 text-sm leading-relaxed text-ink/65">
@@ -605,14 +607,14 @@ export default function MusclePreservationPage() {
 
             {/* ── FAQ ── */}
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Frequently asked questions
               </h2>
               <div className="space-y-5">
                 {FAQS.map((f) => (
                   <div key={f.q} className="rounded-xl border border-hairline bg-fill p-5">
                     <p className="mb-2 text-sm font-semibold text-ink/90">{f.q}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{f.a}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -620,7 +622,7 @@ export default function MusclePreservationPage() {
 
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-              <p className="text-xs leading-relaxed text-ink/55">
+              <p className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 Except for garetosmab (approved for FOP only), none of the agents
                 on this page are FDA-approved, and none is approved to preserve
@@ -633,7 +635,7 @@ export default function MusclePreservationPage() {
           {/* ── Aside ── */}
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 <ShieldCheck className="h-3.5 w-3.5 text-accent/70" />
                 The axis in the catalog
               </p>
@@ -653,7 +655,7 @@ export default function MusclePreservationPage() {
                 >
                   <div>
                     <p className="text-sm font-medium text-ink/80 transition-colors group-hover:text-accent">{e.name}</p>
-                    <p className="text-xs text-ink/55">{e.sub}</p>
+                    <p className="text-xs text-ink-subtle">{e.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-accent" />
                 </Link>
@@ -661,7 +663,7 @@ export default function MusclePreservationPage() {
             </div>
 
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Related</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Related</p>
               {[
                 { href: '/glp-1', label: 'GLP-1 & Metabolic', sub: 'The weight-loss hub' },
                 { href: '/research-areas/muscle-lean-mass', label: 'Muscle & Lean Mass', sub: 'Research-area guide' },
@@ -676,7 +678,7 @@ export default function MusclePreservationPage() {
                 >
                   <div>
                     <p className="text-sm font-medium text-ink/70 transition-colors group-hover:text-ink">{l.label}</p>
-                    <p className="text-xs text-ink/55">{l.sub}</p>
+                    <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
                 </Link>

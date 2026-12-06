@@ -70,18 +70,18 @@ export default function TrialsPage() {
           <ClinicalPulseIcon className="h-4 w-4 text-accent" />
         </div>
         <div>
-          <span className="text-sm font-medium">Clinical Trials</span>
-          <span className="ml-2 hidden text-xs text-ink/55 sm:inline">
+          <h1 className="inline text-sm font-medium">Clinical Trials</h1>
+          <span className="ml-2 hidden text-xs text-ink-subtle sm:inline">
             ClinicalTrials.gov
           </span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-5xl px-4 py-8 md:px-6">
         {/* ── Search bar ── */}
         <form onSubmit={handleSubmit} className="mb-5">
           <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-fill px-4 py-3 transition-colors focus-within:border-accent/25">
-            <Search className="h-4 w-4 flex-shrink-0 text-ink/55" />
+            <Search className="h-4 w-4 flex-shrink-0 text-ink-subtle" />
             <input
               type="text"
               value={query}
@@ -120,7 +120,7 @@ export default function TrialsPage() {
 
         {/* ── Counts ── */}
         {status === 'success' && (
-          <p className="mb-5 text-xs text-ink/55">
+          <p className="mb-5 text-xs text-ink-subtle">
             Showing {filtered.length} of {trials.length} loaded
             {totalCount > trials.length && ` · ${totalCount.toLocaleString()} total matches on ClinicalTrials.gov`}
           </p>
@@ -154,8 +154,8 @@ export default function TrialsPage() {
 
         {status === 'success' && filtered.length === 0 && (
           <div className="rounded-2xl border border-hairline bg-fill py-16 text-center">
-            <p className="text-sm text-ink/55">No trials match this filter</p>
-            <p className="mt-1 text-xs text-ink/55">
+            <p className="text-sm text-ink-subtle">No trials match this filter</p>
+            <p className="mt-1 text-xs text-ink-subtle">
               Try a different filter or search term.
             </p>
           </div>
@@ -168,7 +168,7 @@ export default function TrialsPage() {
             ))}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }
@@ -180,7 +180,7 @@ function PhaseBadge({ phase }: { phase: string }) {
     'Phase 3': 'border-emerald-400/25 bg-emerald-400/[0.08] text-emerald-300',
   }
   const cls =
-    styles[phase] ?? 'border-hairline bg-fill-strong text-ink/55'
+    styles[phase] ?? 'border-hairline bg-fill-strong text-ink-subtle'
   return (
     <span className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${cls}`}>
       {phase}
@@ -191,10 +191,10 @@ function PhaseBadge({ phase }: { phase: string }) {
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     RECRUITING: 'border-emerald-400/25 bg-emerald-400/[0.08] text-emerald-300',
-    COMPLETED: 'border-hairline-strong bg-fill-strong text-ink/55',
+    COMPLETED: 'border-hairline-strong bg-fill-strong text-ink-subtle',
     ACTIVE_NOT_RECRUITING: 'border-amber-400/25 bg-amber-400/[0.08] text-amber-300',
   }
-  const cls = styles[status] ?? 'border-hairline bg-fill text-ink/55'
+  const cls = styles[status] ?? 'border-hairline bg-fill text-ink-subtle'
   const label = status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
   return (
     <span className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${cls}`}>
@@ -224,18 +224,18 @@ function TrialCard({ trial }: { trial: Trial }) {
 
       <h3 className="mb-3 text-sm leading-snug text-ink/85">{trial.title}</h3>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink/55">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink-subtle">
         {trial.sponsor && (
           <span>
-            <span className="text-ink/55">Sponsor:</span>{' '}
+            <span className="text-ink-subtle">Sponsor:</span>{' '}
             <span className="text-ink/65">{trial.sponsor}</span>
           </span>
         )}
         {trial.enrollment !== null && (
           <span className="flex items-center gap-1">
-            <Users className="h-3 w-3 text-ink/55" />
+            <Users className="h-3 w-3 text-ink-subtle" />
             <span className="text-ink/65">{trial.enrollment.toLocaleString()}</span>
-            <span className="text-ink/55">enrolled</span>
+            <span className="text-ink-subtle">enrolled</span>
           </span>
         )}
       </div>

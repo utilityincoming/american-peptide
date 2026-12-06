@@ -13,6 +13,7 @@ import SourcingCard from '@/components/SourcingCard'
 
 import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
     'research peptide healing',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'BPC-157 Research — Mechanism, Evidence & Synthesis',
     description:
       'Research reference for BPC-157 — proposed mechanisms, preclinical evidence summary, synthesis quality, and comparison with TB-500.',
@@ -235,7 +237,7 @@ export default function BPC157Page() {
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
@@ -270,14 +272,14 @@ export default function BPC157Page() {
               {' '}Research Guide
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Body Protective Compound 157 is a synthetic 15-amino-acid
             peptide derived from a cytoprotective protein in human gastric
             juice. It is the most studied non-approved tissue-repair research
             peptide, with a substantial preclinical literature and no
             completed human clinical trials.
           </p>
-          <p className="mt-3 text-xs text-ink/55">
+          <p className="mt-3 text-xs text-ink-subtle">
             Research and educational reference only. Not medical advice,
             dosing guidance, or an offer for sale.
           </p>
@@ -291,7 +293,7 @@ export default function BPC157Page() {
 
             {/* What it is */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 What BPC-157 is
               </h2>
               <div className="space-y-4 text-sm leading-relaxed text-ink/65">
@@ -324,10 +326,10 @@ export default function BPC157Page() {
 
             {/* Proposed mechanisms */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Proposed mechanisms
               </h2>
-              <p className="mb-6 text-xs text-ink/55">
+              <p className="mb-6 text-xs text-ink-subtle">
                 None fully established in humans; based on cell culture and
                 rodent experiments
               </p>
@@ -355,16 +357,16 @@ export default function BPC157Page() {
 
             {/* Evidence table */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Evidence summary
               </h2>
-              <p className="mb-5 text-xs text-ink/55">
+              <p className="mb-5 text-xs text-ink-subtle">
                 All completed studies are in cell or animal models
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] text-sm">
                   <thead>
-                    <tr className="border-b border-hairline text-left text-xs text-ink/55">
+                    <tr className="border-b border-hairline text-left text-xs text-ink-subtle">
                       <th className="pb-3 pr-4 font-medium">Research context</th>
                       <th className="pb-3 pr-4 font-medium">Model</th>
                       <th className="pb-3 pr-4 font-medium">Reported finding</th>
@@ -378,7 +380,7 @@ export default function BPC157Page() {
                           {row.context}
                         </td>
                         <td className="py-3 pr-4 text-xs text-ink/50">{row.model}</td>
-                        <td className="py-3 pr-4 text-xs leading-relaxed text-ink/55">
+                        <td className="py-3 pr-4 text-xs leading-relaxed text-ink-subtle">
                           {row.finding}
                         </td>
                         <td className="py-3">
@@ -401,17 +403,17 @@ export default function BPC157Page() {
 
             {/* BPC-157 vs TB-500 */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 BPC-157 vs TB-500
               </h2>
-              <p className="mb-5 text-xs text-ink/55">
+              <p className="mb-5 text-xs text-ink-subtle">
                 Two distinct peptides frequently studied in overlapping
                 contexts — different sequences, different mechanisms
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[480px] text-sm">
                   <thead>
-                    <tr className="border-b border-hairline text-left text-xs text-ink/55">
+                    <tr className="border-b border-hairline text-left text-xs text-ink-subtle">
                       <th className="pb-3 pr-4 font-medium w-32">Dimension</th>
                       <th className="pb-3 pr-4 font-medium">
                         <span className="text-accent">BPC-157</span>
@@ -424,7 +426,7 @@ export default function BPC157Page() {
                   <tbody className="divide-y divide-hairline">
                     {VS_TB500.map((row) => (
                       <tr key={row.dim} className="hover:bg-fill">
-                        <td className="py-3 pr-4 text-xs font-medium text-ink/55">
+                        <td className="py-3 pr-4 text-xs font-medium text-ink-subtle">
                           {row.dim}
                         </td>
                         <td className="py-3 pr-4 text-xs text-ink/65">{row.bpc}</td>
@@ -434,7 +436,7 @@ export default function BPC157Page() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-xs text-ink/55">
+              <p className="mt-3 text-xs text-ink-subtle">
                 The two compounds are often compared because they appear in
                 overlapping tissue-repair research contexts, but their
                 sequences, targets, and proposed mechanisms are unrelated.
@@ -443,7 +445,7 @@ export default function BPC157Page() {
 
             {/* Synthesis quality */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Synthesis quality and purity
               </h2>
               <div className="space-y-4 text-sm leading-relaxed text-ink/65">
@@ -487,7 +489,7 @@ export default function BPC157Page() {
 
             {/* FAQ */}
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Frequently asked questions
               </h2>
               <div className="space-y-5">
@@ -497,7 +499,7 @@ export default function BPC157Page() {
                     className="rounded-xl border border-hairline bg-fill p-5"
                   >
                     <p className="mb-2 text-sm font-semibold text-ink/90">{faq.q}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{faq.a}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{faq.a}</p>
                   </div>
                 ))}
               </div>
@@ -506,7 +508,7 @@ export default function BPC157Page() {
             {/* Disclaimer */}
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-              <div className="text-xs leading-relaxed text-ink/55">
+              <div className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 BPC-157 is not approved for any medical use. The evidence base
                 is preclinical; controlled human efficacy data do not exist.
@@ -521,7 +523,7 @@ export default function BPC157Page() {
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             {/* Catalog entries */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Catalog entries
               </p>
               {[
@@ -539,7 +541,7 @@ export default function BPC157Page() {
                        style={{ color: item.color }}>
                       {item.label}
                     </p>
-                    <p className="text-xs text-ink/55">{item.sub}</p>
+                    <p className="text-xs text-ink-subtle">{item.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 transition-colors group-hover:text-accent" />
                 </Link>
@@ -548,7 +550,7 @@ export default function BPC157Page() {
 
             {/* Related resources */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Related resources
               </p>
               {[
@@ -569,7 +571,7 @@ export default function BPC157Page() {
                     <p className="text-sm font-medium text-ink/70 transition-colors group-hover:text-ink">
                       {link.label}
                     </p>
-                    <p className="text-xs text-ink/55">{link.sub}</p>
+                    <p className="text-xs text-ink-subtle">{link.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
                 </Link>
@@ -584,7 +586,7 @@ export default function BPC157Page() {
               <p className="mb-1 text-sm font-semibold text-ink/80">
                 Ask the Peptide Agent
               </p>
-              <p className="mb-4 text-xs leading-relaxed text-ink/55">
+              <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
                 Get citation-backed answers about BPC-157 mechanisms, trial
                 status, and related compounds.
               </p>

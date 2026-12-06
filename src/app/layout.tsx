@@ -210,7 +210,9 @@ export default function RootLayout({
         <SiteHeader />
         <SectionNav />
         <SharedSvgDefs />
-        {children}
+        {/* The one <main> landmark for every route; pages render plain
+            containers inside it. */}
+        <main id="main-content">{children}</main>
         <HideOnAppRoute>
           <Footer />
         </HideOnAppRoute>

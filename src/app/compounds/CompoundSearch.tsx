@@ -43,7 +43,7 @@ export default function CompoundSearch() {
       {/* ── Search bar ── */}
       <div className="mb-8">
         <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-fill px-4 py-3 transition-colors focus-within:border-accent/25">
-          <Search className="h-4 w-4 flex-shrink-0 text-ink/55" />
+          <Search className="h-4 w-4 flex-shrink-0 text-ink-subtle" />
           <input
             type="text"
             value={query}
@@ -74,15 +74,15 @@ export default function CompoundSearch() {
       )}
 
       {status === 'idle' && (
-        <div className="py-16 text-center text-sm text-ink/55">
+        <div className="py-16 text-center text-sm text-ink-subtle">
           Type a compound name to search PubChem&apos;s 100M+ chemical records.
         </div>
       )}
 
       {status === 'empty' && (
         <div className="rounded-2xl border border-hairline bg-fill py-16 text-center">
-          <p className="text-sm text-ink/55">No compound found</p>
-          <p className="mt-1 text-xs text-ink/55">
+          <p className="text-sm text-ink-subtle">No compound found</p>
+          <p className="mt-1 text-xs text-ink-subtle">
             Try a different name, IUPAC identifier, or common synonym.
           </p>
         </div>

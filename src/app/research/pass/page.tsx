@@ -95,7 +95,7 @@ export default function ResearchPassPage() {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <main className="mx-auto max-w-2xl px-4 py-12 md:px-6 md:py-16">
+      <div className="mx-auto max-w-2xl px-4 py-12 md:px-6 md:py-16">
         <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-accent">
           <Dna className="h-4 w-4" />
           Research Pass
@@ -127,7 +127,7 @@ export default function ResearchPassPage() {
                 >
                   Check again
                 </button>
-                <p className="mt-3 text-xs leading-relaxed text-ink/55">
+                <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
                   There&rsquo;s no need to pay again &mdash; a completed payment is confirmed here.
                 </p>
               </>
@@ -167,7 +167,7 @@ export default function ResearchPassPage() {
               </Link>
             </div>
             {pendingQuestion && (
-              <p className="mt-3 text-xs leading-relaxed text-ink/55">
+              <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
                 Your question is saved and will be asked when you continue.
               </p>
             )}
@@ -197,7 +197,7 @@ export default function ResearchPassPage() {
           <div className="mt-8 rounded-2xl border border-hairline bg-fill p-6">
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-semibold">{price}</span>
-              <span className="text-sm text-ink/55">one-time · {days} days</span>
+              <span className="text-sm text-ink-subtle">one-time · {days} days</span>
             </div>
             <ul className="mt-4 space-y-2 text-sm text-ink/70">
               {[
@@ -213,7 +213,7 @@ export default function ResearchPassPage() {
               ))}
             </ul>
             {panels.offer === 'not_on_sale' ? (
-              <p className="mt-5 text-sm text-ink/55">
+              <p className="mt-5 text-sm text-ink-subtle">
                 The Research Pass isn&rsquo;t on sale yet. Your {freeLimit} free daily searches still apply.
               </p>
             ) : (
@@ -231,7 +231,7 @@ export default function ResearchPassPage() {
               </p>
             )}
             {pendingQuestion && (
-              <p className="mt-4 text-xs leading-relaxed text-ink/55">
+              <p className="mt-4 text-xs leading-relaxed text-ink-subtle">
                 Your question is saved.{' '}
                 <Link href="/research" className="text-accent underline-offset-2 hover:underline">
                   Back to the Peptide Agent
@@ -249,7 +249,7 @@ export default function ResearchPassPage() {
         {panels.showRedeem && (
           <form onSubmit={redeem} className="mt-6 rounded-2xl border border-hairline p-5">
             <label htmlFor="pass-code" className="flex items-center gap-2 text-sm font-medium text-ink/85">
-              <KeyRound className="h-4 w-4 text-ink/55" />
+              <KeyRound className="h-4 w-4 text-ink-subtle" />
               Already have an access code?
             </label>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -284,7 +284,7 @@ export default function ResearchPassPage() {
           medical advice, diagnosis, or treatment. A fair-use limit applies to prevent automated abuse of a
           pass. See our <Link href="/privacy" className="underline underline-offset-2 hover:text-ink/70">privacy policy</Link>.
         </p>
-      </main>
+      </div>
     </div>
   )
 }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, BookText } from 'lucide-react'
 import { GLOSSARY, glossaryByCategory } from '@/lib/glossary'
 import { breadcrumbJsonLd } from '@/lib/schema'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     'Plain-language definitions of peptide research terms — reconstitution, GLP-1, GRAVY, half-life, GHRH, COA, and more. A reference glossary covering dosing, chemistry, mechanisms, identifiers, and regulatory concepts.',
   alternates: { canonical: `${SITE}/glossary` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Peptide Glossary — Terms & Definitions',
     description:
       'Plain-language definitions of peptide research terms across dosing, chemistry, mechanisms, identifiers, and regulatory concepts.',
@@ -75,7 +77,7 @@ export default function GlossaryPage() {
               glossary
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Plain-language definitions for the terms that come up across the
             catalog, calculator, and research guides — from reconstitution and
             GRAVY to GLP-1, GHRH, and Certificates of Analysis. {GLOSSARY.length}{' '}
@@ -89,7 +91,7 @@ export default function GlossaryPage() {
         <div className="mx-auto max-w-5xl space-y-12">
           {groups.map(({ meta, terms }) => (
             <div key={meta.id}>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 {meta.label}
                 <span className="ml-2 text-ink/25">{terms.length}</span>
               </h2>
@@ -103,7 +105,7 @@ export default function GlossaryPage() {
                     <div className="mb-1 flex items-center gap-2">
                       <h3 className="text-sm font-semibold">{t.term}</h3>
                       {t.abbr && t.abbr !== t.term && (
-                        <span className="rounded border border-hairline bg-fill px-1.5 py-px font-mono text-[9px] text-ink/55">
+                        <span className="rounded border border-hairline bg-fill px-1.5 py-px font-mono text-[9px] text-ink-subtle">
                           {t.abbr}
                         </span>
                       )}
@@ -132,7 +134,7 @@ export default function GlossaryPage() {
 
       <section className="border-t border-hairline px-6 py-10 md:px-10">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-ink/55">
+          <p className="text-sm text-ink-subtle">
             Looking for compounds instead of definitions?
           </p>
           <Link

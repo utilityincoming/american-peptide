@@ -15,6 +15,7 @@ import {
   SYNTHESIS_DIFFICULTY_LABEL,
   type Peptide,
 } from '@/lib/peptides'
+import { CATALOG_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 interface Props {
@@ -42,6 +43,7 @@ export async function generateMetadata({
       description,
       alternates: { canonical: `${SITE}${COMPARE.href}` },
       openGraph: {
+        images: [CATALOG_SHARE_IMAGE],
         title,
         description,
         url: `${SITE}${COMPARE.href}`,
@@ -59,7 +61,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'website' },
+    openGraph: { images: [CATALOG_SHARE_IMAGE], title, description, url, type: 'website' },
   }
 }
 
@@ -105,7 +107,7 @@ export default async function ComparePage({ searchParams }: Props) {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/catalog"
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Catalog
         </Link>
@@ -118,7 +120,7 @@ export default async function ComparePage({ searchParams }: Props) {
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             {COMPARE.label}
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Side-by-side reference for sequence, molecular weight, mechanism,
             synthesis difficulty, and approval status. Add or remove peptides
             from the{' '}
@@ -156,7 +158,7 @@ function EmptyState({ count }: { count: number }) {
             ? 'No peptides selected for comparison yet.'
             : 'Select at least one more peptide to compare.'}
         </p>
-        <p className="mb-6 text-xs text-ink/55">
+        <p className="mb-6 text-xs text-ink-subtle">
           On the catalog page, tap{' '}
           <span className="font-medium text-ink/65">+ Compare</span> on any
           peptide card to add it.
@@ -196,7 +198,7 @@ const ROWS: Row[] = [
           <Link
             key={c}
             href={`/catalog/category/${c}`}
-            className="rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+            className="rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
           >
             {CATEGORIES.find((cm) => cm.id === c)?.label ?? c}
           </Link>
@@ -213,7 +215,7 @@ const ROWS: Row[] = [
           Approved
         </span>
       ) : (
-        <span className="text-[11px] uppercase tracking-wider text-ink/55">
+        <span className="text-[11px] uppercase tracking-wider text-ink-subtle">
           Investigational
         </span>
       ),
@@ -283,7 +285,7 @@ const ROWS: Row[] = [
           ))}
         </div>
       ) : (
-        <span className="text-[11px] text-ink/55">No notable modifications</span>
+        <span className="text-[11px] text-ink-subtle">No notable modifications</span>
       ),
   },
   {
@@ -391,7 +393,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
                 <tr className="border-b border-hairline bg-fill">
                   <th
                     scope="col"
-                    className="sticky left-0 z-10 w-44 min-w-[10rem] border-r border-hairline bg-fill px-4 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/55"
+                    className="sticky left-0 z-10 w-44 min-w-[10rem] border-r border-hairline bg-fill px-4 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
                   >
                     Attribute
                   </th>
@@ -415,7 +417,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
                             </span>
                           )}
                         </div>
-                        <p className="line-clamp-2 text-[11px] leading-snug text-ink/55">
+                        <p className="line-clamp-2 text-[11px] leading-snug text-ink-subtle">
                           {p.shortDescription}
                         </p>
                         <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-accent/70 hover:text-accent">
@@ -439,7 +441,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 w-44 min-w-[10rem] border-r border-hairline bg-surface px-4 py-4 text-left text-[11px] font-medium uppercase tracking-wider text-ink/55"
+                      className="sticky left-0 z-10 w-44 min-w-[10rem] border-r border-hairline bg-surface px-4 py-4 text-left text-[11px] font-medium uppercase tracking-wider text-ink-subtle"
                     >
                       {row.label}
                     </th>
@@ -457,7 +459,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
             </table>
           </div>
 
-          <p className="mt-4 text-[11px] text-ink/55">
+          <p className="mt-4 text-[11px] text-ink-subtle">
             Empty fields indicate the attribute is not catalogued for that
             peptide. Data is reference-only; independent validation required
             before experimental use.
@@ -468,7 +470,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
       {otherSlugs.length > 0 && (
         <section className="border-t border-hairline px-6 py-10 md:px-10">
           <div className="mx-auto max-w-6xl">
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Swap in another peptide
             </h2>
             <div className="flex flex-wrap gap-1.5">
@@ -479,7 +481,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
                     ...peptides.slice(0, MAX_COMPARE - 1).map((pp) => pp.slug),
                     p.slug,
                   ].join(',')}`}
-                  className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                  className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                 >
                   + {p.name}
                 </Link>

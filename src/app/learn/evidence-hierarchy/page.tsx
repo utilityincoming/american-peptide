@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Fragment } from 'react'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { EvidenceLegend } from '@/components/evidence'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     'research peptide evidence quality',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'How to Read Peptide Research — Evidence Hierarchy Guide',
     description: 'A structured guide to evaluating peptide evidence quality — from cell culture to approved drug, and what each level actually tells you.',
     url: `${SITE}/learn/evidence-hierarchy`,
@@ -177,7 +179,7 @@ export default function EvidenceHierarchyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/learn" className="text-sm text-ink/55 hover:text-ink transition-colors">Learn</Link>
+        <Link href="/learn" className="text-sm text-ink-subtle hover:text-ink transition-colors">Learn</Link>
         <span className="text-ink/20">/</span>
         <span className="text-sm font-medium truncate">Evidence hierarchy</span>
       </header>
@@ -196,7 +198,7 @@ export default function EvidenceHierarchyPage() {
               peptide research
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             &ldquo;Studies show&rdquo; is not a single category. A cell-culture result and a
             Phase 3 randomized trial are separated by a decade of work and a high
             failure rate. This guide explains the hierarchy and what each level
@@ -211,8 +213,8 @@ export default function EvidenceHierarchyPage() {
 
             {/* Evidence ladder */}
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">The evidence ladder</h2>
-              <p className="mb-8 text-xs text-ink/55">Six levels from weakest to strongest — each answers different questions</p>
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">The evidence ladder</h2>
+              <p className="mb-8 text-xs text-ink-subtle">Six levels from weakest to strongest — each answers different questions</p>
               <div className="space-y-px">
                 {LEVELS.map((l, i) => (
                   <div key={l.level} className="relative flex gap-4">
@@ -228,21 +230,21 @@ export default function EvidenceHierarchyPage() {
                     <div className="mb-8 flex-1 rounded-xl border border-hairline bg-fill p-5">
                       <div className="mb-3 flex flex-wrap items-center gap-2">
                         <p className="text-sm font-semibold" style={{ color: l.color }}>{l.label}</p>
-                        <span className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] text-ink/55">{l.strength}</span>
+                        <span className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] text-ink-subtle">{l.strength}</span>
                       </div>
-                      <p className="mb-3 text-xs leading-relaxed text-ink/55">{l.what}</p>
+                      <p className="mb-3 text-xs leading-relaxed text-ink-subtle">{l.what}</p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-ink/55">What it tells you</p>
-                          <p className="text-xs leading-relaxed text-ink/55">{l.tells}</p>
+                          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">What it tells you</p>
+                          <p className="text-xs leading-relaxed text-ink-subtle">{l.tells}</p>
                         </div>
                         <div>
-                          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-ink/55">What it misses</p>
-                          <p className="text-xs leading-relaxed text-ink/55">{l.misses}</p>
+                          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">What it misses</p>
+                          <p className="text-xs leading-relaxed text-ink-subtle">{l.misses}</p>
                         </div>
                       </div>
-                      <p className="mt-3 text-xs text-ink/55">
-                        <span className="font-medium text-ink/55">Example: </span>{l.example}
+                      <p className="mt-3 text-xs text-ink-subtle">
+                        <span className="font-medium text-ink-subtle">Example: </span>{l.example}
                       </p>
                     </div>
                   </div>
@@ -252,12 +254,12 @@ export default function EvidenceHierarchyPage() {
 
             {/* Key concepts */}
             <section>
-              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink/55">Five concepts that change how you read a study</h2>
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Five concepts that change how you read a study</h2>
               <div className="space-y-4">
                 {CONCEPTS.map((c) => (
                   <div key={c.term} className="rounded-xl border border-hairline bg-fill p-5">
                     <p className="mb-1.5 text-sm font-semibold text-ink/85">{c.term}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{c.def}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{c.def}</p>
                   </div>
                 ))}
               </div>
@@ -265,11 +267,11 @@ export default function EvidenceHierarchyPage() {
 
             {/* Quick reference */}
             <section>
-              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink/55">Quick reference: compounds on this platform by evidence level</h2>
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Quick reference: compounds on this platform by evidence level</h2>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[420px] text-xs">
                   <thead>
-                    <tr className="border-b border-hairline text-left text-ink/55">
+                    <tr className="border-b border-hairline text-left text-ink-subtle">
                       <th className="pb-3 pr-6 font-medium">Compound(s)</th>
                       <th className="pb-3 pr-6 font-medium">Highest evidence level</th>
                       <th className="pb-3 font-medium">Notes</th>
@@ -308,7 +310,7 @@ export default function EvidenceHierarchyPage() {
                             {r.level}
                           </span>
                         </td>
-                        <td className="py-3 text-ink/55 leading-relaxed">{r.note}</td>
+                        <td className="py-3 text-ink-subtle leading-relaxed">{r.note}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -318,12 +320,12 @@ export default function EvidenceHierarchyPage() {
 
             {/* FAQ */}
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">Frequently asked questions</h2>
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Frequently asked questions</h2>
               <div className="space-y-5">
                 {FAQS.map((f) => (
                   <div key={f.q} className="rounded-xl border border-hairline bg-fill p-5">
                     <p className="mb-2 text-sm font-semibold text-ink/90">{f.q}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{f.a}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -332,7 +334,7 @@ export default function EvidenceHierarchyPage() {
 
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Learning guides</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Learning guides</p>
               {[
                 { href: '/learn', label: 'Learn hub', sub: 'All guides' },
                 { href: '/synthesis', label: 'How peptides are made', sub: 'Synthesis & COA' },
@@ -344,7 +346,7 @@ export default function EvidenceHierarchyPage() {
                   className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-fill-strong">
                   <div>
                     <p className="text-sm font-medium text-ink/70 group-hover:text-ink">{l.label}</p>
-                    <p className="text-xs text-ink/55">{l.sub}</p>
+                    <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
                 </Link>
@@ -356,8 +358,8 @@ export default function EvidenceHierarchyPage() {
             </div>
 
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Search trials</p>
-              <p className="mb-4 text-xs leading-relaxed text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Search trials</p>
+              <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
                 Check the current evidence base for any compound directly on ClinicalTrials.gov.
               </p>
               <Link href="/trials"
@@ -367,8 +369,8 @@ export default function EvidenceHierarchyPage() {
             </div>
 
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Peptide Agent</p>
-              <p className="mb-4 text-xs leading-relaxed text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Peptide Agent</p>
+              <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
                 Ask about evidence quality for a specific compound — backed by PubMed and ClinicalTrials.gov.
               </p>
               <Link href="/research"

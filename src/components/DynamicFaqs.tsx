@@ -38,7 +38,7 @@ export default function DynamicFaqs() {
 
   return (
     <div className="mt-8">
-      <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+      <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
         <MessageCircle className="h-4 w-4 text-accent" />
         What researchers are asking the Agent
       </h3>
@@ -54,7 +54,7 @@ export default function DynamicFaqs() {
           </Link>
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-ink/55">
+      <p className="mt-2 text-[11px] text-ink-subtle">
         Trending Peptide Agent questions — opens the Agent for a live, cited answer.
       </p>
     </div>

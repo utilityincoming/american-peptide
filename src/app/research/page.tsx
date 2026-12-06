@@ -101,7 +101,7 @@ const md: Components = {
     )
   },
   blockquote: ({ children }) => (
-    <blockquote className="mb-3 border-l-2 border-accent/30 pl-4 text-ink/55 last:mb-0">
+    <blockquote className="mb-3 border-l-2 border-accent/30 pl-4 text-ink-subtle last:mb-0">
       {children}
     </blockquote>
   ),
@@ -116,7 +116,7 @@ const md: Components = {
     </th>
   ),
   td: ({ children }) => (
-    <td className="border-b border-hairline px-4 py-2.5 text-ink/55 last:border-b-0">
+    <td className="border-b border-hairline px-4 py-2.5 text-ink-subtle last:border-b-0">
       {children}
     </td>
   ),
@@ -459,7 +459,7 @@ export default function ResearchPage() {
             )}
           </>
         ) : (
-          <p className="mt-1 text-xs text-ink/55">Free searches reset at 00:00 UTC.</p>
+          <p className="mt-1 text-xs text-ink-subtle">Free searches reset at 00:00 UTC.</p>
         )}
         <p className="mt-3 text-xs leading-relaxed text-ink/45">
           <Link href="/research/pass" className="text-accent underline-offset-2 hover:underline">
@@ -560,7 +560,7 @@ export default function ResearchPage() {
                 setMessages([WELCOME])
                 setInput('')
               }}
-              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-ink/55 transition-colors hover:bg-fill-strong hover:text-ink"
+              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
             >
               <SquarePen className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">New chat</span>
@@ -570,7 +570,7 @@ export default function ResearchPage() {
       )}
 
       {/* ── Messages ── */}
-      <main className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto">
         {isLanding ? (
           <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-center px-4 py-6 md:px-6">
             {/* Hero — value proposition */}
@@ -584,7 +584,7 @@ export default function ResearchPage() {
               <h1 className="text-balance text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                 Ask anything about research peptides
               </h1>
-              <p className="mx-auto mt-2.5 max-w-xl text-pretty text-sm leading-relaxed text-ink/55">
+              <p className="mx-auto mt-2.5 max-w-xl text-pretty text-sm leading-relaxed text-ink-subtle">
                 Citation-backed answers on mechanisms, synthesis, clinical evidence, and compound
                 profiles — grounded in primary sources, not guesswork.
               </p>
@@ -683,7 +683,7 @@ export default function ResearchPage() {
           <div ref={bottomRef} />
         </div>
         )}
-      </main>
+      </div>
 
       {/* ── Input bar ── docked once a conversation is underway; on the empty
           landing the composer leads inside the hero instead. */}

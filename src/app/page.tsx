@@ -95,7 +95,7 @@ const primaryLink = 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-accen
 
 export default function HomePage() {
   return (
-    <main className="home site-shell bg-surface text-ink">
+    <div className="home site-shell bg-surface text-ink">
       <section aria-labelledby="home-title" className="border-b border-hairline bg-[radial-gradient(ellipse_at_top_right,var(--fill-strong),transparent_65%)]">
         <div className={`${container} py-10 sm:py-14 lg:py-20`}>
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
@@ -242,7 +242,7 @@ export default function HomePage() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd()) }} />
         </section>
       </div>
-    </main>
+    </div>
   )
 }
 

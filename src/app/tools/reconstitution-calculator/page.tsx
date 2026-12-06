@@ -131,7 +131,7 @@ export default function ReconstitutionCalculatorPage() {
         <span className="text-sm font-medium">Reconstitution Calculator</span>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
         {/* ── Offline status / install ── */}
         <OfflineStatus />
 
@@ -140,7 +140,7 @@ export default function ReconstitutionCalculatorPage() {
           href="/tools/calculator-beta"
           className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-hairline bg-fill px-4 py-2.5 text-xs transition-colors hover:border-accent/25 hover:bg-fill-strong"
         >
-          <span className="text-ink/55">
+          <span className="text-ink-subtle">
             <span className="font-semibold text-accent">New ·</span> Try the
             beta calculator — GLP-1 pen mode, peptide presets &amp; a reverse-dose solver
           </span>
@@ -152,7 +152,7 @@ export default function ReconstitutionCalculatorPage() {
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             Peptide Reconstitution Calculator
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Calculate bacteriostatic water volume, peptide concentration, and dose volume on
             a U-100 insulin syringe. Inputs and results update in real time — installable as
             an app for offline bench use.
@@ -201,7 +201,7 @@ export default function ReconstitutionCalculatorPage() {
           )}
 
           {/* ── Research-use disclaimer ── */}
-          <p className="mb-6 text-[10px] leading-relaxed text-ink/55">
+          <p className="mb-6 text-[10px] leading-relaxed text-ink-subtle">
             Preset vial sizes and volumes reflect how these compounds are commonly supplied and
             dissolved for laboratory research. Amounts are calculation reference points only — not
             dosing guidance or medical advice. Adjust any field freely.
@@ -260,7 +260,7 @@ export default function ReconstitutionCalculatorPage() {
             detail={hasDraw ? `${formatBenchValue(calc.volumePerInjectionMl, 6, 2)} mL` : undefined} highlight />
           <ResultCard label="Total doses per vial" value={hasDraw ? formatBenchValue(calc.dosesPerVial) : '—'} unit="whole doses" />
         </section>
-        <p className="-mt-3 mb-6 text-[10px] leading-relaxed text-ink/55">
+        <p className="-mt-3 mb-6 text-[10px] leading-relaxed text-ink-subtle">
           {SCOPE_NOTES.reference} Laboratory research use only.
         </p>
 
@@ -278,7 +278,7 @@ export default function ReconstitutionCalculatorPage() {
           <h2 id="quick-reference" className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
             Quick Reference
           </h2>
-          <p className="mb-4 text-xs text-ink/55">
+          <p className="mb-4 text-xs text-ink-subtle">
             Concentration in mcg per 0.1 mL by vial size and water volume. Your current
             selection is highlighted.
           </p>
@@ -435,7 +435,7 @@ export default function ReconstitutionCalculatorPage() {
           <FaqAccordion items={RECON_FAQS} />
         </section>
 
-      </main>
+      </div>
     </div>
   )
 }
@@ -529,7 +529,7 @@ function NumberField({
               className={`min-h-10 rounded-full border px-3 text-xs transition-colors ${
                 n === parseBenchNumber(value)
                   ? 'border-accent/30 bg-accent/[0.08] text-accent'
-                  : 'border-hairline bg-fill text-ink/55 hover:border-hairline-strong hover:text-ink/85'
+                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink/85'
               }`}
             >
               {presetLabel(n)}
@@ -576,7 +576,7 @@ function ResultCard({
           : 'border-hairline bg-fill'
       }`}
     >
-      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink/55">
+      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink-subtle">
         {label}
       </p>
       <p
@@ -610,12 +610,12 @@ function ReferenceTable({
         <caption className="sr-only">Concentration in mcg per 0.1 mL by vial size and water volume</caption>
         <thead>
           <tr className="bg-fill-strong">
-            <th scope="col" className="px-3 py-2.5 text-left font-medium text-ink/55">Vial \ Water</th>
+            <th scope="col" className="px-3 py-2.5 text-left font-medium text-ink-subtle">Vial \ Water</th>
             {REF_WATERS.map((w) => (
               <th
                 key={w}
                 scope="col"
-                className="px-3 py-2.5 text-right font-mono font-medium text-ink/55"
+                className="px-3 py-2.5 text-right font-mono font-medium text-ink-subtle"
               >
                 {w} mL
               </th>

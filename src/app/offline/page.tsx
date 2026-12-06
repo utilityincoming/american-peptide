@@ -18,7 +18,7 @@ export default function OfflinePage() {
         <WifiOff className="h-6 w-6" strokeWidth={1.75} />
       </div>
       <h1 className="mb-2 text-2xl font-bold tracking-tight">You’re offline</h1>
-      <p className="mb-8 max-w-md text-sm leading-relaxed text-ink/55">
+      <p className="mb-8 max-w-md text-sm leading-relaxed text-ink-subtle">
         This page hasn’t been saved for offline use yet. Anything you’ve
         downloaded — the calculator, catalog, and glossary — still works without
         a connection.
@@ -43,7 +43,7 @@ export default function OfflinePage() {
         </Link>
       </div>
 
-      <p className="mt-8 text-[11px] text-ink/55">
+      <p className="mt-8 text-[11px] text-ink-subtle">
         Reconnect to load anything not yet saved.
       </p>
     </div>

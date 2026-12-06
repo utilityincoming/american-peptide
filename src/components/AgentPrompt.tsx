@@ -79,7 +79,7 @@ export default function AgentPrompt({
       <h2 className="mt-3 max-w-2xl text-2xl font-bold leading-tight tracking-tight md:text-3xl">
         {heading}
       </h2>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/55">{subhead}</p>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-subtle">{subhead}</p>
 
       <form
         onSubmit={(e) => {
@@ -92,7 +92,7 @@ export default function AgentPrompt({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Ask about a peptide, mechanism, or indication…"
-          className="flex-1 rounded-xl border border-hairline-strong bg-surface/60 px-4 py-3 text-sm text-ink placeholder:text-ink/55 focus:border-accent/40 focus:outline-none"
+          className="flex-1 rounded-xl border border-hairline-strong bg-surface/60 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
         />
         <button
           type="submit"

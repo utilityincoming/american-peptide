@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <main className="site-shell bg-linear-to-b from-fill to-surface text-ink">
+    <div className="site-shell bg-linear-to-b from-fill to-surface text-ink">
       <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="bench-panel p-6 sm:p-10">
           <p className="mb-3 font-scientific text-sm text-accent">404 · Page not found</p>
@@ -15,6 +15,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

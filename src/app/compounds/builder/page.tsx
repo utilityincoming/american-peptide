@@ -258,7 +258,7 @@ export default function PeptideForgePage() {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/compounds"
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Compounds
         </Link>
@@ -289,7 +289,7 @@ export default function PeptideForgePage() {
             <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
               Forge a peptide, residue by residue
             </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/55 md:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-subtle md:text-base">
               Strength is a sequence. Build it one residue at a time.{' '}
               <Link href={DESIGN_LAB.href} className="text-accent hover:underline">Calculate sequence properties in {DESIGN_LAB.label}</Link>.
             </p>
@@ -302,7 +302,7 @@ export default function PeptideForgePage() {
                 <Trophy className="h-4 w-4 text-accent" />
                 Lv {current.level} · {current.title}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-xs text-ink/55">
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-ink-subtle">
                 <Zap className="h-3 w-3 text-accent" />
                 {xp} XP
               </span>
@@ -313,7 +313,7 @@ export default function PeptideForgePage() {
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <p className="mt-1.5 text-[11px] text-ink/55">
+            <p className="mt-1.5 text-[11px] text-ink-subtle">
               {next
                 ? `${next.min - xp} XP to Lv ${next.level} · ${next.title}`
                 : 'Max level reached — Forge Master!'}
@@ -339,13 +339,13 @@ export default function PeptideForgePage() {
         </div>
       )}
 
-      <main className="mx-auto grid max-w-5xl gap-8 px-6 py-10 md:px-10 lg:grid-cols-[1fr_300px]">
+      <div className="mx-auto grid max-w-5xl gap-8 px-6 py-10 md:px-10 lg:grid-cols-[1fr_300px]">
         {/* ── Builder column ── */}
         <div className="space-y-6">
           {/* Sequence display */}
           <div className="rounded-2xl border border-hairline bg-fill p-5">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Your peptide
               </h2>
               <div className="flex items-center gap-1.5">
@@ -353,7 +353,7 @@ export default function PeptideForgePage() {
                   type="button"
                   onClick={removeLast}
                   disabled={seq.length === 0}
-                  className="inline-flex items-center gap-1 rounded-lg border border-hairline px-2.5 py-1 text-[11px] text-ink/55 transition-colors hover:border-hairline-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-hairline px-2.5 py-1 text-[11px] text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Delete className="h-3 w-3" />
                   Undo
@@ -362,7 +362,7 @@ export default function PeptideForgePage() {
                   type="button"
                   onClick={clear}
                   disabled={seq.length === 0}
-                  className="inline-flex items-center gap-1 rounded-lg border border-hairline px-2.5 py-1 text-[11px] text-ink/55 transition-colors hover:border-hairline-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-hairline px-2.5 py-1 text-[11px] text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Eraser className="h-3 w-3" />
                   Clear
@@ -371,7 +371,7 @@ export default function PeptideForgePage() {
             </div>
 
             {seq.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-hairline-strong px-4 py-10 text-center text-sm text-ink/55">
+              <div className="rounded-xl border border-dashed border-hairline-strong px-4 py-10 text-center text-sm text-ink-subtle">
                 Tap an amino acid below (or press its letter key) to start your
                 chain.
               </div>
@@ -398,7 +398,7 @@ export default function PeptideForgePage() {
                     –COOH
                   </span>
                 </div>
-                <p className="mt-3 break-all font-mono text-[11px] leading-relaxed text-ink/55">
+                <p className="mt-3 break-all font-mono text-[11px] leading-relaxed text-ink-subtle">
                   {toThreeLetter(seq)}
                 </p>
               </>
@@ -424,7 +424,7 @@ export default function PeptideForgePage() {
           {/* Composition */}
           {stats.length > 0 && (
             <div className="rounded-2xl border border-hairline bg-fill p-5">
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Composition
               </h2>
               <div className="flex h-2.5 overflow-hidden rounded-full bg-fill-strong">
@@ -446,8 +446,8 @@ export default function PeptideForgePage() {
                 {AA_CATEGORIES.map((c) => (
                   <span key={c.id} className="inline-flex items-center gap-1.5">
                     <span className={`h-2 w-2 rounded-full ${c.solid}`} />
-                    <span className="text-ink/55">{c.label}</span>
-                    <span className="font-mono text-ink/55">
+                    <span className="text-ink-subtle">{c.label}</span>
+                    <span className="font-mono text-ink-subtle">
                       {stats.counts[c.id]}
                     </span>
                   </span>
@@ -458,7 +458,7 @@ export default function PeptideForgePage() {
 
           {/* Palette */}
           <div className="rounded-2xl border border-hairline bg-fill p-5">
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Amino acids
             </h2>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
@@ -475,7 +475,7 @@ export default function PeptideForgePage() {
                     <span className={`font-mono text-lg font-bold ${cat.text}`}>
                       {aa.code}
                     </span>
-                    <span className="text-[10px] text-ink/55">{aa.three}</span>
+                    <span className="text-[10px] text-ink-subtle">{aa.three}</span>
                   </button>
                 )
               })}
@@ -490,7 +490,7 @@ export default function PeptideForgePage() {
                   <FlaskConical className="h-4 w-4 text-accent" />
                   From the sandbox to the real thing
                 </h2>
-                <p className="mt-1 max-w-md text-sm text-ink/55">
+                <p className="mt-1 max-w-md text-sm text-ink-subtle">
                   {seq.length >= 2
                     ? `Your ${stats.length}-mer (~${(spectrum?.average ?? stats.mass).toFixed(0)} Da) is a learning estimate. Browse the catalog for fully characterized peptides — chemistry, research context, and independently trust-ranked sources.`
                     : 'Build a sequence to see its mass and properties, then browse the catalog for fully characterized peptides and where to source them.'}
@@ -513,7 +513,7 @@ export default function PeptideForgePage() {
             )}
           </div>
 
-          <p className="text-[11px] leading-relaxed text-ink/55">
+          <p className="text-[11px] leading-relaxed text-ink-subtle">
             PeptideForge is an educational sandbox. Calculated mass, GRAVY, and
             charge are simplified estimates for learning — not a synthesis spec.
             Independent validation required for any experimental use.
@@ -524,10 +524,10 @@ export default function PeptideForgePage() {
         <aside className="space-y-4">
           <div className="rounded-2xl border border-hairline bg-fill p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Challenges
               </h2>
-              <span className="font-mono text-[11px] text-ink/55">
+              <span className="font-mono text-[11px] text-ink-subtle">
                 {doneCount}/{CHALLENGES.length}
               </span>
             </div>
@@ -568,7 +568,7 @@ export default function PeptideForgePage() {
                           +{ch.xp}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-snug text-ink/55">
+                      <p className="mt-0.5 text-[11px] leading-snug text-ink-subtle">
                         {ch.description}
                       </p>
                     </div>
@@ -578,7 +578,7 @@ export default function PeptideForgePage() {
             </ul>
           </div>
         </aside>
-      </main>
+      </div>
     </div>
   )
 }

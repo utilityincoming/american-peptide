@@ -139,7 +139,7 @@ function StatusPill({
 }) {
   if (cacheState === 'unsupported') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[11px] text-ink/55">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[11px] text-ink-subtle">
         <CloudOff className="h-3 w-3" />
         Offline mode unsupported on this browser
       </span>
@@ -147,7 +147,7 @@ function StatusPill({
   }
   if (cacheState === 'registering') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[11px] text-ink/55">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[11px] text-ink-subtle">
         <Loader2 className="h-3 w-3 animate-spin" />
         Caching for offline use…
       </span>

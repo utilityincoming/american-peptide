@@ -332,11 +332,11 @@ export default function DesignLabPage() {
         </span>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-5xl px-4 py-8 md:px-6">
         {/* ── Beta banner ── */}
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
           <Dna className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/80" strokeWidth={1.75} />
-          <p className="min-w-0 text-xs leading-relaxed text-ink/55">
+          <p className="min-w-0 text-xs leading-relaxed text-ink-subtle">
             <span className="font-semibold text-amber-300/90">Beta · in development. </span>
             A research-use sequence property calculator. Property values are
             estimates — cross-check before relying on them. Prefer a hands-on,
@@ -356,7 +356,7 @@ export default function DesignLabPage() {
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             {DESIGN_LAB.label}
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             {DESIGN_LAB.description}
           </p>
         </div>
@@ -398,7 +398,7 @@ export default function DesignLabPage() {
 
           {/* Catalog presets */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] text-ink/55">Load from catalog:</span>
+            <span className="text-[11px] text-ink-subtle">Load from catalog:</span>
             <select
               value=""
               onChange={(e) => {
@@ -456,7 +456,7 @@ export default function DesignLabPage() {
             onChange={(e) => setPh(parseFloat(e.target.value))}
             className="w-full accent-[#7EE0B5]"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-ink/55">
+          <div className="mt-1 flex justify-between text-[10px] text-ink-subtle">
             <span>0 · acidic</span>
             <span>7.4 · physiological</span>
             <span>14 · basic</span>
@@ -519,14 +519,14 @@ export default function DesignLabPage() {
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {AA_CATEGORIES.map((cat) => (
-              <span key={cat.id} className="inline-flex items-center gap-1.5 text-[11px] text-ink/55">
+              <span key={cat.id} className="inline-flex items-center gap-1.5 text-[11px] text-ink-subtle">
                 <span className={`h-2.5 w-2.5 rounded-sm ${cat.solid}`} />
                 {cat.label}: {stats.counts[cat.id]}
               </span>
             ))}
           </div>
           {stats.length > 0 && (
-            <p className="mt-4 break-words font-mono text-xs text-ink/55">
+            <p className="mt-4 break-words font-mono text-xs text-ink-subtle">
               {toThreeLetter(codes)}
             </p>
           )}
@@ -545,7 +545,7 @@ export default function DesignLabPage() {
             </span>
           </div>
           {difficulty.flags.length === 0 ? (
-            <p className="text-sm text-ink/55">
+            <p className="text-sm text-ink-subtle">
               No major synthesis liabilities flagged for this sequence.
             </p>
           ) : (
@@ -555,13 +555,13 @@ export default function DesignLabPage() {
                   <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${FLAG_DOT[f.level]}`} />
                   <span>
                     <span className="font-medium text-ink/85">{f.label}.</span>{' '}
-                    <span className="text-ink/55">{f.detail}</span>
+                    <span className="text-ink-subtle">{f.detail}</span>
                   </span>
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-3 text-[10px] leading-relaxed text-ink/55">
+          <p className="mt-3 text-[10px] leading-relaxed text-ink-subtle">
             Heuristic estimate from sequence — see the{' '}
             <Link href="/synthesis" className="text-accent/70 hover:text-accent">
               synthesis guide
@@ -606,7 +606,7 @@ export default function DesignLabPage() {
             </div>
           ) : (
             !analyzing && (
-              <p className="text-sm leading-relaxed text-ink/55">
+              <p className="text-sm leading-relaxed text-ink-subtle">
                 Get a research-framed read on this sequence — charge &amp;
                 solubility, stability &amp; synthesis liabilities, and similar
                 known peptides. Not medical, dosing, or administration advice.
@@ -657,7 +657,7 @@ export default function DesignLabPage() {
                     </span>
                   </div>
                 ) : (
-                  <div className="text-ink/55">
+                  <div className="text-ink-subtle">
                     <Atom className="mx-auto mb-2 h-6 w-6 text-accent/50" />
                     <p className="text-xs">Predict a 3D structure for this sequence.</p>
                   </div>
@@ -667,11 +667,11 @@ export default function DesignLabPage() {
           </div>
 
           {hasStructure && (
-            <p className="mt-2 text-[11px] text-ink/55">
+            <p className="mt-2 text-[11px] text-ink-subtle">
               Drag to rotate · scroll to zoom · colored N→C (spectrum).
             </p>
           )}
-          <p className="mt-2 text-[10px] leading-relaxed text-ink/55">
+          <p className="mt-2 text-[10px] leading-relaxed text-ink-subtle">
             Structure predicted with{' '}
             <a
               href="https://esmatlas.com/"
@@ -711,7 +711,7 @@ export default function DesignLabPage() {
 
           {saved.length > 0 && (
             <div className="mt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                 My saved designs
               </p>
               <div className="flex flex-wrap gap-2">
@@ -732,7 +732,7 @@ export default function DesignLabPage() {
                       type="button"
                       onClick={() => removeSaved(s.seq)}
                       aria-label="Delete"
-                      className="rounded p-0.5 text-ink/55 hover:bg-fill-strong hover:text-ink"
+                      className="rounded p-0.5 text-ink-subtle hover:bg-fill-strong hover:text-ink"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -756,7 +756,7 @@ export default function DesignLabPage() {
                     'rounded-lg border px-2.5 py-1.5 text-[11px] ' +
                     (i === 1
                       ? 'border-accent/30 bg-accent/[0.08] font-medium text-accent'
-                      : 'border-hairline bg-fill text-ink/55')
+                      : 'border-hairline bg-fill text-ink-subtle')
                   }
                 >
                   {step}
@@ -780,13 +780,13 @@ export default function DesignLabPage() {
               >
                 <div>
                   <p className="text-sm font-medium text-ink/85">{t.name}</p>
-                  <p className="text-[12px] text-ink/55">{t.desc}</p>
+                  <p className="text-[12px] text-ink-subtle">{t.desc}</p>
                 </div>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent/70 transition-colors group-hover:text-accent" />
               </a>
             ))}
           </div>
-          <p className="mt-3 text-[10px] text-ink/55">
+          <p className="mt-3 text-[10px] text-ink-subtle">
             External research tools open in a new tab. AmericanPeptide is not
             affiliated with and does not endorse these services.
           </p>
@@ -799,7 +799,7 @@ export default function DesignLabPage() {
             not medical advice or an offer for sale. Validate independently.
           </p>
         </div>
-      </main>
+      </div>
     </div>
   )
 }
@@ -823,7 +823,7 @@ function StatCard({
           : 'border-hairline bg-fill'
       }`}
     >
-      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink/55">
+      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink-subtle">
         {label}
       </p>
       <p
@@ -833,7 +833,7 @@ function StatCard({
       >
         {value}
       </p>
-      <p className="mt-0.5 text-[11px] text-ink/55">{unit}</p>
+      <p className="mt-0.5 text-[11px] text-ink-subtle">{unit}</p>
     </div>
   )
 }

@@ -108,7 +108,7 @@ export default function PeptideForge({
             ))}
           </div>
           {codes.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink/55">
+            <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-subtle">
               Add residues to calculate mass, charge, GRAVY, and synthesis flags.
             </p>
           ) : (
@@ -230,7 +230,7 @@ export default function PeptideForge({
             <h2 className="text-sm font-medium">Practice checks <span className="font-normal text-ink/45">({earned}/3 on this chain)</span></h2>
             <ul className="mt-2 space-y-1 text-sm">
               {challenges.map((c) => (
-                <li key={c.id} className={c.done ? 'text-accent' : 'text-ink/55'}>
+                <li key={c.id} className={c.done ? 'text-accent' : 'text-ink-subtle'}>
                   {c.done ? 'Done' : 'Open'} — {c.label}
                 </li>
               ))}

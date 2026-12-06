@@ -47,7 +47,7 @@ import {
 import { getAreasForPeptide } from '@/lib/research-areas'
 import { comparisonsFor } from '@/lib/comparisons'
 import GlossaryText from '@/components/GlossaryText'
-import { monographDescription, monographTitle } from '@/lib/page-meta'
+import { monographDescription, monographTitle, fitTitle } from '@/lib/page-meta'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { getPubchemVerification } from '@/lib/verification'
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   const title = monographTitle(peptide.name, peptide.slug)
   const description = monographDescription(peptide.slug, peptide.shortDescription)
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: {
       canonical: url,
@@ -236,7 +236,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/catalog"
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Catalog
         </Link>
@@ -273,7 +273,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 key={cat}
                 href={`/catalog/category/${cat}`}
                 data-science-category={cat}
-                className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
               >
                 {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
               </Link>
@@ -323,7 +323,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           <LastUpdated
             date={latest.fetchedAt}
             label="Research refreshed"
-            className="mt-4 text-[11px] text-ink/55"
+            className="mt-4 text-[11px] text-ink-subtle"
           />
           <WatchButton slug={peptide.slug} />
         </div>
@@ -448,7 +448,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 </Link>
                 <Link
                   href={correctionHref}
-                  className="group inline-flex items-center gap-1.5 text-xs text-ink/55 transition-colors hover:text-accent"
+                  className="group inline-flex items-center gap-1.5 text-xs text-ink-subtle transition-colors hover:text-accent"
                 >
                   <Flag className="h-3.5 w-3.5 shrink-0 text-ink/45 group-hover:text-accent" />
                   Suggest correction / Flag citation
@@ -574,7 +574,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               )}
 
               <div className="mt-4 rounded-xl border border-hairline bg-fill px-4 py-3">
-                <p className="text-[12.5px] leading-relaxed text-ink/55">
+                <p className="text-[12.5px] leading-relaxed text-ink-subtle">
                   <span className="font-semibold text-ink/75">
                     Don&apos;t judge a vial by its cake.
                   </span>{' '}
@@ -654,7 +654,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <div className="grid gap-6 md:grid-cols-2">
                   {latest.trials.length > 0 && (
                     <div>
-                      <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+                      <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                         <FlaskConical className="h-3.5 w-3.5 text-accent/70" />
                         Recent trials
                       </h3>
@@ -670,7 +670,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                               <span className="block text-sm leading-snug text-ink/75 group-hover:text-ink/90">
                                 {t.title}
                               </span>
-                              <span className="mt-1 block text-[11px] text-ink/55">
+                              <span className="mt-1 block text-[11px] text-ink-subtle">
                                 {[t.status, t.phase].filter(Boolean).map((item) => `${item} · `)}
                                 <span className="scientific-badge">{t.nctId}</span>
                               </span>
@@ -682,7 +682,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                   {latest.articles.length > 0 && (
                     <div>
-                      <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+                      <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                         <Newspaper className="h-3.5 w-3.5 text-accent/70" />
                         Recent publications
                       </h3>
@@ -698,7 +698,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                               <span className="block text-sm leading-snug text-ink/75 group-hover:text-ink/90">
                                 {a.title}
                               </span>
-                              <span className="mt-1 block text-[11px] text-ink/55">
+                              <span className="mt-1 block text-[11px] text-ink-subtle">
                                 {[a.journal, a.date].filter(Boolean).map((item) => `${item} · `)}
                                 <span className="font-scientific">PMID {a.pmid}</span>
                               </span>
@@ -714,7 +714,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.faqs && peptide.faqs.length > 0 && (
               <div>
-                <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   <HelpCircle className="h-3.5 w-3.5" />
                   Frequently asked questions
                 </h2>
@@ -726,11 +726,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     >
                       <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-ink/85">
                         {f.q}
-                        <span className="text-ink/55 transition-transform group-open:rotate-45">
+                        <span className="text-ink-subtle transition-transform group-open:rotate-45">
                           +
                         </span>
                       </summary>
-                      <p className="mt-3 text-sm leading-relaxed text-ink/55">
+                      <p className="mt-3 text-sm leading-relaxed text-ink-subtle">
                         {f.a}
                       </p>
                     </details>
@@ -813,10 +813,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 mcg >= 1000 ? `${(mcg / 1000).toLocaleString()} mg` : `${mcg.toLocaleString()} mcg`
               return (
                 <div className="rounded-2xl border border-hairline bg-fill p-5">
-                  <h3 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                  <h3 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                     Reference figures
                   </h3>
-                  <p className="mb-4 text-[11px] leading-relaxed text-ink/55">
+                  <p className="mb-4 text-[11px] leading-relaxed text-ink-subtle">
                     Calculation reference points, not dosing recommendations. Tiered
                     by provenance under the Validation Tier Schema.
                   </p>
@@ -850,7 +850,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     />
                   </dl>
                   {preset.note && (
-                    <p className="mt-3 text-[11px] leading-relaxed text-ink/55">{preset.note}</p>
+                    <p className="mt-3 text-[11px] leading-relaxed text-ink-subtle">{preset.note}</p>
                   )}
                   <Link
                     href={calcHandoffHref}
@@ -1006,7 +1006,7 @@ function ReferenceEdition() {
         </div>
         <h3 className="text-sm font-semibold">Reference edition</h3>
       </div>
-      <p className="text-[13px] leading-relaxed text-ink/55">
+      <p className="text-[13px] leading-relaxed text-ink-subtle">
         This edition is a research reference only — no supplier listings or
         pricing. AmericanPeptide never sells peptides; sourcing is handled on the
         web through an independently trust-ranked vendor directory.
@@ -1038,7 +1038,7 @@ function ReferenceCompoundPanel({ peptide }: { peptide: Peptide }) {
         </div>
         <h3 className="text-sm font-semibold">Reference entry — no sources listed</h3>
       </div>
-      <p className="text-[13px] leading-relaxed text-ink/55">
+      <p className="text-[13px] leading-relaxed text-ink-subtle">
         {peptide.name} is documented here for its chemistry and history, not as
         something to source.{' '}
         {route
@@ -1082,7 +1082,7 @@ function SourcesPanel({ slug }: { slug: string }) {
           <Building2 className="h-3.5 w-3.5" strokeWidth={1.75} />
         </div>
         <h3 className="text-sm font-semibold">Where to source</h3>
-        <span className="ml-auto text-[10px] uppercase tracking-wider text-ink/55">
+        <span className="ml-auto text-[10px] uppercase tracking-wider text-ink-subtle">
           Ranked by trust
         </span>
       </div>
@@ -1095,9 +1095,9 @@ function SourcesPanel({ slug }: { slug: string }) {
               <h4 className="text-[11px] font-semibold uppercase tracking-wider text-accent/80">
                 {group.band.label}
               </h4>
-              <span className="text-[10px] text-ink/55">{group.sources.length}</span>
+              <span className="text-[10px] text-ink-subtle">{group.sources.length}</span>
             </div>
-            <p className="mb-3 text-[11px] leading-relaxed text-ink/55">
+            <p className="mb-3 text-[11px] leading-relaxed text-ink-subtle">
               {group.band.blurb}
             </p>
             <div className="space-y-4">
@@ -1124,7 +1124,7 @@ function SourcesPanel({ slug }: { slug: string }) {
       </div>
 
       {hidden > 0 && (
-        <p className="mt-3 text-[11px] text-ink/55">
+        <p className="mt-3 text-[11px] text-ink-subtle">
           +{hidden} more vendor{hidden > 1 ? 's' : ''} not shown.
         </p>
       )}
@@ -1190,7 +1190,7 @@ function VendorCard({
           <TierBadge claim={claim} showDate />
         </div>
 
-      <p className="mb-3 text-xs leading-relaxed text-ink/55">{vendor.blurb}</p>
+      <p className="mb-3 text-xs leading-relaxed text-ink-subtle">{vendor.blurb}</p>
 
       {badge === 'featured' && vendor.affiliate?.offer && (
         <p className="caution-ink mb-3 rounded-lg border border-amber-700/35 bg-amber-400/15 px-3 py-2.5 text-sm font-semibold">
@@ -1211,9 +1211,9 @@ function VendorCard({
             {s.ok ? (
               <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={2.5} />
             ) : (
-              <HelpCircle className="mt-0.5 h-3 w-3 shrink-0 text-ink/55" />
+              <HelpCircle className="mt-0.5 h-3 w-3 shrink-0 text-ink-subtle" />
             )}
-            <span className={s.ok ? 'text-ink/70' : 'text-ink/55'}>{s.label}</span>
+            <span className={s.ok ? 'text-ink/70' : 'text-ink-subtle'}>{s.label}</span>
           </li>
         ))}
       </ul>
@@ -1241,7 +1241,7 @@ function VendorCard({
           // Discount case: the offer above is pure benefit; this line carries the
           // redemption mechanics so a reader knows it will actually land — the
           // referral param applies it automatically, the code is the fallback.
-          <p className="mt-2 text-center text-[11px] leading-relaxed text-ink/55">
+          <p className="mt-2 text-center text-[11px] leading-relaxed text-ink-subtle">
             Discount applies automatically — or enter{' '}
             <span className="font-mono font-semibold text-ink/80">
               {vendor.affiliate.code}
@@ -1249,7 +1249,7 @@ function VendorCard({
             at checkout.
           </p>
         ) : (
-          <p className="mt-2 text-center text-[11px] text-ink/55">
+          <p className="mt-2 text-center text-[11px] text-ink-subtle">
             Referral code{' '}
             <span className="font-mono font-semibold text-ink/70">
               {vendor.affiliate.code}

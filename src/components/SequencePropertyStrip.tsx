@@ -94,7 +94,9 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
               : residue.hydropathy === null ? 'unknown' : residue.hydropathy > 0 ? 'hydrophobic' : 'polar'}
             className="residue-key font-scientific"
             tabIndex={i === selectedIndex ? 0 : -1}
-            aria-label={describe(i) + (residue.hydropathy === null ? '' : ` · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`)}
+            // The accessible name starts with the key's visible text (letter and
+            // position) so voice-control users can say what they see.
+            aria-label={`${residue.label} ${String(i + 1).padStart(2, '0')}: ${describe(i)}${residue.hydropathy === null ? '' : ` · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}`}
             aria-pressed={i === selectedIndex}
             title={residue.hydropathy === null ? describe(i) : `${describe(i)} · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}

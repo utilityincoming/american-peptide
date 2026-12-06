@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { AlertTriangle, ArrowRight, ChevronRight } from 'lucide-react'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import SourcingCard from '@/components/SourcingCard'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     'actin sequestration',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Thymosin β4 — Actin buffer, Ac-SDKP, and the TB-500 fragment',
     description:
       'What the 43-residue peptide does, which papers belong to Ac-SDKP, and why TB-500 is not the same molecule.',
@@ -77,7 +79,7 @@ export default function ThymosinBeta4Page() {
 
       <section className="border-b border-hairline">
         <div className="mx-auto max-w-5xl px-6 py-14 md:px-10 md:py-20">
-          <nav className="mb-8 flex items-center gap-2 text-xs text-ink/55">
+          <nav className="mb-8 flex items-center gap-2 text-xs text-ink-subtle">
             <Link href="/" className="hover:text-ink/70">Home</Link>
             <span>/</span>
             <span>Thymosin β4</span>
@@ -103,7 +105,7 @@ export default function ThymosinBeta4Page() {
 
       <section className="mx-auto max-w-5xl px-6 py-12 md:px-10">
         <h2 className="mb-2 text-2xl font-bold tracking-tight">Where the chain acts</h2>
-        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-ink/55">
+        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-ink-subtle">
           The left side is the sequestered monomer. The right side is the filament a cell
           builds after that monomer is released. The map underneath marks the two fragments
           that have their own names.

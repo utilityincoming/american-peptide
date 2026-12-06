@@ -104,7 +104,7 @@ export default function SpotlightComparison({
 
       {/* Honest, attribute-by-attribute contrast vs a generic vendor. */}
       <div className="overflow-hidden rounded-lg border border-hairline-strong">
-        <div className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-hairline-strong bg-fill px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-ink/55">
+        <div className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-hairline-strong bg-fill px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-ink-subtle">
           <span>{vendor.name}</span>
           <span className="text-right">vs. typical vendor</span>
         </div>
@@ -112,19 +112,19 @@ export default function SpotlightComparison({
           {rows.map((r) => (
             <li key={r.label} className="grid grid-cols-[1fr_auto] items-start gap-x-3 px-3 py-2">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-ink/55">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-ink-subtle">
                   {r.label}
                 </p>
                 <p className="mt-0.5 flex items-start gap-1.5 text-xs leading-snug text-ink/75">
                   {r.kind === 'win' ? (
                     <Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: accent }} strokeWidth={2.5} />
                   ) : (
-                    <Minus className="mt-0.5 h-3 w-3 shrink-0 text-ink/55" strokeWidth={2.5} />
+                    <Minus className="mt-0.5 h-3 w-3 shrink-0 text-ink-subtle" strokeWidth={2.5} />
                   )}
                   {r.partner}
                 </p>
               </div>
-              <p className="pt-[15px] text-right text-[11px] leading-snug text-ink/55">
+              <p className="pt-[15px] text-right text-[11px] leading-snug text-ink-subtle">
                 {r.typical}
               </p>
             </li>
@@ -135,7 +135,7 @@ export default function SpotlightComparison({
       {/* Transactional fine print: de-emphasized but fully accessible. */}
       {vendor.notes && (
         <details className="group mt-2">
-          <summary className="flex cursor-pointer list-none items-center gap-1 text-[11px] font-medium text-ink/55 transition-colors hover:text-ink/70">
+          <summary className="flex cursor-pointer list-none items-center gap-1 text-[11px] font-medium text-ink-subtle transition-colors hover:text-ink/70">
             <ChevronDown className="h-3 w-3 transition-transform group-open:rotate-180" />
             The fine print
           </summary>

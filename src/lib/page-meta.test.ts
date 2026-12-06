@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { monographDescription, monographTitle } from './page-meta'
+import { SERP_TITLE_LIMIT, SUBPAGE_TITLE_TEMPLATE, fitTitle, monographDescription, monographTitle } from './page-meta'
 
 describe('monograph metadata', () => {
   it('leads the featured title with the peptide name', () => {
@@ -36,3 +36,23 @@ describe('monograph metadata', () => {
     expect(monographDescription('other-peptide', description)).toBe(`${prefix}…`)
   })
 })
+
+describe('fitTitle', () => {
+  const rendered = (t: string) => SUBPAGE_TITLE_TEMPLATE.replace('%s', t)
+
+  it('keeps a title that fits with the site suffix', () => {
+    expect(fitTitle('BPC-157 — sequence & mechanism')).toBe('BPC-157 — sequence & mechanism')
+  })
+
+  it('falls back to the name before the em dash when the full title would be cut off', () => {
+    const full = 'VIP (Vasoactive Intestinal Peptide) — sequence & mechanism'
+    expect(rendered(full).length).toBeGreaterThan(SERP_TITLE_LIMIT)
+    expect(fitTitle(full)).toBe('VIP (Vasoactive Intestinal Peptide)')
+    expect(rendered(fitTitle(full)).length).toBeLessThanOrEqual(SERP_TITLE_LIMIT)
+  })
+
+  it('also splits on a pipe', () => {
+    expect(fitTitle('Apelin-13 Peptide | APJ Receptor & Metabolic Research')).toBe('Apelin-13 Peptide')
+  })
+})
+
