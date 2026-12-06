@@ -55,7 +55,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Check drift (com vs org)
         run: node --experimental-strip-types scripts/check-org-drift.mjs "$GITHUB_WORKSPACE/.org-ref"
