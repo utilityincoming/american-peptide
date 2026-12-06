@@ -528,3 +528,10 @@ svg[role="img"] {
   shape-rendering: geometricPrecision;
   font-variant-numeric: tabular-nums;
 }
+
+/* Research-use banner (ResearchUseGate) is server-rendered; the root layout's
+   pre-paint script marks visitors who already acknowledged so it never
+   flashes for them before hydration removes it. */
+html[data-research-ack] [data-research-banner] {
+  display: none;
+}
