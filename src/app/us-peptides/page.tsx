@@ -22,6 +22,7 @@ import {
   TRUST_WEIGHTS,
   VENDOR_TIERS,
 } from '@/lib/vendors'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 const PATH = '/us-peptides'
@@ -45,6 +46,7 @@ export const metadata: Metadata = {
     'American research peptides',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'US-Made Research Peptides — The Sourcing Standard',
     description:
       'A transparent 100-point standard for where research peptides come from — every US supplier scored on published lab evidence, never on commission.',
@@ -195,7 +197,7 @@ export default function MadeInUsaPage() {
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
@@ -226,7 +228,7 @@ export default function MadeInUsaPage() {
             </span>
           </h1>
           <p className="mb-3 text-base font-semibold text-ink">Earned in daylight, not claimed in forums.</p>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             AmericanPeptide does not sell peptides. We built a transparent
             100-point standard for where research-grade peptides come from — and
             scored every US supplier we list against it, on the lab evidence they
@@ -241,7 +243,7 @@ export default function MadeInUsaPage() {
           <div className="space-y-16">
             {/* Why domestic */}
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Why domestic sourcing
               </h2>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -279,7 +281,7 @@ export default function MadeInUsaPage() {
                     <p className="mb-1 text-sm font-semibold" style={{ color: c.color }}>
                       {c.title}
                     </p>
-                    <p className="text-xs leading-relaxed text-ink/55">{c.body}</p>
+                    <p className="text-xs leading-relaxed text-ink-subtle">{c.body}</p>
                   </div>
                 ))}
               </div>
@@ -287,10 +289,10 @@ export default function MadeInUsaPage() {
 
             {/* The Directory */}
             <section>
-              <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 The directory — {count > 0 ? `${count} US suppliers, scored` : 'US suppliers'}
               </h2>
-              <p className="mb-5 text-sm leading-relaxed text-ink/55">
+              <p className="mb-5 text-sm leading-relaxed text-ink-subtle">
                 Grouped into tiers, best evidence first. Each supplier self-files
                 into a band from its own published signals — we do not hand-rank,
                 and we do not sell placement in this list.
@@ -307,7 +309,7 @@ export default function MadeInUsaPage() {
                         <div className="mb-3 flex items-center gap-2">
                           <ShieldCheck className="h-3.5 w-3.5 text-accent" />
                           <p className="text-sm font-semibold text-ink/85">{tier.label}</p>
-                          <span className="text-xs text-ink/55">· {tier.blurb}</span>
+                          <span className="text-xs text-ink-subtle">· {tier.blurb}</span>
                         </div>
                         <div className="space-y-4">
                           {tierVendors.map((v) => {
@@ -333,7 +335,7 @@ export default function MadeInUsaPage() {
                                       {v.shipsTo.map((r) => (
                                         <span
                                           key={r}
-                                          className="rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-medium text-ink/55"
+                                          className="rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-medium text-ink-subtle"
                                         >
                                           Ships {REGION_LABEL[r] ?? r}
                                         </span>
@@ -425,8 +427,8 @@ export default function MadeInUsaPage() {
                     ))}
                   </div>
 
-                  <p className="mt-6 flex items-start gap-2 rounded-lg border border-hairline bg-fill p-3 text-[11px] leading-relaxed text-ink/55">
-                    <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink/55" />
+                  <p className="mt-6 flex items-start gap-2 rounded-lg border border-hairline bg-fill p-3 text-[11px] leading-relaxed text-ink-subtle">
+                    <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
                     <span>
                       Trust flags are set only from a supplier&rsquo;s own published
                       claims and independently verifiable third-party report
@@ -444,10 +446,10 @@ export default function MadeInUsaPage() {
               <details className="group rounded-xl border border-hairline bg-fill">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5">
                   <div>
-                    <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                       How scoring works — the 100-point standard
                     </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-ink/55">
+                    <p className="mt-1 text-sm leading-relaxed text-ink-subtle">
                       One transparent scale, built from the signals that actually
                       protect a researcher. Every point is earned from published
                       evidence — a supplier can never buy a better score.
@@ -467,7 +469,7 @@ export default function MadeInUsaPage() {
                       />
                     ))}
                   </div>
-                  <div className="mb-6 flex justify-between text-[10px] font-medium text-ink/55">
+                  <div className="mb-6 flex justify-between text-[10px] font-medium text-ink-subtle">
                     <span>0</span>
                     <span>100 points</span>
                   </div>
@@ -486,7 +488,7 @@ export default function MadeInUsaPage() {
                         </div>
                         <div>
                           <p className="text-sm font-semibold text-ink/90">{s.label}</p>
-                          <p className="text-xs leading-relaxed text-ink/55">{s.body}</p>
+                          <p className="text-xs leading-relaxed text-ink-subtle">{s.body}</p>
                         </div>
                       </div>
                     ))}
@@ -527,7 +529,7 @@ export default function MadeInUsaPage() {
 
             {/* FAQ */}
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Frequently asked questions
               </h2>
               <div className="space-y-6">
@@ -537,7 +539,7 @@ export default function MadeInUsaPage() {
                     className="rounded-xl border border-hairline bg-fill p-5"
                   >
                     <p className="mb-2 text-sm font-semibold text-ink/90">{faq.q}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{faq.a}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{faq.a}</p>
                   </div>
                 ))}
               </div>
@@ -546,7 +548,7 @@ export default function MadeInUsaPage() {
             {/* Disclaimer */}
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-              <div className="text-xs leading-relaxed text-ink/55">
+              <div className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 AmericanPeptide.com is not a store, a manufacturer, or a medical
                 provider. Supplier listings are independent third parties scored
@@ -563,7 +565,7 @@ export default function MadeInUsaPage() {
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             {/* Scoring summary */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 How the score works
               </p>
               <div className="space-y-2.5">
@@ -574,7 +576,7 @@ export default function MadeInUsaPage() {
                       style={{ backgroundColor: s.color }}
                     />
                     <span className="flex-1 text-xs text-ink/60">{s.label}</span>
-                    <span className="text-xs font-semibold text-ink/55">{s.pts}</span>
+                    <span className="text-xs font-semibold text-ink-subtle">{s.pts}</span>
                   </div>
                 ))}
                 <div className="mt-1 flex items-center gap-2.5 border-t border-hairline pt-2.5">
@@ -587,7 +589,7 @@ export default function MadeInUsaPage() {
 
             {/* Related */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Verify before you source
               </p>
               <div className="space-y-2">
@@ -622,7 +624,7 @@ export default function MadeInUsaPage() {
                       <p className="text-sm font-medium text-ink/70 transition-colors group-hover:text-ink">
                         {link.label}
                       </p>
-                      <p className="text-xs text-ink/55">{link.sub}</p>
+                      <p className="text-xs text-ink-subtle">{link.sub}</p>
                     </div>
                     <ChevronRight className="h-3.5 w-3.5 text-ink/20 transition-colors group-hover:text-ink/50" />
                   </Link>
@@ -633,7 +635,7 @@ export default function MadeInUsaPage() {
             {/* Agent CTA */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
               <p className="mb-1 text-sm font-semibold text-ink/80">Ask the Peptide Agent</p>
-              <p className="mb-4 text-xs leading-relaxed text-ink/55">
+              <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
                 Citation-backed answers on purity, COAs, and how to read a
                 supplier&rsquo;s testing — grounded in PubChem, PubMed, and
                 ClinicalTrials.gov.
@@ -663,7 +665,7 @@ function ReferenceEdition() {
         <FlaskConical className="h-4 w-4 text-accent" />
       </div>
       <p className="mb-1 text-sm font-semibold text-accent">Reference edition</p>
-      <p className="mb-4 text-xs leading-relaxed text-ink/55">
+      <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
         This edition is a research reference only — no supplier listings or
         pricing. AmericanPeptide never sells peptides; the trust-ranked directory
         is available on the web.

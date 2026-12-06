@@ -64,11 +64,11 @@ function SearchTrigger({ onOpen }: { onOpen: () => void }) {
         onPointerEnter={prefetchDialog}
         onFocus={prefetchDialog}
         aria-label="Open search"
-        className="hidden items-center gap-2 rounded-lg border border-hairline bg-fill px-3 py-1.5 text-sm text-ink/55 transition-colors hover:border-hairline-strong hover:text-ink md:inline-flex"
+        className="hidden items-center gap-2 rounded-lg border border-hairline bg-fill px-3 py-1.5 text-sm text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink md:inline-flex"
       >
         <Search className="h-3.5 w-3.5" />
         <span>Search…</span>
-        <kbd className="ml-2 rounded border border-hairline-strong bg-fill px-1.5 py-0.5 font-mono text-[10px] text-ink/55">
+        <kbd className="ml-2 rounded border border-hairline-strong bg-fill px-1.5 py-0.5 font-mono text-[10px] text-ink-subtle">
           {isMac ? '⌘K' : 'Ctrl K'}
         </kbd>
       </button>

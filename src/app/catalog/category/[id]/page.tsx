@@ -16,6 +16,7 @@ import {
 } from '@/lib/peptides'
 import CatalogMotif from '@/components/CatalogMotif'
 import { getCategoryContent } from '@/lib/category-content'
+import { CATALOG_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -57,6 +58,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `${SITE}/catalog/category/${r.meta.id}` },
     openGraph: {
+      images: [CATALOG_SHARE_IMAGE],
       title,
       description,
       url: `${SITE}/catalog/category/${r.meta.id}`,
@@ -132,7 +134,7 @@ export default async function CategoryPage({ params }: RouteParams) {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/catalog"
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Catalog
         </Link>
@@ -152,7 +154,7 @@ export default async function CategoryPage({ params }: RouteParams) {
             <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
               {content?.heading ?? `${meta.label} Peptides`}
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
               {content?.tagline ?? meta.blurb}
             </p>
             {content?.intro && (
@@ -172,7 +174,7 @@ export default async function CategoryPage({ params }: RouteParams) {
             {/* How this class works */}
             {content?.howItWorks && content.howItWorks.length > 0 && (
               <div>
-                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   How this class works
                 </h2>
                 <div className="space-y-4">
@@ -190,7 +192,7 @@ export default async function CategoryPage({ params }: RouteParams) {
 
             {/* Peptides in this category */}
             <div>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 {meta.label} peptides in the catalog
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -203,7 +205,7 @@ export default async function CategoryPage({ params }: RouteParams) {
             {/* FAQ */}
             {content?.faqs && content.faqs.length > 0 && (
               <div>
-                <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   <HelpCircle className="h-3.5 w-3.5" />
                   Frequently asked questions
                 </h2>
@@ -216,7 +218,7 @@ export default async function CategoryPage({ params }: RouteParams) {
                       <h3 className="mb-2 text-sm font-semibold text-ink/85">
                         {f.q}
                       </h3>
-                      <p className="text-sm leading-relaxed text-ink/55">
+                      <p className="text-sm leading-relaxed text-ink-subtle">
                         {f.a}
                       </p>
                     </div>
@@ -231,7 +233,7 @@ export default async function CategoryPage({ params }: RouteParams) {
             {content?.researchThemes &&
               content.researchThemes.length > 0 && (
                 <div className="rounded-2xl border border-hairline bg-fill p-5">
-                  <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                  <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                     Research themes
                   </h3>
                   <ul className="space-y-2.5">
@@ -250,7 +252,7 @@ export default async function CategoryPage({ params }: RouteParams) {
 
             {/* Other categories */}
             <div className="rounded-2xl border border-hairline bg-fill p-5">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Browse other categories
               </h3>
               <div className="flex flex-wrap gap-1.5">
@@ -258,7 +260,7 @@ export default async function CategoryPage({ params }: RouteParams) {
                   <Link
                     key={c.id}
                     href={`/catalog/category/${c.id}`}
-                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                   >
                     {c.label}
                   </Link>

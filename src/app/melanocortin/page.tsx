@@ -171,7 +171,7 @@ const PIPELINE: PipelineEntry[] = [
 const MATURITY = {
   approved:   { label: 'Approved',        dot: 'bg-[#7EE0B5]',    badge: 'bg-accent/10 text-accent border-accent/20',      ring: 'border-accent/20 bg-accent/[0.03]' },
   clinical:   { label: 'Clinical Trials', dot: 'bg-amber-400',    badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20',       ring: 'border-amber-500/15 bg-amber-500/[0.02]'  },
-  preclinical:{ label: 'Preclinical',     dot: 'bg-ink/20',     badge: 'bg-fill-strong text-ink/55 border-hairline-strong',            ring: 'border-hairline bg-fill'     },
+  preclinical:{ label: 'Preclinical',     dot: 'bg-ink/20',     badge: 'bg-fill-strong text-ink-subtle border-hairline-strong',            ring: 'border-hairline bg-fill'     },
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -191,7 +191,7 @@ function SectionHeader({
         {eyebrow}
       </p>
       <h2 className="mb-2 text-2xl font-bold tracking-tight text-ink md:text-3xl">{title}</h2>
-      <p className="max-w-2xl text-sm text-ink/55 md:text-base">{subtitle}</p>
+      <p className="max-w-2xl text-sm text-ink-subtle md:text-base">{subtitle}</p>
     </div>
   )
 }
@@ -254,7 +254,7 @@ function DrugCard({ drug }: { drug: Drug }) {
                 FDA {drug.approvedYear}
               </span>
             </div>
-            <p className="text-sm text-ink/55">{drug.brand}</p>
+            <p className="text-sm text-ink-subtle">{drug.brand}</p>
           </div>
           <div
             className="flex-shrink-0 rounded-lg border px-3 py-1 text-xs font-semibold"
@@ -269,7 +269,7 @@ function DrugCard({ drug }: { drug: Drug }) {
         </div>
 
         {/* Indication */}
-        <p className="mb-4 flex-1 text-sm leading-relaxed text-ink/55">
+        <p className="mb-4 flex-1 text-sm leading-relaxed text-ink-subtle">
           <span className="font-medium text-ink/70">Indication: </span>
           {drug.indication}
         </p>
@@ -366,7 +366,7 @@ function ReceptorCard({ receptor }: { receptor: Receptor }) {
                 ? 'text-accent'
                 : receptor.maturity === 'clinical'
                   ? 'text-amber-400'
-                  : 'text-ink/55'
+                  : 'text-ink-subtle'
             }`}
           >
             {receptor.keyAgonist}
@@ -435,10 +435,10 @@ function ToolCard({
         {icon}
       </div>
       <h3 className="mb-1.5 font-semibold text-ink">{title}</h3>
-      <p className="mb-4 flex-1 text-sm leading-relaxed text-ink/55">{description}</p>
+      <p className="mb-4 flex-1 text-sm leading-relaxed text-ink-subtle">{description}</p>
       <div
         className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
-          accent ? 'text-accent' : 'text-ink/55 group-hover:text-ink/70'
+          accent ? 'text-accent' : 'text-ink-subtle group-hover:text-ink/70'
         }`}
       >
         {cta}
@@ -516,7 +516,7 @@ export default function MelanocortinPage() {
                 className="flex items-center gap-2.5 rounded-xl border border-hairline bg-fill px-4 py-2.5"
               >
                 <span className="text-xl font-bold text-accent">{value}</span>
-                <span className="text-sm text-ink/55">{label}</span>
+                <span className="text-sm text-ink-subtle">{label}</span>
               </div>
             ))}
           </div>
@@ -548,7 +548,7 @@ export default function MelanocortinPage() {
           <div className="mb-5 flex flex-wrap items-center gap-5">
             {(Object.entries(MATURITY) as [keyof typeof MATURITY, (typeof MATURITY)[keyof typeof MATURITY]][]).map(
               ([key, cfg]) => (
-                <div key={key} className="flex items-center gap-1.5 text-xs text-ink/55">
+                <div key={key} className="flex items-center gap-1.5 text-xs text-ink-subtle">
                   <div className={`h-2 w-2 rounded-full ${cfg.dot}`} />
                   {cfg.label}
                 </div>
@@ -569,7 +569,7 @@ export default function MelanocortinPage() {
               <h3 className="text-base font-semibold text-ink">
                 Receptor Binding Selectivity Profiles
               </h3>
-              <p className="mt-1 text-xs text-ink/55">
+              <p className="mt-1 text-xs text-ink-subtle">
                 Relative binding activity across MC1R–MC5R for each FDA-approved agonist
               </p>
             </div>
@@ -613,9 +613,9 @@ export default function MelanocortinPage() {
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <h4 className="text-base font-semibold text-ink">{item.name}</h4>
-                    <span className="text-sm text-ink/55">{item.sponsor}</span>
+                    <span className="text-sm text-ink-subtle">{item.sponsor}</span>
                   </div>
-                  <p className="mb-3 text-sm text-ink/55">{item.indication}</p>
+                  <p className="mb-3 text-sm text-ink-subtle">{item.indication}</p>
                   <div className="flex flex-wrap gap-2">
                     <Tag label={item.target} />
                     <Tag label={item.modality} />
@@ -674,7 +674,7 @@ export default function MelanocortinPage() {
       {/* ── Footer ── */}
       <footer className="relative z-10 border-t border-hairline px-6 py-10 md:px-10">
         <div className="mx-auto max-w-7xl space-y-5">
-          <div className="flex flex-col gap-2 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Link href="/" className="transition-colors hover:text-ink/60">
                 AmericanPeptide.com

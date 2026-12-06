@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ShieldCheck, Lock } from 'lucide-react'
 import { PRIVACY_EMAIL } from '@/lib/contact'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     'How AmericanPeptide.com collects, uses, and protects information across the website and Android app — analytics, the research assistant, and the data we deliberately do not collect.',
   alternates: { canonical: `${SITE}/privacy` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Privacy Policy — AmericanPeptide.com',
     description:
       'How AmericanPeptide.com handles data across the website and app.',
@@ -40,7 +42,7 @@ export default function PrivacyPage() {
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             Privacy Policy
           </h1>
-          <p className="text-sm text-ink/55">Last updated: {LAST_UPDATED}</p>
+          <p className="text-sm text-ink-subtle">Last updated: {LAST_UPDATED}</p>
           <p className="mt-5 text-sm leading-relaxed text-ink/65 md:text-[15px]">
             This policy explains what information AmericanPeptide.com
             (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects when you use our

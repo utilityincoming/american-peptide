@@ -68,7 +68,7 @@ function Segmented<T extends string>({
             className={`rounded-lg border px-3 py-1.5 text-xs transition-colors ${
               active
                 ? 'border-accent/40 bg-accent/[0.12] text-accent'
-                : 'border-hairline bg-fill text-ink/55 hover:border-accent/25 hover:text-ink/80'
+                : 'border-hairline bg-fill text-ink-subtle hover:border-accent/25 hover:text-ink/80'
             }`}
           >
             {o.label}
@@ -151,7 +151,7 @@ export default function ProfilePanel() {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-ink/55 transition-colors hover:bg-fill-strong hover:text-ink"
+        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
         aria-label="Reader profile"
       >
         <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -169,19 +169,19 @@ export default function ProfilePanel() {
             <h3 className="text-sm font-semibold text-ink">Reader profile</h3>
             <button
               onClick={() => setOpen(false)}
-              className="rounded-md p-1 text-ink/55 hover:bg-fill-strong hover:text-ink"
+              className="rounded-md p-1 text-ink-subtle hover:bg-fill-strong hover:text-ink"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
-          <p className="mb-4 text-[11px] leading-relaxed text-ink/55">
+          <p className="mb-4 text-[11px] leading-relaxed text-ink-subtle">
             Tunes how the Agent answers. Stored only in this browser.
           </p>
 
           <div className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                 Audience
               </label>
               <Segmented
@@ -192,7 +192,7 @@ export default function ProfilePanel() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                 Answer depth
               </label>
               <Segmented
@@ -203,7 +203,7 @@ export default function ProfilePanel() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                 Units
               </label>
               <Segmented
@@ -214,7 +214,7 @@ export default function ProfilePanel() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                 Research focus
               </label>
               <input
@@ -229,7 +229,7 @@ export default function ProfilePanel() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                 Following compounds
               </label>
               <input
@@ -241,7 +241,7 @@ export default function ProfilePanel() {
                 placeholder="semaglutide, BPC-157…"
                 className="w-full rounded-lg border border-hairline bg-fill px-3 py-2 text-xs text-ink placeholder:text-ink/25 focus:border-accent/40 focus:outline-none"
               />
-              <p className="mt-1 text-[10px] text-ink/55">
+              <p className="mt-1 text-[10px] text-ink-subtle">
                 Comma-separated. Unrecognized names are ignored.
               </p>
             </div>
@@ -254,7 +254,7 @@ export default function ProfilePanel() {
                 setFocusInput('')
                 setCompoundsInput('')
               }}
-              className="mt-4 w-full rounded-lg border border-hairline py-2 text-xs text-ink/55 transition-colors hover:border-ink/20 hover:text-ink/70"
+              className="mt-4 w-full rounded-lg border border-hairline py-2 text-xs text-ink-subtle transition-colors hover:border-ink/20 hover:text-ink/70"
             >
               Clear profile
             </button>

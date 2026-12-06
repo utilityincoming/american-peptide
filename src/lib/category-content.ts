@@ -414,7 +414,7 @@ export const CATEGORY_CONTENT: Partial<
     ],
   },
   bioregulator: {
-    metaTitle: 'Peptide Bioregulators — Khavinson Peptides',
+    metaTitle: 'Bioregulator Peptides — Khavinson Catalog',
     metaDescription:
       'A research reference on short peptide bioregulators — the Khavinson Cytomax/Cytogen series. Tissue-specific di-, tri-, and tetrapeptides, the gene-regulatory hypothesis, and an honest read of the evidence.',
     heading: 'Peptide Bioregulators',

@@ -28,6 +28,8 @@
   --fill-strong: rgba(255, 255, 255, 0.05);     /* hover/active fill */
 
   --ink-secondary: #B0BCB6;
+  /* Muted small text (text-ink-subtle): primary ink at 55% over the dark surfaces. */
+  --ink-subtle: color-mix(in oklab, var(--ink-primary) 55%, transparent);
   --research-notice: #282216;
   --research-notice-ink: #F4D69A;
   --research-notice-border: #775D31;
@@ -40,6 +42,9 @@
 html.light {
   --ink-primary: #111315;
   --ink-secondary: #4C5054;
+  /* 55% of #111315 composites to ~#797a7a on the #F8F8F6 surface (4.0:1, under
+     WCAG AA's 4.5:1). 62% clears 4.5:1 on the surface, white panels and #EFEFEB. */
+  --ink-subtle: color-mix(in oklab, var(--ink-primary) 62%, transparent);
   --surface-base: #F8F8F6;
   --surface-subtle: #EFEFEB;
   --surface-elevated: #FFFFFF;
@@ -94,6 +99,7 @@ html.light {
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
   --color-research-notice: var(--research-notice);
   --color-research-notice-ink: var(--research-notice-ink);
   --color-research-notice-border: var(--research-notice-border);

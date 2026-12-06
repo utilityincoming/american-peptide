@@ -16,6 +16,7 @@ import { GLOSSARY } from '@/lib/glossary'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { TRUST_WEIGHTS } from '@/lib/vendors'
 import { CopyButton, HexSwatch } from './PressCopy'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
     'Press-ready boilerplate, a fact sheet, the trust Standard, and brand assets for AmericanPeptide.com — the independent, research-grade reference and AI agent for peptide science.',
   alternates: { canonical: `${SITE}/press` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Press & Media Kit — AmericanPeptide.com',
     description:
       'Boilerplate, fact sheet, brand assets, and positioning for the trust layer for peptide research.',
@@ -139,7 +141,7 @@ export default function PressPage() {
           <div className="mb-6 flex items-center gap-3">
             <PeptideMark className="h-8 w-8 text-accent" />
             <span className="font-display text-lg font-bold tracking-tight">
-              AmericanPeptide<span className="font-medium text-ink/55">.com</span>
+              AmericanPeptide<span className="font-medium text-ink-subtle">.com</span>
             </span>
           </div>
 
@@ -164,7 +166,7 @@ export default function PressPage() {
             Research-grade, not medical. <span className="text-ink">Every source, in the open.</span>
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-ink/55">
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-ink-subtle">
             <span>Independent reference &amp; AI agent</span>
             <span>
               <span className="text-accent">{catalogCount}</span> peptides ·{' '}
@@ -207,7 +209,7 @@ export default function PressPage() {
         <div className="mx-auto max-w-5xl">
           <Eyebrow>Boilerplate</Eyebrow>
           <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">Copy-ready descriptions.</h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-ink/55">
+          <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             Three lengths for press, partner decks, and directory listings. Lift them verbatim.
           </p>
 
@@ -219,7 +221,7 @@ export default function PressPage() {
             ].map((bp) => (
               <div key={bp.len} className="rounded-2xl border border-hairline bg-panel p-5 md:p-6">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/55">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
                     {bp.len}
                   </span>
                   <CopyButton text={bp.text} />
@@ -238,7 +240,7 @@ export default function PressPage() {
         <div className="mx-auto max-w-5xl">
           <Eyebrow>At a glance</Eyebrow>
           <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">The fact sheet.</h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-ink/55">
+          <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             Every figure below is verifiable on the live site - the catalog, comparisons, and glossary
             are all public.
           </p>
@@ -261,7 +263,7 @@ export default function PressPage() {
                 d: (
                   <>
                     Independent research reference, citation-backed AI agent, and bench tools.{' '}
-                    <span className="text-ink/55">Not a vendor, pharmacy, or clinic.</span>
+                    <span className="text-ink-subtle">Not a vendor, pharmacy, or clinic.</span>
                   </>
                 ),
               },
@@ -271,7 +273,7 @@ export default function PressPage() {
                 d: (
                   <span className="font-mono text-[13.5px]">
                     PubChem · UniProt · PubMed · ClinicalTrials.gov{' '}
-                    <span className="text-ink/55">— free public datasets, cited per claim</span>
+                    <span className="text-ink-subtle">— free public datasets, cited per claim</span>
                   </span>
                 ),
               },
@@ -289,7 +291,7 @@ export default function PressPage() {
                 d: (
                   <span className="font-mono text-[13.5px]">
                     CC BY 4.0{' '}
-                    <span className="text-ink/55">— free to read, query, and redistribute with attribution</span>
+                    <span className="text-ink-subtle">— free to read, query, and redistribute with attribution</span>
                   </span>
                 ),
               },
@@ -306,7 +308,7 @@ export default function PressPage() {
                 d: (
                   <span className="tabular-nums">
                     37M+ biomedical citations · 400K+ searchable compounds · 500K+ indexed clinical
-                    trials <span className="text-ink/55">(via the public datasets it cites)</span>
+                    trials <span className="text-ink-subtle">(via the public datasets it cites)</span>
                   </span>
                 ),
               },
@@ -315,7 +317,7 @@ export default function PressPage() {
                 key={f.t}
                 className="grid gap-1 border-t border-hairline px-5 py-4 first:border-t-0 sm:grid-cols-[170px_1fr] sm:gap-4"
               >
-                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink/55 sm:pt-0.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle sm:pt-0.5">
                   {f.t}
                 </dt>
                 <dd className="text-sm text-ink">{f.d}</dd>
@@ -332,7 +334,7 @@ export default function PressPage() {
           <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
             What it is, and what it isn&apos;t.
           </h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-ink/55">
+          <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             The clearest way to avoid mischaracterization. The line is bright and deliberate.
           </p>
 
@@ -456,14 +458,14 @@ export default function PressPage() {
           <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
             How a source earns its score.
           </h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-ink/55">
+          <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             A transparent, weighted rubric - the same one applied to every source in the directory.
             Points come from what a lab publishes, never from what it pays.
           </p>
 
           <div className="mt-8 rounded-2xl border border-hairline bg-panel p-6 md:p-7">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink/55">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
                 Trust score composition
               </span>
               <span className="font-display text-lg font-bold">
@@ -557,7 +559,7 @@ export default function PressPage() {
           <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
             Palette, type, and the mark.
           </h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-ink/55">
+          <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             The live design system. Click any swatch to copy its hex. This page renders in the same
             tokens.
           </p>
@@ -565,13 +567,13 @@ export default function PressPage() {
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {/* Mark + wordmark */}
             <div className="rounded-2xl border border-hairline bg-panel p-6">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
                 Mark &amp; wordmark
               </span>
               <div className="mt-4 flex items-center gap-4 border-b border-hairline pb-5">
                 <PeptideMark className="h-10 w-10 text-accent" />
                 <span className="font-display text-xl font-bold tracking-tight">
-                  AmericanPeptide<span className="font-medium text-ink/55">.com</span>
+                  AmericanPeptide<span className="font-medium text-ink-subtle">.com</span>
                 </span>
               </div>
               <p className="mt-4 text-[13px] leading-relaxed text-ink/60">
@@ -583,7 +585,7 @@ export default function PressPage() {
 
             {/* Palette */}
             <div className="rounded-2xl border border-hairline bg-panel p-6">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
                 Color · click to copy
               </span>
               <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -600,12 +602,12 @@ export default function PressPage() {
 
             {/* Type */}
             <div className="rounded-2xl border border-hairline bg-panel p-6 lg:col-span-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
                 Typography
               </span>
               <div className="mt-4 space-y-5">
                 <div>
-                  <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink/55">
+                  <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-subtle">
                     <span>Display — Space Grotesk</span>
                     <span>600 / 700 · -0.02em</span>
                   </div>
@@ -614,7 +616,7 @@ export default function PressPage() {
                   </div>
                 </div>
                 <div className="border-t border-hairline pt-5">
-                  <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink/55">
+                  <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-subtle">
                     <span>Body — Geist</span>
                     <span>400 / 500</span>
                   </div>
@@ -624,7 +626,7 @@ export default function PressPage() {
                   </p>
                 </div>
                 <div className="border-t border-hairline pt-5">
-                  <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink/55">
+                  <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-subtle">
                     <span>Data — Geist Mono</span>
                     <span>sequences · identifiers · figures</span>
                   </div>
@@ -699,7 +701,7 @@ export default function PressPage() {
                     key={c.k}
                     className="grid items-baseline gap-1 border-t border-hairline py-3 sm:grid-cols-[130px_1fr]"
                   >
-                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink/55">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
                       {c.k}
                     </span>
                     {c.ext ? (

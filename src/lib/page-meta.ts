@@ -2,6 +2,21 @@
 
 export const SUBPAGE_TITLE_TEMPLATE = '%s | AmericanPeptide'
 
+/** Search results cut titles off at roughly 60 characters. */
+export const SERP_TITLE_LIMIT = 60
+
+/**
+ * The document title for a page whose descriptive title may run long. When
+ * "<title> | AmericanPeptide" would be cut off in search results, the title
+ * falls back to its distinguishing name: the part before " — " (or " | ").
+ * Use it for `metadata.title` only; Open Graph titles keep the full wording.
+ */
+export function fitTitle(full: string): string {
+  const fits = (t: string) => SUBPAGE_TITLE_TEMPLATE.replace('%s', t).length <= SERP_TITLE_LIMIT
+  if (fits(full)) return full
+  return full.split(' — ')[0].split(' | ')[0].trim()
+}
+
 export const HOME_META = {
   title: 'Cited US Peptide Research Reference | American Peptide',
   description:

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Code2, Database, Scale, Zap } from 'lucide-react'
 import { CATALOG_COUNT } from '@/lib/peptides'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     'Free, open peptide reference data via a simple JSON API. Query the AmericanPeptide catalog by category, research area, or slug — PubChem-enriched chemistry, sequences, and identifiers under CC BY 4.0.',
   alternates: { canonical: `${SITE}/developers` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Developers — Open Peptide Catalog API',
     description:
       'Free, open peptide reference data via a simple JSON API. CC BY 4.0.',
@@ -161,7 +163,7 @@ export default function DevelopersPage() {
               catalog API
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             The API provides {CATALOG_COUNT} catalog entries as structured JSON,
             with mechanism, sequence, and PubChem-enriched chemistry. No key, no signup. Free to embed with attribution.
           </p>
@@ -209,7 +211,7 @@ export default function DevelopersPage() {
 
           {/* Endpoints */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Endpoints
             </h2>
             <div className="overflow-hidden rounded-2xl border border-hairline">
@@ -229,7 +231,7 @@ export default function DevelopersPage() {
                       {e.path}
                     </code>
                   </div>
-                  <span className="text-xs text-ink/55 sm:ml-auto sm:text-right">
+                  <span className="text-xs text-ink-subtle sm:ml-auto sm:text-right">
                     {e.desc}
                   </span>
                 </div>
@@ -239,9 +241,9 @@ export default function DevelopersPage() {
 
           {/* Query params */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Query parameters
-              <span className="ml-2 font-normal normal-case tracking-normal text-ink/55">
+              <span className="ml-2 font-normal normal-case tracking-normal text-ink-subtle">
                 (list endpoint)
               </span>
             </h2>
@@ -254,7 +256,7 @@ export default function DevelopersPage() {
                   <code className="font-mono text-sm text-accent">
                     {p.name}
                   </code>
-                  <span className="text-xs text-ink/55">{p.desc}</span>
+                  <span className="text-xs text-ink-subtle">{p.desc}</span>
                 </div>
               ))}
             </div>
@@ -262,7 +264,7 @@ export default function DevelopersPage() {
 
           {/* Example */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Example
             </h2>
             <pre className="overflow-x-auto rounded-2xl border border-hairline bg-black/40 p-5 font-mono text-[12px] leading-relaxed text-ink/75">
@@ -272,7 +274,7 @@ export default function DevelopersPage() {
 
           {/* Markdown for AI agents */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Markdown for AI agents
             </h2>
             <div className="rounded-2xl border border-hairline bg-fill p-6">
@@ -302,7 +304,7 @@ export default function DevelopersPage() {
                 </a>{' '}
                 packs the full catalog into one document for retrieval pipelines.
               </p>
-              <p className="text-xs leading-relaxed text-ink/55">
+              <p className="text-xs leading-relaxed text-ink-subtle">
                 All markdown responses embed the canonical URL and CC BY 4.0
                 attribution, and send CORS-open headers — cite
                 AmericanPeptide.com when content travels.
@@ -312,7 +314,7 @@ export default function DevelopersPage() {
 
           {/* Authentication & limits */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Authentication & limits
             </h2>
             <div className="rounded-2xl border border-hairline bg-fill p-6">
@@ -335,7 +337,7 @@ curl https://americanpeptide.com/api/keys \\
   -H "Authorization: Bearer amp_sk_…"`}
               </pre>
               <div className="overflow-hidden rounded-xl border border-hairline">
-                <div className="grid grid-cols-3 gap-2 border-b border-hairline px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+                <div className="grid grid-cols-3 gap-2 border-b border-hairline px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                   <span>Tier</span>
                   <span className="text-right">Per minute</span>
                   <span className="text-right">Per day</span>
@@ -350,13 +352,13 @@ curl https://americanpeptide.com/api/keys \\
                     className={
                       'grid grid-cols-3 gap-2 px-4 py-2.5 text-sm ' +
                       (i > 0 ? 'border-t border-hairline ' : '') +
-                      (row.tier === 'Pro' ? 'text-ink/55' : 'text-ink/75')
+                      (row.tier === 'Pro' ? 'text-ink-subtle' : 'text-ink/75')
                     }
                   >
                     <span>
                       {row.tier}
                       {row.tier === 'Pro' && (
-                        <span className="ml-2 text-[10px] uppercase tracking-wider text-ink/55">
+                        <span className="ml-2 text-[10px] uppercase tracking-wider text-ink-subtle">
                           coming soon
                         </span>
                       )}
@@ -366,7 +368,7 @@ curl https://americanpeptide.com/api/keys \\
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-ink/55">
+              <p className="mt-4 text-xs leading-relaxed text-ink-subtle">
                 Every response carries{' '}
                 <code className="font-mono text-[11px] text-ink/60">
                   RateLimit-*
@@ -384,7 +386,7 @@ curl https://americanpeptide.com/api/keys \\
 
           {/* MCP server */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Connect via MCP
             </h2>
             <div className="rounded-2xl border border-hairline bg-fill p-6">
@@ -417,7 +419,7 @@ claude mcp add --transport http american-peptide \\
 
           {/* Related tools & methodology */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Bench tools &amp; verification standard
             </h2>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -429,7 +431,7 @@ claude mcp add --transport http american-peptide \\
                   Methodology &amp; Evidence Standard
                   <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                 </h3>
-                <p className="text-xs leading-relaxed text-ink/55">
+                <p className="text-xs leading-relaxed text-ink-subtle">
                   How catalog chemistry is cross-checked against PubChem and claims are tiered under the Validation Tier Schema.
                 </p>
               </Link>
@@ -441,7 +443,7 @@ claude mcp add --transport http american-peptide \\
                   COA Decoder
                   <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                 </h3>
-                <p className="text-xs leading-relaxed text-ink/55">
+                <p className="text-xs leading-relaxed text-ink-subtle">
                   Deterministic Certificate of Analysis grader and salt-aware MS cross-check (also exposed via MCP as analyze_coa).
                 </p>
               </Link>
@@ -453,7 +455,7 @@ claude mcp add --transport http american-peptide \\
                   Sequence Design Lab
                   <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                 </h3>
-                <p className="text-xs leading-relaxed text-ink/55">
+                <p className="text-xs leading-relaxed text-ink-subtle">
                   Compute molecular weight, isoelectric point (pI), net charge, GRAVY hydropathy, and synthesis-difficulty flags.
                 </p>
               </Link>
@@ -481,7 +483,7 @@ claude mcp add --transport http american-peptide \\
               <span className="text-ink/80">AmericanPeptide.com</span> with a
               link back to the source.
             </p>
-            <p className="text-xs leading-relaxed text-ink/55">
+            <p className="text-xs leading-relaxed text-ink-subtle">
               Reference data is for research and educational use only. It is not
               medical advice, a dosing protocol, or an offer for sale, and
               should be independently validated before any experimental use.

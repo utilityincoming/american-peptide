@@ -9,6 +9,7 @@ import {
   ShieldAlert,
   Snowflake,
 } from 'lucide-react'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     'The chemistry of peptide stability — how peptides degrade, what decides whether they combine, and why blending un-characterized peptides multiplies risk.',
   alternates: { canonical: `${SITE}/learn/compatibility` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Peptide Compatibility & Stability',
     description:
       'How peptides degrade, what decides whether they can be combined, and how to handle and store them — the research-use chemistry.',
@@ -91,7 +93,7 @@ export default function CompatibilityGuidePage() {
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/learn" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/learn" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Learn
         </Link>
         <span className="text-ink/20">/</span>
@@ -116,7 +118,7 @@ export default function CompatibilityGuidePage() {
               &amp; stability
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Whether two peptides can be combined — and how long any peptide
             stays intact — is chemistry, not folklore. Here&apos;s what actually
             degrades peptides, what decides compatibility, and why careless
@@ -251,7 +253,7 @@ export default function CompatibilityGuidePage() {
               Beta
             </span>
           </h2>
-          <p className="mb-5 text-xs text-ink/55">
+          <p className="mb-5 text-xs text-ink-subtle">
             Experimental, research-use tools. Considerations only — not
             administration or dosing guidance.
           </p>
@@ -264,7 +266,7 @@ export default function CompatibilityGuidePage() {
                 <FlaskConical className="h-5 w-5 text-accent" strokeWidth={1.75} />
                 <div>
                   <h3 className="text-sm font-semibold">Blend calculator</h3>
-                  <p className="mt-0.5 text-[12.5px] text-ink/55">
+                  <p className="mt-0.5 text-[12.5px] text-ink-subtle">
                     Dilution math, plus charge, pI, GRAVY, cysteine, and
                     labeled syringe-incompatibility flags.
                   </p>

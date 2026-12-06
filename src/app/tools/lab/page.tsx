@@ -28,9 +28,9 @@ export default function LabToolsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 hover:text-ink">Home</Link>
+        <Link href="/" className="text-sm text-ink-subtle hover:text-ink">Home</Link>
         <span className="text-ink/20">/</span>
-        <span className="text-sm font-medium">Lab tools</span>
+        <h1 className="text-sm font-medium">Lab tools</h1>
       </header>
       <Suspense fallback={<p className="px-8 py-16 text-sm text-ink/50">Loading lab tools…</p>}>
         <LabTools />

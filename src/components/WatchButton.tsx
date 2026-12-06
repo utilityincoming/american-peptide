@@ -32,7 +32,7 @@ export default function WatchButton({ slug }: { slug: string }) {
         {watched ? 'In Saved Workspace' : 'Add to Saved Workspace'}
       </button>
       {watched && ready && (
-        <Link href="/workspace" className="text-xs text-ink/55 underline-offset-2 hover:text-accent hover:underline">
+        <Link href="/workspace" className="text-xs text-ink-subtle underline-offset-2 hover:text-accent hover:underline">
           View Saved Workspace →
         </Link>
       )}

@@ -14,7 +14,7 @@ export default function RelatedCatalog({
   if (peptides.length === 0) return null
   return (
     <section className="mx-auto max-w-4xl px-6 pb-16">
-      <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">{heading}</h2>
+      <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">{heading}</h2>
       <ul className="flex flex-wrap gap-2 text-sm">
         {peptides.map((peptide) => (
           <li key={peptide.slug}>

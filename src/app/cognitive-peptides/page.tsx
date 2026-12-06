@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AlertCircle, ArrowRight, ChevronRight } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     'anxiolytic peptide',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Cognitive & Nootropic Peptides Research Guide',
     description: 'Semax, Selank, DSIP — mechanisms (BDNF/NGF, GABAergic, circadian), evidence quality, and BBB context.',
     url: `${SITE}/cognitive-peptides`,
@@ -130,7 +132,7 @@ export default function CognitivePeptidesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 hover:text-ink transition-colors">Home</Link>
+        <Link href="/" className="text-sm text-ink-subtle hover:text-ink transition-colors">Home</Link>
         <span className="text-ink/20">/</span>
         <span className="text-sm font-medium truncate">Cognitive &amp; Nootropic Peptides</span>
       </header>
@@ -149,7 +151,7 @@ export default function CognitivePeptidesPage() {
               Peptide Research
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Peptides studied for effects on cognition, neuroprotection, anxiety, and sleep —
             through BDNF/NGF induction, GABAergic modulation, and circadian pathways.
             Most evidence is preclinical; Semax and Selank have clinical use in Russia.
@@ -163,7 +165,7 @@ export default function CognitivePeptidesPage() {
           <div className="space-y-16">
 
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">The BBB constraint</h2>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">The BBB constraint</h2>
               <div className="rounded-xl border border-[#818CF8]/20 bg-[#818CF8]/[0.04] p-5 text-sm leading-relaxed text-ink/60">
                 <p className="mb-3">
                   The blood–brain barrier (BBB) restricts most peptides from reaching CNS targets.
@@ -181,7 +183,7 @@ export default function CognitivePeptidesPage() {
             </section>
 
             <section>
-              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink/55">Compound profiles</h2>
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Compound profiles</h2>
               <div className="space-y-5">
                 {COMPOUNDS.map((c) => (
                   <Link key={c.slug} href={`/catalog/${c.slug}`}
@@ -190,24 +192,24 @@ export default function CognitivePeptidesPage() {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <p className="text-sm font-semibold group-hover:text-accent transition-colors" style={{ color: c.color }}>{c.name}</p>
-                        <p className="text-xs text-ink/55">{c.origin}</p>
+                        <p className="text-xs text-ink-subtle">{c.origin}</p>
                       </div>
-                      <span className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] text-ink/55">{c.evidence}</span>
+                      <span className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] text-ink-subtle">{c.evidence}</span>
                     </div>
-                    <p className="text-xs text-ink/55">Mechanism: <span className="text-ink/55">{c.mechanism}</span></p>
+                    <p className="text-xs text-ink-subtle">Mechanism: <span className="text-ink-subtle">{c.mechanism}</span></p>
                     <div className="flex flex-wrap gap-2">
                       {c.areas.map((a) => (
-                        <span key={a} className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] text-ink/55">{a}</span>
+                        <span key={a} className="rounded-full bg-fill-strong px-2 py-0.5 text-[10px] text-ink-subtle">{a}</span>
                       ))}
                     </div>
-                    <p className="text-xs leading-relaxed text-ink/55">{c.note}</p>
+                    <p className="text-xs leading-relaxed text-ink-subtle">{c.note}</p>
                   </Link>
                 ))}
               </div>
             </section>
 
             <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Related research areas</h2>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Related research areas</h2>
               <div className="grid gap-3 sm:grid-cols-3">
                 {[
                   { href: '/research-areas/cognition-neuroprotection', label: 'Cognition & Neuroprotection', color: '#7EE0B5' },
@@ -217,7 +219,7 @@ export default function CognitivePeptidesPage() {
                   <Link key={ra.href} href={ra.href}
                     className="group rounded-xl border border-hairline bg-fill p-4 transition-colors hover:border-hairline-strong">
                     <p className="text-sm font-medium group-hover:text-accent transition-colors" style={{ color: ra.color }}>{ra.label}</p>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-ink/55 group-hover:text-ink/50">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-ink-subtle group-hover:text-ink/50">
                       Research area guide <ArrowRight className="h-3 w-3" />
                     </p>
                   </Link>
@@ -226,12 +228,12 @@ export default function CognitivePeptidesPage() {
             </section>
 
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">Frequently asked questions</h2>
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Frequently asked questions</h2>
               <div className="space-y-5">
                 {FAQS.map((f) => (
                   <div key={f.q} className="rounded-xl border border-hairline bg-fill p-5">
                     <p className="mb-2 text-sm font-semibold text-ink/90">{f.q}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{f.a}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -239,7 +241,7 @@ export default function CognitivePeptidesPage() {
 
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-              <p className="text-xs leading-relaxed text-ink/55">
+              <p className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong> None of these compounds are FDA-approved.
                 Clinical data for Semax and Selank exists but originates from Russian clinical practice and has not been
                 replicated in large Western trials. Nothing here constitutes medical advice.
@@ -249,13 +251,13 @@ export default function CognitivePeptidesPage() {
 
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Catalog entries</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Catalog entries</p>
               {COMPOUNDS.map((c) => (
                 <Link key={c.slug} href={`/catalog/${c.slug}`}
                   className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-fill-strong">
                   <div>
                     <p className="text-sm font-medium group-hover:text-accent transition-colors" style={{ color: c.color }}>{c.name}</p>
-                    <p className="text-xs text-ink/55 truncate max-w-[140px]">{c.mechanism.split(';')[0]}</p>
+                    <p className="text-xs text-ink-subtle truncate max-w-[140px]">{c.mechanism.split(';')[0]}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-accent" />
                 </Link>
@@ -263,7 +265,7 @@ export default function CognitivePeptidesPage() {
             </div>
 
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Related</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Related</p>
               {[
                 { href: '/catalog/category/cognitive', label: 'Cognitive category', sub: 'All cognitive peptides' },
                 { href: '/glossary/bdnf', label: 'BDNF definition', sub: 'Glossary entry' },
@@ -275,7 +277,7 @@ export default function CognitivePeptidesPage() {
                   className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-fill-strong">
                   <div>
                     <p className="text-sm font-medium text-ink/70 group-hover:text-ink">{l.label}</p>
-                    <p className="text-xs text-ink/55">{l.sub}</p>
+                    <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
                 </Link>

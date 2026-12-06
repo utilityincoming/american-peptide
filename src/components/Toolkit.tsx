@@ -124,7 +124,7 @@ export default function Toolkit({
             </div>
             <div className="flex items-center gap-1.5">
               <CardHeading className="text-sm font-semibold text-ink/90">{t.name}</CardHeading>
-              <ArrowUpRight className="h-3.5 w-3.5 text-ink/55 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-ink-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
             </div>
             <p className="mt-1 text-[13px] leading-relaxed text-ink/50">{t.desc}</p>
           </Link>

@@ -9,6 +9,7 @@ import {
   shipsToLabel,
   VENDOR_TIERS,
 } from '@/lib/vendors'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 const PATH = '/vendors'
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     'american peptide company reviews',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Peptide Vendor Reviews — Scored on the Standard',
     description:
       'Independent, evidence-based reviews of research-peptide vendors — scored on published COAs and testing, never on commission.',
@@ -71,7 +73,7 @@ export default function VendorsIndexPage() {
 
       {/* Breadcrumb */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
@@ -99,12 +101,12 @@ export default function VendorsIndexPage() {
               reviews
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             An independent review of each research-peptide vendor we list — scored
             on the same 100-point Standard as the rest of the site, from the lab
             evidence and policies they actually publish. Never ranked by commission.
           </p>
-          <p className="mt-3 text-xs text-ink/55">
+          <p className="mt-3 text-xs text-ink-subtle">
             Research reference only. AmericanPeptide does not sell peptides.
           </p>
         </div>
@@ -132,7 +134,7 @@ export default function VendorsIndexPage() {
           </div>
         ) : (
           <>
-            <p className="mb-6 text-sm leading-relaxed text-ink/55">
+            <p className="mb-6 text-sm leading-relaxed text-ink-subtle">
               Ranked by transparency score, strongest first. Each review breaks down
               exactly how the score is earned — and what to watch for. Reviews score
               vendors on evidence, not marketing; a supplier can never buy a better
@@ -155,7 +157,7 @@ export default function VendorsIndexPage() {
                       style={{ backgroundColor: 'rgba(126,224,181,0.10)' }}
                     >
                       <span className="text-2xl font-bold text-accent">{score}</span>
-                      <span className="text-[8px] uppercase tracking-wide text-ink/55">/100</span>
+                      <span className="text-[8px] uppercase tracking-wide text-ink-subtle">/100</span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -171,10 +173,10 @@ export default function VendorsIndexPage() {
                           </span>
                         )}
                       </div>
-                      <p className="mb-2 line-clamp-2 text-[13px] leading-relaxed text-ink/55">
+                      <p className="mb-2 line-clamp-2 text-[13px] leading-relaxed text-ink-subtle">
                         {v.blurb}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 text-[10px] text-ink/55">
+                      <div className="flex flex-wrap items-center gap-2 text-[10px] text-ink-subtle">
                         <span className="inline-flex items-center gap-1">
                           <Truck className="h-2.5 w-2.5" /> {shipsToLabel(v)}
                         </span>

@@ -56,7 +56,7 @@ export default function EvidenceFloor({
   return (
     <span className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
       <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-hairline bg-fill px-3 py-1">
-        <span className="text-[11px] uppercase tracking-wide text-ink/55">Evidence floor</span>
+        <span className="text-[11px] uppercase tracking-wide text-ink-subtle">Evidence floor</span>
         <span className={`text-xs font-semibold ${hue.text}`}>{TIERS[floor.floor].label}</span>
 
         {showDistribution && present.length > 0 && (
@@ -67,11 +67,11 @@ export default function EvidenceFloor({
                 title={`${primaryDistribution[t]} ${TIERS[t].label} claim${
                   primaryDistribution[t] === 1 ? '' : 's'
                 }`}
-                className="inline-flex items-center gap-1 text-[10px] tabular-nums text-ink/55"
+                className="inline-flex items-center gap-1 text-[10px] tabular-nums text-ink-subtle"
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${HUE_CLASSES[TIER_HUE[t]].dot}`} />
                 {TIERS[t].short}
-                <span className="text-ink/55">{primaryDistribution[t]}</span>
+                <span className="text-ink-subtle">{primaryDistribution[t]}</span>
               </span>
             ))}
           </span>
@@ -83,7 +83,7 @@ export default function EvidenceFloor({
           title={`${excludedCommunityCount} optional Community reference preset${
             excludedCommunityCount === 1 ? '' : 's'
           } (vial strength, reconstitution volume, reference amount — calculation conventions, separate from the primary evidence floor)`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[10px] tabular-nums text-ink/55"
+          className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[10px] tabular-nums text-ink-subtle"
         >
           <span className={`h-1.5 w-1.5 rounded-full ${HUE_CLASSES[TIER_HUE.community].dot}`} />
           <span className="uppercase tracking-wide text-ink/50">Preset notes</span>

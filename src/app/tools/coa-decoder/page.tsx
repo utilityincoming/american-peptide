@@ -70,8 +70,8 @@ Test Methods: RP-HPLC, ESI-MS, Karl Fischer titration`
 const STATUS_STYLES: Record<FieldStatus, { icon: typeof CheckCircle2; color: string }> = {
   good: { icon: CheckCircle2, color: 'text-accent' },
   warn: { icon: AlertTriangle, color: 'text-amber-400' },
-  missing: { icon: MinusCircle, color: 'text-ink/55' },
-  info: { icon: Info, color: 'text-ink/55' },
+  missing: { icon: MinusCircle, color: 'text-ink-subtle' },
+  info: { icon: Info, color: 'text-ink-subtle' },
 }
 
 function gradeColor(grade: string): string {
@@ -290,7 +290,7 @@ export default function CoaDecoderPage() {
     <div className="min-h-screen bg-surface text-ink">
       {/* Breadcrumb */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/tools/reconstitution-calculator" className="text-sm text-ink/55 hover:text-ink/70">
+        <Link href="/tools/reconstitution-calculator" className="text-sm text-ink-subtle hover:text-ink/70">
           Tools
         </Link>
         <span className="text-ink/20">/</span>
@@ -309,13 +309,13 @@ export default function CoaDecoderPage() {
               grade a COA
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle">
             A Certificate of Analysis is what should let you trust a powder you
             cannot see into. Paste one below — every field gets explained in
             plain English, scored against a transparency checklist, and, when we
             recognize the peptide, cross-checked against verified chemistry.
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink/55">
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
             <Lock className="h-3.5 w-3.5 text-accent/70" />
             Analyzed on demand and never stored or logged.
           </p>
@@ -409,7 +409,7 @@ export default function CoaDecoderPage() {
                     setQuickDrawerOpen(false)
                     setQuickEntry(EMPTY_QUICK_ENTRY)
                   }}
-                  className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink/55 transition-colors hover:text-ink/70"
+                  className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink-subtle transition-colors hover:text-ink/70"
                 >
                   Clear
                 </button>
@@ -430,7 +430,7 @@ export default function CoaDecoderPage() {
                           : 'Manual COA Quick-Entry Drawer'}
                       </h2>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-ink/55">
+                    <p className="mt-1 text-xs leading-relaxed text-ink-subtle">
                       {scannedPdfBuffer
                         ? 'This PDF has fewer than 40 selectable characters (likely a scanned image). Page 1 is rendered locally below — never uploaded or logged. Enter the key figures from the certificate to grade and cross-check it deterministically.'
                         : 'Transcribe the key figures from a scanned or image-only certificate to grade it against the transparency checklist and salt-aware MS reference.'}
@@ -613,7 +613,7 @@ export default function CoaDecoderPage() {
                 How this grade is calculated
                 <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
               </summary>
-              <div className="border-t border-hairline px-4 py-3 text-xs leading-relaxed text-ink/55">
+              <div className="border-t border-hairline px-4 py-3 text-xs leading-relaxed text-ink-subtle">
                 <p className="mb-2.5">
                   Each transparency item present on the COA earns its weight; the score is the sum over the
                   maximum. Grades: A ≥85% · B ≥70% · C ≥55% · D ≥40% · F below.
@@ -622,7 +622,7 @@ export default function CoaDecoderPage() {
                   {RUBRIC.map((r) => (
                     <li key={r.label} className="flex items-center justify-between gap-2 font-scientific text-[11px]">
                       <span>{r.label}</span>
-                      <span className="text-ink/55">×{r.weight}</span>
+                      <span className="text-ink-subtle">×{r.weight}</span>
                     </li>
                   ))}
                 </ul>
@@ -659,7 +659,7 @@ export default function CoaDecoderPage() {
                         style={{ width: `${report.score.percent}%` }}
                       />
                     </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink/55">{report.score.summary}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-subtle">{report.score.summary}</p>
                   </div>
                 </div>
                 <div className="mt-4 border-t border-hairline pt-4">
@@ -700,7 +700,7 @@ export default function CoaDecoderPage() {
                           key={c.field}
                           className="flex flex-col gap-1 rounded-lg border border-hairline bg-fill px-3 py-2.5 sm:flex-row sm:items-baseline sm:gap-3"
                         >
-                          <span className="w-36 shrink-0 text-xs font-medium text-ink/55">{c.label}</span>
+                          <span className="w-36 shrink-0 text-xs font-medium text-ink-subtle">{c.label}</span>
                           <span className="flex-1 text-sm text-ink/70">
                             COA: <span className="font-scientific">{c.claimed}</span> · Reference:{' '}
                             <span className="font-scientific">{c.reference}</span>
@@ -711,7 +711,7 @@ export default function CoaDecoderPage() {
                                   ? 'text-accent'
                                   : c.verdict === 'mismatch'
                                     ? 'text-red-400'
-                                    : 'text-ink/55')
+                                    : 'text-ink-subtle')
                               }
                             >
                               {c.verdict}
@@ -721,13 +721,13 @@ export default function CoaDecoderPage() {
                                 {c.msMatch.speciesLabel}
                               </span>
                             )}
-                            <span className="mt-0.5 block text-xs text-ink/55">{c.note}</span>
+                            <span className="mt-0.5 block text-xs text-ink-subtle">{c.note}</span>
                           </span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-ink/55">
+                    <p className="text-sm text-ink-subtle">
                       No molecular weight / formula / sequence found on the COA to cross-check against the
                       reference.
                     </p>
@@ -744,7 +744,7 @@ export default function CoaDecoderPage() {
                       Tests that matter for this peptide
                     </h2>
                   </div>
-                  <p className="mb-4 text-xs leading-relaxed text-ink/55">
+                  <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
                     Mass spec confirms the target mass, but this molecule&apos;s
                     structure calls for checks a mass number can&apos;t cover. We
                     flag whether the COA appears to address each.
@@ -774,11 +774,11 @@ export default function CoaDecoderPage() {
                                   {c.mentioned ? 'addressed' : 'not mentioned'}
                                 </span>
                               </div>
-                              <p className="mt-1.5 text-xs leading-relaxed text-ink/55">
+                              <p className="mt-1.5 text-xs leading-relaxed text-ink-subtle">
                                 {c.whatToCheck}
                               </p>
                               {!c.mentioned && (
-                                <p className="mt-1 text-[11px] text-ink/55">
+                                <p className="mt-1 text-[11px] text-ink-subtle">
                                   Ask the supplier for {c.action}.
                                 </p>
                               )}
@@ -788,7 +788,7 @@ export default function CoaDecoderPage() {
                       )
                     })}
                   </div>
-                  <p className="mt-4 text-[11px] leading-relaxed text-ink/55">
+                  <p className="mt-4 text-[11px] leading-relaxed text-ink-subtle">
                     A keyword read of the pasted text, not lab verification — a
                     COA may cover a test under wording we don&apos;t recognize.
                     Use this to know what to look for and ask about.
@@ -834,7 +834,7 @@ export default function CoaDecoderPage() {
 
               {/* Checklist */}
               <div>
-                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   Transparency checklist
                 </h2>
                 <div className="space-y-3">
@@ -851,15 +851,15 @@ export default function CoaDecoderPage() {
                             <div className="flex items-baseline justify-between gap-3">
                               <span className="text-sm font-semibold text-ink/85">{f.label}</span>
                               {f.value && (
-                                <span className="shrink-0 font-scientific text-xs text-ink/55">{f.value}</span>
+                                <span className="shrink-0 font-scientific text-xs text-ink-subtle">{f.value}</span>
                               )}
                             </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-ink/55">{f.explanation}</p>
+                            <p className="mt-1.5 text-xs leading-relaxed text-ink-subtle">{f.explanation}</p>
                             {f.note && (
                               <p className={'mt-1.5 text-xs leading-relaxed ' + color}>{f.note}</p>
                             )}
                             {f.action && (
-                              <p className="mt-1 text-[11px] text-ink/55">
+                              <p className="mt-1 text-[11px] text-ink-subtle">
                                 Ask the supplier for {f.action}.
                               </p>
                             )}
@@ -871,7 +871,7 @@ export default function CoaDecoderPage() {
                 </div>
               </div>
 
-              <p className="text-xs leading-relaxed text-ink/55">
+              <p className="text-xs leading-relaxed text-ink-subtle">
                 This is a research and educational literacy tool, not lab verification, medical advice, or a
                 guarantee of product quality. It reads the text you paste; it cannot detect a falsified COA.
                 Always confirm critical material with independent third-party testing.

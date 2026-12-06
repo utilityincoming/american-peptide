@@ -166,7 +166,7 @@ export default function CompareDashboard({
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         <section aria-label="Peptide picker" className="rounded-2xl border border-hairline bg-fill p-4">
           <h2 className="text-sm font-medium">Select 2–4 peptides</h2>
-          <label className="mt-3 block text-xs text-ink/55" htmlFor="cmp-search">
+          <label className="mt-3 block text-xs text-ink-subtle" htmlFor="cmp-search">
             Search the catalog
           </label>
           <input
@@ -176,7 +176,7 @@ export default function CompareDashboard({
             placeholder="Name or alias"
             className="mt-1 w-full rounded-lg border border-hairline bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
           />
-          <label className="mt-3 block text-xs text-ink/55" htmlFor="cmp-cat">
+          <label className="mt-3 block text-xs text-ink-subtle" htmlFor="cmp-cat">
             Category
           </label>
           <select
@@ -192,7 +192,7 @@ export default function CompareDashboard({
               </option>
             ))}
           </select>
-          <label className="mt-3 block text-xs text-ink/55" htmlFor="cmp-area">
+          <label className="mt-3 block text-xs text-ink-subtle" htmlFor="cmp-area">
             Research area
           </label>
           <select
@@ -208,7 +208,7 @@ export default function CompareDashboard({
               </option>
             ))}
           </select>
-          {catalogState === 'loading' && <p className="mt-3 text-sm text-ink/55" role="status">Loading the catalog…</p>}
+          {catalogState === 'loading' && <p className="mt-3 text-sm text-ink-subtle" role="status">Loading the catalog…</p>}
           {catalogState === 'error' && <p className="mt-3 text-sm text-rose-300" role="alert">The catalog request failed.</p>}
           {catalogNote && <p className="mt-3 text-xs text-amber-200/90">{catalogNote}</p>}
           <ul className="mt-3 max-h-72 overflow-auto" role="listbox" aria-label="Catalog matches" aria-multiselectable="true">
@@ -236,7 +236,7 @@ export default function CompareDashboard({
 
         <div className="space-y-4">
           {rows.length < 2 ? (
-            <div className="rounded-2xl border border-dashed border-hairline px-6 py-16 text-center text-sm text-ink/55">
+            <div className="rounded-2xl border border-dashed border-hairline px-6 py-16 text-center text-sm text-ink-subtle">
               Pick at least two peptides. The link updates as you select, so you can share the comparison.
             </div>
           ) : (
@@ -358,7 +358,7 @@ function SequenceDiff({ a, b }: { a: CompareRow; b: CompareRow }) {
 function Row({ label, values }: { label: string; values: string[] }) {
   return (
     <tr className="border-t border-hairline">
-      <th scope="row" className="px-3 py-2 text-left font-normal text-ink/55">{label}</th>
+      <th scope="row" className="px-3 py-2 text-left font-normal text-ink-subtle">{label}</th>
       {values.map((v, i) => (
         <td key={i} className="px-3 py-2 align-top text-ink/85">{v}</td>
       ))}

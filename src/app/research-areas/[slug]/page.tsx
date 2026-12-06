@@ -15,6 +15,8 @@ import GlossaryText from '@/components/GlossaryText'
 import EvidenceContext from '@/components/EvidenceContext'
 import Toolkit from '@/components/Toolkit'
 import LastUpdated from '@/components/LastUpdated'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -33,10 +35,11 @@ export async function generateMetadata({
   const area = getResearchAreaBySlug(slug)
   if (!area) return { title: 'Not Found' }
   return {
-    title: area.metaTitle,
+    title: fitTitle(area.metaTitle),
     description: area.metaDescription,
     alternates: { canonical: `${SITE}/research-areas/${area.slug}` },
     openGraph: {
+      images: [SITE_SHARE_IMAGE],
       title: area.metaTitle,
       description: area.metaDescription,
       url: `${SITE}/research-areas/${area.slug}`,
@@ -101,7 +104,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/research-areas"
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Research areas
         </Link>
@@ -129,7 +132,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             {area.label}
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             {area.tagline}
           </p>
           <nav aria-label="Catalog for this area" className="mt-5 flex flex-wrap gap-2 text-xs">
@@ -156,7 +159,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
               </Link>
             ))}
           </nav>
-          <LastUpdated date={area.updated} className="mt-4 text-[11px] text-ink/55" />
+          <LastUpdated date={area.updated} className="mt-4 text-[11px] text-ink-subtle" />
         </div>
       </section>
 
@@ -166,7 +169,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
           <div className="space-y-12">
             {/* Overview */}
             <div>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Overview
               </h2>
               <div className="space-y-4">
@@ -180,7 +183,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
 
             {/* Peptides */}
             <div>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Peptides studied in {area.label.toLowerCase()}
               </h2>
               {peptides.length > 0 ? (
@@ -190,7 +193,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-ink/55">
+                <p className="text-sm text-ink-subtle">
                   No catalog entries mapped yet.
                 </p>
               )}
@@ -199,7 +202,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
             {/* FAQ */}
             {area.faqs.length > 0 && (
               <div>
-                <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   <HelpCircle className="h-3.5 w-3.5" />
                   Frequently asked questions
                 </h2>
@@ -211,11 +214,11 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                     >
                       <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-ink/85">
                         {f.q}
-                        <span className="text-ink/55 transition-transform group-open:rotate-45">
+                        <span className="text-ink-subtle transition-transform group-open:rotate-45">
                           +
                         </span>
                       </summary>
-                      <p className="mt-3 text-sm leading-relaxed text-ink/55">
+                      <p className="mt-3 text-sm leading-relaxed text-ink-subtle">
                         {f.a}
                       </p>
                     </details>
@@ -235,7 +238,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
           <aside className="space-y-6">
             {areaComparisons.length > 0 && (
               <div className="rounded-2xl border border-hairline bg-fill p-5">
-                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   Head-to-head comparisons
                 </h3>
                 <ul className="space-y-2 text-sm">
@@ -253,7 +256,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
             {/* Related categories */}
             {area.relatedCategories.length > 0 && (
               <div className="rounded-2xl border border-hairline bg-fill p-5">
-                <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   Related catalog categories
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -261,7 +264,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                     <Link
                       key={cat}
                       href={`/catalog/category/${cat}`}
-                      className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                      className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                     >
                       {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
                     </Link>
@@ -272,7 +275,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
 
             {/* Other research areas */}
             <div className="rounded-2xl border border-hairline bg-fill p-5">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Other research areas
               </h3>
               <div className="flex flex-wrap gap-1.5">
@@ -280,7 +283,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                   <Link
                     key={a.slug}
                     href={`/research-areas/${a.slug}`}
-                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                   >
                     {a.label}
                   </Link>
@@ -290,7 +293,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
 
             <Link
               href="/research-areas"
-              className="flex items-center gap-1.5 text-xs text-ink/55 transition-colors hover:text-ink"
+              className="flex items-center gap-1.5 text-xs text-ink-subtle transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               All research areas
