@@ -8,9 +8,9 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -154,11 +154,9 @@ export default function PeptideForgePage() {
   const [xp, setXp] = useState(0)
   const [completed, setCompleted] = useState<Set<string>>(new Set())
   const [flash, setFlash] = useState<Challenge | null>(null)
-  const hydrated = useRef(false)
-  const flashTimer = useRef<number | null>(null)
 
-  // Hydrate from localStorage once.
-  useEffect(() => {
+  // Hydrate from the URL and localStorage once.
+  const hydrated = useLoadOnHydrate(() => {
     try {
       const imported = parseToolState(window.location.search)
       if (imported.seq) {
@@ -174,44 +172,45 @@ export default function PeptideForgePage() {
       }
     } catch {
       /* ignore */
-    } finally {
-      hydrated.current = true
     }
-  }, [])
+  })
 
   // Persist progress (not the working sequence).
   useEffect(() => {
-    if (!hydrated.current) return
+    if (!hydrated) return
     try {
       const data: Persisted = { xp, completed: [...completed] }
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
     } catch {
       /* ignore */
     }
-  }, [xp, completed])
+  }, [hydrated, xp, completed])
 
   const stats = useMemo(() => sequenceStats(seq), [seq])
 
-  // Evaluate challenges whenever the sequence changes.
-  useEffect(() => {
-    if (!hydrated.current) return
-    const newlyDone: Challenge[] = []
-    for (const ch of CHALLENGES) {
-      if (!completed.has(ch.id) && ch.test(stats)) newlyDone.push(ch)
+  // Evaluate challenges whenever the sequence changes (during render, so the
+  // award and the sequence paint together).
+  const [evaluated, setEvaluated] = useState(stats)
+  if (hydrated && evaluated !== stats) {
+    setEvaluated(stats)
+    const newlyDone = CHALLENGES.filter((ch) => !completed.has(ch.id) && ch.test(stats))
+    if (newlyDone.length > 0) {
+      setCompleted((prev) => {
+        const next = new Set(prev)
+        newlyDone.forEach((c) => next.add(c.id))
+        return next
+      })
+      setXp((prev) => prev + newlyDone.reduce((acc, c) => acc + c.xp, 0))
+      setFlash(newlyDone[newlyDone.length - 1])
     }
-    if (newlyDone.length === 0) return
+  }
 
-    setCompleted((prev) => {
-      const next = new Set(prev)
-      newlyDone.forEach((c) => next.add(c.id))
-      return next
-    })
-    setXp((prev) => prev + newlyDone.reduce((acc, c) => acc + c.xp, 0))
-    setFlash(newlyDone[newlyDone.length - 1])
-    if (flashTimer.current) window.clearTimeout(flashTimer.current)
-    flashTimer.current = window.setTimeout(() => setFlash(null), 3200)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stats])
+  // Hide the completion flash after a moment; a newer flash restarts the timer.
+  useEffect(() => {
+    if (!flash) return
+    const t = window.setTimeout(() => setFlash(null), 3200)
+    return () => window.clearTimeout(t)
+  }, [flash])
 
   const add = useCallback((code: string) => {
     if (!AA_BY_CODE[code]) return

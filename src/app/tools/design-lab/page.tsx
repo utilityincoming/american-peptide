@@ -3,6 +3,7 @@
 import { DESIGN_LAB, PEPTIDE_FORGE } from '@/lib/page-meta'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -147,7 +148,7 @@ export default function DesignLabPage() {
   const viewerRef = useRef<HTMLDivElement | null>(null)
 
   // Load saved designs + any shared-link state.
-  useEffect(() => {
+  useLoadOnHydrate(() => {
     try {
       const raw = localStorage.getItem(SAVE_KEY)
       if (raw) {
@@ -164,7 +165,7 @@ export default function DesignLabPage() {
     if (phQ && Number.isFinite(parseFloat(phQ))) {
       setPh(Math.min(14, Math.max(0, parseFloat(phQ))))
     }
-  }, [])
+  })
 
   const codes = useMemo(() => seq.split(''), [seq])
   const stats = useMemo(() => sequenceStats(codes), [codes])
@@ -263,10 +264,15 @@ export default function DesignLabPage() {
     }
   }
 
-  // Reset any rendered structure when the sequence changes.
-  useEffect(() => {
+  // Reset any rendered structure when the sequence changes: state during
+  // render, the 3D viewer's DOM in an effect.
+  const [structureFor, setStructureFor] = useState(seq)
+  if (structureFor !== seq) {
+    setStructureFor(seq)
     setHasStructure(false)
     setFoldError(null)
+  }
+  useEffect(() => {
     if (viewerRef.current) viewerRef.current.innerHTML = ''
   }, [seq])
 

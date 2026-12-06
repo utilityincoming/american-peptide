@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import { ArrowRight, Mail } from 'lucide-react'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
@@ -28,7 +29,8 @@ export default function ContactForm() {
   const emailId = useId()
   const msgId = useId()
 
-  useEffect(() => {
+  // Prefill from ?topic= and a ?compound=&section= correction link.
+  useLoadOnHydrate(() => {
     const sp = new URLSearchParams(window.location.search)
     const t = sp.get('topic')
     if (
@@ -52,7 +54,7 @@ export default function ContactForm() {
           `Compound: ${compound}\nSection: ${cleanSection}\n\nCorrection or citation note:\n`,
       )
     }
-  }, [])
+  })
 
   const mailtoHref = useMemo(() => {
     const to = INBOX
