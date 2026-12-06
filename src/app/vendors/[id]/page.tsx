@@ -30,6 +30,8 @@ import {
   type Vendor,
 } from '@/lib/vendors'
 import { getPeptideBySlug } from '@/lib/peptides'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -53,7 +55,7 @@ export async function generateMetadata({
   const score = trustScore(v)
   const path = `/vendors/${v.id}`
   return {
-    title: `${v.name} Review — Trust Score ${score}/100`,
+    title: fitTitle(`${v.name} Review — Trust Score ${score}/100`),
     description: `An independent review of ${v.name}, scored ${score}/100 on our transparency Standard — third-party COAs, per-batch testing, purity, and shipping and refund policies. Ranked on published evidence, never on commission.`,
     alternates: { canonical: `${SITE}${path}` },
     keywords: [
@@ -66,6 +68,7 @@ export async function generateMetadata({
       'research peptide supplier',
     ],
     openGraph: {
+      images: [SITE_SHARE_IMAGE],
       title: `${v.name} Review — Scored ${score}/100 on the Standard`,
       description: `Independent, evidence-based review of ${v.name}: COAs, testing, purity, and policies — never ranked by commission.`,
       url: `${SITE}${path}`,
@@ -157,11 +160,11 @@ export default async function VendorReviewPage({
 
       {/* Breadcrumb */}
       <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
-        <Link href="/vendors" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/vendors" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Vendor reviews
         </Link>
         <span className="text-ink/20">/</span>
@@ -194,10 +197,10 @@ export default async function VendorReviewPage({
             <h1 className="mb-3 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
               {v.name} review
             </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-ink/55 md:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-ink-subtle md:text-base">
               {v.blurb}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-ink/55">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-ink-subtle">
               <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
                 <Truck className="h-3 w-3" /> {shipsToLabel(v)}
               </span>
@@ -213,9 +216,9 @@ export default async function VendorReviewPage({
           <div className="flex shrink-0 flex-col items-center rounded-2xl border border-hairline bg-fill px-8 py-6">
             <div className="flex items-baseline gap-0.5">
               <span className="text-5xl font-bold text-accent">{score}</span>
-              <span className="text-lg font-medium text-ink/55">/100</span>
+              <span className="text-lg font-medium text-ink-subtle">/100</span>
             </div>
-            <p className="mt-1 text-[11px] uppercase tracking-wider text-ink/55">The Standard</p>
+            <p className="mt-1 text-[11px] uppercase tracking-wider text-ink-subtle">The Standard</p>
             <span className="mt-3 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1 text-[11px] font-medium text-accent">
               {tierMeta.label}
             </span>
@@ -231,7 +234,7 @@ export default async function VendorReviewPage({
           </h2>
           <p className="text-sm leading-relaxed text-ink/70">{verdictLead}</p>
           {v.notes && (
-            <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-ink/55">
+            <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-ink-subtle">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400/70" strokeWidth={2} />
               <span>{v.notes}</span>
             </p>
@@ -248,7 +251,7 @@ export default async function VendorReviewPage({
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-ink/65">{v.spotlightNote}</p>
-            <p className="mt-3 text-[11px] leading-relaxed text-ink/55">
+            <p className="mt-3 text-[11px] leading-relaxed text-ink-subtle">
               This is a paid placement. It buys position, not a better score — the{' '}
               {score}/100 above is earned from published evidence exactly like every
               other vendor&rsquo;s, and it never moves the ranking on{' '}
@@ -262,10 +265,10 @@ export default async function VendorReviewPage({
 
         {/* Scorecard */}
         <section>
-          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink/55">
+          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
             How the {score}/100 breaks down
           </h2>
-          <p className="mb-5 text-sm leading-relaxed text-ink/55">
+          <p className="mb-5 text-sm leading-relaxed text-ink-subtle">
             Every point is earned from a transparency signal {v.name} publishes —
             weighted by what actually protects a researcher. A vendor cannot buy a
             better score;{' '}
@@ -312,16 +315,16 @@ export default async function VendorReviewPage({
                     {s.earned ? (
                       <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} />
                     ) : (
-                      <Minus className="h-3.5 w-3.5 text-ink/55" strokeWidth={2.5} />
+                      <Minus className="h-3.5 w-3.5 text-ink-subtle" strokeWidth={2.5} />
                     )}
                     {s.label}
                     {!s.earned && (
-                      <span className="text-[10px] font-normal uppercase tracking-wide text-ink/55">
+                      <span className="text-[10px] font-normal uppercase tracking-wide text-ink-subtle">
                         · not published
                       </span>
                     )}
                   </p>
-                  <p className="text-xs leading-relaxed text-ink/55">{s.body}</p>
+                  <p className="text-xs leading-relaxed text-ink-subtle">{s.body}</p>
                   {v.id === 'amino-club' && (s.key === 'reshipPolicy' || s.key === 'refundPolicy') && (
                     <p className="mt-1 text-xs">
                       {s.key === 'reshipPolicy'
@@ -354,7 +357,7 @@ export default async function VendorReviewPage({
         {/* CTA */}
         <section className="rounded-2xl border border-hairline bg-fill p-6 text-center">
           <p className="mb-1 text-sm font-semibold text-ink/85">Shop {v.name}</p>
-          <p className="mx-auto mb-4 max-w-md text-xs leading-relaxed text-ink/55">
+          <p className="mx-auto mb-4 max-w-md text-xs leading-relaxed text-ink-subtle">
             You leave AmericanPeptide for the vendor&rsquo;s own site. Always request
             and match the third-party COA for your specific lot before any use.
           </p>
@@ -374,12 +377,12 @@ export default async function VendorReviewPage({
 
         {/* What they carry */}
         <section>
-          <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+          <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
             <Package className="h-3.5 w-3.5 text-accent" />
             What {v.name} carries
           </h2>
           {v.peptides === 'all' || !carried ? (
-            <p className="text-sm leading-relaxed text-ink/55">
+            <p className="text-sm leading-relaxed text-ink-subtle">
               A broad research-peptide catalog — {v.name} stocks the mainstream
               research-peptide market rather than a short list.{' '}
               <Link href="/catalog" className="text-accent hover:underline">
@@ -393,7 +396,7 @@ export default async function VendorReviewPage({
             </p>
           ) : (
             <>
-              <p className="mb-3 text-sm leading-relaxed text-ink/55">
+              <p className="mb-3 text-sm leading-relaxed text-ink-subtle">
                 {carried.length} compounds from our catalog. Compounds with a{' '}
                 <span className="text-accent">·</span> have a multi-vendor sourcing
                 comparison.
@@ -417,7 +420,7 @@ export default async function VendorReviewPage({
         {/* Compare / other reviews */}
         {others.length > 0 && (
           <section>
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Compare with other vendors
             </h2>
             <div className="space-y-3">
@@ -455,7 +458,7 @@ export default async function VendorReviewPage({
         </section>
 
         {/* Disclaimer */}
-        <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink/55">
+        <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">
           <strong className="text-ink/60">Research reference only.</strong>{' '}
           AmericanPeptide.com is not a store, a manufacturer, or a medical provider.
           This review scores an independent third-party vendor on the transparency
@@ -488,13 +491,13 @@ function VendorRow({ v }: { v: Vendor }) {
         style={{ backgroundColor: `${A}12` }}
       >
         <span className="text-lg font-bold text-accent">{score}</span>
-        <span className="text-[8px] uppercase tracking-wide text-ink/55">/100</span>
+        <span className="text-[8px] uppercase tracking-wide text-ink-subtle">/100</span>
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-ink/85 transition-colors group-hover:text-ink">
           {v.name}
         </p>
-        <p className="truncate text-xs text-ink/55">{tierMeta.label}</p>
+        <p className="truncate text-xs text-ink-subtle">{tierMeta.label}</p>
       </div>
       <ArrowRight className="h-4 w-4 shrink-0 text-ink/25 transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
     </Link>

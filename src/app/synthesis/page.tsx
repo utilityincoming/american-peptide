@@ -29,6 +29,7 @@ import {
   type SyntheticFeature,
 } from '@/lib/peptides'
 import SynthesisWalk from '@/components/SynthesisWalk'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -55,6 +56,7 @@ export const metadata: Metadata = {
     'The real manufacturing pipeline behind a pure research peptide — solid-phase synthesis, HPLC purification, lyophilization, and QC — and what it costs.',
   alternates: { canonical: `${SITE}/synthesis` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'How Peptides Are Made — Synthesis, Cost & Cold Chain',
     description:
       'The real pipeline behind a pure research peptide — synthesis, purification, lyophilization, QC — what it costs, and how purity is kept across distribution.',
@@ -153,7 +155,7 @@ export default function SynthesisPage() {
               actually made
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Behind every vial is a chain of expensive, exacting operations — from
             an automated synthesizer to preparative HPLC, freeze-drying, and a
             certificate of analysis. Walk the real pipeline, see what it costs,
@@ -166,7 +168,7 @@ export default function SynthesisPage() {
       {/* ── Pipeline rail (visual) ── */}
       <section className="border-b border-hairline px-6 py-8 md:px-10">
         <div className="mx-auto max-w-5xl">
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
             The pipeline, end to end
           </p>
           <ol className="flex gap-2 overflow-x-auto pb-2">
@@ -298,7 +300,7 @@ export default function SynthesisPage() {
                       className={
                         difficulty === 'demanding'
                           ? 'inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent/[0.08] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent'
-                          : 'inline-flex items-center gap-1.5 rounded-md border border-hairline bg-fill px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink/55'
+                          : 'inline-flex items-center gap-1.5 rounded-md border border-hairline bg-fill px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle'
                       }
                     >
                       <FlaskConical className="h-3 w-3" />
@@ -306,7 +308,7 @@ export default function SynthesisPage() {
                     </span>
                     <Link
                       href={`/catalog?difficulty=${difficulty}`}
-                      className="text-[11px] tabular-nums text-ink/55 transition-colors hover:text-accent"
+                      className="text-[11px] tabular-nums text-ink-subtle transition-colors hover:text-accent"
                     >
                       {peptides.length} →
                     </Link>
@@ -337,7 +339,7 @@ export default function SynthesisPage() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-hairline bg-fill p-5">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
               Browse by what makes it hard to make
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -348,7 +350,7 @@ export default function SynthesisPage() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/60 transition-colors hover:border-accent/30 hover:text-accent"
                 >
                   {feature}
-                  <span className="tabular-nums text-ink/55">{count}</span>
+                  <span className="tabular-nums text-ink-subtle">{count}</span>
                 </Link>
               ))}
             </div>
@@ -402,7 +404,7 @@ export default function SynthesisPage() {
           >
             <div>
               <h3 className="text-sm font-semibold">Browse the catalog</h3>
-              <p className="mt-0.5 text-[12.5px] text-ink/55">
+              <p className="mt-0.5 text-[12.5px] text-ink-subtle">
                 Apply what you&apos;ve learned to specific research peptides.
               </p>
             </div>
@@ -414,7 +416,7 @@ export default function SynthesisPage() {
           >
             <div>
               <h3 className="text-sm font-semibold">Read the glossary</h3>
-              <p className="mt-0.5 text-[12.5px] text-ink/55">
+              <p className="mt-0.5 text-[12.5px] text-ink-subtle">
                 COA, HPLC, lyophilization, endotoxin — the terms in plain
                 English.
               </p>

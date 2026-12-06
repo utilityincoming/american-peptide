@@ -88,7 +88,7 @@ export default function ContactForm() {
     >
       {/* Topic */}
       <fieldset className="mb-5">
-        <legend className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/55">
+        <legend className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
           What&apos;s this about?
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -99,7 +99,7 @@ export default function ContactForm() {
                 'inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors ' +
                 (topic === t.value
                   ? 'border-accent/40 bg-accent/15 text-accent'
-                  : 'border-hairline bg-fill text-ink/55 hover:border-hairline-strong hover:text-ink')
+                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink')
               }
             >
               <input
@@ -120,7 +120,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor={nameId}
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/55"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
           >
             Name
           </label>
@@ -130,18 +130,18 @@ export default function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Dr. Ada Lovelace"
-            className="w-full rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm text-ink placeholder:text-ink/55 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+            className="w-full rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
           />
         </div>
         <div>
           <label
             htmlFor={emailId}
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/55"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
           >
             Email
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/55" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
             <input
               id={emailId}
               type="email"
@@ -151,7 +151,7 @@ export default function ContactForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={topic === 'correction' ? 'Optional for corrections' : 'you@lab.org'}
-              className="w-full rounded-xl border border-hairline bg-fill py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink/55 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+              className="w-full rounded-xl border border-hairline bg-fill py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
             />
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function ContactForm() {
       <div className="mt-4">
         <label
           htmlFor={msgId}
-          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/55"
+          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
         >
           Message
         </label>
@@ -171,12 +171,12 @@ export default function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us what the Agent got wrong, the peptide we're missing, or what you'd like to build with the data…"
-          className="w-full resize-y rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink/55 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+          className="w-full resize-y rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
         />
       </div>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] leading-relaxed text-ink/55">
+        <p className="text-[11px] leading-relaxed text-ink-subtle">
           Opens in your mail app — nothing is stored on a server, and your note
           reaches the team directly.
         </p>

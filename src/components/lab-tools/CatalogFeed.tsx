@@ -124,9 +124,9 @@ export default function CatalogFeed() {
         </div>
       )}
       {remaining != null && <p className="text-xs text-ink/50">Rate-limit or quota remaining on the last response: {remaining}. A low number means the next calls may be refused until the window resets.</p>}
-      {state === 'loading' && <p role="status" className="text-sm text-ink/55">Querying the catalog…</p>}
+      {state === 'loading' && <p role="status" className="text-sm text-ink-subtle">Querying the catalog…</p>}
       {state === 'error' && <p role="alert" className="text-sm text-rose-300">{error}</p>}
-      {state === 'ready' && rows.length === 0 && <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink/55">No catalog rows for this filter.</p>}
+      {state === 'ready' && rows.length === 0 && <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-subtle">No catalog rows for this filter.</p>}
       {rows.length > 0 && (
         <>
           <div className="flex gap-2">

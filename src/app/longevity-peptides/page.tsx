@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AlertCircle, ChevronRight } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     'aging biology peptides',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Longevity & Mitochondrial Peptides Research Guide',
     description: 'MOTS-c, SS-31, Epitalon, NAD+, 5-amino-1MQ — mechanisms, evidence quality, and the three axes of longevity peptide research.',
     url: `${SITE}/longevity-peptides`,
@@ -166,7 +168,7 @@ export default function LongevityPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 hover:text-ink transition-colors">Home</Link>
+        <Link href="/" className="text-sm text-ink-subtle hover:text-ink transition-colors">Home</Link>
         <span className="text-ink/20">/</span>
         <span className="text-sm font-medium truncate">Longevity Peptides</span>
       </header>
@@ -185,7 +187,7 @@ export default function LongevityPage() {
               Peptide Research
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Compounds studied across three distinct axes of aging biology —
             mitochondrial signaling (MOTS-c, SS-31), NAD⁺ economy (NAD⁺, 5-amino-1MQ),
             and pineal biology (Epitalon). Unrelated mechanisms grouped by shared research context.
@@ -199,8 +201,8 @@ export default function LongevityPage() {
           <div className="space-y-16">
 
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">Three mechanistic axes</h2>
-              <p className="mb-6 text-xs text-ink/55">These compounds share a research context but have unrelated receptor targets</p>
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Three mechanistic axes</h2>
+              <p className="mb-6 text-xs text-ink-subtle">These compounds share a research context but have unrelated receptor targets</p>
               <div className="grid gap-4 sm:grid-cols-3">
                 {AXES.map((a) => (
                   <div key={a.label} className="rounded-xl border border-hairline bg-fill p-5"
@@ -209,7 +211,7 @@ export default function LongevityPage() {
                     <p className="mb-4 text-xs leading-relaxed text-ink/50">{a.desc}</p>
                     <ul className="space-y-1">
                       {a.peptides.map((p) => (
-                        <li key={p} className="flex gap-2 text-xs text-ink/55">
+                        <li key={p} className="flex gap-2 text-xs text-ink-subtle">
                           <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full" style={{ backgroundColor: a.color + '80' }} />{p}
                         </li>
                       ))}
@@ -220,7 +222,7 @@ export default function LongevityPage() {
             </section>
 
             <section>
-              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink/55">Compound profiles</h2>
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Compound profiles</h2>
               <div className="space-y-4">
                 {COMPOUNDS.map((c) => (
                   <Link key={c.slug} href={`/catalog/${c.slug}`}
@@ -228,26 +230,26 @@ export default function LongevityPage() {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <p className="text-sm font-semibold group-hover:text-accent transition-colors" style={{ color: c.color }}>{c.name}</p>
-                        <p className="text-xs text-ink/55">{c.axis}</p>
+                        <p className="text-xs text-ink-subtle">{c.axis}</p>
                       </div>
                       <div className="flex flex-wrap gap-2 text-[10px]">
-                        <span className="rounded-full bg-fill-strong px-2 py-0.5 text-ink/55">{c.evidence}</span>
+                        <span className="rounded-full bg-fill-strong px-2 py-0.5 text-ink-subtle">{c.evidence}</span>
                       </div>
                     </div>
-                    <p className="text-xs font-medium text-ink/55">Mechanism: <span className="text-ink/55 font-normal">{c.mechanism}</span></p>
-                    <p className="text-xs leading-relaxed text-ink/55">{c.note}</p>
+                    <p className="text-xs font-medium text-ink-subtle">Mechanism: <span className="text-ink-subtle font-normal">{c.mechanism}</span></p>
+                    <p className="text-xs leading-relaxed text-ink-subtle">{c.note}</p>
                   </Link>
                 ))}
               </div>
             </section>
 
             <section>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink/55">Frequently asked questions</h2>
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Frequently asked questions</h2>
               <div className="space-y-5">
                 {FAQS.map((f) => (
                   <div key={f.q} className="rounded-xl border border-hairline bg-fill p-5">
                     <p className="mb-2 text-sm font-semibold text-ink/90">{f.q}</p>
-                    <p className="text-sm leading-relaxed text-ink/55">{f.a}</p>
+                    <p className="text-sm leading-relaxed text-ink-subtle">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -255,7 +257,7 @@ export default function LongevityPage() {
 
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-              <p className="text-xs leading-relaxed text-ink/55">
+              <p className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong> None of these compounds are FDA-approved for anti-aging indications.
                 Evidence quality varies — SS-31 has clinical-trial data; Epitalon has concentrated preclinical data with limited independent replication.
                 Nothing here constitutes medical advice.
@@ -265,13 +267,13 @@ export default function LongevityPage() {
 
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Catalog entries</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Catalog entries</p>
               {COMPOUNDS.map((c) => (
                 <Link key={c.slug} href={`/catalog/${c.slug}`}
                   className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-fill-strong">
                   <div>
                     <p className="text-sm font-medium group-hover:text-accent transition-colors" style={{ color: c.color }}>{c.name}</p>
-                    <p className="text-xs text-ink/55">{c.axis}</p>
+                    <p className="text-xs text-ink-subtle">{c.axis}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-accent" />
                 </Link>
@@ -279,7 +281,7 @@ export default function LongevityPage() {
             </div>
 
             <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">Related</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Related</p>
               {[
                 { href: '/research-areas/longevity-aging', label: 'Longevity & Aging', sub: 'Research area guide' },
                 { href: '/research-areas/mitochondrial', label: 'Mitochondrial & Bioenergetics', sub: 'Research area guide' },
@@ -291,7 +293,7 @@ export default function LongevityPage() {
                   className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-fill-strong">
                   <div>
                     <p className="text-sm font-medium text-ink/70 group-hover:text-ink">{l.label}</p>
-                    <p className="text-xs text-ink/55">{l.sub}</p>
+                    <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
                 </Link>

@@ -177,7 +177,7 @@ export default function BatchCoa() {
       </div>
       <p className="text-xs text-ink/50">Policy boxes apply to every report in this batch. A COA does not prove a shipping policy, so those points stay off until you check them.</p>
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink/55">No reports yet.</p>
+        <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-subtle">No reports yet.</p>
       ) : (
         <>
           <p className="text-sm text-ink/70">

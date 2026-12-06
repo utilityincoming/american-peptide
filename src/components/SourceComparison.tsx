@@ -23,7 +23,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
   const reconciliation = reconcileCompoundSources(slug)
   if (!reconciliation.isReconciled) {
     return (
-      <p className="rounded-xl border border-hairline bg-fill p-5 text-sm text-ink/55">
+      <p className="rounded-xl border border-hairline bg-fill p-5 text-sm text-ink-subtle">
         No trust-ranked sources are on file for this compound yet.
       </p>
     )
@@ -37,11 +37,11 @@ export default function SourceComparison({ slug }: { slug: string }) {
             <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
               <TierBadge tier={claimTier} />
               <h3 className="text-sm font-semibold text-ink/85">{band.label}</h3>
-              <span className="text-xs text-ink/55">
+              <span className="text-xs text-ink-subtle">
                 {sources.length} source{sources.length === 1 ? '' : 's'}
               </span>
             </div>
-            <p className="mb-3 text-xs leading-relaxed text-ink/55">{band.blurb}</p>
+            <p className="mb-3 text-xs leading-relaxed text-ink-subtle">{band.blurb}</p>
 
             <div className="space-y-3">
               {sources.map(({ vendor: v, claim, trustScore: score, featured }) => {
@@ -70,24 +70,24 @@ export default function SourceComparison({ slug }: { slug: string }) {
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-xs leading-relaxed text-ink/55">{v.blurb}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-ink-subtle">{v.blurb}</p>
                       </div>
                       <div className="shrink-0 text-right">
                         <span
-                          className="block text-[11px] tabular-nums text-ink/55"
+                          className="block text-[11px] tabular-nums text-ink-subtle"
                           title="Transparency score — the within-tier sort key"
                         >
                           {score}/100
                         </span>
                         {ships && (
-                          <span className="mt-0.5 block text-[10px] text-ink/55">{ships}</span>
+                          <span className="mt-0.5 block text-[10px] text-ink-subtle">{ships}</span>
                         )}
                       </div>
                     </div>
 
                     {/* The purity claim, tiered by the vendor's transparency band */}
                     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-hairline pt-3">
-                      <span className="text-[11px] uppercase tracking-wide text-ink/55">
+                      <span className="text-[11px] uppercase tracking-wide text-ink-subtle">
                         Listed purity
                       </span>
                       <span className="text-sm font-medium text-ink/85">
@@ -100,7 +100,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                           // BY DESIGN — the date that matters is the one on your
                           // lot's certificate. Flagging that as "undated" would
                           // read as a deficiency when it's the stronger practice.
-                          <span className="inline-flex items-center gap-1 text-[11px] text-ink/55">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-ink-subtle">
                             <Info className="h-3 w-3 shrink-0" strokeWidth={2} />
                             Dated per lot — match the report number on your vial&rsquo;s COA
                           </span>
@@ -130,7 +130,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                     )}
 
                     {v.notes && (
-                      <p className="mt-2.5 flex items-start gap-1.5 text-[11px] leading-relaxed text-ink/55">
+                      <p className="mt-2.5 flex items-start gap-1.5 text-[11px] leading-relaxed text-ink-subtle">
                         <Info className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
                         <span>{v.notes}</span>
                       </p>
@@ -147,7 +147,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                       {affiliate && v.affiliate?.offer && (
-                        <span className="text-[11px] text-ink/55">
+                        <span className="text-[11px] text-ink-subtle">
                           {v.affiliate.offer}
                           {v.affiliate.code && (
                             <>
@@ -161,7 +161,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                         </span>
                       )}
                       {affiliate && (
-                        <span className="text-[10px] uppercase tracking-wide text-ink/55">
+                        <span className="text-[10px] uppercase tracking-wide text-ink-subtle">
                           Affiliate link
                         </span>
                       )}

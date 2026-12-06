@@ -111,7 +111,7 @@ export default function PkCalculators({ initialSlug }: { initialSlug?: string })
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               lab === id
                 ? 'border-accent/40 bg-accent/[0.10] text-accent'
-                : 'border-hairline-strong text-ink/55 hover:border-ink/20 hover:text-ink'
+                : 'border-hairline-strong text-ink-subtle hover:border-ink/20 hover:text-ink'
             }`}
           >
             <Icon className="h-3.5 w-3.5" /> {label}

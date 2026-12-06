@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { CATALOG_COUNT } from '@/lib/peptides'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     'AmericanPeptide.com is an AI-assisted research platform and open reference for peptide science. Learn who we are, the principles behind the Peptide Agent and open catalog, and how to reach us.',
   alternates: { canonical: `${SITE}/about` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'About AmericanPeptide.com — The Trust Layer for Peptide Research',
     description:
       'An AI-assisted research platform and open reference for peptide science. Research-grade, credit-free, and built in the open.',
@@ -112,7 +114,7 @@ export default function AboutPage() {
               legible and honest
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Peptide research is moving fast and the public record is messy —
             scattered across PubChem entries, trial registries, vendor PDFs, and
             forum lore. AmericanPeptide.com pulls that record into one place an
@@ -128,7 +130,7 @@ export default function AboutPage() {
           {/* ── Story / mission ── */}
           <div className="grid gap-8 md:grid-cols-[1.4fr_1fr]">
             <div className="space-y-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Why we exist
               </h2>
               <p className="text-sm leading-relaxed text-ink/65 md:text-[15px]">
@@ -158,7 +160,7 @@ export default function AboutPage() {
               <h3 className="mb-4 text-sm font-semibold text-ink">
                 What we&apos;re not
               </h3>
-              <ul className="space-y-3 text-sm leading-relaxed text-ink/55">
+              <ul className="space-y-3 text-sm leading-relaxed text-ink-subtle">
                 <li className="flex gap-2.5">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/70" />
                   Not a pharmacy, clinic, or source of medical advice.
@@ -177,7 +179,7 @@ export default function AboutPage() {
 
           {/* ── What we build (pillars) ── */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               What we build
             </h2>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -202,7 +204,7 @@ export default function AboutPage() {
 
           {/* ── Principles ── */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Our principles
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -223,10 +225,10 @@ export default function AboutPage() {
 
           {/* ── Community & feedback ── */}
           <div>
-            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Community &amp; feedback
             </h2>
-            <p className="mb-4 max-w-2xl text-sm leading-relaxed text-ink/55">
+            <p className="mb-4 max-w-2xl text-sm leading-relaxed text-ink-subtle">
               The Peptide Agent gets better when researchers tell us where it&apos;s
               right, where it&apos;s wrong, and what&apos;s missing. We run an open
               channel for exactly that — flag an answer, suggest a catalog
@@ -253,7 +255,7 @@ export default function AboutPage() {
                           Live
                         </span>
                       </div>
-                      <p className="text-xs text-ink/55">
+                      <p className="text-xs text-ink-subtle">
                         Peptide Agent feedback · invite-only
                       </p>
                     </div>
@@ -297,7 +299,7 @@ export default function AboutPage() {
                           Live
                         </span>
                       </div>
-                      <p className="text-xs text-ink/55">@USPeptide</p>
+                      <p className="text-xs text-ink-subtle">@USPeptide</p>
                     </div>
                   </div>
                   <p className="text-sm leading-relaxed text-ink/60">
@@ -321,7 +323,7 @@ export default function AboutPage() {
                   <Mail className="h-4 w-4 text-accent" />
                   <h2 className="text-sm font-semibold">Contact us</h2>
                 </div>
-                <p className="text-sm leading-relaxed text-ink/55">
+                <p className="text-sm leading-relaxed text-ink-subtle">
                   Corrections, data questions, partnership and supplier
                   inquiries, or press — reach the team directly. We read
                   everything and reply to research and correction notes first.

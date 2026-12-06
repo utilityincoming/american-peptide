@@ -140,11 +140,11 @@ export default function TrackerPage() {
       <section className="border-b border-hairline px-6 py-10 md:px-10">
         <div className="mx-auto max-w-4xl">
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">Research protocol tracker</h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle">
             A private bench logbook — record what a research protocol consisted of, plan its cadence, and track
             vials from sealed to empty with a live cost-per-dose.
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink/55">
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
             <Lock className="h-3.5 w-3.5 text-accent/70" />
             Private to this browser — stored locally, never uploaded. No account, no server.
           </p>
@@ -326,7 +326,7 @@ function LogTab({ entries, onChange }: { entries: LogEntry[]; onChange: () => vo
                   )}
                   <span className="text-sm text-ink/60">{e.doseMcg.toLocaleString()} mcg</span>
                   {e.feeling != null && (
-                    <span className="rounded-full border border-hairline-strong px-1.5 py-0.5 text-[10px] text-ink/55">
+                    <span className="rounded-full border border-hairline-strong px-1.5 py-0.5 text-[10px] text-ink-subtle">
                       felt {e.feeling}/5
                     </span>
                   )}
@@ -446,7 +446,7 @@ function ProtocolsTab({ protocols, onChange }: { protocols: Protocol[]; onChange
                       updateProtocol(p.id, { active: !p.active })
                       onChange()
                     }}
-                    className="rounded-lg border border-hairline-strong px-2 py-1 text-xs text-ink/55 hover:border-ink/20 hover:text-ink"
+                    className="rounded-lg border border-hairline-strong px-2 py-1 text-xs text-ink-subtle hover:border-ink/20 hover:text-ink"
                   >
                     {p.active ? 'Pause' : 'Resume'}
                   </button>

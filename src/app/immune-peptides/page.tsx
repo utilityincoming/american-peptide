@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Shield, Zap, Activity, AlertTriangle } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/immune-peptides`
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     'thymalin peptide',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Immune Peptides Research Hub — Thymosin α1, LL-37, Thymosin β4',
     description:
       'Innate and adaptive immune modulation: research context for thymosin α1, LL-37 cathelicidin, and thymosin β4.',
@@ -201,7 +203,7 @@ export default function ImmunePeptidesPage() {
 
         <div className="relative mx-auto max-w-5xl px-6 py-16 md:px-10 md:py-24">
           {/* Breadcrumb */}
-          <nav className="mb-8 flex items-center gap-2 text-xs text-ink/55">
+          <nav className="mb-8 flex items-center gap-2 text-xs text-ink-subtle">
             <Link href="/" className="hover:text-ink/70">Home</Link>
             <span>/</span>
             <span className="text-ink/60">Immune Peptides</span>
@@ -263,7 +265,7 @@ export default function ImmunePeptidesPage() {
                 <h3 className="font-semibold">Adaptive Immunity</h3>
               </div>
             </div>
-            <p className="mb-4 text-sm leading-relaxed text-ink/55">
+            <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
               The adaptive system learns and remembers. Peptides like thymosin α1 act on dendritic
               cells and T-cell progenitors, promoting differentiation from naïve to effector cells
               and upregulating MHC class I — the machinery that presents antigens to cytotoxic T
@@ -276,7 +278,7 @@ export default function ImmunePeptidesPage() {
                 'MHC class I upregulation',
                 'Antiviral and antifungal adjunct research',
               ].map((point) => (
-                <div key={point} className="flex items-start gap-2 text-xs text-ink/55">
+                <div key={point} className="flex items-start gap-2 text-xs text-ink-subtle">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#60A5FA]/60" />
                   {point}
                 </div>
@@ -300,7 +302,7 @@ export default function ImmunePeptidesPage() {
                 <h3 className="font-semibold">Innate Immunity</h3>
               </div>
             </div>
-            <p className="mb-4 text-sm leading-relaxed text-ink/55">
+            <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
               The innate system responds fast and non-specifically. Antimicrobial peptides like
               LL-37 disrupt pathogen membranes directly, modulate TLR signaling to calibrate the
               inflammatory response, and recruit immune cells to sites of infection or injury.
@@ -312,7 +314,7 @@ export default function ImmunePeptidesPage() {
                 'Neutrophil and monocyte chemotaxis',
                 'Anti-biofilm activity in vitro',
               ].map((point) => (
-                <div key={point} className="flex items-start gap-2 text-xs text-ink/55">
+                <div key={point} className="flex items-start gap-2 text-xs text-ink-subtle">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#A78BFA]/60" />
                   {point}
                 </div>
@@ -376,7 +378,7 @@ export default function ImmunePeptidesPage() {
                   { label: 'FDA status', value: c.fda },
                 ].map(({ label, value }) => (
                   <div key={label} className="rounded-lg border border-hairline bg-fill px-3 py-2.5">
-                    <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-wider text-ink/55">
+                    <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-wider text-ink-subtle">
                       {label}
                     </p>
                     <p className="text-xs font-medium text-ink/70">{value}</p>
@@ -396,7 +398,7 @@ export default function ImmunePeptidesPage() {
                   href={`https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(c.name)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink/55 transition-colors hover:text-ink/70"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink-subtle transition-colors hover:text-ink/70"
                 >
                   PubMed search ↗
                 </Link>
@@ -409,7 +411,7 @@ export default function ImmunePeptidesPage() {
       {/* ── Sourcing ── */}
       <section className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
         <h2 className="mb-2 text-lg font-semibold tracking-tight">Where to source</h2>
-        <p className="mb-5 text-sm text-ink/55">
+        <p className="mb-5 text-sm text-ink-subtle">
           Trust-ranked vendors for immune-cluster compounds — ordered by purity documentation, not commission.
         </p>
         <SourcingCard slugs={['thymosin-alpha-1', 'll-37', 'kpv']} accent="#60A5FA" />
@@ -471,13 +473,13 @@ export default function ImmunePeptidesPage() {
             </Link>
             <Link
               href="/catalog/thymosin-beta-4"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink/55 transition-colors hover:text-ink/70"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink-subtle transition-colors hover:text-ink/70"
             >
               Catalog entry
             </Link>
             <Link
               href="/bpc-157"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink/55 transition-colors hover:text-ink/70"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink-subtle transition-colors hover:text-ink/70"
             >
               Healing & Repair cluster ↗
             </Link>
@@ -504,7 +506,7 @@ export default function ImmunePeptidesPage() {
                   (h) => (
                     <th
                       key={h}
-                      className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-ink/55"
+                      className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-ink-subtle"
                     >
                       {h}
                     </th>
@@ -564,8 +566,8 @@ export default function ImmunePeptidesPage() {
                   <td className={`px-4 py-3 text-xs font-semibold ${row.evidenceColor}`}>
                     {row.evidence}
                   </td>
-                  <td className="px-4 py-3 text-xs text-ink/55">{row.human}</td>
-                  <td className="px-4 py-3 text-xs text-ink/55">{row.approval}</td>
+                  <td className="px-4 py-3 text-xs text-ink-subtle">{row.human}</td>
+                  <td className="px-4 py-3 text-xs text-ink-subtle">{row.approval}</td>
                 </tr>
               ))}
             </tbody>
@@ -585,7 +587,7 @@ export default function ImmunePeptidesPage() {
               <summary className="cursor-pointer list-none text-sm font-semibold text-ink/80 group-open:text-ink">
                 {item.name}
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-ink/55">
+              <p className="mt-3 text-sm leading-relaxed text-ink-subtle">
                 {item.acceptedAnswer.text}
               </p>
             </details>
@@ -596,7 +598,7 @@ export default function ImmunePeptidesPage() {
       {/* ── Cluster nav ── */}
       <section className="mx-auto max-w-5xl px-6 pb-24 md:px-10">
         <div className="rounded-2xl border border-hairline bg-fill p-6">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/55">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
             Other Research Clusters
           </p>
           <div className="flex flex-wrap gap-2">

@@ -11,6 +11,8 @@ import {
   getGlossaryTerm,
   resolveRelatedTerms,
 } from '@/lib/glossary'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -32,10 +34,10 @@ export async function generateMetadata({
   const title = `${term.term} — Peptide Glossary`
   const url = `${SITE}/glossary/${term.slug}`
   return {
-    title,
+    title: fitTitle(title),
     description: term.short,
     alternates: { canonical: url },
-    openGraph: { title, description: term.short, url, type: 'article' },
+    openGraph: { images: [SITE_SHARE_IMAGE], title, description: term.short, url, type: 'article' },
   }
 }
 
@@ -90,7 +92,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
           href="/glossary"
-          className="flex items-center gap-1.5 text-sm text-ink/55 transition-colors hover:text-ink"
+          className="flex items-center gap-1.5 text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           <BookText className="h-4 w-4" />
           Glossary
@@ -104,7 +106,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
         <div className="mx-auto max-w-3xl">
           <Link
             href="/glossary"
-            className="mb-6 inline-flex items-center gap-1.5 text-xs text-ink/55 transition-colors hover:text-ink"
+            className="mb-6 inline-flex items-center gap-1.5 text-xs text-ink-subtle transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All terms
@@ -126,7 +128,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           </h1>
 
           {term.aliases && term.aliases.length > 0 && (
-            <p className="mb-5 text-sm text-ink/55">
+            <p className="mb-5 text-sm text-ink-subtle">
               Also called {term.aliases.join(' · ')}
             </p>
           )}
@@ -138,7 +140,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           {/* Related glossary terms */}
           {relatedTerms.length > 0 && (
             <div className="mt-10">
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Related terms
               </h2>
               <div className="flex flex-wrap gap-1.5">
@@ -146,7 +148,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
                   <Link
                     key={r.slug}
                     href={`/glossary/${r.slug}`}
-                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                   >
                     {r.term}
                   </Link>
@@ -158,7 +160,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           {/* Cross-links into research areas */}
           {relatedAreas.length > 0 && (
             <div className="mt-8">
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Research guides
               </h2>
               <div className="flex flex-wrap gap-1.5">
@@ -166,7 +168,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
                   <Link
                     key={a.slug}
                     href={`/research-areas/${a.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-accent/30 hover:text-accent"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                   >
                     <FlaskConical className="h-3 w-3 text-accent/70" />
                     {a.label}
@@ -179,7 +181,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           {/* Cross-links into catalog peptides */}
           {relatedPeptides.length > 0 && (
             <div className="mt-8">
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Related peptides
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">

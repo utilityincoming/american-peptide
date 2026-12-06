@@ -201,7 +201,7 @@ export default function CatalogPage() {
             <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
               Research peptide catalog
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
               Browse a curated reference of {CATALOG_COUNT} research peptides. Each entry
               captures mechanism, sequence, structure, and the research areas it’s
               studied for — with manufacturing and quality context from the synthesis guide.
@@ -332,20 +332,20 @@ export default function CatalogPage() {
         <div className="mx-auto max-w-6xl space-y-3">
           {/* Search */}
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/55" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
             <input
               type="search"
               value={query}
               onChange={(e) => updateFilters({ q: e.target.value || null })}
               aria-label="Search name or alias"
               placeholder="Search name or alias"
-              className="w-full rounded-xl border border-hairline bg-fill py-3 pl-10 pr-10 text-sm text-ink placeholder:text-ink/55 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+              className="w-full rounded-xl border border-hairline bg-fill py-3 pl-10 pr-10 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
             />
             {query && (
               <button
                 onClick={() => updateFilters({ q: null })}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink/55 transition-colors hover:bg-ink/5 hover:text-ink"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-subtle transition-colors hover:bg-ink/5 hover:text-ink"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -391,7 +391,7 @@ export default function CatalogPage() {
                 'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors ' +
                 (synthesisOpen || difficulty || feature
                   ? 'border-accent/40 bg-accent/10 text-accent'
-                  : 'border-hairline bg-fill text-ink/55 hover:border-hairline-strong hover:text-ink')
+                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink')
               }
             >
               <FlaskConical className="h-3 w-3" />
@@ -445,7 +445,7 @@ export default function CatalogPage() {
         }
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/55">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-subtle">
             <span>
               {query || active || feature || difficulty
                 ? `${filtered.length} result${filtered.length === 1 ? '' : 's'}${
@@ -552,7 +552,7 @@ export default function CatalogPage() {
                 return (
                   <div key={group.label}>
                     <div className="mb-4 flex items-center gap-3">
-                      <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/55">
+                      <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
                         {group.label}
                       </h2>
                       <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] font-medium tabular-nums text-ink/50">
@@ -696,7 +696,7 @@ function PeptideCard({
               ? 'border-accent/45 bg-accent/15 text-accent'
               : disableAdd
               ? 'cursor-not-allowed border-hairline bg-fill text-ink/25'
-              : 'border-hairline-strong bg-fill-strong text-ink/55 hover:border-accent/40 hover:text-accent')
+              : 'border-hairline-strong bg-fill-strong text-ink-subtle hover:border-accent/40 hover:text-accent')
           }
         >
           {selected ? (
@@ -713,7 +713,7 @@ function PeptideCard({
         </button>
       </div>
 
-      <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink/55">
+      <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink-subtle">
           {peptide.shortDescription}
         </p>
 
@@ -731,7 +731,7 @@ function PeptideCard({
           ))}
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[11px] text-ink/55 tabular-nums">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[11px] text-ink-subtle tabular-nums">
           <span className="inline-flex min-w-0 items-center gap-2">
             {peptide.fdaApproved && (
               <span className="shrink-0 rounded-md border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent">
@@ -805,7 +805,7 @@ function PeptideListRow({
           )}
         </div>
 
-        <span className="hidden shrink-0 text-xs tabular-nums text-ink/55 md:inline-block">
+        <span className="hidden shrink-0 text-xs tabular-nums text-ink-subtle md:inline-block">
           {peptide.molecularWeight
             ? `${peptide.molecularWeight.toLocaleString()} Da`
             : 'Reference'}
@@ -830,7 +830,7 @@ function PeptideListRow({
             ? 'border-accent/45 bg-accent/15 text-accent'
             : disableAdd
             ? 'cursor-not-allowed border-hairline bg-fill text-ink/25'
-            : 'border-hairline-strong bg-fill-strong text-ink/55 hover:border-accent/40 hover:text-accent')
+            : 'border-hairline-strong bg-fill-strong text-ink-subtle hover:border-accent/40 hover:text-accent')
         }
       >
         {selected ? (
@@ -871,7 +871,7 @@ function CompareBar({
         <ComparisonProfiles peptides={peptides} />
       </details>}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 md:px-10">
-        <div className="flex items-center gap-2 text-xs text-ink/55">
+        <div className="flex items-center gap-2 text-xs text-ink-subtle">
           <GitCompareArrows className="h-4 w-4 text-accent" />
           <span className="font-medium text-ink/80">
             Compare ({selected.length}/{MAX_COMPARE})
@@ -889,7 +889,7 @@ function CompareBar({
                 type="button"
                 onClick={() => onRemove(p.slug)}
                 aria-label={`Remove ${p.name}`}
-                className="rounded p-0.5 text-ink/55 transition-colors hover:bg-fill-strong hover:text-ink"
+                className="rounded p-0.5 text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -916,7 +916,7 @@ function CompareBar({
           ) : (
             <span
               aria-disabled
-              className="cursor-not-allowed rounded-lg border border-hairline bg-fill px-4 py-1.5 text-xs font-medium text-ink/55"
+              className="cursor-not-allowed rounded-lg border border-hairline bg-fill px-4 py-1.5 text-xs font-medium text-ink-subtle"
               title="Select at least 2 peptides to compare"
             >
               Compare
@@ -943,7 +943,7 @@ function Chip({
       className={
         active
           ? 'rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-xs font-medium text-accent transition-colors'
-          : 'rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/55 transition-colors hover:border-hairline-strong hover:text-ink'
+          : 'rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink'
       }
     >
       {children}

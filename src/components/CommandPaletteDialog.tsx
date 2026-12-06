@@ -381,14 +381,14 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
 
       <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-hairline bg-panel shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-3 border-b border-hairline px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-ink/55" />
+          <Search className="h-4 w-4 shrink-0 text-ink-subtle" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
             placeholder="Search names, motifs, or filters like fda:yes…"
-            className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink/55 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
             role="combobox"
             aria-expanded="true"
             aria-autocomplete="list"
@@ -405,7 +405,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="rounded-md p-1 text-ink/55 transition-colors hover:bg-fill-strong hover:text-ink"
+              className="rounded-md p-1 text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -428,7 +428,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           className="max-h-[60vh] overflow-y-auto px-2 py-2"
         >
           {flat.length === 0 ? (
-            <div className="px-3 py-10 text-center text-sm text-ink/55">
+            <div className="px-3 py-10 text-center text-sm text-ink-subtle">
               No results for{' '}
               <span className="text-ink/70">&ldquo;{query}&rdquo;</span>.
               Try a peptide name, alias, or category.
@@ -438,7 +438,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
               const startIndex = flat.indexOf(g.items[0])
               return (
                 <div key={g.title} className="mb-1">
-                  <div className="flex items-center gap-2 px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/55">
+                  <div className="flex items-center gap-2 px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
                     <g.Icon className="h-3 w-3 text-accent/70" />
                     {g.title}
                   </div>
@@ -469,14 +469,14 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
                               {item.label}
                             </span>
                             {item.hint && (
-                              <span className="truncate text-[11px] text-ink/55">
+                              <span className="truncate text-[11px] text-ink-subtle">
                                 {item.hint}
                               </span>
                             )}
                           </div>
                           <MotifSnippet hit={item.hit} />
                           {item.subtitle && (
-                            <p className="mt-0.5 line-clamp-1 text-xs text-ink/55">
+                            <p className="mt-0.5 line-clamp-1 text-xs text-ink-subtle">
                               {item.subtitle}
                             </p>
                           )}
@@ -498,7 +498,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-hairline bg-fill px-4 py-2 text-[11px] text-ink/55">
+        <div className="flex items-center justify-between gap-3 border-t border-hairline bg-fill px-4 py-2 text-[11px] text-ink-subtle">
           <div className="flex items-center gap-3">
             <Hint icon={<ArrowDown className="h-3 w-3" />}>
               <Hint icon={<ArrowUp className="h-3 w-3" />}>navigate</Hint>
@@ -517,7 +517,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
 function Hint({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-1">
-      <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-hairline-strong bg-fill text-ink/55">
+      <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-hairline-strong bg-fill text-ink-subtle">
         {icon}
       </span>
       <span>{children}</span>

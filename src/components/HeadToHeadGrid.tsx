@@ -27,10 +27,10 @@ export default function HeadToHeadGrid({
 
   return (
     <section className={className}>
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
         {title}
       </h2>
-      {blurb ? <p className="mb-5 text-xs text-ink/55">{blurb}</p> : null}
+      {blurb ? <p className="mb-5 text-xs text-ink-subtle">{blurb}</p> : null}
 
       <div className="grid gap-2.5 sm:grid-cols-2">
         {comparisons.map((c) => (
@@ -43,7 +43,7 @@ export default function HeadToHeadGrid({
               <p className="text-sm font-medium text-ink/80 transition-colors group-hover:text-accent">
                 {c.aName} vs {c.bName}
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink/55">
+              <p className="mt-0.5 text-xs leading-relaxed text-ink-subtle">
                 {c.headline}
               </p>
             </div>

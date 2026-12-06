@@ -490,7 +490,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
               <span className="font-mono text-[11px] text-accent/70">
                 Step {activeStage.num} / {stages.length}
               </span>
-              <span className="text-[11px] text-ink/55">{activeStage.title.split(' (')[0]}</span>
+              <span className="text-[11px] text-ink-subtle">{activeStage.title.split(' (')[0]}</span>
             </div>
             <div className="flex gap-1.5">
               {stages.map((s, i) => (
@@ -540,7 +540,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
                     Step {s.num} / {stages.length}
                   </span>
                   <h2 className="text-lg font-semibold tracking-tight">{s.title}</h2>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-ink/55">{s.summary}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-ink-subtle">{s.summary}</p>
                 </div>
               </div>
 

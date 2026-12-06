@@ -113,7 +113,7 @@ export default function CompoundsPage() {
               verified first.
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             Start with our verified monographs — {CATALOG_COUNT}{' '}
             research peptides with mechanism, sequence, structure, and the
             research
@@ -140,7 +140,7 @@ export default function CompoundsPage() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl px-6 py-12 md:px-10">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
         {/* ── Interactive tools ── */}
         <div className="mb-12 grid gap-4 sm:grid-cols-2">
           <Link
@@ -157,7 +157,7 @@ export default function CompoundsPage() {
                   Builder
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-ink/55">
+              <p className="mt-0.5 text-xs text-ink-subtle">
                 {PEPTIDE_FORGE.description}
               </p>
             </div>
@@ -178,7 +178,7 @@ export default function CompoundsPage() {
                   Beta
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-ink/55">
+              <p className="mt-0.5 text-xs text-ink-subtle">
                 {DESIGN_LAB.description}
               </p>
             </div>
@@ -239,7 +239,7 @@ export default function CompoundsPage() {
                   >
                     {cat.label}
                   </Link>
-                  <span className="text-[11px] text-ink/55">
+                  <span className="text-[11px] text-ink-subtle">
                     {items.length}
                   </span>
                 </div>
@@ -248,7 +248,7 @@ export default function CompoundsPage() {
                     <li key={p.slug}>
                       <Link
                         href={`/catalog/${p.slug}`}
-                        className="text-[13px] text-ink/55 transition-colors hover:text-accent hover:underline"
+                        className="text-[13px] text-ink-subtle transition-colors hover:text-accent hover:underline"
                       >
                         {p.name}
                       </Link>
@@ -263,7 +263,7 @@ export default function CompoundsPage() {
         {/* ── PubChem live search ── */}
         <section id="pubchem-search" className="scroll-mt-6">
           <div className="mb-5">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-fill px-3 py-1 text-[11px] font-medium text-ink/55">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-fill px-3 py-1 text-[11px] font-medium text-ink-subtle">
               <CompoundSearchIcon className="h-3 w-3 text-accent/70" />
               Beyond the catalog
             </div>
@@ -281,12 +281,12 @@ export default function CompoundsPage() {
         </section>
 
         {/* ── Research-use note ── */}
-        <p className="mt-14 border-t border-hairline pt-6 text-xs leading-relaxed text-ink/55">
+        <p className="mt-14 border-t border-hairline pt-6 text-xs leading-relaxed text-ink-subtle">
           For research and educational reference only. Entries describe the
           scientific literature and are not medical advice, dosing guidance, or
           an offer to sell any compound.
         </p>
-      </main>
+      </div>
     </div>
   )
 }
@@ -305,7 +305,7 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
             {peptide.name}
           </h3>
           {peptide.aliases?.[0] && (
-            <p className="mt-0.5 truncate text-xs text-ink/55">
+            <p className="mt-0.5 truncate text-xs text-ink-subtle">
               aka {peptide.aliases.join(', ')}
             </p>
           )}
@@ -317,7 +317,7 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
         )}
       </div>
 
-      <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink/55">
+      <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink-subtle">
         {peptide.shortDescription}
       </p>
 
@@ -332,7 +332,7 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-[11px] text-ink/55">
+      <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-[11px] text-ink-subtle">
         <span>
           {peptide.molecularWeight
             ? `${peptide.molecularWeight.toLocaleString()} Da`

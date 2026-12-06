@@ -270,7 +270,7 @@ export default function CalculatorBetaPage() {
         </span>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
         {/* ── Offline status / install ── */}
         <OfflineStatus />
 
@@ -304,7 +304,7 @@ export default function CalculatorBetaPage() {
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             Peptide Calculator <span className="text-amber-400/80">Beta</span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             The reconstitution calculator plus experimental modes — a{' '}
             <span className="text-ink/80">pen mode for GLP-1s</span> (pre-filled
             pens and 10–50 mg vials), a reverse solver (water for a target draw),
@@ -372,7 +372,7 @@ export default function CalculatorBetaPage() {
             </div>
           </div>
 
-          <p className="mb-5 text-xs leading-relaxed text-ink/55">
+          <p className="mb-5 text-xs leading-relaxed text-ink-subtle">
             {isPen
               ? 'Enter the pen size and its fill volume — get the per-dose draw and how many doses the pen holds. A pen ships pre-mixed, so there is no water to add.'
               : reverse
@@ -384,9 +384,9 @@ export default function CalculatorBetaPage() {
           {/* ── Load a peptide (catalog presets) ── */}
           {!isIu && (
             <div className="mb-6">
-              <label className="mb-1.5 block text-xs font-medium text-ink/55">
+              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Load a peptide{' '}
-                <span className="text-ink/55">
+                <span className="text-ink-subtle">
                   (autofills vial, water &amp; a reference amount)
                 </span>
               </label>
@@ -445,7 +445,7 @@ export default function CalculatorBetaPage() {
                   </div>
                 )
               })()}
-              <p className="mt-1.5 text-[10px] leading-relaxed text-ink/55">
+              <p className="mt-1.5 text-[10px] leading-relaxed text-ink-subtle">
                 Preset vial sizes and volumes reflect how these compounds are commonly supplied
                 and dissolved for laboratory research. Amounts are calculation reference points
                 only — not dosing guidance or medical advice. Adjust any field freely.
@@ -588,11 +588,11 @@ export default function CalculatorBetaPage() {
             </h2>
           </div>
           <SyringePrecisionSvg units={calc.unitsPerInjection} />
-          <p className="mt-3 text-center text-[11px] text-ink/55">
+          <p className="mt-3 text-center text-[11px] text-ink-subtle">
             Each tick = 1 unit (0.01 mL). Major labeled marks every 10 units (0.1 mL).
           </p>
           {isPen && (
-            <p className="mt-1 text-center text-[11px] text-ink/55">
+            <p className="mt-1 text-center text-[11px] text-ink-subtle">
               Shown as a draw into a U-100 syringe. Dialing the pen directly uses
               its own click scale — check the device insert.
             </p>
@@ -622,7 +622,7 @@ export default function CalculatorBetaPage() {
             <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
               Quick Reference
             </h2>
-            <p className="mb-4 text-xs text-ink/55">
+            <p className="mb-4 text-xs text-ink-subtle">
               Concentration in mcg per 0.1 mL by vial size and water volume. Your current
               selection is highlighted.
             </p>
@@ -743,7 +743,7 @@ export default function CalculatorBetaPage() {
         <section className="mb-10">
           <PkCalculators initialSlug={loaded?.slug ?? hydratedPeptide?.slug} />
         </section>
-      </main>
+      </div>
     </div>
   )
 }
@@ -768,7 +768,7 @@ function Toggle({
       aria-pressed={active}
       className={
         'rounded-lg px-3 py-1.5 font-medium transition-colors ' +
-        (active ? 'bg-accent/15 text-accent' : 'text-ink/55 hover:text-ink')
+        (active ? 'bg-accent/15 text-accent' : 'text-ink-subtle hover:text-ink')
       }
     >
       {children}
@@ -810,7 +810,7 @@ function PeptidePicker({
   return (
     <div className="relative">
       <div className="flex items-center gap-2 rounded-xl border border-hairline bg-fill px-3 transition-colors focus-within:border-accent/40">
-        <Search className="h-4 w-4 flex-shrink-0 text-ink/55" strokeWidth={1.75} />
+        <Search className="h-4 w-4 flex-shrink-0 text-ink-subtle" strokeWidth={1.75} />
         <input
           ref={inputRef}
           type="text"
@@ -830,7 +830,7 @@ function PeptidePicker({
               choose(flat[0])
             }
           }}
-          className="w-full bg-transparent py-2.5 text-base text-ink outline-none placeholder:text-ink/55"
+          className="w-full bg-transparent py-2.5 text-base text-ink outline-none placeholder:text-ink-subtle"
         />
         {(loaded || query) && (
           <button
@@ -841,7 +841,7 @@ function PeptidePicker({
               onClear()
               inputRef.current?.focus()
             }}
-            className="flex-shrink-0 rounded-md p-1 text-ink/55 transition-colors hover:bg-fill-strong hover:text-ink/70"
+            className="flex-shrink-0 rounded-md p-1 text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink/70"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -860,11 +860,11 @@ function PeptidePicker({
           />
           <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-72 overflow-y-auto rounded-xl border border-hairline-strong bg-[var(--panel,#0f1729)] p-1 shadow-xl shadow-black/30">
             {flat.length === 0 ? (
-              <p className="px-3 py-4 text-center text-xs text-ink/55">No peptides match “{query}”.</p>
+              <p className="px-3 py-4 text-center text-xs text-ink-subtle">No peptides match “{query}”.</p>
             ) : (
               groups.map((g) => (
                 <div key={g.group} className="mb-1 last:mb-0">
-                  <p className="px-2.5 pb-0.5 pt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/55">
+                  <p className="px-2.5 pb-0.5 pt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
                     {g.group}
                   </p>
                   {g.items.map((p) => (
@@ -875,7 +875,7 @@ function PeptidePicker({
                       className="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-sm text-ink/80 transition-colors hover:bg-accent/[0.08] hover:text-ink"
                     >
                       <span className="font-medium">{p.name}</span>
-                      <span className="flex-shrink-0 font-mono text-[11px] text-ink/55">
+                      <span className="flex-shrink-0 font-mono text-[11px] text-ink-subtle">
                         {p.vialMg}mg · {p.waterMl}mL
                       </span>
                     </button>
@@ -911,8 +911,8 @@ function NumberField({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-ink/55">
-        {label} <span className="text-ink/55">({unit})</span>
+      <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+        {label} <span className="text-ink-subtle">({unit})</span>
       </label>
       {presets && presetLabel && onPreset && (
         <div className="mb-2 flex flex-wrap gap-1.5">
@@ -924,7 +924,7 @@ function NumberField({
               className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
                 String(n) === value
                   ? 'border-accent/30 bg-accent/[0.08] text-accent'
-                  : 'border-hairline bg-fill text-ink/55 hover:border-hairline-strong hover:text-ink/85'
+                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink/85'
               }`}
             >
               {presetLabel(n)}
@@ -941,7 +941,7 @@ function NumberField({
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-xl border border-hairline bg-fill px-4 py-2.5 font-mono text-base text-ink outline-none transition-colors focus:border-accent/40"
       />
-      {hint && <p className="mt-1 text-[10px] text-ink/55">{hint}</p>}
+      {hint && <p className="mt-1 text-[10px] text-ink-subtle">{hint}</p>}
     </div>
   )
 }
@@ -965,7 +965,7 @@ function ResultCard({
           : 'border-hairline bg-fill'
       }`}
     >
-      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink/55">
+      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink-subtle">
         {label}
       </p>
       <p
@@ -975,7 +975,7 @@ function ResultCard({
       >
         {value}
       </p>
-      <p className="mt-0.5 text-[11px] text-ink/55">{unit}</p>
+      <p className="mt-0.5 text-[11px] text-ink-subtle">{unit}</p>
     </div>
   )
 }
@@ -1012,10 +1012,10 @@ function Converter({
     <div className="rounded-xl border border-hairline bg-fill p-3">
       <div className="flex items-center gap-2">
         <ConvInput unit={leftUnit} value={left} onChange={onLeft} />
-        <ArrowRightLeft className="h-3.5 w-3.5 shrink-0 text-ink/55" />
+        <ArrowRightLeft className="h-3.5 w-3.5 shrink-0 text-ink-subtle" />
         <ConvInput unit={rightUnit} value={right} onChange={onRight} />
       </div>
-      {note && <p className="mt-2 text-[10px] text-ink/55">{note}</p>}
+      {note && <p className="mt-2 text-[10px] text-ink-subtle">{note}</p>}
     </div>
   )
 }
@@ -1041,7 +1041,7 @@ function ConvInput({
         placeholder="0"
         className="w-full min-w-0 bg-transparent font-mono text-sm text-ink placeholder:text-ink/25 outline-none"
       />
-      <span className="shrink-0 text-[10px] text-ink/55">{unit}</span>
+      <span className="shrink-0 text-[10px] text-ink-subtle">{unit}</span>
     </label>
   )
 }
@@ -1058,11 +1058,11 @@ function ReferenceTable({
       <table className="w-full border-collapse text-xs">
         <thead>
           <tr className="bg-fill-strong">
-            <th className="px-3 py-2.5 text-left font-medium text-ink/55">Vial \ Water</th>
+            <th className="px-3 py-2.5 text-left font-medium text-ink-subtle">Vial \ Water</th>
             {REF_WATERS.map((w) => (
               <th
                 key={w}
-                className="px-3 py-2.5 text-right font-mono font-medium text-ink/55"
+                className="px-3 py-2.5 text-right font-mono font-medium text-ink-subtle"
               >
                 {w} mL
               </th>

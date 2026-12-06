@@ -69,7 +69,7 @@ export default function FaqAccordion({
               }}
             >
               <div className="overflow-hidden" style={{ minHeight: 0 }}>
-                <div className="px-5 pb-5 text-sm leading-relaxed text-ink/55">
+                <div className="px-5 pb-5 text-sm leading-relaxed text-ink-subtle">
                   <p className="m-0">{f.answer}</p>
                   {f.cta && (
                     <Link

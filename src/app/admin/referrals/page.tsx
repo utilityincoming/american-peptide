@@ -95,7 +95,7 @@ export default function AdminReferralsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-2xl font-semibold text-ink">Referrals</h1>
       <p className="mt-1 text-sm text-ink/60">
         Human vs. bot clicks, conversions, and revenue from the <code>/go</code> chokepoint.
@@ -217,7 +217,7 @@ export default function AdminReferralsPage() {
 
           <div className="mt-10 rounded border border-ink/15 p-4">
             <h2 className="text-sm font-semibold text-ink">Record a sale</h2>
-            <p className="mt-1 text-xs text-ink/55">
+            <p className="mt-1 text-xs text-ink-subtle">
               For partners who report sales in their own dashboard. Idempotent by order id — safe to
               re-enter.
             </p>
@@ -290,7 +290,7 @@ export default function AdminReferralsPage() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   )
 }
 

@@ -22,7 +22,7 @@ export default function ComparisonGuides() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <div className="mx-auto max-w-6xl">
         <h2 className="text-2xl font-bold tracking-tight">Comparison Guides</h2>
-        <p className="mb-6 mt-2 text-sm text-ink/55">
+        <p className="mb-6 mt-2 text-sm text-ink-subtle">
           Read head-to-head guides on mechanisms, trial evidence, and key differences.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -39,7 +39,7 @@ export default function ComparisonGuides() {
               <p className="mb-3 flex-1 text-[13px] leading-relaxed text-ink/50">
                 {c.headline.charAt(0).toUpperCase() + c.headline.slice(1)}.
               </p>
-              <p className="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink/55">
+              <p className="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-subtle">
                 {c.aSlug && (
                   <Link href={`/catalog/${c.aSlug}`} className="hover:text-accent">
                     {c.aName} monograph

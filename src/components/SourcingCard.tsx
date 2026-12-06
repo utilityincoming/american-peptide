@@ -120,7 +120,7 @@ export default function SourcingCard({
         </span>
       </div>
 
-      <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-fill px-2 py-0.5 text-[10px] font-medium text-ink/55">
+      <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-fill px-2 py-0.5 text-[10px] font-medium text-ink-subtle">
         <ShieldCheck className="h-3 w-3" style={{ color: accent }} />
         {tier.label}
       </div>
@@ -166,7 +166,7 @@ export default function SourcingCard({
           // Discount case: the offer above stays pure benefit; this line carries
           // the redemption mechanics so the discount reads as guaranteed — the
           // referral link applies it automatically, the code is the fallback.
-          <p className="mt-2 text-center text-[11px] leading-relaxed text-ink/55">
+          <p className="mt-2 text-center text-[11px] leading-relaxed text-ink-subtle">
             Discount applies automatically — or enter{' '}
             <span className="font-mono font-semibold text-ink/80">
               {best.affiliate.code}
@@ -174,7 +174,7 @@ export default function SourcingCard({
             at checkout.
           </p>
         ) : (
-          <p className="mt-2 text-center text-[11px] text-ink/55">
+          <p className="mt-2 text-center text-[11px] text-ink-subtle">
             Referral code{' '}
             <span className="font-mono font-semibold text-ink/70">
               {best.affiliate.code}

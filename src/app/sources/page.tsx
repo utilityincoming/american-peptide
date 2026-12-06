@@ -6,6 +6,7 @@ import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { hasSourcingPage, SOURCING_PAGE_MIN_VENDORS } from '@/lib/vendors'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { EvidenceFloor } from '@/components/evidence'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     'Every compound with a ranked sourcing page, ordered by the provenance tier of each vendor purity claim — a third-party COA outranks a vendor-reported number. A trust layer over the sourcing market, not a store.',
   alternates: { canonical: `${SITE}/sources` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'Peptide Sources by Evidence Tier',
     description:
       'Where to source, ranked by what backs each purity claim — never by commission.',
@@ -103,7 +105,7 @@ export default function SourcesIndexPage() {
 
       {/* Breadcrumb */}
       <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
@@ -133,7 +135,7 @@ export default function SourcesIndexPage() {
               and what stands behind it
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             AmericanPeptide sells nothing. It reads what each vendor actually
             publishes and ranks them by one thing: the provenance tier of the
             purity claim. An independent, per-batch COA backs a{' '}
@@ -157,11 +159,11 @@ export default function SourcesIndexPage() {
         {sections.map(({ id, label, blurb, items }) => (
           <section key={id}>
             <div className="mb-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 {label}
               </h2>
               {blurb && (
-                <p className="mt-1 text-xs leading-relaxed text-ink/55">{blurb}</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-subtle">{blurb}</p>
               )}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -176,11 +178,11 @@ export default function SourcesIndexPage() {
                       <span className="text-sm font-semibold text-ink/85 transition-colors group-hover:text-accent">
                         {peptide.name}
                       </span>
-                      <span className="shrink-0 text-[11px] tabular-nums text-ink/55">
+                      <span className="shrink-0 text-[11px] tabular-nums text-ink-subtle">
                         {vendorCount} sources
                       </span>
                     </div>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/55">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-subtle">
                       {peptide.shortDescription}
                     </p>
                   </div>
@@ -192,7 +194,7 @@ export default function SourcesIndexPage() {
         ))}
 
         {/* Why the list is this length — the gate, stated rather than hidden */}
-        <section className="rounded-xl border border-hairline bg-fill p-5 text-xs leading-relaxed text-ink/55">
+        <section className="rounded-xl border border-hairline bg-fill p-5 text-xs leading-relaxed text-ink-subtle">
           <strong className="text-ink/65">Why some compounds aren&rsquo;t here.</strong>{' '}
           A sourcing page earns its place only where there is a real field to
           rank — a compound at least {SOURCING_PAGE_MIN_VENDORS} tracked vendors
@@ -204,7 +206,7 @@ export default function SourcesIndexPage() {
         </section>
 
         {/* Disclaimer — mirrors the slug pages */}
-        <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink/55">
+        <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">
           <strong className="text-ink/60">Research reference only.</strong> Purity
           tiers reflect each vendor&rsquo;s own published transparency signals unless
           an independent COA is on file, and are not certification. Always request

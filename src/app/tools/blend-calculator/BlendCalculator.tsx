@@ -121,12 +121,12 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
         </span>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
         <div className="mb-6">
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             Peptide blend calculator
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Combine multiple peptides into a single vial and see how many doses
             the blend supports, the draw volume per injection, and the actual
             mass each draw delivers. Pick catalog peptides to also see whether
@@ -142,7 +142,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
             className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/80"
             strokeWidth={1.75}
           />
-          <div className="min-w-0 text-xs leading-relaxed text-ink/55">
+          <div className="min-w-0 text-xs leading-relaxed text-ink-subtle">
             <p className="mb-1 font-semibold text-amber-300/90">
               Math only — not administration guidance, and read this first.
             </p>
@@ -178,9 +178,9 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
 
           <div className="mb-5 grid gap-4 sm:grid-cols-2">
             <div className="max-w-xs">
-              <label className="mb-1.5 block text-xs font-medium text-ink/55">
+              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Total bacteriostatic water in blend vial{' '}
-                <span className="text-ink/55">(mL)</span>
+                <span className="text-ink-subtle">(mL)</span>
               </label>
               <input
                 type="number"
@@ -193,7 +193,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
               />
             </div>
             <div className="max-w-xs">
-              <label className="mb-1.5 block text-xs font-medium text-ink/55">
+              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Buffer pH for the charge screen
               </label>
               <input
@@ -261,7 +261,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                     placeholder="mg"
                     className="w-20 rounded-lg border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink/25 outline-none focus:border-accent/40"
                   />
-                  <span className="text-[11px] text-ink/55">mg vial</span>
+                  <span className="text-[11px] text-ink-subtle">mg vial</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <input
@@ -274,14 +274,14 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                     placeholder="mcg"
                     className="w-24 rounded-lg border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink/25 outline-none focus:border-accent/40"
                   />
-                  <span className="text-[11px] text-ink/55">mcg dose</span>
+                  <span className="text-[11px] text-ink-subtle">mcg dose</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => removeRow(i)}
                   disabled={rows.length <= MIN_PEPTIDES}
                   aria-label={`Remove peptide ${i + 1}`}
-                  className="inline-flex h-9 w-9 items-center justify-center self-center rounded-lg border border-hairline text-ink/55 transition-colors hover:border-red-400/30 hover:text-red-400/80 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-9 w-9 items-center justify-center self-center rounded-lg border border-hairline text-ink-subtle transition-colors hover:border-red-400/30 hover:text-red-400/80 disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -327,7 +327,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
           <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
             Per-dose verification
           </h2>
-          <p className="mb-4 text-xs text-ink/55">
+          <p className="mb-4 text-xs text-ink-subtle">
             What each {fmt(calc.units, 1)}-unit draw actually delivers, versus
             what you intended.
           </p>
@@ -336,14 +336,14 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="bg-fill-strong text-left">
-                  <th className="px-3 py-2.5 font-medium text-ink/55">Peptide</th>
-                  <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                  <th className="px-3 py-2.5 font-medium text-ink-subtle">Peptide</th>
+                  <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                     Vial
                   </th>
-                  <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                  <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                     Intended
                   </th>
-                  <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                  <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                     Delivered / dose
                   </th>
                 </tr>
@@ -354,10 +354,10 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                     <td className="px-3 py-2.5 text-ink/75">
                       {p.name || `Peptide ${i + 1}`}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-ink/55">
+                    <td className="px-3 py-2.5 text-right font-mono text-ink-subtle">
                       {p.ok ? `${fmt(p.mass)} mg` : '—'}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-ink/55">
+                    <td className="px-3 py-2.5 text-right font-mono text-ink-subtle">
                       {p.ok ? `${fmt(p.dose)} mcg` : '—'}
                     </td>
                     <td className="px-3 py-2.5 text-right font-mono">
@@ -377,7 +377,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                           )}
                         </span>
                       ) : (
-                        <span className="text-ink/55">—</span>
+                        <span className="text-ink-subtle">—</span>
                       )}
                     </td>
                   </tr>
@@ -415,7 +415,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
         </div>
         {shareable ? <CitationExportBar snapshot={{ title: 'Shared-vial blend calculator', path: snapshotPath,
           references: [{ label: 'Published shared-vial arithmetic', href: 'https://americanpeptide.com/tools/blend-calculator' }], summary: calc.result }} /> : <p role="status">Check numeric inputs and buffer pH before exporting this setup.</p>}
-      </main>
+      </div>
     </div>
   )
 }
@@ -439,7 +439,7 @@ function CompatibilityScreen({
       <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
         After reconstitution
       </h2>
-      <p className="mb-4 text-xs leading-relaxed text-ink/55">
+      <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
         Estimated association risk at pH {fmt(screen.pH, 1)} once each peptide
         is already in solution. Flags are hypotheses from sequence and from
         labeled incompatibilities. They are not a mixing procedure.
@@ -450,17 +450,17 @@ function CompatibilityScreen({
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-fill-strong text-left">
-                <th className="px-3 py-2.5 font-medium text-ink/55">Peptide</th>
-                <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                <th className="px-3 py-2.5 font-medium text-ink-subtle">Peptide</th>
+                <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                   Charge
                 </th>
-                <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                   pI
                 </th>
-                <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                   GRAVY
                 </th>
-                <th className="px-3 py-2.5 text-right font-medium text-ink/55">
+                <th className="px-3 py-2.5 text-right font-medium text-ink-subtle">
                   Cys
                 </th>
               </tr>
@@ -495,7 +495,7 @@ function CompatibilityScreen({
         {screen.unresolved.map((name) => (
           <li
             key={name}
-            className="rounded-xl border border-hairline px-3 py-2 text-xs leading-relaxed text-ink/55"
+            className="rounded-xl border border-hairline px-3 py-2 text-xs leading-relaxed text-ink-subtle"
           >
             <span className="font-medium text-ink/75">{name}</span> is not a
             catalog name, so charge, pI, and GRAVY were skipped.
@@ -545,7 +545,7 @@ function ResultCard({
           : 'border-hairline bg-fill'
       }`}
     >
-      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink/55">
+      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink-subtle">
         {label}
       </p>
       <p
@@ -555,7 +555,7 @@ function ResultCard({
       >
         {value}
       </p>
-      <p className="mt-0.5 text-[11px] text-ink/55">{unit}</p>
+      <p className="mt-0.5 text-[11px] text-ink-subtle">{unit}</p>
     </div>
   )
 }

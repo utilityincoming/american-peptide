@@ -8,6 +8,8 @@ import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { hasSourcingPage } from '@/lib/vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import SourceComparison from '@/components/SourceComparison'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -35,10 +37,11 @@ export async function generateMetadata({
   const p = getPeptideBySlug(slug)
   if (!p) return {}
   return {
-    title: `${p.name} — Sources by Evidence Tier`,
+    title: fitTitle(`${p.name} — Sources by Evidence Tier`),
     description: `Where to source ${p.name}, ranked by the provenance tier of each vendor's purity claim — a third-party COA outranks a vendor-reported number — with PubChem-verified chemistry and COA freshness. A trust layer, not a store.`,
     alternates: { canonical: `${SITE}/sources/${slug}` },
     openGraph: {
+      images: [SITE_SHARE_IMAGE],
       title: `${p.name} — Sources by Evidence Tier`,
       description: `Vendors for ${p.name}, ranked by the provenance tier of each purity claim, never by commission.`,
       url: `${SITE}/sources/${slug}`,
@@ -102,13 +105,13 @@ export default async function SourcesPage({
 
       {/* Breadcrumb */}
       <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
         <Link
           href={`/catalog/${slug}`}
-          className="text-sm text-ink/55 transition-colors hover:text-ink"
+          className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           {peptide.name}
         </Link>
@@ -139,7 +142,7 @@ export default async function SourcesPage({
               tiered by what backs the claim
             </span>
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink/55 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             AmericanPeptide doesn&rsquo;t sell {peptide.name}. It ranks where to
             get it by one thing: the provenance tier of each vendor&rsquo;s purity
             claim. A vendor that publishes an independent, per-batch COA backs a{' '}
@@ -164,14 +167,14 @@ export default async function SourcesPage({
           <section className="rounded-xl border border-hairline bg-fill p-5">
             <div className="mb-4 flex items-center gap-2">
               <BadgeCheck className="h-3.5 w-3.5 text-accent" />
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Verified chemistry · reference tier
               </h2>
             </div>
             <div className="flex flex-wrap gap-x-10 gap-y-4">
               {identityClaims.map((c) => (
                 <div key={c.field}>
-                  <p className="text-[11px] uppercase tracking-wide text-ink/55">
+                  <p className="text-[11px] uppercase tracking-wide text-ink-subtle">
                     {c.field === 'molecular_weight' ? 'Molecular weight' : 'Molecular formula'}
                   </p>
                   <div className="mt-1 flex items-center gap-2">
@@ -184,7 +187,7 @@ export default async function SourcesPage({
                 </div>
               ))}
               <div>
-                <p className="text-[11px] uppercase tracking-wide text-ink/55">PubChem</p>
+                <p className="text-[11px] uppercase tracking-wide text-ink-subtle">PubChem</p>
                 <a
                   href={`https://pubchem.ncbi.nlm.nih.gov/compound/${verification.cid}`}
                   target="_blank"
@@ -196,7 +199,7 @@ export default async function SourcesPage({
               </div>
             </div>
             {verification.molecularWeight != null && (
-              <p className="mt-4 border-t border-hairline pt-3 text-[11px] leading-relaxed text-ink/55">
+              <p className="mt-4 border-t border-hairline pt-3 text-[11px] leading-relaxed text-ink-subtle">
                 Reading a COA: an independent mass-spec should land on ≈
                 {verification.molecularWeight} Da
                 {verification.molecularFormula ? ` (${verification.molecularFormula})` : ''}. A
@@ -214,11 +217,11 @@ export default async function SourcesPage({
         {/* The ranked comparison */}
         <section>
           <div className="mb-5">
-            <h2 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               <Layers className="h-3.5 w-3.5 text-accent" />
               Every source, in tier order
             </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-ink/55">
+            <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle">
               Ranked by the tier of each vendor&rsquo;s purity claim, strongest
               first; within a tier, by transparency score. We show every source and
               do not average purities across vendors — a median across a
@@ -231,7 +234,7 @@ export default async function SourcesPage({
         </section>
 
         {/* Disclaimer */}
-        <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink/55">
+        <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">
           <strong className="text-ink/60">Research reference only.</strong> Purity
           tiers reflect each vendor&rsquo;s own published transparency signals unless
           an independent COA is on file, and are not certification. Always request
@@ -242,7 +245,7 @@ export default async function SourcesPage({
         {/* Sibling sourcing pages — discovery + internal linking */}
         {alsoSourceable.length > 0 && (
           <section>
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Related compounds you can source
             </h2>
             <div className="flex flex-wrap gap-2">

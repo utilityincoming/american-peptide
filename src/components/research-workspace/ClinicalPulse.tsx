@@ -274,7 +274,7 @@ export default function ClinicalPulse({
           </ul>
         </section>
       )}
-      {state === 'loading' && <p className="text-sm text-ink/55" role="status">Loading ClinicalTrials.gov…</p>}
+      {state === 'loading' && <p className="text-sm text-ink-subtle" role="status">Loading ClinicalTrials.gov…</p>}
       {state === 'error' && (
         <div className="rounded-xl border border-rose-400/40 bg-rose-400/10 p-4 text-sm" role="alert">
           <p>{error}</p>
@@ -288,7 +288,7 @@ export default function ClinicalPulse({
         </div>
       )}
       {state === 'ready' && shown.length === 0 && (
-        <div className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink/55">
+        <div className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-subtle">
           <p>
             None of the {trials.length} loaded studies match these filters. The registry reports about {total} hits for the query.
           </p>
@@ -416,7 +416,7 @@ function indicationFlow(trials: TrialRecord[]): { condition: string; total: numb
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={id} className="block text-xs text-ink/55">
+    <label htmlFor={id} className="block text-xs text-ink-subtle">
       {label}
       <div className="mt-1">{children}</div>
     </label>

@@ -26,6 +26,7 @@ import {
   type Claim,
   type Tier,
 } from '@/lib/evidence'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -63,6 +64,7 @@ export const metadata: Metadata = {
     'research-grade peptide reference',
   ],
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title: 'The Standard — How AmericanPeptide Verifies',
     description:
       'How catalog chemistry is verified against PubChem, how sources are ranked by transparency (never commission), and why we stay research-grade.',
@@ -121,7 +123,7 @@ export default function MethodologyPage() {
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink/55 transition-colors hover:text-ink">
+        <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
         <span className="text-ink/20">/</span>
@@ -151,7 +153,7 @@ export default function MethodologyPage() {
               and what we refuse to fake
             </span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/55 md:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             AmericanPeptide is built as a trust layer for research peptides — not a
             storefront. Three commitments hold the whole thing together: catalog
             chemistry is cross-referenced against public records, sources are
@@ -179,8 +181,8 @@ export default function MethodologyPage() {
               <p className="mb-1.5 text-sm font-semibold" style={{ color: p.color }}>
                 {p.label}
               </p>
-              <p className="mb-3 text-xs leading-relaxed text-ink/55">{p.desc}</p>
-              <p className="text-[11px] font-medium text-ink/55">{p.stat}</p>
+              <p className="mb-3 text-xs leading-relaxed text-ink-subtle">{p.desc}</p>
+              <p className="text-[11px] font-medium text-ink-subtle">{p.stat}</p>
             </div>
           ))}
         </section>
@@ -188,7 +190,7 @@ export default function MethodologyPage() {
         <div className="space-y-16">
           {/* ── 1. Chemistry verification ── */}
           <section>
-            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               <BadgeCheck className="h-3.5 w-3.5 text-accent" />
               Chemistry, cross-referenced against PubChem
             </h2>
@@ -234,7 +236,7 @@ export default function MethodologyPage() {
 
           {/* ── 2. Source ranking ── */}
           <section>
-            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               <Scale className="h-3.5 w-3.5 text-accent-indigo" />
               Sources ranked by transparency, never commission
             </h2>
@@ -257,7 +259,7 @@ export default function MethodologyPage() {
             <div className="mt-6 overflow-hidden rounded-xl border border-hairline">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-hairline bg-fill text-left text-xs text-ink/55">
+                  <tr className="border-b border-hairline bg-fill text-left text-xs text-ink-subtle">
                     <th className="px-4 py-2.5 font-medium">Transparency signal</th>
                     <th className="px-4 py-2.5 text-right font-medium">Weight</th>
                   </tr>
@@ -284,7 +286,7 @@ export default function MethodologyPage() {
             </div>
 
             {/* Tiers */}
-            <p className="mt-8 mb-3 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <p className="mt-8 mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               The three tiers a score files into
             </p>
             <div className="space-y-3">
@@ -336,7 +338,7 @@ export default function MethodologyPage() {
 
           {/* ── Claim-tier provenance scale ── */}
           <section>
-            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               <Layers className="h-3.5 w-3.5 text-accent" />
               One scale under all of it: how every claim is tiered
             </h2>
@@ -358,7 +360,7 @@ export default function MethodologyPage() {
 
           {/* ── 3. What we don't do ── */}
           <section>
-            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+            <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               <Ban className="h-3.5 w-3.5 text-ink/50" />
               What we refuse to do
             </h2>
@@ -386,7 +388,7 @@ export default function MethodologyPage() {
                   className="rounded-xl border border-hairline bg-fill p-4"
                 >
                   <p className="mb-1 text-sm font-semibold text-ink/85">{item.h}</p>
-                  <p className="text-xs leading-relaxed text-ink/55">{item.b}</p>
+                  <p className="text-xs leading-relaxed text-ink-subtle">{item.b}</p>
                 </li>
               ))}
             </ul>
@@ -395,7 +397,7 @@ export default function MethodologyPage() {
           {/* ── Disclaimer ── */}
           <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
             <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
-            <div className="text-xs leading-relaxed text-ink/55">
+            <div className="text-xs leading-relaxed text-ink-subtle">
               <strong className="text-ink/60">Research reference only.</strong>{' '}
               AmericanPeptide.com is an AI-assisted computational research
               platform, not a medical device or clinical decision-support system.
@@ -431,7 +433,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="rounded-xl border border-hairline bg-fill p-4">
       <p className="text-2xl font-bold tracking-tight text-ink/90">{value}</p>
-      <p className="mt-1 text-[11px] leading-tight text-ink/55">{label}</p>
+      <p className="mt-1 text-[11px] leading-tight text-ink-subtle">{label}</p>
     </div>
   )
 }
@@ -497,7 +499,7 @@ function ClaimTierScale() {
             <span className="w-28 shrink-0 text-sm font-semibold text-ink/85">
               {TIER_META[tier].label}
             </span>
-            <span className="basis-full text-[13px] leading-6 text-ink/55 sm:basis-0 sm:flex-1">
+            <span className="basis-full text-[13px] leading-6 text-ink-subtle sm:basis-0 sm:flex-1">
               {CLAIM_TIER_GLOSS[tier]}
             </span>
           </li>
@@ -507,7 +509,7 @@ function ClaimTierScale() {
       {/* A real reference-tier claim from the verification manifest */}
       {mwClaim && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hairline pt-5">
-          <span className="text-[11px] uppercase tracking-wide text-ink/55">
+          <span className="text-[11px] uppercase tracking-wide text-ink-subtle">
             Reference tier, for real
           </span>
           <span className="text-sm font-medium text-ink/80">
@@ -528,26 +530,26 @@ function ClaimTierScale() {
       {/* Vendor bands → claim tiers, and the computed page floor */}
       <div className="flex flex-col gap-5 border-t border-hairline pt-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
-          <p className="text-[11px] uppercase tracking-wide text-ink/55">
+          <p className="text-[11px] uppercase tracking-wide text-ink-subtle">
             Vendor bands map onto the scale
           </p>
           <ul className="space-y-1.5">
             {VENDOR_TIERS.map((v) => (
               <li key={v.id} className="flex items-center gap-2 text-[13px] text-ink/60">
                 <span className="w-40 shrink-0">{v.label}</span>
-                <span className="text-ink/55">→</span>
+                <span className="text-ink-subtle">→</span>
                 <TierBadge tier={VENDOR_TIER_TO_CLAIM[v.id]} />
               </li>
             ))}
           </ul>
         </div>
         <div className="space-y-2">
-          <p className="text-[11px] uppercase tracking-wide text-ink/55">A sourcing page&rsquo;s floor</p>
+          <p className="text-[11px] uppercase tracking-wide text-ink-subtle">A sourcing page&rsquo;s floor</p>
           <EvidenceFloor claims={floorClaims} />
         </div>
       </div>
 
-      <p className="border-t border-hairline pt-4 text-xs leading-5 text-ink/55">
+      <p className="border-t border-hairline pt-4 text-xs leading-5 text-ink-subtle">
         The floor is the weakest load-bearing claim on a page: a compound with
         PubChem-grade chemistry but only vendor-reported purity floors at{' '}
         <em>vendor-reported</em>. That reconciliation is live for GHK-Cu — see the{' '}

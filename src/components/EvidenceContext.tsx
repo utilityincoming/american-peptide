@@ -40,7 +40,7 @@ export default function EvidenceContext({
     <section className="rounded-2xl border border-hairline bg-fill p-6">
       <div className="mb-4 flex items-center gap-2">
         <GraduationCap className="h-4 w-4 text-accent" strokeWidth={1.75} />
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
           Understand the evidence
         </h2>
       </div>
@@ -55,7 +55,7 @@ export default function EvidenceContext({
           <p className="mb-0.5 text-sm font-medium text-ink/85">
             How to weigh this evidence
           </p>
-          <p className="text-[13px] leading-relaxed text-ink/55">
+          <p className="text-[13px] leading-relaxed text-ink-subtle">
             Preclinical, observational, and randomized findings carry very
             different weight. The evidence hierarchy shows how to rank what you
             read before drawing conclusions.
@@ -67,7 +67,7 @@ export default function EvidenceContext({
       {/* Scoped key terms */}
       {terms.length > 0 && (
         <div className="mt-4">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/55">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
             Key terms
           </p>
           <div className="flex flex-wrap gap-1.5">

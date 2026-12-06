@@ -63,7 +63,7 @@ export function HexSwatch({ name, hex }: { name: string; hex: string }) {
       <span className="block h-12 w-full" style={{ background: hex }} />
       <span className="flex items-center justify-between gap-2 px-3 py-2">
         <span className="text-xs text-ink/80">{name}</span>
-        <span className={`font-mono text-[11px] uppercase ${done ? 'text-accent' : 'text-ink/55'}`}>
+        <span className={`font-mono text-[11px] uppercase ${done ? 'text-accent' : 'text-ink-subtle'}`}>
           {done ? 'Copied' : hex}
         </span>
       </span>

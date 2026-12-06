@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { breadcrumbJsonLd, webApplicationJsonLd } from '@/lib/schema'
 import RelatedCatalog from '@/components/RelatedCatalog'
+import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     'Research tool that explains HPLC purity, mass-spec identity, and endotoxin fields on a peptide COA. Cited reference, not a store.',
   alternates: { canonical: `${SITE}/tools/coa-decoder` },
   openGraph: {
+    images: [SITE_SHARE_IMAGE],
     title,
     description:
       'Research tool that explains HPLC purity, mass-spec identity, and endotoxin fields on a peptide COA. Cited reference, not a store.',

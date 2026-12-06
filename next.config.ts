@@ -14,6 +14,8 @@ import path from 'node:path'
 //   and beacons to *.google-analytics.com / *.analytics.google.com.
 // - Ahrefs Web Analytics loads analytics.js from analytics.ahrefs.com and
 //   beacons back to the same origin.
+// - Cloudflare Web Analytics loads beacon.min.js from static.cloudflareinsights.com
+//   and reports to cloudflareinsights.com.
 // - PubChem structure thumbnails are loaded through the same-origin image optimizer.
 const csp = [
   "default-src 'self'",
@@ -22,11 +24,11 @@ const csp = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com https://analytics.ahrefs.com",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com https://analytics.ahrefs.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cloudflareinsights.com",
   "media-src 'self'",
   "manifest-src 'self'",
   "worker-src 'self'",

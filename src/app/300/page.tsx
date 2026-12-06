@@ -13,7 +13,7 @@ const example = 'ASDKP'
 
 export default function PeptideFieldManual() {
   return (
-    <main className="site-shell bg-linear-to-b from-fill to-surface text-ink">
+    <div className="site-shell bg-linear-to-b from-fill to-surface text-ink">
       <article className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-20">
         <header className="mb-10 border-b border-hairline pb-8">
           <p className="mb-3 font-scientific text-sm text-accent">Field manual</p>
@@ -82,6 +82,6 @@ export default function PeptideFieldManual() {
           </div>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

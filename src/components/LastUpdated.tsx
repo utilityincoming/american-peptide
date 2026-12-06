@@ -7,7 +7,7 @@
 export default function LastUpdated({
   date,
   label = 'Last updated',
-  className = 'text-[11px] text-ink/55',
+  className = 'text-[11px] text-ink-subtle',
 }: {
   date?: string | null
   label?: string

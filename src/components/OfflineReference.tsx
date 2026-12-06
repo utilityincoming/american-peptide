@@ -144,7 +144,7 @@ export default function OfflineReference() {
 
       <div className="shrink-0">
         {status === 'saving' ? (
-          <span className="inline-flex items-center gap-2 rounded-lg border border-hairline px-4 py-2 text-xs font-medium text-ink/55">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-hairline px-4 py-2 text-xs font-medium text-ink-subtle">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             Saving…
           </span>
