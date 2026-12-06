@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Check, Copy, Dna, KeyRound } from 'lucide-react'
 import { PENDING_QUESTION_KEY, initialPassPage, passPagePanels, passPageReducer } from '@/lib/pass-flow'
 import { claimPass, fetchPassSummary, redeemCode, requestCheckoutUrl } from '@/lib/pass-client'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
@@ -14,6 +15,11 @@ export default function ResearchPassPage() {
   const [state, dispatch] = useReducer(passPageReducer, initialPassPage)
   const [code, setCode] = useState('')
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null)
+  // The question held while the visitor buys a pass (set on /research).
+  useLoadOnHydrate(() => {
+    const saved = sessionStorage.getItem(PENDING_QUESTION_KEY)
+    if (saved?.trim()) setPendingQuestion(saved.trim())
+  })
   const started = useRef(false)
   const sessionId = useRef<string | null>(null)
 
@@ -39,9 +45,6 @@ export default function ResearchPassPage() {
   useEffect(() => {
     if (started.current) return
     started.current = true
-    const saved = sessionStorage.getItem(PENDING_QUESTION_KEY)
-    if (saved?.trim()) setPendingQuestion(saved.trim())
-
     sessionId.current = new URLSearchParams(window.location.search).get('session_id')
     if (sessionId.current) confirmPayment()
     else loadSummary()
