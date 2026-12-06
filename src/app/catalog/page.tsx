@@ -7,6 +7,7 @@ import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/compariso
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import CatalogTelemetryBar, { MASS_SCALE_LEGEND } from '@/components/CatalogTelemetryBar'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -104,7 +105,6 @@ export default function CatalogPage() {
   const [synthesisOverride, setSynthesisOverride] = useState<boolean | null>(null)
   const synthesisOpen = synthesisOverride ?? Boolean(feature || difficulty)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
-  const [restored, setRestored] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
 
   const updateViewMode = useCallback((mode: 'grid' | 'list') => {
@@ -116,7 +116,8 @@ export default function CatalogPage() {
     }
   }, [])
 
-  useEffect(() => {
+  // Restore the view mode and comparison tray once, after hydration.
+  const restored = useLoadOnHydrate(() => {
     try {
       const savedMode = window.localStorage.getItem(VIEW_MODE_KEY)
       if (savedMode === 'grid' || savedMode === 'list') {
@@ -131,10 +132,8 @@ export default function CatalogPage() {
       }
     } catch {
       /* ignore */
-    } finally {
-      setRestored(true)
     }
-  }, [])
+  })
 
   useEffect(() => {
     if (!restored) return

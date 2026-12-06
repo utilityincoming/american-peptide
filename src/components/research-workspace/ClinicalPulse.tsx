@@ -1,13 +1,12 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useReducer, useState } from 'react'
 import { PhaseDistributionChart } from './LazyPropertyCharts'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import {
   filterIndexed,
   filtersToSearchParams,
   indexTrial,
-  mergeTrials,
   phaseDistribution,
   rapidUpdates,
   readPulseSnapshot,
@@ -16,16 +15,29 @@ import {
   whitespacePhases,
   writePulseSnapshot,
   writeSavedView,
-  type TrialDelta,
 } from '@/lib/research-workspace/pulse'
 import type { PulseFilters, SavedPulseView, TrialRecord } from '@/lib/research-workspace/types'
 import MethodsPanel from './MethodsPanel'
+import { useLoadOnHydrate } from '@/lib/use-hydrated'
+import {
+  PULSE_PAGE,
+  canLoadMore,
+  initialPulse,
+  isLoadingPage,
+  mergePage,
+  pageError,
+  pendingPulseQuery,
+  pulseData,
+  pulseReducer,
+  type PulseData,
+} from '@/lib/pulse-flow'
+import { fetchTrialsPage } from '@/lib/pulse-client'
 
-const PAGE = 40
-/** Stop after five pages so a broad query cannot walk the whole registry. */
-const MAX_LOADED = PAGE * 5
+/** First-page results per query for this page load, so switching back is instant. */
+const cache = new Map<string, PulseData>()
 
-const cache = new Map<string, { trials: TrialRecord[]; total: number; nextPageToken: string | null }>()
+/** The registry query for a filter set; an empty box searches "peptide". */
+const pulseQuery = (filters: PulseFilters) => filters.query.trim() || 'peptide'
 
 export default function ClinicalPulse({
   filters,
@@ -35,83 +47,86 @@ export default function ClinicalPulse({
   onChange: (next: PulseFilters) => void
 }) {
   const [draftQuery, setDraftQuery] = useState(filters.query)
-  const [trials, setTrials] = useState<TrialRecord[]>([])
-  const [total, setTotal] = useState(0)
-  const [nextToken, setNextToken] = useState<string | null>(null)
-  const [loadingMore, setLoadingMore] = useState(false)
-  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [error, setError] = useState('')
   const [views, setViews] = useState<SavedPulseView[]>([])
-  const [asOf, setAsOf] = useState<string | null>(null)
-  const [staleNote, setStaleNote] = useState<string | null>(null)
-  const [deltas, setDeltas] = useState<TrialDelta[]>([])
   const [windowStart, setWindowStart] = useState(0)
   const [viewName, setViewName] = useState('')
 
-  useEffect(() => {
-    setViews(readSavedViews())
-  }, [])
+  const query = pulseQuery(filters)
+  const [pulse, dispatch] = useReducer(pulseReducer, query, (q) => initialPulse(q, cache.get(q) ?? null))
 
-  useEffect(() => {
+  useLoadOnHydrate(() => setViews(readSavedViews()))
+
+  // Follow the parent's filters during render rather than in effects: a new
+  // query re-seeds the box and the results; any filter change pages back to 1.
+  const [seenQuery, setSeenQuery] = useState(filters.query)
+  if (seenQuery !== filters.query) {
+    setSeenQuery(filters.query)
     setDraftQuery(filters.query)
-  }, [filters.query])
+  }
+  if (pulse.query !== query) dispatch({ type: 'query_changed', query, cached: cache.get(query) ?? null })
+  const filterKey = [filters.phase, filters.status, filters.condition, filters.sponsor, filters.from, filters.to, filters.query].join('\u0000')
+  const [seenFilterKey, setSeenFilterKey] = useState(filterKey)
+  if (seenFilterKey !== filterKey) {
+    setSeenFilterKey(filterKey)
+    setWindowStart(0)
+  }
 
+  // First page for a query that isn't cached (debounced); falls back to the
+  // last snapshot when the registry is unreachable.
+  const pending = pendingPulseQuery(pulse)
   useEffect(() => {
-    const q = filters.query.trim() || 'peptide'
-    const hit = cache.get(q)
-    if (hit) {
-      setTrials(hit.trials)
-      setTotal(hit.total)
-      setNextToken(hit.nextPageToken)
-      setState('ready')
-      return
-    }
+    if (!pending) return
+    const q = pending
     const ctrl = new AbortController()
-    setState('loading')
-    setError('')
     const timer = window.setTimeout(async () => {
-      try {
-        const res = await fetch(`/api/trials?query=${encodeURIComponent(q)}&pageSize=${PAGE}`, { signal: ctrl.signal })
-        const json = await res.json()
-        if (!res.ok) throw new Error(json.error || 'ClinicalTrials.gov request failed')
-        const next = (json.trials ?? []) as TrialRecord[]
-        const token = typeof json.nextPageToken === 'string' ? json.nextPageToken : null
-        const prior = readPulseSnapshot(q)
-        setDeltas(prior ? trialDeltas(prior.trials, next) : [])
+      const page = await fetchTrialsPage(q, PULSE_PAGE, null, ctrl.signal)
+      if (!page) return
+      const prior = readPulseSnapshot(q)
+      if (page.ok) {
         const stamp = new Date().toISOString()
-        writePulseSnapshot({ savedAt: stamp, query: q, trials: next })
-        setAsOf(stamp)
-        setStaleNote(null)
-        cache.set(q, { trials: next, total: json.totalCount ?? next.length, nextPageToken: token })
-        setTrials(next)
-        setTotal(json.totalCount ?? next.length)
-        setNextToken(token)
-        setState('ready')
-      } catch (err) {
-        if ((err as Error).name === 'AbortError') return
-        const prior = readPulseSnapshot(q)
-        if (prior) {
-          setTrials(prior.trials)
-          setTotal(prior.trials.length)
-          setAsOf(prior.savedAt)
-          setStaleNote(`Live registry unavailable. Showing the snapshot from ${prior.savedAt}.`)
-          setDeltas([])
-          setState('ready')
-          return
+        writePulseSnapshot({ savedAt: stamp, query: q, trials: page.trials })
+        const data: PulseData = {
+          trials: page.trials,
+          total: page.totalCount ?? page.trials.length,
+          nextToken: page.nextToken,
+          asOf: stamp,
+          staleNote: null,
+          deltas: prior ? trialDeltas(prior.trials, page.trials) : [],
         }
-        setState('error')
-        setError(err instanceof Error ? err.message : 'Could not load trials')
+        cache.set(q, { ...data, deltas: [] })
+        dispatch({ type: 'loaded', query: q, data })
+      } else if (prior) {
+        dispatch({
+          type: 'loaded',
+          query: q,
+          data: {
+            trials: prior.trials,
+            total: prior.trials.length,
+            nextToken: null,
+            asOf: prior.savedAt,
+            staleNote: `Live registry unavailable. Showing the snapshot from ${prior.savedAt}.`,
+            deltas: [],
+          },
+        })
+      } else {
+        dispatch({ type: 'failed', query: q, error: page.error })
       }
     }, 250)
     return () => {
       ctrl.abort()
       window.clearTimeout(timer)
     }
-  }, [filters.query])
+  }, [pending])
 
-  useEffect(() => {
-    setWindowStart(0)
-  }, [filters.phase, filters.status, filters.condition, filters.sponsor, filters.from, filters.to, filters.query])
+  const loaded = pulseData(pulse)
+  const trials = useMemo(() => loaded?.trials ?? [], [loaded])
+  const total = loaded?.total ?? 0
+  const state = pulse.status
+  const error = pulse.status === 'error' ? pulse.error : pageError(pulse)
+  const loadingMore = isLoadingPage(pulse)
+  const asOf = loaded?.asOf ?? null
+  const staleNote = loaded?.staleNote ?? null
+  const deltas = loaded?.deltas ?? []
 
   const indexed = useMemo(() => trials.map(indexTrial), [trials])
   const shown = useMemo(() => filterIndexed(indexed, filters), [indexed, filters])
@@ -119,37 +134,25 @@ export default function ClinicalPulse({
   const gaps = useMemo(() => whitespacePhases(trials, shown), [trials, shown])
   const recent = useMemo(() => rapidUpdates(shown, new Date().toISOString().slice(0, 10)), [shown])
   const flow = useMemo(() => indicationFlow(shown), [shown])
+
   async function loadMore() {
-    const q = filters.query.trim() || 'peptide therapeutics'
-    if (!nextToken || loadingMore || trials.length >= MAX_LOADED) return
-    setLoadingMore(true)
-    setError('')
-    try {
-      const res = await fetch(
-        `/api/trials?query=${encodeURIComponent(q)}&pageSize=${PAGE}&pageToken=${encodeURIComponent(nextToken)}`,
-      )
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error || 'ClinicalTrials.gov request failed')
-      const incoming = (json.trials ?? []) as TrialRecord[]
-      const token = typeof json.nextPageToken === 'string' ? json.nextPageToken : null
-      const merged = mergeTrials(trials, incoming).slice(0, MAX_LOADED)
-      const capped = merged.length >= MAX_LOADED ? null : token
-      const reported = typeof json.totalCount === 'number' ? json.totalCount : null
-      const nextTotal = reported != null && reported >= total ? reported : total
-      writePulseSnapshot({ savedAt: new Date().toISOString(), query: q, trials: merged })
-      cache.set(q, { trials: merged, total: nextTotal, nextPageToken: capped })
-      setTrials(merged)
-      setTotal(nextTotal)
-      setNextToken(capped)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load the next page')
-    } finally {
-      setLoadingMore(false)
+    if (!loaded || !canLoadMore(pulse)) return
+    const q = pulse.query
+    dispatch({ type: 'page_started' })
+    const page = await fetchTrialsPage(q, PULSE_PAGE, loaded.nextToken)
+    if (!page) return
+    if (!page.ok) {
+      dispatch({ type: 'page_failed', query: q, error: page.error || 'Could not load the next page' })
+      return
     }
+    const merged = mergePage(loaded, page.trials, page.nextToken, page.totalCount)
+    writePulseSnapshot({ savedAt: new Date().toISOString(), query: q, trials: merged.trials })
+    cache.set(q, { ...merged, deltas: [] })
+    dispatch({ type: 'page_loaded', query: q, incoming: page.trials, nextToken: page.nextToken, reportedTotal: page.totalCount })
   }
 
   const share = typeof window === 'undefined' ? '' : `${window.location.origin}/research-workspace?${filtersToSearchParams(filters, 'pulse')}`
-  const canLoadMore = Boolean(nextToken) && trials.length < MAX_LOADED && trials.length < total
+  const moreAvailable = canLoadMore(pulse) || loadingMore
 
   return (
     <div className="space-y-6">
@@ -289,7 +292,7 @@ export default function ClinicalPulse({
           <p>
             None of the {trials.length} loaded studies match these filters. The registry reports about {total} hits for the query.
           </p>
-          {canLoadMore && (
+          {moreAvailable && (
             <button type="button" className="mt-3 rounded-lg border border-hairline px-3 py-1.5 text-sm text-ink" onClick={loadMore} disabled={loadingMore}>
               {loadingMore ? 'Loading…' : 'Load the next page'}
             </button>
@@ -371,9 +374,9 @@ export default function ClinicalPulse({
             </button>
             <span className="self-center text-xs text-ink/45">Rows {shown.length === 0 ? 0 : windowStart + 1}–{Math.min(windowStart + 25, shown.length)} of {shown.length}</span>
           </div>
-          {canLoadMore && (
+          {moreAvailable && (
             <button type="button" className="rounded-lg border border-hairline px-3 py-1.5 text-sm" onClick={loadMore} disabled={loadingMore}>
-              {loadingMore ? 'Loading…' : `Load ${PAGE} more`}
+              {loadingMore ? 'Loading…' : `Load ${PULSE_PAGE} more`}
             </button>
           )}
           {error && state === 'ready' && <p className="text-sm text-rose-300" role="alert">{error}</p>}
