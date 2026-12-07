@@ -3,6 +3,11 @@ import { Suspense } from 'react'
 import ResearchWorkspace from '@/components/research-workspace/ResearchWorkspace'
 import { RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { RESEARCH_AREAS } from '@/lib/research-areas'
+import { toPulseArea } from '@/lib/research-workspace/pulse'
+
+// Slim area matchers for the trial pulse; the full area pages stay server-side.
+const PULSE_AREAS = RESEARCH_AREAS.map(toPulseArea)
 
 export const metadata: Metadata = {
   title: RESEARCH_WORKSPACE.label,
@@ -32,7 +37,7 @@ export default function ResearchWorkspacePage() {
         </div>
       }
     >
-      <ResearchWorkspace />
+      <ResearchWorkspace areas={PULSE_AREAS} />
     </Suspense>
   )
 }

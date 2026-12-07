@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { CATEGORIES } from '@/lib/peptide-taxonomy'
-import { RESEARCH_AREAS } from '@/lib/research-areas'
+import type { PulseArea } from '@/lib/research-workspace/pulse'
 import { toCompareRow } from '@/lib/research-workspace/catalog'
 import { loadCatalog, type CatalogRecord } from '@/lib/research-workspace/catalog-client'
 import { alignSequences, residueTokens, rowsToCsv, sequenceCardMarkdown } from '@/lib/research-workspace/sequence'
@@ -17,7 +17,9 @@ const MAX = 4
 export default function CompareDashboard({
   ids,
   onIds,
+  areas,
 }: {
+  areas: PulseArea[]
   ids: string[]
   onIds: (ids: string[]) => void
 }) {
@@ -202,7 +204,7 @@ export default function CompareDashboard({
             className="mt-1 w-full rounded-lg border border-hairline bg-surface px-3 py-2 text-sm"
           >
             <option value="">All research areas</option>
-            {RESEARCH_AREAS.map((item) => (
+            {areas.map((item) => (
               <option key={item.slug} value={item.slug}>
                 {item.label}
               </option>

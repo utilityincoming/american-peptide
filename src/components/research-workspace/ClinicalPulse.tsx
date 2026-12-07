@@ -3,11 +3,11 @@
 import { seriesColor } from './chart-colors'
 import { useEffect, useMemo, useReducer, useState } from 'react'
 import { PhaseDistributionChart } from './LazyPropertyCharts'
-import { RESEARCH_AREAS } from '@/lib/research-areas'
 import {
   filterIndexed,
   filtersToSearchParams,
   indexTrial,
+  type PulseArea,
   phaseDistribution,
   rapidUpdates,
   readPulseSnapshot,
@@ -43,7 +43,9 @@ const pulseQuery = (filters: PulseFilters) => filters.query.trim() || 'peptide'
 export default function ClinicalPulse({
   filters,
   onChange,
+  areas,
 }: {
+  areas: PulseArea[]
   filters: PulseFilters
   onChange: (next: PulseFilters) => void
 }) {
@@ -129,7 +131,7 @@ export default function ClinicalPulse({
   const staleNote = loaded?.staleNote ?? null
   const deltas = loaded?.deltas ?? []
 
-  const indexed = useMemo(() => trials.map(indexTrial), [trials])
+  const indexed = useMemo(() => trials.map((trial) => indexTrial(trial, areas)), [trials, areas])
   const shown = useMemo(() => filterIndexed(indexed, filters), [indexed, filters])
   const phases = useMemo(() => phaseDistribution(shown), [shown])
   const gaps = useMemo(() => whitespacePhases(trials, shown), [trials, shown])
@@ -191,7 +193,7 @@ export default function ClinicalPulse({
         <Field label="Research area" id="pulse-cond">
           <select id="pulse-cond" className={input} value={filters.condition} onChange={(e) => onChange({ ...filters, condition: e.target.value })}>
             <option value="">Any mapped area</option>
-            {RESEARCH_AREAS.map((area) => (
+            {areas.map((area) => (
               <option key={area.slug} value={area.slug}>{area.label}</option>
             ))}
           </select>

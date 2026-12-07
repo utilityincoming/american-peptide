@@ -1,4 +1,11 @@
-import { RESEARCH_AREAS } from '@/lib/research-areas'
+import type { ResearchArea } from '@/lib/research-areas'
+
+/** The area fields the pulse reads; the server page passes these so the catalog stays server-side. */
+export type PulseArea = Pick<ResearchArea, 'slug' | 'label' | 'matchers'>
+
+export function toPulseArea({ slug, label, matchers }: ResearchArea): PulseArea {
+  return { slug, label, matchers }
+}
 import type { PulseFilters, TrialRecord } from './types'
 
 export const EMPTY_FILTERS: PulseFilters = {
@@ -76,9 +83,9 @@ export interface IndexedTrial extends TrialRecord {
   areaSlugs: string[]
 }
 
-export function indexTrial(trial: TrialRecord): IndexedTrial {
+export function indexTrial(trial: TrialRecord, areas: readonly PulseArea[]): IndexedTrial {
   const conditions = trial.conditions.join(' | ').toLowerCase()
-  const areaSlugs = RESEARCH_AREAS.filter((area) =>
+  const areaSlugs = areas.filter((area) =>
     area.matchers.some((matcher) => conditions.includes(matcher)),
   ).map((area) => area.slug)
   return {

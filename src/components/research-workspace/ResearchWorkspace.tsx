@@ -8,7 +8,7 @@ import { useCallback } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import WorkspaceErrorBoundary from './WorkspaceErrorBoundary'
 import ResearchDisclaimer from './ResearchDisclaimer'
-import { filtersFromSearchParams, filtersToSearchParams } from '@/lib/research-workspace/pulse'
+import { filtersFromSearchParams, filtersToSearchParams, type PulseArea } from '@/lib/research-workspace/pulse'
 import type { PulseFilters, WorkspaceTool } from '@/lib/research-workspace/types'
 
 const ClinicalPulse = dynamic(() => import('./ClinicalPulse'))
@@ -26,7 +26,7 @@ function toolOf(raw: string | null): WorkspaceTool {
   return 'compare'
 }
 
-export default function ResearchWorkspace() {
+export default function ResearchWorkspace({ areas }: { areas: PulseArea[] }) {
   const params = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -101,8 +101,8 @@ export default function ResearchWorkspace() {
         <p className="mt-3 text-sm text-ink-subtle">{TOOLS.find((t) => t.id === tool)?.blurb}</p>
         <div className="mt-6" role="tabpanel" id={`panel-${tool}`} aria-labelledby={`tab-${tool}`}>
           <WorkspaceErrorBoundary key={tool}>
-            {tool === 'compare' && <CompareDashboard ids={ids} onIds={setIds} />}
-            {tool === 'pulse' && <ClinicalPulse filters={filtersFromSearchParams(params)} onChange={setFilters} />}
+            {tool === 'compare' && <CompareDashboard ids={ids} onIds={setIds} areas={areas} />}
+            {tool === 'pulse' && <ClinicalPulse filters={filtersFromSearchParams(params)} onChange={setFilters} areas={areas} />}
             {tool === 'forge' && <PeptideForge initial={(params.get('seq') ?? '').toUpperCase()} onSequence={setSequence} />}
           </WorkspaceErrorBoundary>
         </div>
