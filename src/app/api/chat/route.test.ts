@@ -217,3 +217,41 @@ describe('hard caps degrade to the reference floor', () => {
     expect(mocks.refund).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('SSE streaming', () => {
+  async function events(response: Response) {
+    const text = await response.text()
+    return text
+      .split('\n\n')
+      .filter((frame) => frame.startsWith('data: '))
+      .map((frame) => JSON.parse(frame.slice(6)) as Record<string, unknown>)
+  }
+
+  it('streams deltas then a done event, unbuffered and uncached', async () => {
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'First paragraph.\n\nSecond paragraph.', usage })
+    const response = await send({ messages: [{ role: 'user', content: 'hi' }], stream: true })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('text/event-stream; charset=utf-8')
+    expect(response.headers.get('cache-control')).toBe('no-store, no-transform')
+    expect(response.headers.get('x-accel-buffering')).toBe('no')
+
+    const evs = await events(response)
+    const done = evs.at(-1)!
+    expect(done).toMatchObject({ t: 'done', provider: 'venice', degraded: false, quota })
+    // The client re-joins blocks with a blank line (src/lib/agent-stream.ts).
+    const deltas = evs.filter((e) => e.t === 'delta').map((e) => e.text)
+    expect(deltas.length).toBeGreaterThan(1)
+    expect(deltas.join('\n\n')).toBe(done.content)
+    expect(evs.slice(0, -1).every((e) => e.t !== 'done')).toBe(true)
+  })
+
+  it('ends a capped run with the refunded reference floor, not an error', async () => {
+    mocks.venice.mockResolvedValue({ ok: false, status: 0, usage, budget: 'deadline' })
+    const response = await send({ messages: [{ role: 'user', content: 'What is BPC-157?' }], stream: true })
+    const done = (await events(response)).at(-1)!
+    expect(done).toMatchObject({ t: 'done', provider: 'reference', degraded: true, degradedReason: 'deadline' })
+    expect(done.error).toBeUndefined()
+    expect(mocks.grok).not.toHaveBeenCalled()
+    expect(mocks.refund).toHaveBeenCalled()
+  })
+})

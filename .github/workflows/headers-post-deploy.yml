@@ -1,0 +1,53 @@
+name: headers post-deploy
+
+# Runs scripts/smoke-headers.mjs against each deployment Vercel reports as
+# successful. `next start` in CI covers the app; this covers what only the
+# platform does (next.config redirects, the edge, Vercel's own responses).
+#
+# Production is checked at https://americanpeptide.com. Previews sit behind
+# Vercel deployment protection: they are checked only if the repository has a
+# VERCEL_AUTOMATION_BYPASS_SECRET secret (Vercel → Settings → Deployment
+# Protection → Protection Bypass for Automation), and skipped otherwise.
+
+on:
+  deployment_status: {}
+  workflow_dispatch:
+    inputs:
+      origin:
+        description: Origin to check
+        default: https://americanpeptide.com
+
+permissions:
+  contents: read
+
+jobs:
+  headers:
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pick the origin
+        id: target
+        env:
+          INPUT_ORIGIN: ${{ inputs.origin }}
+          ENVIRONMENT: ${{ github.event.deployment.environment }}
+          DEPLOY_URL: ${{ github.event.deployment_status.environment_url }}
+          HAS_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET != '' }}
+        run: |
+          if [ -n "$INPUT_ORIGIN" ]; then origin="$INPUT_ORIGIN"
+          elif [[ "$ENVIRONMENT" == Production* ]]; then origin="https://americanpeptide.com"
+          elif [ "$HAS_BYPASS" = "true" ] && [ -n "$DEPLOY_URL" ]; then origin="$DEPLOY_URL"
+          else
+            echo "::notice::Skipping protected preview ($ENVIRONMENT): no VERCEL_AUTOMATION_BYPASS_SECRET."
+            origin=""
+          fi
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+      - name: Check security headers
+        if: steps.target.outputs.origin != ''
+        env:
+          HEADERS_SMOKE_ORIGIN: ${{ steps.target.outputs.origin }}
+          HEADERS_SMOKE_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: node scripts/smoke-headers.mjs
