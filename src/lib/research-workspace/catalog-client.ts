@@ -2,10 +2,9 @@
 //
 // Pages come from /api/v2/catalog. The first page sends If-None-Match. A 304
 // reuses the session cache. A 429 or network failure falls back to that cache,
-// then to the catalog bundled in this build.
-
-import { LISTED_PEPTIDES } from '@/lib/peptides'
-import { getAreasForPeptide } from '@/lib/research-areas'
+// then to the catalog bundled in this build. That fallback is a separate chunk
+// (./catalog-bundled), fetched only when it is needed, so the full catalog stays
+// off the page's critical path.
 
 const CACHE_KEY = 'amp-catalog-v2-cache'
 const PAGE = 100
@@ -58,24 +57,6 @@ function writeCache(body: CacheBody): void {
   } catch {
     /* quota */
   }
-}
-
-function bundled(): CatalogRecord[] {
-  return LISTED_PEPTIDES.map((peptide) => ({
-    slug: peptide.slug,
-    name: peptide.name,
-    aliases: peptide.aliases ?? [],
-    categories: peptide.categories,
-    categoryLabels: peptide.categories,
-    researchAreas: peptide.researchAreas ?? [],
-    areaSlugs: getAreasForPeptide(peptide).map((area) => area.slug),
-    sequence: peptide.sequence ?? null,
-    molecularWeight: peptide.molecularWeight ?? null,
-    molecularFormula: peptide.molecularFormula ?? null,
-    pubchemCid: peptide.pubchemCid ?? null,
-    uniprotId: peptide.uniprotId ?? null,
-    fdaApproved: Boolean(peptide.fdaApproved),
-  }))
 }
 
 function fromApi(peptide: {
@@ -144,7 +125,7 @@ export async function loadCatalog(): Promise<CatalogLoad> {
       }
     }
     return {
-      records: bundled(),
+      records: (await import('./catalog-bundled')).bundledCatalog(),
       source: 'bundled',
       fetchedAt: new Date().toISOString(),
       notice: 'Live catalog unavailable. Showing the catalog bundled with this page.',

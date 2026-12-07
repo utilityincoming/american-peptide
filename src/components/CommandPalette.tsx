@@ -3,16 +3,19 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
 import { Search } from 'lucide-react'
+import { loadSearchIndex } from '@/lib/search-index-client'
 
-// The dialog carries the whole peptide catalog and the motif-search index
-// (~150 KB gzipped). It loads on first open instead of with every page: this
-// shell, mounted in the site header, holds only the triggers and shortcuts.
+// The dialog and its search index (slim catalog cards from /api/search-index)
+// load on first open, or on hover/focus of the search button, instead of with
+// every page: this shell, mounted in the site header, holds only the triggers
+// and shortcuts.
 const loadDialog = () => import('./CommandPaletteDialog')
 const CommandPaletteDialog = dynamic(loadDialog, { ssr: false })
 
 /** Start fetching the dialog when the visitor signals intent (hover, focus, touch). */
 const prefetchDialog = () => {
   void loadDialog()
+  void loadSearchIndex()
 }
 
 export default function CommandPalette() {

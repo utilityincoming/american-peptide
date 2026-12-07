@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { alignSequences, chargeCurve, hydropathyWindow, mutationDeltas, residueTokens, rowsToCsv } from './sequence'
-import { applyTrialFilters, filterIndexed, indexTrial, mergeTrials, phaseDistribution, rapidUpdates, trialDeltas, whitespacePhases } from './pulse'
+import { applyTrialFilters, filterIndexed, indexTrial, mergeTrials, phaseDistribution, rapidUpdates, toPulseArea, trialDeltas, whitespacePhases } from './pulse'
+import { RESEARCH_AREAS } from '@/lib/research-areas'
 import type { TrialRecord } from './types'
 
 describe('alignSequences', () => {
@@ -98,7 +99,7 @@ describe('mergeTrials', () => {
 
 describe('trial index', () => {
   it('maps a condition onto a research-area slug and filters exactly', () => {
-    const indexed = TRIALS.map(indexTrial)
+    const indexed = TRIALS.map((trial) => indexTrial(trial, RESEARCH_AREAS.map(toPulseArea)))
     const weight = indexed.find((t) => t.nctId === 'NCT1')
     expect(weight?.areaSlugs).toContain('weight-loss')
     expect(weight?.statusClass).toBe('recruiting')

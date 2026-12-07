@@ -6,7 +6,8 @@ import {
   parseCatalogChain,
 } from '@/lib/peptide-properties'
 import { gravy, peptideMass } from '@/lib/amino-acids'
-import { CATEGORIES, type Peptide } from '@/lib/peptides'
+import type { Peptide } from '@/lib/peptides'
+import { CATEGORIES } from '@/lib/peptide-taxonomy'
 import { getPubchemVerification } from '@/lib/verification'
 import type { CompareRow } from './types'
 

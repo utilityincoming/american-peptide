@@ -55,7 +55,11 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
   (e.g. quota_exhausted, capacity, unpaid, invalid, expired, unavailable).
 - Accessibility is held at zero axe violations (WCAG 2.2 AA, light and dark).
   CI runs scripts/smoke-a11y.mjs; add a path to its PAGES list for each new kind
-  of page. Text colours come from theme tokens (text-ink, text-ink-muted,
+  of page.
+- Client bundles never import @/lib/peptides (the full catalog, ~150 KB gzip).
+  A 'use client' page gets slim records from its server page.tsx (see
+  catalog-card.ts, peptide-ref.ts, coa-core.ts). CI's scripts/smoke-bundle.mjs
+  fails on catalog text in first-load JS and on per-page size budgets. Text colours come from theme tokens (text-ink, text-ink-muted,
   text-ink-subtle, text-accent*, var(--hue-*)), never low-opacity ink/accent or
   fixed hex; eslint flags those.
 
