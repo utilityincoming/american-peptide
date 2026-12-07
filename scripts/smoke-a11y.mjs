@@ -6,6 +6,12 @@
 //   node scripts/smoke-a11y.mjs            # against http://localhost:3000
 //   A11Y_SMOKE_ORIGIN=http://localhost:3100 node scripts/smoke-a11y.mjs
 //   node scripts/smoke-a11y.mjs /bpc-157   # just these paths
+//   node scripts/smoke-a11y.mjs --crawl    # every page linked from /, not just PAGES
+//
+// --crawl follows same-origin links in the server HTML from the home page and
+// checks every HTML page it reaches, plus up to three query-string variants
+// per page (prefilled tools). It finds pages the sitemap leaves out (noindex
+// betas, hubs) and takes a few minutes, so CI runs the PAGES list instead.
 //
 // Limit: axe reports text over a gradient or image background as "needs
 // review", not as a violation, so those spots aren't covered here. The
@@ -36,9 +42,44 @@ const PAGES = [
   '/tools/tracker', '/tools/lab',
   '/learn', '/learn/evidence-hierarchy', '/synthesis', '/methodology',
   '/bpc-157', '/glp-1', '/melanocortin', '/muscle-preservation', '/immune-peptides',
-  '/about', '/about/contact', '/developers', '/press',
+  '/about', '/about/contact', '/developers', '/press', '/buy',
 ]
-const pages = process.argv.slice(2).length ? process.argv.slice(2) : PAGES
+const args = process.argv.slice(2)
+const pages = args.includes('--crawl') ? await crawl() : args.length ? args : PAGES
+
+async function crawl() {
+  const skip = /^\/(api|_next|admin)\b|\.[a-z0-9]+$|opengraph-image|twitter-image/i
+  const seen = new Set(['/'])
+  const html = []
+  const variants = new Map()
+  let queue = ['/']
+  while (queue.length) {
+    const next = []
+    await Promise.all(queue.map(async (path) => {
+      // manual: /go/ affiliate links redirect off-site; only this site's pages count.
+      const res = await fetch(origin + path, { redirect: 'manual' }).catch(() => null)
+      if (!res?.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) return
+      html.push(path)
+      for (const [, href] of (await res.text()).matchAll(/href="([^"#]+)/g)) {
+        let url
+        try { url = new URL(href.replace(/&amp;/g, '&'), origin + path) } catch { continue }
+        if (url.origin !== origin || skip.test(url.pathname)) continue
+        const key = url.pathname + url.search
+        if (seen.has(key)) continue
+        if (url.search) {
+          const n = variants.get(url.pathname) ?? 0
+          if (n >= 3) continue
+          variants.set(url.pathname, n + 1)
+        }
+        seen.add(key)
+        next.push(key)
+      }
+    }))
+    queue = next
+  }
+  console.log(`Crawl reached ${html.length} HTML pages from ${origin}/`)
+  return html.sort()
+}
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })

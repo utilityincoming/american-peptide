@@ -2,8 +2,8 @@
 // The points come only from trustScore() in vendors.ts. This file decides
 // which signals the text supports. Policy flags are never inferred.
 
-import { analyzeCoa, type CoaReport } from '@/lib/coa'
-import { trustScore, TRUST_RUBRIC, type Vendor, type VendorTrust } from '@/lib/vendors'
+import { analyzeCoaWith, type CoaPeptide, type CoaReport } from '@/lib/coa-core'
+import { trustScore, TRUST_RUBRIC, type VendorTrust } from '@/lib/vendor-trust'
 
 const INDEPENDENT = /janoshik|mz biolabs|eurofins|third[ -]?party|independent (lab|testing)|iso\s*\/?\s*iec\s*17025/i
 
@@ -22,10 +22,11 @@ export interface ScoredReport {
   missing: string[]
 }
 
-export function signalsForText(text: string, policies: PolicyFlags): ScoredReport {
+/** catalog: the records COA grading detects against (the page passes slim ones). */
+export function signalsForText(text: string, policies: PolicyFlags, catalog: readonly CoaPeptide[]): ScoredReport {
   const trimmed = text.trim()
   const unrecognized = trimmed.replace(/\s+/g, '').length < 40
-  const report = analyzeCoa(trimmed)
+  const report = analyzeCoaWith(trimmed, catalog)
   const lot = report.fields.find((field) => field.key === 'lotDates')?.found ?? false
   const trust: VendorTrust = {
     coaOnFile: !unrecognized && report.fields.some((field) => field.found),
@@ -38,7 +39,7 @@ export function signalsForText(text: string, policies: PolicyFlags): ScoredRepor
   return {
     report,
     trust,
-    sourcingScore: trustScore({ trust } as Vendor),
+    sourcingScore: trustScore({ trust }),
     unrecognized,
     missing,
   }
@@ -46,7 +47,7 @@ export function signalsForText(text: string, policies: PolicyFlags): ScoredRepor
 
 export function signalsFromFlags(trust: VendorTrust): { score: number; missing: string[] } {
   return {
-    score: trustScore({ trust } as Vendor),
+    score: trustScore({ trust }),
     missing: TRUST_RUBRIC.filter((row) => !trust[row.key]).map((row) => row.label),
   }
 }

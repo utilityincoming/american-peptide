@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import { CATEGORIES } from '@/lib/peptide-taxonomy'
-import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { ATTRIBUTION, rowsToCsv } from '@/lib/research-workspace/sequence'
 import MethodsPanel from '@/components/research-workspace/MethodsPanel'
 
@@ -29,7 +28,12 @@ interface SavedView {
   fda: string
 }
 
-export default function CatalogFeed() {
+export interface FeedArea {
+  slug: string
+  label: string
+}
+
+export default function CatalogFeed({ areas }: { areas: FeedArea[] }) {
   const [apiKey, setApiKey] = useState('')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
@@ -101,7 +105,7 @@ export default function CatalogFeed() {
         </select>
         <select aria-label="Research area" value={area} onChange={(event) => setArea(event.target.value)} className="rounded-lg border border-hairline bg-surface px-3 py-2 text-sm">
           <option value="">Any research area</option>
-          {RESEARCH_AREAS.map((item) => <option key={item.slug} value={item.slug}>{item.label}</option>)}
+          {areas.map((item) => <option key={item.slug} value={item.slug}>{item.label}</option>)}
         </select>
         <select aria-label="FDA flag" value={fda} onChange={(event) => setFda(event.target.value)} className="rounded-lg border border-hairline bg-surface px-3 py-2 text-sm">
           <option value="">Any FDA flag</option>

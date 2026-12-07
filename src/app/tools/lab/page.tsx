@@ -4,6 +4,13 @@ import { Suspense } from 'react'
 import LabTools from '@/components/lab-tools/LabTools'
 import { breadcrumbJsonLd, webApplicationJsonLd } from '@/lib/schema'
 import RelatedCatalog from '@/components/RelatedCatalog'
+import { toCoaPeptide } from '@/lib/coa-core'
+import { PEPTIDES } from '@/lib/peptides'
+import { RESEARCH_AREAS } from '@/lib/research-areas'
+
+// Slim records for COA grading in the browser; full monographs stay server-side.
+const COA_CATALOG = PEPTIDES.map(toCoaPeptide)
+const AREAS = RESEARCH_AREAS.map(({ slug, label }) => ({ slug, label }))
 
 const SITE = 'https://americanpeptide.com'
 
@@ -33,7 +40,7 @@ export default function LabToolsPage() {
         <h1 className="text-sm font-medium">Lab tools</h1>
       </header>
       <Suspense fallback={<p className="px-8 py-16 text-sm text-ink-subtle">Loading lab tools…</p>}>
-        <LabTools />
+        <LabTools coaCatalog={COA_CATALOG} areas={AREAS} />
       </Suspense>
       <RelatedCatalog slugs={['bpc-157', 'tb-500', 'semaglutide', 'ghk-cu']} heading="Use with these peptides" />
     </>

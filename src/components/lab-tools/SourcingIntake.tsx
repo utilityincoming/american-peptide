@@ -5,7 +5,7 @@ import { signalsFromFlags } from '@/lib/lab-tools/signals'
 import { DEFAULT_CONTACT_EMAIL } from '@/lib/contact'
 import { ATTRIBUTION } from '@/lib/research-workspace/sequence'
 import MethodsPanel from '@/components/research-workspace/MethodsPanel'
-import { TRUST_RUBRIC, type VendorTrust } from '@/lib/vendors'
+import { TRUST_RUBRIC, type VendorTrust } from '@/lib/vendor-trust'
 
 const QUEUE = 'amp-sourcing-intake-queue'
 
