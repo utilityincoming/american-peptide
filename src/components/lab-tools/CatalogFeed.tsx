@@ -123,7 +123,7 @@ export default function CatalogFeed() {
           ))}
         </div>
       )}
-      {remaining != null && <p className="text-xs text-ink/50">Rate-limit or quota remaining on the last response: {remaining}. A low number means the next calls may be refused until the window resets.</p>}
+      {remaining != null && <p className="text-xs text-ink-subtle">Rate-limit or quota remaining on the last response: {remaining}. A low number means the next calls may be refused until the window resets.</p>}
       {state === 'loading' && <p role="status" className="text-sm text-ink-subtle">Querying the catalog…</p>}
       {state === 'error' && <p role="alert" className="text-sm text-rose-300">{error}</p>}
       {state === 'ready' && rows.length === 0 && <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-subtle">No catalog rows for this filter.</p>}
@@ -135,7 +135,7 @@ export default function CatalogFeed() {
           </div>
           <div className="overflow-x-auto rounded-2xl border border-hairline">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-fill text-xs uppercase tracking-wide text-ink/45">
+              <thead className="bg-fill text-xs uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-3 py-2">Peptide</th>
                   <th className="px-3 py-2">Mass</th>

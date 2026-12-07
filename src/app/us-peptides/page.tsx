@@ -70,35 +70,35 @@ const STANDARD = [
     pts: TRUST_WEIGHTS.coaOnFile,
     label: 'COA on file',
     body: 'A certificate of analysis you can actually pull for the product — the paperwork, not a promise.',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
   },
   {
     key: 'independent',
     pts: TRUST_WEIGHTS.thirdPartyTested,
     label: 'Independent testing',
     body: 'HPLC and mass spec run by an outside lab (Janoshik, MZ Biolabs) — not an in-house bench grading its own homework.',
-    color: '#38BDF8',
+    color: 'var(--hue-sky)',
   },
   {
     key: 'perbatch',
     pts: TRUST_WEIGHTS.perBatchTesting,
     label: 'Per-batch, lot-matched',
     body: 'Every batch tested and the certificate matched to your specific lot — not one reference batch reused forever.',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
   },
   {
     key: 'reship',
     pts: TRUST_WEIGHTS.reshipPolicy,
     label: 'Reship on loss',
     body: 'A published policy for a package that arrives damaged or never arrives at all.',
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
   },
   {
     key: 'refund',
     pts: TRUST_WEIGHTS.refundPolicy,
     label: 'Refund policy',
     body: 'A stated money-back or returns policy you can hold them to.',
-    color: '#F472B6',
+    color: 'var(--hue-pink)',
   },
 ]
 
@@ -200,7 +200,7 @@ export default function MadeInUsaPage() {
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">Made in USA</span>
       </header>
 
@@ -223,7 +223,7 @@ export default function MadeInUsaPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             American-Made,
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               Independently Verified
             </span>
           </h1>
@@ -250,19 +250,19 @@ export default function MadeInUsaPage() {
                 {[
                   {
                     icon: <Building2 className="h-4 w-4" />,
-                    color: '#7EE0B5',
+                    color: 'var(--hue-green)',
                     title: 'One jurisdiction',
                     body: 'A domestic parcel stays inside a single set of rules — no customs interception lottery, no ambiguous re-import status on the way to your bench.',
                   },
                   {
                     icon: <ShieldCheck className="h-4 w-4" />,
-                    color: '#818CF8',
+                    color: 'var(--accent-indigo)',
                     title: 'Accountability',
                     body: 'A US operator with a real card processor behind it means your chargeback protection rides along with the order — recourse a crypto-only overseas checkout cannot offer.',
                   },
                   {
                     icon: <Activity className="h-4 w-4" />,
-                    color: '#38BDF8',
+                    color: 'var(--hue-sky)',
                     title: 'Faster, colder',
                     body: 'Days, not weeks in transit — which matters for material that ships lyophilized and is happiest spending less time in a mail truck.',
                   },
@@ -274,7 +274,7 @@ export default function MadeInUsaPage() {
                   >
                     <div
                       className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: `${c.color}18`, color: c.color }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${c.color} 9%, transparent)`, color: c.color }}
                     >
                       {c.icon}
                     </div>
@@ -355,7 +355,7 @@ export default function MadeInUsaPage() {
                                   <p className="mb-3 rounded-lg border border-amber-400/30 bg-amber-400/[0.08] px-3 py-2 text-sm font-semibold text-amber-300">
                                     {v.affiliate.offer}
                                     {v.affiliate.code ? (
-                                      <span className="ml-1 font-normal text-amber-300/80">
+                                      <span className="ml-1 font-normal text-amber-300">
                                         Code{' '}
                                         <span className="font-mono font-semibold">
                                           {v.affiliate.code}
@@ -372,7 +372,7 @@ export default function MadeInUsaPage() {
                                       <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-accent" />
                                       {signals.length} trust{' '}
                                       {signals.length === 1 ? 'signal' : 'signals'}
-                                      <ChevronRight className="h-3 w-3 text-ink/40 transition-transform group-open:rotate-90" />
+                                      <ChevronRight className="h-3 w-3 text-ink-subtle transition-transform group-open:rotate-90" />
                                     </summary>
                                     <ul className="mt-2.5 grid gap-1.5 text-xs sm:grid-cols-2">
                                       {signals.map((s) => (
@@ -403,7 +403,7 @@ export default function MadeInUsaPage() {
                                   </a>
                                   <Link
                                     href={`/vendors/${v.id}`}
-                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent/80 transition-colors hover:text-accent"
+                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent"
                                   >
                                     Read the full review
                                     <ArrowRight className="h-3.5 w-3.5" />
@@ -411,7 +411,7 @@ export default function MadeInUsaPage() {
                                 </div>
 
                                 {v.notes && (
-                                  <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-400/70">
+                                  <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-400">
                                     <Info
                                       className="mt-0.5 h-3 w-3 shrink-0"
                                       strokeWidth={2}
@@ -455,7 +455,7 @@ export default function MadeInUsaPage() {
                       evidence — a supplier can never buy a better score.
                     </p>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-ink/40 transition-transform group-open:rotate-90" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-open:rotate-90" />
                 </summary>
 
                 <div className="border-t border-hairline p-5">
@@ -482,7 +482,7 @@ export default function MadeInUsaPage() {
                       >
                         <div
                           className="mt-0.5 flex h-7 w-11 shrink-0 items-center justify-center rounded-md text-xs font-bold"
-                          style={{ backgroundColor: `${s.color}1A`, color: s.color }}
+                          style={{ backgroundColor: `color-mix(in srgb, ${s.color} 10%, transparent)`, color: s.color }}
                         >
                           {s.pts}
                         </div>
@@ -502,7 +502,7 @@ export default function MadeInUsaPage() {
                         className="rounded-xl border border-hairline bg-surface p-4"
                       >
                         <p className="mb-1 text-sm font-semibold text-ink/85">{tier.label}</p>
-                        <p className="text-xs leading-relaxed text-ink/50">{tier.blurb}</p>
+                        <p className="text-xs leading-relaxed text-ink-subtle">{tier.blurb}</p>
                       </div>
                     ))}
                   </div>
@@ -547,7 +547,7 @@ export default function MadeInUsaPage() {
 
             {/* Disclaimer */}
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
               <div className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 AmericanPeptide.com is not a store, a manufacturer, or a medical
@@ -626,7 +626,7 @@ export default function MadeInUsaPage() {
                       </p>
                       <p className="text-xs text-ink-subtle">{link.sub}</p>
                     </div>
-                    <ChevronRight className="h-3.5 w-3.5 text-ink/20 transition-colors group-hover:text-ink/50" />
+                    <ChevronRight className="h-3.5 w-3.5 text-ink-subtle transition-colors group-hover:text-ink-subtle" />
                   </Link>
                 ))}
               </div>

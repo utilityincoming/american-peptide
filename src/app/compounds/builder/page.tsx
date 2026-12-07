@@ -262,7 +262,7 @@ export default function PeptideForgePage() {
         >
           Compounds
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="flex items-center gap-1.5 text-sm font-medium">
           <PeptideForgeIcon className="h-4 w-4 text-accent" />
           PeptideForge
@@ -507,7 +507,7 @@ export default function PeptideForgePage() {
             {original && source.seq?.includes('-') && <p className="text-sm text-ink-muted">Masses include the imported terminal caps. The sequence diagram and other properties describe the uncapped backbone.</p>}
             {sequenceString && sequenceString.length <= 512 && <Link href={toolHref('coa', workingState)} className="my-2 inline-block text-accent underline">Inspect theoretical mass spectrum</Link>}
             {sequenceString && (
-              <p className="mt-4 break-all rounded-lg border border-hairline bg-black/30 px-3 py-2 font-mono text-[11px] text-accent">
+              <p className="mt-4 break-all rounded-lg border border-hairline bg-code px-3 py-2 font-mono text-[11px] text-accent">
                 {sequenceString}
               </p>
             )}
@@ -564,7 +564,7 @@ export default function PeptideForgePage() {
                         >
                           {ch.title}
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] text-accent/70">
+                        <span className="shrink-0 font-mono text-[10px] text-accent">
                           +{ch.xp}
                         </span>
                       </div>

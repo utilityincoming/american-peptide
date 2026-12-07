@@ -62,7 +62,7 @@ const READOUTS = [
     trial: 'EMBRAZE · Phase 2 (Scholar Rock)',
     finding:
       'Tirzepatide alone lost 30% of weight as lean mass; apitegromab preserved 54.9% of it (~1.9 kg / 4.2 lb), and was generally well tolerated.',
-    color: '#A6F0CC',
+    color: 'var(--hue-mint)',
   },
   {
     slug: 'bimagrumab',
@@ -70,7 +70,7 @@ const READOUTS = [
     trial: 'Phase 2 (Lilly / Versanis)',
     finding:
       'The combination reached ~22.1% weight loss with ~92.8% of it from fat, versus 71.8% fat for semaglutide alone; bimagrumab alone lost ~10.8% essentially all from fat.',
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
   },
   {
     slug: 'trevogrumab',
@@ -78,7 +78,7 @@ const READOUTS = [
     trial: 'COURAGE · Phase 2 (Regeneron)',
     finding:
       '~35% of semaglutide-alone weight loss was lean mass; adding trevogrumab preserved an estimated 50–80% of it while deepening fat loss.',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
   },
   {
     slug: 'garetosmab',
@@ -86,7 +86,7 @@ const READOUTS = [
     trial: 'COURAGE · Phase 2 (Regeneron)',
     finding:
       'The trevogrumab + garetosmab triplet preserved ~80.9% of the lean mass semaglutide alone would have cost — the best profile, but with more tolerability-driven dropouts.',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
   },
 ]
 
@@ -95,28 +95,28 @@ const CLASSES = [
   {
     n: 1,
     label: 'Ligand-neutralizing antibody',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
     how: 'Binds the mature growth factor in circulation before it reaches the receptor. The most direct block — one ligand at a time.',
     members: ['Trevogrumab (myostatin)', 'Garetosmab (activin A)'],
   },
   {
     n: 2,
     label: 'Precursor-selective antibody',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     how: 'Binds the inactive pro/latent form of myostatin and blocks its activation — a selectivity meant to spare related factors like GDF11 and the activins.',
     members: ['Apitegromab', 'Emugrobart (also clears it)'],
   },
   {
     n: 3,
     label: 'Receptor-level blocker',
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
     how: 'Blocks the shared ActRII receptor itself, shutting off myostatin and activin signaling at once — the broadest mechanism, and the one that most reliably adds muscle.',
     members: ['Bimagrumab'],
   },
   {
     n: 4,
     label: 'Natural antagonist',
-    color: '#A6F0CC',
+    color: 'var(--hue-mint)',
     how: 'Follistatin is the body’s own brake-release: it sequesters myostatin and activin away from the receptor. Studied as a protein and, more potently, as a gene-therapy payload.',
     members: ['Follistatin'],
   },
@@ -187,12 +187,12 @@ const TONE: Record<
   },
   clinical: {
     label: 'Clinical',
-    className: 'bg-[#818CF8]/12 text-[#a5aefc]',
+    className: 'bg-accent-indigo/12 text-accent-indigo',
     Icon: Activity,
   },
   mixed: {
     label: 'Mixed',
-    className: 'bg-[#FB923C]/12 text-[#fbb072]',
+    className: 'bg-[var(--hue-orange)]/12 text-[color:var(--hue-orange)]',
     Icon: AlertCircle,
   },
   stopped: {
@@ -278,7 +278,7 @@ export default function MusclePreservationPage() {
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">Home</Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">Muscle Preservation</span>
       </header>
 
@@ -301,7 +301,7 @@ export default function MusclePreservationPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             The quality of the
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               weight you lose
             </span>
           </h1>
@@ -358,7 +358,7 @@ export default function MusclePreservationPage() {
                 <div className="flex h-8 w-full overflow-hidden rounded-lg">
                   <div
                     className="flex items-center justify-center text-[11px] font-medium text-[#0E1512]"
-                    style={{ width: '68%', backgroundColor: '#7EE0B5' }}
+                    style={{ width: '68%', backgroundColor: 'var(--hue-green)' }}
                   >
                     ~60–75% fat
                   </div>
@@ -621,7 +621,7 @@ export default function MusclePreservationPage() {
             </section>
 
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
               <p className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 Except for garetosmab (approved for FOP only), none of the agents
@@ -636,7 +636,7 @@ export default function MusclePreservationPage() {
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-hairline bg-fill p-5">
               <p className="mb-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                <ShieldCheck className="h-3.5 w-3.5 text-accent/70" />
+                <ShieldCheck className="h-3.5 w-3.5 text-accent" />
                 The axis in the catalog
               </p>
               {[
@@ -657,7 +657,7 @@ export default function MusclePreservationPage() {
                     <p className="text-sm font-medium text-ink/80 transition-colors group-hover:text-accent">{e.name}</p>
                     <p className="text-xs text-ink-subtle">{e.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-accent" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-accent" />
                 </Link>
               ))}
             </div>
@@ -680,7 +680,7 @@ export default function MusclePreservationPage() {
                     <p className="text-sm font-medium text-ink/70 transition-colors group-hover:text-ink">{l.label}</p>
                     <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-ink-subtle" />
                 </Link>
               ))}
             </div>
@@ -690,7 +690,7 @@ export default function MusclePreservationPage() {
                 <Zap className="h-4 w-4 text-accent" />
                 Ask the Peptide Agent
               </p>
-              <p className="mb-3 text-xs leading-relaxed text-ink/50">
+              <p className="mb-3 text-xs leading-relaxed text-ink-subtle">
                 Citation-backed answers on the myostatin axis, grounded in
                 PubMed, PubChem, and ClinicalTrials.gov.
               </p>

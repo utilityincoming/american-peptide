@@ -76,7 +76,7 @@ export default function VendorsIndexPage() {
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">Vendor reviews</span>
       </header>
 
@@ -97,7 +97,7 @@ export default function VendorsIndexPage() {
           </div>
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Peptide vendor{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               reviews
             </span>
           </h1>
@@ -119,7 +119,7 @@ export default function VendorsIndexPage() {
               <FlaskConical className="h-4 w-4 text-accent" />
             </div>
             <p className="mb-1 text-sm font-semibold text-accent">Reference edition</p>
-            <p className="mb-4 text-sm leading-relaxed text-ink/50">
+            <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
               This edition is a research reference only — no vendor listings.
               AmericanPeptide never sells peptides; the scored vendor reviews are
               available on the web.
@@ -187,7 +187,7 @@ export default function VendorsIndexPage() {
                         )}
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent/70 transition-colors group-hover:text-accent">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition-colors group-hover:text-accent">
                       Read review
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>

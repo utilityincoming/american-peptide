@@ -13,8 +13,8 @@ import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
-const A = '#7EE0B5'
-const B = '#818CF8'
+const A = 'var(--hue-green)'
+const B = 'var(--accent-indigo)'
 
 interface RouteParams {
   params: Promise<{ pair: string }>
@@ -127,7 +127,7 @@ export default async function ComparePage({ params }: RouteParams) {
         <Link href={c.breadcrumb.href} className="text-sm text-ink-subtle transition-colors hover:text-ink">
           {c.breadcrumb.label}
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">
           {c.aName} vs {c.bName}
         </span>
@@ -147,14 +147,14 @@ export default async function ComparePage({ params }: RouteParams) {
           <div className="mb-5 flex flex-wrap gap-2">
             <span
               className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-medium"
-              style={{ borderColor: `${A}40`, background: `${A}14`, color: A }}
+              style={{ borderColor: `color-mix(in srgb, ${A} 25%, transparent)`, background: `color-mix(in srgb, ${A} 8%, transparent)`, color: A }}
             >
               {c.aName} · {c.aPill}
             </span>
-            <span className="self-center text-ink/20">vs</span>
+            <span className="self-center text-ink-subtle">vs</span>
             <span
               className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-medium"
-              style={{ borderColor: `${B}40`, background: `${B}14`, color: B }}
+              style={{ borderColor: `color-mix(in srgb, ${B} 25%, transparent)`, background: `color-mix(in srgb, ${B} 8%, transparent)`, color: B }}
             >
               {c.bName} · {c.bPill}
             </span>
@@ -228,7 +228,7 @@ export default async function ComparePage({ params }: RouteParams) {
                 <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">{sec.title}</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {sec.columns.map((col) => {
-                    const accent = col.accent === 'a' ? A : col.accent === 'b' ? B : '#9CA3AF'
+                    const accent = col.accent === 'a' ? A : col.accent === 'b' ? B : 'var(--hue-slate)'
                     return (
                       <div key={col.heading} className="rounded-2xl border border-hairline bg-fill p-5">
                         <h3 className="mb-3 text-sm font-semibold" style={{ color: accent }}>{col.heading}</h3>
@@ -305,7 +305,7 @@ export default async function ComparePage({ params }: RouteParams) {
             {/* Verdict */}
             {c.verdict && (
               <section className="rounded-2xl border border-accent/15 bg-accent/[0.04] p-6">
-                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent/80">{c.verdict.title}</h2>
+                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">{c.verdict.title}</h2>
                 <div className="space-y-3 text-sm leading-relaxed text-ink/70">
                   {c.verdict.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
@@ -359,12 +359,12 @@ export default async function ComparePage({ params }: RouteParams) {
                 </div>
                 <div className="mt-4 flex flex-col gap-1.5 border-t border-hairline pt-3 text-[13px]">
                   {c.aSlug && (
-                    <Link href={`/catalog/${c.aSlug}`} className="inline-flex items-center gap-1 text-accent/80 hover:text-accent">
+                    <Link href={`/catalog/${c.aSlug}`} className="inline-flex items-center gap-1 text-accent hover:underline">
                       {c.aName} in catalog <ArrowRight className="h-3 w-3" />
                     </Link>
                   )}
                   {c.bSlug && (
-                    <Link href={`/catalog/${c.bSlug}`} className="inline-flex items-center gap-1 text-accent/80 hover:text-accent">
+                    <Link href={`/catalog/${c.bSlug}`} className="inline-flex items-center gap-1 text-accent hover:underline">
                       {c.bName} in catalog <ArrowRight className="h-3 w-3" />
                     </Link>
                   )}

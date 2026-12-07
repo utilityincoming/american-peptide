@@ -45,7 +45,7 @@ function topVendorsFor(slugs: string[]): Vendor[] {
  */
 export default function SourcingCard({
   slugs,
-  accent = '#7EE0B5',
+  accent = 'var(--hue-green)',
   className = '',
 }: SourcingCardProps) {
   const vendors = topVendorsFor(slugs)
@@ -95,12 +95,12 @@ export default function SourcingCard({
   return (
     <div
       className={`rounded-xl border p-5 ${className}`}
-      style={{ borderColor: `${accent}33`, backgroundColor: `${accent}0D` }}
+      style={{ borderColor: `color-mix(in srgb, ${accent} 20%, transparent)`, backgroundColor: `color-mix(in srgb, ${accent} 5%, transparent)` }}
     >
       <div className="mb-3 flex items-center gap-2.5">
         <div
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accent}1A`, color: accent }}
+          style={{ backgroundColor: `color-mix(in srgb, ${accent} 10%, transparent)`, color: accent }}
         >
           <Building2 className="h-4 w-4" />
         </div>
@@ -154,7 +154,7 @@ export default function SourcingCard({
         href={vendorHref(best)}
         target="_blank"
         rel="sponsored nofollow noopener"
-        className="flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
+        className="flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-on-hue transition-opacity hover:opacity-90"
         style={{ backgroundColor: accent }}
       >
         Visit {best.name}
@@ -200,7 +200,7 @@ export default function SourcingCard({
           dressed as "best trust". Links through the same /go chokepoint. */}
       {!featured && spotlight && spotlight.affiliate?.offer && (
         <div className="mt-4 rounded-lg border border-amber-400/30 bg-amber-400/[0.08] p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-300/90">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-300">
             Featured partner · paid
           </p>
           <p className="mt-1 text-sm font-semibold text-amber-200">
@@ -216,7 +216,7 @@ export default function SourcingCard({
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           {spotlight.affiliate.code && (
-            <p className="mt-1.5 text-center text-[11px] leading-relaxed text-amber-200/70">
+            <p className="mt-1.5 text-center text-[11px] leading-relaxed text-amber-200">
               Discount applies automatically — or enter{' '}
               <span className="font-mono font-semibold text-amber-100">
                 {spotlight.affiliate.code}
@@ -230,7 +230,7 @@ export default function SourcingCard({
       {/* Non-featured: caveats render inline. Featured: the SpotlightComparison
           above already carries the safety line + fine-print expander. */}
       {!featured && best.notes && (
-        <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-400/70">
+        <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-400">
           <Info className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
           <span>{best.notes}</span>
         </p>

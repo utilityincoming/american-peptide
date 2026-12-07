@@ -55,11 +55,11 @@ const BP_FULL = `AmericanPeptide.com is an independent, AI-assisted research pla
 // ── The Standard: derived from the live TRUST_WEIGHTS so the bar always sums
 //    to whatever the rubric actually is. ─────────────────────────────────────
 const STANDARD = [
-  { key: 'reshipPolicy', label: 'Reship policy', color: '#7EE0B5', note: 'stands behind a lost or seized order.' },
-  { key: 'refundPolicy', label: 'Refund policy', color: '#D2FBE6', note: 'a stated, honored return path.' },
-  { key: 'thirdPartyTested', label: 'Third-party tested', color: '#60A5FA', note: 'an outside lab, not the seller.' },
-  { key: 'coaOnFile', label: 'COA on file', color: '#818CF8', note: 'a certificate the buyer can actually see.' },
-  { key: 'perBatchTesting', label: 'Per-batch testing', color: '#A78BFA', note: 'every lot, not one sample once.' },
+  { key: 'reshipPolicy', label: 'Reship policy', color: 'var(--hue-green)', note: 'stands behind a lost or seized order.' },
+  { key: 'refundPolicy', label: 'Refund policy', color: 'var(--hue-mint)', note: 'a stated, honored return path.' },
+  { key: 'thirdPartyTested', label: 'Third-party tested', color: 'var(--accent-blue)', note: 'an outside lab, not the seller.' },
+  { key: 'coaOnFile', label: 'COA on file', color: 'var(--accent-indigo)', note: 'a certificate the buyer can actually see.' },
+  { key: 'perBatchTesting', label: 'Per-batch testing', color: 'var(--accent-purple)', note: 'every lot, not one sample once.' },
 ] as const
 
 const standardTotal = STANDARD.reduce((sum, s) => sum + TRUST_WEIGHTS[s.key], 0)
@@ -155,7 +155,7 @@ export default function PressPage() {
 
           <h1 className="max-w-[16ch] text-4xl font-bold leading-[1.03] tracking-tight md:text-6xl">
             The trust layer for{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               peptide research.
             </span>
           </h1>
@@ -481,7 +481,7 @@ export default function PressPage() {
               {STANDARD.map((s) => (
                 <div
                   key={s.key}
-                  className="grid place-items-center font-mono text-[13px] font-medium text-[#06120E]"
+                  className="grid place-items-center font-mono text-[13px] font-medium text-on-hue"
                   style={{ width: `${(TRUST_WEIGHTS[s.key] / standardTotal) * 100}%`, background: s.color }}
                 >
                   {TRUST_WEIGHTS[s.key]}
@@ -509,7 +509,7 @@ export default function PressPage() {
                 An affiliate relationship adds nothing to a score and is always disclosed. Accurate
                 pages rank the most transparent source first because it earned it - no thumb on the
                 scale.{' '}
-                <Link href="/methodology" className="text-accent hover:underline">
+                <Link href="/methodology" className="text-accent underline underline-offset-2">
                   Read the full Standard →
                 </Link>
               </p>
@@ -654,7 +654,7 @@ export default function PressPage() {
                 key={q}
                 className="flex gap-3 border-l-2 border-accent py-1.5 pl-5 pr-2"
               >
-                <Quote className="mt-1 h-4 w-4 shrink-0 text-accent/50" strokeWidth={2} />
+                <Quote className="mt-1 h-4 w-4 shrink-0 text-accent" strokeWidth={2} />
                 <p className="font-display text-lg font-medium leading-snug tracking-tight text-ink">
                   {q}
                 </p>
@@ -726,8 +726,8 @@ export default function PressPage() {
 
           {/* Research-use echo */}
           <div className="mt-6 rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] px-5 py-4">
-            <p className="text-xs leading-relaxed text-amber-400/60">
-              <span className="font-semibold text-amber-400/80">Research use only: </span>
+            <p className="text-xs leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">Research use only: </span>
               AmericanPeptide.com is an AI-assisted computational research platform, not a medical
               device or clinical decision-support system. All outputs are computational hypotheses
               requiring independent experimental validation, and nothing here is medical advice or an

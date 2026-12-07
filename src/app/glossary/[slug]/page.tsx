@@ -97,7 +97,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           <BookText className="h-4 w-4" />
           Glossary
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">{term.term}</span>
       </header>
 
@@ -113,7 +113,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           </Link>
 
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink/50">
+            <span className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-subtle">
               {categoryMeta.label}
             </span>
             {term.abbr && term.abbr !== term.term && (
@@ -170,7 +170,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
                     href={`/research-areas/${a.slug}`}
                     className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
                   >
-                    <FlaskConical className="h-3 w-3 text-accent/70" />
+                    <FlaskConical className="h-3 w-3 text-accent" />
                     {a.label}
                   </Link>
                 ))}
@@ -192,7 +192,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
                     className="group flex items-center justify-between gap-2 rounded-xl border border-hairline bg-fill p-3 transition-colors hover:border-accent/25 hover:bg-fill-strong"
                   >
                     <span className="truncate text-sm font-medium">{p.name}</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent/70 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 ))}
               </div>
@@ -200,8 +200,8 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
           )}
 
           <div className="mt-10 rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-            <p className="text-[11px] leading-relaxed text-amber-400/65">
-              <span className="font-semibold text-amber-400/85">
+            <p className="text-[11px] leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">
                 Research use only.
               </span>{' '}
               This definition is an educational reference, not medical advice or

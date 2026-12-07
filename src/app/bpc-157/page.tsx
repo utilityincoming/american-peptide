@@ -56,19 +56,19 @@ const MECHANISMS = [
     label: 'VEGFR2 upregulation',
     desc: 'Proposed to upregulate vascular endothelial growth factor receptor 2 (VEGFR2), promoting new-vessel formation and tissue vascularisation in wound models.',
     icon: <Zap className="h-4 w-4" />,
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
   },
   {
     label: 'Nitric oxide (NO) pathway',
     desc: 'Studies suggest modulation of endothelial nitric-oxide synthase (eNOS), with downstream effects on blood flow and cytoprotection.',
     icon: <Microscope className="h-4 w-4" />,
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
   },
   {
     label: 'Growth-factor pathway interactions',
     desc: 'Reported interactions with PDGF, EGF, and GH-receptor signaling in cell models — contributing to fibroblast activation and ECM remodeling.',
     icon: <FlaskConical className="h-4 w-4" />,
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
   },
 ]
 
@@ -240,7 +240,7 @@ export default function BPC157Page() {
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">BPC-157</span>
       </header>
 
@@ -268,7 +268,7 @@ export default function BPC157Page() {
           </div>
           <h1 className="mb-4 mt-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             BPC-157
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               {' '}Research Guide
             </span>
           </h1>
@@ -342,14 +342,14 @@ export default function BPC157Page() {
                   >
                     <div
                       className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: `${m.color}18`, color: m.color }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${m.color} 9%, transparent)`, color: m.color }}
                     >
                       {m.icon}
                     </div>
                     <p className="mb-2 text-sm font-semibold" style={{ color: m.color }}>
                       {m.label}
                     </p>
-                    <p className="text-xs leading-relaxed text-ink/50">{m.desc}</p>
+                    <p className="text-xs leading-relaxed text-ink-subtle">{m.desc}</p>
                   </div>
                 ))}
               </div>
@@ -379,7 +379,7 @@ export default function BPC157Page() {
                         <td className="py-3 pr-4 text-sm font-medium text-ink/80">
                           {row.context}
                         </td>
-                        <td className="py-3 pr-4 text-xs text-ink/50">{row.model}</td>
+                        <td className="py-3 pr-4 text-xs text-ink-subtle">{row.model}</td>
                         <td className="py-3 pr-4 text-xs leading-relaxed text-ink-subtle">
                           {row.finding}
                         </td>
@@ -507,7 +507,7 @@ export default function BPC157Page() {
 
             {/* Disclaimer */}
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
               <div className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 BPC-157 is not approved for any medical use. The evidence base
@@ -527,9 +527,9 @@ export default function BPC157Page() {
                 Catalog entries
               </p>
               {[
-                { slug: 'bpc-157', label: 'BPC-157', sub: '15 AA · VEGFR2 / NO', color: '#7EE0B5' },
-                { slug: 'tb-500', label: 'TB-500', sub: '7 AA · Actin / cytoskeletal', color: '#818CF8' },
-                { slug: 'ghk-cu', label: 'GHK-Cu', sub: 'Tripeptide · ECM remodeling', color: '#FB923C' },
+                { slug: 'bpc-157', label: 'BPC-157', sub: '15 AA · VEGFR2 / NO', color: 'var(--hue-green)' },
+                { slug: 'tb-500', label: 'TB-500', sub: '7 AA · Actin / cytoskeletal', color: 'var(--accent-indigo)' },
+                { slug: 'ghk-cu', label: 'GHK-Cu', sub: 'Tripeptide · ECM remodeling', color: 'var(--hue-orange)' },
               ].map((item) => (
                 <Link
                   key={item.slug}
@@ -543,7 +543,7 @@ export default function BPC157Page() {
                     </p>
                     <p className="text-xs text-ink-subtle">{item.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 transition-colors group-hover:text-accent" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle transition-colors group-hover:text-accent" />
                 </Link>
               ))}
             </div>
@@ -573,7 +573,7 @@ export default function BPC157Page() {
                     </p>
                     <p className="text-xs text-ink-subtle">{link.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-ink-subtle" />
                 </Link>
               ))}
             </div>

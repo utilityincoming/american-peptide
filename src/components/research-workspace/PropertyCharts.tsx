@@ -142,7 +142,7 @@ function ChartFrame({
     <figure className="rounded-2xl border border-hairline bg-fill p-4">
       <figcaption className="mb-2">
         <p className="text-sm font-medium text-ink">{title}</p>
-        <p className="text-xs text-ink/50">{caption}</p>
+        <p className="text-xs text-ink-subtle">{caption}</p>
       </figcaption>
       {children}
     </figure>
@@ -151,7 +151,7 @@ function ChartFrame({
 
 function EmptyChart({ label }: { label: string }) {
   return (
-    <div className="flex h-[180px] items-center justify-center rounded-2xl border border-dashed border-hairline text-sm text-ink/50">
+    <div className="flex h-[180px] items-center justify-center rounded-2xl border border-dashed border-hairline text-sm text-ink-subtle">
       {label}
     </div>
   )

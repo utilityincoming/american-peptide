@@ -27,7 +27,7 @@ export default function ResearchWorkspacePage() {
           <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
             <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{RESEARCH_WORKSPACE.label}</h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/60">{RESEARCH_WORKSPACE.description}</p>
-            <p className="mt-8 text-sm text-ink/50">Loading the research workspace…</p>
+            <p className="mt-8 text-sm text-ink-subtle">Loading the research workspace…</p>
           </div>
         </div>
       }

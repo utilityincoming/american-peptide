@@ -439,7 +439,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
               return (
                 <div key={g.title} className="mb-1">
                   <div className="flex items-center gap-2 px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
-                    <g.Icon className="h-3 w-3 text-accent/70" />
+                    <g.Icon className="h-3 w-3 text-accent" />
                     {g.title}
                   </div>
                   {g.items.map((item, i) => {

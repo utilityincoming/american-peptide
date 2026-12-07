@@ -294,7 +294,7 @@ export default function CatalogPage() {
                       cx={n.cx}
                       cy={n.cy}
                       r={n.r}
-                      fill={n.accent ? '#7EE0B5' : '#0E1512'}
+                      fill={n.accent ? 'var(--hue-green)' : '#0E1512'}
                       stroke="#7EE0B5"
                       strokeOpacity={n.accent ? 0.9 : 0.45}
                       strokeWidth="1.5"
@@ -307,19 +307,19 @@ export default function CatalogPage() {
                   <div className="text-lg font-semibold tracking-tight text-ink">
                     {CATALOG_COUNT}
                   </div>
-                  <div className="text-[11px] text-ink/50">Entries</div>
+                  <div className="text-[11px] text-ink-subtle">Entries</div>
                 </div>
                 <div>
                   <div className="text-lg font-semibold tracking-tight text-ink">
                     {CATEGORY_COUNT}
                   </div>
-                  <div className="text-[11px] text-ink/50">Categories</div>
+                  <div className="text-[11px] text-ink-subtle">Categories</div>
                 </div>
                 <div>
                   <div className="text-lg font-semibold tracking-tight text-accent">
                     {CATALOG_FDA_APPROVED_COUNT}
                   </div>
-                  <div className="text-[11px] text-ink/50">FDA-approved</div>
+                  <div className="text-[11px] text-ink-subtle">FDA-approved</div>
                 </div>
               </div>
             </div>
@@ -470,7 +470,7 @@ export default function CatalogPage() {
                       minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null,
                     })
                   }
-                  className="text-accent/80 transition-colors hover:text-accent"
+                  className="text-accent transition-colors hover:text-accent"
                 >
                   Clear filters
                 </button>
@@ -489,7 +489,7 @@ export default function CatalogPage() {
                     'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ' +
                     (viewMode === 'grid'
                       ? 'bg-accent/15 text-accent'
-                      : 'text-ink/50 hover:text-ink')
+                      : 'text-ink-subtle hover:text-ink')
                   }
                 >
                   <LayoutGrid className="h-3 w-3" />
@@ -504,7 +504,7 @@ export default function CatalogPage() {
                     'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ' +
                     (viewMode === 'list'
                       ? 'bg-accent/15 text-accent'
-                      : 'text-ink/50 hover:text-ink')
+                      : 'text-ink-subtle hover:text-ink')
                   }
                 >
                   <List className="h-3 w-3" />
@@ -555,14 +555,14 @@ export default function CatalogPage() {
                       <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
                         {group.label}
                       </h2>
-                      <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] font-medium tabular-nums text-ink/50">
+                      <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] font-medium tabular-nums text-ink-subtle">
                         {group.items.length}
                       </span>
                       <div className="h-px flex-1 bg-hairline" />
                       {cat && (
                         <Link
                           href={`/catalog/category/${cat.id}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-accent/75 transition-colors hover:text-accent"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-accent transition-colors hover:text-accent"
                         >
                           Guide
                           <ArrowRight className="h-3 w-3" />
@@ -695,7 +695,7 @@ function PeptideCard({
             (selected
               ? 'border-accent/45 bg-accent/15 text-accent'
               : disableAdd
-              ? 'cursor-not-allowed border-hairline bg-fill text-ink/25'
+              ? 'cursor-not-allowed border-hairline bg-fill text-ink-subtle'
               : 'border-hairline-strong bg-fill-strong text-ink-subtle hover:border-accent/40 hover:text-accent')
           }
         >
@@ -724,7 +724,7 @@ function PeptideCard({
             <span
               key={cat}
               data-science-category={cat}
-              className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink/50"
+              className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink-subtle"
             >
               {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
             </span>
@@ -739,12 +739,12 @@ function PeptideCard({
               </span>
             )}
             {peptide.synthesisDifficulty && (
-              <span className="shrink-0 rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[9px] font-medium text-ink/50">
+              <span className="shrink-0 rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle">
                 {SYNTHESIS_DIFFICULTY_LABEL[peptide.synthesisDifficulty]}
               </span>
             )}
           </span>
-          <span className="flex items-center gap-1 text-accent/70 transition-colors group-hover:text-accent">
+          <span className="flex items-center gap-1 text-accent transition-colors group-hover:text-accent">
             View
             <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -792,14 +792,14 @@ function PeptideListRow({
               </span>
             )}
             {peptide.synthesisDifficulty && (
-              <span className="hidden shrink-0 rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[9px] font-medium text-ink/50 sm:inline-block">
+              <span className="hidden shrink-0 rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle sm:inline-block">
                 {SYNTHESIS_DIFFICULTY_LABEL[peptide.synthesisDifficulty]}
               </span>
             )}
           </div>
           <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
           {peptide.aliases?.[0] && (
-            <p className="truncate text-[11px] text-ink/50">
+            <p className="truncate text-[11px] text-ink-subtle">
               aka {peptide.aliases[0]}
             </p>
           )}
@@ -829,7 +829,7 @@ function PeptideListRow({
           (selected
             ? 'border-accent/45 bg-accent/15 text-accent'
             : disableAdd
-            ? 'cursor-not-allowed border-hairline bg-fill text-ink/25'
+            ? 'cursor-not-allowed border-hairline bg-fill text-ink-subtle'
             : 'border-hairline-strong bg-fill-strong text-ink-subtle hover:border-accent/40 hover:text-accent')
         }
       >
@@ -901,7 +901,7 @@ function CompareBar({
           <button
             type="button"
             onClick={onClear}
-            className="rounded-lg px-3 py-1.5 text-xs text-ink/50 transition-colors hover:bg-fill-strong hover:text-ink"
+            className="rounded-lg px-3 py-1.5 text-xs text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
           >
             Clear
           </button>

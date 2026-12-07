@@ -108,14 +108,14 @@ export default async function SourcesPage({
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <Link
           href={`/catalog/${slug}`}
           className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           {peptide.name}
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">Sources</span>
       </header>
 
@@ -138,7 +138,7 @@ export default async function SourcesPage({
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             {peptide.name} sources,
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               tiered by what backs the claim
             </span>
           </h1>
@@ -148,7 +148,7 @@ export default async function SourcesPage({
             claim. A vendor that publishes an independent, per-batch COA backs a{' '}
             <em>third-party</em> claim; one that only states its own number backs a{' '}
             <em>vendor-reported</em> one. Same scale as the rest of the site —{' '}
-            <Link href="/methodology" className="text-accent hover:underline">
+            <Link href="/methodology" className="text-accent underline underline-offset-2">
               the Standard
             </Link>
             .
@@ -205,7 +205,7 @@ export default async function SourcesPage({
                 {verification.molecularFormula ? ` (${verification.molecularFormula})` : ''}. A
                 reported mass far from this isn&rsquo;t {peptide.name}, whatever the purity
                 number says.{' '}
-                <Link href="/tools/coa-decoder" className="text-accent hover:underline">
+                <Link href="/tools/coa-decoder" className="text-accent underline underline-offset-2">
                   Decode a COA
                 </Link>
                 .

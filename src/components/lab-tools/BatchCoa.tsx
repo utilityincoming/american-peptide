@@ -175,7 +175,7 @@ export default function BatchCoa() {
           Refund policy is published
         </label>
       </div>
-      <p className="text-xs text-ink/50">Policy boxes apply to every report in this batch. A COA does not prove a shipping policy, so those points stay off until you check them.</p>
+      <p className="text-xs text-ink-subtle">Policy boxes apply to every report in this batch. A COA does not prove a shipping policy, so those points stay off until you check them.</p>
       {rows.length === 0 ? (
         <p className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-subtle">No reports yet.</p>
       ) : (
@@ -189,7 +189,7 @@ export default function BatchCoa() {
           </div>
           <div className="overflow-x-auto rounded-2xl border border-hairline">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-fill text-xs uppercase tracking-wide text-ink/45">
+              <thead className="bg-fill text-xs uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-3 py-2">Report</th>
                   <th className="px-3 py-2">COA checklist</th>
@@ -202,7 +202,7 @@ export default function BatchCoa() {
                   <tr key={block.id} className="border-t border-hairline">
                     <td className="px-3 py-2">
                       <p className="font-medium">{block.label}</p>
-                      <p className="text-xs text-ink/45">{block.note}</p>
+                      <p className="text-xs text-ink-subtle">{block.note}</p>
                       {scored.unrecognized && <p className="text-xs text-amber-200">Not enough text to read as a certificate.</p>}
                     </td>
                     <td className="px-3 py-2">{scored.report.score.points}/{scored.report.score.max} · {scored.report.score.grade}</td>

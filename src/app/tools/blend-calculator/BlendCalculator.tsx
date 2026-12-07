@@ -22,7 +22,7 @@ const MIN_PEPTIDES = 2
 
 const LEVEL_TEXT: Record<ScreenLevel, string> = {
   warn: 'text-amber-300',
-  caution: 'text-amber-200/80',
+  caution: 'text-amber-200',
   info: 'text-ink/60',
 }
 
@@ -116,7 +116,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
           <Blend className="h-4 w-4 text-accent" strokeWidth={1.75} />
         </div>
         <span className="text-sm font-medium">Blend Calculator</span>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400/80">
+        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
           Beta
         </span>
       </header>
@@ -139,11 +139,11 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
         {/* ── Safety / stability cautions (the part stand-alone blend tools omit) ── */}
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
           <AlertTriangle
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/80"
+            className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
             strokeWidth={1.75}
           />
           <div className="min-w-0 text-xs leading-relaxed text-ink-subtle">
-            <p className="mb-1 font-semibold text-amber-300/90">
+            <p className="mb-1 font-semibold text-amber-300">
               Math only — not administration guidance, and read this first.
             </p>
             <ul className="list-disc space-y-1 pl-4">
@@ -172,7 +172,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
 
         {/* ── Inputs ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             Blend setup
           </h2>
 
@@ -206,7 +206,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                 onChange={(e) => setBufferPh(e.target.value)}
                 className="w-full rounded-xl border border-hairline bg-fill px-4 py-2.5 font-mono text-base text-ink outline-none transition-colors focus:border-accent/40"
               />
-              <p className="mt-1.5 text-[11px] leading-relaxed text-ink/40">
+              <p className="mt-1.5 text-[11px] leading-relaxed text-ink-subtle">
                 Bacteriostatic water is often near {DEFAULT_BUFFER_PH}. Charge
                 and pI ignore fatty-acid chains and disulfides.
               </p>
@@ -247,7 +247,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                     value={r.name}
                     onChange={(e) => setRow(i, { name: e.target.value })}
                     placeholder="Label (optional)"
-                    className="rounded-lg border border-hairline bg-fill px-3 py-2 text-sm text-ink placeholder:text-ink/25 outline-none focus:border-accent/40"
+                    className="rounded-lg border border-hairline bg-fill px-3 py-2 text-sm text-ink placeholder:text-ink-subtle outline-none focus:border-accent/40"
                   />
                 </div>
                 <div className="flex items-center gap-2">
@@ -259,7 +259,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                     value={r.mass}
                     onChange={(e) => setRow(i, { mass: e.target.value })}
                     placeholder="mg"
-                    className="w-20 rounded-lg border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink/25 outline-none focus:border-accent/40"
+                    className="w-20 rounded-lg border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-subtle outline-none focus:border-accent/40"
                   />
                   <span className="text-[11px] text-ink-subtle">mg vial</span>
                 </div>
@@ -272,7 +272,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                     value={r.dose}
                     onChange={(e) => setRow(i, { dose: e.target.value })}
                     placeholder="mcg"
-                    className="w-24 rounded-lg border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink/25 outline-none focus:border-accent/40"
+                    className="w-24 rounded-lg border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-subtle outline-none focus:border-accent/40"
                   />
                   <span className="text-[11px] text-ink-subtle">mcg dose</span>
                 </div>
@@ -281,7 +281,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                   onClick={() => removeRow(i)}
                   disabled={rows.length <= MIN_PEPTIDES}
                   aria-label={`Remove peptide ${i + 1}`}
-                  className="inline-flex h-9 w-9 items-center justify-center self-center rounded-lg border border-hairline text-ink-subtle transition-colors hover:border-red-400/30 hover:text-red-400/80 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-9 w-9 items-center justify-center self-center rounded-lg border border-hairline text-ink-subtle transition-colors hover:border-red-400/30 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -324,7 +324,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
         <BlendDrawVisualizer result={calc.result} />
         {/* ── Per-dose verification ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             Per-dose verification
           </h2>
           <p className="mb-4 text-xs text-ink-subtle">
@@ -371,7 +371,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                         >
                           {fmt(p.deliveredMcg)} mcg
                           {p.overPct > 2 && (
-                            <span className="ml-1 text-[11px] text-amber-400/70">
+                            <span className="ml-1 text-[11px] text-amber-400">
                               (+{fmt(p.overPct, 0)}%)
                             </span>
                           )}
@@ -387,7 +387,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
           </div>
 
           {calc.anyOver && (
-            <p className="mt-3 text-[11px] leading-relaxed text-amber-400/70">
+            <p className="mt-3 text-[11px] leading-relaxed text-amber-400">
               Some peptides deliver more than intended: a single shared draw only
               hits every target dose when each vial&apos;s mass is proportioned
               to the same dose count. Adjust vial masses (or doses) so the
@@ -436,7 +436,7 @@ function CompatibilityScreen({
   const linked = screen.peptides.filter((p) => p.slug)
   return (
     <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-      <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+      <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
         After reconstitution
       </h2>
       <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
@@ -502,7 +502,7 @@ function CompatibilityScreen({
           </li>
         ))}
         {linked.length === 0 && screen.unresolved.length === 0 && (
-          <li className="text-xs leading-relaxed text-ink/45">
+          <li className="text-xs leading-relaxed text-ink-subtle">
             Choose a catalog peptide on each row to run the screen.
           </li>
         )}
@@ -521,7 +521,7 @@ function FlagRow({ flag }: { flag: ScreenFlag }) {
   return (
     <li className="rounded-xl border border-hairline px-3 py-2 text-xs leading-relaxed">
       <p className={`font-medium ${LEVEL_TEXT[flag.level]}`}>{flag.title}</p>
-      <p className="mt-0.5 text-ink/50">{flag.detail}</p>
+      <p className="mt-0.5 text-ink-subtle">{flag.detail}</p>
     </li>
   )
 }

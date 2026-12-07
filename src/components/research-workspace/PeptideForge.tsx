@@ -102,7 +102,7 @@ export default function PeptideForge({
               Clear
             </button>
           </div>
-          <div className="flex flex-wrap gap-3 text-xs text-ink/50">
+          <div className="flex flex-wrap gap-3 text-xs text-ink-subtle">
             {AA_CATEGORIES.map((c) => (
               <span key={c.id}>{c.label}</span>
             ))}
@@ -141,7 +141,7 @@ export default function PeptideForge({
           <Stat label="ε280" value={String(ext.reduced)} />
           <Stat label="Synthesis" value={synth.score} />
           <ul className="space-y-2 pt-2">
-            {synth.flags.length === 0 && codes.length > 0 && <li className="text-xs text-ink/50">No synthesis flags on this chain.</li>}
+            {synth.flags.length === 0 && codes.length > 0 && <li className="text-xs text-ink-subtle">No synthesis flags on this chain.</li>}
             {synth.flags.map((f) => (
               <li key={f.label} className="text-xs leading-relaxed text-ink/70">
                 <span className="font-medium text-ink">{f.label}.</span> {f.detail}
@@ -161,10 +161,10 @@ export default function PeptideForge({
             <h2 className="text-sm font-medium">
               Substitutions at residue {Math.min(selected, codes.length - 1) + 1} ({codes[Math.min(selected, codes.length - 1)]})
             </h2>
-            <p className="mt-1 text-xs text-ink/50">Deltas versus the current chain. A hypothesis for what a swap would do to the calculated properties.</p>
+            <p className="mt-1 text-xs text-ink-subtle">Deltas versus the current chain. A hypothesis for what a swap would do to the calculated properties.</p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="text-xs text-ink/45">
+                <thead className="text-xs text-ink-subtle">
                   <tr>
                     <th className="py-1">To</th>
                     <th>Δ mass</th>
@@ -227,7 +227,7 @@ export default function PeptideForge({
             {copied && <p className="mt-2 text-xs text-accent" role="status">{copied}</p>}
           </section>
           <section className="rounded-2xl border border-hairline p-4" aria-label="Practice challenges">
-            <h2 className="text-sm font-medium">Practice checks <span className="font-normal text-ink/45">({earned}/3 on this chain)</span></h2>
+            <h2 className="text-sm font-medium">Practice checks <span className="font-normal text-ink-subtle">({earned}/3 on this chain)</span></h2>
             <ul className="mt-2 space-y-1 text-sm">
               {challenges.map((c) => (
                 <li key={c.id} className={c.done ? 'text-accent' : 'text-ink-subtle'}>
@@ -235,7 +235,7 @@ export default function PeptideForge({
                 </li>
               ))}
             </ul>
-            {xp > 0 && <p className="mt-2 text-xs text-ink/45">Saved locally: {xp} checks complete when you last copied a card.</p>}
+            {xp > 0 && <p className="mt-2 text-xs text-ink-subtle">Saved locally: {xp} checks complete when you last copied a card.</p>}
           </section>
         </>
       )}
@@ -246,7 +246,7 @@ export default function PeptideForge({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-hairline py-1.5">
-      <span className="text-ink/50">{label}</span>
+      <span className="text-ink-subtle">{label}</span>
       <span className="font-mono">{value}</span>
     </div>
   )

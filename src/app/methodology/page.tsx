@@ -76,21 +76,21 @@ export const metadata: Metadata = {
 const PILLARS = [
   {
     icon: <Microscope className="h-4 w-4" />,
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     label: 'Chemistry, cross-referenced',
     desc: `Every catalog entry's formula and molecular weight is checked against its PubChem reference record. Only confident matches carry a "verified" badge.`,
     stat: `${VERIFIED_COUNT} / ${CATALOG_COUNT} entries confirmed`,
   },
   {
     icon: <Scale className="h-4 w-4" />,
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
     label: 'Sources ranked by trust',
     desc: 'Where-to-source listings are ordered by verifiable transparency signals — third-party COAs, per-batch testing, published policies — never by commission. A paid Featured partner slot can sit above that ranking; it is labeled as paid and scored like everyone else.',
     stat: 'Scores are never for sale',
   },
   {
     icon: <FlaskConical className="h-4 w-4" />,
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
     label: 'Research-grade, not medical',
     desc: 'This is a computational research reference for scientists and educators. Nothing here is medical advice, dosing guidance, or an offer for sale.',
     stat: 'No fabricated data, ever',
@@ -126,7 +126,7 @@ export default function MethodologyPage() {
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">The Standard</span>
       </header>
 
@@ -149,7 +149,7 @@ export default function MethodologyPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             How we verify,
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               and what we refuse to fake
             </span>
           </h1>
@@ -174,7 +174,7 @@ export default function MethodologyPage() {
             >
               <div
                 className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg"
-                style={{ backgroundColor: `${p.color}18`, color: p.color }}
+                style={{ backgroundColor: `color-mix(in srgb, ${p.color} 9%, transparent)`, color: p.color }}
               >
                 {p.icon}
               </div>
@@ -273,7 +273,7 @@ export default function MethodologyPage() {
                       </td>
                     </tr>
                   ))}
-                  <tr className="bg-fill text-ink/50">
+                  <tr className="bg-fill text-ink-subtle">
                     <td className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider">
                       Commission / payment
                     </td>
@@ -296,7 +296,7 @@ export default function MethodologyPage() {
                   className="rounded-xl border border-hairline bg-fill p-4"
                 >
                   <p className="mb-1 text-sm font-semibold text-ink/85">{tier.label}</p>
-                  <p className="text-xs leading-relaxed text-ink/50">{tier.blurb}</p>
+                  <p className="text-xs leading-relaxed text-ink-subtle">{tier.blurb}</p>
                 </div>
               ))}
             </div>
@@ -361,7 +361,7 @@ export default function MethodologyPage() {
           {/* ── 3. What we don't do ── */}
           <section>
             <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-              <Ban className="h-3.5 w-3.5 text-ink/50" />
+              <Ban className="h-3.5 w-3.5 text-ink-subtle" />
               What we refuse to do
             </h2>
             <ul className="space-y-3">
@@ -396,7 +396,7 @@ export default function MethodologyPage() {
 
           {/* ── Disclaimer ── */}
           <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-            <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+            <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
             <div className="text-xs leading-relaxed text-ink-subtle">
               <strong className="text-ink/60">Research reference only.</strong>{' '}
               AmericanPeptide.com is an AI-assisted computational research
@@ -553,7 +553,7 @@ function ClaimTierScale() {
         The floor is the weakest load-bearing claim on a page: a compound with
         PubChem-grade chemistry but only vendor-reported purity floors at{' '}
         <em>vendor-reported</em>. That reconciliation is live for GHK-Cu — see the{' '}
-        <Link href="/sources/ghk-cu" className="text-accent hover:underline">
+        <Link href="/sources/ghk-cu" className="text-accent underline underline-offset-2">
           source aggregator
         </Link>
         , where each vendor&rsquo;s purity claim wears its tier.

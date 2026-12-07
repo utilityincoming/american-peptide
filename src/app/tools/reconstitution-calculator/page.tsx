@@ -162,7 +162,7 @@ export default function ReconstitutionCalculatorPage() {
         {/* ── Inputs ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6 [&_:is(button,input):focus-visible]:outline-2 [&_:is(button,input):focus-visible]:outline-offset-2 [&_:is(button,input):focus-visible]:outline-accent">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               Inputs
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -265,7 +265,7 @@ export default function ReconstitutionCalculatorPage() {
         </p>
 
         <section className="bench-panel mb-6 p-4 sm:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             U-100 Insulin Syringe
           </h2>
           <SyringePrecisionSvg units={calc.unitsPerInjection} />
@@ -275,7 +275,7 @@ export default function ReconstitutionCalculatorPage() {
 
         {/* ── Reference table ── */}
         <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 id="quick-reference" className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 id="quick-reference" className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             Quick Reference
           </h2>
           <p className="mb-4 text-xs text-ink-subtle">
@@ -288,7 +288,7 @@ export default function ReconstitutionCalculatorPage() {
         {/* ── Literacy: choosing water volume ── explains the one judgement call
             the calculator can't make for the reader. Pure prose, no new math. */}
         <section className="mb-10 rounded-2xl border border-accent/20 bg-accent/[0.03] p-5 md:p-6">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             Choosing your water volume
           </h2>
           <p className="mb-3 text-sm leading-relaxed text-ink/65">
@@ -315,7 +315,7 @@ export default function ReconstitutionCalculatorPage() {
               </span>
             </li>
             <li className="flex gap-2">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400/70" />
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400" />
               <span>
                 A draw that exceeds <span className="font-medium text-ink/85">100 units
                 (1 mL)</span> will not fit a single U-100 syringe — if the volume-per-injection
@@ -409,14 +409,14 @@ export default function ReconstitutionCalculatorPage() {
               </span>
             </li>
             <li className="flex gap-2">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400/70" />
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400" />
               <span>
                 <span className="font-medium text-ink/85">Never freeze</span> reconstituted
                 peptides — a freeze–thaw cycle can shear the peptide and destroy activity.
               </span>
             </li>
             <li className="flex gap-2">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400/70" />
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400" />
               <span>
                 <span className="font-medium text-ink/85">Discard if in doubt:</span>
                 cloudiness, visible particles, or discoloration in a previously clear

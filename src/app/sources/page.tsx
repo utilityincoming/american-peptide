@@ -108,7 +108,7 @@ export default function SourcesIndexPage() {
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">Sources</span>
       </header>
 
@@ -131,7 +131,7 @@ export default function SourcesIndexPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Every source we rank,
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               and what stands behind it
             </span>
           </h1>
@@ -147,7 +147,7 @@ export default function SourcesIndexPage() {
             </Link>
             .
           </p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-fill px-3 py-1 text-[11px] text-ink/50">
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-fill px-3 py-1 text-[11px] text-ink-subtle">
             <ShieldCheck className="h-3 w-3 text-accent" />
             {entries.length} compound{entries.length === 1 ? '' : 's'} with a
             ranked field of sources

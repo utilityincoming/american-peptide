@@ -240,7 +240,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
         >
           Catalog
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">{peptide.name}</span>
       </header>
 
@@ -417,7 +417,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     </a>
                     <Link
                       href="/methodology"
-                      className="inline-flex items-center gap-1 text-[13px] text-ink/50 transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-1 text-[13px] text-ink-subtle transition-colors hover:text-accent"
                     >
                       How we verify
                       <ArrowRight className="h-3 w-3" />
@@ -450,7 +450,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   href={correctionHref}
                   className="group inline-flex items-center gap-1.5 text-xs text-ink-subtle transition-colors hover:text-accent"
                 >
-                  <Flag className="h-3.5 w-3.5 shrink-0 text-ink/45 group-hover:text-accent" />
+                  <Flag className="h-3.5 w-3.5 shrink-0 text-ink-subtle group-hover:text-accent" />
                   Suggest correction / Flag citation
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -494,7 +494,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       key={i}
                       className="flex gap-2.5 text-sm leading-relaxed text-ink/65"
                     >
-                      <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent/70" />
+                      <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -550,7 +550,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                   {peptide.storage && (
                     <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-                      <dt className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent/80">
+                      <dt className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
                         <Snowflake className="h-3 w-3" />
                         Storage
                       </dt>
@@ -561,7 +561,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                   {peptide.handling && (
                     <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-                      <dt className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent/80">
+                      <dt className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
                         <Droplets className="h-3 w-3" />
                         Handling
                       </dt>
@@ -605,7 +605,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       key={area}
                       className="flex items-center gap-2 rounded-lg border border-hairline bg-fill px-3 py-2 text-sm text-ink/65"
                     >
-                      <FlaskConical className="h-3.5 w-3.5 text-accent/70" />
+                      <FlaskConical className="h-3.5 w-3.5 text-accent" />
                       {guide ? (
                         <Link href={`/research-areas/${guide.slug}`} className="hover:text-accent">
                           {area} research guide
@@ -629,7 +629,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       href={`/research-areas/${a.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/60 transition-colors hover:border-accent/30 hover:text-accent"
                     >
-                      <FlaskConical className="h-3 w-3 text-accent/70" />
+                      <FlaskConical className="h-3 w-3 text-accent" />
                       {a.label}
                     </Link>
                   ))}
@@ -655,7 +655,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   {latest.trials.length > 0 && (
                     <div>
                       <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
-                        <FlaskConical className="h-3.5 w-3.5 text-accent/70" />
+                        <FlaskConical className="h-3.5 w-3.5 text-accent" />
                         Recent trials
                       </h3>
                       <ul className="space-y-2">
@@ -683,7 +683,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   {latest.articles.length > 0 && (
                     <div>
                       <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
-                        <Newspaper className="h-3.5 w-3.5 text-accent/70" />
+                        <Newspaper className="h-3.5 w-3.5 text-accent" />
                         Recent publications
                       </h3>
                       <ul className="space-y-2">
@@ -764,7 +764,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       href={`/catalog/${b.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent/25 hover:bg-fill-strong"
                     >
-                      <Layers className="h-3 w-3 text-accent/70" />
+                      <Layers className="h-3 w-3 text-accent" />
                       {b.name}
                     </Link>
                   ))}
@@ -913,7 +913,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[13px] text-ink/65 transition-colors hover:text-accent"
                     >
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-accent/70" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-accent" />
                       {r.label}
                     </a>
                   </li>
@@ -1001,7 +1001,7 @@ function ReferenceEdition() {
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-fill p-5">
       <div className="mb-2 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-fill-strong text-ink/50">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-fill-strong text-ink-subtle">
           <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
         </div>
         <h3 className="text-sm font-semibold">Reference edition</h3>
@@ -1033,7 +1033,7 @@ function ReferenceCompoundPanel({ peptide }: { peptide: Peptide }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-fill p-5">
       <div className="mb-2 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-fill-strong text-ink/50">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-fill-strong text-ink-subtle">
           <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
         </div>
         <h3 className="text-sm font-semibold">Reference entry — no sources listed</h3>
@@ -1048,7 +1048,7 @@ function ReferenceCompoundPanel({ peptide }: { peptide: Peptide }) {
             : ''}{' '}
         None of the vendors we track has published a claim to carry it, and we
         will not infer one from a broad &ldquo;full catalog&rdquo; statement —{' '}
-        <Link href="/methodology" className="text-accent hover:underline">
+        <Link href="/methodology" className="text-accent underline underline-offset-2">
           the Standard
         </Link>{' '}
         applies to availability the same way it applies to purity.
@@ -1092,7 +1092,7 @@ function SourcesPanel({ slug }: { slug: string }) {
           <div key={group.band.id}>
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <TierBadge tier={group.claimTier} />
-              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-accent/80">
+              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-accent">
                 {group.band.label}
               </h4>
               <span className="text-[10px] text-ink-subtle">{group.sources.length}</span>
@@ -1274,10 +1274,10 @@ function RelatedCard({ peptide }: { peptide: Peptide }) {
       className="group flex flex-col rounded-xl border border-hairline bg-fill p-4 transition-colors hover:border-accent/25 hover:bg-fill-strong"
     >
       <h4 className="mb-1.5 text-sm font-semibold">{peptide.name}</h4>
-      <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink/50">
+      <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-subtle">
         {peptide.shortDescription}
       </p>
-      <span className="flex items-center gap-1 text-[11px] text-accent/70 transition-colors group-hover:text-accent">
+      <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
         View
         <ArrowRight className="h-3 w-3" />
       </span>

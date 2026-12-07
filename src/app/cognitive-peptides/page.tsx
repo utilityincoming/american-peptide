@@ -44,7 +44,7 @@ const COMPOUNDS = [
     mechanism: 'BDNF / NGF upregulation; melanocortin signaling without HPA activation',
     areas: ['Ischemic stroke recovery', 'Cognition', 'Neuroprotection'],
     evidence: 'Clinical (Russia) / Preclinical (global)',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     note: 'Used clinically in Russia for stroke and cognitive disorders. Key distinguishing feature: derived from ACTH but does not activate the HPA stress axis. The most studied nootropic peptide in this cluster.',
   },
   {
@@ -54,7 +54,7 @@ const COMPOUNDS = [
     mechanism: 'GABAergic / serotonergic modulation; enkephalinase inhibition',
     areas: ['Generalized anxiety', 'Cognitive performance'],
     evidence: 'Clinical (Russia) / Preclinical (global)',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
     note: 'Used clinically in Russia as an anxiolytic. Research interest centers on calming effects without sedation, tolerance, or dependence — unlike benzodiazepines. Derived from tuftsin, an immune peptide, but its cognitive effects appear CNS-mediated.',
   },
   {
@@ -64,7 +64,7 @@ const COMPOUNDS = [
     mechanism: 'Incompletely characterized; multimodal CNS modulation',
     areas: ['Sleep architecture', 'Stress physiology', 'Circadian rhythm'],
     evidence: 'Preclinical',
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
     note: 'First isolated from rabbit cerebral blood during induced sleep. Mechanism and receptor remain incompletely characterized — a research target precisely because the biology is unresolved. Not FDA-approved.',
   },
 ]
@@ -133,7 +133,7 @@ export default function CognitivePeptidesPage() {
 
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link href="/" className="text-sm text-ink-subtle hover:text-ink transition-colors">Home</Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="text-sm font-medium truncate">Cognitive &amp; Nootropic Peptides</span>
       </header>
 
@@ -147,7 +147,7 @@ export default function CognitivePeptidesPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Cognitive &amp; Nootropic
             <br />
-            <span className="bg-gradient-to-r from-[#818CF8] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--accent-indigo)] to-[var(--hue-green)] bg-clip-text text-transparent">
               Peptide Research
             </span>
           </h1>
@@ -212,14 +212,14 @@ export default function CognitivePeptidesPage() {
               <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Related research areas</h2>
               <div className="grid gap-3 sm:grid-cols-3">
                 {[
-                  { href: '/research-areas/cognition-neuroprotection', label: 'Cognition & Neuroprotection', color: '#7EE0B5' },
-                  { href: '/research-areas/anxiety-mood', label: 'Anxiety, Mood & Stress', color: '#818CF8' },
-                  { href: '/research-areas/sleep-circadian', label: 'Sleep & Circadian Rhythm', color: '#FB923C' },
+                  { href: '/research-areas/cognition-neuroprotection', label: 'Cognition & Neuroprotection', color: 'var(--hue-green)' },
+                  { href: '/research-areas/anxiety-mood', label: 'Anxiety, Mood & Stress', color: 'var(--accent-indigo)' },
+                  { href: '/research-areas/sleep-circadian', label: 'Sleep & Circadian Rhythm', color: 'var(--hue-orange)' },
                 ].map((ra) => (
                   <Link key={ra.href} href={ra.href}
                     className="group rounded-xl border border-hairline bg-fill p-4 transition-colors hover:border-hairline-strong">
                     <p className="text-sm font-medium group-hover:text-accent transition-colors" style={{ color: ra.color }}>{ra.label}</p>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-ink-subtle group-hover:text-ink/50">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-ink-subtle group-hover:text-ink-subtle">
                       Research area guide <ArrowRight className="h-3 w-3" />
                     </p>
                   </Link>
@@ -240,7 +240,7 @@ export default function CognitivePeptidesPage() {
             </section>
 
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
               <p className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong> None of these compounds are FDA-approved.
                 Clinical data for Semax and Selank exists but originates from Russian clinical practice and has not been
@@ -259,7 +259,7 @@ export default function CognitivePeptidesPage() {
                     <p className="text-sm font-medium group-hover:text-accent transition-colors" style={{ color: c.color }}>{c.name}</p>
                     <p className="text-xs text-ink-subtle truncate max-w-[140px]">{c.mechanism.split(';')[0]}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-accent" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-accent" />
                 </Link>
               ))}
             </div>
@@ -279,7 +279,7 @@ export default function CognitivePeptidesPage() {
                     <p className="text-sm font-medium text-ink/70 group-hover:text-ink">{l.label}</p>
                     <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-ink-subtle" />
                 </Link>
               ))}
             </div>

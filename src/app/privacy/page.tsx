@@ -294,8 +294,8 @@ export default function PrivacyPage() {
 
           {/* Research disclaimer echo — mirrors the About page */}
           <div className="rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] px-5 py-4">
-            <p className="text-xs leading-relaxed text-amber-400/60">
-              <span className="font-semibold text-amber-400/80">
+            <p className="text-xs leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">
                 Research use only:{' '}
               </span>
               AmericanPeptide.com is a computational research and education

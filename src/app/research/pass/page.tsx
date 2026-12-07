@@ -238,7 +238,7 @@ export default function ResearchPassPage() {
                 </Link>
               </p>
             )}
-            <p className="mt-4 text-xs leading-relaxed text-ink/45">
+            <p className="mt-4 text-xs leading-relaxed text-ink-subtle">
               Payment is handled by Stripe; your card details never reach this site. After paying you
               return here and receive an access code on screen.
             </p>
@@ -278,7 +278,7 @@ export default function ResearchPassPage() {
           </form>
         )}
 
-        <p className="mt-10 text-xs leading-relaxed text-ink/45">
+        <p className="mt-10 text-xs leading-relaxed text-ink-subtle">
           AmericanPeptide.com is a research and educational reference, not a medical device. The Peptide
           Agent&rsquo;s outputs are computational hypotheses that require independent validation and are not
           medical advice, diagnosis, or treatment. A fair-use limit applies to prevent automated abuse of a

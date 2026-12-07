@@ -89,7 +89,7 @@ const md: Components = {
     const isBlock = Boolean(className)
     if (isBlock) {
       return (
-        <code className="font-mono text-xs text-accent/90 leading-relaxed">
+        <code className="font-mono text-xs text-accent leading-relaxed">
           {children}
         </code>
       )
@@ -461,7 +461,7 @@ export default function ResearchPage() {
         ) : (
           <p className="mt-1 text-xs text-ink-subtle">Free searches reset at 00:00 UTC.</p>
         )}
-        <p className="mt-3 text-xs leading-relaxed text-ink/45">
+        <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
           <Link href="/research/pass" className="text-accent underline-offset-2 hover:underline">
             Have an access code?
           </Link>
@@ -516,12 +516,12 @@ export default function ResearchPage() {
             <Send className={hero ? 'h-4 w-4' : 'h-3.5 w-3.5'} />
           </button>
         </div>
-        <p className="mt-2 text-center text-[10px] text-ink/20">
+        <p className="mt-2 text-center text-[10px] text-ink-subtle">
           {!hero && access.status === 'pass' && (
-            <span className="text-ink/45">Research Pass active — no daily limit ·{' '}</span>
+            <span className="text-ink-subtle">Research Pass active — no daily limit ·{' '}</span>
           )}
           {!hero && access.status === 'free' && (
-            <span className="text-ink/45">
+            <span className="text-ink-subtle">
               {access.remaining} of {access.limit} free {freeSearchWord(access.limit)} left today
               {access.remaining <= 1 && offer?.available ? (
                 <>
@@ -578,7 +578,7 @@ export default function ResearchPage() {
               <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15">
                 <PeptideAgentIcon className="h-6 w-6 text-accent" />
               </div>
-              <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.18em] text-accent/80">
+              <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.18em] text-accent">
                 Peptide Agent
               </p>
               <h1 className="text-balance text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
@@ -590,8 +590,8 @@ export default function ResearchPage() {
               </p>
 
               {/* Trust row — the primary sources behind every answer */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[11px] text-ink/45">
-                <span className="text-ink/35">Grounded in</span>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[11px] text-ink-subtle">
+                <span className="text-ink-subtle">Grounded in</span>
                 {SOURCES.map((src) => (
                   <span
                     key={src}
@@ -602,7 +602,7 @@ export default function ResearchPage() {
                 ))}
               </div>
 
-              <p className="mt-3 text-xs text-ink/40">{freeHint}</p>
+              <p className="mt-3 text-xs text-ink-subtle">{freeHint}</p>
             </div>
 
             {/* Primary CTA — the input leads on the landing. */}
@@ -611,7 +611,7 @@ export default function ResearchPage() {
             {/* Guided prompts — one compact grid so hero + input + prompts
                 stay above the fold without scrolling. */}
             <div>
-              <p className="mb-2 px-1 text-[11px] font-medium uppercase tracking-wider text-ink/35">
+              <p className="mb-2 px-1 text-[11px] font-medium uppercase tracking-wider text-ink-subtle">
                 Try asking
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -622,7 +622,7 @@ export default function ResearchPage() {
                     className="group flex items-center justify-between gap-2 rounded-xl border border-hairline bg-fill px-3.5 py-2.5 text-left text-sm text-ink/70 transition-all hover:border-accent/25 hover:bg-fill-strong hover:text-ink"
                   >
                     <span>{s}</span>
-                    <Send className="h-3 w-3 flex-shrink-0 text-ink/20 transition-colors group-hover:text-accent" />
+                    <Send className="h-3 w-3 flex-shrink-0 text-ink-subtle transition-colors group-hover:text-accent" />
                   </button>
                 ))}
               </div>
@@ -672,7 +672,7 @@ export default function ResearchPage() {
               <div className="flex items-center gap-2.5 rounded-2xl rounded-tl-sm border border-hairline bg-fill px-4 py-3">
                 <TypingIndicator />
                 {toolStatus && (
-                  <span className="text-xs text-ink/50" aria-live="polite">
+                  <span className="text-xs text-ink-subtle" aria-live="polite">
                     {toolStatus}
                   </span>
                 )}

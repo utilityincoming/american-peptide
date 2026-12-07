@@ -41,7 +41,7 @@ function RadarTooltip({
       {payload.map((p) => (
         <div key={p.name} className="flex items-center gap-2 py-0.5">
           <div className="h-2 w-2 flex-shrink-0 rounded-full" style={{ backgroundColor: p.color }} />
-          <span className="text-ink/50">{p.name}:</span>
+          <span className="text-ink-subtle">{p.name}:</span>
           <span className="ml-auto pl-3 text-ink">{p.value}</span>
         </div>
       ))}

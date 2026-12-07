@@ -55,7 +55,7 @@ export default function CompoundSearch() {
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent/30 border-t-[#7EE0B5]" />
           )}
         </div>
-        <p className="mt-2 ml-1 text-[10px] text-ink/20">
+        <p className="mt-2 ml-1 text-[10px] text-ink-subtle">
           Data source: PubChem (NIH National Library of Medicine)
         </p>
       </div>
@@ -90,8 +90,8 @@ export default function CompoundSearch() {
 
       {status === 'error' && (
         <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.04] px-5 py-4">
-          <p className="text-sm text-red-300/90">Search error</p>
-          <p className="mt-1 text-xs text-red-300/60">{errorMsg}</p>
+          <p className="text-sm text-red-300">Search error</p>
+          <p className="mt-1 text-xs text-red-300">{errorMsg}</p>
         </div>
       )}
 

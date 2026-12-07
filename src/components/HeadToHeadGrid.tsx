@@ -47,7 +47,7 @@ export default function HeadToHeadGrid({
                 {c.headline}
               </p>
             </div>
-            <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink/20 transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+            <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
           </Link>
         ))}
       </div>

@@ -111,7 +111,7 @@ export default async function ComparePage({ searchParams }: Props) {
         >
           Catalog
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">{COMPARE.label}</span>
       </header>
 
@@ -126,7 +126,7 @@ export default async function ComparePage({ searchParams }: Props) {
             from the{' '}
             <Link
               href="/catalog"
-              className="text-accent underline-offset-2 hover:underline"
+              className="text-accent underline underline-offset-2"
             >
               catalog
             </Link>
@@ -246,7 +246,7 @@ const ROWS: Row[] = [
     label: 'Sequence',
     render: (p) =>
       p.sequence ? (
-        <code className="block max-h-40 overflow-y-auto whitespace-pre-wrap break-all rounded-md border border-hairline bg-black/30 px-2 py-1.5 font-mono text-[11px] leading-relaxed text-accent">
+        <code className="block max-h-40 overflow-y-auto whitespace-pre-wrap break-all rounded-md border border-hairline bg-code px-2 py-1.5 font-mono text-[11px] leading-relaxed text-accent">
           {p.sequence}
         </code>
       ) : (
@@ -357,7 +357,7 @@ const ROWS: Row[] = [
 
 function Dash() {
   return (
-    <span className="inline-flex h-4 items-center text-ink/25">
+    <span className="inline-flex h-4 items-center text-ink-subtle">
       <Minus className="h-3 w-3" />
     </span>
   )
@@ -420,7 +420,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
                         <p className="line-clamp-2 text-[11px] leading-snug text-ink-subtle">
                           {p.shortDescription}
                         </p>
-                        <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-accent/70 hover:text-accent">
+                        <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-accent hover:underline">
                           View profile
                           <ArrowRight className="h-3 w-3" />
                         </span>

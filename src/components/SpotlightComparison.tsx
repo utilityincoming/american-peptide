@@ -83,7 +83,7 @@ function testingRow(v: Vendor): Row {
 
 export default function SpotlightComparison({
   vendor,
-  accent = '#7EE0B5',
+  accent = 'var(--hue-green)',
   className = '',
 }: {
   vendor: Vendor
@@ -97,7 +97,7 @@ export default function SpotlightComparison({
       {/* The sell — relationship diligence a checkbox column can't carry. */}
       {vendor.spotlightNote && (
         <p className="mb-3 border-l-2 pl-3 text-[11px] leading-relaxed text-ink/70"
-           style={{ borderColor: `${accent}59` }}>
+           style={{ borderColor: `color-mix(in srgb, ${accent} 35%, transparent)` }}>
           {vendor.spotlightNote}
         </p>
       )}
@@ -139,7 +139,7 @@ export default function SpotlightComparison({
             <ChevronDown className="h-3 w-3 transition-transform group-open:rotate-180" />
             The fine print
           </summary>
-          <p className="mt-1.5 pl-4 text-[11px] leading-relaxed text-ink/50">
+          <p className="mt-1.5 pl-4 text-[11px] leading-relaxed text-ink-subtle">
             {vendor.notes}
           </p>
         </details>

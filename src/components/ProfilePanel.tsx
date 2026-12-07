@@ -224,7 +224,7 @@ export default function ProfilePanel() {
                   setProfile((p) => ({ ...p, focusAreas: parseList(e.target.value) }))
                 }}
                 placeholder="weight loss, healing, longevity…"
-                className="w-full rounded-lg border border-hairline bg-fill px-3 py-2 text-xs text-ink placeholder:text-ink/25 focus:border-accent/40 focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-fill px-3 py-2 text-xs text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
               />
             </div>
 
@@ -239,7 +239,7 @@ export default function ProfilePanel() {
                   setProfile((p) => ({ ...p, compounds: parseList(e.target.value) }))
                 }}
                 placeholder="semaglutide, BPC-157…"
-                className="w-full rounded-lg border border-hairline bg-fill px-3 py-2 text-xs text-ink placeholder:text-ink/25 focus:border-accent/40 focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-fill px-3 py-2 text-xs text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
               />
               <p className="mt-1 text-[10px] text-ink-subtle">
                 Comma-separated. Unrecognized names are ignored.

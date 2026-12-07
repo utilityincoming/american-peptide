@@ -61,7 +61,7 @@ export default function EvidenceContext({
             read before drawing conclusions.
           </p>
         </div>
-        <ArrowUpRight className="h-4 w-4 shrink-0 text-accent/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
 
       {/* Scoped key terms */}
@@ -95,7 +95,7 @@ export default function EvidenceContext({
           <Link
             key={l.href}
             href={l.href}
-            className="inline-flex items-center gap-1 text-accent/80 transition-colors hover:text-accent"
+            className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent"
           >
             {l.label}
             <ArrowRight className="h-3 w-3" />

@@ -17,6 +17,19 @@
   --accent-purple: #A78BFA;
   --accent-amber: #E0A23D; /* evidence-tier accent (vendor-reported / community) */
   --accent-red: #D97070;   /* restrictive regulatory status (Category 2, declined) */
+  /* Illustration hues used for text and chips on the landing pages: bright on
+     dark, deepened in light so text in them clears WCAG AA (4.5:1). */
+  --hue-green: #7EE0B5;
+  --hue-mint: #A6F0CC;
+  --hue-orange: #FB923C;
+  --hue-pink: #F472B6;
+  --hue-sky: #38BDF8;
+  --hue-slate: #94A3B8;
+  --hue-amber: #FBBF24;
+  /* Code and output wells: a dark inset on dark, a quiet grey on light. */
+  --code-bg: rgb(0 0 0 / 0.35);
+  /* Text set on a solid --hue-* or category-accent fill. */
+  --on-hue: #06120E;
   --viz: #121C18;          /* immersive viz "stage" — stays dark in both themes */
   /* Chrome tokens — hairlines/dividers + subtle fills. Defined per theme so the
      same utility (border-hairline, bg-fill) reads correctly in both modes: a
@@ -28,8 +41,8 @@
   --fill-strong: rgba(255, 255, 255, 0.05);     /* hover/active fill */
 
   --ink-secondary: #B0BCB6;
-  /* Muted small text (text-ink-subtle): primary ink at 55% over the dark surfaces. */
-  --ink-subtle: color-mix(in oklab, var(--ink-primary) 55%, transparent);
+  /* Muted small text (text-ink-subtle): primary ink at 58% over the dark surfaces, enough to clear 4.5:1 on tinted panels too. */
+  --ink-subtle: color-mix(in oklab, var(--ink-primary) 58%, transparent);
   --research-notice: #282216;
   --research-notice-ink: #F4D69A;
   --research-notice-border: #775D31;
@@ -57,8 +70,39 @@ html.light {
   --accent-indigo: #4F46E5;
   --accent-blue: #2563EB;
   --accent-purple: #7C3AED;
-  --accent-amber: #9A6412; /* darker amber for legible text on light */
+  --accent-amber: #85550F; /* darker amber for legible text on light, chips included */
   --accent-red: #B14A3F;   /* darker clay-red for legible text on light */
+  --hue-green: #166534;
+  --hue-mint: #0F766E;
+  --hue-orange: #C2410C;
+  --hue-pink: #BE185D;
+  --hue-sky: #0369A1;
+  --hue-slate: #475569;
+  --hue-amber: #A16207;
+  --code-bg: var(--surface-subtle);
+  --on-hue: #FFFFFF;
+  /* Status colors written with Tailwind's palette (text-amber-400, text-red-300
+     and the like) are pale tints chosen for the dark surfaces. Light mode
+     points the same utilities at the deep end of each scale, so the text clears
+     AA and the tinted chip backgrounds built from them stay in the same hue. */
+  --color-amber-100: #78350F;
+  --color-amber-200: #78350F;
+  --color-amber-300: #92400E;
+  --color-amber-400: #92400E;
+  --color-red-300: #B91C1C;
+  --color-red-400: #B91C1C;
+  --color-rose-200: #9F1239;
+  --color-rose-300: #9F1239;
+  --color-rose-400: #9F1239;
+  --color-emerald-300: #065F46;
+  --color-emerald-400: #065F46;
+  --color-green-400: #166534;
+  --color-blue-300: #1D4ED8;
+  --color-blue-400: #1D4ED8;
+  --color-sky-300: #075985;
+  --color-sky-400: #075985;
+  --color-violet-300: #6D28D9;
+  --color-violet-400: #6D28D9;
   --border-hairline: #D6D8D5;
   --hairline-strong: #898E88;
   --fill: #FFFFFF;
@@ -114,6 +158,8 @@ html.light {
   --color-accent-purple: var(--accent-purple);
   --color-accent-amber: var(--accent-amber);
   --color-accent-red: var(--accent-red);
+  --color-code: var(--code-bg);
+  --color-on-hue: var(--on-hue);
   --color-viz: var(--viz);
   --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);

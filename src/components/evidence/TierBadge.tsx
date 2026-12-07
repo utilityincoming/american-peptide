@@ -65,8 +65,8 @@ export default function TierBadge({
           hue.text,
           hue.fill,
           hue.border,
-          stale ? 'opacity-60 grayscale-[0.4]' : '',
-          superseded || retracted ? 'line-through opacity-60' : '',
+          stale ? 'border-dashed' : '',
+          superseded || retracted ? 'line-through' : '',
         ].join(' ')}
       >
         {t.short}

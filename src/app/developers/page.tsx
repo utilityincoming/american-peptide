@@ -159,7 +159,7 @@ export default function DevelopersPage() {
           </div>
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             The open peptide{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               catalog API
             </span>
           </h1>
@@ -204,7 +204,7 @@ export default function DevelopersPage() {
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </div>
                 <h3 className="mb-1.5 text-sm font-semibold">{title}</h3>
-                <p className="text-xs leading-relaxed text-ink/50">{body}</p>
+                <p className="text-xs leading-relaxed text-ink-subtle">{body}</p>
               </div>
             ))}
           </div>
@@ -267,7 +267,7 @@ export default function DevelopersPage() {
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Example
             </h2>
-            <pre className="overflow-x-auto rounded-2xl border border-hairline bg-black/40 p-5 font-mono text-[12px] leading-relaxed text-ink/75">
+            <pre className="overflow-x-auto rounded-2xl border border-hairline bg-code p-5 font-mono text-[12px] leading-relaxed text-ink/75">
               {exampleList}
             </pre>
           </div>
@@ -324,7 +324,7 @@ export default function DevelopersPage() {
                 higher limits? Mint a free key — no signup — and send it with
                 each request:
               </p>
-              <pre className="mb-4 overflow-x-auto rounded-xl border border-hairline bg-black/40 p-4 font-mono text-[12px] leading-relaxed text-ink/75">
+              <pre className="mb-4 overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
                 {`# Get a free key (save it — shown once)
 curl -X POST https://americanpeptide.com/api/keys
 
@@ -396,7 +396,7 @@ curl https://americanpeptide.com/api/keys \\
                   href="https://modelcontextprotocol.io"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent underline-offset-2 hover:underline"
+                  className="text-accent underline underline-offset-2"
                 >
                   MCP server
                 </a>
@@ -406,7 +406,7 @@ curl https://americanpeptide.com/api/keys \\
                 grounded lookups against ClinicalTrials.gov, PubMed, and
                 PubChem — every result with a canonical link back here.
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-hairline bg-black/40 p-4 font-mono text-[12px] leading-relaxed text-ink/75">
+              <pre className="overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
                 {`# Endpoint (Streamable HTTP, no auth)
 https://americanpeptide.com/api/mcp
 
@@ -474,7 +474,7 @@ claude mcp add --transport http american-peptide \\
                 href="https://creativecommons.org/licenses/by/4.0/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent underline-offset-2 hover:underline"
+                className="text-accent underline underline-offset-2"
               >
                 Creative Commons Attribution 4.0
               </a>

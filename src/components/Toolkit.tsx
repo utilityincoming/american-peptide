@@ -104,7 +104,7 @@ export default function Toolkit({
   return (
     <section className={className}>
       <Heading className="text-lg font-semibold tracking-tight md:text-xl">{title}</Heading>
-      {subtitle && <p className="mt-1 text-sm text-ink/50">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-sm text-ink-subtle">{subtitle}</p>}
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((t) => (
           <Link
@@ -126,7 +126,7 @@ export default function Toolkit({
               <CardHeading className="text-sm font-semibold text-ink/90">{t.name}</CardHeading>
               <ArrowUpRight className="h-3.5 w-3.5 text-ink-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
             </div>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink/50">{t.desc}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-subtle">{t.desc}</p>
           </Link>
         ))}
       </div>

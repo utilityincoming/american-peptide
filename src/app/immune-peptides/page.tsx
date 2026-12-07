@@ -127,7 +127,7 @@ const compounds = [
     slug: 'thymosin-alpha-1',
     name: 'Thymosin α1',
     axis: 'Adaptive Immunity',
-    axisColor: '#60A5FA',
+    axisColor: 'var(--accent-blue)',
     receptor: 'TLR2 / TLR9 / DC surface',
     pathway: 'NF-κB, T-cell co-stimulation',
     chainLength: '28 aa',
@@ -142,7 +142,7 @@ const compounds = [
     slug: 'thymosin-beta-4',
     name: 'Thymosin β4',
     axis: 'Immune–Repair Bridge',
-    axisColor: '#A6F0CC',
+    axisColor: 'var(--hue-mint)',
     receptor: 'G-actin (sequestration), ILK',
     pathway: 'Actin dynamics, Ac-SDKP → anti-inflammatory',
     chainLength: '43 aa',
@@ -157,7 +157,7 @@ const compounds = [
     slug: 'll-37',
     name: 'LL-37',
     axis: 'Innate Immunity',
-    axisColor: '#A78BFA',
+    axisColor: 'var(--accent-purple)',
     receptor: 'Bacterial membranes, TLR4 modulation, FPRL1',
     pathway: 'Membrane disruption, TLR signaling modulation',
     chainLength: '37 aa',
@@ -217,7 +217,7 @@ export default function ImmunePeptidesPage() {
           <h1 className="mb-5 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
             Immune Peptides
             <br />
-            <span className="bg-gradient-to-r from-[#60A5FA] via-[#93C5FD] to-[#60A5FA] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--accent-blue)] via-[var(--accent-blue)] to-[var(--accent-blue)] bg-clip-text text-transparent">
               Research Overview
             </span>
           </h1>
@@ -231,7 +231,7 @@ export default function ImmunePeptidesPage() {
           </p>
 
           {/* Warning banner */}
-          <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm text-amber-300/80">
+          <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm text-amber-300">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
             <span>
               <strong className="font-semibold text-amber-300">Research context only.</strong>{' '}
@@ -246,7 +246,7 @@ export default function ImmunePeptidesPage() {
       {/* ── Two-axis framing ── */}
       <section className="mx-auto max-w-5xl px-6 py-16 md:px-10">
         <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">Two Immune Axes</h2>
-        <p className="mb-10 max-w-2xl text-sm leading-relaxed text-ink/50">
+        <p className="mb-10 max-w-2xl text-sm leading-relaxed text-ink-subtle">
           Immune-modulating peptides divide cleanly by mechanism. Understanding which axis a
           compound acts on is the first step in interpreting research findings.
         </p>
@@ -330,7 +330,7 @@ export default function ImmunePeptidesPage() {
       {/* ── Compound cards ── */}
       <section className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
         <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">Compound Profiles</h2>
-        <p className="mb-8 text-sm text-ink/50">
+        <p className="mb-8 text-sm text-ink-subtle">
           Mechanism, evidence level, and key research context for each compound in this cluster.
         </p>
 
@@ -353,8 +353,8 @@ export default function ImmunePeptidesPage() {
                 <span
                   className="rounded-full border px-3 py-1 text-[11px] font-semibold"
                   style={{
-                    borderColor: `${c.axisColor}33`,
-                    backgroundColor: `${c.axisColor}0D`,
+                    borderColor: `color-mix(in srgb, ${c.axisColor} 20%, transparent)`,
+                    backgroundColor: `color-mix(in srgb, ${c.axisColor} 5%, transparent)`,
                     color: c.axisColor,
                   }}
                 >
@@ -365,7 +365,7 @@ export default function ImmunePeptidesPage() {
               <p className="mb-5 text-sm leading-relaxed text-ink/60">{c.keyAction}</p>
 
               {c.note && (
-                <div className="mb-5 rounded-lg border border-hairline bg-fill px-4 py-2.5 text-xs text-ink/50">
+                <div className="mb-5 rounded-lg border border-hairline bg-fill px-4 py-2.5 text-xs text-ink-subtle">
                   {c.note}
                 </div>
               )}
@@ -425,7 +425,7 @@ export default function ImmunePeptidesPage() {
               <Activity className="h-5 w-5" strokeWidth={1.75} />
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-accent/70">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-accent">
                 Immune–Repair Interface
               </p>
               <h3 className="font-semibold">Thymosin β4 — a different mechanism entirely</h3>
@@ -459,7 +459,7 @@ export default function ImmunePeptidesPage() {
             ].map(({ label, desc }) => (
               <div key={label} className="rounded-xl border border-[#A6F0CC]/15 bg-[#A6F0CC]/[0.04] p-4">
                 <p className="mb-1.5 text-xs font-semibold text-accent">{label}</p>
-                <p className="text-xs leading-relaxed text-ink/50">{desc}</p>
+                <p className="text-xs leading-relaxed text-ink-subtle">{desc}</p>
               </div>
             ))}
           </div>
@@ -467,7 +467,7 @@ export default function ImmunePeptidesPage() {
           <div className="mt-4 flex gap-3">
             <Link
               href="/thymosin-beta-4"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#A6F0CC]/20 px-3 py-1.5 text-xs font-medium text-accent/80 transition-colors hover:border-[#A6F0CC]/40 hover:text-accent"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#A6F0CC]/20 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:border-[#A6F0CC]/40 hover:text-accent"
             >
               Thymosin β4 guide <ArrowRight className="h-3 w-3" />
             </Link>
@@ -490,7 +490,7 @@ export default function ImmunePeptidesPage() {
       {/* ── Evidence table ── */}
       <section className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
         <h2 className="mb-2 text-2xl font-bold tracking-tight">Evidence Summary</h2>
-        <p className="mb-6 text-sm text-ink/50">
+        <p className="mb-6 text-sm text-ink-subtle">
           Evidence levels across the immune cluster — matched to the{' '}
           <Link href="/learn/evidence-hierarchy" className="text-accent-blue underline-offset-2 hover:underline">
             6-level evidence hierarchy
@@ -519,7 +519,7 @@ export default function ImmunePeptidesPage() {
                 {
                   name: 'Thymosin α1',
                   axis: 'Adaptive',
-                  axisColor: '#60A5FA',
+                  axisColor: 'var(--accent-blue)',
                   evidence: 'Phase 3 / Approved (non-US)',
                   evidenceColor: 'text-emerald-400',
                   human: 'Yes — Phase 3 RCTs (hepatitis, melanoma)',
@@ -528,7 +528,7 @@ export default function ImmunePeptidesPage() {
                 {
                   name: 'LL-37',
                   axis: 'Innate',
-                  axisColor: '#A78BFA',
+                  axisColor: 'var(--accent-purple)',
                   evidence: 'Preclinical / Phase 1',
                   evidenceColor: 'text-amber-400',
                   human: 'Limited — Phase 1 wound/topical studies',
@@ -537,7 +537,7 @@ export default function ImmunePeptidesPage() {
                 {
                   name: 'Thymosin β4',
                   axis: 'Repair bridge',
-                  axisColor: '#A6F0CC',
+                  axisColor: 'var(--hue-mint)',
                   evidence: 'Phase 1/2 (wound healing)',
                   evidenceColor: 'text-blue-400',
                   human: 'Phase 1/2 wound-healing trials',
@@ -546,7 +546,7 @@ export default function ImmunePeptidesPage() {
                 {
                   name: 'TB-500 (Tβ4 fragment)',
                   axis: 'Repair bridge',
-                  axisColor: '#A6F0CC',
+                  axisColor: 'var(--hue-mint)',
                   evidence: 'Preclinical',
                   evidenceColor: 'text-amber-400',
                   human: 'None',
@@ -613,7 +613,7 @@ export default function ImmunePeptidesPage() {
               <Link
                 key={href}
                 href={href}
-                className="rounded-lg border border-hairline px-3 py-1.5 text-xs text-ink/50 transition-colors hover:border-hairline-strong hover:text-ink/80"
+                className="rounded-lg border border-hairline px-3 py-1.5 text-xs text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink/80"
               >
                 {label}
               </Link>
@@ -623,7 +623,7 @@ export default function ImmunePeptidesPage() {
       </section>
 
       {/* Disclaimer */}
-      <div className="mx-auto max-w-5xl border-t border-hairline px-6 py-8 text-center text-xs leading-relaxed text-ink/25 md:px-10">
+      <div className="mx-auto max-w-5xl border-t border-hairline px-6 py-8 text-center text-xs leading-relaxed text-ink-subtle md:px-10">
         This page is for research and educational purposes only. AmericanPeptide.com is not a
         medical device, does not provide medical advice, and does not sell compounds. All
         statements describe research findings, not clinical outcomes. Consult a licensed

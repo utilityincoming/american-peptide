@@ -31,7 +31,7 @@ export default function OfflinePage() {
         >
           <Calculator className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
           <span className="flex-1 text-sm font-medium">Calculator</span>
-          <ArrowRight className="h-4 w-4 text-accent/70 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link
           href="/catalog"
@@ -39,7 +39,7 @@ export default function OfflinePage() {
         >
           <BookText className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
           <span className="flex-1 text-sm font-medium">Catalog</span>
-          <ArrowRight className="h-4 w-4 text-accent/70 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
 

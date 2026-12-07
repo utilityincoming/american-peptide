@@ -293,7 +293,7 @@ export default function CoaDecoderPage() {
         <Link href="/tools/reconstitution-calculator" className="text-sm text-ink-subtle hover:text-ink/70">
           Tools
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="flex items-center gap-1.5 text-sm font-medium">
           <FileSearch className="h-4 w-4 text-accent" />
           COA Decoder
@@ -305,7 +305,7 @@ export default function CoaDecoderPage() {
         <div className="mx-auto max-w-4xl">
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             Decode &{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#D2FBE6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--hue-mint)] bg-clip-text text-transparent">
               grade a COA
             </span>
           </h1>
@@ -316,7 +316,7 @@ export default function CoaDecoderPage() {
             recognize the peptide, cross-checked against verified chemistry.
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
-            <Lock className="h-3.5 w-3.5 text-accent/70" />
+            <Lock className="h-3.5 w-3.5 text-accent" />
             Analyzed on demand and never stored or logged.
           </p>
         </div>
@@ -339,7 +339,7 @@ export default function CoaDecoderPage() {
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Paste your Certificate of Analysis text here — or drop a PDF / click Upload."
                 rows={10}
-                className="w-full resize-y rounded-2xl border border-hairline bg-fill p-4 font-scientific text-sm text-ink/85 placeholder:text-ink/25 focus:border-accent/40 focus:outline-none"
+                className="w-full resize-y rounded-2xl border border-hairline bg-fill p-4 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
               />
               {fileBusy && (
                 <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/70 text-sm text-ink/70">
@@ -379,7 +379,7 @@ export default function CoaDecoderPage() {
                 <Upload className="h-4 w-4" />
                 Upload PDF
               </button>
-              <span className="text-xs text-ink/40">PDF or .txt, up to {MAX_COA_FILE_BYTES / (1024 * 1024)} MB / 20 pages. Read in your browser.</span>
+              <span className="text-xs text-ink-subtle">PDF or .txt, up to {MAX_COA_FILE_BYTES / (1024 * 1024)} MB / 20 pages. Read in your browser.</span>
               <button
                 onClick={() => setQuickDrawerOpen((v) => !v)}
                 className="rounded-xl border border-hairline-strong px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
@@ -445,7 +445,7 @@ export default function CoaDecoderPage() {
                 <div className={scannedPdfBuffer ? 'grid gap-6 lg:grid-cols-2' : ''}>
                   {scannedPdfBuffer && (
                     <div className="overflow-hidden rounded-xl border border-hairline bg-surface p-3">
-                      <p className="mb-2 font-scientific text-[11px] uppercase tracking-wider text-ink/50">
+                      <p className="mb-2 font-scientific text-[11px] uppercase tracking-wider text-ink-subtle">
                         Page 1 local preview (canvas)
                       </p>
                       <div className="max-h-[520px] overflow-auto rounded-lg border border-hairline bg-white/95 p-2">
@@ -470,7 +470,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.peptideName ?? ''}
                           onChange={(e) => updateQuickField('peptideName', e.target.value)}
                           placeholder="e.g. BPC-157 or GHK-Cu"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                         <datalist id="coa-catalog-peptides">
                           {LISTED_PEPTIDES.map((p) => (
@@ -489,7 +489,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.purityPct ?? ''}
                           onChange={(e) => updateQuickField('purityPct', e.target.value)}
                           placeholder="e.g. 99.1"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                       </label>
 
@@ -503,7 +503,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.observedMassDa ?? ''}
                           onChange={(e) => updateQuickField('observedMassDa', e.target.value)}
                           placeholder="e.g. 1419.5 or 710.8"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                       </label>
 
@@ -532,7 +532,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.netContentPct ?? ''}
                           onChange={(e) => updateQuickField('netContentPct', e.target.value)}
                           placeholder="e.g. 84.2 (leave blank if omitted)"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                       </label>
 
@@ -546,7 +546,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.waterPct ?? ''}
                           onChange={(e) => updateQuickField('waterPct', e.target.value)}
                           placeholder="e.g. 4.8 (leave blank if omitted)"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                       </label>
 
@@ -559,7 +559,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.endotoxinEu ?? ''}
                           onChange={(e) => updateQuickField('endotoxinEu', e.target.value)}
                           placeholder="e.g. <0.5 (leave blank if omitted)"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                       </label>
 
@@ -572,7 +572,7 @@ export default function CoaDecoderPage() {
                           value={quickEntry.labName ?? ''}
                           onChange={(e) => updateQuickField('labName', e.target.value)}
                           placeholder="e.g. Janoshik or MZ Biolabs"
-                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                          className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                         />
                       </label>
                     </div>
@@ -586,7 +586,7 @@ export default function CoaDecoderPage() {
                         value={quickEntry.batchOrTaskId ?? ''}
                         onChange={(e) => updateQuickField('batchOrTaskId', e.target.value)}
                         placeholder="e.g. AP-240517 or Task #48219"
-                        className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink/30 focus:border-accent/40 focus:outline-none"
+                        className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
                       />
                     </label>
 
@@ -599,7 +599,7 @@ export default function CoaDecoderPage() {
                         <FileSearch className="h-3.5 w-3.5" />
                         Grade & Cross-Check Quick Entry
                       </button>
-                      <span className="text-[11px] text-ink/50">
+                      <span className="text-[11px] text-ink-subtle">
                         Populates the COA text box and runs the salt-aware MS cross-check.
                       </span>
                     </div>
@@ -609,7 +609,7 @@ export default function CoaDecoderPage() {
             )}
 
             <details className="group mt-4 rounded-xl border border-hairline bg-fill [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-xs font-medium text-ink/50 hover:text-ink/75">
+              <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-xs font-medium text-ink-subtle hover:text-ink/75">
                 How this grade is calculated
                 <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
               </summary>
@@ -649,7 +649,7 @@ export default function CoaDecoderPage() {
                       <span className="text-sm font-semibold text-ink/80">
                         Transparency score
                       </span>
-                      <span className="font-scientific text-sm text-ink/50">
+                      <span className="font-scientific text-sm text-ink-subtle">
                         {report.score.points}/{report.score.max} · {report.score.percent}%
                       </span>
                     </div>
@@ -687,7 +687,7 @@ export default function CoaDecoderPage() {
                         {report.detectedPeptide.name}
                       </Link>
                       {report.detectedPeptide.verifiedInCatalog && (
-                        <span className="ml-2 text-[10px] uppercase tracking-wider text-accent/70">
+                        <span className="ml-2 text-[10px] uppercase tracking-wider text-accent">
                           verified reference
                         </span>
                       )}

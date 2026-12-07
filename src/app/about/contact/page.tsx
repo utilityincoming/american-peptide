@@ -30,7 +30,7 @@ export default function ContactPage() {
       <header className="flex items-center gap-1.5 border-b border-hairline px-4 py-3 text-sm md:px-6">
         <Link
           href="/about"
-          className="text-ink/50 transition-colors hover:text-ink"
+          className="text-ink-subtle transition-colors hover:text-ink"
         >
           About
         </Link>
@@ -52,7 +52,7 @@ export default function ContactPage() {
               href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent underline-offset-2 hover:underline"
+              className="text-accent underline underline-offset-2"
             >
               Telegram channel
             </a>{' '}

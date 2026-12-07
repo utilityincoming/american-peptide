@@ -30,5 +30,5 @@ export function SkeletonText({
 
 // A pulsing brand molecule, for the structure/image well of a loading card.
 export function SkeletonMolecule({ className = 'h-10 w-10' }: { className?: string }) {
-  return <BrandGlyph className={`animate-pulse text-accent/25 ${className}`} />
+  return <BrandGlyph className={`animate-pulse text-accent ${className}`} />
 }
