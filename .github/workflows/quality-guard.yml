@@ -88,6 +88,11 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      # Real-browser CSP check: no violation on the nonce pages (src/lib/csp.ts)
+      # or a sample of static pages.
+      - name: Check CSP in the browser
+        run: node scripts/smoke-csp.mjs
+
       - name: Smoke test the catalog
         run: node scripts/smoke-catalog.mjs
 

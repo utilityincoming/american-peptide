@@ -1,6 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { redirect as partnerRedirect } from '../edge/redirect'
 import { IS_APP_BUILD } from './lib/platform'
+import { isNoncePath, newNonce, nonceCsp } from './lib/csp'
+import { THEME_INIT_SCRIPT_HASH } from './lib/theme-init-script'
+
+// Per-request nonce CSP for the pages in NONCE_PATHS (src/lib/csp.ts). Next.js
+// reads the nonce from the request's CSP header and stamps it on its own
+// scripts; the browser gets the same policy on the response. Production only:
+// the dev server needs eval for Fast Refresh, so dev keeps the static policy.
+function withNonceCsp(req: NextRequest): NextResponse {
+  const policy = nonceCsp(newNonce(), [THEME_INIT_SCRIPT_HASH])
+  const headers = new Headers(req.headers)
+  headers.set('content-security-policy', policy)
+  const res = NextResponse.next({ request: { headers } })
+  res.headers.set('Content-Security-Policy', policy)
+  return res
+}
 
 // americanpeptide.net handles partner handoffs and /go referral links.
 // Other paths consolidate onto the editorial domain.
@@ -121,6 +136,7 @@ export function middleware(req: NextRequest) {
       res.headers.set('Vary', 'Accept')
       return res
     }
+    if (process.env.NODE_ENV === 'production' && isNoncePath(pathname)) return withNonceCsp(req)
     return NextResponse.next()
   }
 

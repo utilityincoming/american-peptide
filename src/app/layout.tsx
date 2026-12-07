@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Space_Grotesk, Spectral } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
 import { Suspense } from 'react'
 import './globals.css'
@@ -15,11 +14,11 @@ import SectionNav from '@/components/SectionNav'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import ResearchUseGate from '@/components/ResearchUseGate'
 import JsonLd from '@/components/JsonLd'
+import GoogleAnalytics from '@/components/GoogleAnalytics'
 import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import { siteGraphJsonLd } from '@/lib/schema'
-import { THEME_COLOR } from '@/lib/theme'
+import { THEME_INIT_SCRIPT } from '@/lib/theme-init-script'
 import { SPLASH_DEVICES, splashAsset } from '@/lib/ios-splash'
-import { ACK_VERSION, STORAGE_KEY } from '@/lib/research-ack-keys'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -151,39 +150,10 @@ export default function RootLayout({
           data-key="+EVPxf544kFD7R+vw7EIjQ"
           strategy="lazyOnload"
         />
-        {/* No-flash theme: apply the stored/OS preference before first paint,
-            so light-mode users never see a dark flash. Default is dark. Also
-            syncs the mobile browser-chrome color to the resolved theme, and
-            marks visitors who acknowledged the research-use notice. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                var stored;
-                try { stored = localStorage.getItem('theme'); } catch {}
-                var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-                var light = stored === 'light' || (!stored && prefersLight);
-                document.documentElement.classList.toggle('light', light);
-                // Create the tag outside React so hydration cannot recreate it
-                // with a stale default after a stored light theme is applied.
-                var meta = document.querySelector('meta[name="theme-color"]');
-                if (!meta) {
-                  meta = document.createElement('meta');
-                  meta.name = 'theme-color';
-                  document.head.appendChild(meta);
-                }
-                meta.content = light ? '${THEME_COLOR.light}' : '${THEME_COLOR.dark}';
-                // The research-use banner is server-rendered so first-time
-                // visitors see it with the first paint; hide it before paint
-                // for anyone who already acknowledged (ResearchUseGate).
-                try {
-                  if (localStorage.getItem('${STORAGE_KEY}') === '${ACK_VERSION}')
-                    document.documentElement.setAttribute('data-research-ack', '');
-                } catch {}
-              })();
-            `,
-          }}
-        />
+        {/* No-flash theme + research-ack marker, before first paint. The text
+            lives in src/lib/theme-init-script.ts so the nonce CSP can allow it
+            by hash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {/* Dev self-heal: a service worker registered by a prior production
             build or `next start` on this same origin (localhost) keeps
             controlling the origin on later `next dev` runs, where its

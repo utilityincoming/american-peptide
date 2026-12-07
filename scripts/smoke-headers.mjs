@@ -12,6 +12,8 @@
 // middleware and route handler) and the 404 page. A response kind that skips
 // next.config headers is exactly how a header set silently goes missing.
 
+import { readFileSync } from 'node:fs'
+
 const origin = (process.env.HEADERS_SMOKE_ORIGIN ?? 'http://localhost:3000').replace(/\/$/, '')
 const local = /^http:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(origin)
 const bypass = process.env.HEADERS_SMOKE_BYPASS
@@ -94,6 +96,30 @@ if (asset) {
   assetChecked = true
 }
 if (!assetChecked) failures.push('no /_next/static asset found in the home page HTML')
+
+// Nonce CSP (src/lib/csp.ts): the pages in NONCE_PATHS get a per-request
+// policy whose script-src has a nonce and no 'unsafe-inline'; every other page
+// keeps the static policy. Paths are read from the module so they cannot drift.
+const cspModule = readFileSync(new URL('../src/lib/csp.ts', import.meta.url), 'utf8')
+const NONCE_PATHS = [...(/NONCE_PATHS = \[([^\]]+)\]/.exec(cspModule)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1])
+if (!NONCE_PATHS.length) failures.push('could not read NONCE_PATHS from src/lib/csp.ts')
+const scriptSrc = (res) => /script-src ([^;]*)/.exec(res.headers.get('content-security-policy') ?? '')?.[1] ?? ''
+for (const path of NONCE_PATHS) {
+  const get = () => fetch(origin + path, { redirect: 'manual', headers: baseHeaders })
+  const [a, b] = [await get(), await get()]
+  await b.body?.cancel()
+  const [na, nb] = [a, b].map((r) => /'nonce-([^']+)'/.exec(scriptSrc(r))?.[1])
+  const problems = []
+  if (!na || !nb) problems.push('no nonce in script-src')
+  else if (na === nb) problems.push('nonce repeats across requests')
+  if (/'unsafe-inline'/.test(scriptSrc(a))) problems.push("script-src allows 'unsafe-inline'")
+  const html = await a.text()
+  if (na && !html.includes(`nonce="${na}"`)) problems.push('page scripts do not carry the response nonce')
+  console.log(`${problems.length ? '✗' : '✓'} ${String(a.status).padEnd(4)}${'nonce CSP page'.padEnd(30)}${path}`)
+  for (const p of problems) failures.push(`nonce CSP (${path}): ${p}`)
+}
+const homeCsp = scriptSrc(await fetchTarget('/'))
+if (/'nonce-/.test(homeCsp)) failures.push("static page (/) unexpectedly carries a nonce CSP")
 
 if (failures.length) {
   console.error('\n' + failures.map((f) => `✗ ${f}`).join('\n'))

@@ -1,4 +1,4 @@
-import { sendGAEvent } from '@next/third-parties/google'
+import { sendGAEvent } from './ga'
 
 type ReferralPlacement = 'vendor-review' | 'resource-hub' | 'recent'
 
