@@ -49,8 +49,11 @@ export async function GET(
   // one. The slug is only ever used as a KEY into our own map — never as a URL —
   // so an unknown or hostile value can't redirect anywhere except the vendor's
   // normal destination.
+  // Own keys only: `?p=constructor` or `?p=__proto__` would otherwise read
+  // Object.prototype off the map and hand redirect() a function.
   const slug = new URL(req.url).searchParams.get('p')
-  const productUrl = slug ? vendor?.affiliate?.productUrls?.[slug] : undefined
+  const urls = vendor?.affiliate?.productUrls
+  const productUrl = slug && urls && Object.hasOwn(urls, slug) ? urls[slug] : undefined
 
   const dest =
     vendor?.affiliate?.active && (productUrl || vendor.affiliate.url)
