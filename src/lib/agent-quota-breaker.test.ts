@@ -1,7 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-// The ceiling is read at import, so this file loads the module with a tiny one.
+// The ceiling is read at import, so each test loads a fresh module with a tiny
+// one. Tests share workers and the in-memory KV (isolate: false), so each also
+// runs on its own far-future UTC day: its counters and breaker flag can't meet
+// any other test's.
+async function loadWithCeiling(ceiling: string, day: string) {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(`${day}T12:00:00Z`))
+  vi.stubEnv('AGENT_DAILY_CEILING', ceiling)
+  vi.resetModules()
+  return {
+    ...(await import('./agent-quota')),
+    kv: (await import('./kv')).kv,
+  }
+}
+
 afterEach(() => {
+  vi.useRealTimers()
   vi.unstubAllEnvs()
   vi.resetModules()
 })
@@ -15,9 +30,7 @@ function req(n: number): Request {
 
 describe('global ceiling circuit breaker', () => {
   it('trips on the first run over the ceiling and then refuses without counting', async () => {
-    vi.stubEnv('AGENT_DAILY_CEILING', '2')
-    const { reserveRun } = await import('./agent-quota')
-    const { kv } = await import('./kv')
+    const { reserveRun, kv } = await loadWithCeiling('2', '2099-01-01')
     const incr = vi.spyOn(kv, 'incrBy')
 
     expect((await reserveRun(req(1), 'chat')).allowed).toBe(true)
@@ -33,9 +46,8 @@ describe('global ceiling circuit breaker', () => {
   })
 
   it('does not stop a Research Pass or the owner', async () => {
-    vi.stubEnv('AGENT_DAILY_CEILING', '0')
     vi.stubEnv('AGENT_BYPASS_KEY', 'owner-key')
-    const { reserveRun } = await import('./agent-quota')
+    const { reserveRun } = await loadWithCeiling('0', '2099-01-02')
     await reserveRun(req(5), 'chat') // trips
     const owner = new Request('https://americanpeptide.com/api/chat', { method: 'POST', headers: { 'x-agent-key': 'owner-key' } })
     expect((await reserveRun(owner, 'chat')).allowed).toBe(true)
