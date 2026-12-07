@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { runOpenAiCompatAgent } from './openai-compat'
+import { RunBudget, TOOL_BUDGET_SPENT } from '@/lib/agent-budget'
 
 // A model response that asks for one grounding tool call.
 const toolCallResponse = (name: string) =>
@@ -85,5 +86,46 @@ describe('runOpenAiCompatAgent onTool progress', () => {
 
     expect(r.ok).toBe(true)
     expect(r.text).toBe('Answer despite a bad callback.')
+  })
+})
+
+describe('runOpenAiCompatAgent request budget', () => {
+  const fetchMock = vi.fn()
+  beforeEach(() => {
+    fetchMock.mockReset()
+    vi.stubGlobal('fetch', fetchMock)
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  const modelBodies = () =>
+    fetchMock.mock.calls
+      .filter(([url]) => String(url).startsWith('https://example.test'))
+      .map(([, init]) => JSON.parse(String((init as RequestInit).body)))
+
+  it('refuses tool calls past the cap and lets the model answer from what it has', async () => {
+    wireFetch(fetchMock, [toolCallResponse('search_pubmed'), toolCallResponse('search_pubmed'), finalResponse('Answer.')])
+    const budget = new RunBudget({ deadlineMs: 10_000, maxTokens: 100_000, maxToolCalls: 1 })
+    const r = await runOpenAiCompatAgent(provider, 'sys', msgs, { budget })
+    expect(r.text).toBe('Answer.')
+    const toolTurns = modelBodies().at(-1).messages.filter((m: { role: string }) => m.role === 'tool')
+    expect(toolTurns[0].content).toMatch(/^<untrusted_data source="PubMed"/)
+    expect(toolTurns[1].content).toBe(TOOL_BUDGET_SPENT)
+  })
+
+  it('stops before the next model call once the token budget is spent', async () => {
+    wireFetch(fetchMock, [toolCallResponse('search_pubmed'), finalResponse('never reached')])
+    const budget = new RunBudget({ deadlineMs: 10_000, maxTokens: 40, maxToolCalls: 5 })
+    const r = await runOpenAiCompatAgent(provider, 'sys', msgs, { budget })
+    expect(r).toMatchObject({ ok: false, budget: 'tokens' })
+    expect(modelBodies()).toHaveLength(1)
+  })
+
+  it('reports the deadline when it aborts a hung model call', async () => {
+    fetchMock.mockImplementation((_url: unknown, init: RequestInit) =>
+      new Promise((_, reject) => init.signal?.addEventListener('abort', () => reject(init.signal?.reason))),
+    )
+    const budget = new RunBudget({ deadlineMs: 20, maxTokens: 100_000, maxToolCalls: 5 })
+    const r = await runOpenAiCompatAgent(provider, 'sys', msgs, { budget })
+    expect(r).toMatchObject({ ok: false, status: 0, budget: 'deadline' })
   })
 })

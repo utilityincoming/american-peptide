@@ -9,6 +9,8 @@ import {
   isSameOriginBrowser,
   FREE_DAILY,
   IP_DAILY_MAX,
+  FP_DAILY_MAX,
+  sessionFingerprint,
 } from './agent-quota'
 
 // Runs against the in-memory KV backend (no Upstash env in tests).
@@ -16,13 +18,15 @@ import {
 let ipSeq = 0
 const freshIp = () => `203.0.${Math.floor(++ipSeq / 250)}.${(ipSeq % 250) + 1}`
 
-function req(ip: string, cookie?: string): Request {
+function req(ip: string, cookie?: string, userAgent = 'Mozilla/5.0 Test'): Request {
   return new Request('https://americanpeptide.com/api/chat', {
     method: 'POST',
     headers: {
       'x-forwarded-for': ip,
       origin: 'https://americanpeptide.com',
       host: 'americanpeptide.com',
+      'user-agent': userAgent,
+      'accept-language': 'en-US',
       ...(cookie ? { cookie } : {}),
     },
   })
@@ -57,12 +61,27 @@ describe('reserveRun', () => {
     expect((await peekQuota(req(ip, cookie), 'chat'))?.remaining).toBe(0)
   })
 
-  it('caps a client that discards its cookie at IP_DAILY_MAX', async () => {
+  it('caps a browser that discards its cookie at FP_DAILY_MAX', async () => {
     let allowed = 0
-    for (let i = 0; i < IP_DAILY_MAX + 5; i++) {
+    for (let i = 0; i < FP_DAILY_MAX + 5; i++) {
       if ((await reserveRun(req(ip), 'chat')).allowed) allowed++
     }
+    expect(FP_DAILY_MAX).toBeLessThan(IP_DAILY_MAX)
+    expect(allowed).toBe(FP_DAILY_MAX)
+  })
+
+  it('caps a client that also rotates its User-Agent at IP_DAILY_MAX', async () => {
+    let allowed = 0
+    for (let i = 0; i < IP_DAILY_MAX + 5; i++) {
+      if ((await reserveRun(req(ip, undefined, `Mozilla/5.0 rotating/${i}`), 'chat')).allowed) allowed++
+    }
     expect(allowed).toBe(IP_DAILY_MAX)
+  })
+
+  it('counts different browsers behind one address separately', async () => {
+    for (let i = 0; i < FP_DAILY_MAX; i++) await reserveRun(req(ip, undefined, 'Browser A'), 'chat')
+    expect((await reserveRun(req(ip, undefined, 'Browser A'), 'chat')).allowed).toBe(false)
+    expect((await reserveRun(req(ip, undefined, 'Browser B'), 'chat')).allowed).toBe(true)
   })
 
   it('lets a second visitor on the same IP have their own allowance', async () => {
@@ -96,6 +115,20 @@ describe('reserveRun', () => {
     expect(today.routes.chat.counters['denied:quota']).toBeGreaterThan(0)
     expect(today.routes.chat.topCallers.length).toBeGreaterThan(0)
     expect(today.ceilingUsed).toBeGreaterThan(0)
+  })
+})
+
+describe('sessionFingerprint', () => {
+  it('is stable for one browser and differs by address, UA or language', () => {
+    const base = sessionFingerprint(req('198.51.100.7'))
+    expect(sessionFingerprint(req('198.51.100.7'))).toBe(base)
+    expect(sessionFingerprint(req('198.51.100.8'))).not.toBe(base)
+    expect(sessionFingerprint(req('198.51.100.7', undefined, 'Other UA'))).not.toBe(base)
+    expect(base).toMatch(/^[a-f0-9]{16}$/)
+  })
+
+  it('ignores the cookie, so clearing it does not reset the bucket', () => {
+    expect(sessionFingerprint(req('198.51.100.7', 'ap_vid=' + 'a'.repeat(32)))).toBe(sessionFingerprint(req('198.51.100.7')))
   })
 })
 

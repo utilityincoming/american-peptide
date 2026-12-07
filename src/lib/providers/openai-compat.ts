@@ -7,10 +7,14 @@
 //   • tool results   → { role:'tool', tool_call_id, content } turns
 //   • stop signal    → choices[0].finish_reason === 'tool_calls'
 //
-// The grounding tools themselves (executeAgentTool) are provider-neutral — a
-// name + input object in, a string out — so they are reused verbatim.
+// The grounding tools themselves are provider-neutral — a name + input object
+// in, a string out — and run through runGroundedTool, which charges the
+// request's RunBudget and sanitizes + wraps third-party text before it enters
+// the prompt.
 
-import { AGENT_TOOLS, executeAgentTool } from '@/lib/agent-tools'
+import { AGENT_TOOLS } from '@/lib/agent-tools'
+import { runGroundedTool } from '@/lib/agent-untrusted'
+import type { BudgetReason, RunBudget } from '@/lib/agent-budget'
 
 const MAX_TOKENS = 8000 // parity with the Anthropic path
 const MAX_TOOL_ROUNDS = 5 // cap the agentic loop
@@ -46,6 +50,8 @@ export interface OaiAgentResult {
   toolText?: string
   /** Tokens billed across every round of this run (for spend metering). */
   usage: { input: number; output: number }
+  /** Set when the run stopped because a per-request cap was spent. */
+  budget?: BudgetReason
 }
 
 export interface OaiProvider {
@@ -68,6 +74,8 @@ export interface OaiAgentOpts {
    *  streaming caller can surface live progress ("Searching PubMed…"). Must not
    *  throw and must be cheap — it is called inline in the agent loop. */
   onTool?: (name: string) => void
+  /** The request's shared caps (deadline, tokens, tool calls). */
+  budget?: RunBudget
 }
 
 /**
@@ -98,6 +106,8 @@ export async function runOpenAiCompatAgent(
     // On the final round forbid tools so the model must commit to prose instead
     // of opening a tool call it will never get to answer.
     const forceText = round === MAX_TOOL_ROUNDS - 1
+    const spent = opts.budget?.exceeded()
+    if (spent) return { ok: false, status: 0, errorText: `budget: ${spent}`, budget: spent, usage, toolText: toolTexts.join('\n') }
 
     let res: Response
     try {
@@ -111,12 +121,13 @@ export async function runOpenAiCompatAgent(
           ...(useTools ? { tools: OAI_TOOLS, tool_choice: forceText ? 'none' : 'auto' } : {}),
           ...(provider.extraBody ?? {}),
         }),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: opts.budget ? opts.budget.callSignal(TIMEOUT_MS) : AbortSignal.timeout(TIMEOUT_MS),
       })
     } catch (err) {
       // Network error / client-side timeout — no HTTP response. status 0 tells
       // the caller this was a transport failure so it can fail over.
-      return { ok: false, status: 0, errorText: err instanceof Error ? err.message : 'network error', usage }
+      const spentNow = opts.budget?.exceeded() ?? undefined
+      return { ok: false, status: 0, errorText: err instanceof Error ? err.message : 'network error', usage, budget: spentNow }
     }
 
     const raw = await res.text()
@@ -130,6 +141,7 @@ export async function runOpenAiCompatAgent(
     }
     usage.input += data.usage?.prompt_tokens ?? 0
     usage.output += data.usage?.completion_tokens ?? 0
+    opts.budget?.charge(data.usage?.prompt_tokens ?? 0, data.usage?.completion_tokens ?? 0)
 
     const choice = data.choices?.[0]
     const msg = choice?.message
@@ -155,7 +167,7 @@ export async function runOpenAiCompatAgent(
             // progress reporting is best-effort — never let it break the loop
           }
         }
-        const { content } = await executeAgentTool(tc.function?.name, input)
+        const { content } = await runGroundedTool(tc.function?.name, input, opts.budget)
         toolTexts.push(content)
         messages.push({ role: 'tool', tool_call_id: tc.id, content })
       }
@@ -167,5 +179,5 @@ export async function runOpenAiCompatAgent(
   }
 
   // Ran out of tool rounds without a text answer.
-  return { ok: false, status: 504, errorText: 'exhausted tool rounds', usage }
+  return { ok: false, status: 504, errorText: 'exhausted tool rounds', usage, budget: opts.budget?.reason() ?? undefined }
 }

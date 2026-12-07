@@ -5,15 +5,20 @@
 //   1. Visitor allowance — AGENT_FREE_DAILY (default 5) uses per visitor per
 //      UTC day (resets 00:00 UTC). A visitor is an anonymous first-party
 //      cookie (ap_vid); no account needed.
-//   2. Per-IP cap — AGENT_IP_DAILY_MAX (default 3x the allowance). Cookies are
-//      trivially cleared, so this is the bound that actually holds against a
-//      client that discards them; it is looser than the allowance so several
-//      people behind one shared address (office, mobile carrier NAT) each still
-//      get their own allowance.
-//   3. Global ceiling — AGENT_DAILY_CEILING free model runs per UTC DAY across
-//      all visitors and both routes. The owner's hard stop on unpaid spend:
-//      once hit, routes serve model-free content instead of spending.
-//   4. Research Pass (src/lib/agent-pass.ts) — a paying visitor skips 1-3 and
+//   2. Session fingerprint — AGENT_FP_DAILY_MAX (default 2x the allowance) per
+//      salted hash of IP bucket + User-Agent + Accept-Language. Holds against a
+//      browser that clears its cookie and comes back, while two people behind
+//      one address with different browsers still count separately.
+//   3. Per-IP cap — AGENT_IP_DAILY_MAX (default 3x the allowance). The bound
+//      that holds against a client that also rotates its User-Agent; looser
+//      than the allowance so several people behind one shared address (office,
+//      mobile carrier NAT) each still get their own allowance.
+//   4. Global ceiling — AGENT_DAILY_CEILING free model runs per UTC DAY across
+//      all visitors and both routes. The owner's hard stop on unpaid spend.
+//      The first run over it trips a circuit breaker (a KV flag until the end
+//      of the UTC day): from then on every free request is refused before any
+//      counter is touched, and the routes serve the reference floor directly.
+//   5. Research Pass (src/lib/agent-pass.ts) — a paying visitor skips 1-4 and
 //      is bounded only by a per-pass daily fair-use guard.
 //
 // Counters are reserved up front (INCR, then compare) so concurrent requests
@@ -37,6 +42,7 @@ function envInt(name: string, fallback: number): number {
 
 export const FREE_DAILY = envInt('AGENT_FREE_DAILY', 5)
 export const IP_DAILY_MAX = Math.max(FREE_DAILY, envInt('AGENT_IP_DAILY_MAX', FREE_DAILY * 3))
+export const FP_DAILY_MAX = Math.max(FREE_DAILY, envInt('AGENT_FP_DAILY_MAX', FREE_DAILY * 2))
 export const GLOBAL_DAILY_CEILING = envInt('AGENT_DAILY_CEILING', 1200)
 /** AGENT_QUOTA=off disables the daily visitor/IP allowance (the ceiling still applies). */
 const ALLOWANCE_ENABLED = process.env.AGENT_QUOTA !== 'off'
@@ -81,6 +87,20 @@ export function ipBucket(ip: string): string {
 export function hashIp(ip: string): string {
   const salt = process.env.ADMIN_SECRET || process.env.CRON_SECRET || 'ap-ip-salt'
   return crypto.createHash('sha256').update(`${salt}:${ipBucket(ip)}`).digest('hex').slice(0, 12)
+}
+
+/**
+ * Cookie-independent session key: the caller's address bucket plus the headers
+ * a browser sends unchanged on every request. Salted and truncated like hashIp.
+ */
+export function sessionFingerprint(req: Request): string {
+  const salt = process.env.ADMIN_SECRET || process.env.CRON_SECRET || 'ap-ip-salt'
+  const parts = [
+    ipBucket(clientIp(req)),
+    req.headers.get('user-agent') ?? '',
+    req.headers.get('accept-language') ?? '',
+  ]
+  return crypto.createHash('sha256').update(`${salt}:fp:${parts.join('\n')}`).digest('hex').slice(0, 16)
 }
 
 function readVisitorId(req: Request): string | null {
@@ -158,13 +178,18 @@ export function dayResetsAt(now = new Date()): string {
   return new Date(dayStart(now).getTime() + 86_400_000).toISOString()
 }
 
-function status(visitorCount: number, ipCount: number): QuotaStatus {
-  const remaining = Math.max(0, Math.min(FREE_DAILY - visitorCount, IP_DAILY_MAX - ipCount))
+function status(visitorCount: number, ipCount: number, fpCount: number): QuotaStatus {
+  const remaining = Math.max(
+    0,
+    Math.min(FREE_DAILY - visitorCount, IP_DAILY_MAX - ipCount, FP_DAILY_MAX - fpCount),
+  )
   return { limit: FREE_DAILY, remaining, period: 'day', resetsAt: dayResetsAt() }
 }
 
 const visitorKey = (scope: QuotaScope, id: string, day: string) => `quota:${scope}:v:${id}:d${day}`
 const ipKey = (scope: QuotaScope, ipHash: string, day: string) => `quota:${scope}:ip:${ipHash}:d${day}`
+const fpKey = (scope: QuotaScope, fp: string, day: string) => `quota:${scope}:fp:${fp}:d${day}`
+const breakerKey = (date: string) => `quota:breaker:${date}`
 const passDayKey = (passId: string, date: string) => `quota:pass:${passId}:${date}`
 const globalKey = (date: string) => `quota:global:${date}`
 
@@ -224,27 +249,50 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
       return { allowed: true, quota: null, pass: passInfo, refund: async () => {}, setCookie: null }
     }
 
+    // Circuit breaker: once today's ceiling has tripped, refuse free runs
+    // without touching any counter. The route serves the reference floor.
+    if (await kv.get(breakerKey(date))) {
+      void meter(scope, { 'denied:breaker': 1 })
+      return { allowed: false, reason: 'ceiling', quota: null, pass: null, setCookie }
+    }
+
     const day = dayId()
     const vKey = visitorKey(scope, visitor, day)
     const iKey = ipKey(scope, ipHash, day)
+    const fKey = fpKey(scope, sessionFingerprint(req), day)
     const counted = ALLOWANCE_ENABLED
-    const [vCount, iCount, gCount] = await Promise.all([
+    const [vCount, iCount, fCount, gCount] = await Promise.all([
       counted ? kv.incrBy(vKey, 1, COUNTER_TTL_SEC) : 0,
       counted ? kv.incrBy(iKey, 1, COUNTER_TTL_SEC) : 0,
+      counted ? kv.incrBy(fKey, 1, COUNTER_TTL_SEC) : 0,
       kv.incrBy(globalKey(date), 1, COUNTER_TTL_SEC),
     ])
 
     const refundVisitor = async () => {
       if (!counted) return
       try {
-        await Promise.all([kv.incrBy(vKey, -1, COUNTER_TTL_SEC), kv.incrBy(iKey, -1, COUNTER_TTL_SEC)])
+        await Promise.all([
+          kv.incrBy(vKey, -1, COUNTER_TTL_SEC),
+          kv.incrBy(iKey, -1, COUNTER_TTL_SEC),
+          kv.incrBy(fKey, -1, COUNTER_TTL_SEC),
+        ])
       } catch {
         /* a lost refund costs the visitor one use; never fail the request on it */
       }
     }
 
-    const overAllowance = counted && (vCount > FREE_DAILY || iCount > IP_DAILY_MAX)
+    const overAllowance = counted && (vCount > FREE_DAILY || iCount > IP_DAILY_MAX || fCount > FP_DAILY_MAX)
     const overCeiling = gCount > GLOBAL_DAILY_CEILING
+    if (overCeiling) {
+      // Trip the breaker until the UTC day rolls over (plus a minute of slack).
+      const ttl = Math.ceil((Date.parse(dayResetsAt()) - Date.now()) / 1000) + 60
+      try {
+        await kv.set(breakerKey(date), '1', Math.max(60, ttl))
+        void meter(scope, { 'breaker:tripped': 1 })
+      } catch {
+        /* the ceiling check itself still holds without the flag */
+      }
+    }
     if (overAllowance || overCeiling) {
       // Nothing was spent: release every counter this attempt took.
       await refundVisitor()
@@ -258,7 +306,7 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
       return {
         allowed: false,
         reason,
-        quota: counted ? status(vCount - 1, iCount - 1) : null,
+        quota: counted ? status(vCount - 1, iCount - 1, fCount - 1) : null,
         pass: null,
         setCookie,
       }
@@ -266,7 +314,7 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
 
     return {
       allowed: true,
-      quota: counted ? status(vCount, iCount) : null,
+      quota: counted ? status(vCount, iCount, fCount) : null,
       pass: null,
       refund: async () => {
         await refundVisitor()
@@ -286,11 +334,12 @@ export async function peekQuota(req: Request, scope: QuotaScope): Promise<QuotaS
   const day = dayId()
   const visitor = readVisitorId(req)
   try {
-    const [v, i] = await Promise.all([
+    const [v, i, f] = await Promise.all([
       visitor ? kv.get(visitorKey(scope, visitor, day)) : null,
       kv.get(ipKey(scope, hashIp(clientIp(req)), day)),
+      kv.get(fpKey(scope, sessionFingerprint(req), day)),
     ])
-    return status(Number(v) || 0, Number(i) || 0)
+    return status(Number(v) || 0, Number(i) || 0, Number(f) || 0)
   } catch {
     return null
   }
