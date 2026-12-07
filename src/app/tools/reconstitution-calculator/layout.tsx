@@ -9,10 +9,11 @@ const url = `${SITE}/tools/reconstitution-calculator`
 
 const title = 'Peptide Reconstitution Calculator'
 
+const description = 'Calculate peptide concentration in mcg/mL and convert a research sample volume between U-100 syringe units and mL using vial mass and diluent volume.'
+
 export const metadata: Metadata = {
   title,
-  description:
-    'Research calculator for bacteriostatic water volume and concentration from vial size and target dose. Cited reference tool, not a store.',
+  description,
   alternates: { canonical: url },
   keywords: [
     'peptide reconstitution calculator',
@@ -25,16 +26,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title,
-    description:
-      'Research calculator for bacteriostatic water volume and concentration from vial size and target dose. Cited reference tool, not a store.',
+    description,
     url,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title,
-    description:
-      'Research calculator for bacteriostatic water volume and concentration from vial size and target dose. Cited reference tool, not a store.',
+    description,
   },
 }
 

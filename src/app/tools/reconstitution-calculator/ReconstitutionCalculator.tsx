@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@vercel/analytics'
 import { parseToolState, toolHref, type ToolState } from '@/lib/tool-handoff'
 import CitationExportBar from '@/components/CitationExportBar'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
@@ -111,6 +112,17 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
   }, [vialMg, doseMcg, waterMl])
 
   const hasDraw = calc.unitsPerInjection > 0
+  const completionSent = useRef(false)
+  useEffect(() => {
+    if (!dirty.current || completionSent.current || !hasDraw) return
+    // Allow multi-character edits to settle before counting one completed calculation.
+    const timer = window.setTimeout(() => {
+      completionSent.current = true
+      track('reconstitution_calculation_completed')
+    }, 750)
+    return () => window.clearTimeout(timer)
+  }, [hasDraw, vialMg, waterMl, doseMcg])
+
   const benchSummary = hasDraw
     ? `${formatBenchValue(calc.vial)} mg vial + ${formatBenchValue(calc.water, 6, 1)} mL diluent = ${formatBenchValue(calc.concentrationPerMl)} mcg/mL → ${formatBenchValue(calc.dose)} mcg = ${formatBenchValue(calc.unitsPerInjection)} units (${formatBenchValue(calc.volumePerInjectionMl, 6, 2)} mL), ${formatBenchValue(calc.dosesPerVial)} doses/vial`
     : ''
@@ -267,8 +279,9 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
 
         <section className="bench-panel mb-6 p-4 sm:p-6">
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
-            U-100 Insulin Syringe
+            U-100 syringe units to mL
           </h2>
+          <p className="mb-3 text-sm text-ink-muted">On a U-100 scale, divide units by 100 to get milliliters. For example, a 25-unit research sample occupies 0.25 mL. Its peptide mass depends on the solution concentration.</p>
           <SyringePrecisionSvg units={calc.unitsPerInjection} />
         </section>
 

@@ -112,7 +112,7 @@ export default function HomePage() {
                   Browse the catalog <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <div className="mt-2 flex flex-wrap gap-x-5">
-                  <Link href="/tools/reconstitution-calculator" className={textLink}>Open the calculator</Link>
+                  <Link href="/tools/reconstitution-calculator" className={textLink}>Open the reconstitution calculator</Link>
                   <Link href="/research" className={textLink}>Ask the Peptide Agent</Link>
                 </div>
               </div>
