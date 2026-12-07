@@ -137,6 +137,7 @@ function fmt(n: number, decimals = 2): string {
 
 export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPreset[] }) {
   const [seq, setSeq] = useState('GEPPPGKPADDAGLV')
+  const [presetNote, setPresetNote] = useState('')
   const [ph, setPh] = useState(7.4)
   const [saved, setSaved] = useState<{ seq: string; ts: number }[]>([])
   const [copied, setCopied] = useState(false)
@@ -405,7 +406,10 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
               value=""
               onChange={(e) => {
                 const hit = PRESETS.find((p) => p.slug === e.target.value)
-                if (hit) setSeq(hit.seq)
+                if (hit) {
+                  setSeq(hit.seq)
+                  setPresetNote(`Loaded ${hit.name}: ${hit.seq.length} residues. Properties below are updated.`)
+                }
               }}
               className="rounded-lg border border-hairline bg-fill px-2.5 py-1.5 text-xs text-ink/70 outline-none focus:border-accent/40"
             >
@@ -418,6 +422,10 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
                 </option>
               ))}
             </select>
+            {/* The select resets to its prompt, so say what was loaded. */}
+            <span role="status" className="sr-only">
+              {presetNote}
+            </span>
           </div>
 
           {/* Residue palette */}

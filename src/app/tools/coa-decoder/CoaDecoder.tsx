@@ -343,6 +343,7 @@ export default function CoaDecoder({
               className="relative"
             >
               <textarea
+                aria-label="Certificate of Analysis text"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Paste your Certificate of Analysis text here — or drop a PDF / click Upload."
@@ -371,6 +372,15 @@ export default function CoaDecoder({
               className="hidden"
               onChange={(e) => handleFile(e.target.files?.[0])}
             />
+            <p role="status" className="sr-only">
+              {loading
+                ? 'Analyzing…'
+                : report
+                  ? `Report ready below: grade ${report.score.grade}, ${report.score.percent}%` +
+                    `${report.detectedPeptide ? `, identified as ${report.detectedPeptide.name}` : ''}` +
+                    `, ${report.redFlags.length} red flag${report.redFlags.length === 1 ? '' : 's'}.`
+                  : ''}
+            </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button
                 onClick={analyze}

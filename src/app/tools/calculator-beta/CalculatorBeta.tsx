@@ -2,7 +2,7 @@
 
 import { fmt, parsePositive } from '@/lib/calculator-input'
 
-import { useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import {
@@ -298,7 +298,7 @@ export default function CalculatorBeta({
               the offline app. For the stable, offline-installable tool, use the{' '}
               <Link
                 href="/tools/reconstitution-calculator"
-                className="text-accent underline-offset-2 hover:underline"
+                className="text-accent underline underline-offset-2"
               >
                 reconstitution calculator
               </Link>
@@ -392,7 +392,7 @@ export default function CalculatorBeta({
           {/* ── Load a peptide (catalog presets) ── */}
           {!isIu && (
             <div className="mb-6">
-              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+              <label htmlFor="calc-load-peptide" className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Load a peptide{' '}
                 <span className="text-ink-subtle">
                   (autofills vial, water &amp; a reference amount)
@@ -821,6 +821,7 @@ function PeptidePicker({
         <Search className="h-4 w-4 flex-shrink-0 text-ink-subtle" strokeWidth={1.75} />
         <input
           ref={inputRef}
+          id="calc-load-peptide"
           type="text"
           value={query}
           placeholder={loaded ? loaded.name : 'Search a peptide…'}
@@ -866,7 +867,11 @@ function PeptidePicker({
             className="fixed inset-0 z-10 cursor-default"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-72 overflow-y-auto rounded-xl border border-hairline-strong bg-[var(--panel,#0f1729)] p-1 shadow-xl shadow-black/30">
+          <div
+            id="calc-load-peptide-list"
+            role="group"
+            aria-label="Matching peptides"
+            className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-72 overflow-y-auto rounded-xl border border-hairline-strong bg-[var(--panel,#0f1729)] p-1 shadow-xl shadow-black/30">
             {flat.length === 0 ? (
               <p className="px-3 py-4 text-center text-xs text-ink-subtle">No peptides match “{query}”.</p>
             ) : (
@@ -917,9 +922,10 @@ function NumberField({
   presetLabel?: (n: number) => string
   onPreset?: (n: number) => void
 }) {
+  const inputId = useId()
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+      <label htmlFor={inputId} className="mb-1.5 block text-xs font-medium text-ink-subtle">
         {label} <span className="text-ink-subtle">({unit})</span>
       </label>
       {presets && presetLabel && onPreset && (
@@ -941,6 +947,7 @@ function NumberField({
         </div>
       )}
       <input
+        id={inputId}
         type="number"
         inputMode="decimal"
         min={0}

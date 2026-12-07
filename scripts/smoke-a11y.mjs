@@ -32,6 +32,7 @@ const PAGES = [
   '/research-areas', '/research-areas/bioregulators',
   '/vendors', '/vendors/paramount-peptides', '/us-peptides',
   '/tools', '/tools/design-lab', '/tools/reconstitution-calculator', '/tools/coa-decoder',
+  '/tools/calculator-beta', '/tools/blend-calculator',
   '/tools/tracker', '/tools/lab',
   '/learn', '/learn/evidence-hierarchy', '/synthesis', '/methodology',
   '/bpc-157', '/glp-1', '/melanocortin', '/muscle-preservation', '/immune-peptides',

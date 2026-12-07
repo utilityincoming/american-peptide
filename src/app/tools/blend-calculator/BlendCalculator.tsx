@@ -172,7 +172,7 @@ export default function BlendCalculator({
                 Review pair-level handling first in the{' '}
                 <Link
                   href="/learn/compatibility"
-                  className="text-accent underline-offset-2 hover:underline"
+                  className="text-accent underline underline-offset-2"
                 >
                   compatibility &amp; stability guide
                 </Link>
@@ -190,11 +190,12 @@ export default function BlendCalculator({
 
           <div className="mb-5 grid gap-4 sm:grid-cols-2">
             <div className="max-w-xs">
-              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+              <label htmlFor="blend-water" className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Total bacteriostatic water in blend vial{' '}
                 <span className="text-ink-subtle">(mL)</span>
               </label>
               <input
+                id="blend-water"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -205,10 +206,11 @@ export default function BlendCalculator({
               />
             </div>
             <div className="max-w-xs">
-              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+              <label htmlFor="blend-ph" className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Buffer pH for the charge screen
               </label>
               <input
+                id="blend-ph"
                 type="number"
                 inputMode="decimal"
                 min={0}

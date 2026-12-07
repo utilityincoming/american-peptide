@@ -747,7 +747,7 @@ function CostLab() {
       </div>
       <p className="text-xs leading-relaxed text-ink-subtle">
         Doses per vial = vial mass ÷ dose. Track vials with a running cost-per-dose in the{' '}
-        <Link href="/tools/tracker" className="text-accent hover:underline">
+        <Link href="/tools/tracker" className="text-accent underline underline-offset-2">
           protocol tracker
         </Link>
         .

@@ -168,15 +168,32 @@ export default function CatalogBrowser({
     }
   }, [restored, selected])
 
-  const toggleSelected = useCallback((slug: string) => {
-    setSelected((prev) => {
-      if (prev.includes(slug)) return prev.filter((s) => s !== slug)
-      if (prev.length >= MAX_COMPARE) return prev
-      return [...prev, slug]
-    })
-  }, [])
+  // Spoken by the status region below: the compare bar appears at the end of
+  // the page, so screen-reader users hear each change where they made it.
+  const [compareNote, setCompareNote] = useState('')
 
-  const clearSelected = useCallback(() => setSelected([]), [])
+  const toggleSelected = useCallback(
+    (slug: string) => {
+      const name = bySlug.get(slug)?.name ?? slug
+      if (selected.includes(slug)) {
+        const next = selected.filter((s) => s !== slug)
+        setSelected(next)
+        setCompareNote(`${name} removed from comparison. ${next.length} of ${MAX_COMPARE} selected.`)
+      } else if (selected.length < MAX_COMPARE) {
+        setSelected([...selected, slug])
+        setCompareNote(
+          `${name} added to comparison. ${selected.length + 1} of ${MAX_COMPARE} selected.` +
+            (selected.length + 1 >= 2 ? ' The Compare link is in the comparison bar at the end of the page.' : ''),
+        )
+      }
+    },
+    [bySlug, selected],
+  )
+
+  const clearSelected = useCallback(() => {
+    setSelected([])
+    setCompareNote('Comparison cleared.')
+  }, [])
 
   const exact = params.get('exact') === '1'
   const hits = searchSequences(sequenceIndex, query, exact ? 0 : 1)
@@ -470,7 +487,7 @@ export default function CatalogBrowser({
       >
         <div className="mx-auto max-w-6xl">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-subtle">
-            <span>
+            <span role="status">
               {query || active || feature || difficulty
                 ? `${filtered.length} result${filtered.length === 1 ? '' : 's'}${
                     active
@@ -639,6 +656,9 @@ export default function CatalogBrowser({
         </div>
       </section>
 
+      <p role="status" className="sr-only">
+        {compareNote}
+      </p>
       <CompareBar
         selected={selected}
         bySlug={bySlug}
@@ -884,7 +904,9 @@ function CompareBar({
     .filter((p): p is CatalogCard => Boolean(p))
 
   return (
-    <div className="fixed inset-x-0 bottom-[var(--research-banner-height,0px)] z-40 max-h-[calc(100dvh-var(--research-banner-height,0px))] overflow-y-auto border-t border-hairline bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+    <section
+      aria-label="Comparison"
+      className="fixed inset-x-0 bottom-[var(--research-banner-height,0px)] z-40 max-h-[calc(100dvh-var(--research-banner-height,0px))] overflow-y-auto border-t border-hairline bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
       {canCompare && <details className="mx-auto max-h-[45dvh] max-w-6xl overflow-auto px-4 md:px-10">
         <summary className="w-fit cursor-pointer py-2 text-xs font-medium text-accent">Preview selected profiles</summary>
         <ComparisonProfiles peptides={peptides} />
@@ -943,7 +965,7 @@ function CompareBar({
           )}
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

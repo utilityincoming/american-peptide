@@ -258,9 +258,11 @@ export default function ResearchPassPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="APP-XXXX-XXXX-XXXX-XXXX"
+                aria-invalid={state.redeem.status === 'failed' || undefined}
+                aria-describedby={state.redeem.status === 'failed' ? 'pass-code-error' : undefined}
                 autoComplete="off"
                 spellCheck={false}
-                className="min-w-0 flex-1 rounded-xl border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder-ink/25 outline-none focus:border-accent/30"
+                className="min-w-0 flex-1 rounded-xl border border-hairline bg-fill px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-subtle outline-none focus:border-accent/30"
               />
               <button
                 type="submit"
@@ -271,7 +273,7 @@ export default function ResearchPassPage() {
               </button>
             </div>
             {state.redeem.status === 'failed' && (
-              <p role="alert" className="mt-2 text-xs text-red-400">
+              <p id="pass-code-error" role="alert" className="mt-2 text-xs text-red-400">
                 {state.redeem.error}
               </p>
             )}

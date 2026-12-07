@@ -222,6 +222,14 @@ body {
   }
 }
 
+/* Form fields everywhere: many set outline-none and only tint the border on
+   focus, which is too faint to see (WCAG 2.4.7, 1.4.11). This rule is outside
+   Tailwind's layers, so it wins over those utilities for keyboard focus. */
+:is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 /* Smooth the flip; don't animate on first paint or for reduced-motion users. */
 html.theme-ready body,
 html.theme-ready body * {
