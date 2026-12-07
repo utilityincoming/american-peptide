@@ -20,6 +20,10 @@ describe('sitemap', () => {
     }
   })
 
+  it('declares the partner resource hub', () => {
+    expect(urlSet.has(`${SITE}/buy`)).toBe(true)
+  })
+
   it('declares the catalog comparator landing surface', () => {
     expect(urlSet.has(`${SITE}/catalog/compare`)).toBe(true)
     expect(urlSet.has(`${SITE}/compare`)).toBe(false)
