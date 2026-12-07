@@ -91,14 +91,14 @@ export default async function ComparePage({ params }: RouteParams) {
   const url = `${SITE}/compare/${c.slug}`
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline: `${c.aName} vs ${c.bName}: ${c.headline}`,
     description: c.metaDescription,
     url,
     isPartOf: { '@id': WEBSITE_ID },
     ...freshnessProps(c.updated),
     ...(c.about ? { about: c.about.map((d) => ({ '@type': 'MolecularEntity', ...d })) } : {}),
-    audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
+    audience: { '@type': 'Audience', audienceType: 'Researchers' },
   }
   const breadcrumbLd = breadcrumbJsonLd([
     { name: c.breadcrumb.label, path: c.breadcrumb.href },

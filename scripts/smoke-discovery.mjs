@@ -102,7 +102,6 @@ async function hostMatrix() {
 // ── JSON-LD ──────────────────────────────────────────────────────────────────
 const BANNED_TYPES = new Set(POLICY.forbiddenTypes)
 const BANNED_KEYS = new Set(POLICY.forbiddenKeys)
-const CATALOG_BANNED_TYPES = new Set(POLICY.catalogForbiddenTypes)
 const FOREIGN_SELF_HOST = /^https?:\/\/(?:www\.americanpeptide\.com|americanpeptide\.net|www\.americanpeptide\.net|app\.americanpeptide\.com|localhost|[^/]*\.vercel\.app)(?:[/:?#]|$)/i
 
 function nodes(value, out = []) {
@@ -143,7 +142,7 @@ function checkJsonLd(path, html) {
     const types = [n['@type']].flat().filter(Boolean)
     if (!isRef && keys.some((k) => !k.startsWith('@')) && types.length === 0 && n['@id']) fail(path, `node ${n['@id']} has no @type`)
     for (const t of types) {
-      if (BANNED_TYPES.has(t) || (path.startsWith('/catalog/') && CATALOG_BANNED_TYPES.has(t))) fail(path, `JSON-LD declares ${t}, which src/lib/schema-policy.json forbids here`)
+      if (BANNED_TYPES.has(t)) fail(path, `JSON-LD declares ${t}, which src/lib/schema-policy.json forbids`)
     }
     for (const k of keys) if (BANNED_KEYS.has(k)) fail(path, `JSON-LD uses "${k}", which src/lib/schema-policy.json forbids`)
     if (!isRef && n['@id'] && types.length) {

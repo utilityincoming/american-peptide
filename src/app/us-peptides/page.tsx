@@ -148,7 +148,7 @@ export default function MadeInUsaPage() {
 
   const webPageLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline: 'US-Made Research Peptides: The Sourcing Standard & Vendor Directory',
     description:
       'A transparent 100-point standard for where research peptides come from — every US supplier scored on published third-party COAs and independent testing, never on commission.',

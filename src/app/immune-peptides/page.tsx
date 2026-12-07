@@ -50,13 +50,12 @@ const breadcrumbLd = {
 
 const medicalPageLd = {
   '@context': 'https://schema.org',
-  '@type': 'MedicalWebPage',
+  '@type': 'WebPage',
   name: 'Immune Peptides Research Hub',
   description:
     'Research overview of peptides that modulate innate and adaptive immune function, including thymosin α1, LL-37 cathelicidin, and thymosin β4.',
   url,
-  audience: { '@type': 'MedicalAudience', audienceType: 'Researcher' },
-  medicalAudience: { '@type': 'MedicalAudience', audienceType: 'Researcher' },
+  audience: { '@type': 'Audience', audienceType: 'Researcher' },
 }
 
 const faqLd = {

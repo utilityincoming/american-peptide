@@ -131,30 +131,6 @@ export function webPageJsonLd(opts: {
   }
 }
 
-export function medicalWebPageJsonLd(opts: {
-  url: string
-  name: string
-  description?: string
-  dateModified: string
-  datePublished?: string
-  /** @id of the primary entity this page is about (e.g. `${url}#substance`). */
-  mainEntityId?: string
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
-    '@id': `${opts.url}#webpage`,
-    url: opts.url,
-    name: opts.name,
-    ...(opts.description ? { description: opts.description } : {}),
-    inLanguage: 'en-US',
-    isPartOf: { '@id': WEBSITE_ID },
-    publisher: { '@id': ORG_ID },
-    ...freshnessProps(opts.dateModified, opts.datePublished),
-    ...(opts.mainEntityId ? { mainEntity: { '@id': opts.mainEntityId } } : {}),
-  }
-}
-
 export interface MolecularEntityInput {
   slug: string
   name: string

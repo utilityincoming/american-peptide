@@ -99,13 +99,13 @@ const FAQS = [
 export default function CognitivePeptidesPage() {
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline: 'Cognitive and Nootropic Peptides: Mechanisms and Research Guide',
     description: 'Research reference for Semax, Selank, and DSIP — mechanisms, evidence quality, and BBB context.',
     url: `${SITE}/cognitive-peptides`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     about: COMPOUNDS.map((c) => ({ '@type': 'MolecularEntity', name: c.name })),
-    audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
+    audience: { '@type': 'Audience', audienceType: 'Researchers' },
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',

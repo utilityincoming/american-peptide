@@ -187,7 +187,7 @@ const FAQS = [
 export default function BPC157Page() {
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline:
       'BPC-157: Mechanism, Evidence Quality, and Synthesis Reference',
     description:
@@ -198,7 +198,7 @@ export default function BPC157Page() {
       { '@type': 'MolecularEntity', name: 'BPC-157', alternateName: 'Body Protective Compound 157' },
       { '@type': 'MolecularEntity', name: 'TB-500', alternateName: 'Thymosin Beta-4 fragment' },
     ],
-    audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
+    audience: { '@type': 'Audience', audienceType: 'Researchers' },
   }
 
   const breadcrumbLd = {

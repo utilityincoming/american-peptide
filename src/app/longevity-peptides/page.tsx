@@ -135,13 +135,13 @@ const FAQS = [
 export default function LongevityPage() {
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline: 'Longevity & Mitochondrial Peptides: Mechanisms and Research Guide',
     description: 'Research reference across three axes of longevity peptide research: mitochondrial signaling, NAD⁺ economy, and pineal/telomere biology.',
     url: `${SITE}/longevity-peptides`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     about: COMPOUNDS.map((c) => ({ '@type': 'MolecularEntity', name: c.name })),
-    audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
+    audience: { '@type': 'Audience', audienceType: 'Researchers' },
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',

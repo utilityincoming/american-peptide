@@ -6,13 +6,12 @@ const url = `${SITE}/trials`
 
 const medicalPageLd = {
   '@context': 'https://schema.org',
-  '@type': 'MedicalWebPage',
+  '@type': 'WebPage',
   name: 'Peptide Clinical Trials — ClinicalPulse',
   description:
     'Search active and completed clinical trials for research peptides — semaglutide, tirzepatide, retatrutide, BPC-157, and more. Powered by ClinicalTrials.gov.',
   url,
-  audience: { '@type': 'MedicalAudience', audienceType: 'Researcher' },
-  medicalAudience: { '@type': 'MedicalAudience', audienceType: 'Researcher' },
+  audience: { '@type': 'Audience', audienceType: 'Researcher' },
 }
 
 const datasetLd = {
