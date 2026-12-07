@@ -23,6 +23,7 @@
 //        export GSC_SITE_URL="sc-domain:americanpeptide.com"   # or https://americanpeptide.com/
 //      (or pass the site as the first CLI arg)
 //
+// Calculator page, two 28-day windows: npm run gsc -- sc-domain:americanpeptide.com --calculator
 // Run:  node scripts/gsc-report.mjs [siteUrl] [--days=90]
 //       npm run gsc -- sc-domain:americanpeptide.com
 
@@ -136,13 +137,14 @@ async function queryGSC(token, body) {
 }
 
 // Fetch a full window keyed by query (paginating past ROW_LIMIT if needed).
-async function fetchQueries(token, startDate, endDate, dimensions = ['query']) {
+async function fetchQueries(token, startDate, endDate, dimensions = ['query'], filters = {}) {
   const rows = []
   for (let start = 0; ; start += ROW_LIMIT) {
     const batch = await queryGSC(token, {
       startDate,
       endDate,
       dimensions,
+      ...filters,
       rowLimit: ROW_LIMIT,
       startRow: start,
       dataState: 'all', // include fresh (not-yet-finalized) data — matters for new sites
@@ -189,6 +191,27 @@ async function main() {
 
   const { token, clientEmail } = await getAccessToken(KEY_FILE)
   console.log(`✓ Authenticated as ${clientEmail}`)
+
+  if (flags.calculator) {
+    const page = 'https://americanpeptide.com/tools/reconstitution-calculator'
+    const filters = { dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'equals', expression: page }] }] }
+    const today = Date.now()
+    const ago = days => ymd(new Date(today - days * 86400_000))
+    // Exclude the most recent three dates to allow for Search Console reporting lag.
+    for (const offset of [28, 0]) {
+      const start = ago(30 + offset)
+      const end = ago(3 + offset)
+      const [queries, totals] = await Promise.all([
+        fetchQueries(token, start, end, ['query'], filters),
+        fetchQueries(token, start, end, [], filters),
+      ])
+      console.log(`Calculator · ${start} through ${end} · ${totals[0]?.clicks ?? 0} organic clicks`)
+      console.table(queries.filter(row => row.position >= 4 && row.position <= 15)
+        .sort((a, b) => b.impressions - a.impressions).slice(0, 25)
+        .map(row => ({ query: row.keys[0], clicks: row.clicks, impressions: row.impressions, position: round(row.position), ctr: pct(row.ctr) })))
+    }
+    return
+  }
 
   const end = new Date()
   const start = new Date(end.getTime() - DAYS * 86400_000)
