@@ -112,3 +112,27 @@ describe('coupon codes', () => {
     for (const link of links) expect(link.includes(code!.toLowerCase()), link).toBe(inLink)
   })
 })
+
+// The high-traffic slugs #162, #163 and #164 asked each partner to deep-link.
+// Every one is mapped to a partner-supplied product URL, or listed in NOT_SOLD
+// with the reason; a link that silently drops out of vendors.ts fails here.
+const REQUESTED: Record<string, string[]> = {
+  'absim-peptides': ['bpc-157', 'tb-500', 'ghk-cu', 'sermorelin', 'ipamorelin', 'cjc-1295-no-dac', 'tesamorelin', 'aod-9604', 'dsip', 'epitalon', 'kpv', 'mots-c', 'nad-plus', 'pt-141', 'selank', 'semax', 'ss-31'],
+  'paramount-peptides': ['semaglutide', 'tirzepatide', 'retatrutide'],
+  'amino-club': ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157', 'tb-500', 'ghk-cu', 'sermorelin', 'ipamorelin', 'cjc-1295-no-dac', 'tesamorelin', 'mots-c', 'epitalon', 'ss-31', 'selank', 'semax', 'pt-141'],
+}
+const NOT_SOLD: Record<string, Record<string, string>> = {
+  'amino-club': {
+    'cjc-1295-no-dac': 'sold only as a CJC/Ipamorelin blend',
+    'ss-31': 'not listed by the partner',
+  },
+}
+
+describe('deep link coverage (#162, #163, #164)', () => {
+  it.each(Object.entries(REQUESTED))('%s maps every requested slug it sells', (id, slugs) => {
+    const urls = VENDORS.find((v) => v.id === id)!.affiliate!.productUrls ?? {}
+    const unmapped = slugs.filter((s) => !Object.hasOwn(urls, s) && !NOT_SOLD[id]?.[s])
+    expect(unmapped).toEqual([])
+    for (const s of Object.keys(NOT_SOLD[id] ?? {})) expect(Object.hasOwn(urls, s), `${id} ${s} is now mapped; drop it from NOT_SOLD`).toBe(false)
+  })
+})
