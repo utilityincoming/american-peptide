@@ -152,6 +152,20 @@ export function matchObservedMass(
   referenceMw: number,
   options?: { slug?: string; syntheticFeatures?: SyntheticFeature[] },
 ): MsCrossCheckResult {
+  // A mass that is not a positive finite number can't be compared: an infinite
+  // reference would make the tolerance infinite and match any peak.
+  if (!(observedDa > 0 && Number.isFinite(observedDa) && referenceMw > 0 && Number.isFinite(referenceMw))) {
+    return {
+      matched: false,
+      kind: 'mismatch',
+      speciesLabel: 'Unmatched mass',
+      expectedMass: Number.isFinite(referenceMw) ? round2(referenceMw) : 0,
+      deltaDa: 0,
+      toleranceDa: 0,
+      note: 'No valid mass to compare: the observed and reference masses must be positive numbers.',
+    }
+  }
+
   const slug = options?.slug?.toLowerCase() ?? ''
   const isCopperComplex =
     slug === 'ghk-cu' ||

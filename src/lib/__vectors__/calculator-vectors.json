@@ -1,0 +1,49 @@
+{
+  "$comment": "Hand-computed reference vectors for the reconstitution, blend and COA mass-match math. Each expected value was worked out from the published formulas, not by running the code: reconstitution conc = vial / water, draw mL = dose / conc, U-100 units = mL x 100, doses = floor(vial / dose); blend doses = floor(min(mass_mg x 1000 / dose_mcg)), draw = water / doses, delivered = mass x 1000 / doses; MS adducts [M+H]+ = M + 1.0078, [M+2H]2+ = (M + 2.0156) / 2, acetate + 60.05, TFA + 114.02. Invalid inputs (zero, negative, non-finite) yield 0, never NaN or Infinity.",
+  "reconstitute": [
+    { "in": { "vialAmount": 5000, "dose": 250, "waterMl": 2 }, "out": { "concentrationPerMl": 2500, "concentrationPerTick": 250, "volumePerInjectionMl": 0.1, "unitsPerInjection": 10, "dosesPerVial": 20 } },
+    { "in": { "vialAmount": 10000, "dose": 500, "waterMl": 2 }, "out": { "concentrationPerMl": 5000, "concentrationPerTick": 500, "volumePerInjectionMl": 0.1, "unitsPerInjection": 10, "dosesPerVial": 20 } },
+    { "in": { "vialAmount": 5000, "dose": 250, "waterMl": 1 }, "out": { "concentrationPerMl": 5000, "concentrationPerTick": 500, "volumePerInjectionMl": 0.05, "unitsPerInjection": 5, "dosesPerVial": 20 } },
+    { "in": { "vialAmount": 2000, "dose": 300, "waterMl": 3 }, "out": { "concentrationPerMl": 666.6666667, "concentrationPerTick": 66.66666667, "volumePerInjectionMl": 0.45, "unitsPerInjection": 45, "dosesPerVial": 6 } },
+    { "in": { "vialAmount": 15000, "dose": 2500, "waterMl": 3 }, "out": { "concentrationPerMl": 5000, "concentrationPerTick": 500, "volumePerInjectionMl": 0.5, "unitsPerInjection": 50, "dosesPerVial": 6 } },
+    { "in": { "vialAmount": 10000, "dose": 2000, "waterMl": 1 }, "out": { "concentrationPerMl": 10000, "concentrationPerTick": 1000, "volumePerInjectionMl": 0.2, "unitsPerInjection": 20, "dosesPerVial": 5 } },
+    { "in": { "vialAmount": 5000, "dose": 6000, "waterMl": 2 }, "out": { "concentrationPerMl": 2500, "concentrationPerTick": 250, "volumePerInjectionMl": 2.4, "unitsPerInjection": 240, "dosesPerVial": 0 } },
+    { "note": "zero dose: divide by zero", "in": { "vialAmount": 5000, "dose": 0, "waterMl": 2 }, "out": { "concentrationPerMl": 2500, "concentrationPerTick": 250, "volumePerInjectionMl": 0, "unitsPerInjection": 0, "dosesPerVial": 0 } },
+    { "note": "zero water: divide by zero", "in": { "vialAmount": 5000, "dose": 250, "waterMl": 0 }, "out": { "concentrationPerMl": 0, "concentrationPerTick": 0, "volumePerInjectionMl": 0, "unitsPerInjection": 0, "dosesPerVial": 20 } },
+    { "note": "zero vial", "in": { "vialAmount": 0, "dose": 250, "waterMl": 2 }, "out": { "concentrationPerMl": 0, "concentrationPerTick": 0, "volumePerInjectionMl": 0, "unitsPerInjection": 0, "dosesPerVial": 0 } },
+    { "note": "negative mass", "in": { "vialAmount": -5000, "dose": 250, "waterMl": 2 }, "out": { "concentrationPerMl": 0, "concentrationPerTick": 0, "volumePerInjectionMl": 0, "unitsPerInjection": 0, "dosesPerVial": 0 } },
+    { "note": "negative water", "in": { "vialAmount": 5000, "dose": 250, "waterMl": -2 }, "out": { "concentrationPerMl": 0, "concentrationPerTick": 0, "volumePerInjectionMl": 0, "unitsPerInjection": 0, "dosesPerVial": 20 } }
+  ],
+  "solveWaterForDraw": [
+    { "in": [5000, 250, 10], "out": 2 },
+    { "in": [10000, 500, 20], "out": 4 },
+    { "in": [2000, 300, 45], "out": 3 },
+    { "in": [5000, 0, 10], "out": 0 },
+    { "in": [-5000, 250, 10], "out": 0 }
+  ],
+  "u100Scale": [
+    { "in": [10], "out": { "draw": 10, "capacity": 30, "fraction": 0.3333333333, "warning": null } },
+    { "in": [3], "out": { "draw": 3, "capacity": 30, "fraction": 0.1, "warning": "precision" } },
+    { "in": [45], "out": { "draw": 45, "capacity": 50, "fraction": 0.9, "warning": null } },
+    { "in": [60], "out": { "draw": 60, "capacity": 100, "fraction": 0.6, "warning": null } },
+    { "in": [60, 50], "out": { "draw": 60, "capacity": 50, "fraction": 1, "warning": "overflow" } },
+    { "in": [-5], "out": { "draw": 0, "capacity": 30, "fraction": 0, "warning": null } }
+  ],
+  "blend": [
+    { "in": { "waterMl": 3, "rows": [{ "massMg": 10, "doseMcg": 250 }, { "massMg": 10, "doseMcg": 500 }] }, "out": { "doses": 20, "drawMl": 0.15, "units": 15, "delivered": [500, 500], "over": [1, 0], "valid": [true, true] } },
+    { "in": { "waterMl": 2, "rows": [{ "massMg": 5, "doseMcg": 250 }, { "massMg": 5, "doseMcg": 250 }] }, "out": { "doses": 20, "drawMl": 0.1, "units": 10, "delivered": [250, 250], "over": [0, 0], "valid": [true, true] } },
+    { "in": { "waterMl": 2, "rows": [{ "massMg": 5, "doseMcg": 300 }] }, "out": { "doses": 16, "drawMl": 0.125, "units": 12.5, "delivered": [312.5], "over": [0.0416666667], "valid": [true] } },
+    { "note": "negative mass row is ignored", "in": { "waterMl": 2, "rows": [{ "massMg": 5, "doseMcg": 250 }, { "massMg": -1, "doseMcg": 100 }] }, "out": { "doses": 20, "drawMl": 0.1, "units": 10, "delivered": [250, 0], "over": [0, 0], "valid": [true, false] } },
+    { "note": "zero dose row: divide by zero", "in": { "waterMl": 2, "rows": [{ "massMg": 5, "doseMcg": 0 }] }, "out": { "doses": 0, "drawMl": 0, "units": 0, "delivered": [0], "over": [0], "valid": [false] } },
+    { "note": "zero water", "in": { "waterMl": 0, "rows": [{ "massMg": 5, "doseMcg": 250 }] }, "out": { "doses": 20, "drawMl": 0, "units": 0, "delivered": [250], "over": [0], "valid": [true] } }
+  ],
+  "matchObservedMass": [
+    { "note": "BPC-157 free base", "in": [1419.6, 1419.53], "out": { "matched": true, "kind": "free_base" } },
+    { "note": "BPC-157 [M+H]+", "in": [1420.54, 1419.53], "out": { "matched": true, "kind": "m_plus_h" } },
+    { "note": "BPC-157 [M+2H]2+", "in": [710.77, 1419.53], "out": { "matched": true, "kind": "m_plus_2h" } },
+    { "note": "BPC-157 acetate salt", "in": [1479.58, 1419.53], "out": { "matched": true, "kind": "acetate_salt" } },
+    { "note": "BPC-157 TFA salt", "in": [1533.55, 1419.53], "out": { "matched": true, "kind": "tfa_salt" } },
+    { "note": "wrong compound", "in": [1300, 1419.53], "out": { "matched": false, "kind": "mismatch" } },
+    { "note": "non-finite observed", "in": [null, 1419.53], "out": { "matched": false, "kind": "mismatch" } }
+  ]
+}
