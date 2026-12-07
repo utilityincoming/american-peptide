@@ -13,7 +13,7 @@
 //      that holds against a client that also rotates its User-Agent; looser
 //      than the allowance so several people behind one shared address (office,
 //      mobile carrier NAT) each still get their own allowance.
-//   4. Global ceiling — AGENT_DAILY_CEILING free model runs per UTC DAY across
+//   4. Global ceiling — AGENT_DAILY_CEILING (default 400) free model runs per UTC DAY across
 //      all visitors and both routes. The owner's hard stop on unpaid spend.
 //      The first run over it trips a circuit breaker (a KV flag until the end
 //      of the UTC day): from then on every free request is refused before any
@@ -43,7 +43,7 @@ function envInt(name: string, fallback: number): number {
 export const FREE_DAILY = envInt('AGENT_FREE_DAILY', 5)
 export const IP_DAILY_MAX = Math.max(FREE_DAILY, envInt('AGENT_IP_DAILY_MAX', FREE_DAILY * 3))
 export const FP_DAILY_MAX = Math.max(FREE_DAILY, envInt('AGENT_FP_DAILY_MAX', FREE_DAILY * 2))
-export const GLOBAL_DAILY_CEILING = envInt('AGENT_DAILY_CEILING', 1200)
+export const GLOBAL_DAILY_CEILING = envInt('AGENT_DAILY_CEILING', 400)
 /** AGENT_QUOTA=off disables the daily visitor/IP allowance (the ceiling still applies). */
 const ALLOWANCE_ENABLED = process.env.AGENT_QUOTA !== 'off'
 
