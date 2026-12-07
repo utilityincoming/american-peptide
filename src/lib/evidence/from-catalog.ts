@@ -55,6 +55,84 @@ const EXPLICIT_PRECLINICAL_RE =
 export const HUMAN_CLINICAL_SIGNAL_RE =
   /\b(Phase\s*[1234I]{1,3}\b|split-face\s+RCT|randomized\s+controlled\s+trial|REDEFINE|SURMOUNT|TRIUMPH|STEP[-\s]\d|COURAGE|EMBRAZE|NCT\d{8}|approved\s+in\s+(Russia|Japan|China|Europe|many\s+countries|several\s+countries)|used\s+clinically\s+in\s+Russia|early\s+human\s+study|human\s+studies|human\s+PK|historical[ly]?\s+(the\s+first\s+.*)?approved|approved\s+uses\s+\(historical\)|reached\s+late-stage\s+trials|clinical-trial\s+contexts|sarcoidosis-associated\s+small-fiber\s+neuropathy|hypothalamic\s+amenorrhea)\b/i
 
+// Negation-aware matching (#304). A clinical signal counts only when its own
+// clause does not negate it: "no randomized controlled trial has been run",
+// "human studies have not been published" and "never reached Phase 2" do not
+// promote a monograph. The window is the clause around the match (bounded by
+// sentence or clause punctuation, at most CLAUSE_WINDOW characters each way),
+// so a "no" in an earlier sentence or clause cannot cancel a later finding.
+const CLAUSE_WINDOW = 80
+// A clause boundary: sentence or clause punctuation followed by space, a comma
+// or parenthesis ("in adults without diabetes, Phase 2 reported…"), or a
+// contrastive connective that starts a new proposition.
+const CLAUSE_BREAK = /[.;!?:,](?=\s|$)|[()]|\s[—–]\s|\b(?:but|however|although|though|whereas|while|yet(?!\s+to))\b/gi
+const NEGATION_CUE =
+  /\b(?:no|not|never|without|lacks?|lacking|absence\s+of|absent|none|nor|neither|zero|before\s+any|yet\s+to|failed\s+to\s+(?:reach|enter|advance))\b/gi
+// Words between a cue and the match that end the negation's scope: "not only",
+// "not just", "not beyond", "no longer", "except"; or a verb, which means the
+// cue negated something else ("no serious adverse events were seen in the
+// Phase 2 trial").
+const NEGATION_UNDONE =
+  /\b(?:only|just|merely|beyond|past|than|longer|except|but|until|after|were|was|is|are|seen|observed|occurred|reported|noted)\b/i
+// A negation that follows the signal inside its clause:
+// "human studies have not been conducted", "Phase 1 was never started".
+const NEGATION_AFTER =
+  /^[^.;!?]{0,40}?\b(?:(?:were|was|have|has|had|is|are|been)\s+(?:not|never)\b(?!\s+(?:only|just))|(?:is|are|remain|remains)\s+(?:lacking|absent|unavailable)\b|never\s+(?:began|begun|started|completed|happened|took\s+place|ran)\b|(?:did|do|does)\s+not\s+(?:exist|take\s+place|happen|start|begin)\b)/i
+
+function clauseBounds(text: string, start: number, end: number): [number, number] {
+  const base = Math.max(0, start - CLAUSE_WINDOW)
+  let from = base
+  let to = Math.min(text.length, end + CLAUSE_WINDOW)
+  for (const m of text.slice(base, start).matchAll(CLAUSE_BREAK)) {
+    from = base + (m.index ?? 0) + m[0].length
+  }
+  const after = text.slice(end, to)
+  CLAUSE_BREAK.lastIndex = 0
+  const brk = CLAUSE_BREAK.exec(after)
+  CLAUSE_BREAK.lastIndex = 0
+  if (brk) to = end + brk.index
+  return [from, to]
+}
+
+/** Whether the clause around text[start, end) negates it. */
+export function isNegatedAt(text: string, start: number, end: number): boolean {
+  const [from, to] = clauseBounds(text, start, end)
+  const before = text.slice(from, start)
+  const cues = [...before.matchAll(NEGATION_CUE)]
+  const last = cues.at(-1)
+  if (last && !NEGATION_UNDONE.test(before.slice((last.index ?? 0) + last[0].length))) return true
+  return NEGATION_AFTER.test(text.slice(end, to))
+}
+
+export interface ClinicalSignal {
+  match: string
+  index: number
+  negated: boolean
+}
+
+/** Every human-clinical signal in a text, each marked negated or not. */
+export function clinicalSignals(text: string): ClinicalSignal[] {
+  const re = new RegExp(HUMAN_CLINICAL_SIGNAL_RE.source, 'gi')
+  return [...text.matchAll(re)].map((m) => {
+    const index = m.index ?? 0
+    return { match: m[0], index, negated: isNegatedAt(text, index, index + m[0].length) }
+  })
+}
+
+/** True when the text carries at least one unnegated human-clinical signal. */
+export function hasClinicalSignal(text: string): boolean {
+  return clinicalSignals(text).some((s) => !s.negated)
+}
+
+const PK_HUMAN_SOURCE_RE = /\b(?:FDA\s+label|Phase-[I123]|human)\b/gi
+
+/** True when a PK source note cites human data that it does not negate. */
+export function hasHumanPkSource(sourceNote: string): boolean {
+  return [...sourceNote.matchAll(PK_HUMAN_SOURCE_RE)].some(
+    (m) => !isNegatedAt(sourceNote, m.index ?? 0, (m.index ?? 0) + m[0].length),
+  )
+}
+
 /**
  * Determine whether a catalog compound's highest verified primary research
  * evidence is `clinical` (human trial / PK / approved label) or `preclinical`
@@ -86,7 +164,7 @@ export function resolvePrimaryResearchTier(
     : ''
 
   const explicitPreclinical = EXPLICIT_PRECLINICAL_RE.test(allText)
-  if (!explicitPreclinical && HUMAN_CLINICAL_SIGNAL_RE.test(allText)) {
+  if (!explicitPreclinical && hasClinicalSignal(allText)) {
     return {
       tier: 'clinical',
       method: 'Peer-reviewed human clinical trial or human PK/PD literature',
@@ -98,7 +176,7 @@ export function resolvePrimaryResearchTier(
     pk &&
     pk.halfLifeHours !== null &&
     !explicitPreclinical &&
-    /\b(FDA\s+label|Phase-[I123]|human)\b/i.test(pk.sourceNote)
+    hasHumanPkSource(pk.sourceNote)
   ) {
     return {
       tier: 'clinical',

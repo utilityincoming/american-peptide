@@ -1,0 +1,45 @@
+name: outbound links
+
+# Live check of every partner destination /go/<partner> can redirect to
+# (src/lib/outbound-live.test.ts). Fails on definitive breakage only: 404/410,
+# an off-host redirect, or a deep link that lands on the partner's homepage.
+# Bot-blocked or unreachable links are listed as unverified in the summary.
+#
+# Runs where a link can change (PRs touching the vendor data), weekly (partners
+# retire product pages on their own), and on demand. Not on every PR: a
+# partner's outage should not block unrelated merges.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/lib/vendors.ts'
+      - 'src/config/partnerRoutes.ts'
+      - 'src/app/go/**'
+      - 'src/lib/outbound-live.test.ts'
+      - '.github/workflows/outbound-links.yml'
+  schedule:
+    - cron: '17 8 * * 2' # Tuesdays 08:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: outbound-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check partner destinations
+        run: npx vitest run src/lib/outbound-live.test.ts
+        env:
+          OUTBOUND_LIVE: '1'
