@@ -220,6 +220,35 @@ export function signalEvidence(vendor: Vendor, key: TrustSignalKey) {
 //     notes: 'Verify the COA lot matches your vial before use.',
 //   }
 //
+// ── Campaign / sub-id reconciliation ─────────────────────────────────────────
+// A single source tag we append to each affiliate destination so a partner's own
+// dashboard can attribute the click back to this site, separate from the bare
+// referral token. It is NOT a replacement for the referral param (?ref=/code=),
+// which is what actually pays — it rides ALONGSIDE it as a reporting breadcrumb,
+// using whichever param name the vendor's platform reads:
+//   - WordPress / AffiliateWP `?ref=` partners → `campaign` (AffiliateWP's own
+//     campaign field, surfaced per-referral in its reporting).
+//   - a partner already on UTM tagging (Amino Club) → `utm_campaign`, the natural
+//     companion to the `utm_source` their link already carries.
+//   - path-style links with no query sub-id (BioLongevity `/r/<code>`) get none;
+//     appending an unread param there would do nothing, so we leave them clean.
+// Appended as a literal string so the existing query is preserved byte-for-byte
+// (the value needs no escaping); the vendor still pays on the referral param even
+// if the platform ignores the campaign tag.
+const CAMPAIGN_ID = 'ampep'
+
+/** Append `&<param>=ampep` (or `?…` if the URL has no query yet) without touching the rest. */
+function withCampaign(url: string, param: string): string {
+  return `${url}${url.includes('?') ? '&' : '?'}${param}=${CAMPAIGN_ID}`
+}
+
+/** Apply withCampaign to every value of a slug→URL deep-link map. */
+const withCampaignMap = (
+  m: Record<string, string>,
+  param: string,
+): Record<string, string> =>
+  Object.fromEntries(Object.entries(m).map(([slug, url]) => [slug, withCampaign(url, param)]))
+
 export const VENDORS: Vendor[] = [
   {
     id: 'amino-club',
@@ -244,7 +273,7 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/amino-club',
-      url: 'https://aminoclub.com?utm_source=affiliate_marketing&code=AMERICANPEPTIDE',
+      url: 'https://aminoclub.com?utm_source=affiliate_marketing&code=AMERICANPEPTIDE&utm_campaign=ampep',
       // Per-compound deep links: each is a REAL product URL read off Amino Club's
       // own published listing (sitemap.xml + llms.txt, 2026-11-11), not guessed,
       // carrying the same utm_source/code query the homepage link does — their
@@ -258,7 +287,7 @@ export const VENDORS: Vendor[] = [
       // igf-1-lr3 / vip — listed there, but outside what 'all' covers (see below),
       // so this vendor never renders on those pages and a link would be dead data.
       productUrls: Object.fromEntries(Array.from(partnerRoutes, ([slug, route]) =>
-        [slug, `https://www.aminoclub.com${route.partnerPath}?utm_source=affiliate_marketing&code=${partnerCode}`])),
+        [slug, `https://www.aminoclub.com${route.partnerPath}?utm_source=affiliate_marketing&code=${partnerCode}&utm_campaign=${CAMPAIGN_ID}`])),
       code: 'AMERICANPEPTIDE',
       active: true,
     },
@@ -297,13 +326,14 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/absim-peptides',
-      url: 'https://absimpeptides.com/?ref=americanpeptide',
+      url: 'https://absimpeptides.com/?ref=americanpeptide&campaign=ampep',
       // Per-compound deep links: each is a REAL product URL read off ABSIM's live
       // /shop (not guessed), carrying the same ?ref= the homepage link does, so a
       // reader clicking from a monograph lands on the matching product page with
       // the referral intact. Only single compounds that exist in our catalog are
       // here; the blends have no single slug and fall back to the homepage link.
-      productUrls: {
+      // Wrapped so each deep link also carries the AffiliateWP `campaign` tag.
+      productUrls: withCampaignMap({
         'bpc-157': 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide',
         'tb-500': 'https://absimpeptides.com/product/tb-500-10mg/?ref=americanpeptide',
         'ghk-cu': 'https://absimpeptides.com/product/ghk-cu-100mg-10-vials-kit/?ref=americanpeptide',
@@ -323,7 +353,7 @@ export const VENDORS: Vendor[] = [
         'kpv': 'https://absimpeptides.com/product/kpv-30mg/?ref=americanpeptide',
         'thymosin-alpha-1': 'https://absimpeptides.com/product/thymosin-alpha-1/?ref=americanpeptide',
         'ara-290': 'https://absimpeptides.com/product/ara-290-10mg/?ref=americanpeptide',
-      },
+      }, 'campaign'),
       // Works both ways per the partner: the link carries the discount, and the
       // same string is a live coupon at checkout. Publishing the code as well as
       // the link means a reader still gets the 20% if the referral doesn't stick.
@@ -406,18 +436,18 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/paramount-peptides',
-      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE',
+      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&campaign=ampep',
       // Deep links for the three incretins — our highest-intent traffic. REAL
       // product URLs from Paramount's own product sitemap (2026-11-11), each
       // identity-checked against the CAS number printed on the page (910463-68-2 /
       // 2023788-19-2 / 2381089-83-2), since the storefront only shows the coded
       // names. Other compounds come in several sizes/forms with no canonical
       // page, so they stay on the homepage link until Paramount names one.
-      productUrls: {
+      productUrls: withCampaignMap({
         'semaglutide': 'https://paramountpeptides.com/product/glp-1-s/?ref=AMERICANPEPTIDE',
         'tirzepatide': 'https://paramountpeptides.com/product/glp-2-t/?ref=AMERICANPEPTIDE',
         'retatrutide': 'https://paramountpeptides.com/product/glp-3-r/?ref=AMERICANPEPTIDE',
-      },
+      }, 'campaign'),
       // The referral PARAM (?ref=AMERICANPEPTIDE) and the checkout COUPON are
       // different strings — confirmed against Paramount's affiliate dashboard
       // (2026-11-22): the link is ?ref=AMERICANPEPTIDE but the coupon a buyer
