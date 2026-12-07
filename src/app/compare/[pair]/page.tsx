@@ -97,7 +97,7 @@ export default async function ComparePage({ params }: RouteParams) {
     url,
     isPartOf: { '@id': WEBSITE_ID },
     ...freshnessProps(c.updated),
-    ...(c.about ? { about: c.about.map((d) => ({ '@type': 'Drug', ...d })) } : {}),
+    ...(c.about ? { about: c.about.map((d) => ({ '@type': 'MolecularEntity', ...d })) } : {}),
     audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
   }
   const breadcrumbLd = breadcrumbJsonLd([

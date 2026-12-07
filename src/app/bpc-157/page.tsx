@@ -195,8 +195,8 @@ export default function BPC157Page() {
     url: `${SITE}/bpc-157`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     about: [
-      { '@type': 'Drug', name: 'BPC-157', alternateName: 'Body Protective Compound 157' },
-      { '@type': 'Drug', name: 'TB-500', alternateName: 'Thymosin Beta-4 fragment' },
+      { '@type': 'MolecularEntity', name: 'BPC-157', alternateName: 'Body Protective Compound 157' },
+      { '@type': 'MolecularEntity', name: 'TB-500', alternateName: 'Thymosin Beta-4 fragment' },
     ],
     audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
   }

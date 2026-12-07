@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import schemaPolicy from './schema-policy.json'
 import {
   buildAgentHandoffUrl,
   buildCalculatorHandoffUrl,
@@ -23,29 +24,9 @@ import {
 import { RESEARCH_AREAS_MAPPED_COUNT } from '@/lib/research-areas'
 import { CONTACT_EMAIL, PRIVACY_EMAIL, TODO_CONFIRM_CONTACT_MAILBOX } from '@/lib/contact'
 
-const FORBIDDEN_SCHEMA_TYPES = new Set([
-  'Product',
-  'Offer',
-  'AggregateOffer',
-  'Store',
-  'Drug',
-  'MedicalEntity',
-  'MedicalWebPage',
-  'DietarySupplement',
-])
-
-const FORBIDDEN_SCHEMA_KEYS = new Set([
-  'offers',
-  'price',
-  'priceCurrency',
-  'drugClass',
-  'administrationRoute',
-  'legalStatus',
-  'recognizingAuthority',
-  'brand',
-  'activeIngredient',
-  'dosageForm',
-])
+// One policy for the builders (here) and the built HTML (scripts/smoke-discovery.mjs).
+const FORBIDDEN_SCHEMA_TYPES = new Set([...schemaPolicy.forbiddenTypes, ...schemaPolicy.catalogForbiddenTypes])
+const FORBIDDEN_SCHEMA_KEYS = new Set(schemaPolicy.forbiddenKeys)
 
 function collectTypesAndKeys(node: unknown, types: string[] = [], keys: string[] = []) {
   if (!node || typeof node !== 'object') return { types, keys }

@@ -104,7 +104,7 @@ export default function CognitivePeptidesPage() {
     description: 'Research reference for Semax, Selank, and DSIP — mechanisms, evidence quality, and BBB context.',
     url: `${SITE}/cognitive-peptides`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
-    about: COMPOUNDS.map((c) => ({ '@type': 'Drug', name: c.name })),
+    about: COMPOUNDS.map((c) => ({ '@type': 'MolecularEntity', name: c.name })),
     audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
   }
   const breadcrumbLd = {

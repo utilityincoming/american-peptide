@@ -137,6 +137,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // app.americanpeptide.com is the Android TWA host. It serves the same
+        // pages as the apex (canonical links already point there) and must
+        // never be indexed. A header, not robots.txt Disallow, so crawlers can
+        // still see it, and asset-link verification is never blocked.
+        source: '/:path*',
+        has: [{ type: 'host', value: 'app\\.americanpeptide\\.com' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         source: '/manifest.json',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
       },

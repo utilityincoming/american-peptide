@@ -63,6 +63,11 @@ jobs:
       - name: Check security headers
         run: node scripts/smoke-headers.mjs
 
+      # Canonical host matrix (apex/www/.net/app.), legacy redirects, and the
+      # JSON-LD on every sitemap page, against src/lib/schema-policy.json.
+      - name: Check canonical matrix and JSON-LD
+        run: node scripts/smoke-discovery.mjs
+
       # No browser needed: crawls from / and reads the chunks each page's HTML references.
       - name: Check first-load JS on every page (no catalog, budgets)
         run: node scripts/smoke-bundle.mjs

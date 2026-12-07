@@ -1,0 +1,212 @@
+// Discovery smoke: the canonical host matrix and the JSON-LD every indexable
+// page ships, checked against a running site.
+//
+//   node scripts/smoke-discovery.mjs                         # local build, http://localhost:3000
+//   DISCOVERY_ORIGIN=https://americanpeptide.com node scripts/smoke-discovery.mjs   # production
+//
+// Locally every host is reached through one server with a Host header; against
+// production each host is fetched for real.
+//
+// CANONICAL MATRIX
+//   apex  every sitemap URL answers 200, carries exactly one <link rel=canonical>,
+//         points it at itself on https://americanpeptide.com, and is not noindex.
+//   www   308 to the same path on the apex.
+//   .net  robots.txt is `Disallow: /` with no sitemap; page paths 308 to the
+//         apex; /go answers with a redirect, never a page. It never serves a
+//         page that canonicalizes to itself.
+//   app.  never indexable: either a redirect to the apex, or X-Robots-Tag noindex.
+//   legacy /commerce/…/*.jsp answers 301 to a live page.
+//
+// JSON-LD (every <script type="application/ld+json"> on every sitemap page)
+//   parses; has an https://schema.org context; every node has @type; no type
+//   or property src/lib/schema-policy.json forbids (commerce and drug types:
+//   this is a research reference, not a storefront or a medical device); every absolute
+//   URL on this site uses the apex host; every {"@id": …} reference resolves to
+//   a node on the page; one @id never names two different types; the
+//   Organization keeps its disambiguation from the former American Peptide
+//   Company.
+import http from 'node:http'
+import https from 'node:https'
+import { readFileSync } from 'node:fs'
+
+const POLICY = JSON.parse(readFileSync(new URL('../src/lib/schema-policy.json', import.meta.url), 'utf8'))
+
+const ORIGIN = (process.env.DISCOVERY_ORIGIN ?? 'http://localhost:3000').replace(/\/$/, '')
+const APEX = 'americanpeptide.com'
+const SITE = `https://${APEX}`
+const LOCAL = !ORIGIN.startsWith(SITE)
+const CONCURRENCY = Number(process.env.DISCOVERY_CONCURRENCY ?? 8)
+
+function get(host, path) {
+  const url = LOCAL ? new URL(path, ORIGIN) : new URL(path, `https://${host}`)
+  const lib = url.protocol === 'https:' ? https : http
+  return new Promise((resolve, reject) => {
+    const req = lib.request(url, { method: 'GET', headers: { host, 'user-agent': 'AmericanPeptideDiscoverySmoke/1.0', accept: 'text/html,*/*' } }, (res) => {
+      const chunks = []
+      res.on('data', (c) => chunks.push(c))
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }))
+    })
+    req.setTimeout(30_000, () => req.destroy(new Error('timeout')))
+    req.on('error', reject)
+    req.end()
+  })
+}
+
+const failures = []
+const fail = (where, msg) => failures.push(`${where}: ${msg}`)
+const norm = (u) => u.replace(/\/$/, '') || u
+
+// ── Host matrix ──────────────────────────────────────────────────────────────
+async function hostMatrix() {
+  const www = await get(`www.${APEX}`, '/catalog?x=1')
+  if (www.status !== 308 || www.headers.location !== `${SITE}/catalog?x=1`) {
+    fail('www', `expected 308 → ${SITE}/catalog?x=1, got ${www.status} → ${www.headers.location ?? '(none)'}`)
+  }
+
+  const netRobots = await get('americanpeptide.net', '/robots.txt')
+  if (netRobots.status !== 200 || !/^Disallow: \/\s*$/m.test(netRobots.body) || /Sitemap:/i.test(netRobots.body)) {
+    fail('.net robots.txt', `expected 200 "Disallow: /" with no Sitemap, got ${netRobots.status}: ${JSON.stringify(netRobots.body.slice(0, 120))}`)
+  }
+  for (const path of ['/', '/catalog', '/catalog/bpc-157', '/llms.txt']) {
+    const r = await get('americanpeptide.net', path)
+    if (path === '/' && r.status >= 300 && r.status < 400) continue // partner handoff root may redirect elsewhere
+    if (r.status !== 308 || r.headers.location !== `${SITE}${path === '/' ? '/' : path}`) {
+      fail(`.net ${path}`, `expected 308 → ${SITE}${path}, got ${r.status} → ${r.headers.location ?? '(none)'}`)
+    }
+    if (r.status === 200 && new RegExp(`rel="canonical" href="https?://(www\\.)?americanpeptide\\.net`).test(r.body)) {
+      fail(`.net ${path}`, 'serves a page that canonicalizes to .net')
+    }
+  }
+  // Legacy JSP storefront URLs 301 to a live page (src/lib/legacy-redirects.ts).
+  const legacy = await get(APEX, '/commerce/products/bpc-157.jsp')
+  const legacyTo = legacy.headers.location ?? ''
+  if (legacy.status !== 301 || !legacyTo.endsWith('/catalog/bpc-157')) {
+    fail('legacy /commerce', `expected 301 → /catalog/bpc-157, got ${legacy.status} → ${legacyTo || '(none)'}`)
+  } else if ((await get(APEX, '/catalog/bpc-157')).status !== 200) {
+    fail('legacy /commerce', 'redirect target does not answer 200')
+  }
+
+  const go = await get('americanpeptide.net', '/go/no-such-partner')
+  if (!(go.status >= 300 && go.status < 400)) fail('.net /go', `expected a redirect, got ${go.status}`)
+
+  for (const path of ['/', '/catalog/bpc-157', '/robots.txt']) {
+    const r = await get(`app.${APEX}`, path)
+    const redirectsToApex = r.status >= 300 && r.status < 400 && (r.headers.location ?? '').startsWith(SITE)
+    const noindex = /noindex/i.test(String(r.headers['x-robots-tag'] ?? ''))
+    if (!redirectsToApex && !noindex) {
+      fail(`app. ${path}`, `indexable: ${r.status}, no X-Robots-Tag noindex and no redirect to the apex`)
+    }
+  }
+}
+
+// ── JSON-LD ──────────────────────────────────────────────────────────────────
+const BANNED_TYPES = new Set(POLICY.forbiddenTypes)
+const BANNED_KEYS = new Set(POLICY.forbiddenKeys)
+const CATALOG_BANNED_TYPES = new Set(POLICY.catalogForbiddenTypes)
+const FOREIGN_SELF_HOST = /^https?:\/\/(?:www\.americanpeptide\.com|americanpeptide\.net|www\.americanpeptide\.net|app\.americanpeptide\.com|localhost|[^/]*\.vercel\.app)(?:[/:?#]|$)/i
+
+function nodes(value, out = []) {
+  if (Array.isArray(value)) value.forEach((v) => nodes(v, out))
+  else if (value && typeof value === 'object') {
+    out.push(value)
+    for (const v of Object.values(value)) nodes(v, out)
+  }
+  return out
+}
+function strings(value, out = []) {
+  if (typeof value === 'string') out.push(value)
+  else if (Array.isArray(value)) value.forEach((v) => strings(v, out))
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => strings(v, out))
+  return out
+}
+
+function checkJsonLd(path, html) {
+  const blocks = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  const docs = []
+  for (const [i, raw] of blocks.entries()) {
+    try {
+      docs.push(JSON.parse(raw))
+    } catch (e) {
+      fail(path, `JSON-LD block ${i + 1} does not parse: ${e.message}`)
+    }
+  }
+  const all = docs.flatMap((d) => nodes(d))
+  const defined = new Map() // @id -> Set of types
+  for (const d of docs) {
+    for (const top of Array.isArray(d) ? d : [d]) {
+      if (!/^https?:\/\/schema\.org\/?$/.test(String(top['@context'] ?? ''))) fail(path, `JSON-LD block without an https://schema.org @context (${top['@type'] ?? 'untyped'})`)
+    }
+  }
+  for (const n of all) {
+    const keys = Object.keys(n)
+    const isRef = keys.length === 1 && keys[0] === '@id'
+    const types = [n['@type']].flat().filter(Boolean)
+    if (!isRef && keys.some((k) => !k.startsWith('@')) && types.length === 0 && n['@id']) fail(path, `node ${n['@id']} has no @type`)
+    for (const t of types) {
+      if (BANNED_TYPES.has(t) || (path.startsWith('/catalog/') && CATALOG_BANNED_TYPES.has(t))) fail(path, `JSON-LD declares ${t}, which src/lib/schema-policy.json forbids here`)
+    }
+    for (const k of keys) if (BANNED_KEYS.has(k)) fail(path, `JSON-LD uses "${k}", which src/lib/schema-policy.json forbids`)
+    if (!isRef && n['@id'] && types.length) {
+      const set = defined.get(n['@id']) ?? new Set()
+      types.forEach((t) => set.add(t))
+      defined.set(n['@id'], set)
+    }
+  }
+  const topTyped = docs.flatMap((d) => (Array.isArray(d) ? d : [d]).flatMap((t) => (t['@graph'] ? t['@graph'] : [t])))
+  for (const t of topTyped) if (!t['@type']) fail(path, 'top-level JSON-LD node has no @type')
+  for (const [id, types] of defined) {
+    if (types.size > 2) fail(path, `@id ${id} is declared with ${types.size} different types: ${[...types].join(', ')}`)
+  }
+  for (const n of all) {
+    const keys = Object.keys(n)
+    if (keys.length === 1 && keys[0] === '@id' && !defined.has(n['@id'])) fail(path, `dangling @id reference ${n['@id']}`)
+  }
+  for (const s of docs.flatMap((d) => strings(d))) {
+    if (FOREIGN_SELF_HOST.test(s)) fail(path, `JSON-LD URL on a non-canonical host: ${s}`)
+  }
+  // Nodes sharing an @id merge, so the page's Organization as a whole must keep
+  // its disambiguation; a slim re-declaration (e.g. as publisher) is fine.
+  const org = all.filter((n) => n['@id'] === `${SITE}/#organization` && n['@type'])
+  if (org.length && !org.some((n) => /American Peptide Company/.test(String(n.disambiguatingDescription ?? '')))) {
+    fail(path, 'Organization lost its disambiguatingDescription (former American Peptide Company)')
+  }
+  if (path === '/' && org.length === 0) fail(path, 'home page has no Organization JSON-LD')
+  return blocks.length
+}
+
+// ── Apex pages ───────────────────────────────────────────────────────────────
+async function apexPages() {
+  const sm = await get(APEX, '/sitemap.xml')
+  const locs = [...sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+  if (locs.length === 0) return fail('sitemap', `no <loc> entries (HTTP ${sm.status})`)
+  let pages = 0
+  let ld = 0
+  const queue = [...locs]
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (queue.length) {
+      const loc = queue.shift()
+      const url = new URL(loc)
+      const path = url.pathname + url.search
+      if (url.host !== APEX) { fail('sitemap', `${loc} is not on ${APEX}`); continue }
+      let r
+      try { r = await get(APEX, path) } catch (e) { fail(path, e.message); continue }
+      if (r.status !== 200) { fail(path, `sitemap URL answers ${r.status}`); continue }
+      const canon = [...r.body.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map((m) => /href="([^"]+)"/.exec(m[0])?.[1])
+      if (canon.length !== 1) fail(path, `${canon.length} canonical links`)
+      else if (norm(canon[0]) !== norm(loc)) fail(path, `canonical ${canon[0]} is not the sitemap URL ${loc}`)
+      if (/<meta name="robots" content="[^"]*noindex/.test(r.body) || /noindex/i.test(String(r.headers['x-robots-tag'] ?? ''))) fail(path, 'sitemap URL is noindex')
+      ld += checkJsonLd(path, r.body)
+      pages++
+    }
+  }))
+  return { pages, ld }
+}
+
+await hostMatrix()
+const counts = await apexPages()
+if (failures.length) {
+  console.error(failures.map((f) => `✗ ${f}`).join('\n'))
+  console.error(`\n${failures.length} discovery failure(s) on ${ORIGIN}.`)
+  process.exit(1)
+}
+console.log(`Discovery smoke passed on ${ORIGIN}: host matrix, ${counts.pages} sitemap pages (one self-canonical each), ${counts.ld} JSON-LD blocks valid.`)

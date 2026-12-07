@@ -140,7 +140,7 @@ export default function LongevityPage() {
     description: 'Research reference across three axes of longevity peptide research: mitochondrial signaling, NAD⁺ economy, and pineal/telomere biology.',
     url: `${SITE}/longevity-peptides`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
-    about: COMPOUNDS.map((c) => ({ '@type': 'Drug', name: c.name })),
+    about: COMPOUNDS.map((c) => ({ '@type': 'MolecularEntity', name: c.name })),
     audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
   }
   const breadcrumbLd = {
