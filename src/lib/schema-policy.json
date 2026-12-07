@@ -1,0 +1,6 @@
+{
+  "$comment": "JSON-LD policy for every page this site ships, read by src/lib/schema.test.ts (builders) and scripts/smoke-discovery.mjs (the built HTML). A research reference is not a storefront, a pharmacy or a medical device: no commerce or drug types or properties. MedicalWebPage is kept off catalog monographs; the topic hubs still use it (see the WS4 PR for the open question).",
+  "forbiddenTypes": ["Product", "Offer", "AggregateOffer", "Store", "Drug", "MedicalEntity", "DietarySupplement"],
+  "forbiddenKeys": ["offers", "price", "priceCurrency", "drugClass", "administrationRoute", "legalStatus", "recognizingAuthority", "brand", "activeIngredient", "dosageForm"],
+  "catalogForbiddenTypes": ["MedicalWebPage"]
+}

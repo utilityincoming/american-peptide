@@ -13,6 +13,8 @@
 // This replaces the former static public/robots.txt. The middleware matcher
 // excludes robots.txt, so this route is reached unredirected on every host.
 
+import { AI_CRAWLERS, CONTENT_SIGNAL_LINE } from '@/lib/ai-posture'
+
 const CANONICAL_ORIGIN = 'https://americanpeptide.com'
 const REDIRECT_HOST = 'americanpeptide.net'
 
@@ -21,17 +23,23 @@ export const dynamic = 'force-dynamic'
 
 // /research?q=… auto-asks the agent on load (a paid model run), so crawlers are
 // kept off the parameterized form; the bare /research page stays crawlable.
-const CANONICAL_ROBOTS = `User-agent: *
-Allow: /
+const RULES = `Allow: /
 Disallow: /research?
 Disallow: /api/chat
-Disallow: /api/analyze-peptide
-# Content Signals (https://contentsignals.org/): this is an open research
-# platform whose data is CC BY 4.0 and which publishes an AI-agent index at
-# /llms.txt — search indexing and AI inference-time input (RAG/agents) are
-# welcome, but training on this content is not. Attribution is still required
-# under CC BY 4.0.
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+Disallow: /api/analyze-peptide`
+
+// AI crawlers are named in their own group with the same rules, so the posture
+// is explicit per agent (src/lib/ai-posture.ts). A named group replaces `*` for
+// that agent, which is why the rules are repeated rather than inherited.
+const CANONICAL_ROBOTS = `# Data is CC BY 4.0: search indexing, AI answer-time retrieval (RAG/agents)
+# and AI training are all permitted, with attribution to AmericanPeptide.com.
+# Content Signals: https://contentsignals.org/
+${AI_CRAWLERS.map((ua) => `User-agent: ${ua}`).join('\n')}
+${RULES}
+
+User-agent: *
+${RULES}
+${CONTENT_SIGNAL_LINE}
 
 Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml
 

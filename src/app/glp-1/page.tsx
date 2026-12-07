@@ -332,7 +332,7 @@ export default function GLP1Page() {
       'Complete research reference for GLP-1 receptor agonists — semaglutide, tirzepatide, retatrutide, cagrilintide, and the incretin biology behind them.',
     url: `${SITE}/glp-1`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
-    about: AGONISTS.map((a) => ({ '@type': 'Drug', name: a.name })),
+    about: AGONISTS.map((a) => ({ '@type': 'MolecularEntity', name: a.name })),
     audience: { '@type': 'Audience', audienceType: 'Researchers, Healthcare Professionals' },
     medicalAudience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
   }

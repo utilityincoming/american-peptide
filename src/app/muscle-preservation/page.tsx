@@ -239,7 +239,7 @@ export default function MusclePreservationPage() {
       'Research reference for preserving lean mass during GLP-1 weight loss — the quality-of-weight-loss problem, the activin/myostatin axis, and the antibody pipeline.',
     url: `${SITE}/muscle-preservation`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
-    about: PIPELINE.map((p) => ({ '@type': 'Drug', name: p.name })),
+    about: PIPELINE.map((p) => ({ '@type': 'MolecularEntity', name: p.name })),
     audience: {
       '@type': 'MedicalAudience',
       audienceType: 'MedicalResearcher',

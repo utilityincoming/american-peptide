@@ -211,7 +211,7 @@ export default function GHPeptidesPage() {
     description: 'Research reference for GH secretagogue peptides — mechanism, half-life engineering, synergy rationale, and compound profiles.',
     url: `${SITE}/gh-peptides`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
-    about: COMPOUNDS.map((c) => ({ '@type': 'Drug', name: c.name })),
+    about: COMPOUNDS.map((c) => ({ '@type': 'MolecularEntity', name: c.name })),
     audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
   }
   const breadcrumbLd = {

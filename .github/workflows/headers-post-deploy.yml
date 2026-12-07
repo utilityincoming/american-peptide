@@ -1,7 +1,8 @@
-name: headers post-deploy
+name: post-deploy checks
 
 # Runs scripts/smoke-headers.mjs against each deployment Vercel reports as
-# successful. `next start` in CI covers the app; this covers what only the
+# successful, and scripts/smoke-discovery.mjs (canonical host matrix, legacy
+# redirects, JSON-LD) against production, where the real www/.net/app. hosts are. `next start` in CI covers the app; this covers what only the
 # platform does (next.config redirects, the edge, Vercel's own responses).
 #
 # Production is checked at https://americanpeptide.com. Previews sit behind
@@ -51,3 +52,8 @@ jobs:
           HEADERS_SMOKE_ORIGIN: ${{ steps.target.outputs.origin }}
           HEADERS_SMOKE_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: node scripts/smoke-headers.mjs
+      - name: Check canonical matrix and JSON-LD (production)
+        if: steps.target.outputs.origin == 'https://americanpeptide.com'
+        env:
+          DISCOVERY_ORIGIN: https://americanpeptide.com
+        run: node scripts/smoke-discovery.mjs
