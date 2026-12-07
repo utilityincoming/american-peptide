@@ -206,13 +206,13 @@ const FAQS = [
 export default function GHPeptidesPage() {
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline: 'Growth Hormone Secretagogues: GHRH Analogs and GHRPs Research Guide',
     description: 'Research reference for GH secretagogue peptides — mechanism, half-life engineering, synergy rationale, and compound profiles.',
     url: `${SITE}/gh-peptides`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     about: COMPOUNDS.map((c) => ({ '@type': 'MolecularEntity', name: c.name })),
-    audience: { '@type': 'MedicalAudience', audienceType: 'MedicalResearcher' },
+    audience: { '@type': 'Audience', audienceType: 'Researchers' },
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',

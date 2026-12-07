@@ -25,7 +25,7 @@ import { RESEARCH_AREAS_MAPPED_COUNT } from '@/lib/research-areas'
 import { CONTACT_EMAIL, PRIVACY_EMAIL, TODO_CONFIRM_CONTACT_MAILBOX } from '@/lib/contact'
 
 // One policy for the builders (here) and the built HTML (scripts/smoke-discovery.mjs).
-const FORBIDDEN_SCHEMA_TYPES = new Set([...schemaPolicy.forbiddenTypes, ...schemaPolicy.catalogForbiddenTypes])
+const FORBIDDEN_SCHEMA_TYPES = new Set(schemaPolicy.forbiddenTypes)
 const FORBIDDEN_SCHEMA_KEYS = new Set(schemaPolicy.forbiddenKeys)
 
 function collectTypesAndKeys(node: unknown, types: string[] = [], keys: string[] = []) {

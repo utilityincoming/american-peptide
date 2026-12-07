@@ -232,7 +232,7 @@ const FAQS = [
 export default function MusclePreservationPage() {
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    '@type': 'WebPage',
     headline:
       'Muscle Preservation on GLP-1s: The Activin/Myostatin Axis',
     description:
@@ -241,8 +241,8 @@ export default function MusclePreservationPage() {
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     about: PIPELINE.map((p) => ({ '@type': 'MolecularEntity', name: p.name })),
     audience: {
-      '@type': 'MedicalAudience',
-      audienceType: 'MedicalResearcher',
+      '@type': 'Audience',
+      audienceType: 'Researchers',
     },
     ...freshnessProps(UPDATED),
   }

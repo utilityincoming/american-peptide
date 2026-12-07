@@ -17,7 +17,7 @@
   "maskableIconUrl": "https://app.americanpeptide.com/maskable-512x512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "C:\\Users\\waite\\american-peptide\\twa\\android.keystore",
+    "path": "./android.keystore",
     "alias": "android"
   },
   "appVersionName": "1.0.3",
