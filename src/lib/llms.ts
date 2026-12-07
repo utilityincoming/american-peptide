@@ -11,6 +11,7 @@
 // of the tokens, with the canonical URL and CC BY 4.0 attribution embedded in
 // every document — so content that travels keeps pointing home.
 
+import { AI_USE_LINE } from './ai-posture'
 import {
   PEPTIDES,
   LISTED_PEPTIDES,
@@ -253,6 +254,7 @@ export function llmsIndexMarkdown(): string {
     `> AI-powered peptide research reference: a PubChem-enriched catalog of ${CATALOG_COUNT} research peptides, indication guides, head-to-head comparisons, clinical-trial intelligence, and an open CC BY 4.0 JSON API.`,
     '',
     `All catalog data is licensed ${API_LICENSE} with attribution to ${API_ATTRIBUTION}. Every peptide page has a markdown twin at /catalog/{slug}.md, and the whole catalog is available as one document at /llms-full.txt. This is a research platform, not a medical device — content describes published research, not clinical recommendations.`,
+    AI_USE_LINE,
     '',
   )
 
@@ -479,6 +481,8 @@ export function llmsFullMarkdown(): string {
     `> ${CATALOG_COUNT} research peptides with PubChem-enriched chemistry, mechanisms, research areas, and FAQs. License: ${API_LICENSE}, attribution: ${API_ATTRIBUTION}.`,
     '',
     `Curated index: ${API_SITE}/llms.txt · JSON API: ${API_SITE}/api/catalog · Docs: ${API_SITE}/developers`,
+    '',
+    AI_USE_LINE,
     '',
   ].join('\n')
 
