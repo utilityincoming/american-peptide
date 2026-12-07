@@ -1,0 +1,28 @@
+# Every change is reviewed by the repository owner. Narrower entries below take
+# precedence for the paths that move money, spend upstream quota, or change
+# what crawlers and browsers trust; they name the same owner today and exist so
+# a second maintainer can be added per area without restructuring this file.
+*                                   @utilityincoming
+
+# Agent boundary: quotas, budgets, untrusted text, providers, paid pass.
+/src/lib/agent-*.ts                 @utilityincoming
+/src/lib/providers/                 @utilityincoming
+/src/app/api/                       @utilityincoming
+
+# Outbound links and partner data.
+/src/app/go/                        @utilityincoming
+/src/lib/vendors.ts                 @utilityincoming
+
+# Transport, host routing, discovery.
+/next.config.ts                     @utilityincoming
+/src/middleware.ts                  @utilityincoming
+/src/app/robots.txt/                @utilityincoming
+/src/app/.well-known/               @utilityincoming
+/public/sw.js                       @utilityincoming
+/twa/                               @utilityincoming
+
+# CI, release and security policy.
+/.github/                           @utilityincoming
+/SECURITY.md                        @utilityincoming
+/package.json                       @utilityincoming
+/package-lock.json                  @utilityincoming

@@ -40,20 +40,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout americanpeptide.com
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # Full history so the pin-freshness check can resolve
           # BLEND_SCREEN_COM_COMMIT and diff the blend-screen source since it.
           fetch-depth: 0
 
       - name: Checkout americanpeptide.org (public)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: utilityincoming/american-peptide-org
           path: .org-ref
           fetch-depth: 1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
 
