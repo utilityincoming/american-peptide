@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { POST } from './route'
 import { getReferralStats } from '@/lib/referrals'
 
-// No ADMIN_SECRET/CRON_SECRET in the test env and NODE_ENV !== 'production', so
+// No ADMIN_SECRET in the test env and NODE_ENV !== 'production', so
 // the route is open here (dev mode) — mirrors GET /api/admin/referrals.
 
 function post(conversions: unknown) {

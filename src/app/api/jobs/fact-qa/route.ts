@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { runFactQa, reportToMarkdown, buildVerificationManifest } from '@/lib/fact-qa'
+import { requireCron } from '@/lib/admin-auth'
 
 // Overnight fact-QA job: verifies catalog chemistry/claims against PubChem +
 // ClinicalTrials.gov and returns a findings report. Read-only — never edits.
@@ -18,20 +19,10 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 300 // seconds; raise/lower to your Vercel plan limit
 
 export async function GET(request: NextRequest) {
-  // Auth: if CRON_SECRET is set, require it (Vercel Cron supplies it). If unset,
-  // allow in local dev only — never run unauthenticated in production.
-  const secret = process.env.CRON_SECRET
-  if (secret) {
-    const auth = request.headers.get('authorization')
-    if (auth !== `Bearer ${secret}`) {
-      return Response.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-  } else if (process.env.NODE_ENV === 'production') {
-    return Response.json(
-      { error: 'CRON_SECRET is not set; refusing to run unauthenticated in production.' },
-      { status: 503 },
-    )
-  }
+  // Auth: CRON_SECRET as a Bearer token (Vercel Cron supplies it), compared in
+  // constant time; open only in local dev when unset. See src/lib/admin-auth.ts.
+  const denied = requireCron(request)
+  if (denied) return denied
 
   const sp = request.nextUrl.searchParams
   const limit = Math.min(Math.max(Number(sp.get('limit')) || 25, 1), 200)

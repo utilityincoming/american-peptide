@@ -2,6 +2,11 @@ import type { Metadata } from 'next'
 
 const SITE = 'https://americanpeptide.com'
 
+// Rendered per request so the middleware's nonce CSP (src/lib/csp.ts) can
+// cover this page and /research/pass: they render model output and start
+// payment, so script-src here carries no 'unsafe-inline'.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Peptide Agent — AI Peptide Research',
   description:

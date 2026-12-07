@@ -1,42 +1,10 @@
 import type { NextConfig } from 'next'
 import path from 'node:path'
+import { STATIC_CSP, STATIC_CSP_SOURCE } from './src/lib/csp'
 
-// Content Security Policy.
-// - Next.js hydration + JSON-LD blocks are inline scripts, so 'unsafe-inline' is
-//   required for script-src without a nonce (a nonce would force dynamic rendering
-//   and defeat static prerendering). 'unsafe-eval' is deliberately NOT allowed.
-// - Fonts are self-hosted via next/font, so no external font origins.
-// - Vercel Analytics + Speed Insights load from va.vercel-scripts.com and post to
-//   vitals.vercel-insights.com.
-// - The AI agent + grounding tools (Venice/Anthropic, PubChem/UniProt/etc.) all run
-//   server-side in /api/*; the client only calls same-origin routes (connect-src 'self').
-// - Google Analytics (@next/third-parties) loads gtag.js from www.googletagmanager.com
-//   and beacons to *.google-analytics.com / *.analytics.google.com.
-// - Ahrefs Web Analytics loads analytics.js from analytics.ahrefs.com and
-//   beacons back to the same origin.
-// - Cloudflare Web Analytics loads beacon.min.js from static.cloudflareinsights.com
-//   and reports to cloudflareinsights.com.
-// - PubChem structure thumbnails are loaded through the same-origin image optimizer.
-const csp = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "frame-src 'none'",
-  "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com https://analytics.ahrefs.com https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com",
-  "font-src 'self' data:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cloudflareinsights.com",
-  "media-src 'self'",
-  "manifest-src 'self'",
-  "worker-src 'self'",
-  "upgrade-insecure-requests",
-].join('; ')
-
+// Content Security Policy lives in src/lib/csp.ts: STATIC_CSP here on every
+// path but the nonce pages, whose per-request policy the middleware sets.
 const securityHeaders = [
-  { key: 'Content-Security-Policy', value: csp },
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
@@ -118,6 +86,10 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: STATIC_CSP_SOURCE,
+        headers: [{ key: 'Content-Security-Policy', value: STATIC_CSP }],
       },
       {
         // Agent discovery: advertise the markdown/LLM index and the RFC 9727

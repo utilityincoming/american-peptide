@@ -87,7 +87,10 @@ const failures = []
 let checked = 0
 try {
   for (const colorScheme of ['light', 'dark']) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme })
+    // bypassCSP: axe-core is injected as an inline script, which the nonce CSP
+    // on src/lib/csp.ts NONCE_PATHS rightly refuses. The page's own scripts are
+    // checked against the real policy by smoke-csp.mjs.
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme, bypassCSP: true })
     const queue = [...pages]
     const worker = async () => {
       const page = await context.newPage()
