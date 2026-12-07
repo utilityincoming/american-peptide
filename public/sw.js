@@ -20,8 +20,11 @@
 
 // Bump on any change to a stable-filename precached/static asset (the app
 // icons, favicons, offline page) so returning visitors evict the old cache and
-// re-fetch. v9: keep metered API responses out of offline caches.
-const CACHE_VERSION = 'v9'
+// re-fetch. v9: keep metered API responses out of offline caches. v10: maskable
+// icons join the cache-first set; evict any pre-#221 icon bytes still cached.
+// src/lib/pwa-assets.test.ts fails when these assets change without a bump
+// (lock: src/lib/__vectors__/sw-asset-lock.json).
+const CACHE_VERSION = 'v10'
 const CACHE_NAME = `amp-offline-${CACHE_VERSION}`
 const REFERENCE_CACHE = 'amp-reference-v1'
 
@@ -158,7 +161,8 @@ function isStaticAsset(url) {
     p === '/manifest.json' ||
     p.startsWith('/favicon') ||
     p.startsWith('/apple-touch-icon') ||
-    p.startsWith('/android-chrome')
+    p.startsWith('/android-chrome') ||
+    p.startsWith('/maskable')
   )
 }
 
