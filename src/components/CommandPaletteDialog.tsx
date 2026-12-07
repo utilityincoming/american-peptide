@@ -23,7 +23,7 @@ import {
 } from 'lucide-react'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 
-import { commandFilters, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
+import { commandFilters, createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
 import MotifSnippet, { describeMotif } from './MotifSnippet'
 
 type ItemKind = 'peptide' | 'category' | 'page'
@@ -211,6 +211,8 @@ const PAGES: CommandItem[] = [
   },
 ]
 
+const SEQUENCE_INDEX = createSequenceIndex(PEPTIDES)
+
 const PEPTIDE_ITEMS: CommandItem[] = PEPTIDES.map((p) => ({
   id: `peptide-${p.slug}`,
   kind: 'peptide',
@@ -249,7 +251,7 @@ function buildGroups(query: string): Group[] {
   const filter = (items: CommandItem[]) =>
     q ? items.filter((i) => i.keywords.includes(q)) : items
 
-  const matches = searchSequences(text, facets.get('exact') === 'yes' ? 0 : 1)
+  const matches = searchSequences(SEQUENCE_INDEX, text, facets.get('exact') === 'yes' ? 0 : 1)
   const peptides = PEPTIDE_ITEMS.flatMap((item, index) => {
     if (!matchesFacets(PEPTIDES[index], facets)) return []
     const hit = matches.get(item.id.slice('peptide-'.length))

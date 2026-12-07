@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { CATEGORIES } from '@/lib/peptides'
+import { CATEGORIES } from '@/lib/peptide-taxonomy'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { toCompareRow } from '@/lib/research-workspace/catalog'
 import { loadCatalog, type CatalogRecord } from '@/lib/research-workspace/catalog-client'

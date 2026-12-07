@@ -1,10 +1,10 @@
-import type { Peptide } from '@/lib/peptides'
+import type { CatalogCard } from '@/lib/catalog-card'
 import { catalogStructure, massPosition, massScaleLabel, structureGlyph } from '@/lib/peptide-visuals'
 import StructureMotifIcon from './StructureMotifIcon'
 
 export const MASS_SCALE_LEGEND = 'Equally spaced ticks represent tenfold increases in molecular weight.'
 
-export default function CatalogTelemetryBar({ peptide }: { peptide: Peptide }) {
+export default function CatalogTelemetryBar({ peptide }: { peptide: CatalogCard }) {
   const { classification, motif, count } = catalogStructure(peptide)
   const glyph = structureGlyph(peptide)
   const tags = [motif === 'antibody' && classification !== 'conjugate' ? 'Antibody' : classification?.replace('-', ' '),

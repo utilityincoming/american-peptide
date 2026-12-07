@@ -1,7 +1,7 @@
 import { massPosition, sequenceProfile } from '@/lib/peptide-visuals'
-import type { Peptide } from '@/lib/peptides'
+import type { CatalogCard } from '@/lib/catalog-card'
 
-export default function ComparisonProfiles({ peptides }: { peptides: Peptide[] }) {
+export default function ComparisonProfiles({ peptides }: { peptides: CatalogCard[] }) {
   const profiles = peptides.map(peptide => sequenceProfile(peptide.sequence))
   const longest = Math.max(1, ...profiles.map(profile => profile.length))
   return <div className="grid grid-cols-2 gap-2 text-ink tabular-nums md:flex">

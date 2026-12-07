@@ -6,16 +6,18 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Blend, Plus, Trash2, AlertTriangle } from 'lucide-react'
 import { RECON_PRESET_GROUPS } from '@/lib/reconstitution-presets'
-import { blend, OVER_FRACTION_HIGHLIGHT } from '@/lib/blend-math'
-import { blendHref, readBlendState, type BlendState, type BlendRow as Row } from '@/lib/blend-math'
+import { blend, OVER_FRACTION_HIGHLIGHT } from '@/lib/blend'
+import { blendHref, readBlendStateWith, type BlendState, type BlendRow as Row } from '@/lib/blend-state'
 import BlendDrawVisualizer from '@/components/BlendDrawVisualizer'
 import CitationExportBar from '@/components/CitationExportBar'
 import {
   DEFAULT_BUFFER_PH,
-  screenBlend,
+  screenBlendWith,
+  type BlendPeptide,
+  type BlendScreen,
   type ScreenFlag,
   type ScreenLevel,
-} from '@/lib/blend-screen'
+} from '@/lib/blend-screen-core'
 
 const MAX_PEPTIDES = 10
 const MIN_PEPTIDES = 2
@@ -26,7 +28,13 @@ const LEVEL_TEXT: Record<ScreenLevel, string> = {
   info: 'text-ink/60',
 }
 
-export default function BlendCalculator({ initial }: { initial: BlendState | null }) {
+export default function BlendCalculator({
+  initial,
+  catalog,
+}: {
+  initial: BlendState | null
+  catalog: BlendPeptide[]
+}) {
   const [waterMl, setWaterMl] = useState(initial?.water ?? '3')
   const [bufferPh, setBufferPh] = useState(initial?.ph ?? String(DEFAULT_BUFFER_PH))
   const [rows, setRows] = useState<Row[]>(initial?.rows ?? [
@@ -35,7 +43,10 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
   ])
 
   const snapshotPath = blendHref({ water: waterMl, ph: bufferPh, rows })
-  const shareable = readBlendState(snapshotPath.slice(snapshotPath.indexOf('?') + 1)) !== null
+  const shareable =
+    readBlendStateWith(snapshotPath.slice(snapshotPath.indexOf('?') + 1), (slug) =>
+      catalog.some((p) => p.slug === slug),
+    ) !== null
 
   const setRow = (i: number, patch: Partial<Row>) =>
     setRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, ...patch } : r)))
@@ -91,11 +102,12 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
 
   const screen = useMemo(() => {
     const pH = parseFloat(bufferPh)
-    return screenBlend(
+    return screenBlendWith(
       rows.map((r) => ({ slug: r.slug || undefined, name: r.name })),
       Number.isFinite(pH) ? pH : DEFAULT_BUFFER_PH,
+      catalog,
     )
-  }, [rows, bufferPh])
+  }, [rows, bufferPh, catalog])
 
   const pickPreset = (i: number, slug: string) => {
     const preset = RECON_PRESET_GROUPS.flatMap((g) => g.items).find(
@@ -431,7 +443,7 @@ function fmtSigned(n: number | null, digits: number): string {
 function CompatibilityScreen({
   screen,
 }: {
-  screen: ReturnType<typeof screenBlend>
+  screen: BlendScreen
 }) {
   const linked = screen.peptides.filter((p) => p.slug)
   return (

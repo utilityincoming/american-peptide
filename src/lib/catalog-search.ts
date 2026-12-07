@@ -1,4 +1,4 @@
-import { PEPTIDES, type Peptide } from './peptides'
+import type { Peptide } from './peptides'
 import { inspectSequence } from './sequence-visualizer'
 
 export interface MotifHit { start: number; end: number; mismatch: number | null; query: string; text: string }
@@ -22,22 +22,31 @@ export function motifHits(chain: string, query: string, tolerance: 0 | 1): Motif
   return hits.sort((a,b) => Number(a.mismatch !== null) - Number(b.mismatch !== null))
 }
 
-const chains = PEPTIDES.flatMap(p => {
-  const seq = inspectSequence(p.sequence, false)
-  return seq ? [{ slug: p.slug, chain: seq.residues.map(r => r.code ?? '?').join('') }] : []
-})
+export type SequenceIndex = { slug: string; chain: string }[]
 
-export function searchSequences(query: string, tolerance: 0 | 1 = 1) {
+/**
+ * Residue chains for motif search. Built from whatever records the caller
+ * holds (full PEPTIDES in the command palette, slim cards on /catalog), so this
+ * module never imports the catalog data itself.
+ */
+export function createSequenceIndex(records: readonly Pick<Peptide, 'slug' | 'sequence'>[]): SequenceIndex {
+  return records.flatMap(p => {
+    const seq = inspectSequence(p.sequence, false)
+    return seq ? [{ slug: p.slug, chain: seq.residues.map(r => r.code ?? '?').join('') }] : []
+  })
+}
+
+export function searchSequences(index: SequenceIndex, query: string, tolerance: 0 | 1 = 1) {
   const matches = new Map<string, MotifHit>()
   if (!/^[ACDEFGHIKLMNPQRSTVWY]{3,512}$/i.test(query.trim())) return matches
-  for (const { slug, chain } of chains) {
+  for (const { slug, chain } of index) {
     const hit = motifHits(chain, query, tolerance)[0]
     if (hit) matches.set(slug, hit)
   }
   return matches
 }
 
-export function matchesFacets(p: Peptide, params: URLSearchParams) {
+export function matchesFacets(p: Pick<Peptide, 'molecularWeight' | 'fdaApproved' | 'sequence' | 'synthesisDifficulty'>, params: URLSearchParams) {
   for (const key of ['minDa', 'maxDa']) {
     const raw = params.get(key)
     if (!raw || !Number.isFinite(Number(raw)) || Number(raw) < 0) continue

@@ -1,0 +1,65 @@
+import { RECON_PRESETS, RECON_PRESETS_CURATED_AT, type ReconPreset } from '@/lib/reconstitution-presets'
+import { SCHEMA_VERSION, SCOPE_NOTES, type Claim, type Provenance } from './types'
+
+// Reconstitution-preset claims. Kept apart from ./from-catalog so client tools
+// (the beta calculator) can badge a preset without pulling in the catalog.
+
+/** Provenance shared by every preset-derived figure: dated to the presets'
+ *  last curation pass so the badge shows when the convention was last reviewed. */
+export function provenanceFromReconPresets(): Provenance {
+  return {
+    source_type: 'aggregate',
+    source_name: 'AmericanPeptide reconstitution presets',
+    source_url: '/tools/reconstitution-calculator',
+    retrieved_at: RECON_PRESETS_CURATED_AT,
+    method: 'curated from common supply formats and cited research amounts',
+    schema_version: SCHEMA_VERSION,
+  }
+}
+
+/** The preset for a catalog slug, if the compound is dosed by mass. */
+export function reconPresetFor(slug: string): ReconPreset | undefined {
+  return RECON_PRESETS.find((p) => p.slug === slug)
+}
+
+/**
+ * Claims derived from a reconstitution preset. The amount is a
+ * `dose_convention`; vial strength and volume describe how the compound is
+ * supplied, so they are `commercial` quantities (and therefore revalidate on
+ * the 30-day commercial window, §4).
+ */
+export function reconPresetClaims(preset: ReconPreset): Claim<number>[] {
+  const provenance = provenanceFromReconPresets()
+  return [
+    {
+      field: 'reference_amount',
+      value: preset.doseMcg,
+      unit: 'mcg',
+      tier: 'community',
+      freshness: 'current',
+      estimate_kind: 'dose_convention',
+      scope_note: SCOPE_NOTES.dose_convention,
+      provenance,
+    },
+    {
+      field: 'common_vial_strength',
+      value: preset.vialMg,
+      unit: 'mg',
+      tier: 'community',
+      freshness: 'current',
+      estimate_kind: 'commercial',
+      scope_note: SCOPE_NOTES.community,
+      provenance,
+    },
+    {
+      field: 'typical_reconstitution_volume',
+      value: preset.waterMl,
+      unit: 'mL',
+      tier: 'community',
+      freshness: 'current',
+      estimate_kind: 'commercial',
+      scope_note: SCOPE_NOTES.community,
+      provenance,
+    },
+  ]
+}

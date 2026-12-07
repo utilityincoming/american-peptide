@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
-import { CATEGORIES } from '@/lib/peptides'
+import { CATEGORIES } from '@/lib/peptide-taxonomy'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { ATTRIBUTION, rowsToCsv } from '@/lib/research-workspace/sequence'
 import MethodsPanel from '@/components/research-workspace/MethodsPanel'

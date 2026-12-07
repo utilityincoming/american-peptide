@@ -18,7 +18,7 @@ import {
   type PkCurvePoint,
   type PkRecord,
 } from '@/lib/pharmacokinetics'
-import { screenBlend, DEFAULT_BUFFER_PH } from '@/lib/blend-screen'
+import { screenBlendWith, DEFAULT_BUFFER_PH, type BlendPeptide } from '@/lib/blend-screen-core'
 import { costPerDose } from '@/lib/tracker'
 
 // RESEARCH REFERENCE ONLY. These are single-compartment first-order estimates
@@ -86,7 +86,14 @@ function Stat({ value, label }: { value: string; label: string }) {
   )
 }
 
-export default function PkCalculators({ initialSlug }: { initialSlug?: string }) {
+export default function PkCalculators({
+  initialSlug,
+  blendCatalog,
+}: {
+  initialSlug?: string
+  /** Slim catalog for the co-formulation screen, from the server page. */
+  blendCatalog: BlendPeptide[]
+}) {
   const [lab, setLab] = useState<Lab>('steady')
 
   return (
@@ -121,7 +128,7 @@ export default function PkCalculators({ initialSlug }: { initialSlug?: string })
 
       {lab === 'steady' && <SteadyStateLab initialSlug={initialSlug} />}
       {lab === 'clearance' && <ClearanceLab initialSlug={initialSlug} />}
-      {lab === 'interaction' && <InteractionLab initialSlug={initialSlug} />}
+      {lab === 'interaction' && <InteractionLab initialSlug={initialSlug} blendCatalog={blendCatalog} />}
       {lab === 'cost' && <CostLab />}
     </div>
   )
@@ -550,7 +557,7 @@ function ClearanceLab({ initialSlug }: { initialSlug?: string }) {
 
 // --- Interaction check ------------------------------------------------------
 
-function InteractionLab({ initialSlug }: { initialSlug?: string }) {
+function InteractionLab({ initialSlug, blendCatalog }: { initialSlug?: string; blendCatalog: BlendPeptide[] }) {
   const [selected, setSelected] = useState<string[]>(() =>
     initialSlug && PK_LIST.some((r) => r.slug === initialSlug) ? [initialSlug] : [],
   )
@@ -560,12 +567,13 @@ function InteractionLab({ initialSlug }: { initialSlug?: string }) {
   const blendReport = useMemo(
     () =>
       selected.length >= 2
-        ? screenBlend(
+        ? screenBlendWith(
             selected.map((s) => ({ slug: s })),
             DEFAULT_BUFFER_PH,
+            blendCatalog,
           )
         : null,
-    [selected],
+    [selected, blendCatalog],
   )
 
   function add() {
