@@ -1,17 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import { PEPTIDES } from '@/lib/peptides'
-import { HUMAN_CLINICAL_SIGNAL_RE, resolvePrimaryResearchTier } from './from-catalog'
+import {
+  clinicalSignals,
+  hasClinicalSignal,
+  hasHumanPkSource,
+  resolvePrimaryResearchTier,
+} from './from-catalog'
+import { TIER_FIXTURES } from './tier-fixtures'
 
-// Regression guard for resolvePrimaryResearchTier (Validation Tier Schema §7).
-//
-// The resolver promotes a monograph to `clinical` on keyword matches and does
-// not understand negation: "was not a randomized controlled trial" counts as a
-// clinical signal. This test fails when a non-FDA-approved monograph is
-// `clinical` only through negated matches, so copy like that cannot silently
-// render a compound above the tier its citations support.
-
-const NEGATION_BEFORE =
-  /\b(no|not|never|without|lack(s|ing)?|absence\s+of|none|nor|neither)\b[^.;]{0,60}$/i
+// resolvePrimaryResearchTier (Validation Tier Schema §7, #304). A clinical
+// keyword promotes a monograph only when its own clause does not negate it.
 
 function monographText(p: (typeof PEPTIDES)[number]): string {
   return [
@@ -23,20 +21,33 @@ function monographText(p: (typeof PEPTIDES)[number]): string {
   ].join(' ')
 }
 
-function clinicalSignals(text: string): { match: string; negated: boolean }[] {
-  const re = new RegExp(HUMAN_CLINICAL_SIGNAL_RE.source, 'gi')
-  return [...text.matchAll(re)].map((m) => ({
-    match: m[0],
-    negated: NEGATION_BEFORE.test(text.slice(Math.max(0, (m.index ?? 0) - 70), m.index)),
-  }))
-}
-
-describe('primary research tier resolver', () => {
-  it('detects a negated clinical phrase (self-check of the guard)', () => {
-    const [s] = clinicalSignals('The report was not a randomized controlled trial.')
-    expect(s).toEqual({ match: 'randomized controlled trial', negated: true })
+describe('negation-aware clinical signal', () => {
+  it('has at least 40 fixtures, both outcomes covered', () => {
+    expect(TIER_FIXTURES.length).toBeGreaterThanOrEqual(40)
+    expect(TIER_FIXTURES.some(([, c]) => c)).toBe(true)
+    expect(TIER_FIXTURES.some(([, c]) => !c)).toBe(true)
   })
 
+  it.each(TIER_FIXTURES)('%s → clinical: %s', (phrase, clinical) => {
+    expect(hasClinicalSignal(phrase)).toBe(clinical)
+  })
+
+  it('reports each signal with its own negation', () => {
+    const s = clinicalSignals('No Phase 3 data yet. A Phase 2 trial read out.')
+    expect(s.map((x) => [x.match, x.negated])).toEqual([
+      ['Phase 3', true],
+      ['Phase 2', false],
+    ])
+  })
+
+  it('reads PK source notes the same way', () => {
+    expect(hasHumanPkSource('Human Phase-I PK, healthy volunteers')).toBe(true)
+    expect(hasHumanPkSource('Rat PK; no human data')).toBe(false)
+    expect(hasHumanPkSource('FDA label')).toBe(true)
+  })
+})
+
+describe('primary research tier resolver', () => {
   it('never promotes a monograph to clinical through negated phrases alone', () => {
     const offenders = PEPTIDES.filter((p) => !p.fdaApproved)
       .filter((p) => resolvePrimaryResearchTier(p).tier === 'clinical')
@@ -46,6 +57,12 @@ describe('primary research tier resolver', () => {
       })
       .map((p) => p.slug)
     expect(offenders).toEqual([])
+  })
+
+  it('keeps compounds with negated and real signals clinical (#304)', () => {
+    for (const slug of ['mazdutide', 'amycretin', 'petrelintide', 'eloralintide']) {
+      expect(resolvePrimaryResearchTier({ slug }).tier, slug).toBe('clinical')
+    }
   })
 
   it('keeps epitalon preclinical', () => {
