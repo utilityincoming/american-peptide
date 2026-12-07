@@ -357,7 +357,7 @@ export default function MusclePreservationPage() {
                 </p>
                 <div className="flex h-8 w-full overflow-hidden rounded-lg">
                   <div
-                    className="flex items-center justify-center text-[11px] font-medium text-[#0E1512]"
+                    className="flex items-center justify-center text-[11px] font-medium text-on-hue"
                     style={{ width: '68%', backgroundColor: 'var(--hue-green)' }}
                   >
                     ~60–75% fat
@@ -479,7 +479,7 @@ export default function MusclePreservationPage() {
                   >
                     <div className="mb-2 flex items-center gap-2">
                       <span
-                        className="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-[#0E1512]"
+                        className="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-on-hue"
                         style={{ backgroundColor: c.color }}
                       >
                         {c.n}
@@ -587,7 +587,7 @@ export default function MusclePreservationPage() {
                   and the early data point the same direction. But no agent is
                   approved to preserve muscle during weight loss. The one axis
                   drug that has reached the market,{' '}
-                  <Link href="/catalog/garetosmab" className="text-accent hover:underline">garetosmab (Pasatru)</Link>,
+                  <Link href="/catalog/garetosmab" className="text-accent underline underline-offset-2">garetosmab (Pasatru)</Link>,
                   is approved for a rare bone disease, not obesity. Bimagrumab’s
                   most-watched combination was shelved for portfolio reasons.
                   The story is genuinely promising and genuinely unfinished.
@@ -597,9 +597,9 @@ export default function MusclePreservationPage() {
                   marketed well ahead of the evidence, the antibodies here are
                   not sold as research peptides, and the pathway is banned in
                   sport. The biology worth knowing is real — start with{' '}
-                  <Link href="/catalog/myostatin" className="text-accent hover:underline">myostatin</Link>{' '}
+                  <Link href="/catalog/myostatin" className="text-accent underline underline-offset-2">myostatin</Link>{' '}
                   and its natural antagonist{' '}
-                  <Link href="/catalog/follistatin" className="text-accent hover:underline">follistatin</Link>{' '}
+                  <Link href="/catalog/follistatin" className="text-accent underline underline-offset-2">follistatin</Link>{' '}
                   — but the drugs are investigational, not a shortcut you can order.
                 </p>
               </div>

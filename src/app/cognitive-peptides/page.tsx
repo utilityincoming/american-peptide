@@ -285,7 +285,7 @@ export default function CognitivePeptidesPage() {
             </div>
 
             {/* Where to source — trust-ranked directory (hidden on the app build) */}
-            <SourcingCard slugs={['selank', 'semax', 'dsip']} accent="#818CF8" />
+            <SourcingCard slugs={['selank', 'semax', 'dsip']} accent="var(--accent-indigo)" />
           </aside>
         </div>
       </div>

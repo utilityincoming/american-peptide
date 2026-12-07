@@ -68,17 +68,17 @@ html.light {
   --accent-terra: #A85A2C; /* darker terracotta for legible text on light */
   --accent-ocean: #2E6A8E; /* darker ocean for legible text on light */
   --accent-indigo: #4F46E5;
-  --accent-blue: #2563EB;
+  --accent-blue: #1D4ED8;
   --accent-purple: #7C3AED;
   --accent-amber: #85550F; /* darker amber for legible text on light, chips included */
   --accent-red: #B14A3F;   /* darker clay-red for legible text on light */
   --hue-green: #166534;
   --hue-mint: #0F766E;
-  --hue-orange: #C2410C;
+  --hue-orange: #9A3412;
   --hue-pink: #BE185D;
   --hue-sky: #0369A1;
   --hue-slate: #475569;
-  --hue-amber: #A16207;
+  --hue-amber: #854D0E;
   --code-bg: var(--surface-subtle);
   --on-hue: #FFFFFF;
   /* Status colors written with Tailwind's palette (text-amber-400, text-red-300

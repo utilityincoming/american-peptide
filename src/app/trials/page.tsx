@@ -222,7 +222,7 @@ function TrialCard({ trial }: { trial: Trial }) {
         ))}
       </div>
 
-      <h3 className="mb-3 text-sm leading-snug text-ink/85">{trial.title}</h3>
+      <h2 className="mb-3 text-sm leading-snug text-ink/85">{trial.title}</h2>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink-subtle">
         {trial.sponsor && (

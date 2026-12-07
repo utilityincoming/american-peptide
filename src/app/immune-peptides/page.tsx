@@ -259,7 +259,7 @@ export default function ImmunePeptidesPage() {
                 <Shield className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-blue/70">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-blue">
                   Axis 1
                 </p>
                 <h3 className="font-semibold">Adaptive Immunity</h3>
@@ -284,7 +284,7 @@ export default function ImmunePeptidesPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-lg border border-[#60A5FA]/15 bg-[#60A5FA]/[0.05] px-3 py-2 text-xs text-accent-blue/80">
+            <div className="mt-4 rounded-lg border border-[#60A5FA]/15 bg-[#60A5FA]/[0.05] px-3 py-2 text-xs text-accent-blue">
               Primary compound: <strong className="text-accent-blue">Thymosin α1</strong>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function ImmunePeptidesPage() {
                 <Zap className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-purple/70">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-purple">
                   Axis 2
                 </p>
                 <h3 className="font-semibold">Innate Immunity</h3>
@@ -320,7 +320,7 @@ export default function ImmunePeptidesPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-lg border border-[#A78BFA]/15 bg-[#A78BFA]/[0.05] px-3 py-2 text-xs text-accent-purple/80">
+            <div className="mt-4 rounded-lg border border-[#A78BFA]/15 bg-[#A78BFA]/[0.05] px-3 py-2 text-xs text-accent-purple">
               Primary compound: <strong className="text-accent-purple">LL-37 (cathelicidin)</strong>
             </div>
           </div>
@@ -414,7 +414,7 @@ export default function ImmunePeptidesPage() {
         <p className="mb-5 text-sm text-ink-subtle">
           Trust-ranked vendors for immune-cluster compounds — ordered by purity documentation, not commission.
         </p>
-        <SourcingCard slugs={['thymosin-alpha-1', 'll-37', 'kpv']} accent="#60A5FA" />
+        <SourcingCard slugs={['thymosin-alpha-1', 'll-37', 'kpv']} accent="var(--accent-blue)" />
       </section>
 
       {/* ── Thymosin β4 bridge callout ── */}
@@ -492,7 +492,7 @@ export default function ImmunePeptidesPage() {
         <h2 className="mb-2 text-2xl font-bold tracking-tight">Evidence Summary</h2>
         <p className="mb-6 text-sm text-ink-subtle">
           Evidence levels across the immune cluster — matched to the{' '}
-          <Link href="/learn/evidence-hierarchy" className="text-accent-blue underline-offset-2 hover:underline">
+          <Link href="/learn/evidence-hierarchy" className="text-accent-blue underline underline-offset-2">
             6-level evidence hierarchy
           </Link>
           .

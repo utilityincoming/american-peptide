@@ -612,7 +612,7 @@ export default function MelanocortinPage() {
                 {/* Content */}
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h4 className="text-base font-semibold text-ink">{item.name}</h4>
+                    <h3 className="text-base font-semibold text-ink">{item.name}</h3>
                     <span className="text-sm text-ink-subtle">{item.sponsor}</span>
                   </div>
                   <p className="mb-3 text-sm text-ink-subtle">{item.indication}</p>
@@ -634,7 +634,7 @@ export default function MelanocortinPage() {
             title="Where to Source"
             subtitle="Trust-ranked vendors for PT-141, melanotan-1, and related melanocortin research peptides — ranked by purity documentation, not commission"
           />
-          <SourcingCard slugs={['pt-141', 'melanotan-1']} accent="#7EE0B5" />
+          <SourcingCard slugs={['pt-141', 'melanotan-1']} accent="var(--hue-green)" />
         </section>
 
         {/* ── Research Tools ── */}

@@ -384,7 +384,7 @@ export default async function VendorReviewPage({
             <p className="text-sm leading-relaxed text-ink-subtle">
               A broad research-peptide catalog — {v.name} stocks the mainstream
               research-peptide market rather than a short list.{' '}
-              <Link href="/catalog" className="text-accent hover:underline">
+              <Link href="/catalog" className="text-accent underline underline-offset-2">
                 Browse the catalog
               </Link>{' '}
               to look up any compound, or see it ranked against other suppliers on{' '}

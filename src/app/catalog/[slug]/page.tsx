@@ -1273,7 +1273,7 @@ function RelatedCard({ peptide }: { peptide: Peptide }) {
       href={`/catalog/${peptide.slug}`}
       className="group flex flex-col rounded-xl border border-hairline bg-fill p-4 transition-colors hover:border-accent/25 hover:bg-fill-strong"
     >
-      <h4 className="mb-1.5 text-sm font-semibold">{peptide.name}</h4>
+      <h3 className="mb-1.5 text-sm font-semibold">{peptide.name}</h3>
       <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-subtle">
         {peptide.shortDescription}
       </p>

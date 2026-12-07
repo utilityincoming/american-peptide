@@ -113,7 +113,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
             }}
           >
             <span className="text-[9px]" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Sequence' ? '·' : residueClasses[residue.category].mark}</span>
-            <span className="break-all">{residue.label}</span>
+            <span className="break-all">{residue.label}</span>{' '}
             <span className="text-[9px] text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
           </button>
         ))}
