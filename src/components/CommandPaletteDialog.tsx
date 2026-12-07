@@ -21,9 +21,11 @@ import {
   ArrowUp,
   X,
 } from 'lucide-react'
-import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
+import { CATEGORIES } from '@/lib/peptide-taxonomy'
+import type { CatalogCard } from '@/lib/catalog-card'
+import { loadSearchIndex } from '@/lib/search-index-client'
 
-import { commandFilters, createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
+import { commandFilters, createSequenceIndex, matchesFacets, searchSequences, type MotifHit, type SequenceIndex } from '@/lib/catalog-search'
 import MotifSnippet, { describeMotif } from './MotifSnippet'
 
 type ItemKind = 'peptide' | 'category' | 'page'
@@ -211,9 +213,18 @@ const PAGES: CommandItem[] = [
   },
 ]
 
-const SEQUENCE_INDEX = createSequenceIndex(PEPTIDES)
+// Built from the fetched search index (see loadSearchIndex).
+interface PeptideSearch {
+  cards: CatalogCard[]
+  items: CommandItem[]
+  sequences: SequenceIndex
+}
 
-const PEPTIDE_ITEMS: CommandItem[] = PEPTIDES.map((p) => ({
+function peptideSearch(cards: CatalogCard[]): PeptideSearch {
+  return { cards, items: cards.map(peptideItem), sequences: createSequenceIndex(cards) }
+}
+
+const peptideItem = (p: CatalogCard): CommandItem => ({
   id: `peptide-${p.slug}`,
   kind: 'peptide',
   label: p.name,
@@ -228,7 +239,7 @@ const PEPTIDE_ITEMS: CommandItem[] = PEPTIDES.map((p) => ({
   ]
     .join(' ')
     .toLowerCase(),
-}))
+})
 
 const CATEGORY_ITEMS: CommandItem[] = CATEGORIES.map((c) => ({
   id: `cat-${c.id}`,
@@ -245,15 +256,15 @@ interface Group {
   items: CommandItem[]
 }
 
-function buildGroups(query: string): Group[] {
+function buildGroups(query: string, search: PeptideSearch | null): Group[] {
   const { text, facets } = commandFilters(query)
   const q = text.toLowerCase()
   const filter = (items: CommandItem[]) =>
     q ? items.filter((i) => i.keywords.includes(q)) : items
 
-  const matches = searchSequences(SEQUENCE_INDEX, text, facets.get('exact') === 'yes' ? 0 : 1)
-  const peptides = PEPTIDE_ITEMS.flatMap((item, index) => {
-    if (!matchesFacets(PEPTIDES[index], facets)) return []
+  const matches = search ? searchSequences(search.sequences, text, facets.get('exact') === 'yes' ? 0 : 1) : new Map<string, MotifHit>()
+  const peptides = (search?.items ?? []).flatMap((item, index) => {
+    if (!search || !matchesFacets(search.cards[index], facets)) return []
     const hit = matches.get(item.id.slice('peptide-'.length))
     return hit || item.keywords.includes(q) ? [{ ...item, hit }] : []
   })
@@ -285,7 +296,18 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
   const inputRef = useRef<HTMLInputElement | null>(null)
   const listRef = useRef<HTMLDivElement | null>(null)
 
-  const groups = useMemo(() => buildGroups(query), [query])
+  // undefined while loading, null if the index could not be fetched.
+  const [search, setSearch] = useState<PeptideSearch | null | undefined>(undefined)
+  useEffect(() => {
+    let live = true
+    void loadSearchIndex().then((cards) => {
+      if (live) setSearch(cards ? peptideSearch(cards) : null)
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+  const groups = useMemo(() => buildGroups(query, search ?? null), [query, search])
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups])
 
   // A new query restarts the selection at the top (adjusted during render).
@@ -422,6 +444,16 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           </button>
         </div>
 
+        {search === undefined && (
+          <p role="status" className="px-3 py-2 text-xs text-ink-subtle">
+            Loading peptides…
+          </p>
+        )}
+        {search === null && (
+          <p role="status" className="px-3 py-2 text-xs text-ink-subtle">
+            Peptide search is unavailable right now. Pages and categories still work.
+          </p>
+        )}
         <div
           ref={listRef}
           id="cmd-results"
@@ -429,7 +461,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           aria-label="Search results"
           className="max-h-[60vh] overflow-y-auto px-2 py-2"
         >
-          {flat.length === 0 ? (
+          {flat.length === 0 && search === undefined ? null : flat.length === 0 ? (
             <div className="px-3 py-10 text-center text-sm text-ink-subtle">
               No results for{' '}
               <span className="text-ink/70">&ldquo;{query}&rdquo;</span>.
