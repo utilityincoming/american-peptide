@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bearerMatches, requireAdmin } from './admin-auth'
+import { bearerMatches, requireAdmin, requireCron } from './admin-auth'
 
 afterEach(() => vi.unstubAllEnvs())
 
@@ -12,10 +12,19 @@ describe('admin auth contract', () => {
     expect(call({ authorization: `Bearer ${'a'.repeat(40)}` })).toBeNull()
   })
 
-  it('falls back to CRON_SECRET when ADMIN_SECRET is unset', () => {
+  it('never accepts CRON_SECRET for admin routes', () => {
+    vi.stubEnv('ADMIN_SECRET', 'a'.repeat(40))
+    vi.stubEnv('CRON_SECRET', 'cron-secret-value')
+    expect(call({ authorization: 'Bearer cron-secret-value' })?.status).toBe(401)
+  })
+
+  it('does not fall back to CRON_SECRET when ADMIN_SECRET is unset', async () => {
     vi.stubEnv('ADMIN_SECRET', '')
     vi.stubEnv('CRON_SECRET', 'cron-secret-value')
-    expect(call({ authorization: 'Bearer cron-secret-value' })).toBeNull()
+    vi.stubEnv('NODE_ENV', 'production')
+    const res = call({ authorization: 'Bearer cron-secret-value' })
+    expect(res?.status).toBe(503)
+    expect(await res?.json()).toMatchObject({ code: 'unavailable' })
   })
 
   it.each([
@@ -60,5 +69,25 @@ describe('admin auth contract', () => {
     expect(bearerMatches('Bearer x', 'a much longer secret')).toBe(false)
     expect(bearerMatches('Bearer a much longer secret', 'x')).toBe(false)
     expect(bearerMatches(null, 'x')).toBe(false)
+  })
+})
+
+describe('cron auth contract', () => {
+  const cron = (headers: Record<string, string> = {}) =>
+    requireCron(new Request('https://americanpeptide.com/api/jobs/fact-qa', { headers }))
+
+  it('accepts CRON_SECRET and nothing else', () => {
+    vi.stubEnv('CRON_SECRET', 'c'.repeat(40))
+    vi.stubEnv('ADMIN_SECRET', 'a'.repeat(40))
+    expect(cron({ authorization: `Bearer ${'c'.repeat(40)}` })).toBeNull()
+    expect(cron({ authorization: `Bearer ${'a'.repeat(40)}` })?.status).toBe(401)
+    expect(cron({ authorization: 'Bearer ' + 'c'.repeat(39) })?.status).toBe(401)
+  })
+
+  it('refuses in production when CRON_SECRET is unset, even with ADMIN_SECRET set', () => {
+    vi.stubEnv('CRON_SECRET', '')
+    vi.stubEnv('ADMIN_SECRET', 'a'.repeat(40))
+    vi.stubEnv('NODE_ENV', 'production')
+    expect(cron({ authorization: `Bearer ${'a'.repeat(40)}` })?.status).toBe(503)
   })
 })

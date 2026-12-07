@@ -6,7 +6,7 @@
 // revenue counters by hand or from a dashboard export, so the referral dashboard
 // shows real conversions/revenue/EPC for them.
 //
-// Auth: ADMIN_SECRET (falls back to CRON_SECRET) as a Bearer token — the same
+// Auth: ADMIN_SECRET as a Bearer token (src/lib/admin-auth.ts) — the same
 // gate as GET /api/admin/referrals. Unlike the public postback, there is no
 // per-row signature: the admin secret is the authority.
 //
@@ -18,6 +18,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { VENDORS } from '@/lib/vendors'
 import { recordConversion } from '@/lib/referrals'
 import { parseConversion } from '@/lib/referral-postback'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -32,20 +33,8 @@ interface RowResult {
 }
 
 export async function POST(req: NextRequest) {
-  const secret = process.env.ADMIN_SECRET || process.env.CRON_SECRET
-  if (secret) {
-    if (req.headers.get('authorization') !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: 'Unauthorized', code: 'unauthorized' }, { status: 401 })
-    }
-  } else if (process.env.NODE_ENV === 'production') {
-    return NextResponse.json(
-      {
-        error: 'ADMIN_SECRET (or CRON_SECRET) is not set; refusing to import unauthenticated in production.',
-        code: 'unavailable',
-      },
-      { status: 503 },
-    )
-  }
+  const denied = requireAdmin(req)
+  if (denied) return denied
 
   let body: unknown
   try {
