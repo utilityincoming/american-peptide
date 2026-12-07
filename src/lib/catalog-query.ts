@@ -8,7 +8,8 @@ type SearchRecord = {
   name: string
   aliases?: string[]
   shortDescription: string
-  description: string
+  /** Only read when the matcher is created with includeFullDescription. */
+  description?: string
 }
 
 export function createCatalogMatcher(includeFullDescription: boolean) {

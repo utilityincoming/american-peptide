@@ -22,6 +22,9 @@ const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/
 // colours. Add a path here when a new kind of page ships.
 const PAGES = [
   '/', '/research', '/research/pass', '/workspace', '/research-workspace', '/trials',
+  // Each research-workspace tab, with data so the charts render.
+  '/research-workspace?tool=compare&ids=bpc-157,tb-500,semaglutide',
+  '/research-workspace?tool=pulse', '/research-workspace?tool=forge&seq=GEPPPGKPADDAGLV',
   '/catalog', '/catalog/bpc-157', '/catalog/semaglutide', '/catalog/igf-1',
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
@@ -29,6 +32,7 @@ const PAGES = [
   '/research-areas', '/research-areas/bioregulators',
   '/vendors', '/vendors/paramount-peptides', '/us-peptides',
   '/tools', '/tools/design-lab', '/tools/reconstitution-calculator', '/tools/coa-decoder',
+  '/tools/calculator-beta', '/tools/blend-calculator',
   '/tools/tracker', '/tools/lab',
   '/learn', '/learn/evidence-hierarchy', '/synthesis', '/methodology',
   '/bpc-157', '/glp-1', '/melanocortin', '/muscle-preservation', '/immune-peptides',

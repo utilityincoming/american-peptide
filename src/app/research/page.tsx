@@ -81,7 +81,7 @@ const md: Components = {
     <h3 className="mb-2 mt-3 text-sm font-semibold text-ink/90 first:mt-0">{children}</h3>
   ),
   pre: ({ children }) => (
-    <pre className="mb-3 overflow-x-auto rounded-lg border border-hairline bg-surface p-4 last:mb-0">
+    <pre tabIndex={0} className="mb-3 overflow-x-auto rounded-lg border border-hairline bg-surface p-4 last:mb-0">
       {children}
     </pre>
   ),

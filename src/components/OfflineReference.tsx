@@ -3,27 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLoadOnHydrate, useOnline } from '@/lib/use-hydrated'
 import { Check, CloudDownload, Loader2, WifiOff } from 'lucide-react'
-import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
-import { RESEARCH_AREAS } from '@/lib/research-areas'
-import { GLOSSARY } from '@/lib/glossary'
 
 const STORAGE_KEY = 'amp-reference-cache'
-
-// Every route that makes up the offline reference. Built from the data libs so
-// it stays in sync as the catalog/glossary grow.
-function buildReferenceUrls(): string[] {
-  return [
-    '/',
-    '/catalog',
-    '/glossary',
-    '/research-areas',
-    '/tools/reconstitution-calculator',
-    ...CATEGORIES.map((c) => `/catalog/category/${c.id}`),
-    ...RESEARCH_AREAS.map((a) => `/research-areas/${a.slug}`),
-    ...PEPTIDES.map((p) => `/catalog/${p.slug}`),
-    ...GLOSSARY.map((t) => `/glossary/${t.slug}`),
-  ]
-}
 
 type Status = 'idle' | 'saving' | 'saved' | 'error'
 
@@ -32,7 +13,8 @@ interface SavedRecord {
   savedAt: string
 }
 
-export default function OfflineReference() {
+/** `urls`: every route in the offline reference, from referenceUrls() on the server. */
+export default function OfflineReference({ urls }: { urls: string[] }) {
   const [ready, setReady] = useState(false)
   const online = useOnline()
   const [status, setStatus] = useState<Status>('idle')
@@ -108,17 +90,17 @@ export default function OfflineReference() {
       }
       target.postMessage({
         type: 'CACHE_REFERENCE',
-        urls: buildReferenceUrls(),
+        urls,
       })
       // Completion arrives via the message listener above.
     } catch {
       setStatus('error')
     }
-  }, [])
+  }, [urls])
 
   if (!ready) return null
 
-  const total = buildReferenceUrls().length
+  const total = urls.length
 
   return (
     <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-hairline bg-fill px-5 py-4 sm:flex-row sm:items-center sm:justify-between">

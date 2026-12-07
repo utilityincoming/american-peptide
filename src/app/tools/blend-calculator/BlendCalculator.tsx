@@ -6,16 +6,18 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Blend, Plus, Trash2, AlertTriangle } from 'lucide-react'
 import { RECON_PRESET_GROUPS } from '@/lib/reconstitution-presets'
-import { blend, OVER_FRACTION_HIGHLIGHT } from '@/lib/blend-math'
-import { blendHref, readBlendState, type BlendState, type BlendRow as Row } from '@/lib/blend-math'
+import { blend, OVER_FRACTION_HIGHLIGHT } from '@/lib/blend'
+import { blendHref, readBlendStateWith, type BlendState, type BlendRow as Row } from '@/lib/blend-state'
 import BlendDrawVisualizer from '@/components/BlendDrawVisualizer'
 import CitationExportBar from '@/components/CitationExportBar'
 import {
   DEFAULT_BUFFER_PH,
-  screenBlend,
+  screenBlendWith,
+  type BlendPeptide,
+  type BlendScreen,
   type ScreenFlag,
   type ScreenLevel,
-} from '@/lib/blend-screen'
+} from '@/lib/blend-screen-core'
 
 const MAX_PEPTIDES = 10
 const MIN_PEPTIDES = 2
@@ -26,7 +28,13 @@ const LEVEL_TEXT: Record<ScreenLevel, string> = {
   info: 'text-ink/60',
 }
 
-export default function BlendCalculator({ initial }: { initial: BlendState | null }) {
+export default function BlendCalculator({
+  initial,
+  catalog,
+}: {
+  initial: BlendState | null
+  catalog: BlendPeptide[]
+}) {
   const [waterMl, setWaterMl] = useState(initial?.water ?? '3')
   const [bufferPh, setBufferPh] = useState(initial?.ph ?? String(DEFAULT_BUFFER_PH))
   const [rows, setRows] = useState<Row[]>(initial?.rows ?? [
@@ -35,7 +43,10 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
   ])
 
   const snapshotPath = blendHref({ water: waterMl, ph: bufferPh, rows })
-  const shareable = readBlendState(snapshotPath.slice(snapshotPath.indexOf('?') + 1)) !== null
+  const shareable =
+    readBlendStateWith(snapshotPath.slice(snapshotPath.indexOf('?') + 1), (slug) =>
+      catalog.some((p) => p.slug === slug),
+    ) !== null
 
   const setRow = (i: number, patch: Partial<Row>) =>
     setRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, ...patch } : r)))
@@ -91,11 +102,12 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
 
   const screen = useMemo(() => {
     const pH = parseFloat(bufferPh)
-    return screenBlend(
+    return screenBlendWith(
       rows.map((r) => ({ slug: r.slug || undefined, name: r.name })),
       Number.isFinite(pH) ? pH : DEFAULT_BUFFER_PH,
+      catalog,
     )
-  }, [rows, bufferPh])
+  }, [rows, bufferPh, catalog])
 
   const pickPreset = (i: number, slug: string) => {
     const preset = RECON_PRESET_GROUPS.flatMap((g) => g.items).find(
@@ -160,7 +172,7 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
                 Review pair-level handling first in the{' '}
                 <Link
                   href="/learn/compatibility"
-                  className="text-accent underline-offset-2 hover:underline"
+                  className="text-accent underline underline-offset-2"
                 >
                   compatibility &amp; stability guide
                 </Link>
@@ -178,11 +190,12 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
 
           <div className="mb-5 grid gap-4 sm:grid-cols-2">
             <div className="max-w-xs">
-              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+              <label htmlFor="blend-water" className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Total bacteriostatic water in blend vial{' '}
                 <span className="text-ink-subtle">(mL)</span>
               </label>
               <input
+                id="blend-water"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -193,10 +206,11 @@ export default function BlendCalculator({ initial }: { initial: BlendState | nul
               />
             </div>
             <div className="max-w-xs">
-              <label className="mb-1.5 block text-xs font-medium text-ink-subtle">
+              <label htmlFor="blend-ph" className="mb-1.5 block text-xs font-medium text-ink-subtle">
                 Buffer pH for the charge screen
               </label>
               <input
+                id="blend-ph"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -431,7 +445,7 @@ function fmtSigned(n: number | null, digits: number): string {
 function CompatibilityScreen({
   screen,
 }: {
-  screen: ReturnType<typeof screenBlend>
+  screen: BlendScreen
 }) {
   const linked = screen.peptides.filter((p) => p.slug)
   return (

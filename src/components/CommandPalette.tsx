@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
 import { Search } from 'lucide-react'
 
@@ -17,13 +17,28 @@ const prefetchDialog = () => {
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false)
+  // The element focused before the dialog opened gets focus back on close
+  // (WCAG 2.4.3); the dialog unmounts, so the browser would drop it to <body>.
+  const opener = useRef<HTMLElement | null>(null)
+  const openPalette = useCallback(() => {
+    const el = document.activeElement
+    opener.current = el instanceof HTMLElement && el !== document.body ? el : null
+    setOpen(true)
+  }, [])
+  const closePalette = useCallback(() => {
+    setOpen(false)
+    const el = opener.current
+    opener.current = null
+    if (el?.isConnected) requestAnimationFrame(() => el.focus())
+  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey
       if (mod && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setOpen((v) => !v)
+        if (open) closePalette()
+        else openPalette()
         return
       }
       if (e.key === '/' && !open) {
@@ -32,17 +47,17 @@ export default function CommandPalette() {
         if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable)
           return
         e.preventDefault()
-        setOpen(true)
+        openPalette()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+  }, [open, openPalette, closePalette])
 
   return (
     <>
-      <SearchTrigger onOpen={() => setOpen(true)} />
-      {open && <CommandPaletteDialog onClose={() => setOpen(false)} />}
+      <SearchTrigger onOpen={openPalette} />
+      {open && <CommandPaletteDialog onClose={closePalette} />}
     </>
   )
 }

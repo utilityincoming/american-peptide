@@ -26,11 +26,6 @@ const eslintConfig = defineConfig([
     // WCAG contrast failures fixed in #349/#350; scripts/smoke-a11y.mjs checks
     // the rendered result in CI, these catch the usual causes as you type.
     files: ["src/app/**/*.tsx", "src/components/**/*.tsx"],
-    ignores: [
-      // Canvas/SVG chart palettes and image generation, not themed text.
-      "src/components/research-workspace/PropertyCharts.tsx",
-      "src/components/research-workspace/ClinicalPulse.tsx",
-    ],
     rules: {
       "no-restricted-syntax": [
         "error",

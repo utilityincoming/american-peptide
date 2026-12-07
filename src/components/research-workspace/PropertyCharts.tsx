@@ -14,7 +14,7 @@ import {
 } from 'recharts'
 import { chargeCurve, hydropathyWindow } from '@/lib/research-workspace/sequence'
 
-import { seriesColor } from './chart-colors'
+import { CHART_AXIS, CHART_GRID, CHART_TOOLTIP, seriesColor } from './chart-colors'
 
 interface Chain {
   name: string
@@ -39,9 +39,9 @@ export function HydropathyChart({ chains }: { chains: Chain[] }) {
     <ChartFrame title="Hydropathy" caption="Kyte–Doolittle, 7-residue window. Higher is more hydrophobic.">
       <ResponsiveContainer width="100%" height={260}>
         <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="rgba(255,255,255,0.06)" />
-          <XAxis dataKey="pos" stroke="rgba(255,255,255,0.35)" fontSize={11} />
-          <YAxis stroke="rgba(255,255,255,0.35)" fontSize={11} width={36} domain={sharedDomain(data, usable.length)} />
+          <CartesianGrid stroke={CHART_GRID} />
+          <XAxis dataKey="pos" stroke={CHART_AXIS} fontSize={11} />
+          <YAxis stroke={CHART_AXIS} fontSize={11} width={40} domain={sharedDomain(data, usable.length)} tickFormatter={formatTick} />
           <Tooltip contentStyle={tooltipStyle} />
           <Legend />
           {usable.map((c, i) => (
@@ -77,9 +77,9 @@ export function ChargeChart({ chains }: { chains: Chain[] }) {
     <ChartFrame title="Charge vs pH" caption="Henderson–Hasselbalch estimate (Lehninger pKa set). Not a measured titration.">
       <ResponsiveContainer width="100%" height={260}>
         <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="rgba(255,255,255,0.06)" />
-          <XAxis dataKey="ph" stroke="rgba(255,255,255,0.35)" fontSize={11} />
-          <YAxis stroke="rgba(255,255,255,0.35)" fontSize={11} width={36} domain={sharedDomain(data, usable.length)} />
+          <CartesianGrid stroke={CHART_GRID} />
+          <XAxis dataKey="ph" stroke={CHART_AXIS} fontSize={11} />
+          <YAxis stroke={CHART_AXIS} fontSize={11} width={40} domain={sharedDomain(data, usable.length)} tickFormatter={formatTick} />
           <Tooltip contentStyle={tooltipStyle} />
           <Legend />
           {usable.map((c, i) => (
@@ -115,14 +115,14 @@ export function PropertyBars({
     <ChartFrame title="Key properties" caption="Length is residue count. Charge is the pH 7.4 estimate.">
       <ResponsiveContainer width="100%" height={260}>
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="rgba(255,255,255,0.06)" />
-          <XAxis dataKey="name" stroke="rgba(255,255,255,0.35)" fontSize={11} />
-          <YAxis stroke="rgba(255,255,255,0.35)" fontSize={11} width={36} />
+          <CartesianGrid stroke={CHART_GRID} />
+          <XAxis dataKey="name" stroke={CHART_AXIS} fontSize={11} />
+          <YAxis stroke={CHART_AXIS} fontSize={11} width={40} tickFormatter={formatTick} />
           <Tooltip contentStyle={tooltipStyle} />
           <Legend />
-          <Bar dataKey="GRAVY" fill="#7EE0B5" />
-          <Bar dataKey="Charge @ 7.4" fill="#7DD3FC" />
-          <Bar dataKey="Length" fill="#C4B5FD" />
+          <Bar dataKey="GRAVY" fill={seriesColor(0)} />
+          <Bar dataKey="Charge @ 7.4" fill={seriesColor(1)} />
+          <Bar dataKey="Length" fill={seriesColor(2)} />
         </BarChart>
       </ResponsiveContainer>
     </ChartFrame>
@@ -172,22 +172,24 @@ function sharedDomain(data: Record<string, number | null>[], series: number): [n
   return [min - pad, max + pad]
 }
 
-const tooltipStyle = {
-  background: '#121816',
-  border: '1px solid rgba(255,255,255,0.12)',
-  borderRadius: 8,
-  fontSize: 12,
+const tooltipStyle = CHART_TOOLTIP
+
+/** The padded domains give recharts fractional ticks (0.9999996…); show one decimal, none past 10. */
+function formatTick(value: number): string {
+  if (!Number.isFinite(value)) return ''
+  const text = Math.abs(value) >= 10 ? value.toFixed(0) : value.toFixed(1)
+  return text === '-0.0' || text === '-0' ? text.slice(1) : text
 }
 
 export function PhaseDistributionChart({ phases }: { phases: { phase: string; count: number }[] }) {
   return (
     <ResponsiveContainer width="100%" height={240}>
       <BarChart data={phases}>
-        <CartesianGrid stroke="rgba(255,255,255,0.06)" />
-        <XAxis dataKey="phase" stroke="rgba(255,255,255,0.35)" fontSize={11} />
-        <YAxis allowDecimals={false} stroke="rgba(255,255,255,0.35)" fontSize={11} width={28} />
-        <Tooltip contentStyle={{ background: '#121816', border: '1px solid rgba(255,255,255,0.12)', fontSize: 12 }} />
-        <Bar dataKey="count" fill="#7EE0B5" />
+        <CartesianGrid stroke={CHART_GRID} />
+        <XAxis dataKey="phase" stroke={CHART_AXIS} fontSize={11} />
+        <YAxis allowDecimals={false} stroke={CHART_AXIS} fontSize={11} width={28} />
+        <Tooltip contentStyle={CHART_TOOLTIP} />
+        <Bar dataKey="count" fill={seriesColor(0)} />
       </BarChart>
     </ResponsiveContainer>
   )

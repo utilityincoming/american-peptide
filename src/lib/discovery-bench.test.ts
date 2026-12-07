@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest'
-import { commandFilters, matchesFacets, motifHits, searchSequences } from './catalog-search'
-import { getPeptideBySlug } from './peptides'
+import { commandFilters, createSequenceIndex, matchesFacets, motifHits, searchSequences } from './catalog-search'
+import { getPeptideBySlug, PEPTIDES } from './peptides'
+
+const index = createSequenceIndex(PEPTIDES)
 import { blend, blendHref, componentBlendHref, readBlendState } from './blend-math'
 import { overDeliveryNote } from './blend'
 import { citationFormats } from './citation-export'
@@ -9,9 +11,9 @@ it('returns overlapping hits and absolute coordinates, prioritizing exact hits',
   expect(motifHits('CAAAG', 'AAA', 1).map(h => [h.start,h.end,h.mismatch])).toEqual([[2,4,null],[1,3,1],[3,5,5]])
   expect(motifHits('A?A', 'AAA', 1)).toEqual([])
   expect(motifHits('CAA','AAA',0)).toEqual([])
-  expect(searchSequences('kpaddag',0).get('bpc-157')).toMatchObject({ start: 7, end: 13, text: 'KPADDAG' })
-  expect(searchSequences('LKKTETQ',0).get('tb-500')?.start).toBe(1)
-  expect(searchSequences('AEDG',0).has('epitalon')).toBe(true)
+  expect(searchSequences(index, 'kpaddag',0).get('bpc-157')).toMatchObject({ start: 7, end: 13, text: 'KPADDAG' })
+  expect(searchSequences(index, 'LKKTETQ',0).get('tb-500')?.start).toBe(1)
+  expect(searchSequences(index, 'AEDG',0).has('epitalon')).toBe(true)
 })
 
 it('combines range, sequence, complexity and approval facets', () => {

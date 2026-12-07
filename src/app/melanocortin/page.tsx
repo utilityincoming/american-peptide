@@ -226,8 +226,8 @@ function DrugCard({ drug }: { drug: Drug }) {
     <div
       className="group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300"
       style={{
-        borderColor: open ? `color-mix(in srgb, ${drug.accent} 25%, transparent)` : 'rgba(255,255,255,0.07)',
-        backgroundColor: open ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.025)',
+        borderColor: open ? `color-mix(in srgb, ${drug.accent} 25%, transparent)` : 'var(--hairline)',
+        backgroundColor: open ? 'var(--fill-strong)' : 'var(--fill)',
       }}
     >
       {/* Coloured top bar */}
