@@ -33,9 +33,13 @@ const unavailable = { ok: false, status: 503, usage }
 const quota = { limit: 5, remaining: 3, period: 'day', resetsAt: '2026-12-01T00:00:00Z' }
 
 function ask(content = 'What belongs in a COA?') {
+  return send({ messages: [{ role: 'user', content }] })
+}
+
+function send(body: unknown) {
   return POST(new NextRequest('https://americanpeptide.com/api/chat', {
     method: 'POST',
-    body: JSON.stringify({ messages: [{ role: 'user', content }] }),
+    body: typeof body === 'string' ? body : JSON.stringify(body),
   }))
 }
 
@@ -106,5 +110,110 @@ describe('chat provider failover', () => {
     })
     expect(mocks.refund).toHaveBeenCalledTimes(1)
   })
+})
 
+describe('request schema', () => {
+  it.each([
+    ['an unknown top-level field', { messages: [{ role: 'user', content: 'hi' }], model: 'gpt-x' }],
+    ['an unknown message field', { messages: [{ role: 'user', content: 'hi', name: 'x' }] }],
+    ['an unknown role', { messages: [{ role: 'system', content: 'hi' }] }],
+    ['non-string content', { messages: [{ role: 'user', content: { text: 'hi' } }] }],
+    ['an empty message list', { messages: [] }],
+    ['an unknown context field', { messages: [{ role: 'user', content: 'hi' }], context: { tools: [] } }],
+    ['a non-boolean stream flag', { messages: [{ role: 'user', content: 'hi' }], stream: 'yes' }],
+  ])('rejects %s with 400 invalid before reserving a search', async (_, body) => {
+    const response = await send(body)
+    expect(response.status).toBe(400)
+    expect(await response.json()).toMatchObject({ code: 'invalid' })
+    expect(mocks.reserveRun).not.toHaveBeenCalled()
+  })
+
+  it('rejects malformed JSON', async () => {
+    const response = await send('{"messages":')
+    expect(response.status).toBe(400)
+  })
+
+  it('rejects a body over the size cap with 413 too_large', async () => {
+    const response = await send({ messages: [{ role: 'user', content: 'x'.repeat(300 * 1024) }] })
+    expect(response.status).toBe(413)
+    expect(await response.json()).toMatchObject({ code: 'too_large' })
+    expect(mocks.reserveRun).not.toHaveBeenCalled()
+  })
+
+  it('accepts the UI shape: stream, page context and a free-form profile', async () => {
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Answer.', usage })
+    const response = await send({
+      messages: [{ role: 'user', content: 'hi' }],
+      context: { page: { kind: 'compound', slug: 'bpc-157' }, profile: { expertise: 'researcher', anything: [1] } },
+    })
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ provider: 'venice' })
+  })
+
+  it('clamps an over-long message instead of rejecting it', async () => {
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Answer.', usage })
+    const response = await ask('y'.repeat(20_000))
+    expect(response.status).toBe(200)
+    const [, messages] = mocks.venice.mock.calls[0]
+    expect(messages[0].content).toHaveLength(8000)
+  })
+})
+
+describe('hard caps degrade to the reference floor', () => {
+  it('shares one request budget across the provider ladder', async () => {
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Answer.', usage })
+    await ask()
+    const [, , opts] = mocks.venice.mock.calls[0]
+    expect(opts.budget).toBeDefined()
+    expect(opts.budget.limits).toMatchObject({ maxToolCalls: 12 })
+  })
+
+  it('serves the floor, skips the remaining rungs and refunds when a cap is spent', async () => {
+    mocks.venice.mockResolvedValue({ ok: false, status: 0, usage, budget: 'deadline' })
+    const response = await ask()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      provider: 'reference',
+      degraded: true,
+      degradedReason: 'deadline',
+      content: expect.stringContaining('more research steps than one answer allows'),
+      quota: { remaining: 4 },
+    })
+    expect(mocks.grok).not.toHaveBeenCalled()
+    expect(fetch).not.toHaveBeenCalled()
+    expect(mocks.refund).toHaveBeenCalledTimes(1)
+  })
+
+  it('serves the reference index, not an error, when a cap is spent and nothing matches', async () => {
+    mocks.venice.mockResolvedValue({ ok: false, status: 504, usage, budget: 'tool_calls' })
+    const response = await ask('zyxwv unmatched fixture')
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      degraded: true,
+      degradedReason: 'tool_calls',
+      content: expect.stringContaining('[Peptide catalog](/catalog)'),
+    })
+  })
+
+  it('serves the floor directly when the ceiling breaker is open', async () => {
+    mocks.reserveRun.mockResolvedValue({ allowed: false, reason: 'ceiling', quota: null, pass: null, setCookie: null })
+    const response = await ask('zyxwv unmatched fixture')
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      provider: 'reference',
+      degraded: true,
+      degradedReason: 'capacity',
+      content: expect.stringContaining('[Clinical trials dashboard](/trials)'),
+    })
+    expect(mocks.venice).not.toHaveBeenCalled()
+  })
+
+  it('serves the floor and refunds once when composition throws', async () => {
+    mocks.venice.mockRejectedValue(new Error('boom'))
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const response = await ask()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ provider: 'reference', degraded: true, degradedReason: 'error' })
+    expect(mocks.refund).toHaveBeenCalledTimes(1)
+  })
 })

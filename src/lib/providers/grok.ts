@@ -60,7 +60,8 @@ export async function runGrokAgent(
     usage.output += r.usage.output
     last = { ...r, usage, model }
     if (r.ok && r.text) return last
-    if (r.status === 401 || r.status === 403) break
+    // Auth failures repeat on every model; a spent request budget stops the ladder.
+    if (r.status === 401 || r.status === 403 || r.budget) break
     console.warn(`[chat] grok model ${model} gave no answer (${r.status}); trying next in chain`)
   }
   return last

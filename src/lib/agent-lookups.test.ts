@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { executeAgentTool } from './agent-tools'
+import { executeAgentTool, MAX_UPSTREAM_BYTES } from './agent-tools'
 import { cachedLookup } from './kv'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -16,6 +16,17 @@ describe('agent lookups', () => {
     expect(first.isError).toBe(false)
     expect(await executeAgentTool('search_clinical_trials', input)).toEqual(first)
     expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('refuses an oversized upstream body without retrying it', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response('{}', { headers: { 'content-length': String(MAX_UPSTREAM_BYTES + 1) } }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    const r = await executeAgentTool('search_pubmed', { query: 'oversized upstream fixture' })
+    expect(r.isError).toBe(true)
+    expect(r.content).toMatch(/too large/)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
   it('does not retry or cache a permanent HTTP failure', async () => {

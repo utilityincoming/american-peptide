@@ -1,5 +1,9 @@
 import { NextRequest, after } from 'next/server'
-import { AGENT_TOOLS, executeAgentTool } from '@/lib/agent-tools'
+import { z } from 'zod'
+import { AGENT_TOOLS } from '@/lib/agent-tools'
+import { runGroundedTool } from '@/lib/agent-untrusted'
+import { RunBudget, type BudgetReason } from '@/lib/agent-budget'
+import { readJsonCapped, JsonTooLarge } from '@/lib/json-capped'
 import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
 import { synthesisDigest } from '@/lib/synthesis'
 import { siteIndexDigest, retrievalFallback } from '@/lib/llms'
@@ -29,7 +33,35 @@ const MAX_MESSAGES = 40 // trailing turns kept
 const MAX_MSG_CHARS = 8000 // per-message hard cap
 const MAX_TOTAL_CHARS = 60000 // whole-conversation hard cap
 const MODEL_TIMEOUT_MS = 60000 // per model call; abort a hung upstream connection
+const MAX_BODY_BYTES = 256 * 1024 // whole request body; 60k chars of history is well under this as JSON
+const MAX_RAW_MESSAGES = 200 // more than this is not a conversation; reject before trimming to MAX_MESSAGES
 const DEBUG = process.env.AGENT_DEBUG === '1'
+
+// Whole-request caps (deadline, tokens, tool calls) live in RunBudget
+// (src/lib/agent-budget.ts); this keeps the platform limit above its deadline.
+export const maxDuration = 120
+
+// ── Request schema ───────────────────────────────────────────────────────────
+// Strict at every level we read: an unknown field is a 400, not silently
+// ignored. Message content is clamped (MAX_MSG_CHARS) rather than rejected so a
+// long paste still gets an answer; the whole body is capped at MAX_BODY_BYTES.
+// `profile` is the reader's free-form localStorage profile; personalizationDigest
+// reads only its known keys, so it stays an open record.
+const ChatMessage = z.strictObject({
+  role: z.enum(['user', 'assistant']),
+  content: z.string(),
+})
+const ChatBody = z.strictObject({
+  messages: z.array(ChatMessage).min(1).max(MAX_RAW_MESSAGES),
+  context: z
+    .strictObject({
+      page: z.strictObject({ kind: z.string().max(40), slug: z.string().max(200) }).optional(),
+      profile: z.record(z.string().max(60), z.unknown()).optional(),
+    })
+    .optional(),
+  grounding: z.boolean().optional(),
+  stream: z.boolean().optional(),
+})
 
 const SYSTEM_PROMPT = `You are the Peptide Agent for AmericanPeptide.com, an AI-powered peptide research platform. You help researchers with:
 - Peptide compound information (also available at /compounds via PubChem search)
@@ -144,6 +176,8 @@ interface CallOpts {
    *  knowledge. Used by the eval's grounding-off A/B arm to measure the lift
    *  that agentic grounding provides. Not exposed for normal traffic. */
   disableTools?: boolean
+  /** The request's shared caps; its deadline also aborts the call. */
+  budget?: RunBudget
 }
 
 async function callModel(
@@ -183,7 +217,7 @@ async function callModel(
       }),
       // Abort a hung connection so it can fail over / degrade instead of
       // stalling the serverless function to its platform limit.
-      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
+      signal: opts.budget ? opts.budget.callSignal(MODEL_TIMEOUT_MS) : AbortSignal.timeout(MODEL_TIMEOUT_MS),
     })
   } catch (err) {
     // Network error or client-side timeout — no HTTP response. status 0 is
@@ -212,6 +246,7 @@ async function callAnthropic(
 ): Promise<AnthResult> {
   let last: AnthResult = { ok: false, status: 502, errorText: 'No model responded' }
   for (const model of MODELS) {
+    if (opts.budget?.exceeded()) break
     const result = await callModel(apiKey, model, messages, opts)
     if (result.ok) return result
     last = result
@@ -249,12 +284,15 @@ async function runAnthropicAgent(
   systemSuffix: SystemBlock[],
   groundingOn: boolean,
   onTool: (name: string) => void = () => {},
+  budget?: RunBudget,
 ): Promise<{
   text: string
   stop?: string
   upstreamError: boolean
   toolText: string
   usage: { input: number; output: number }
+  /** Set when a per-request cap stopped the run. */
+  budget?: BudgetReason
 }> {
   const messages: Msg[] = [...cleaned]
   let finalText = ''
@@ -264,14 +302,20 @@ async function runAnthropicAgent(
   // Tokens billed across every round (cache reads/writes counted as input).
   const usage = { input: 0, output: 0 }
   const addUsage = (u: NonNullable<AnthResult['data']>['usage']) => {
-    usage.input += (u?.input_tokens ?? 0) + (u?.cache_creation_input_tokens ?? 0) + (u?.cache_read_input_tokens ?? 0)
+    const input = (u?.input_tokens ?? 0) + (u?.cache_creation_input_tokens ?? 0) + (u?.cache_read_input_tokens ?? 0)
+    usage.input += input
     usage.output += u?.output_tokens ?? 0
+    budget?.charge(input, u?.output_tokens ?? 0)
   }
 
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
-    const result = await callAnthropic(apiKey, messages, { systemSuffix, disableTools: !groundingOn })
+    const spent = budget?.exceeded()
+    if (spent) return { text: '', stop: lastStop, upstreamError: false, toolText: toolTexts.join('\n'), usage, budget: spent }
+    const result = await callAnthropic(apiKey, messages, { systemSuffix, disableTools: !groundingOn, budget })
 
     if (!result.ok || !result.data) {
+      const spentNow = budget?.exceeded()
+      if (spentNow) return { text: '', stop: lastStop, upstreamError: false, toolText: toolTexts.join('\n'), usage, budget: spentNow }
       // Every model in the failover chain failed (HTTP or transport-level). Report
       // it as an upstream error; the route decides whether to degrade to reference.
       console.error(`[chat] anthropic upstream error ${result.status}: ${result.errorText?.slice(0, 500)}`)
@@ -300,7 +344,7 @@ async function runAnthropicAgent(
             // best-effort progress reporting
           }
         }
-        const { content: out, isError } = await executeAgentTool(tu.name, tu.input ?? {})
+        const { content: out, isError } = await runGroundedTool(tu.name, tu.input ?? {}, budget)
         toolTexts.push(out)
         toolResults.push({ type: 'tool_result', tool_use_id: tu.id, content: out, is_error: isError })
       }
@@ -314,12 +358,13 @@ async function runAnthropicAgent(
 
   // Exhausted the tool rounds while still mid-tool-use: give it one final,
   // tool-free turn to compose an answer from the data it already gathered.
-  if (!finalText && lastStop === 'tool_use') {
+  if (!finalText && lastStop === 'tool_use' && !budget?.exceeded()) {
     if (DEBUG) console.log('[chat] forcing final tool-free completion')
     const forced = await callAnthropic(apiKey, messages, {
       forceText: true,
       systemSuffix,
       disableTools: !groundingOn,
+      budget,
     })
     if (forced.ok && forced.data) {
       addUsage(forced.data.usage)
@@ -328,7 +373,14 @@ async function runAnthropicAgent(
     }
   }
 
-  return { text: finalText, stop: lastStop, upstreamError: false, toolText: toolTexts.join('\n'), usage }
+  return {
+    text: finalText,
+    stop: lastStop,
+    upstreamError: false,
+    toolText: toolTexts.join('\n'),
+    usage,
+    budget: finalText ? undefined : (budget?.reason() ?? undefined),
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -372,51 +424,54 @@ export async function POST(request: NextRequest) {
     return tooManyRequests(rl, 'Too many requests. Please wait a moment and try again.')
   }
 
-  let rawMessages: unknown
-  let rawContext: unknown
+  // ── Request body: size-capped read, then the strict schema ──
+  let body: z.infer<typeof ChatBody>
+  try {
+    const parsed = ChatBody.safeParse(await readJsonCapped(request, MAX_BODY_BYTES))
+    if (!parsed.success) {
+      void meter('chat', { 'denied:invalid': 1 })
+      const issue = parsed.error.issues[0]
+      const where = issue?.path.length ? ` at ${issue.path.join('.')}` : ''
+      return Response.json(
+        { error: `Invalid request body${where}: ${issue?.message ?? 'unexpected shape'}`, code: 'invalid' },
+        { status: 400 },
+      )
+    }
+    body = parsed.data
+  } catch (err) {
+    if (err instanceof JsonTooLarge) {
+      void meter('chat', { 'denied:too_large': 1 })
+      return Response.json(
+        { error: 'Request body too large — start a new chat or shorten your messages.', code: 'too_large' },
+        { status: 413 },
+      )
+    }
+    return Response.json({ error: 'Invalid request body', code: 'invalid' }, { status: 400 })
+  }
+  const rawContext: unknown = body.context
   // Grounding is ON unless the caller explicitly sends grounding:false. The only
   // caller that does is the eval's A/B baseline arm — normal UI traffic omits it.
-  let groundingOn = true
+  const groundingOn = body.grounding !== false
   // Streaming (SSE) is opt-in via stream:true. The site UI sends it; the eval /
   // owner and any other caller get the unchanged single-shot JSON response.
-  let wantsStream = false
-  try {
-    const body = await request.json()
-    rawMessages = body?.messages
-    rawContext = body?.context
-    if (body?.grounding === false) groundingOn = false
-    if (body?.stream === true) wantsStream = true
-  } catch {
-    return Response.json({ error: 'Invalid request body' }, { status: 400 })
-  }
+  const wantsStream = body.stream === true
 
-  if (!Array.isArray(rawMessages) || rawMessages.length === 0) {
-    return Response.json({ error: 'messages array is required' }, { status: 400 })
-  }
-
-  // ── Input guardrails: validate roles, coerce + cap content, bound history ──
-  const cleaned: Msg[] = rawMessages
-    .filter(
-      (m): m is { role: string; content: string } =>
-        !!m &&
-        typeof m === 'object' &&
-        (m.role === 'user' || m.role === 'assistant') &&
-        typeof m.content === 'string',
-    )
-    .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content.slice(0, MAX_MSG_CHARS) }))
+  // ── Input guardrails: clamp content, bound history ──
+  const cleaned: Msg[] = body.messages
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MSG_CHARS) }))
     .slice(-MAX_MESSAGES)
 
   // First message must be 'user' — drop any leading assistant turns.
   while (cleaned.length && cleaned[0].role !== 'user') cleaned.shift()
 
   if (cleaned.length === 0) {
-    return Response.json({ error: 'No valid user message provided' }, { status: 400 })
+    return Response.json({ error: 'No valid user message provided', code: 'invalid' }, { status: 400 })
   }
 
   const totalChars = cleaned.reduce((n, m) => n + String(m.content).length, 0)
   if (totalChars > MAX_TOTAL_CHARS) {
     return Response.json(
-      { error: 'Conversation too long — start a new chat or shorten your messages.' },
+      { error: 'Conversation too long — start a new chat or shorten your messages.', code: 'too_large' },
       { status: 413 },
     )
   }
@@ -482,9 +537,20 @@ export async function POST(request: NextRequest) {
   const modelsAllowed = run.allowed
   const quota = run.quota
 
+  // Give the visitor their free use back at most once, whichever path ends the
+  // request without a model answer.
+  let refunded = false
+  const refund = async () => {
+    if (refunded || !run.allowed) return
+    refunded = true
+    await run.refund()
+  }
+
   const ctx: ComposeCtx = {
     modelsAllowed,
     quota,
+    budget: new RunBudget(),
+    refund,
     veniceKey,
     grokKey,
     anthropicKey,
@@ -498,7 +564,7 @@ export async function POST(request: NextRequest) {
 
   // Single-shot JSON — the eval / owner and any non-streaming caller. Unchanged.
   if (!wantsStream) {
-    const r = await composeAnswer(ctx, () => {})
+    const r = await composeSafely(ctx, () => {})
     return respond(r.body, r.quota, r.httpStatus)
   }
 
@@ -513,6 +579,10 @@ export async function POST(request: NextRequest) {
 interface ComposeCtx {
   modelsAllowed: boolean
   quota: QuotaStatus | null
+  /** Whole-request caps shared by every provider rung. */
+  budget: RunBudget
+  /** Idempotent refund of the visitor's free use. */
+  refund: () => Promise<void>
   veniceKey?: string
   grokKey?: string
   anthropicKey?: string
@@ -528,6 +598,51 @@ interface ComposeResult {
   httpStatus: number
   body: Record<string, unknown>
   quota: QuotaStatus | null
+}
+
+/** The allowance as reported after a refund (the reservation was given back). */
+function refundedQuota(quota: QuotaStatus | null): QuotaStatus | null {
+  return quota && { ...quota, remaining: Math.min(quota.limit, quota.remaining + 1) }
+}
+
+/** The floor's last resort: where the published reference answers most questions. */
+const REFERENCE_INDEX = [
+  "Here's where the AmericanPeptide.com reference covers most questions:",
+  '',
+  "- [Peptide catalog](/catalog): each compound's identity, sequence, evidence tier and sources",
+  '- [Research-area guides](/research-areas): what is studied for each indication, with citations',
+  '- [Clinical trials dashboard](/trials): live ClinicalTrials.gov records',
+  '- [How research peptides are made](/synthesis): synthesis, purification and how to read a COA',
+  '',
+  "This answer didn't use one of your free searches.",
+].join('\n')
+
+/**
+ * composeAnswer, with an unexpected failure served as the reference floor
+ * (refunded) instead of a 5xx. Both the JSON and streaming paths use this.
+ */
+async function composeSafely(ctx: ComposeCtx, onTool: (name: string) => void): Promise<ComposeResult> {
+  try {
+    return await composeAnswer(ctx, onTool)
+  } catch (err) {
+    console.error(`[chat] composition failed; serving the reference floor: ${err instanceof Error ? err.message : err}`)
+    await ctx.refund()
+    void meter('chat', { 'provider:reference': 1, 'degraded:error': 1 })
+    const reference = retrievalFallback(lastUserText(ctx.cleaned))
+    return {
+      httpStatus: 200,
+      quota: refundedQuota(ctx.quota),
+      body: {
+        role: 'assistant',
+        content: reference
+          ? `The research model hit a problem, but here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`
+          : `The research model hit a problem. ${REFERENCE_INDEX}`,
+        degraded: true,
+        degradedReason: 'error',
+        provider: 'reference',
+      },
+    }
+  }
 }
 
 // The answer composition, shared verbatim by the JSON and streaming paths: the
@@ -547,7 +662,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     cleaned,
     groundingOn,
     facts,
-    run,
+    budget,
   } = ctx
 
   let finalText = ''
@@ -557,11 +672,14 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // Concatenated grounding-tool output from whichever provider produced the
   // answer — the allow-set for the identifier guardrail below.
   let groundedToolText = ''
+  // The per-request cap that stopped a rung, if any.
+  let capReason: BudgetReason | null = null
 
   // Primary: Venice. Grounding tools are honored unless the caller turned
   // grounding off (the eval's A/B baseline), matching the Anthropic path.
   if (modelsAllowed && veniceKey) {
-    const v = await runVeniceAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool })
+    const v = await runVeniceAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
+    capReason = v.budget ?? capReason
     void meter('chat', { 'tokens_in:venice': v.usage.input, 'tokens_out:venice': v.usage.output })
     if (v.ok && v.text) {
       finalText = v.text
@@ -575,9 +693,10 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 
   // Failover: xAI Grok, cheapest Grok model first. Sits ahead of Anthropic
   // because it costs less per search; same system string and tools as Venice.
-  if (modelsAllowed && !finalText && grokKey) {
+  if (modelsAllowed && !finalText && grokKey && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to grok')
-    const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool })
+    const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
+    capReason = g.budget ?? capReason
     void meter('chat', { 'tokens_in:grok': g.usage.input, 'tokens_out:grok': g.usage.output })
     if (g.ok && g.text) {
       finalText = g.text
@@ -591,9 +710,10 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   }
 
   // Backup: the Anthropic failover chain + full agentic loop.
-  if (modelsAllowed && !finalText && anthropicKey) {
+  if (modelsAllowed && !finalText && anthropicKey && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to anthropic backup')
-    const a = await runAnthropicAgent(anthropicKey, cleaned, systemSuffix, groundingOn, onTool)
+    const a = await runAnthropicAgent(anthropicKey, cleaned, systemSuffix, groundingOn, onTool, budget)
+    capReason = a.budget ?? capReason
     void meter('chat', { 'tokens_in:anthropic': a.usage.input, 'tokens_out:anthropic': a.usage.output })
     lastStop = a.stop
     if (a.text) {
@@ -611,7 +731,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     const query = lastUserText(cleaned)
     const reference = retrievalFallback(query)
     // No model answered, so this request doesn't cost the visitor a free use.
-    if (run.allowed) await run.refund()
+    await ctx.refund()
     void meter('chat', { 'provider:reference': 1 })
 
     const noteTurn = () => {
@@ -627,29 +747,28 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
       )
     }
 
-    if (!modelsAllowed) {
-      // Site-wide daily ceiling reached (or the counter store is down): the model
-      // was never called. Serve the matching reference entry if there is one.
-      if (reference) {
-        noteTurn()
-        return {
-          httpStatus: 200,
-          quota,
-          body: {
-            role: 'assistant',
-            content: `The research agent has reached its capacity for today, but here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`,
-            degraded: true,
-            provider: 'reference',
-          },
-        }
-      }
+    // The site-wide ceiling (or a down counter store) kept the models from
+    // running, or a per-request cap stopped them: either way the visitor gets
+    // the reference floor, never an error. The matching entry if there is one,
+    // else the reference's index.
+    const cap = modelsAllowed ? (capReason ?? budget.reason()) : null
+    if (!modelsAllowed || cap) {
+      noteTurn()
+      if (cap) void meter('chat', { [`degraded:${cap}`]: 1 })
+      const lead = !modelsAllowed
+        ? 'The research agent has reached its capacity for today'
+        : 'This question needed more research steps than one answer allows'
       return {
-        httpStatus: 503,
-        quota,
+        httpStatus: 200,
+        quota: refundedQuota(quota),
         body: {
-          error:
-            'The research agent has reached its capacity for today. The catalog, research-area guides, and clinical trials dashboard are still available — please try the agent again tomorrow.',
-          code: 'capacity',
+          role: 'assistant',
+          content: reference
+            ? `${lead}, but here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`
+            : `${lead}. ${REFERENCE_INDEX}`,
+          degraded: true,
+          degradedReason: cap ?? 'capacity',
+          provider: 'reference',
         },
       }
     }
@@ -666,7 +785,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
         noteTurn()
         return {
           httpStatus: 200,
-          quota: quota && { ...quota, remaining: Math.min(quota.limit, quota.remaining + 1) },
+          quota: refundedQuota(quota),
           body: {
             role: 'assistant',
             content: `The research model is briefly unavailable, but here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`,
@@ -677,7 +796,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
       }
       return {
         httpStatus: 502,
-        quota: quota && { ...quota, remaining: Math.min(quota.limit, quota.remaining + 1) },
+        quota: refundedQuota(quota),
         body: { error: 'The model service is temporarily unavailable. Please try again.' },
       }
     } else {
@@ -728,10 +847,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   return {
     httpStatus: 200,
     // A reference-floor answer was refunded above; report the allowance as such.
-    quota:
-      quota && provider === 'reference'
-        ? { ...quota, remaining: Math.min(quota.limit, quota.remaining + 1) }
-        : quota,
+    quota: provider === 'reference' ? refundedQuota(quota) : quota,
     body: {
       role: 'assistant',
       content: safe.text,
@@ -769,7 +885,7 @@ function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Re
           send({ t: 'tool', label })
         }
 
-        const r = await composeAnswer(ctx, onTool)
+        const r = await composeSafely(ctx, onTool)
         const content = typeof r.body.content === 'string' ? r.body.content : ''
         for (const block of chunkForStream(content)) {
           send({ t: 'delta', text: block })
@@ -780,6 +896,7 @@ function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Re
           content,
           provider: (r.body.provider as string | undefined) ?? null,
           degraded: Boolean(r.body.degraded),
+          ...(r.body.degradedReason ? { degradedReason: r.body.degradedReason } : {}),
           ...(r.body.code ? { code: r.body.code } : {}),
           ...(r.body.stop ? { stop: r.body.stop } : {}),
           ...(r.body.error ? { error: r.body.error } : {}),

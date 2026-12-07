@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getUsage, TIERS } from '@/lib/api-keys'
 import { kv } from '@/lib/kv'
-import { readMetering, FREE_DAILY, IP_DAILY_MAX, GLOBAL_DAILY_CEILING } from '@/lib/agent-quota'
+import { readMetering, FREE_DAILY, IP_DAILY_MAX, FP_DAILY_MAX, GLOBAL_DAILY_CEILING } from '@/lib/agent-quota'
+import { budgetLimits } from '@/lib/agent-budget'
 import { passSalesEnabled, PASS_PRICE_CENTS, PASS_DAYS, PASS_DAILY_MAX } from '@/lib/agent-pass'
 import { getAgentBacklog } from '@/lib/agent-backlog'
+import { requireAdmin, ADMIN_NO_STORE } from '@/lib/admin-auth'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -12,20 +14,12 @@ export const dynamic = 'force-dynamic'
 // its tier, label, and usage (today + lifetime total), plus the anonymous
 // aggregate. This is the data that informs pricing/tier decisions.
 //
-// Auth: ADMIN_SECRET (falls back to CRON_SECRET) as a Bearer token. If neither
-// is set, it refuses to run in production and is open only in local dev.
+// Auth: the admin contract in src/lib/admin-auth.ts (docs/admin-api.md) —
+// `Authorization: Bearer <ADMIN_SECRET>`, constant-time compared; refused in
+// production when no secret is configured; never cached.
 export async function GET(req: NextRequest) {
-  const secret = process.env.ADMIN_SECRET || process.env.CRON_SECRET
-  if (secret) {
-    if (req.headers.get('authorization') !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-  } else if (process.env.NODE_ENV === 'production') {
-    return NextResponse.json(
-      { error: 'ADMIN_SECRET (or CRON_SECRET) is not set; refusing to expose usage unauthenticated in production.' },
-      { status: 503 },
-    )
-  }
+  const denied = requireAdmin(req)
+  if (denied) return denied
 
   const hashes = await kv.smembers('apikey:all')
   const keys = await Promise.all(
@@ -52,8 +46,10 @@ export async function GET(req: NextRequest) {
   const agent = {
     limits: {
       freePerVisitorPerDay: FREE_DAILY,
+      maxPerSessionFingerprintPerDay: FP_DAILY_MAX,
       maxPerIpPerDay: IP_DAILY_MAX,
       siteWideFreeRunsPerDay: GLOBAL_DAILY_CEILING,
+      perRequest: budgetLimits(),
     },
     pass: {
       salesEnabled: passSalesEnabled,
@@ -74,5 +70,5 @@ export async function GET(req: NextRequest) {
     agent,
     // Questions asked often enough to be a catalog or grounding gap.
     backlog: await getAgentBacklog(),
-  })
+  }, { headers: ADMIN_NO_STORE })
 }

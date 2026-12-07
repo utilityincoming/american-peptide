@@ -1,8 +1,9 @@
 // Grounding tools for the research agent. Each tool queries a free public
 // database (no API key) so the model can verify factual claims instead of
-// recalling them. Every executor has a hard timeout and truncates its output
-// so a slow or oversized upstream response cannot stall the request or blow up
-// model context / cost.
+// recalling them. Every executor has a hard timeout, reads at most
+// MAX_UPSTREAM_BYTES of an upstream body, and truncates its output, so a slow or
+// oversized upstream response cannot stall the request, exhaust memory, or blow
+// up model context / cost.
 
 import {
   computeBlend,
@@ -16,6 +17,7 @@ import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { cachedLookup } from '@/lib/kv'
 import { pubchemFetch } from '@/lib/pubchem-fetch'
+import { readJsonCapped, JsonTooLarge } from '@/lib/json-capped'
 
 export interface AgentTool {
   name: string
@@ -223,6 +225,9 @@ export const AGENT_TOOLS: AgentTool[] = [
 
 const TOOL_TIMEOUT_MS = 8000
 const MAX_TOOL_RESULT_CHARS = 6000
+/** Largest upstream body a lookup will read. Five full ClinicalTrials.gov
+ *  studies run ~250 KB; anything past 2 MB is not a normal answer. */
+export const MAX_UPSTREAM_BYTES = 2 * 1024 * 1024
 
 function truncate(s: string, max = MAX_TOOL_RESULT_CHARS): string {
   return s.length > max ? s.slice(0, max) + '\n…[truncated]' : s
@@ -250,9 +255,9 @@ async function loadJson(url: string): Promise<unknown> {
     let res: Response
     try {
       res = await fetch(url, { signal, headers: { Accept: 'application/json' }, cache: 'no-store' })
-      if (res.ok) return await res.json()
+      if (res.ok) return await readJsonCapped(res, MAX_UPSTREAM_BYTES)
     } catch (error) {
-      if (attempt || deadline.aborted || error instanceof SyntaxError) throw error
+      if (attempt || deadline.aborted || error instanceof SyntaxError || error instanceof JsonTooLarge) throw error
       await delay(250, undefined, { signal: deadline })
       continue
     }
@@ -284,7 +289,7 @@ function fetchPubchemJson(url: string): Promise<unknown> {
       void response?.body?.cancel().catch(() => {})
       throw new Error(`HTTP ${response?.status ?? 'throttled'}`)
     }
-    return await response.json()
+    return await readJsonCapped(response, MAX_UPSTREAM_BYTES)
   })
 }
 
