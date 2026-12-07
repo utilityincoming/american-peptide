@@ -29,9 +29,9 @@ jobs:
     env:
       CRON_SECRET: ${{ secrets.CRON_SECRET || 'ci-refresh-token' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -86,7 +86,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Open PR if the manifest changed
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           # GitHub deliberately does not trigger workflows for events raised by
           # the default GITHUB_TOKEN — it is how Actions avoids infinite loops.
