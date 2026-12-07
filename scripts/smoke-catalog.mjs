@@ -124,7 +124,7 @@ try {
       await listing.waitForURL(origin + '/go/absim-peptides?p=bpc-157')
       assert.deepEqual(JSON.parse(await listing.locator('body').innerText()), {
         status: 302,
-        location: 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide',
+        location: 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide&campaign=ampep',
       })
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
