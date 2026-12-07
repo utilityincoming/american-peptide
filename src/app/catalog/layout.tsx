@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
 import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
+import { CATALOG_COUNT_ROUNDED } from '@/lib/peptides'
 
 const SITE = 'https://americanpeptide.com'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Peptide Catalog — 100+ Research Compounds',
+    default: `Peptide Catalog — ${CATALOG_COUNT_ROUNDED} Research Compounds`,
     template: SUBPAGE_TITLE_TEMPLATE,
   },
   description:
-    'Browse 100+ research peptides — GLP-1 agonists, healing peptides, nootropics, longevity compounds, and more. Filter by category, indication, and FDA status. Free open reference.',
+    `Browse ${CATALOG_COUNT_ROUNDED} research peptides — GLP-1 agonists, healing peptides, nootropics, longevity compounds, and more. Filter by category, indication, and FDA status. Free open reference.`,
   alternates: { canonical: `${SITE}/catalog` },
   openGraph: {
-    title: 'Peptide Catalog — 100+ Research Compounds',
+    title: `Peptide Catalog — ${CATALOG_COUNT_ROUNDED} Research Compounds`,
     description:
-      'Browse 100+ research peptides by category, indication, and FDA status — semaglutide, tirzepatide, BPC-157, and more. Free open reference.',
+      `Browse ${CATALOG_COUNT_ROUNDED} research peptides by category, indication, and FDA status — semaglutide, tirzepatide, BPC-157, and more. Free open reference.`,
     url: `${SITE}/catalog`,
     type: 'website',
   },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { CATALOG_COUNT_ROUNDED } from '@/lib/peptides'
 
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/trials`
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Peptide Clinical Trials — ClinicalPulse | AmericanPeptide.com',
     description:
-      'Search active and completed clinical trials for semaglutide, tirzepatide, retatrutide, and 100+ research peptides.',
+      `Search active and completed clinical trials for semaglutide, tirzepatide, retatrutide, and ${CATALOG_COUNT_ROUNDED} research peptides.`,
   },
 }
 

@@ -6383,6 +6383,11 @@ export const LISTED_PEPTIDES: Peptide[] = PEPTIDES.filter((p) => !p.unlisted).so
  */
 export const CATALOG_COUNT = LISTED_PEPTIDES.length
 export const TOTAL_PEPTIDE_RECORDS = PEPTIDES.length
+/**
+ * The catalog size rounded down to ten, for copy that should not change on
+ * every new monograph (page titles, descriptions): "110+" for 116 entries.
+ */
+export const CATALOG_COUNT_ROUNDED = `${Math.floor(CATALOG_COUNT / 10) * 10}+`
 export const CATEGORY_COUNT = CATEGORIES.length
 export const CATALOG_FDA_APPROVED_COUNT = LISTED_PEPTIDES.filter(
   (p) => Boolean(p.fdaApproved),
