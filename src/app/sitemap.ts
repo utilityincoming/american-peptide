@@ -15,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/us-peptides', priority: 0.9 },
     { path: '/sources', priority: 0.9 },
     { path: '/vendors', priority: 0.8 },
+    // Partner resource hub (#319): indexable and linked from the footer, listed
+    // here so the sitemap matches what the site serves for crawling.
+    { path: '/buy', priority: 0.6 },
     { path: '/methodology', priority: 0.9 },
     // ── GLP-1 / Metabolic cluster ─────────────────────────
     { path: '/glp-1', priority: 0.9 },
