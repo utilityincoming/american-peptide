@@ -5,8 +5,7 @@ import { DESIGN_LAB, PEPTIDE_FORGE } from '@/lib/page-meta'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
+import Markdown, { preloadMarkdown } from '@/components/markdown/Markdown'
 import {
   Dna,
   Shuffle,
@@ -227,6 +226,7 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
     // Research-use acknowledgment, raised lazily at the first AI analysis.
     if (!(await ensureResearchAck())) return
     setAnalyzing(true)
+    preloadMarkdown()
     setAnalysisError(null)
     try {
       const res = await fetch('/api/analyze-peptide', {
@@ -614,7 +614,7 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
 
           {analysis ? (
             <div className="space-y-2 text-sm leading-relaxed text-ink/70 [&_a]:text-accent [&_a]:underline [&_h1]:text-base [&_h1]:font-semibold [&_h1]:text-ink [&_h2]:mt-3 [&_h2]:text-sm [&_h2]:font-semibold [&_h2]:text-ink/90 [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-ink/85 [&_strong]:text-ink/90 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{analysis}</ReactMarkdown>
+              <Markdown text={analysis} />
             </div>
           ) : (
             !analyzing && (

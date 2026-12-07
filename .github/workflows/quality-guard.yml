@@ -59,8 +59,8 @@ jobs:
             sleep 1
           done
 
-      # No browser needed: reads the chunks each page's HTML references.
-      - name: Check first-load JS (no catalog, per-page budgets)
+      # No browser needed: crawls from / and reads the chunks each page's HTML references.
+      - name: Check first-load JS on every page (no catalog, budgets)
         run: node scripts/smoke-bundle.mjs
 
       - name: Install Chromium

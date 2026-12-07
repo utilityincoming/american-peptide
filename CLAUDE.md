@@ -59,7 +59,11 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
 - Client bundles never import @/lib/peptides (the full catalog, ~150 KB gzip).
   A 'use client' page gets slim records from its server page.tsx (see
   catalog-card.ts, peptide-ref.ts, coa-core.ts). CI's scripts/smoke-bundle.mjs
-  fails on catalog text in first-load JS and on per-page size budgets. Text colours come from theme tokens (text-ink, text-ink-muted,
+  crawls every page linked from / and fails on catalog text in first-load JS
+  and on size budgets (its BUDGETS, else a site-wide default). Libraries only
+  needed after an interaction load on demand, e.g. Markdown through
+  src/components/markdown/Markdown.tsx.
+- Text colours come from theme tokens (text-ink, text-ink-muted,
   text-ink-subtle, text-accent*, var(--hue-*)), never low-opacity ink/accent or
   fixed hex; eslint flags those.
 
