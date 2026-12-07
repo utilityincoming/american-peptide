@@ -93,10 +93,11 @@ try {
       await search.fill('BPC-157')
       await page.getByRole('link', { name: 'View BPC-157', exact: true }).waitFor()
       await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor({ state: 'hidden' })
-      await page.getByRole('button', { name: 'Add BPC-157 to comparison' }).click()
+      await page.getByRole('button', { name: 'Compare BPC-157', exact: true, pressed: false }).click()
+      await page.getByRole('button', { name: 'Compare BPC-157', exact: true, pressed: true }).waitFor()
 
       await search.fill('Semaglutide')
-      await page.getByRole('button', { name: 'Add Semaglutide to comparison' }).click()
+      await page.getByRole('button', { name: 'Compare Semaglutide', exact: true, pressed: false }).click()
       await page.getByRole('link', { name: 'Compare', exact: true }).click()
       await page.waitForURL(origin + '/catalog/compare?ids=bpc-157,semaglutide')
       await page.getByRole('heading', { level: 1, name: /compare/i }).waitFor()

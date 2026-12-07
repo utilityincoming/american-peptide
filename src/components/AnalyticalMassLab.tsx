@@ -15,6 +15,8 @@ interface Props {
   reportedPurity?: string | null
   reportedContent?: string | null
   editable?: boolean
+  /** Outline level of the "Analytical mass lab" heading where it sits on the page. */
+  headingLevel?: 2 | 3
 }
 
 export default function AnalyticalMassLab({
@@ -25,7 +27,9 @@ export default function AnalyticalMassLab({
   editable,
   reportedPurity,
   reportedContent,
+  headingLevel = 3,
 }: Props) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const q = useAnalyticalQuery()
   const custom = editable && q.handoff.seq
   const sequence = custom || catalogSequence(raw) || ''
@@ -57,7 +61,7 @@ export default function AnalyticalMassLab({
       className="bench-well my-4 space-y-3 p-4 text-sm text-ink tabular-nums"
       aria-label="Analytical mass lab"
     >
-      <h3 className="text-lg font-semibold">Analytical mass lab</h3>
+      <Heading className="text-lg font-semibold">Analytical mass lab</Heading>
       <nav aria-label="Analytical tools" className="flex flex-wrap gap-4 text-accent underline">
         {!editable && <a href={toolHref('coa', state)}>Verify in COA Decoder</a>}
         {model && <a href={toolHref('forge', state)}>Open in PeptideForge</a>}

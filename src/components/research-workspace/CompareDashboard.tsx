@@ -211,7 +211,7 @@ export default function CompareDashboard({
           {catalogState === 'loading' && <p className="mt-3 text-sm text-ink-subtle" role="status">Loading the catalog…</p>}
           {catalogState === 'error' && <p className="mt-3 text-sm text-rose-300" role="alert">The catalog request failed.</p>}
           {catalogNote && <p className="mt-3 text-xs text-amber-200">{catalogNote}</p>}
-          <ul className="mt-3 max-h-72 overflow-auto" role="listbox" aria-label="Catalog matches" aria-multiselectable="true">
+          <ul className="mt-3 max-h-72 overflow-auto" aria-label="Catalog matches">
             {catalogState === 'ready' && matches.length === 0 && <li className="px-1 py-6 text-sm text-ink-subtle">No catalog matches.</li>}
             {matches.map((p) => {
               const on = ids.includes(p.slug)
@@ -219,13 +219,12 @@ export default function CompareDashboard({
                 <li key={p.slug}>
                   <button
                     type="button"
-                    role="option"
-                    aria-selected={on}
+                    aria-pressed={on}
                     onClick={() => toggle(p.slug)}
                     className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-sm hover:bg-surface ${on ? 'text-accent' : 'text-ink/80'}`}
                   >
                     <span>{p.name}</span>
-                    <span className="text-xs text-ink-subtle">{on ? 'selected' : 'add'}</span>
+                    <span className="text-xs text-ink-subtle" aria-hidden="true">{on ? 'selected' : 'add'}</span>
                   </button>
                 </li>
               )

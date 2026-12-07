@@ -203,7 +203,7 @@ export default function DevelopersPage() {
                 <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </div>
-                <h3 className="mb-1.5 text-sm font-semibold">{title}</h3>
+                <h2 className="mb-1.5 text-sm font-semibold">{title}</h2>
                 <p className="text-xs leading-relaxed text-ink-subtle">{body}</p>
               </div>
             ))}

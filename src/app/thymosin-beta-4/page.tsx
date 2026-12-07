@@ -190,7 +190,7 @@ export default function ThymosinBeta4Page() {
                 <ChevronRight className="h-4 w-4 text-ink-subtle" />
               </Link>
             ))}
-            <SourcingCard slugs={['tb-500']} accent="#A6F0CC" />
+            <SourcingCard slugs={['tb-500']} accent="var(--hue-mint)" />
           </aside>
         </div>
       </section>

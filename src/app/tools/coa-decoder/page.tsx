@@ -880,7 +880,7 @@ export default function CoaDecoderPage() {
           )}
           {report && <MindfulPartnerBridge variant="coa-decoder" slug={report.detectedPeptide?.slug} />}
 
-          <AnalyticalMassLab editable
+          <AnalyticalMassLab editable headingLevel={2}
             mw={report?.detectedPeptide ? getPeptideBySlug(report.detectedPeptide.slug)?.molecularWeight : undefined}
             reportedPurity={report?.fields.find(f=>f.key==='purity')?.value}
             reportedContent={report?.fields.find(f=>f.key==='peptideContent')?.value}

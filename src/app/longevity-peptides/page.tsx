@@ -301,7 +301,7 @@ export default function LongevityPage() {
             </div>
 
             {/* Where to source — trust-ranked directory (hidden on the app build) */}
-            <SourcingCard slugs={['mots-c', 'epitalon', 'ss-31', '5-amino-1mq', 'nad-plus']} accent="#818CF8" />
+            <SourcingCard slugs={['mots-c', 'epitalon', 'ss-31', '5-amino-1mq', 'nad-plus']} accent="var(--accent-indigo)" />
           </aside>
         </div>
       </div>

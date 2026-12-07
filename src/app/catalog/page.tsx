@@ -683,13 +683,9 @@ function PeptideCard({
           onClick={onToggle}
           disabled={disableAdd}
           aria-pressed={selected}
-          aria-label={
-            selected
-              ? `Remove ${peptide.name} from comparison`
-              : disableAdd
-              ? `Comparison full (max ${MAX_COMPARE})`
-              : `Add ${peptide.name} to comparison`
-          }
+          // Starts with the visible word so voice control can target it; aria-pressed
+          // carries whether the peptide is already in the comparison.
+          aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
           className={
             'relative z-20 inline-flex h-7 shrink-0 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ' +
             (selected
@@ -817,13 +813,9 @@ function PeptideListRow({
         onClick={onToggle}
         disabled={disableAdd}
         aria-pressed={selected}
-        aria-label={
-          selected
-            ? `Remove ${peptide.name} from comparison`
-            : disableAdd
-            ? `Comparison full (max ${MAX_COMPARE})`
-            : `Add ${peptide.name} to comparison`
-        }
+        // Starts with the visible word so voice control can target it; aria-pressed
+        // carries whether the peptide is already in the comparison.
+        aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
         className={
           'relative z-20 inline-flex h-7 shrink-0 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ' +
           (selected

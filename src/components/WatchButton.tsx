@@ -26,7 +26,8 @@ export default function WatchButton({ slug }: { slug: string }) {
             ? 'border-accent/40 bg-accent/[0.10] text-accent'
             : 'border-hairline-strong text-ink/70 hover:border-ink/25 hover:text-ink')
         }
-        style={{ opacity: ready ? 1 : 0.6 }}
+        // Saved state lives in localStorage, so the button waits for hydration.
+        disabled={!ready}
       >
         {watched ? <Check className="h-4 w-4" /> : <Star className="h-4 w-4" />}
         {watched ? 'In Saved Workspace' : 'Add to Saved Workspace'}
