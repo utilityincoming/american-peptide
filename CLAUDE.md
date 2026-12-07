@@ -53,6 +53,11 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
   (Research Pass + agent access, used by /research and /research/pass).
 - API errors carry a machine-readable `code` next to the human `error`
   (e.g. quota_exhausted, capacity, unpaid, invalid, expired, unavailable).
+- Accessibility is held at zero axe violations (WCAG 2.2 AA, light and dark).
+  CI runs scripts/smoke-a11y.mjs; add a path to its PAGES list for each new kind
+  of page. Text colours come from theme tokens (text-ink, text-ink-muted,
+  text-ink-subtle, text-accent*, var(--hue-*)), never low-opacity ink/accent or
+  fixed hex; eslint flags those.
 
 ## External APIs (all free, no keys required)
 - PubChem: https://pubchem.ncbi.nlm.nih.gov/rest/pug/

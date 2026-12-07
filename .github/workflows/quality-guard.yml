@@ -74,6 +74,9 @@ jobs:
       - name: Check analytical tool handoffs
         run: node scripts/smoke-analytical-handoffs.mjs
 
+      - name: Check accessibility (axe, light and dark)
+        run: node scripts/smoke-a11y.mjs
+
       # Crawl internal links only — external link rot is flaky in CI (rate
       # limits, bot blocking) and would make this guard noisy. PubChem image
       # proxy URLs have a local origin but still fetch the external upstream.
