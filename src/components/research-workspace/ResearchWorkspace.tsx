@@ -98,7 +98,7 @@ export default function ResearchWorkspace() {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-sm text-ink/50">{TOOLS.find((t) => t.id === tool)?.blurb}</p>
+        <p className="mt-3 text-sm text-ink-subtle">{TOOLS.find((t) => t.id === tool)?.blurb}</p>
         <div className="mt-6" role="tabpanel" id={`panel-${tool}`} aria-labelledby={`tab-${tool}`}>
           <WorkspaceErrorBoundary key={tool}>
             {tool === 'compare' && <CompareDashboard ids={ids} onIds={setIds} />}

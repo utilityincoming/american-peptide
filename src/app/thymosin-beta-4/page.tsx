@@ -93,7 +93,7 @@ export default function ThymosinBeta4Page() {
             43-mer holds G-actin. The first four residues, once clipped, are Ac-SDKP. Residues
             17–23 are what gets bottled as TB-500.
           </p>
-          <div className="mt-8 flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm text-amber-200/80">
+          <div className="mt-8 flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm text-amber-200">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
             <span>
               Research reference. Thymosin β4 is not FDA-approved. Early wound trials exist;
@@ -185,9 +185,9 @@ export default function ThymosinBeta4Page() {
               <Link key={item.href} href={item.href} className="flex items-center justify-between rounded-xl border border-hairline bg-fill px-4 py-3 hover:border-ink/20">
                 <span>
                   <span className="block text-sm font-medium">{item.label}</span>
-                  <span className="block text-xs text-ink/50">{item.sub}</span>
+                  <span className="block text-xs text-ink-subtle">{item.sub}</span>
                 </span>
-                <ChevronRight className="h-4 w-4 text-ink/30" />
+                <ChevronRight className="h-4 w-4 text-ink-subtle" />
               </Link>
             ))}
             <SourcingCard slugs={['tb-500']} accent="#A6F0CC" />

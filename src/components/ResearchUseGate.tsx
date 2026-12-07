@@ -168,7 +168,7 @@ export default function ResearchUseGate() {
               type="button"
               onClick={acknowledge}
               aria-label="Dismiss notice"
-              className="-m-1 shrink-0 rounded-lg p-1 text-ink/40 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+              className="-m-1 shrink-0 rounded-lg p-1 text-ink-subtle transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -208,7 +208,7 @@ export default function ResearchUseGate() {
               className="space-y-3 text-sm leading-relaxed text-ink/60"
             >
               <DisclaimerBody />
-              <p className="text-ink/50">
+              <p className="text-ink-subtle">
                 Acknowledge to continue with this research tool.
               </p>
             </div>

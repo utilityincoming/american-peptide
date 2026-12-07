@@ -64,14 +64,14 @@ const LABS: { id: Lab; label: string; Icon: typeof Activity }[] = [
 const selectClass =
   'w-full rounded-lg border border-hairline-strong bg-fill px-3 py-2 text-sm text-ink focus:border-accent/50 focus:outline-none'
 const inputClass =
-  'w-full rounded-lg border border-hairline-strong bg-fill px-3 py-2 text-sm text-ink placeholder:text-ink/35 focus:border-accent/50 focus:outline-none'
+  'w-full rounded-lg border border-hairline-strong bg-fill px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/50 focus:outline-none'
 
 function HalfLifeNote({ rec }: { rec: PkRecord }) {
   if (!rec.halfLifeHours) return null
   const { low, high } = rec.halfLifeHours
   const range = low === high ? fmtDuration(low) : `${fmtDuration(low)} – ${fmtDuration(high)}`
   return (
-    <p className="text-xs text-ink/45">
+    <p className="text-xs text-ink-subtle">
       Half-life {range} · {rec.sourceNote}
     </p>
   )
@@ -81,7 +81,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
       <div className="text-lg font-semibold text-ink/90">{value}</div>
-      <div className="text-xs text-ink/50">{label}</div>
+      <div className="text-xs text-ink-subtle">{label}</div>
     </div>
   )
 }
@@ -97,7 +97,7 @@ export default function PkCalculators({ initialSlug }: { initialSlug?: string })
           Beta
         </span>
       </div>
-      <p className="mb-4 text-xs leading-relaxed text-ink/50">
+      <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
         Published half-lives, turned into rough steady-state, clearance, interaction and cost estimates. A
         single-compartment approximation for research reference — not dosing advice. Compounds with no established
         human half-life are omitted.
@@ -386,7 +386,7 @@ function PkCurveSvg({
         />
       </svg>
 
-      <p className="mt-1.5 text-[11px] leading-relaxed text-ink/50">
+      <p className="mt-1.5 text-[11px] leading-relaxed text-ink-subtle">
         {PK_SCOPE_NOTE}. Single-compartment first-order model (t½ = {fmtDuration(halfLifeHours)}).
       </p>
     </div>
@@ -463,7 +463,7 @@ function SteadyStateLab({ initialSlug }: { initialSlug?: string }) {
           steadyStateHours={tss}
         />
       )}
-      <p className="text-xs leading-relaxed text-ink/45">
+      <p className="text-xs leading-relaxed text-ink-subtle">
         Accumulation above ~1.2× means repeated doses build up before leveling off; a peak-to-trough near 1×
         means a flat profile between doses. Both assume a fixed dose at a fixed interval.
       </p>
@@ -540,7 +540,7 @@ function ClearanceLab({ initialSlug }: { initialSlug?: string }) {
           </div>
         ))}
       </div>
-      <p className="text-xs leading-relaxed text-ink/45">
+      <p className="text-xs leading-relaxed text-ink-subtle">
         Estimated time for a single dose to wash out, from the compound&apos;s elimination half-life. First-order
         decay only — it ignores tissue binding and active metabolites.
       </p>
@@ -609,7 +609,7 @@ function InteractionLab({ initialSlug }: { initialSlug?: string }) {
               <button
                 onClick={() => setSelected(selected.filter((x) => x !== s))}
                 aria-label="Remove"
-                className="text-ink/40 hover:text-red-400"
+                className="text-ink-subtle hover:text-red-400"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -619,7 +619,7 @@ function InteractionLab({ initialSlug }: { initialSlug?: string }) {
       )}
 
       {selected.length < 2 ? (
-        <p className="rounded-xl border border-dashed border-hairline bg-fill px-4 py-6 text-center text-sm text-ink/50">
+        <p className="rounded-xl border border-dashed border-hairline bg-fill px-4 py-6 text-center text-sm text-ink-subtle">
           Add two or more compounds to scan for overlapping mechanisms and shared-vial compatibility.
         </p>
       ) : (
@@ -694,7 +694,7 @@ function InteractionLab({ initialSlug }: { initialSlug?: string }) {
           )}
         </div>
       )}
-      <p className="text-xs leading-relaxed text-ink/45">
+      <p className="text-xs leading-relaxed text-ink-subtle">
         A conservative scan for shared pharmacological pathways — a prompt to read further, not a clinical
         interaction database. It will not catch every interaction.
       </p>
@@ -737,7 +737,7 @@ function CostLab() {
         />
         <Stat value={perDose != null ? fmtMoney(perDose) : '—'} label="Cost per dose" />
       </div>
-      <p className="text-xs leading-relaxed text-ink/45">
+      <p className="text-xs leading-relaxed text-ink-subtle">
         Doses per vial = vial mass ÷ dose. Track vials with a running cost-per-dose in the{' '}
         <Link href="/tools/tracker" className="text-accent hover:underline">
           protocol tracker

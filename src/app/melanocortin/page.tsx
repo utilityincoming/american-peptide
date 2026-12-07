@@ -67,7 +67,7 @@ const DRUGS: Drug[] = [
     approvedYear: 2020,
     expandedIndications: 'Bardet-Biedl syndrome, Alström syndrome',
     route: 'Daily subcutaneous injection',
-    accent: '#7EE0B5',
+    accent: 'var(--hue-green)',
   },
   {
     id: 'bremelanotide',
@@ -82,7 +82,7 @@ const DRUGS: Drug[] = [
     approvedYear: 2019,
     route: 'On-demand subcutaneous injection',
     note: 'Derived from Melanotan II',
-    accent: '#818cf8',
+    accent: 'var(--accent-indigo)',
   },
   {
     id: 'afamelanotide',
@@ -96,7 +96,7 @@ const DRUGS: Drug[] = [
     approvedYear: 2019,
     route: 'Subcutaneous implant every 2 months',
     note: 'Increases eumelanin production',
-    accent: '#f59e0b',
+    accent: 'var(--hue-amber)',
   },
 ]
 
@@ -187,7 +187,7 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-8">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent/60">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
         {eyebrow}
       </p>
       <h2 className="mb-2 text-2xl font-bold tracking-tight text-ink md:text-3xl">{title}</h2>
@@ -199,7 +199,7 @@ function SectionHeader({
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink/25">
+      <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink-subtle">
         {label}
       </p>
       <p className="text-xs leading-relaxed text-ink/60">{value}</p>
@@ -211,7 +211,7 @@ function Tag({ label, accent = false }: { label: string; accent?: boolean }) {
   return (
     <span
       className={`rounded-md px-2.5 py-1 text-[11px] font-medium ${
-        accent ? 'bg-accent/10 text-accent' : 'bg-fill-strong text-ink/50'
+        accent ? 'bg-accent/10 text-accent' : 'bg-fill-strong text-ink-subtle'
       }`}
     >
       {label}
@@ -226,7 +226,7 @@ function DrugCard({ drug }: { drug: Drug }) {
     <div
       className="group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300"
       style={{
-        borderColor: open ? `${drug.accent}40` : 'rgba(255,255,255,0.07)',
+        borderColor: open ? `color-mix(in srgb, ${drug.accent} 25%, transparent)` : 'rgba(255,255,255,0.07)',
         backgroundColor: open ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.025)',
       }}
     >
@@ -247,7 +247,7 @@ function DrugCard({ drug }: { drug: Drug }) {
               <span
                 className="rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
                 style={{
-                  backgroundColor: `${drug.accent}18`,
+                  backgroundColor: `color-mix(in srgb, ${drug.accent} 9%, transparent)`,
                   color: drug.accent,
                 }}
               >
@@ -259,9 +259,9 @@ function DrugCard({ drug }: { drug: Drug }) {
           <div
             className="flex-shrink-0 rounded-lg border px-3 py-1 text-xs font-semibold"
             style={{
-              borderColor: `${drug.accent}35`,
+              borderColor: `color-mix(in srgb, ${drug.accent} 21%, transparent)`,
               color: drug.accent,
-              backgroundColor: `${drug.accent}10`,
+              backgroundColor: `color-mix(in srgb, ${drug.accent} 6%, transparent)`,
             }}
           >
             {drug.targetShort}
@@ -282,10 +282,10 @@ function DrugCard({ drug }: { drug: Drug }) {
             <DetailRow label="Structure" value={drug.structure} />
             {drug.sequence && (
               <div>
-                <p className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-ink/25">
+                <p className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-ink-subtle">
                   Sequence
                 </p>
-                <code className="block font-mono text-xs leading-relaxed text-accent/80">
+                <code className="block font-mono text-xs leading-relaxed text-accent">
                   {drug.sequence}
                 </code>
               </div>
@@ -302,7 +302,7 @@ function DrugCard({ drug }: { drug: Drug }) {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-1.5 rounded-lg border border-hairline-strong px-3 py-1.5 text-xs font-medium text-ink/50 transition-colors hover:border-ink/20 hover:text-ink"
+            className="flex items-center gap-1.5 rounded-lg border border-hairline-strong px-3 py-1.5 text-xs font-medium text-ink-subtle transition-colors hover:border-ink/20 hover:text-ink"
           >
             {open ? (
               <>
@@ -319,7 +319,7 @@ function DrugCard({ drug }: { drug: Drug }) {
               `Tell me about ${drug.name} (${drug.brand}) as a melanocortin receptor agonist — mechanism, clinical data, and development history`,
             )}`}
             className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-80"
-            style={{ backgroundColor: `${drug.accent}15`, color: drug.accent }}
+            style={{ backgroundColor: `color-mix(in srgb, ${drug.accent} 8%, transparent)`, color: drug.accent }}
           >
             Ask AI <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -345,19 +345,19 @@ function ReceptorCard({ receptor }: { receptor: Receptor }) {
       </div>
       <div className="space-y-2.5 text-xs">
         <div>
-          <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink/25">
+          <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink-subtle">
             Location
           </p>
-          <p className="text-ink/50">{receptor.location}</p>
+          <p className="text-ink-subtle">{receptor.location}</p>
         </div>
         <div>
-          <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink/25">
+          <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink-subtle">
             Function
           </p>
-          <p className="leading-relaxed text-ink/50">{receptor.primaryFunction}</p>
+          <p className="leading-relaxed text-ink-subtle">{receptor.primaryFunction}</p>
         </div>
         <div>
-          <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink/25">
+          <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-widest text-ink-subtle">
             Key agonist
           </p>
           <p
@@ -429,7 +429,7 @@ function ToolCard({
     >
       <div
         className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl ${
-          accent ? 'bg-accent/15 text-accent' : 'bg-fill-strong text-ink/50'
+          accent ? 'bg-accent/15 text-accent' : 'bg-fill-strong text-ink-subtle'
         }`}
       >
         {icon}
@@ -474,7 +474,7 @@ export default function MelanocortinPage() {
         <span className="text-sm font-medium text-ink/70">
           Melanocortin Research Hub
         </span>
-        <div className="flex items-center gap-1.5 text-xs text-ink/25">
+        <div className="flex items-center gap-1.5 text-xs text-ink-subtle">
           <Calendar className="h-3.5 w-3.5" />
           Last updated: May 2026
         </div>
@@ -494,11 +494,11 @@ export default function MelanocortinPage() {
           <h1 className="mb-5 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
             Melanocortin Agonist
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#818cf8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               Research Hub
             </span>
           </h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-ink/50">
+          <p className="max-w-2xl text-lg leading-relaxed text-ink-subtle">
             Exploring MC1R–MC5R receptor agonists — from FDA-approved therapeutics to
             next-generation candidates. 3 approved therapies · 5 receptor subtypes · expanding
             pipeline.
@@ -573,7 +573,7 @@ export default function MelanocortinPage() {
                 Relative binding activity across MC1R–MC5R for each FDA-approved agonist
               </p>
             </div>
-            <p className="mb-6 flex items-center gap-1.5 text-[10px] text-ink/25">
+            <p className="mb-6 flex items-center gap-1.5 text-[10px] text-ink-subtle">
               <Info className="h-3 w-3 flex-shrink-0" />
               Normalized relative values (0–100) for visualization only — not exact K<sub>i</sub> or
               EC<sub>50</sub> data.
@@ -679,9 +679,9 @@ export default function MelanocortinPage() {
               <Link href="/" className="transition-colors hover:text-ink/60">
                 AmericanPeptide.com
               </Link>
-              <span className="text-ink/15">·</span>
+              <span className="text-ink-subtle">·</span>
               <span>Melanocortin Research Hub</span>
-              <span className="text-ink/15">·</span>
+              <span className="text-ink-subtle">·</span>
               <span className="flex items-center gap-1">
                 <Calendar className="h-3 w-3" /> May 2026
               </span>
@@ -695,8 +695,8 @@ export default function MelanocortinPage() {
           </div>
 
           <div className="rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-5 py-4">
-            <p className="text-xs leading-relaxed text-amber-400/60">
-              <span className="font-semibold text-amber-400/80">Research Disclaimer: </span>
+            <p className="text-xs leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">Research Disclaimer: </span>
               This page contains curated scientific information for research purposes only. Regulatory
               approval status, clinical trial phases, pipeline timelines, and receptor binding data
               reflect publicly available information as of May 2026 and may not reflect current

@@ -96,7 +96,7 @@ export default function CompatibilityGuidePage() {
         <Link href="/learn" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Learn
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="text-sm font-medium">Compatibility &amp; stability</span>
       </header>
 
@@ -114,7 +114,7 @@ export default function CompatibilityGuidePage() {
         <div className="relative mx-auto max-w-5xl">
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Peptide compatibility{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               &amp; stability
             </span>
           </h1>
@@ -133,7 +133,7 @@ export default function CompatibilityGuidePage() {
           <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
             What decides compatibility
           </h2>
-          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink/50">
+          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Three physicochemical factors govern whether peptides can share a
             solution without degrading each other faster.
           </p>
@@ -147,7 +147,7 @@ export default function CompatibilityGuidePage() {
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </span>
                 <h3 className="mb-1 text-sm font-semibold tracking-tight">{title}</h3>
-                <p className="text-[12.5px] leading-relaxed text-ink/50">{body}</p>
+                <p className="text-[12.5px] leading-relaxed text-ink-subtle">{body}</p>
               </div>
             ))}
           </div>
@@ -160,7 +160,7 @@ export default function CompatibilityGuidePage() {
           <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
             How peptides degrade
           </h2>
-          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink/50">
+          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Degradation is invisible to the eye — a clear solution can be well
             on its way to breaking down. The common pathways:
           </p>
@@ -171,7 +171,7 @@ export default function CompatibilityGuidePage() {
                 className="rounded-xl border border-hairline bg-fill px-4 py-3"
               >
                 <p className="mb-0.5 text-sm font-semibold text-ink/85">{term}</p>
-                <p className="text-[12.5px] leading-relaxed text-ink/50">{desc}</p>
+                <p className="text-[12.5px] leading-relaxed text-ink-subtle">{desc}</p>
               </div>
             ))}
           </div>
@@ -186,7 +186,7 @@ export default function CompatibilityGuidePage() {
           </h2>
           <ul className="space-y-3 text-sm leading-relaxed text-ink/65">
             <li className="flex gap-3">
-              <Droplets className="mt-0.5 h-4 w-4 shrink-0 text-accent/70" />
+              <Droplets className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>
                 <span className="font-medium text-ink/85">Reconstitute each peptide in its own vial.</span>{' '}
                 It&apos;s the standard for a reason — it keeps every component in
@@ -194,7 +194,7 @@ export default function CompatibilityGuidePage() {
               </span>
             </li>
             <li className="flex gap-3">
-              <Snowflake className="mt-0.5 h-4 w-4 shrink-0 text-accent/70" />
+              <Snowflake className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>
                 <span className="font-medium text-ink/85">Don&apos;t co-store a blend.</span>{' '}
                 Combining lyophilized or reconstituted peptides into one vial for
@@ -202,7 +202,7 @@ export default function CompatibilityGuidePage() {
               </span>
             </li>
             <li className="flex gap-3">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent/70" />
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>
                 <span className="font-medium text-ink/85">Protect from heat, light, freeze–thaw.</span>{' '}
                 Refrigerate reconstituted material, minimize time in solution,
@@ -249,7 +249,7 @@ export default function CompatibilityGuidePage() {
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-2 text-lg font-semibold tracking-tight">
             Related tools{' '}
-            <span className="ml-1 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400/80">
+            <span className="ml-1 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
               Beta
             </span>
           </h2>
@@ -277,8 +277,8 @@ export default function CompatibilityGuidePage() {
           </div>
 
           <div className="mt-8 rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-            <p className="text-[11px] leading-relaxed text-amber-400/65">
-              <span className="font-semibold text-amber-400/85">
+            <p className="text-[11px] leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">
                 Research use only.
               </span>{' '}
               This guide is educational and does not constitute medical advice,

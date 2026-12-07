@@ -108,7 +108,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                           // A static, reused COA is the case where a missing date
                           // is genuinely load-bearing: nothing ties the paperwork
                           // to the vial in the box.
-                          <span className="inline-flex items-center gap-1 text-[11px] text-amber-400/80">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-amber-400">
                             <Info className="h-3 w-3 shrink-0" strokeWidth={2} />
                             COA undated — request a lot-matched, dated COA
                           </span>

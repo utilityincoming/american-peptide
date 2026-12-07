@@ -38,7 +38,7 @@ const LEVELS = [
   {
     level: '1',
     label: 'In vitro (cell culture)',
-    color: '#60A5FA',
+    color: 'var(--accent-blue)',
     strength: 'Weakest',
     what: 'Experiments on cells or cell lines in a dish — no organism, no pharmacokinetics, no immune system, no tissue context.',
     tells: 'A compound can interact with a receptor or pathway. Necessary for initial mechanism work.',
@@ -48,7 +48,7 @@ const LEVELS = [
   {
     level: '2',
     label: 'In vivo — rodent models',
-    color: '#A6F0CC',
+    color: 'var(--hue-mint)',
     strength: 'Moderate (preclinical)',
     what: 'Studies in living animals — usually rats or mice, often using disease models (surgically created tendon injuries, chemically induced colitis, diet-induced obesity).',
     tells: 'A compound can produce measurable effects in a mammalian biological system, with real pharmacokinetics and immune responses.',
@@ -58,7 +58,7 @@ const LEVELS = [
   {
     level: '3',
     label: 'Phase 1 — human safety/PK',
-    color: '#FBBF24',
+    color: 'var(--hue-amber)',
     strength: 'Human safety only',
     what: 'First-in-human trials, typically small (20–100 participants), focused on safety, tolerability, pharmacokinetics, and dose-finding.',
     tells: 'The compound is not acutely toxic at studied doses in humans, and provides PK data (half-life, Cmax, AUC). Does not establish efficacy.',
@@ -68,7 +68,7 @@ const LEVELS = [
   {
     level: '4',
     label: 'Phase 2 — signal of efficacy',
-    color: '#FB923C',
+    color: 'var(--hue-orange)',
     strength: 'Indicative (not confirmatory)',
     what: 'Randomized trials in people with the target condition — typically 50–500 participants — testing whether a signal of efficacy exists at a tolerable dose.',
     tells: 'The compound shows a preliminary efficacy signal in the target population. Sufficient to justify a larger trial.',
@@ -78,7 +78,7 @@ const LEVELS = [
   {
     level: '5',
     label: 'Phase 3 — confirmatory efficacy',
-    color: '#F472B6',
+    color: 'var(--hue-pink)',
     strength: 'Strong (registration standard)',
     what: 'Large randomized, usually placebo-controlled trials (hundreds to thousands of participants) designed to confirm efficacy and establish safety at scale. The standard for regulatory approval.',
     tells: 'The compound produces a reliable benefit in the studied population at a studied dose, and the safety profile is characterized.',
@@ -88,7 +88,7 @@ const LEVELS = [
   {
     level: '6',
     label: 'FDA approval + post-market (Phase 4)',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     strength: 'Strongest (for approved indication only)',
     what: 'Regulatory approval means the Phase 3 evidence met the FDA standard for safety and efficacy for a specific indication. Post-approval surveillance continues.',
     tells: 'The compound is reliably beneficial for the approved indication in the studied population. Real-world use data accumulates after approval.',
@@ -180,7 +180,7 @@ export default function EvidenceHierarchyPage() {
 
       <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link href="/learn" className="text-sm text-ink-subtle hover:text-ink transition-colors">Learn</Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="text-sm font-medium truncate">Evidence hierarchy</span>
       </header>
 
@@ -194,7 +194,7 @@ export default function EvidenceHierarchyPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             How to read
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               peptide research
             </span>
           </h1>
@@ -224,7 +224,7 @@ export default function EvidenceHierarchyPage() {
                     )}
                     {/* Level badge */}
                     <div className="relative mt-1 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold"
-                      style={{ borderColor: l.color, color: l.color, backgroundColor: `${l.color}12` }}>
+                      style={{ borderColor: l.color, color: l.color, backgroundColor: `color-mix(in srgb, ${l.color} 7%, transparent)` }}>
                       {l.level}
                     </div>
                     <div className="mb-8 flex-1 rounded-xl border border-hairline bg-fill p-5">
@@ -279,15 +279,15 @@ export default function EvidenceHierarchyPage() {
                   </thead>
                   <tbody className="divide-y divide-hairline">
                     {[
-                      { compounds: [{ label: 'Semaglutide', slug: 'semaglutide' }, { label: 'Tirzepatide', slug: 'tirzepatide' }], level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Multiple large RCTs; head-to-head data' },
-                      { compounds: [{ label: 'Tesamorelin', slug: 'tesamorelin' }], level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Approved for specific HIV-related indication only' },
-                      { compounds: [{ label: 'PT-141 (Bremelanotide)', slug: 'pt-141' }], level: 'Phase 3 + FDA approved', color: '#7EE0B5', note: 'Approved for HSDD in premenopausal women' },
-                      { compounds: [{ label: 'SS-31 / Elamipretide', slug: 'ss-31' }], level: 'Phase 2–3 (investigational)', color: '#FB923C', note: 'Clinical trials in mitochondrial disease; not approved' },
-                      { compounds: [{ label: 'Retatrutide', slug: 'retatrutide' }], level: 'Phase 2', color: '#FBBF24', note: 'Phase 2 weight-loss data; Phase 3 ongoing' },
-                      { compounds: [{ label: 'Cagrilintide', slug: 'cagrilintide' }, { label: 'CJC-1295', slug: 'cjc-1295-with-dac' }], level: 'Phase 1–2', color: '#FBBF24', note: 'Human PK/PD data; limited efficacy trials' },
-                      { compounds: [{ label: 'Semax', slug: 'semax' }, { label: 'Selank', slug: 'selank' }], level: 'Clinical (Russia)', color: '#60A5FA', note: 'Approved in Russia; limited independent RCT data' },
-                      { compounds: [{ label: 'BPC-157', slug: 'bpc-157' }, { label: 'TB-500', slug: 'tb-500' }, { label: 'MOTS-c', slug: 'mots-c' }], level: 'Preclinical only', color: '#94A3B8', note: 'No completed controlled human trials' },
-                      { compounds: [{ label: 'Epitalon', slug: 'epitalon' }, { label: 'DSIP', slug: 'dsip' }], level: 'Preclinical (limited)', color: '#94A3B8', note: 'Evidence concentrated or mechanistically incomplete' },
+                      { compounds: [{ label: 'Semaglutide', slug: 'semaglutide' }, { label: 'Tirzepatide', slug: 'tirzepatide' }], level: 'Phase 3 + FDA approved', color: 'var(--hue-green)', note: 'Multiple large RCTs; head-to-head data' },
+                      { compounds: [{ label: 'Tesamorelin', slug: 'tesamorelin' }], level: 'Phase 3 + FDA approved', color: 'var(--hue-green)', note: 'Approved for specific HIV-related indication only' },
+                      { compounds: [{ label: 'PT-141 (Bremelanotide)', slug: 'pt-141' }], level: 'Phase 3 + FDA approved', color: 'var(--hue-green)', note: 'Approved for HSDD in premenopausal women' },
+                      { compounds: [{ label: 'SS-31 / Elamipretide', slug: 'ss-31' }], level: 'Phase 2–3 (investigational)', color: 'var(--hue-orange)', note: 'Clinical trials in mitochondrial disease; not approved' },
+                      { compounds: [{ label: 'Retatrutide', slug: 'retatrutide' }], level: 'Phase 2', color: 'var(--hue-amber)', note: 'Phase 2 weight-loss data; Phase 3 ongoing' },
+                      { compounds: [{ label: 'Cagrilintide', slug: 'cagrilintide' }, { label: 'CJC-1295', slug: 'cjc-1295-with-dac' }], level: 'Phase 1–2', color: 'var(--hue-amber)', note: 'Human PK/PD data; limited efficacy trials' },
+                      { compounds: [{ label: 'Semax', slug: 'semax' }, { label: 'Selank', slug: 'selank' }], level: 'Clinical (Russia)', color: 'var(--accent-blue)', note: 'Approved in Russia; limited independent RCT data' },
+                      { compounds: [{ label: 'BPC-157', slug: 'bpc-157' }, { label: 'TB-500', slug: 'tb-500' }, { label: 'MOTS-c', slug: 'mots-c' }], level: 'Preclinical only', color: 'var(--hue-slate)', note: 'No completed controlled human trials' },
+                      { compounds: [{ label: 'Epitalon', slug: 'epitalon' }, { label: 'DSIP', slug: 'dsip' }], level: 'Preclinical (limited)', color: 'var(--hue-slate)', note: 'Evidence concentrated or mechanistically incomplete' },
                     ].map((r) => (
                       <tr key={r.compounds[0].slug}>
                         <td className="py-3 pr-6 font-medium text-ink/70">
@@ -306,7 +306,7 @@ export default function EvidenceHierarchyPage() {
                         </td>
                         <td className="py-3 pr-6">
                           <span className="rounded-full px-2 py-0.5 text-[10px] font-medium"
-                            style={{ backgroundColor: `${r.color}15`, color: r.color }}>
+                            style={{ backgroundColor: `color-mix(in srgb, ${r.color} 8%, transparent)`, color: r.color }}>
                             {r.level}
                           </span>
                         </td>
@@ -348,7 +348,7 @@ export default function EvidenceHierarchyPage() {
                     <p className="text-sm font-medium text-ink/70 group-hover:text-ink">{l.label}</p>
                     <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-ink-subtle" />
                 </Link>
               ))}
             </div>

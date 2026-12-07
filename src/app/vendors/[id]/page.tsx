@@ -82,7 +82,7 @@ export async function generateMetadata({
   }
 }
 
-const A = '#7EE0B5'
+const A = 'var(--hue-green)'
 
 export default async function VendorReviewPage({
   params,
@@ -163,11 +163,11 @@ export default async function VendorReviewPage({
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <Link href="/vendors" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Vendor reviews
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">{v.name}</span>
       </header>
 
@@ -229,13 +229,13 @@ export default async function VendorReviewPage({
       <div className="mx-auto max-w-4xl space-y-12 px-6 py-12 md:px-10">
         {/* Verdict */}
         <section className="rounded-2xl border border-accent/15 bg-accent/[0.04] p-6">
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent/80">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
             The verdict
           </h2>
           <p className="text-sm leading-relaxed text-ink/70">{verdictLead}</p>
           {v.notes && (
             <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-ink-subtle">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400/70" strokeWidth={2} />
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" strokeWidth={2} />
               <span>{v.notes}</span>
             </p>
           )}
@@ -246,7 +246,7 @@ export default async function VendorReviewPage({
           <section className="rounded-xl border border-amber-400/25 bg-amber-400/[0.05] p-5">
             <div className="mb-2 flex items-center gap-2">
               <Star className="h-3.5 w-3.5 text-amber-300" />
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300/90">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
                 Why they hold the featured slot
               </h2>
             </div>
@@ -255,7 +255,7 @@ export default async function VendorReviewPage({
               This is a paid placement. It buys position, not a better score — the{' '}
               {score}/100 above is earned from published evidence exactly like every
               other vendor&rsquo;s, and it never moves the ranking on{' '}
-              <Link href="/us-peptides" className="text-accent hover:underline">
+              <Link href="/us-peptides" className="text-accent underline underline-offset-2">
                 the directory
               </Link>
               .
@@ -272,7 +272,7 @@ export default async function VendorReviewPage({
             Every point is earned from a transparency signal {v.name} publishes —
             weighted by what actually protects a researcher. A vendor cannot buy a
             better score;{' '}
-            <Link href="/methodology" className="text-accent hover:underline">
+            <Link href="/methodology" className="text-accent underline underline-offset-2">
               the Standard
             </Link>{' '}
             is the same for everyone.
@@ -298,14 +298,13 @@ export default async function VendorReviewPage({
             {signals.map((s) => (
               <div
                 key={s.key}
-                className="flex items-start gap-3 rounded-xl border border-hairline bg-fill p-4"
-                style={s.earned ? undefined : { opacity: 0.6 }}
+                className={`flex items-start gap-3 rounded-xl border p-4 ${s.earned ? 'border-hairline bg-fill' : 'border-dashed border-hairline'}`}
               >
                 <div
                   className="mt-0.5 flex h-7 w-11 shrink-0 items-center justify-center rounded-md text-xs font-bold"
                   style={{
-                    backgroundColor: s.earned ? `${s.color}1A` : 'rgba(148,163,184,0.10)',
-                    color: s.earned ? s.color : '#94A3B8',
+                    backgroundColor: s.earned ? `color-mix(in srgb, ${s.color} 10%, transparent)` : 'rgba(148,163,184,0.10)',
+                    color: s.earned ? s.color : 'var(--ink-subtle)',
                   }}
                 >
                   {s.pts}
@@ -345,7 +344,7 @@ export default async function VendorReviewPage({
             <p className="text-sm font-semibold text-amber-300">
               {v.affiliate.offer}
               {v.affiliate.code && (
-                <span className="ml-1 font-normal text-amber-300/80">
+                <span className="ml-1 font-normal text-amber-300">
                   Code <span className="font-mono font-semibold">{v.affiliate.code}</span> at
                   checkout.
                 </span>
@@ -389,7 +388,7 @@ export default async function VendorReviewPage({
                 Browse the catalog
               </Link>{' '}
               to look up any compound, or see it ranked against other suppliers on{' '}
-              <Link href="/us-peptides" className="text-accent hover:underline">
+              <Link href="/us-peptides" className="text-accent underline underline-offset-2">
                 the directory
               </Link>
               .
@@ -488,7 +487,7 @@ function VendorRow({ v }: { v: Vendor }) {
     >
       <div
         className="flex h-11 w-14 shrink-0 flex-col items-center justify-center rounded-lg"
-        style={{ backgroundColor: `${A}12` }}
+        style={{ backgroundColor: `color-mix(in srgb, ${A} 7%, transparent)` }}
       >
         <span className="text-lg font-bold text-accent">{score}</span>
         <span className="text-[8px] uppercase tracking-wide text-ink-subtle">/100</span>
@@ -499,7 +498,7 @@ function VendorRow({ v }: { v: Vendor }) {
         </p>
         <p className="truncate text-xs text-ink-subtle">{tierMeta.label}</p>
       </div>
-      <ArrowRight className="h-4 w-4 shrink-0 text-ink/25 transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
+      <ArrowRight className="h-4 w-4 shrink-0 text-ink-subtle transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
     </Link>
   )
 }

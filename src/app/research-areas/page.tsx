@@ -97,7 +97,7 @@ export default function ResearchAreasPage() {
         <div className="relative mx-auto max-w-5xl">
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Browse peptides by{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               research area
             </span>
           </h1>
@@ -109,15 +109,15 @@ export default function ResearchAreasPage() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-ink-subtle">
             <span className="inline-flex items-center gap-1.5">
-              <Compass className="h-3.5 w-3.5 text-accent/70" />
+              <Compass className="h-3.5 w-3.5 text-accent" />
               {areas.length} research areas
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <FlaskConical className="h-3.5 w-3.5 text-accent/70" />
+              <FlaskConical className="h-3.5 w-3.5 text-accent" />
               {totalEntries} catalog entries mapped
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <BookOpenCheck className="h-3.5 w-3.5 text-accent/70" />
+              <BookOpenCheck className="h-3.5 w-3.5 text-accent" />
               Indication-level FAQs on every guide
             </span>
           </div>
@@ -138,14 +138,14 @@ export default function ResearchAreasPage() {
             >
               <div className="mb-3 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-subtle">
-                  <FlaskConical className="h-3.5 w-3.5 text-accent/70" />
+                  <FlaskConical className="h-3.5 w-3.5 text-accent" />
                   {count} peptide{count === 1 ? '' : 's'}
                 </span>
               </div>
               <h3 className="mb-1.5 text-base font-semibold tracking-tight">
                 {area.label}
               </h3>
-              <p className="mb-3 line-clamp-2 flex-1 text-[13px] leading-relaxed text-ink/50">
+              <p className="mb-3 line-clamp-2 flex-1 text-[13px] leading-relaxed text-ink-subtle">
                 {area.tagline}
               </p>
               {preview.length > 0 && (
@@ -165,7 +165,7 @@ export default function ResearchAreasPage() {
                   )}
                 </div>
               )}
-              <span className="flex items-center gap-1 text-[11px] text-accent/70 transition-colors group-hover:text-accent">
+              <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
                 Read guide
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -193,7 +193,7 @@ export default function ResearchAreasPage() {
               <h3 className="mb-1.5 text-sm font-semibold text-ink/90">
                 Indication-first, mechanism-deep
               </h3>
-              <p className="text-[13px] leading-relaxed text-ink/50">
+              <p className="text-[13px] leading-relaxed text-ink-subtle">
                 Each guide starts from the use case – weight loss, tissue
                 repair, cognition – then works down into the receptor systems
                 and peptide classes under study, so the biology explains the
@@ -207,9 +207,9 @@ export default function ResearchAreasPage() {
               <h3 className="mb-1.5 text-sm font-semibold text-ink/90">
                 Mapped to the live catalog
               </h3>
-              <p className="text-[13px] leading-relaxed text-ink/50">
+              <p className="text-[13px] leading-relaxed text-ink-subtle">
                 Every guide links to each matching{' '}
-                <Link href="/catalog" className="text-accent/80 underline decoration-accent/30 underline-offset-2 hover:text-accent">
+                <Link href="/catalog" className="text-accent underline decoration-accent/30 underline-offset-2 hover:text-accent">
                   catalog entry
                 </Link>{' '}
                 – sequence, mechanism, key research, and evidence tier – so you
@@ -224,11 +224,11 @@ export default function ResearchAreasPage() {
               <h3 className="mb-1.5 text-sm font-semibold text-ink/90">
                 Evidence, stated plainly
               </h3>
-              <p className="text-[13px] leading-relaxed text-ink/50">
+              <p className="text-[13px] leading-relaxed text-ink-subtle">
                 Where a class is clinically validated, the guide says so; where
                 the evidence is preclinical, it says that too. The standards
                 behind those calls live on the{' '}
-                <Link href="/methodology" className="text-accent/80 underline decoration-accent/30 underline-offset-2 hover:text-accent">
+                <Link href="/methodology" className="text-accent underline decoration-accent/30 underline-offset-2 hover:text-accent">
                   methodology page
                 </Link>
                 .
@@ -251,7 +251,7 @@ export default function ResearchAreasPage() {
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-sm font-semibold text-ink/90">Track the clinical pipeline</h2>
-            <p className="mt-0.5 text-[13px] leading-relaxed text-ink/50">
+            <p className="mt-0.5 text-[13px] leading-relaxed text-ink-subtle">
               See which peptides are in active human trials — live intelligence from ClinicalTrials.gov.
             </p>
           </div>
@@ -269,8 +269,8 @@ export default function ResearchAreasPage() {
         />
 
         <div className="mx-auto mt-14 max-w-5xl rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-          <p className="text-[11px] leading-relaxed text-amber-400/65">
-            <span className="font-semibold text-amber-400/85">
+          <p className="text-[11px] leading-relaxed text-amber-400">
+            <span className="font-semibold text-amber-400">
               Research use only.
             </span>{' '}
             These guides are educational references, not medical advice, dosing

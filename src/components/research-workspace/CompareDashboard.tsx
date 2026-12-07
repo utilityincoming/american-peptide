@@ -210,9 +210,9 @@ export default function CompareDashboard({
           </select>
           {catalogState === 'loading' && <p className="mt-3 text-sm text-ink-subtle" role="status">Loading the catalog…</p>}
           {catalogState === 'error' && <p className="mt-3 text-sm text-rose-300" role="alert">The catalog request failed.</p>}
-          {catalogNote && <p className="mt-3 text-xs text-amber-200/90">{catalogNote}</p>}
+          {catalogNote && <p className="mt-3 text-xs text-amber-200">{catalogNote}</p>}
           <ul className="mt-3 max-h-72 overflow-auto" role="listbox" aria-label="Catalog matches" aria-multiselectable="true">
-            {catalogState === 'ready' && matches.length === 0 && <li className="px-1 py-6 text-sm text-ink/50">No catalog matches.</li>}
+            {catalogState === 'ready' && matches.length === 0 && <li className="px-1 py-6 text-sm text-ink-subtle">No catalog matches.</li>}
             {matches.map((p) => {
               const on = ids.includes(p.slug)
               return (
@@ -225,13 +225,13 @@ export default function CompareDashboard({
                     className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-sm hover:bg-surface ${on ? 'text-accent' : 'text-ink/80'}`}
                   >
                     <span>{p.name}</span>
-                    <span className="text-xs text-ink/40">{on ? 'selected' : 'add'}</span>
+                    <span className="text-xs text-ink-subtle">{on ? 'selected' : 'add'}</span>
                   </button>
                 </li>
               )
             })}
           </ul>
-          <p className="mt-2 text-xs text-ink/45">{matches.length === 80 ? 'Showing the first 80 matches. Refine the search.' : `${ids.length} selected.`}</p>
+          <p className="mt-2 text-xs text-ink-subtle">{matches.length === 80 ? 'Showing the first 80 matches. Refine the search.' : `${ids.length} selected.`}</p>
         </section>
 
         <div className="space-y-4">
@@ -263,7 +263,7 @@ export default function CompareDashboard({
                       </h3>
                     </div>
                     <p className="font-mono text-xs leading-relaxed break-all text-ink/70">{r.sequence || 'Sequence not listed.'}</p>
-                    <p className="mt-2 text-xs text-ink/50">{r.evidenceNote}</p>
+                    <p className="mt-2 text-xs text-ink-subtle">{r.evidenceNote}</p>
                     <p className="mt-2 text-xs">
                       <a className="text-accent hover:underline" href={trialSearch(r.name)}>
                         ClinicalTrials.gov search
@@ -282,7 +282,7 @@ export default function CompareDashboard({
               </div>
               <div className="overflow-x-auto rounded-2xl border border-hairline">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-fill text-xs uppercase tracking-wide text-ink/45">
+                  <thead className="bg-fill text-xs uppercase tracking-wide text-ink-subtle">
                     <tr>
                       <th className="px-3 py-2 font-medium">Property</th>
                       {rows.map((r) => (
@@ -336,7 +336,7 @@ function SequenceDiff({ a, b }: { a: CompareRow; b: CompareRow }) {
   return (
     <section aria-label="Sequence difference" className="rounded-2xl border border-hairline bg-fill p-4">
       <h2 className="text-sm font-medium">Sequence diff — {a.name} vs {b.name}</h2>
-      <p className="mt-1 text-xs text-ink/50">
+      <p className="mt-1 text-xs text-ink-subtle">
         Global alignment of standard residues. {subs} position{subs === 1 ? '' : 's'} differ or gap. Parenthetical catalog notes are not aligned.
       </p>
       <div className="mt-3 space-y-1 overflow-x-auto font-mono text-xs leading-6">

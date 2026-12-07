@@ -68,7 +68,7 @@ const AGONISTS = [
     weightLoss: '~15%',
     trial: 'STEP-1',
     halfLife: '~168 h',
-    accent: '#7EE0B5',
+    accent: 'var(--hue-green)',
     highlight: false,
   },
   {
@@ -81,7 +81,7 @@ const AGONISTS = [
     weightLoss: '~22%',
     trial: 'SURMOUNT-1',
     halfLife: '~120 h',
-    accent: '#818CF8',
+    accent: 'var(--accent-indigo)',
     highlight: true,
   },
   {
@@ -94,7 +94,7 @@ const AGONISTS = [
     weightLoss: '~28%',
     trial: 'TRIUMPH-1 (Phase 3)',
     halfLife: '~168 h',
-    accent: '#F472B6',
+    accent: 'var(--hue-pink)',
     highlight: false,
   },
   {
@@ -107,7 +107,7 @@ const AGONISTS = [
     weightLoss: '~12%',
     trial: 'Phase 3 mono',
     halfLife: '~168 h',
-    accent: '#FB923C',
+    accent: 'var(--hue-orange)',
     highlight: false,
   },
   {
@@ -120,7 +120,7 @@ const AGONISTS = [
     weightLoss: '~20%',
     trial: 'REDEFINE 1',
     halfLife: '~168 h',
-    accent: '#FB923C',
+    accent: 'var(--hue-orange)',
     highlight: false,
   },
   {
@@ -133,7 +133,7 @@ const AGONISTS = [
     weightLoss: '~17%',
     trial: 'SYNCHRONIZE-1',
     halfLife: '~168 h',
-    accent: '#F472B6',
+    accent: 'var(--hue-pink)',
     highlight: false,
   },
   {
@@ -146,7 +146,7 @@ const AGONISTS = [
     weightLoss: '~6%',
     trial: 'STEP 8',
     halfLife: '~13 h',
-    accent: '#7EE0B5',
+    accent: 'var(--hue-green)',
     highlight: false,
   },
   {
@@ -159,7 +159,7 @@ const AGONISTS = [
     weightLoss: '~24% (early)',
     trial: 'Phase 1b/2a',
     halfLife: 'Weekly',
-    accent: '#FB923C',
+    accent: 'var(--hue-orange)',
     highlight: false,
   },
   {
@@ -172,7 +172,7 @@ const AGONISTS = [
     weightLoss: '~20%',
     trial: 'Phase 2',
     halfLife: 'Monthly',
-    accent: '#818CF8',
+    accent: 'var(--accent-indigo)',
     highlight: false,
   },
   {
@@ -185,7 +185,7 @@ const AGONISTS = [
     weightLoss: '~20%',
     trial: 'Phase 2',
     halfLife: 'Weekly',
-    accent: '#FB923C',
+    accent: 'var(--hue-orange)',
     highlight: false,
   },
   {
@@ -198,7 +198,7 @@ const AGONISTS = [
     weightLoss: 'MASH-led',
     trial: 'IMPACT (Phase 2b)',
     halfLife: 'Weekly',
-    accent: '#F472B6',
+    accent: 'var(--hue-pink)',
     highlight: false,
   },
   {
@@ -211,7 +211,7 @@ const AGONISTS = [
     weightLoss: '~15%',
     trial: 'GLORY-1',
     halfLife: '~168 h',
-    accent: '#818CF8',
+    accent: 'var(--accent-indigo)',
     highlight: false,
   },
   {
@@ -224,7 +224,7 @@ const AGONISTS = [
     weightLoss: '~12%',
     trial: 'ATTAIN-1',
     halfLife: '~29–49 h',
-    accent: '#7EE0B5',
+    accent: 'var(--hue-green)',
     highlight: false,
   },
   {
@@ -237,7 +237,7 @@ const AGONISTS = [
     weightLoss: 'Modest',
     trial: 'REWIND',
     halfLife: '~120 h',
-    accent: '#7EE0B5',
+    accent: 'var(--hue-green)',
     highlight: false,
   },
   {
@@ -250,7 +250,7 @@ const AGONISTS = [
     weightLoss: 'Modest',
     trial: 'EXSCEL',
     halfLife: '~2.4 h',
-    accent: '#7EE0B5',
+    accent: 'var(--hue-green)',
     highlight: false,
   },
   {
@@ -263,7 +263,7 @@ const AGONISTS = [
     weightLoss: '~11%',
     trial: 'ZUPREME-1 (Phase 2)',
     halfLife: '~240 h',
-    accent: '#FB923C',
+    accent: 'var(--hue-orange)',
     highlight: false,
   },
 ]
@@ -384,7 +384,7 @@ export default function GLP1Page() {
         >
           Home
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">GLP-1 Peptides</span>
       </header>
 
@@ -407,7 +407,7 @@ export default function GLP1Page() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             GLP-1 &amp; Incretin Peptide
             <br />
-            <span className="bg-gradient-to-r from-[#7EE0B5] to-[#818CF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               Research Guide
             </span>
           </h1>
@@ -474,21 +474,21 @@ export default function GLP1Page() {
                   {
                     label: 'Mono-agonism',
                     icon: <Zap className="h-4 w-4" />,
-                    color: '#7EE0B5',
+                    color: 'var(--hue-green)',
                     drugs: 'Semaglutide, liraglutide',
                     desc: 'GLP-1R only. Benchmark for glucose control, satiety, and weight reduction.',
                   },
                   {
                     label: 'Dual-agonism',
                     icon: <Scale className="h-4 w-4" />,
-                    color: '#818CF8',
+                    color: 'var(--accent-indigo)',
                     drugs: 'Tirzepatide',
                     desc: 'GLP-1R + GIP-R. Complementary insulinotropic and adipose-tissue pathways — superior weight endpoints vs mono in head-to-head data.',
                   },
                   {
                     label: 'Triple-agonism',
                     icon: <TrendingDown className="h-4 w-4" />,
-                    color: '#F472B6',
+                    color: 'var(--hue-pink)',
                     drugs: 'Retatrutide',
                     desc: 'GLP-1R + GIP-R + GcgR. Adds thermogenic glucagon activity — the steepest weight-loss signal reported in any class to date.',
                   },
@@ -501,7 +501,7 @@ export default function GLP1Page() {
                     <div
                       className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg"
                       style={{
-                        backgroundColor: `${tier.color}18`,
+                        backgroundColor: `color-mix(in srgb, ${tier.color} 9%, transparent)`,
                         color: tier.color,
                       }}
                     >
@@ -585,7 +585,7 @@ export default function GLP1Page() {
                         <td className="py-3 pr-4 text-sm font-semibold text-ink/80">
                           {a.weightLoss}
                         </td>
-                        <td className="py-3 text-xs text-ink/50">{a.halfLife}</td>
+                        <td className="py-3 text-xs text-ink-subtle">{a.halfLife}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -639,7 +639,7 @@ export default function GLP1Page() {
                   <tbody className="divide-y divide-hairline">
                     {ESTIMAND_ROWS.map((row) => (
                       <tr key={row.arm} className="hover:bg-fill">
-                        <td className="py-3 pr-4 text-xs font-medium text-ink/50">
+                        <td className="py-3 pr-4 text-xs font-medium text-ink-subtle">
                           {row.arm}
                         </td>
                         <td className="py-3 pr-4 text-sm font-semibold tabular-nums text-ink/80">
@@ -758,7 +758,7 @@ export default function GLP1Page() {
 
             {/* Disclaimer */}
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
               <div className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 This page is computational and educational content produced by
@@ -795,7 +795,7 @@ export default function GLP1Page() {
                       </p>
                       <p className="text-xs text-ink-subtle">{a.class}</p>
                     </div>
-                    <ChevronRight className="h-3.5 w-3.5 text-ink/25 transition-colors group-hover:text-accent" />
+                    <ChevronRight className="h-3.5 w-3.5 text-ink-subtle transition-colors group-hover:text-accent" />
                   </Link>
                 ))}
               </div>
@@ -860,7 +860,7 @@ export default function GLP1Page() {
                       </p>
                       <p className="text-xs text-ink-subtle">{link.sub}</p>
                     </div>
-                    <ChevronRight className="h-3.5 w-3.5 text-ink/20 transition-colors group-hover:text-ink/50" />
+                    <ChevronRight className="h-3.5 w-3.5 text-ink-subtle transition-colors group-hover:text-ink-subtle" />
                   </Link>
                 ))}
               </div>
@@ -907,7 +907,7 @@ export default function GLP1Page() {
                     <h3 className="mt-1 text-sm font-semibold text-ink/90">
                       Holding lean mass through the drop
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink/50">
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-subtle">
                       Rapid GLP-1 weight loss sheds fat and lean tissue alike —
                       trials put the muscle fraction as high as a quarter of total
                       loss. The GH-axis and metabolic peptides below are where the

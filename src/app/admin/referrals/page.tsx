@@ -143,7 +143,7 @@ export default function AdminReferralsPage() {
       </form>
 
       {ready && state.status === 'idle' && (
-        <p className="mt-6 text-sm text-ink/50">Enter the admin key to load referral stats.</p>
+        <p className="mt-6 text-sm text-ink-subtle">Enter the admin key to load referral stats.</p>
       )}
 
       {state.status === 'error' && (
@@ -175,7 +175,7 @@ export default function AdminReferralsPage() {
           <div className="mt-6 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-ink/15 text-left text-xs uppercase tracking-wide text-ink/50">
+                <tr className="border-b border-ink/15 text-left text-xs uppercase tracking-wide text-ink-subtle">
                   <th className="py-2 pr-3">Vendor</th>
                   <th className="py-2 px-3 text-right">Human</th>
                   <th className="py-2 px-3 text-right">Bot</th>
@@ -191,13 +191,13 @@ export default function AdminReferralsPage() {
                   <tr key={r.id} className="border-b border-ink/10">
                     <td className="py-2 pr-3">
                       {r.name}
-                      {!r.active && <span className="ml-2 text-xs text-ink/40">(inactive)</span>}
+                      {!r.active && <span className="ml-2 text-xs text-ink-subtle">(inactive)</span>}
                     </td>
                     <td className="py-2 px-3 text-right tabular-nums">{r.clicks.toLocaleString()}</td>
-                    <td className="py-2 px-3 text-right tabular-nums text-ink/50">
+                    <td className="py-2 px-3 text-right tabular-nums text-ink-subtle">
                       {r.botClicks.toLocaleString()}
                     </td>
-                    <td className="py-2 px-3 text-right tabular-nums text-ink/50">
+                    <td className="py-2 px-3 text-right tabular-nums text-ink-subtle">
                       {formatPct(r.botShare)}
                     </td>
                     <td className="py-2 px-3 text-right tabular-nums">{r.conversions.toLocaleString()}</td>
@@ -210,7 +210,7 @@ export default function AdminReferralsPage() {
             </table>
           </div>
 
-          <p className="mt-4 text-xs text-ink/40">
+          <p className="mt-4 text-xs text-ink-subtle">
             Bot clicks are filtered non-human /go hits (crawlers, unfurlers, prefetch) and are not
             counted as referrals. Generated {new Date(view.generated).toLocaleString()}.
           </p>
@@ -262,7 +262,7 @@ export default function AdminReferralsPage() {
                 />
               </label>
               <label className="flex flex-col gap-1 text-xs text-ink/60">
-                Product slug <span className="text-ink/35">(optional)</span>
+                Product slug <span className="text-ink-subtle">(optional)</span>
                 <input
                   value={form.product}
                   onChange={(e) => setForm((f) => ({ ...f, product: e.target.value }))}
@@ -297,7 +297,7 @@ export default function AdminReferralsPage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded border border-ink/15 px-3 py-2">
-      <div className="text-xs text-ink/50">{label}</div>
+      <div className="text-xs text-ink-subtle">{label}</div>
       <div className="mt-0.5 text-lg font-semibold tabular-nums text-ink">{value}</div>
     </div>
   )

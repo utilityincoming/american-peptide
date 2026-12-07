@@ -110,7 +110,7 @@ export default function AboutPage() {
           </div>
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Peptide science, made{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               legible and honest
             </span>
           </h1>
@@ -196,7 +196,7 @@ export default function AboutPage() {
                     {label}
                     <ArrowRight className="h-3.5 w-3.5 -translate-x-1 text-accent opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                   </h3>
-                  <p className="text-xs leading-relaxed text-ink/50">{body}</p>
+                  <p className="text-xs leading-relaxed text-ink-subtle">{body}</p>
                 </Link>
               ))}
             </div>
@@ -217,7 +217,7 @@ export default function AboutPage() {
                     <Icon className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <h3 className="mb-1.5 text-sm font-semibold">{title}</h3>
-                  <p className="text-xs leading-relaxed text-ink/50">{body}</p>
+                  <p className="text-xs leading-relaxed text-ink-subtle">{body}</p>
                 </div>
               ))}
             </div>
@@ -341,8 +341,8 @@ export default function AboutPage() {
 
           {/* ── Research disclaimer echo ── */}
           <div className="rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] px-5 py-4">
-            <p className="text-xs leading-relaxed text-amber-400/60">
-              <span className="font-semibold text-amber-400/80">
+            <p className="text-xs leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">
                 Research use only:{' '}
               </span>
               AmericanPeptide.com is an AI-assisted computational research

@@ -121,7 +121,7 @@ export default function WorkspacePage() {
             sequences.
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
-            <Lock className="h-3.5 w-3.5 text-accent/70" />
+            <Lock className="h-3.5 w-3.5 text-accent" />
             Private to this browser — stored locally, never uploaded.
           </p>
         </div>
@@ -131,7 +131,7 @@ export default function WorkspacePage() {
         <div className="mx-auto max-w-4xl space-y-10">
           {hasNothing && (
             <div className="rounded-2xl border border-hairline bg-fill p-10 text-center">
-              <Star className="mx-auto mb-3 h-8 w-8 text-ink/20" />
+              <Star className="mx-auto mb-3 h-8 w-8 text-ink-subtle" />
               <p className="mb-1 text-sm font-medium text-ink/70">Your workspace is empty</p>
               <p className="mx-auto mb-5 max-w-md text-sm text-ink-subtle">
                 Add peptides from the catalog to track their latest research, and save sequences in the Design
@@ -217,7 +217,7 @@ export default function WorkspacePage() {
                                     rel="noopener noreferrer"
                                     className="group flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-fill"
                                   >
-                                    <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent/60" />
+                                    <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                                     <span className="min-w-0 flex-1">
                                       <span className="block text-sm leading-snug text-ink/75 group-hover:text-ink/90">
                                         {isNew && <span className="mr-1.5 text-accent">●</span>}

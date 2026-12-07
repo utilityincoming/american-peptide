@@ -259,7 +259,7 @@ export default function ClinicalPulse({
         )}
       </form>
 
-      {asOf && <p className="text-xs text-ink/50">Data as of {asOf}. Counts below are derived from the loaded studies, not a ranking.</p>}
+      {asOf && <p className="text-xs text-ink-subtle">Data as of {asOf}. Counts below are derived from the loaded studies, not a ranking.</p>}
       {staleNote && <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm" role="status">{staleNote}</p>}
       {deltas.length > 0 && (
         <section className="rounded-2xl border border-hairline p-4" aria-label="Changes since the last snapshot">
@@ -320,13 +320,13 @@ export default function ClinicalPulse({
             </figure>
             <figure className="rounded-2xl border border-hairline bg-fill p-4">
               <figcaption className="mb-2 text-sm font-medium">Indication → phase</figcaption>
-              <p className="mb-3 text-xs text-ink/50">Top conditions in this page, split by the study’s first listed phase.</p>
+              <p className="mb-3 text-xs text-ink-subtle">Top conditions in this page, split by the study’s first listed phase.</p>
               <ul className="space-y-2">
                 {flow.map((row) => (
                   <li key={row.condition}>
                     <div className="mb-1 flex justify-between text-xs">
                       <span>{row.condition}</span>
-                      <span className="text-ink/45">{row.total}</span>
+                      <span className="text-ink-subtle">{row.total}</span>
                     </div>
                     <div className="flex h-2 overflow-hidden rounded-full bg-surface">
                       {row.parts.map((part) => (
@@ -340,7 +340,7 @@ export default function ClinicalPulse({
           </div>
           <div className="overflow-x-auto rounded-2xl border border-hairline">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-fill text-xs uppercase tracking-wide text-ink/45">
+              <thead className="bg-fill text-xs uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-3 py-2">Study</th>
                   <th className="px-3 py-2">Status</th>
@@ -355,7 +355,7 @@ export default function ClinicalPulse({
                       <a className="font-medium text-accent hover:underline" href={`https://clinicaltrials.gov/study/${t.nctId}`}>
                         {t.title}
                       </a>
-                      <p className="text-xs text-ink/45">{t.nctId} · {t.sponsor ?? 'Sponsor not listed'} · {t.conditions.slice(0, 2).join(', ') || 'Condition not listed'}</p>
+                      <p className="text-xs text-ink-subtle">{t.nctId} · {t.sponsor ?? 'Sponsor not listed'} · {t.conditions.slice(0, 2).join(', ') || 'Condition not listed'}</p>
                     </td>
                     <td className="px-3 py-2">{t.status.replaceAll('_', ' ')}</td>
                     <td className="px-3 py-2">{t.phases.join(', ') || '—'}</td>
@@ -372,7 +372,7 @@ export default function ClinicalPulse({
             <button type="button" className="rounded-lg border border-hairline px-3 py-1.5" disabled={windowStart + 25 >= shown.length} onClick={() => setWindowStart((n) => n + 25)}>
               Next rows
             </button>
-            <span className="self-center text-xs text-ink/45">Rows {shown.length === 0 ? 0 : windowStart + 1}–{Math.min(windowStart + 25, shown.length)} of {shown.length}</span>
+            <span className="self-center text-xs text-ink-subtle">Rows {shown.length === 0 ? 0 : windowStart + 1}–{Math.min(windowStart + 25, shown.length)} of {shown.length}</span>
           </div>
           {moreAvailable && (
             <button type="button" className="rounded-lg border border-hairline px-3 py-1.5 text-sm" onClick={loadMore} disabled={loadingMore}>
@@ -426,7 +426,7 @@ function Field({ id, label, children }: { id: string; label: string; children: R
 function Signal({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl border border-hairline bg-fill p-4">
-      <p className="text-xs uppercase tracking-wide text-ink/40">{title}</p>
+      <p className="text-xs uppercase tracking-wide text-ink-subtle">{title}</p>
       <p className="mt-1 text-sm text-ink/80">{body}</p>
     </div>
   )

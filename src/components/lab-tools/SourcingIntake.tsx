@@ -89,7 +89,7 @@ export default function SourcingIntake() {
             />
             <span>
               <span className="font-medium">{row.label}</span> · {row.pts} points
-              <span className="block text-xs text-ink/50">{row.body}</span>
+              <span className="block text-xs text-ink-subtle">{row.body}</span>
             </span>
           </label>
         ))}

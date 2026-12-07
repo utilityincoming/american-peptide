@@ -137,7 +137,7 @@ export default function LearnPage() {
         <div className="relative mx-auto max-w-5xl">
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Learn the{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               science behind the vial
             </span>
           </h1>
@@ -170,10 +170,10 @@ export default function LearnPage() {
                   {meta}
                 </span>
               </div>
-              <p className="mb-5 flex-1 text-[13px] leading-relaxed text-ink/50">
+              <p className="mb-5 flex-1 text-[13px] leading-relaxed text-ink-subtle">
                 {description}
               </p>
-              <span className="flex items-center gap-1 text-[11px] text-accent/70 transition-colors group-hover:text-accent">
+              <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
                 Open
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -184,8 +184,8 @@ export default function LearnPage() {
         <Toolkit className="mx-auto mt-14 max-w-5xl" />
 
         <div className="mx-auto mt-14 max-w-5xl rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-          <p className="text-[11px] leading-relaxed text-amber-400/65">
-            <span className="font-semibold text-amber-400/85">
+          <p className="text-[11px] leading-relaxed text-amber-400">
+            <span className="font-semibold text-amber-400">
               Research use only.
             </span>{' '}
             These resources are educational references, not medical advice,

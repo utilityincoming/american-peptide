@@ -327,7 +327,7 @@ export default function DesignLabPage() {
           <Dna className="h-4 w-4 text-accent" strokeWidth={1.75} />
         </div>
         <span className="text-sm font-medium">{DESIGN_LAB.label}</span>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400/80">
+        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
           Beta
         </span>
       </header>
@@ -335,15 +335,15 @@ export default function DesignLabPage() {
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-6">
         {/* ── Beta banner ── */}
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
-          <Dna className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/80" strokeWidth={1.75} />
+          <Dna className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.75} />
           <p className="min-w-0 text-xs leading-relaxed text-ink-subtle">
-            <span className="font-semibold text-amber-300/90">Beta · in development. </span>
+            <span className="font-semibold text-amber-300">Beta · in development. </span>
             A research-use sequence property calculator. Property values are
             estimates — cross-check before relying on them. Prefer a hands-on,
             gamified build? Try{' '}
             <Link
               href={PEPTIDE_FORGE.href}
-              className="text-accent underline-offset-2 hover:underline"
+              className="text-accent underline underline-offset-2"
             >
               {PEPTIDE_FORGE.label}
             </Link>
@@ -364,7 +364,7 @@ export default function DesignLabPage() {
         {/* ── Sequence input ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               Sequence
             </h2>
             <div className="flex items-center gap-2">
@@ -379,7 +379,7 @@ export default function DesignLabPage() {
               <button
                 type="button"
                 onClick={clear}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-2.5 py-1.5 text-xs text-ink/60 transition-colors hover:border-red-400/30 hover:text-red-400/80"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-2.5 py-1.5 text-xs text-ink/60 transition-colors hover:border-red-400/30 hover:text-red-400"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Clear
@@ -393,13 +393,14 @@ export default function DesignLabPage() {
             onChange={(e) => setSeq(sanitizeSequence(e.target.value))}
             placeholder="Type or paste single-letter codes, e.g. GEPPPGKPADDAGLV"
             spellCheck={false}
-            className="w-full rounded-xl border border-hairline bg-fill px-4 py-3 font-mono text-base tracking-wider text-ink placeholder:text-ink/25 outline-none transition-colors focus:border-accent/40"
+            className="w-full rounded-xl border border-hairline bg-fill px-4 py-3 font-mono text-base tracking-wider text-ink placeholder:text-ink-subtle outline-none transition-colors focus:border-accent/40"
           />
 
           {/* Catalog presets */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] text-ink-subtle">Load from catalog:</span>
+            <label htmlFor="design-lab-preset" className="text-[11px] text-ink-subtle">Load from catalog:</label>
             <select
+              id="design-lab-preset"
               value=""
               onChange={(e) => {
                 const hit = PRESETS.find((p) => p.slug === e.target.value)
@@ -442,7 +443,7 @@ export default function DesignLabPage() {
         {/* ── pH slider ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 id="design-lab-ph" className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               pH environment
             </h2>
             <span className="font-mono text-sm text-accent">pH {ph.toFixed(1)}</span>
@@ -453,6 +454,8 @@ export default function DesignLabPage() {
             max={14}
             step={0.1}
             value={ph}
+            aria-labelledby="design-lab-ph"
+            aria-valuetext={`pH ${ph.toFixed(1)}`}
             onChange={(e) => setPh(parseFloat(e.target.value))}
             className="w-full accent-[#7EE0B5]"
           />
@@ -499,7 +502,7 @@ export default function DesignLabPage() {
 
         {/* ── Composition + sequence ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             Composition
           </h2>
           <div className="mb-3 flex h-2.5 w-full overflow-hidden rounded-full bg-fill-strong">
@@ -535,7 +538,7 @@ export default function DesignLabPage() {
         {/* ── Synthesis difficulty ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               Synthesis difficulty
             </h2>
             <span
@@ -563,7 +566,7 @@ export default function DesignLabPage() {
           )}
           <p className="mt-3 text-[10px] leading-relaxed text-ink-subtle">
             Heuristic estimate from sequence — see the{' '}
-            <Link href="/synthesis" className="text-accent/70 hover:text-accent">
+            <Link href="/synthesis" className="text-accent underline underline-offset-2">
               synthesis guide
             </Link>{' '}
             for what drives cost &amp; purity.
@@ -573,7 +576,7 @@ export default function DesignLabPage() {
         {/* ── AI analysis ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               AI design analysis
             </h2>
             <button
@@ -597,7 +600,7 @@ export default function DesignLabPage() {
           </div>
 
           {analysisError && (
-            <p className="mb-2 text-xs leading-relaxed text-amber-400/75">{analysisError}</p>
+            <p className="mb-2 text-xs leading-relaxed text-amber-400">{analysisError}</p>
           )}
 
           {analysis ? (
@@ -618,7 +621,7 @@ export default function DesignLabPage() {
         {/* ── 3D structure ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               3D structure
             </h2>
             <button
@@ -642,7 +645,7 @@ export default function DesignLabPage() {
           </div>
 
           {foldError && (
-            <p className="mb-2 text-xs leading-relaxed text-amber-400/75">{foldError}</p>
+            <p className="mb-2 text-xs leading-relaxed text-amber-400">{foldError}</p>
           )}
 
           <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-hairline bg-surface">
@@ -650,7 +653,7 @@ export default function DesignLabPage() {
             {!hasStructure && (
               <div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center">
                 {folding ? (
-                  <div className="flex flex-col items-center gap-2 text-ink/50">
+                  <div className="flex flex-col items-center gap-2 text-ink-subtle">
                     <Loader2 className="h-5 w-5 animate-spin text-accent" />
                     <span className="text-xs">
                       Folding with ESMFold — this can take a few seconds…
@@ -658,7 +661,7 @@ export default function DesignLabPage() {
                   </div>
                 ) : (
                   <div className="text-ink-subtle">
-                    <Atom className="mx-auto mb-2 h-6 w-6 text-accent/50" />
+                    <Atom className="mx-auto mb-2 h-6 w-6 text-accent" />
                     <p className="text-xs">Predict a 3D structure for this sequence.</p>
                   </div>
                 )}
@@ -677,7 +680,7 @@ export default function DesignLabPage() {
               href="https://esmatlas.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent/70 hover:text-accent"
+              className="text-accent underline underline-offset-2"
             >
               ESMFold
             </a>{' '}
@@ -745,7 +748,7 @@ export default function DesignLabPage() {
 
         {/* ── Research pipeline + tools ── */}
         <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             From design to bench
           </h2>
           <ol className="mb-6 flex flex-wrap items-center gap-2">
@@ -760,10 +763,10 @@ export default function DesignLabPage() {
                   }
                 >
                   {step}
-                  {i === 1 && <span className="ml-1 text-[9px] text-accent/70">you are here</span>}
+                  {i === 1 && <span className="ml-1 text-[9px] text-accent">you are here</span>}
                 </span>
                 {i < PIPELINE.length - 1 && (
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink/20" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-subtle" />
                 )}
               </li>
             ))}
@@ -782,7 +785,7 @@ export default function DesignLabPage() {
                   <p className="text-sm font-medium text-ink/85">{t.name}</p>
                   <p className="text-[12px] text-ink-subtle">{t.desc}</p>
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent/70 transition-colors group-hover:text-accent" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent transition-colors group-hover:text-accent" />
               </a>
             ))}
           </div>
@@ -793,8 +796,8 @@ export default function DesignLabPage() {
         </section>
 
         <div className="mb-10 rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-          <p className="text-[11px] leading-relaxed text-amber-400/65">
-            <span className="font-semibold text-amber-400/85">Research use only.</span>{' '}
+          <p className="text-[11px] leading-relaxed text-amber-400">
+            <span className="font-semibold text-amber-400">Research use only.</span>{' '}
             Computed properties are estimates for educational/research reference,
             not medical advice or an offer for sale. Validate independently.
           </p>

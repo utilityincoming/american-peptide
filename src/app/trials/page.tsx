@@ -110,7 +110,7 @@ export default function TrialsPage() {
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 filter === f.id
                   ? 'border-accent/30 bg-accent/[0.08] text-accent'
-                  : 'border-hairline bg-fill text-ink/50 hover:border-hairline-strong hover:text-ink/80'
+                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink/80'
               }`}
             >
               {f.label}
@@ -147,8 +147,8 @@ export default function TrialsPage() {
 
         {status === 'error' && (
           <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.04] px-5 py-4">
-            <p className="text-sm text-red-300/90">Search error</p>
-            <p className="mt-1 text-xs text-red-300/60">{errorMsg}</p>
+            <p className="text-sm text-red-300">Search error</p>
+            <p className="mt-1 text-xs text-red-300">{errorMsg}</p>
           </div>
         )}
 

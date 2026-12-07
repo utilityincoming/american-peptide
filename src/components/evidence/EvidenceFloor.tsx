@@ -86,7 +86,7 @@ export default function EvidenceFloor({
           className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-2.5 py-1 text-[10px] tabular-nums text-ink-subtle"
         >
           <span className={`h-1.5 w-1.5 rounded-full ${HUE_CLASSES[TIER_HUE.community].dot}`} />
-          <span className="uppercase tracking-wide text-ink/50">Preset notes</span>
+          <span className="uppercase tracking-wide text-ink-subtle">Preset notes</span>
           <span className={`font-semibold ${HUE_CLASSES[TIER_HUE.community].text}`}>
             {TIERS.community.short} {excludedCommunityCount}
           </span>

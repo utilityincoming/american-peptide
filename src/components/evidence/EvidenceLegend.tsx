@@ -24,7 +24,7 @@ export default function EvidenceLegend({
   return (
     <div className={`text-ink ${className}`}>
       <div className="mb-3 flex items-center gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle">
           {title}
         </span>
         <span className="h-px flex-1 bg-ink/15" />

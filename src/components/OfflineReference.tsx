@@ -134,7 +134,7 @@ export default function OfflineReference() {
           <p className="text-sm font-semibold text-ink">
             Use the full reference offline
           </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-ink/50">
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-subtle">
             {status === 'saved' && saved
               ? `Saved ${saved.count} pages — the catalog and glossary work without a connection.`
               : `Download all ${total} catalog, glossary, and research-area pages for offline use at the bench.`}
@@ -171,7 +171,7 @@ export default function OfflineReference() {
           </button>
         )}
         {status === 'error' && (
-          <p className="mt-1.5 text-[11px] text-amber-400/70">
+          <p className="mt-1.5 text-[11px] text-amber-400">
             Couldn’t save — please try again.
           </p>
         )}

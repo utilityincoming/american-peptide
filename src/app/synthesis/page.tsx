@@ -151,7 +151,7 @@ export default function SynthesisPage() {
         <div className="relative mx-auto max-w-5xl">
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             How a pure peptide is{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               actually made
             </span>
           </h1>
@@ -188,7 +188,7 @@ export default function SynthesisPage() {
                     </span>
                   </a>
                   {s.num < STAGES.length && (
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink/20" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-subtle" />
                   )}
                 </li>
               )
@@ -206,7 +206,7 @@ export default function SynthesisPage() {
           <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
             What it actually costs
           </h2>
-          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink/50">
+          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             A genuine, well-characterized peptide can&apos;t be a commodity —
             and once you see the capital and coordination behind it, the
             suspiciously cheap vial starts telling on itself. Here is the wall a
@@ -226,7 +226,7 @@ export default function SynthesisPage() {
                   <h3 className="mb-1 text-sm font-semibold tracking-tight">
                     {item.label}
                   </h3>
-                  <p className="text-[12.5px] leading-relaxed text-ink/50">
+                  <p className="text-[12.5px] leading-relaxed text-ink-subtle">
                     {item.note}
                   </p>
                 </div>
@@ -242,7 +242,7 @@ export default function SynthesisPage() {
           <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
             The cold chain
           </h2>
-          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink/50">
+          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Purity is won in the lab and lost in transit. Every hand-off between
             synthesis and your bench is a chance to spend the material&apos;s
             stability budget — which is exactly why a short, cold, accountable
@@ -262,7 +262,7 @@ export default function SynthesisPage() {
                   <h3 className="mb-1 text-sm font-semibold tracking-tight">
                     {item.label}
                   </h3>
-                  <p className="text-[12.5px] leading-relaxed text-ink/50">
+                  <p className="text-[12.5px] leading-relaxed text-ink-subtle">
                     {item.note}
                   </p>
                 </div>
@@ -278,7 +278,7 @@ export default function SynthesisPage() {
           <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
             See it in the catalog
           </h2>
-          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink/50">
+          <p className="mb-8 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             The pipeline above is abstract until you attach it to a molecule.
             Every catalog entry is graded on how hard it is to synthesize and
             purify to a genuine spec — a linear tripeptide is not a
@@ -328,7 +328,7 @@ export default function SynthesisPage() {
                   {rest > 0 && (
                     <Link
                       href={`/catalog?difficulty=${difficulty}`}
-                      className="mt-3 inline-block text-[11px] text-accent/70 transition-colors hover:text-accent"
+                      className="mt-3 inline-block text-[11px] text-accent transition-colors hover:text-accent"
                     >
                       +{rest} more in the catalog →
                     </Link>
@@ -426,8 +426,8 @@ export default function SynthesisPage() {
         </div>
 
         <div className="mx-auto mt-8 max-w-5xl rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-          <p className="text-[11px] leading-relaxed text-amber-400/65">
-            <span className="font-semibold text-amber-400/85">
+          <p className="text-[11px] leading-relaxed text-amber-400">
+            <span className="font-semibold text-amber-400">
               Research use only.
             </span>{' '}
             This page is an educational reference on manufacturing and quality,

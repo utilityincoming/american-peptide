@@ -110,7 +110,7 @@ export default function AgentPrompt({
             key={ex}
             type="button"
             onClick={() => ask(ex)}
-            className="rounded-full border border-hairline bg-fill px-3 py-1.5 text-left text-xs text-ink/50 transition-colors hover:border-accent/30 hover:text-ink/80"
+            className="rounded-full border border-hairline bg-fill px-3 py-1.5 text-left text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-ink/80"
           >
             {ex}
           </button>

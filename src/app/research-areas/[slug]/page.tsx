@@ -108,7 +108,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
         >
           Research areas
         </Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="truncate text-sm font-medium">{area.label}</span>
       </header>
 
@@ -300,8 +300,8 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
             </Link>
 
             <div className="rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-              <p className="text-[11px] leading-relaxed text-amber-400/65">
-                <span className="font-semibold text-amber-400/85">
+              <p className="text-[11px] leading-relaxed text-amber-400">
+                <span className="font-semibold text-amber-400">
                   Research use only.
                 </span>{' '}
                 Educational reference, not medical advice, a dosing protocol, or
@@ -348,10 +348,10 @@ function AreaPeptideCard({ peptide }: { peptide: Peptide }) {
           </span>
         )}
       </div>
-      <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink/50">
+      <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-subtle">
         {peptide.shortDescription}
       </p>
-      <span className="flex items-center gap-1 text-[11px] text-accent/70 transition-colors group-hover:text-accent">
+      <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
         View profile
         <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
       </span>

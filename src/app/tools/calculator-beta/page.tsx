@@ -265,7 +265,7 @@ export default function CalculatorBetaPage() {
           <Syringe className="h-4 w-4 text-accent" strokeWidth={1.75} />
         </div>
         <span className="text-sm font-medium">Peptide Calculator</span>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400/80">
+        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
           Beta
         </span>
       </header>
@@ -277,14 +277,14 @@ export default function CalculatorBetaPage() {
         {/* ── Beta banner ── */}
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
           <FlaskConical
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/80"
+            className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
             strokeWidth={1.75}
           />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-amber-300/90">
+            <p className="text-sm font-semibold text-amber-300">
               Beta · in development
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-ink/50">
+            <p className="mt-0.5 text-xs leading-relaxed text-ink-subtle">
               An experimental calculator with extra modes we&apos;re still
               testing — features may change and this version isn&apos;t part of
               the offline app. For the stable, offline-installable tool, use the{' '}
@@ -302,7 +302,7 @@ export default function CalculatorBetaPage() {
         {/* ── Page heading ── */}
         <div className="mb-8">
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Peptide Calculator <span className="text-amber-400/80">Beta</span>
+            Peptide Calculator <span className="text-amber-400">Beta</span>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             The reconstitution calculator plus experimental modes — a{' '}
@@ -331,7 +331,7 @@ export default function CalculatorBetaPage() {
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
                 Inputs
               </h2>
               {/* Mode toggle — a pen's fill volume is fixed, so there's no reverse solve. */}
@@ -439,7 +439,7 @@ export default function CalculatorBetaPage() {
                             {mfClaim && <TierBadge claim={mfClaim} showDate />}
                           </span>
                         )}
-                        {loaded?.note && <span className="text-amber-400/80">{loaded.note}</span>}
+                        {loaded?.note && <span className="text-amber-400">{loaded.note}</span>}
                       </div>
                     )}
                   </div>
@@ -451,7 +451,7 @@ export default function CalculatorBetaPage() {
                 only — not dosing guidance or medical advice. Adjust any field freely.
               </p>
               {isPen && (
-                <p className="mt-1 text-[10px] leading-relaxed text-amber-400/70">
+                <p className="mt-1 text-[10px] leading-relaxed text-amber-400">
                   Loading a preset switches back to vial mode — catalog references describe
                   lyophilized vials, not pre-filled pens.
                 </p>
@@ -583,7 +583,7 @@ export default function CalculatorBetaPage() {
         {/* ── Syringe diagram ── */}
         <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               U-100 Insulin Syringe
             </h2>
           </div>
@@ -601,7 +601,7 @@ export default function CalculatorBetaPage() {
 
         {/* ── Quick converters ── */}
         <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
             Quick Converters
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -619,7 +619,7 @@ export default function CalculatorBetaPage() {
         {/* ── Reference table (mcg vial mode only) ── */}
         {!isIu && !isPen && (
           <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-            <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent/70">
+            <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
               Quick Reference
             </h2>
             <p className="mb-4 text-xs text-ink-subtle">
@@ -731,7 +731,7 @@ export default function CalculatorBetaPage() {
               </span>
             </li>
             <li className="flex gap-2">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400/70" />
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400" />
               <span>
                 <span className="font-medium text-ink/85">Never freeze</span> reconstituted
                 peptides.
@@ -1039,7 +1039,7 @@ function ConvInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="0"
-        className="w-full min-w-0 bg-transparent font-mono text-sm text-ink placeholder:text-ink/25 outline-none"
+        className="w-full min-w-0 bg-transparent font-mono text-sm text-ink placeholder:text-ink-subtle outline-none"
       />
       <span className="shrink-0 text-[10px] text-ink-subtle">{unit}</span>
     </label>

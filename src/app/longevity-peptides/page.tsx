@@ -39,19 +39,19 @@ export const metadata: Metadata = {
 const AXES = [
   {
     label: 'Mitochondrial signaling',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     desc: 'Peptides encoded by or targeted at mitochondria — regulating energy metabolism as retrograde signals from the organelle to the cell.',
     peptides: ['MOTS-c (mitochondria-derived, AMPK)', 'SS-31 / elamipretide (cardiolipin stabilization)'],
   },
   {
     label: 'NAD⁺ economy',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
     desc: 'Compounds studied for preserving or restoring the NAD⁺ redox cofactor, which declines with age and gates sirtuin and PARP activity.',
     peptides: ['NAD⁺ (research reagent, direct supplementation)', '5-amino-1MQ (NNMT inhibitor, indirect route)'],
   },
   {
     label: 'Pineal / telomere axis',
-    color: '#F472B6',
+    color: 'var(--hue-pink)',
     desc: 'Peptides derived from or studied in the context of the pineal gland and telomere maintenance — circadian regulation and cellular aging markers.',
     peptides: ['Epitalon (reported telomerase activity, circadian gene expression — preclinical)'],
   },
@@ -64,7 +64,7 @@ const COMPOUNDS = [
     axis: 'Mitochondrial signaling',
     mechanism: 'AMPK activation; folate–methionine cycle modulation',
     evidence: 'Preclinical',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     note: 'Unique: encoded in mitochondrial DNA (12S rRNA region) rather than the nuclear genome. AMPK activation proposed as a retrograde stress signal from mitochondrion to cell. Declines with age.',
   },
   {
@@ -73,7 +73,7 @@ const COMPOUNDS = [
     axis: 'Mitochondrial signaling',
     mechanism: 'Cardiolipin binding; ETC efficiency',
     evidence: 'Clinical trials',
-    color: '#7EE0B5',
+    color: 'var(--hue-green)',
     note: 'Most clinically advanced compound in this cluster. Tetrapeptide that concentrates in the inner mitochondrial membrane and binds cardiolipin. Trials in primary mitochondrial myopathy, Barth syndrome, and heart failure. Not FDA-approved.',
   },
   {
@@ -82,7 +82,7 @@ const COMPOUNDS = [
     axis: 'Pineal / telomere',
     mechanism: 'Reported telomerase induction (cell culture); melatonin synthesis and circadian gene expression (preclinical models)',
     evidence: 'Preclinical (concentrated)',
-    color: '#F472B6',
+    color: 'var(--hue-pink)',
     note: 'Tetrapeptide (Ala-Glu-Asp-Gly) designed from the pineal extract epithalamin. The 2003 telomerase report is from the originating group; a 2025 cell-culture study replicated telomere lengthening in vitro, including via ALT in cancer lines. Lifespan data remain single-tradition. No large human trials.',
   },
   {
@@ -91,7 +91,7 @@ const COMPOUNDS = [
     axis: 'NAD⁺ economy',
     mechanism: 'Redox cofactor; sirtuin and PARP substrate',
     evidence: 'Preclinical + early clinical',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
     note: 'Catalogued as a research reagent. Essential to oxidative phosphorylation and NAD⁺-dependent signaling. Plasma NAD⁺ declines with age. Direct supplementation vs precursor (NMN/NR) approaches are distinct strategies studied in parallel.',
   },
   {
@@ -100,7 +100,7 @@ const COMPOUNDS = [
     axis: 'NAD⁺ economy',
     mechanism: 'NNMT inhibition → preserves SAM/methyl-donor pools and NAD⁺',
     evidence: 'Preclinical',
-    color: '#818CF8',
+    color: 'var(--accent-indigo)',
     note: 'Small-molecule NNMT (nicotinamide N-methyltransferase) inhibitor — often catalogued alongside peptides. Inhibiting NNMT is studied as an indirect route to preserving NAD⁺ and methyl-donor availability. Distinct from direct NAD⁺ supplementation mechanistically.',
   },
 ]
@@ -169,7 +169,7 @@ export default function LongevityPage() {
 
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link href="/" className="text-sm text-ink-subtle hover:text-ink transition-colors">Home</Link>
-        <span className="text-ink/20">/</span>
+        <span className="text-ink-subtle">/</span>
         <span className="text-sm font-medium truncate">Longevity Peptides</span>
       </header>
 
@@ -183,7 +183,7 @@ export default function LongevityPage() {
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Longevity &amp; Mitochondrial
             <br />
-            <span className="bg-gradient-to-r from-[#818CF8] to-[#F472B6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--accent-indigo)] to-[var(--hue-pink)] bg-clip-text text-transparent">
               Peptide Research
             </span>
           </h1>
@@ -208,11 +208,11 @@ export default function LongevityPage() {
                   <div key={a.label} className="rounded-xl border border-hairline bg-fill p-5"
                     style={{ borderTopColor: a.color, borderTopWidth: 2 }}>
                     <p className="mb-2 text-sm font-semibold" style={{ color: a.color }}>{a.label}</p>
-                    <p className="mb-4 text-xs leading-relaxed text-ink/50">{a.desc}</p>
+                    <p className="mb-4 text-xs leading-relaxed text-ink-subtle">{a.desc}</p>
                     <ul className="space-y-1">
                       {a.peptides.map((p) => (
                         <li key={p} className="flex gap-2 text-xs text-ink-subtle">
-                          <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full" style={{ backgroundColor: a.color + '80' }} />{p}
+                          <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${a.color} 50%, transparent)` }} />{p}
                         </li>
                       ))}
                     </ul>
@@ -256,7 +256,7 @@ export default function LongevityPage() {
             </section>
 
             <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400/70" />
+              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
               <p className="text-xs leading-relaxed text-ink-subtle">
                 <strong className="text-ink/60">Research reference only.</strong> None of these compounds are FDA-approved for anti-aging indications.
                 Evidence quality varies — SS-31 has clinical-trial data; Epitalon has concentrated preclinical data with limited independent replication.
@@ -275,7 +275,7 @@ export default function LongevityPage() {
                     <p className="text-sm font-medium group-hover:text-accent transition-colors" style={{ color: c.color }}>{c.name}</p>
                     <p className="text-xs text-ink-subtle">{c.axis}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-accent" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-accent" />
                 </Link>
               ))}
             </div>
@@ -295,7 +295,7 @@ export default function LongevityPage() {
                     <p className="text-sm font-medium text-ink/70 group-hover:text-ink">{l.label}</p>
                     <p className="text-xs text-ink-subtle">{l.sub}</p>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink/20 group-hover:text-ink/50" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-ink-subtle" />
                 </Link>
               ))}
             </div>

@@ -73,7 +73,7 @@ export default function GlossaryPage() {
         <div className="relative mx-auto max-w-5xl">
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Peptide research{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               glossary
             </span>
           </h1>
@@ -93,7 +93,7 @@ export default function GlossaryPage() {
             <div key={meta.id}>
               <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 {meta.label}
-                <span className="ml-2 text-ink/25">{terms.length}</span>
+                <span className="ml-2 text-ink-subtle">{terms.length}</span>
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {terms.map((t) => (
@@ -110,7 +110,7 @@ export default function GlossaryPage() {
                         </span>
                       )}
                     </div>
-                    <p className="line-clamp-2 text-xs leading-relaxed text-ink/50">
+                    <p className="line-clamp-2 text-xs leading-relaxed text-ink-subtle">
                       {t.short}
                     </p>
                   </Link>
@@ -120,8 +120,8 @@ export default function GlossaryPage() {
           ))}
 
           <div className="rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-4 py-3">
-            <p className="text-[11px] leading-relaxed text-amber-400/65">
-              <span className="font-semibold text-amber-400/85">
+            <p className="text-[11px] leading-relaxed text-amber-400">
+              <span className="font-semibold text-amber-400">
                 Research use only.
               </span>{' '}
               Definitions are educational references, not medical advice or

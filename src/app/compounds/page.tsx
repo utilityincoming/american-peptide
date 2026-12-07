@@ -109,7 +109,7 @@ export default function CompoundsPage() {
           </div>
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             Every peptide, one lookup —{' '}
-            <span className="bg-gradient-to-r from-[#7EE0B5] via-[#D2FBE6] to-[#7EE0B5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
               verified first.
             </span>
           </h1>
@@ -174,7 +174,7 @@ export default function CompoundsPage() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-semibold text-ink">{DESIGN_LAB.label}</h2>
-                <span className="rounded-full border border-hairline-strong bg-fill-strong px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-ink/50">
+                <span className="rounded-full border border-hairline-strong bg-fill-strong px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-ink-subtle">
                   Beta
                 </span>
               </div>
@@ -193,7 +193,7 @@ export default function CompoundsPage() {
               <h2 className="text-xl font-bold tracking-tight md:text-2xl">
                 Featured monographs
               </h2>
-              <p className="mt-1 text-sm text-ink/50">
+              <p className="mt-1 text-sm text-ink-subtle">
                 Verified reference entries — reviewed, sourced, and cross-checked
                 against known chemistry.
               </p>
@@ -220,7 +220,7 @@ export default function CompoundsPage() {
             <h2 className="text-xl font-bold tracking-tight md:text-2xl">
               Every compound, by category
             </h2>
-            <p className="mt-1 text-sm text-ink/50">
+            <p className="mt-1 text-sm text-ink-subtle">
               The complete verified index — {CATALOG_COUNT} entries
               across {grouped.length} research categories.
             </p>
@@ -264,13 +264,13 @@ export default function CompoundsPage() {
         <section id="pubchem-search" className="scroll-mt-6">
           <div className="mb-5">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-fill px-3 py-1 text-[11px] font-medium text-ink-subtle">
-              <CompoundSearchIcon className="h-3 w-3 text-accent/70" />
+              <CompoundSearchIcon className="h-3 w-3 text-accent" />
               Beyond the catalog
             </div>
             <h2 className="text-xl font-bold tracking-tight md:text-2xl">
               Search any compound in PubChem
             </h2>
-            <p className="mt-1 max-w-2xl text-sm text-ink/50">
+            <p className="mt-1 max-w-2xl text-sm text-ink-subtle">
               For anything not yet in our reference, look it up directly in
               PubChem — the NIH open chemistry database — and pull its structure,
               molecular formula, and weight.
@@ -325,7 +325,7 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
         {peptide.categories.slice(0, 3).map((cat) => (
           <span
             key={cat}
-            className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink/50"
+            className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink-subtle"
           >
             {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
           </span>
@@ -338,7 +338,7 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
             ? `${peptide.molecularWeight.toLocaleString()} Da`
             : 'Reference entry'}
         </span>
-        <span className="flex items-center gap-1 text-accent/70 transition-colors group-hover:text-accent">
+        <span className="flex items-center gap-1 text-accent transition-colors group-hover:text-accent">
           View
           <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
         </span>

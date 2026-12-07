@@ -487,7 +487,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
           {/* progress + active label */}
           <div className="mt-5">
             <div className="mb-3 flex items-center justify-between">
-              <span className="font-mono text-[11px] text-accent/70">
+              <span className="font-mono text-[11px] text-accent">
                 Step {activeStage.num} / {stages.length}
               </span>
               <span className="text-[11px] text-ink-subtle">{activeStage.title.split(' (')[0]}</span>
@@ -536,7 +536,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
                   <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0">
-                  <span className="font-mono text-[11px] text-accent/70">
+                  <span className="font-mono text-[11px] text-accent">
                     Step {s.num} / {stages.length}
                   </span>
                   <h2 className="text-lg font-semibold tracking-tight">{s.title}</h2>
@@ -553,7 +553,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {s.cost && (
                   <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-amber-400/70">
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-amber-400">
                       What it costs
                     </p>
                     <p className="text-[12.5px] leading-relaxed text-ink/60">{s.cost}</p>
@@ -561,7 +561,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
                 )}
                 {s.risk && (
                   <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-red-400/70">
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-red-400">
                       Where purity is lost
                     </p>
                     <p className="text-[12.5px] leading-relaxed text-ink/60">{s.risk}</p>
@@ -569,7 +569,7 @@ export default function SynthesisWalk({ stages }: { stages: SynthesisStage[] }) 
                 )}
                 {s.americanStandard && (
                   <div className="rounded-xl border border-accent/15 bg-accent/[0.04] px-4 py-3 sm:col-span-2">
-                    <p className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent/80">
+                    <p className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
                       <Flag className="h-3 w-3" />
                       The American standard
                     </p>

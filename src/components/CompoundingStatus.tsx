@@ -25,7 +25,7 @@ const TONE: Record<string, { dot: string; pill: string }> = {
   },
   neutral: {
     dot: 'bg-ink/25',
-    pill: 'border-hairline bg-fill text-ink/50',
+    pill: 'border-hairline bg-fill text-ink-subtle',
   },
 }
 

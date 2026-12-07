@@ -105,7 +105,7 @@ export default function OfflineStatus() {
     <div className="mb-6 flex flex-wrap items-center gap-2">
       <StatusPill cacheState={cacheState} online={online} />
       {!online && (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.08] px-2.5 py-1 text-[11px] font-medium text-amber-300/85">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.08] px-2.5 py-1 text-[11px] font-medium text-amber-300">
           <WifiOff className="h-3 w-3" />
           You&apos;re offline — calculations still work
         </span>
@@ -121,7 +121,7 @@ export default function OfflineStatus() {
         </button>
       )}
       {installed && (
-        <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.06] px-2.5 py-1 text-[11px] font-medium text-accent/85">
+        <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.06] px-2.5 py-1 text-[11px] font-medium text-accent">
           <CheckCircle2 className="h-3 w-3" />
           Installed
         </span>
@@ -155,7 +155,7 @@ function StatusPill({
   }
   if (cacheState === 'error') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.06] px-2.5 py-1 text-[11px] text-amber-300/80">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.06] px-2.5 py-1 text-[11px] text-amber-300">
         <CloudOff className="h-3 w-3" />
         Offline caching unavailable
       </span>
