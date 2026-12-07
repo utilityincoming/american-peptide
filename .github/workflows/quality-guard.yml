@@ -16,6 +16,9 @@ on:
     - cron: '0 5 * * *' # nightly 05:00 UTC — catches main-state regressions
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 concurrency:
   group: quality-guard-${{ github.ref }}
   cancel-in-progress: true
@@ -24,14 +27,19 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
 
       - run: npm ci
+
+      # Known advisories in what ships to production. Dev-only tooling is
+      # reported by Dependabot instead; it never reaches a visitor.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
       # Fast, clear type errors before the full build (build re-checks anyway).
       - name: Typecheck
@@ -67,6 +75,11 @@ jobs:
       # JSON-LD on every sitemap page, against src/lib/schema-policy.json.
       - name: Check canonical matrix and JSON-LD
         run: node scripts/smoke-discovery.mjs
+
+      # FTC commission language on every page with a partner link; RUO framing
+      # on every compound page.
+      - name: Check affiliate and research-use disclosures
+        run: node scripts/smoke-disclosures.mjs
 
       # No browser needed: crawls from / and reads the chunks each page's HTML references.
       - name: Check first-load JS on every page (no catalog, budgets)
