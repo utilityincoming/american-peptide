@@ -1,44 +1,54 @@
-# Weekly, grouped dependency updates. Grouping keeps the review load (and the
-# Vercel preview deploys each PR triggers) to a few PRs a week instead of one
-# per package.
+# Dependency updates, tuned for a one-maintainer site on a deploy budget.
+#
+# Security fixes are the point; routine churn is not. So:
+#   - Security updates (an advisory affects a version we ship) open as soon as
+#     GitHub knows, all in one grouped PR. They need "Dependabot security
+#     updates" on in repo settings; CI's `npm audit --omit=dev` gate is the
+#     backstop if they are off or a fix is suppressed.
+#   - Version updates run monthly, minor and patch only, as ONE PR per
+#     ecosystem, and only for releases at least 7 days old (cooldown) so a
+#     hijacked package release has time to be caught and yanked first.
+#   - Major versions are never proposed. They are deliberate, hand-made
+#     changes here: Next/React move together with code changes, @types/node
+#     tracks the Node 24 runtime pinned in package.json "engines", and the
+#     TypeScript packages are npm aliases (see CLAUDE.md) Dependabot would
+#     "update" to the wrong package.
+#   - Dependabot branches get no Vercel preview (vercel.json), so they cost
+#     CI minutes, not deploys.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: '06:00'
       timezone: Etc/UTC
-    open-pull-requests-limit: 5
-    labels: [dependencies]
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
     groups:
-      # Next and its own packages move together (eslint-config-next, @next/*).
-      next:
-        patterns: ['next', '@next/*', 'eslint-config-next']
-      react:
-        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
-      production:
-        dependency-type: production
+      npm:
+        applies-to: version-updates
+        patterns: ['*']
         update-types: [minor, patch]
-      development:
-        dependency-type: development
-        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
     ignore:
-      # TypeScript is aliased (see CLAUDE.md): `typescript` -> @typescript/typescript6
-      # for the JS API, `@typescript/native` -> typescript@7 for tsc. Dependabot
-      # would "update" the aliases to the wrong packages; bump these by hand.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
       - dependency-name: typescript
       - dependency-name: '@typescript/native'
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: '06:00'
       timezone: Etc/UTC
-    labels: [dependencies]
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ['*']
