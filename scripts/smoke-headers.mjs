@@ -101,7 +101,10 @@ if (!assetChecked) failures.push('no /_next/static asset found in the home page 
 // policy whose script-src has a nonce and no 'unsafe-inline'; every other page
 // keeps the static policy. Paths are read from the module so they cannot drift.
 const cspModule = readFileSync(new URL('../src/lib/csp.ts', import.meta.url), 'utf8')
-const NONCE_PATHS = [...(/NONCE_PATHS = \[([^\]]+)\]/.exec(cspModule)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1])
+const NONCE_PATHS = [...(/NONCE_PATHS = \[([^\]]+)\]/.exec(cspModule)?.[1] ?? '').matchAll(/'([^']+)'/g)]
+  .map((m) => m[1])
+  // Only plain same-origin page paths are requested, whatever the module holds.
+  .filter((p) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p))
 if (!NONCE_PATHS.length) failures.push('could not read NONCE_PATHS from src/lib/csp.ts')
 const scriptSrc = (res) => /script-src ([^;]*)/.exec(res.headers.get('content-security-policy') ?? '')?.[1] ?? ''
 for (const path of NONCE_PATHS) {

@@ -10,7 +10,10 @@ import { chromium } from 'playwright'
 
 const origin = (process.env.CSP_SMOKE_ORIGIN ?? 'http://localhost:3000').replace(/\/$/, '')
 const cspModule = readFileSync(new URL('../src/lib/csp.ts', import.meta.url), 'utf8')
-const NONCE_PATHS = [...(/NONCE_PATHS = \[([^\]]+)\]/.exec(cspModule)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1])
+const NONCE_PATHS = [...(/NONCE_PATHS = \[([^\]]+)\]/.exec(cspModule)?.[1] ?? '').matchAll(/'([^']+)'/g)]
+  .map((m) => m[1])
+  // Only plain same-origin page paths are requested, whatever the module holds.
+  .filter((p) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p))
 const STATIC_SAMPLE = ['/', '/catalog/bpc-157', '/tools/reconstitution-calculator', '/glp-1']
 
 if (!NONCE_PATHS.length) {

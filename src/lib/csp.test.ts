@@ -31,6 +31,11 @@ describe('CSP policies', () => {
     expect(directive(STATIC_CSP, 'script-src')).not.toContain("'unsafe-eval'")
   })
 
+  it('nonce paths are plain page paths, so the smoke scripts request every one', () => {
+    // scripts/smoke-headers.mjs and smoke-csp.mjs keep only paths matching this.
+    for (const p of NONCE_PATHS) expect(p).toMatch(/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/)
+  })
+
   it('mints a fresh 128-bit nonce each call', () => {
     const a = newNonce()
     expect(Buffer.from(a, 'base64')).toHaveLength(16)

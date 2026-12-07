@@ -67,7 +67,9 @@ export function isNoncePath(pathname: string): boolean {
  * next.config `headers()` source for every path except NONCE_PATHS, which get
  * their CSP from the middleware (two CSP headers would both be enforced).
  */
-export const STATIC_CSP_SOURCE = `/:path((?!${NONCE_PATHS.map((p) => p.slice(1).replace(/[/.]/g, '\\$&') + '$').join('|')}).*)`
+const escapeRegExp = (text: string) => text.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&')
+
+export const STATIC_CSP_SOURCE = `/:path((?!${NONCE_PATHS.map((p) => escapeRegExp(p.slice(1)) + '$').join('|')}).*)`
 
 /** `hashes` are CSP hash sources such as 'sha256-…' for known inline scripts. */
 export function nonceCsp(nonce: string, hashes: readonly string[] = []): string {
