@@ -187,7 +187,7 @@ export default function PeptideForge({
           </section>
           <section className="rounded-2xl border border-hairline p-4">
             <h2 className="text-sm font-medium">Sequence card</h2>
-            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-fill p-3 font-mono text-xs text-ink/75">{card}</pre>
+            <pre tabIndex={0} aria-label="Sequence card" className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-fill p-3 font-mono text-xs text-ink/75">{card}</pre>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"

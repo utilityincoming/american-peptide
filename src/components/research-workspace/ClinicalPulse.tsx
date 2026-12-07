@@ -1,5 +1,6 @@
 'use client'
 
+import { seriesColor } from './chart-colors'
 import { useEffect, useMemo, useReducer, useState } from 'react'
 import { PhaseDistributionChart } from './LazyPropertyCharts'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
@@ -395,7 +396,6 @@ const PULSE_METHODS = [
 ]
 
 function indicationFlow(trials: TrialRecord[]): { condition: string; total: number; parts: { phase: string; count: number; color: string }[] }[] {
-  const colors = ['#7EE0B5', '#7DD3FC', '#C4B5FD', '#F9A8D4', '#FDE68A']
   const map = new Map<string, Map<string, number>>()
   for (const t of trials) {
     const condition = t.conditions[0] ?? 'Unspecified'
@@ -406,7 +406,7 @@ function indicationFlow(trials: TrialRecord[]): { condition: string; total: numb
   }
   return [...map.entries()]
     .map(([condition, phases]) => {
-      const parts = [...phases.entries()].map(([phase, count], i) => ({ phase, count, color: colors[i % colors.length] }))
+      const parts = [...phases.entries()].map(([phase, count], i) => ({ phase, count, color: seriesColor(i) }))
       const total = parts.reduce((n, p) => n + p.count, 0)
       return { condition, total, parts }
     })

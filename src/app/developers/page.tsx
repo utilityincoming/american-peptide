@@ -267,7 +267,7 @@ export default function DevelopersPage() {
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Example
             </h2>
-            <pre className="overflow-x-auto rounded-2xl border border-hairline bg-code p-5 font-mono text-[12px] leading-relaxed text-ink/75">
+            <pre tabIndex={0} className="overflow-x-auto rounded-2xl border border-hairline bg-code p-5 font-mono text-[12px] leading-relaxed text-ink/75">
               {exampleList}
             </pre>
           </div>
@@ -324,7 +324,7 @@ export default function DevelopersPage() {
                 higher limits? Mint a free key — no signup — and send it with
                 each request:
               </p>
-              <pre className="mb-4 overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
+              <pre tabIndex={0} className="mb-4 overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
                 {`# Get a free key (save it — shown once)
 curl -X POST https://americanpeptide.com/api/keys
 
@@ -406,7 +406,7 @@ curl https://americanpeptide.com/api/keys \\
                 grounded lookups against ClinicalTrials.gov, PubMed, and
                 PubChem — every result with a canonical link back here.
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
+              <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
                 {`# Endpoint (Streamable HTTP, no auth)
 https://americanpeptide.com/api/mcp
 

@@ -30,6 +30,13 @@
   --code-bg: rgb(0 0 0 / 0.35);
   /* Text set on a solid --hue-* or category-accent fill. */
   --on-hue: #06120E;
+  /* Chart series, gridlines and axis labels (recharts components). */
+  --chart-1: #7EE0B5;
+  --chart-2: #7DD3FC;
+  --chart-3: #C4B5FD;
+  --chart-4: #F9A8D4;
+  --chart-5: #FDE68A;
+  --chart-grid: rgb(255 255 255 / 0.08);
   --viz: #121C18;          /* immersive viz "stage" — stays dark in both themes */
   /* Chrome tokens — hairlines/dividers + subtle fills. Defined per theme so the
      same utility (border-hairline, bg-fill) reads correctly in both modes: a
@@ -81,6 +88,13 @@ html.light {
   --hue-amber: #854D0E;
   --code-bg: var(--surface-subtle);
   --on-hue: #FFFFFF;
+  /* Deep enough for 3:1 as lines/bars and 4.5:1 where a series colours text. */
+  --chart-1: #047857;
+  --chart-2: #0369A1;
+  --chart-3: #7C3AED;
+  --chart-4: #BE185D;
+  --chart-5: #A16207;
+  --chart-grid: rgb(17 19 21 / 0.10);
   /* Status colors written with Tailwind's palette (text-amber-400, text-red-300
      and the like) are pale tints chosen for the dark surfaces. Light mode
      points the same utilities at the deep end of each scale, so the text clears

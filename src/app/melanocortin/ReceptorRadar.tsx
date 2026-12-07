@@ -53,39 +53,39 @@ export default function ReceptorRadar() {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <RadarChart data={RADAR_DATA} margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
-        <PolarGrid stroke="rgba(255,255,255,0.06)" />
+        <PolarGrid stroke="var(--chart-grid)" />
         <PolarAngleAxis
           dataKey="receptor"
-          tick={{ fill: 'rgba(255,255,255,0.55)', fontSize: 13, fontWeight: 600 }}
+          tick={{ fill: 'var(--ink-subtle)', fontSize: 13, fontWeight: 600 }}
         />
         <Radar
           name="Setmelanotide"
           dataKey="Setmelanotide"
-          stroke="#7EE0B5"
-          fill="#7EE0B5"
+          stroke="var(--hue-green)"
+          fill="var(--hue-green)"
           fillOpacity={0.13}
           strokeWidth={2}
         />
         <Radar
           name="Bremelanotide"
           dataKey="Bremelanotide"
-          stroke="#818cf8"
-          fill="#818cf8"
+          stroke="var(--accent-indigo)"
+          fill="var(--accent-indigo)"
           fillOpacity={0.13}
           strokeWidth={2}
         />
         <Radar
           name="Afamelanotide"
           dataKey="Afamelanotide"
-          stroke="#f59e0b"
-          fill="#f59e0b"
+          stroke="var(--hue-amber)"
+          fill="var(--hue-amber)"
           fillOpacity={0.13}
           strokeWidth={2}
         />
         <Tooltip content={<RadarTooltip />} />
         <Legend
           formatter={(value: string) => (
-            <span style={{ color: 'rgba(255,255,255,0.55)', fontSize: '12px' }}>
+            <span style={{ color: 'var(--ink-subtle)', fontSize: '12px' }}>
               {value}
             </span>
           )}
