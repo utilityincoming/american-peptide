@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { TRUST_WEIGHTS } from '@/lib/vendors'
 import { signalsForText, signalsFromFlags } from './signals'
+import { toCoaPeptide } from '@/lib/coa-core'
+import { PEPTIDES } from '@/lib/peptides'
+
+const CATALOG = PEPTIDES.map(toCoaPeptide)
 
 const SAMPLE = `
 Certificate of Analysis
@@ -14,7 +18,7 @@ Method: HPLC, LC-MS
 
 describe('signalsForText', () => {
   it('uses the published weights and does not invent policy points', () => {
-    const scored = signalsForText(SAMPLE, { reshipPolicy: false, refundPolicy: false })
+    const scored = signalsForText(SAMPLE, { reshipPolicy: false, refundPolicy: false }, CATALOG)
     expect(scored.unrecognized).toBe(false)
     expect(scored.trust.coaOnFile).toBe(true)
     expect(scored.trust.thirdPartyTested).toBe(true)
@@ -26,7 +30,7 @@ describe('signalsForText', () => {
   })
 
   it('refuses a scan-length paste', () => {
-    const scored = signalsForText('image only', { reshipPolicy: true, refundPolicy: true })
+    const scored = signalsForText('image only', { reshipPolicy: true, refundPolicy: true }, CATALOG)
     expect(scored.unrecognized).toBe(true)
     expect(scored.trust.coaOnFile).toBe(false)
     expect(scored.sourcingScore).toBe(TRUST_WEIGHTS.reshipPolicy + TRUST_WEIGHTS.refundPolicy)

@@ -4,9 +4,10 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { extractPdfTextInWorker } from '@/lib/coa-pdf'
 import { validateCoaFile, validatePdfBuffer } from '@/lib/coa-validation'
 import { signalsForText, type PolicyFlags } from '@/lib/lab-tools/signals'
+import type { CoaPeptide } from '@/lib/coa-core'
 import { ATTRIBUTION, rowsToCsv } from '@/lib/research-workspace/sequence'
 import MethodsPanel from '@/components/research-workspace/MethodsPanel'
-import { TRUST_RUBRIC } from '@/lib/vendors'
+import { TRUST_RUBRIC } from '@/lib/vendor-trust'
 
 interface Block {
   id: string
@@ -15,7 +16,7 @@ interface Block {
   note: string
 }
 
-export default function BatchCoa() {
+export default function BatchCoa({ coaCatalog }: { coaCatalog: CoaPeptide[] }) {
   const [raw, setRaw] = useState('')
   const [files, setFiles] = useState<Block[]>([])
   const [busy, setBusy] = useState(false)
@@ -37,8 +38,8 @@ export default function BatchCoa() {
   }, [deferred, files])
 
   const rows = useMemo(
-    () => blocks.map((block) => ({ block, scored: signalsForText(block.text, policies) })),
-    [blocks, policies],
+    () => blocks.map((block) => ({ block, scored: signalsForText(block.text, policies, coaCatalog) })),
+    [blocks, policies, coaCatalog],
   )
 
   const average = rows.length

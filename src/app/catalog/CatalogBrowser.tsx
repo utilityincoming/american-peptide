@@ -386,7 +386,7 @@ export default function CatalogBrowser({
               <button
                 onClick={() => updateFilters({ q: null })}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-subtle transition-colors hover:bg-ink/5 hover:text-ink"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-ink/5 hover:text-ink"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
