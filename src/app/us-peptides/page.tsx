@@ -28,21 +28,22 @@ const SITE = 'https://americanpeptide.com'
 const PATH = '/us-peptides'
 
 export const metadata: Metadata = {
-  title: 'US-Made Peptides — The Sourcing Standard',
+  title: 'Where to Buy Quality US Research Peptides',
   description:
-    'Are research peptides made in the USA? A transparent 100-point standard scoring every US supplier on third-party COAs and testing — never commission.',
+    'Where to buy quality research peptides in the USA: a transparent 100-point standard scoring US suppliers on third-party COAs and testing, never commission.',
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'USA peptide manufacturer',
     'made in USA peptides',
     'US research peptides',
-    'American peptide company',
     'peptide vendor reviews',
     'best US peptide source',
     'third-party COA peptides',
     'independently tested peptides',
     'top peptide companies USA',
     'where to buy research peptides USA',
+    'where to buy legit peptides',
+    'best quality research peptides',
     'American research peptides',
   ],
   openGraph: {
@@ -233,6 +234,20 @@ export default function MadeInUsaPage() {
             100-point standard for where research-grade peptides come from — and
             scored every US supplier we list against it, on the lab evidence they
             publish, never on commission.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
+            Wondering where to buy quality research peptides? Start with suppliers
+            whose certificates name an independent lab and match the batch on the
+            vial, then check the{' '}
+            <Link href="/vendors" className="font-medium text-accent underline underline-offset-2">
+              vendor reviews
+            </Link>{' '}
+            and{' '}
+            <Link href="/tools/coa-decoder" className="font-medium text-accent underline underline-offset-2">
+              decode a COA
+            </Link>{' '}
+            yourself. AmericanPeptide is distinct from the former American Peptide
+            Company.
           </p>
         </div>
       </section>
