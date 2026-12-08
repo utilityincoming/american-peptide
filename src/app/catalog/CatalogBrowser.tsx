@@ -2,7 +2,7 @@
 
 import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
 import MotifSnippet from '@/components/MotifSnippet'
-import { comparisonHref, MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
+import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import CatalogTelemetryBar, { MASS_SCALE_LEGEND } from '@/components/CatalogTelemetryBar'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
@@ -31,8 +31,9 @@ import {
 import type { CatalogCard } from '@/lib/catalog-card'
 import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
+import { useComparisonSelection } from '@/lib/use-comparison-selection'
+import { catalogEntryHref } from '@/lib/catalog-return'
 
-const STORAGE_KEY = 'amp-catalog-compare-selected'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
 // Synthetic-feature facet — derived from the catalog so the chip row stays in
@@ -128,7 +129,8 @@ export default function CatalogBrowser({
   const [synthesisOverride, setSynthesisOverride] = useState<boolean | null>(null)
   const synthesisOpen = synthesisOverride ?? Boolean(feature || difficulty)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
-  const [selected, setSelected] = useState<string[]>([])
+  const knownSlugs = useMemo(() => new Set(bySlug.keys()), [bySlug])
+  const { selected, setSelected } = useComparisonSelection(knownSlugs)
 
   const updateViewMode = useCallback((mode: 'grid' | 'list') => {
     setViewMode(mode)
@@ -139,19 +141,12 @@ export default function CatalogBrowser({
     }
   }, [])
 
-  // Restore the view mode and comparison tray once, after hydration.
+  // Restore the view mode once, after hydration.
   const restored = useLoadOnHydrate(() => {
     try {
       const savedMode = window.localStorage.getItem(VIEW_MODE_KEY)
       if (savedMode === 'grid' || savedMode === 'list') {
         setViewMode(savedMode)
-      }
-      const raw = window.localStorage.getItem(STORAGE_KEY)
-      if (!raw) return
-      const parsed = JSON.parse(raw)
-      if (Array.isArray(parsed)) {
-        const valid = parseComparisonIds(parsed.filter((s): s is string => typeof s === 'string'), new Set(bySlug.keys()))
-        setSelected(valid)
       }
     } catch {
       /* ignore */
@@ -159,13 +154,18 @@ export default function CatalogBrowser({
   })
 
   useEffect(() => {
-    if (!restored) return
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(selected))
-    } catch {
-      /* ignore */
-    }
-  }, [restored, selected])
+    if (!restored || search !== location.search) return
+    const id = history.state?.catalogFocus || location.hash.slice(1)
+    if (typeof id !== 'string' || !id.startsWith('result-')) return
+    const link = document.getElementById(id)
+    if (!link) return
+    const frame = requestAnimationFrame(() => {
+      link.focus({ preventScroll: true })
+      link.scrollIntoView({ block: 'center', behavior: 'instant' })
+      history.replaceState({ ...history.state, catalogFocus: null }, '', location.hash === '#' + id ? location.pathname + location.search : location.href)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [restored, search])
 
   // Spoken by the status region below: the compare bar appears at the end of
   // the page, so screen-reader users hear each change where they made it.
@@ -186,13 +186,13 @@ export default function CatalogBrowser({
         )
       }
     },
-    [bySlug, selected],
+    [bySlug, selected, setSelected],
   )
 
   const clearSelected = useCallback(() => {
     setSelected([])
     setCompareNote('Comparison cleared.')
-  }, [])
+  }, [setSelected])
 
   const exact = params.get('exact') === '1'
   const hits = searchSequences(sequenceIndex, query, exact ? 0 : 1)
@@ -212,7 +212,18 @@ export default function CatalogBrowser({
     updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null })
   }
 
-  const hasFilters = Boolean(normalizeCatalogQuery(query) || active || feature || difficulty || ['minDa','maxDa','exact','fda','sequence'].some(k => params.has(k)))
+  const chips = [
+    ['q', query.trim() && `Search “${query}”`],
+    ['category', CATEGORIES.find(c => c.id === active)?.label],
+    ['synthesis', feature],
+    ['difficulty', difficulty && SYNTHESIS_DIFFICULTY_LABEL[difficulty] + ' synthesis'],
+    ['minDa', params.get('minDa') && `Min ${params.get('minDa')} Da`],
+    ['maxDa', params.get('maxDa') && `Max ${params.get('maxDa')} Da`],
+    ['sequence', params.get('sequence') && `Sequence listed: ${params.get('sequence')}`],
+    ['fda', params.get('fda') && `FDA approved: ${params.get('fda')}`],
+    ['exact', exact && 'Exact motif'],
+  ] as const
+  const hasFilters = chips.some(([, label]) => label)
   const atCap = selected.length >= MAX_COMPARE
 
   return (
@@ -482,30 +493,18 @@ export default function CatalogBrowser({
       >
         <div className="mx-auto max-w-6xl">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-subtle">
-            <span role="status">
-              {query || active || feature || difficulty
-                ? `${filtered.length} result${filtered.length === 1 ? '' : 's'}${
-                    active
-                      ? ` in ${CATEGORIES.find((c) => c.id === active)?.label}`
-                      : ''
-                  }${
-                    difficulty
-                      ? ` · ${SYNTHESIS_DIFFICULTY_LABEL[difficulty]} synthesis`
-                      : ''
-                  }${feature ? ` with ${feature}` : ''}`
-                : `${filtered.length} peptide${filtered.length === 1 ? '' : 's'}`}
-            </span>
+            <div className="flex min-w-0 flex-wrap items-center gap-2 tabular-nums">
+              <span role="status">{filtered.length} {hasFilters ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'peptide' : 'peptides')}</span>
+              {chips.map(([key, label]) => label && <button key={key} type="button"
+                aria-label={`Remove filter: ${label}`} onClick={() => updateFilters({ [key]: null })}
+                className="inline-flex max-w-full items-center gap-1 rounded-full border border-hairline bg-fill px-2 py-1 text-ink">
+                <span className="truncate">{label}</span><X aria-hidden className="h-3 w-3 shrink-0" />
+              </button>)}
+            </div>
             <div className="flex items-center gap-3">
               {hasFilters && (
                 <button
-                  onClick={() =>
-                    updateFilters({
-                      q: null,
-                      category: null,
-                      synthesis: null,
-                      minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null,
-                    })
-                  }
+                  onClick={clearFilters}
                   className="text-accent transition-colors hover:text-accent"
                 >
                   Clear filters
@@ -613,6 +612,7 @@ export default function CatalogBrowser({
                             <PeptideCard
                               key={p.slug}
                               hit={hits.get(p.slug)}
+                              href={catalogEntryHref(p.slug, search)}
                               peptide={p}
                               selected={isSelected}
                               disableAdd={atCap && !isSelected}
@@ -629,6 +629,7 @@ export default function CatalogBrowser({
                             <PeptideListRow
                               key={p.slug}
                               hit={hits.get(p.slug)}
+                              href={catalogEntryHref(p.slug, search)}
                               peptide={p}
                               selected={isSelected}
                               disableAdd={atCap && !isSelected}
@@ -679,13 +680,20 @@ function groupBrowse(list: CatalogCard[]): { label: string; items: CatalogCard[]
   return groups
 }
 
+function resultLinkProps(slug: string, href: string) {
+  const id = 'result-' + slug
+  return { id, href, onNavigate: () => history.replaceState({ ...history.state, catalogFocus: id }, '') }
+}
+
 function PeptideCard({
+  href,
   hit,
   peptide,
   selected,
   disableAdd,
   onToggle,
 }: {
+  href: string
   hit?: MotifHit
   peptide: CatalogCard
   selected: boolean
@@ -705,7 +713,7 @@ function PeptideCard({
         <div className="min-w-0">
           <h3 className="text-base font-semibold tracking-tight">
             <Link
-              href={`/catalog/${peptide.slug}`}
+              {...resultLinkProps(peptide.slug, href)}
               aria-label={`View ${peptide.name}`}
               aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
               className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-current after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
@@ -791,12 +799,14 @@ function PeptideCard({
 }
 
 function PeptideListRow({
+  href,
   hit,
   peptide,
   selected,
   disableAdd,
   onToggle,
 }: {
+  href: string
   hit?: MotifHit
   peptide: CatalogCard
   selected: boolean
@@ -811,7 +821,7 @@ function PeptideListRow({
       }
     >
       <Link
-        href={`/catalog/${peptide.slug}`}
+        {...resultLinkProps(peptide.slug, href)}
         aria-label={`View ${peptide.name}`}
         aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
         className="absolute inset-0 z-0"
@@ -946,7 +956,7 @@ function CompareBar({
               href={comparisonHref(selected)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-4 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
             >
-              Compare
+              Compare {selected.length} compounds
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           ) : (
