@@ -11,7 +11,7 @@ export default function HplcCutSimulator({ residues }: { residues: number }) {
   const path = (key: 'target' | 'impurity') => trace.map(({bin, [key]: height}, i) =>
     `${i ? 'L' : 'M'}${10 + bin * 2} ${(92 - height * 76).toFixed(2)}`).join(' ')
   return <section className="mt-4 border-t border-hairline pt-4 text-sm tabular-nums">
-    <h4 className="font-semibold">Prep-HPLC collection window</h4>
+    <h3 className="font-semibold">Prep-HPLC collection window</h3>
     <p className="text-xs text-ink-muted">The solid curve shows the target. The dashed curve sums modeled deletion signals across {residues - 1} coupling steps. Widen the shaded cut to collect more target and more impurity. Retention and peak areas are illustrative.</p>
     <svg className="block w-full max-w-xl" viewBox="0 0 420 100" role="img" aria-label="Simulated chromatogram with selected collection window">
       <title>Target and impurity signal within the shaded cut</title>
