@@ -66,6 +66,7 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
 import { ResidueInspectionProvider } from '@/components/ResidueInspection'
 import SequencePropertyStrip from '@/components/SequencePropertyStrip'
+import MonographCatalogActions from '@/components/MonographCatalogActions'
 import AnalyticalMassLab from '@/components/AnalyticalMassLab'
 import CompoundStructureCard from '@/components/StructurePreview'
 import VendorSignalBar from '@/components/VendorSignalBar'
@@ -235,14 +236,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link
-          href="/catalog"
-          className="text-sm text-ink-subtle transition-colors hover:text-ink"
-        >
-          Catalog
-        </Link>
-        <span className="text-ink-subtle">/</span>
-        <span className="truncate text-sm font-medium">{peptide.name}</span>
+        <MonographCatalogActions slug={peptide.slug} />
       </header>
 
       {/* ── Title block ── */}

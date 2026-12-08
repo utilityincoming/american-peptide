@@ -93,12 +93,24 @@ try {
       await search.fill('BPC-157')
       await page.getByRole('link', { name: 'View BPC-157', exact: true }).waitFor()
       await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor({ state: 'hidden' })
-      await page.getByRole('button', { name: 'Compare BPC-157', exact: true, pressed: false }).click()
+      if (viewport.width === 375) await page.getByRole('button', { name: 'Compact list view' }).click()
+      const resultLink = page.getByRole('link', { name: 'View BPC-157', exact: true })
+      await resultLink.press('Enter')
+      await page.getByRole('button', { name: 'Add to comparison' }).press('Enter')
+      await page.getByRole('link', { name: 'Back to results' }).press('Enter')
+      await page.waitForFunction(() => document.activeElement?.id === 'result-bpc-157')
+      assert.equal(await search.inputValue(), 'BPC-157')
       await page.getByRole('button', { name: 'Compare BPC-157', exact: true, pressed: true }).waitFor()
+      await resultLink.press('Enter')
+      await page.getByRole('link', { name: 'Back to results' }).waitFor()
+      await page.goBack()
+      await page.waitForFunction(() => document.activeElement?.id === 'result-bpc-157')
+      await page.getByRole('button', { name: 'Remove filter: Search “BPC-157”' }).click()
+      assert.equal(await search.inputValue(), '')
 
       await search.fill('Semaglutide')
       await page.getByRole('button', { name: 'Compare Semaglutide', exact: true, pressed: false }).click()
-      await page.getByRole('link', { name: 'Compare', exact: true }).click()
+      await page.getByRole('link', { name: 'Compare 2 compounds', exact: true }).click()
       await page.waitForURL(origin + '/catalog/compare?ids=bpc-157,semaglutide')
       await page.getByRole('heading', { level: 1, name: /compare/i }).waitFor()
 
@@ -116,6 +128,8 @@ try {
       assert.equal(new URL(page.url()).hash, '#catalog')
 
       await page.goto(origin + '/catalog/bpc-157')
+      await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
+      await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
       await page.getByText(/See the Certificate of Analysis tab on the ABSIM listing/).waitFor()
       const [listing] = await Promise.all([
         context.waitForEvent('page'),
