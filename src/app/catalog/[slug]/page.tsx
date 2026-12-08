@@ -950,7 +950,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
         </div>
         <CitationExportBar snapshot={{ title: peptide.name, path: `/catalog/${peptide.slug}`, references: [...references, ...latest.trials.map(t => ({ label: t.title, href: t.url })), ...latest.articles.map(a => ({ label: a.title, href: a.url }))], summary: { sequence: peptide.sequence, molecularWeightDa: peptide.molecularWeight, verification } }} />
         <RecordCompound slug={peptide.slug} />
-        <PartnerExit slug={peptide.slug} />
+        <PartnerExit slug={peptide.slug} compoundName={peptide.name} />
       </section>
     </div>
   )

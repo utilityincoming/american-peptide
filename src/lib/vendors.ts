@@ -69,6 +69,8 @@ export interface VendorAffiliate {
    * product URL is a broken landing page and an unpaid referral.
    */
   productUrls?: Record<string, string>
+  /** Display label for a listing whose formulation differs from the catalog entry. */
+  productLabels?: Record<string, string>
   /** Coupon / referral code, if any. */
   code?: string
   /**
@@ -484,7 +486,22 @@ export const VENDORS: Vendor[] = [
       active: true,
       trackedPath: '/go/biolongevity-labs',
       url: 'https://biolongevitylabs.com/r/americanpeptide',
+      productLabels: {
+        'apelin-13': 'Apileen13XR (blend containing an Apelin-13 analog)',
+      },
       productUrls: {
+        cardiogen: 'https://biolongevitylabs.com/product/cardiogen-20mg?ref=americanpeptide',
+        cartalax: 'https://biolongevitylabs.com/product/cartalax-20mg?ref=americanpeptide',
+        cortagen: 'https://biolongevitylabs.com/product/cortagen-20mg?ref=americanpeptide',
+        epitalon: 'https://biolongevitylabs.com/product/epithalon-20mg?ref=americanpeptide',
+        pancragen: 'https://biolongevitylabs.com/product/pancragen-20mg?ref=americanpeptide',
+        pinealon: 'https://biolongevitylabs.com/product/pinealon-20mg?ref=americanpeptide',
+        prostamax: 'https://biolongevitylabs.com/product/prostamax-20mg?ref=americanpeptide',
+        testagen: 'https://biolongevitylabs.com/product/testagen-20mg?ref=americanpeptide',
+        thymogen: 'https://biolongevitylabs.com/product/thymagen-20mg?ref=americanpeptide',
+        vesugen: 'https://biolongevitylabs.com/product/vesugen-20mg?ref=americanpeptide',
+        vilon: 'https://biolongevitylabs.com/product/vilon-20mg?ref=americanpeptide',
+        'apelin-13': 'https://biolongevitylabs.com/product/apileen13xr?ref=americanpeptide',
         'bpc-157': 'https://biolongevitylabs.com/product/bpc157-10mg?ref=americanpeptide',
         'tb-500': 'https://biolongevitylabs.com/product/tb500-10mg?ref=americanpeptide',
         ipamorelin: 'https://biolongevitylabs.com/product/ipamorelin-10mg?ref=americanpeptide',
