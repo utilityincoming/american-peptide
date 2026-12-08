@@ -5,6 +5,7 @@ import {
   TRUST_WEIGHTS,
   trustScore,
   signalEvidence,
+  vendorSignalSummary,
   vendorTier,
   canSpotlight,
   vendorHref,
@@ -197,4 +198,17 @@ it('distinguishes report support from a stated criterion without changing its po
   vendor.trust.reportBackedChecks = ['coaOnFile']
   expect(signalEvidence(vendor, 'coaOnFile')).toBe('COA-backed')
   expect(trustScore(vendor)).toBe(score)
+})
+
+it('keeps scored criteria separate from their supporting evidence', () => {
+  const vendor = mkVendor()
+  vendor.trust.coaOnFile = true
+  vendor.trust.reportBackedChecks = ['coaOnFile']
+  vendor.trust.reshipPolicy = true
+  const summary = vendorSignalSummary(vendor)
+  expect(summary).toHaveLength(5)
+  expect(summary.find(row => row.key === 'coaOnFile')?.status).toBe('COA-backed')
+  expect(summary.find(row => row.key === 'reshipPolicy')?.status).toBe('Vendor-stated')
+  expect(summary.filter(row => row.status === 'Undocumented')).toHaveLength(3)
+  expect(summary.reduce((score, row) => score + (row.earned ? row.pts : 0), 0)).toBe(trustScore(vendor))
 })

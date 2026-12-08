@@ -64,6 +64,7 @@ import TrustSignalMatrix from '@/components/TrustSignalMatrix'
 import WatchButton from '@/components/WatchButton'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
+import { ResidueInspectionProvider } from '@/components/ResidueInspection'
 import SequencePropertyStrip from '@/components/SequencePropertyStrip'
 import AnalyticalMassLab from '@/components/AnalyticalMassLab'
 import CompoundStructureCard from '@/components/StructurePreview'
@@ -349,7 +350,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             { id: 'references', label: 'References' },
           ]} />
           {/* Main column */}
-          <div className="min-w-0 space-y-7 md:space-y-10">
+          <div className="min-w-0 space-y-6 md:space-y-8">
             {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
               <Block title="How the chain is used">
                 <div className="rounded-2xl border border-hairline bg-fill p-4 text-ink">
@@ -360,21 +361,23 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             <section id="identity" aria-labelledby="monograph-identity" className="monograph-section bench-panel p-4 sm:p-6">
               <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
-              <div className="mb-4">
-                <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
-                <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
-              </div>
-              <CompoundStructureCard inlineOnly
-                peptide={peptide}
-                id="monograph-structure"
-                cid={verification?.cid ?? peptide.pubchemCid}
-                formula={peptide.molecularFormula}
-                molecularWeight={peptide.molecularWeight}
-                name={peptide.name}
-                formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
-                weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
-              />
-              <AnalyticalMassLab mw={peptide.molecularWeight} raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
+              <ResidueInspectionProvider key={peptide.slug}>
+                <div className="mb-4">
+                  <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
+                  <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+                </div>
+                <CompoundStructureCard inlineOnly
+                  peptide={peptide}
+                  id="monograph-structure"
+                  cid={verification?.cid ?? peptide.pubchemCid}
+                  formula={peptide.molecularFormula}
+                  molecularWeight={peptide.molecularWeight}
+                  name={peptide.name}
+                  formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
+                  weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
+                />
+                <AnalyticalMassLab mw={peptide.molecularWeight} raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
+              </ResidueInspectionProvider>
               {(peptide.cas || peptide.uniprotId) && (
                 <dl className="mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
                   {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}

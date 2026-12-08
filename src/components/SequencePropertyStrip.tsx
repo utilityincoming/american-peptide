@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState } from 'react'
 import { downloadSequence } from './graphics/sequence-export'
+import { useResidueInspection } from './ResidueInspection'
 import SequenceTopologyPlot from './SequenceTopologyPlot'
 import { Copy } from 'lucide-react'
 import { inspectSequence, residueClasses } from '@/lib/sequence-visualizer'
@@ -17,8 +18,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
   const [mode, setMode] = useState<'Sequence' | 'Chemistry' | 'Hydropathy'>('Sequence')
   const strip = useRef<HTMLDivElement>(null)
   const id = useId()
-  const [selected, setSelected] = useState(0)
-  const [hovered, setHovered] = useState<number | null>(null)
+  const { selected, active: activeIndex, select, hover: setHovered } = useResidueInspection()
   const [notice, setNotice] = useState('')
   const chain = useMemo(() => inspectSequence(sequence), [sequence])
 
@@ -47,7 +47,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
   )
   const bridge = structural.some((feature) => /disulfide|cyclic/i.test(feature)) || chain.nonlinear
   const selectedIndex = Math.min(selected, residues.length - 1)
-  const index = Math.min(hovered ?? selectedIndex, residues.length - 1)
+  const index = Math.min(activeIndex, residues.length - 1)
   const active = residues[index]
   const neighborhood = residues.slice(Math.max(0, index - 2), index + 3)
   const localHydropathy = neighborhood.every((residue) => residue.hydropathy !== null)
@@ -104,8 +104,8 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
             title={residue.hydropathy === null ? describe(i) : `${describe(i)} · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}
             onPointerLeave={() => setHovered(null)}
-            onFocus={() => { setHovered(null); setSelected(i) }}
-            onClick={() => { setHovered(null); setSelected(i) }}
+            onFocus={() => select(i)}
+            onClick={() => select(i)}
             onKeyDown={(event) => {
               if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
               event.preventDefault()
@@ -122,7 +122,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
         ))}
       </div>
       {showProjection && <SequenceTopologyPlot residues={residues} active={index} hover={setHovered}
-        select={i => { setHovered(null); setSelected(i) }} />}
+        select={select} />}
       <p id={id} className="mt-3 rounded-md border border-hairline bg-panel px-2.5 py-2 font-scientific text-xs leading-relaxed text-ink-muted">
         <span className="font-semibold text-ink">{active.name} ({active.three})</span>
         {' · '}{residueClasses[active.category].label}

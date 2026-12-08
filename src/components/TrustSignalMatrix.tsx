@@ -1,16 +1,19 @@
 import type { ReactNode } from 'react'
-import { signalEvidence, trustSignals, type Vendor } from '@/lib/vendors'
+import { vendorSignalSummary, type Vendor } from '@/lib/vendors'
 
 export default function TrustSignalMatrix({ vendor, children }: { vendor: Vendor; children?: ReactNode }) {
-  const signals = trustSignals(vendor)
-  const rows = signals.map(({ key, label, earned }) => {
-    const status: string = signalEvidence(vendor, key)
+  const signals = vendorSignalSummary(vendor)
+  const rows: { label: string; status: string; filled: number }[] = signals.map(({ label, earned, status }) => {
     return { label, status, filled: status === 'COA-backed' ? 14 : earned ? 7 : 0 }
   })
   const lab = vendor.trust.namedLab
   rows.push({ label: 'Named laboratory', status: lab ?? 'Undocumented', filled: lab ? 14 : 0 })
-  return <details className="mb-3 rounded-lg border border-hairline px-3 py-2">
-    <summary className="cursor-pointer text-sm font-semibold">Inspect {rows.length} transparency checks</summary>
+  return <details className="group/checks mb-2 tabular-nums rounded-lg border border-hairline px-3 py-2">
+    <summary className="cursor-pointer text-sm font-semibold">
+      <span className="group-open/checks:hidden">Show all {rows.length} checks</span>
+      <span className="hidden group-open/checks:inline">Compact summary</span>
+      <span className="sr-only"> for {vendor.name}</span>
+    </summary>
     <dl className="grid gap-1 text-xs">
       {rows.map(({ label, status, filled }) => <div key={label} className="flex items-baseline justify-between gap-2 border-t border-hairline pt-1">
         <dt>{label}</dt><dd className="flex items-center gap-2 text-right">

@@ -68,6 +68,21 @@ export function massSpectrum(sequence: string) {
   }
 }
 
+type Ion = NonNullable<ReturnType<typeof massSpectrum>>['ions'][number]
+
+/** A single stick can represent repeated residues and isobaric I/L deletions. */
+export function deletionPeaks(ion: Ion) {
+  const peaks = new Map<number, { mz: number; loss: number; shift: number; sites: { position: number; code: string }[] }>()
+  for (const deletion of ion.deletions) {
+    const loss = massOf(residues[deletion.code], isotope)
+    const peak = peaks.get(loss) ?? { mz: deletion.mz, loss, shift: -loss / ion.z, sites: [] }
+    for (const position of deletion.sites) peak.sites.push({ position, code: deletion.code })
+    peaks.set(loss, peak)
+  }
+  for (const peak of peaks.values()) peak.sites.sort((a, b) => a.position - b.position)
+  return Array.from(peaks.values())
+}
+
 export function peakError(observed: number, expected: number) {
   const delta = observed - expected
   return { delta, ppm: (1e6 * delta) / expected }
