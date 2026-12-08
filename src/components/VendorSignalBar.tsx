@@ -1,10 +1,7 @@
-import { signalEvidence, trustSignals, type Vendor } from '@/lib/vendors'
+import { vendorSignalSummary, type Vendor } from '@/lib/vendors'
 
 export default function VendorSignalBar({ vendor }: { vendor: Vendor }) {
-  const signals = trustSignals(vendor).map(signal => ({
-    ...signal,
-    status: signalEvidence(vendor, signal.key),
-  }))
+  const signals = vendorSignalSummary(vendor)
   const label = signals.map(s => {
     const band = s.status === 'COA-backed' ? '3P verified' : s.earned ? 'VEN unverified claim' : 'undocumented'
     return `${s.label}: ${band}, ${s.earned ? s.pts : 0} of ${s.pts}`

@@ -190,6 +190,13 @@ export function signalEvidence(vendor: Vendor, key: TrustSignalKey) {
   return vendor.trust.reportBackedChecks?.some(check => check === key) ? 'COA-backed' : 'Vendor-stated'
 }
 
+export function vendorSignalSummary(vendor: Vendor) {
+  return trustSignals(vendor).map(signal => ({
+    ...signal,
+    status: signalEvidence(vendor, signal.key),
+  }))
+}
+
 // ── Data ──────────────────────────────────────────────────────────────────────
 // Adding an affiliate program (keep the discipline — this is the trust standard):
 //   1. Capture the public homepage (`url`) AND the referral link separately.

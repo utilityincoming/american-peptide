@@ -1,8 +1,9 @@
 'use client'
 
+import { useResidueInspection } from './ResidueInspection'
 import MassSpecVerificationSvg from './MassSpecVerificationSvg'
 import { useMemo, useState } from 'react'
-import { activeMass, massSpectrum, peakError, saltShift } from '@/lib/biophysics/mass'
+import { activeMass, deletionPeaks, massSpectrum, peakError, saltShift } from '@/lib/biophysics/mass'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import { parseBenchNumber } from '@/lib/bench-calculator'
 import { useAnalyticalQuery } from './useAnalyticalQuery'
@@ -46,6 +47,10 @@ export default function AnalyticalMassLab({
     salt, vial: adjust ? vial ?? undefined : editable ? q.handoff.vial : undefined,
   }
   const ion = model?.ions[q.z - 1]
+  const inspection = useResidueInspection()
+  const peaks = useMemo(() => ion ? deletionPeaks(ion) : [], [ion])
+  const activeSite = inspection.active + 1
+  const activePeak = peaks.find(peak => peak.sites.some(site => site.position === activeSite))
   const expected = q.neutral ? model?.mass : ion?.mz
   const error = expected && q.peak ? peakError(q.peak, expected) : null
   const observedX =
@@ -58,7 +63,7 @@ export default function AnalyticalMassLab({
   return (
     <section
       id="mass-lab"
-      className="bench-well my-6 space-y-3 p-4 sm:p-5 text-sm text-ink tabular-nums"
+      className="bench-well my-4 space-y-3 p-4 sm:p-5 text-sm text-ink tabular-nums"
       aria-label="Analytical mass lab"
     >
       <Heading className="text-lg font-semibold">Analytical mass lab</Heading>
@@ -128,7 +133,13 @@ export default function AnalyticalMassLab({
                 {ion.z}+ · {ion.mz.toFixed(5)} m/z
               </span>
             </figcaption>
-            <MassSpecVerificationSvg model={model} ion={ion} deletions={deletions} observedX={observedX} />
+            <MassSpecVerificationSvg model={model} ion={ion} peaks={deletions ? peaks : []} inspection={inspection} observedX={observedX} />
+            {deletions && activePeak && (
+              <p className="my-2 font-scientific text-xs text-ink" aria-live="polite">
+                Deletion at {activePeak.sites.map(site => site.code + site.position).join(' / ')} · {activePeak.mz.toFixed(5)} m/z
+                {' · '}Neutral loss {activePeak.loss.toFixed(5)} Da · Shift {activePeak.shift.toFixed(5)} m/z ({ion.z}+)
+              </p>
+            )}
             {q.peak > 0 && !q.neutral && (
               <p className="text-xs text-ink-muted">
                 {observedX === null ? 'Observed peak above plotted range' : '◆ Observed peak'} · {q.peak} m/z
@@ -174,6 +185,7 @@ export default function AnalyticalMassLab({
             {model.ions.map((i) => (
               <button
                 key={i.z}
+                type="button"
                 aria-pressed={q.z === i.z}
                 className={
                   field +
@@ -228,13 +240,23 @@ export default function AnalyticalMassLab({
             <button className={field}>Check peak</button>
           </form>
 
-          {deletions && (
+          {deletions && peaks.length > 0 && (
             <details>
               <summary className="cursor-pointer">Deletion assignments at {q.z}+</summary>
-              <ul>
-                {ion.deletions.map((d) => (
-                  <li key={d.code}>
-                    {d.code} at {d.sites.join(', ')} · {d.mz.toFixed(5)} m/z
+              <ul className="mt-2 grid gap-1">
+                {peaks.map(peak => (
+                  <li key={peak.loss} className="flex flex-wrap items-center gap-1 border-t border-hairline py-1">
+                    <span className="mr-2 font-scientific">{peak.mz.toFixed(5)} m/z</span>
+                    {peak.sites.map(({ position, code }) => (
+                      <button type="button" key={position} aria-label={`${code}${position} deletion at ${peak.mz.toFixed(5)} m/z`}
+                        aria-pressed={inspection.selected + 1 === position}
+                        className={field + (activeSite === position ? ' font-bold underline' : '')}
+                        onPointerEnter={event => { if (event.pointerType === 'mouse') inspection.hover(position - 1) }}
+                        onPointerLeave={() => inspection.hover(null)}
+                        onFocus={() => inspection.select(position - 1)} onClick={() => inspection.select(position - 1)}>
+                        {code}{position}
+                      </button>
+                    ))}
                   </li>
                 ))}
               </ul>
