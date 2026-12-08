@@ -286,6 +286,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </div>
 
           <nav aria-label="Explore" className="mt-5 flex flex-wrap gap-2 text-xs">
+            {/* The Agent prompt sits at the foot of a long page; this brings it
+                into the first screen. */}
+            <a
+              href="#ask-agent"
+              className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-semibold text-accent hover:bg-accent/20"
+            >
+              Ask the Agent about {peptide.name}
+            </a>
             {areas.map((area) => (
               <Link
                 key={area.slug}
@@ -783,6 +791,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             <AgentPrompt
+              id="ask-agent"
+              className="scroll-mt-24"
               context={{
                 kind: 'compound',
                 slug: peptide.slug,

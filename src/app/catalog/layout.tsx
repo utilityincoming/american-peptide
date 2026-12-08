@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import { CATALOG_COUNT_ROUNDED } from '@/lib/peptides'
+import LegacyArrivalNotice from '@/components/LegacyArrivalNotice'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -33,5 +34,11 @@ export default function CatalogLayout({
 }: {
   children: React.ReactNode
 }) {
-  return children
+  return (
+    <>
+      {/* Visitors redirected from an old store URL learn where it went. */}
+      <LegacyArrivalNotice />
+      {children}
+    </>
+  )
 }
