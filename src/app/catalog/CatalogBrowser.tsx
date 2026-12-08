@@ -17,7 +17,6 @@ import {
   List,
   Plus,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react'
 // Taxonomy only: the catalog records arrive as slim CatalogCard props from the
@@ -235,10 +234,6 @@ export default function CatalogBrowser({
         />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-              <Sparkles className="h-3 w-3" />
-              Peptide research reference
-            </div>
             <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
               Research peptide catalog
             </h1>
@@ -593,7 +588,7 @@ export default function CatalogBrowser({
                 return (
                   <div key={group.label}>
                     <div className="mb-4 flex items-center gap-3">
-                      <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+                      <h2 className="text-base font-semibold tracking-tight text-ink">
                         {group.label}
                       </h2>
                       <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] font-medium tabular-nums text-ink-subtle">

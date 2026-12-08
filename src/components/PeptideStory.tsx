@@ -6,7 +6,6 @@ import {
   FileCheck2,
   Filter,
   PencilRuler,
-  Sparkles,
   type LucideIcon,
 } from 'lucide-react'
 import type { Peptide } from '@/lib/peptides'
@@ -23,12 +22,9 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
   const story = buildPeptideStory(peptide)
 
   return (
-    <div id="production" className="monograph-section rounded-2xl border border-accent/15 bg-gradient-to-br from-[#7EE0B5]/[0.05] to-transparent p-6 md:p-7">
+    <div id="production" className="monograph-section bench-panel p-4 sm:p-6">
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
-          <Sparkles className="h-4 w-4" strokeWidth={1.75} />
-        </span>
-        <h2 className="text-sm font-semibold tracking-tight">
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
           How {peptide.name} is made
         </h2>
       </div>

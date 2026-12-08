@@ -2,16 +2,18 @@
 
 import { useId, useMemo, useRef, useState } from 'react'
 import { downloadSequence } from './graphics/sequence-export'
+import SequenceTopologyPlot from './SequenceTopologyPlot'
 import { Copy } from 'lucide-react'
 import { inspectSequence, residueClasses } from '@/lib/sequence-visualizer'
 
 interface Props {
+  showProjection?: boolean
   features?: readonly string[]
   sequence?: string | null
   structureHref?: string
 }
 
-export default function SequencePropertyStrip({ sequence, structureHref, features = [] }: Props) {
+export default function SequencePropertyStrip({ sequence, structureHref, showProjection = false, features = [] }: Props) {
   const [mode, setMode] = useState<'Sequence' | 'Chemistry' | 'Hydropathy'>('Sequence')
   const strip = useRef<HTMLDivElement>(null)
   const id = useId()
@@ -90,6 +92,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
           <button
             key={i}
             type="button"
+            data-active={i === index || undefined}
             data-residue={mode === 'Sequence' ? 'neutral' : mode === 'Chemistry' ? residue.category
               : residue.hydropathy === null ? 'unknown' : residue.hydropathy > 0 ? 'hydrophobic' : 'polar'}
             className="residue-key font-scientific"
@@ -118,6 +121,8 @@ export default function SequencePropertyStrip({ sequence, structureHref, feature
           </button>
         ))}
       </div>
+      {showProjection && <SequenceTopologyPlot residues={residues} active={index} hover={setHovered}
+        select={i => { setHovered(null); setSelected(i) }} />}
       <p id={id} className="mt-3 rounded-md border border-hairline bg-panel px-2.5 py-2 font-scientific text-xs leading-relaxed text-ink-muted">
         <span className="font-semibold text-ink">{active.name} ({active.three})</span>
         {' · '}{residueClasses[active.category].label}

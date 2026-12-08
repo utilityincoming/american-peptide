@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import { signalEvidence, trustSignals, type Vendor } from '@/lib/vendors'
 
-export default function TrustSignalMatrix({ vendor, score }: { vendor: Vendor; score: number }) {
+export default function TrustSignalMatrix({ vendor, children }: { vendor: Vendor; children?: ReactNode }) {
   const signals = trustSignals(vendor)
   const rows = signals.map(({ key, label, earned }) => {
     const status: string = signalEvidence(vendor, key)
@@ -8,10 +9,8 @@ export default function TrustSignalMatrix({ vendor, score }: { vendor: Vendor; s
   })
   const lab = vendor.trust.namedLab
   rows.push({ label: 'Named laboratory', status: lab ?? 'Undocumented', filled: lab ? 14 : 0 })
-  return <figure className="bench-well mb-3 p-3">
-    <figcaption className="mb-2 flex justify-between text-sm font-semibold">
-      <span>Transparency checks</span><span className="tabular-nums">{score}/100</span>
-    </figcaption>
+  return <details className="mb-3 rounded-lg border border-hairline px-3 py-2">
+    <summary className="cursor-pointer text-sm font-semibold">Inspect {rows.length} transparency checks</summary>
     <dl className="grid gap-1 text-xs">
       {rows.map(({ label, status, filled }) => <div key={label} className="flex items-baseline justify-between gap-2 border-t border-hairline pt-1">
         <dt>{label}</dt><dd className="flex items-center gap-2 text-right">
@@ -23,5 +22,6 @@ export default function TrustSignalMatrix({ vendor, score }: { vendor: Vendor; s
       </div>)}
     </dl>
     {lab && <p className="mt-2 text-xs text-ink-muted">Verify the report number with the named laboratory for your lot.</p>}
-  </figure>
+    {children}
+  </details>
 }

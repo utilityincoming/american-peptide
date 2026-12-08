@@ -349,7 +349,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             { id: 'references', label: 'References' },
           ]} />
           {/* Main column */}
-          <div className="min-w-0 space-y-8">
+          <div className="min-w-0 space-y-7 md:space-y-10">
             {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
               <Block title="How the chain is used">
                 <div className="rounded-2xl border border-hairline bg-fill p-4 text-ink">
@@ -362,7 +362,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
               <div className="mb-4">
                 <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
-                <SequencePropertyStrip sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+                <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
               </div>
               <CompoundStructureCard inlineOnly
                 peptide={peptide}
@@ -967,7 +967,7 @@ function Block({
 }) {
   return (
     <div id={id} className={id ? 'monograph-section' : undefined}>
-      <h2 className="mb-3 text-2xl font-semibold leading-tight text-ink">
+      <h2 className="mb-4 border-b border-hairline pb-2 text-2xl font-semibold leading-tight text-ink">
         {title}
       </h2>
       {children}
@@ -1097,6 +1097,7 @@ function SourcesPanel({ slug }: { slug: string }) {
         </span>
       </div>
 
+      {groups.length > 0 && <p className="mb-3 border-b border-hairline pb-3 text-xs text-ink-muted">Solid segments are verified 3P signals. Hatched segments are unverified VEN claims. Outlines indicate undocumented checks.</p>}
       <div className="space-y-6">
         {groups.map((group, gi) => (
           <div key={group.band.id}>
@@ -1214,19 +1215,20 @@ function VendorCard({
         </p>
       )}
 
-      <TrustSignalMatrix vendor={vendor} score={score} />
-      <ul className="mb-3 space-y-1.5 text-xs">
-        {signals.map((s) => (
-          <li key={s.label} className="flex items-start gap-2">
-            {s.ok ? (
-              <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={2.5} />
-            ) : (
-              <HelpCircle className="mt-0.5 h-3 w-3 shrink-0 text-ink-subtle" />
-            )}
-            <span className={s.ok ? 'text-ink/70' : 'text-ink-subtle'}>{s.label}</span>
-          </li>
-        ))}
-      </ul>
+      <TrustSignalMatrix vendor={vendor}>
+        <ul className="mb-3 space-y-1.5 text-xs">
+          {signals.map((s) => (
+            <li key={s.label} className="flex items-start gap-2">
+              {s.ok ? (
+                <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={2.5} />
+              ) : (
+                <HelpCircle className="mt-0.5 h-3 w-3 shrink-0 text-ink-subtle" />
+              )}
+              <span className={s.ok ? 'text-ink/70' : 'text-ink-subtle'}>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </TrustSignalMatrix>
 
       <a
         href={vendorHref(vendor, slug)}
