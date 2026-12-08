@@ -58,7 +58,7 @@ export default function AnalyticalMassLab({
   return (
     <section
       id="mass-lab"
-      className="bench-well my-4 space-y-3 p-4 text-sm text-ink tabular-nums"
+      className="bench-well my-6 space-y-3 p-4 sm:p-5 text-sm text-ink tabular-nums"
       aria-label="Analytical mass lab"
     >
       <Heading className="text-lg font-semibold">Analytical mass lab</Heading>

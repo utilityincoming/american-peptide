@@ -529,7 +529,7 @@ html.theme-ready body * {
   text-align: center;
 }
 
-.residue-key:is(:hover, :focus-visible, [aria-pressed="true"]) {
+.residue-key:is(:hover, :focus-visible, [data-active="true"]) {
   border-color: var(--residue-ink);
   background: color-mix(in srgb, var(--residue-ink) 18%, var(--surface));
 }
@@ -586,7 +586,7 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
 
 
 .monograph-section { scroll-margin-top: 8rem; }
-.residue-key:is(:hover, :focus-visible, [aria-pressed="true"]) {
+.residue-key:is(:hover, :focus-visible, [data-active="true"]) {
   color: var(--ink-primary);
 }
 [data-residue="neutral"] { --residue-ink: var(--residue-neutral); }

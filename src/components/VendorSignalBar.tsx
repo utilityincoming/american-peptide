@@ -11,7 +11,6 @@ export default function VendorSignalBar({ vendor }: { vendor: Vendor }) {
   }).join(', ')
   return <svg viewBox="0 0 110 12" role="img" aria-label={label} className="h-3 w-24 text-accent">
     <title>{`${vendor.name} transparency score breakdown`}</title>
-    <desc>Solid segments are verified 3P signals. Hatched segments are unverified VEN claims. Outlines indicate undocumented checks.</desc>
 
     {signals.map((signal, i) => {
       const offset = signals.slice(0, i).reduce((x, s) => x + s.pts + 2, 1)

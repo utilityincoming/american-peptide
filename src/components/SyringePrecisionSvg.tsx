@@ -10,7 +10,6 @@ import { barrelStart as START, barrelWidth as WIDTH, formatFillPercent, syringeT
 export default function SyringePrecisionSvg({ units }: { units: number }) {
   const [selected, setSelected] = useState<U100Capacity | undefined>()
   const { draw, capacity, fraction, warning, ticks, betweenTicks, fillPercent } = syringeTelemetry(units, selected)
-  const scaleLabel = `${(capacity / 100).toFixed(1)} mL / ${capacity} units`
   const offset = fraction * WIDTH
   const mark = START + offset
   const badge = Math.min(448, Math.max(142, mark))
@@ -76,7 +75,7 @@ export default function SyringePrecisionSvg({ units }: { units: number }) {
           className="font-scientific tabular-nums" fill="var(--gfx-ink)">{readout}</text>
       </svg>
       <figcaption className="border-t border-hairline px-2 pt-2 text-xs text-ink-muted">
-        <span className="tabular-nums">{scaleLabel} barrel · 1 unit = 0.01 mL · Fill {formatFillPercent(fillPercent)}</span>
+        <span className="tabular-nums">1 unit = 0.01 mL · Fill {formatFillPercent(fillPercent)}</span>
         {betweenTicks && <p>Between printed 1-unit graduations.</p>}
         {warningText && <p role="status" className={`mt-1 font-medium ${tone}`}>{warningText}</p>}
       </figcaption>
