@@ -41,12 +41,15 @@ const DEFAULT_EXAMPLES = [
 ]
 
 export default function AgentPrompt({
+  id,
   className = '',
   context,
   heading = 'Ask anything about peptide research',
   subhead = 'Mechanisms, comparisons, clinical evidence, synthesis, certificates of analysis — citation-backed answers grounded in PubMed, PubChem, and ClinicalTrials.gov.',
   examples = DEFAULT_EXAMPLES,
 }: {
+  /** Anchor for in-page links, e.g. a monograph's "Ask the Agent" chip. */
+  id?: string
   className?: string
   context?: AgentContext
   heading?: string
@@ -67,6 +70,7 @@ export default function AgentPrompt({
 
   return (
     <section
+      id={id}
       className={
         'overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#7EE0B5]/[0.10] via-[#7EE0B5]/[0.04] to-transparent p-6 md:p-8 ' +
         className

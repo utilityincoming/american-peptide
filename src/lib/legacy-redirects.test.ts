@@ -43,10 +43,10 @@ describe('legacy /commerce/*.jsp redirects', () => {
   it('answers 301 with a same-site Location, or 404', async () => {
     const hit = await GET(new Request('https://americanpeptide.com/commerce/products/bpc-157.jsp'))
     expect(hit.status).toBe(301)
-    expect(hit.headers.get('location')).toBe('/catalog/bpc-157')
+    expect(hit.headers.get('location')).toBe('/catalog/bpc-157?from=legacy')
     const miss = await GET(new Request('https://americanpeptide.com/commerce/style.css'))
     expect(miss.status).toBe(404)
     const query = await GET(new Request('https://americanpeptide.com/commerce/product.jsp?name=Ozempic'))
-    expect(query.headers.get('location')).toBe('/catalog/semaglutide')
+    expect(query.headers.get('location')).toBe('/catalog/semaglutide?from=legacy')
   })
 })

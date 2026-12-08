@@ -10,7 +10,7 @@ import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
-import { Syringe, AlertTriangle, ArrowRight, Link2, ClipboardCopy } from 'lucide-react'
+import { Syringe, AlertTriangle, ArrowRight, Link2, ClipboardCopy, Sparkles } from 'lucide-react'
 import OfflineStatus from '@/components/OfflineStatus'
 import FaqAccordion from '@/components/FaqAccordion'
 import { RECON_FAQS } from './faqs'
@@ -93,6 +93,15 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
   if (source.salt) params.set('salt', source.salt)
   if (source.mw) params.set('mw', String(source.mw))
   const query = params.toString()
+
+  // The Agent hand-off: /research auto-asks ?q= and scopes to ?ctx= (see
+  // src/components/AgentPrompt.tsx for the same contract).
+  const agentQuestion = compoundCtx
+    ? `How stable is ${compoundCtx.name} after reconstitution, and how should the solution be stored?`
+    : 'How stable are research peptides after reconstitution with bacteriostatic water, and how should they be stored?'
+  const agentHandoffHref = `/research?q=${encodeURIComponent(agentQuestion)}${
+    compoundCtx ? `&ctx=${encodeURIComponent(`compound:${compoundCtx.slug}`)}` : ''
+  }`
   useEffect(() => {
     if (dirty.current) window.history.replaceState(null, '', `?${query}${window.location.hash}`)
   }, [query])
@@ -276,6 +285,24 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         <p className="-mt-3 mb-6 text-[10px] leading-relaxed text-ink-subtle">
           {SCOPE_NOTES.reference} Laboratory research use only.
         </p>
+
+        {/* Hand-off to the Peptide Agent: the follow-up question people have
+            once the numbers are done. One click asks it, scoped to the compound
+            when the calculator was opened from a monograph. */}
+        <Link
+          href={agentHandoffHref}
+          onClick={() => track('calculator_agent_handoff', { compound: compoundCtx?.slug ?? 'none' })}
+          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent/[0.06] px-4 py-3 text-sm transition-colors hover:border-accent/40"
+        >
+          <span className="flex items-start gap-2.5">
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-accent">Ask the Peptide Agent: </span>
+              <span className="text-ink">{agentQuestion}</span>
+            </span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        </Link>
 
         <section className="bench-panel mb-6 p-4 sm:p-6">
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">

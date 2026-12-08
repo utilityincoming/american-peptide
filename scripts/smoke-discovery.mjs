@@ -80,8 +80,8 @@ async function hostMatrix() {
   // Legacy JSP storefront URLs 301 to a live page (src/lib/legacy-redirects.ts).
   const legacy = await get(APEX, '/commerce/products/bpc-157.jsp')
   const legacyTo = legacy.headers.location ?? ''
-  if (legacy.status !== 301 || !legacyTo.endsWith('/catalog/bpc-157')) {
-    fail('legacy /commerce', `expected 301 → /catalog/bpc-157, got ${legacy.status} → ${legacyTo || '(none)'}`)
+  if (legacy.status !== 301 || !/\/catalog\/bpc-157\?from=legacy$/.test(legacyTo)) {
+    fail('legacy /commerce', `expected 301 → /catalog/bpc-157?from=legacy, got ${legacy.status} → ${legacyTo || '(none)'}`)
   } else if ((await get(APEX, '/catalog/bpc-157')).status !== 200) {
     fail('legacy /commerce', 'redirect target does not answer 200')
   }
