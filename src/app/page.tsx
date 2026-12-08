@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
+import { getPopularQuestions } from '@/lib/agent-faqs'
 import FaqAccordion from '@/components/FaqAccordion'
 import DynamicFaqs from '@/components/DynamicFaqs'
 
@@ -34,16 +35,36 @@ const tools = [
   { name: PEPTIDE_FORGE.label, href: PEPTIDE_FORGE.href, description: PEPTIDE_FORGE.description },
 ]
 
-const examples = [
+// Example questions under the hero: the Peptide Agent's most-asked questions
+// (only those past agent-faqs' privacy bar), topped up from this list.
+const FALLBACK_EXAMPLES = [
   'Compare semaglutide and tirzepatide.',
-  'Which peptides have phase 3 trials?',
   'How do I read a peptide certificate of analysis?',
+  'Which peptides have phase 3 trials?',
 ]
+const EXAMPLE_COUNT = 3
+
+// Static page, re-rendered hourly so the examples follow what people ask.
+export const revalidate = 3600
+
+async function exampleQuestions(): Promise<string[]> {
+  const popular = (await getPopularQuestions(EXAMPLE_COUNT)).map((q) => q.text)
+  const seen = new Set<string>()
+  return [...popular, ...FALLBACK_EXAMPLES]
+    .filter((q) => {
+      const key = q.trim().toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    .slice(0, EXAMPLE_COUNT)
+}
 
 const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8'
 const textLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline'
 
-export default function HomePage() {
+export default async function HomePage() {
+  const examples = await exampleQuestions()
   return (
     <div className="home site-shell bg-surface text-ink">
       <section aria-labelledby="home-title" className="border-b border-hairline">
