@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function ToolsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 md:px-6">
-      <Toolkit title="Tools" heading="h1" exclude={['/research', '/compounds']} />
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <Toolkit title="Tools" subtitle="Calculators, sequence tools, trial search, and lab utilities." heading="h1" exclude={['/research', '/compounds']} />
     </div>
   )
 }
