@@ -15,17 +15,17 @@ const SITE = 'https://americanpeptide.com'
 const PATH = '/vendors'
 
 export const metadata: Metadata = {
-  title: 'Peptide Vendor Reviews & Trust Scores',
+  title: 'Peptide Vendor Reviews — Is It Legit?',
   description:
-    'Independent reviews of research-peptide vendors, each scored 0–100 on published transparency signals — third-party COAs, per-batch testing, purity, and policies. Ranked on evidence, never on commission.',
+    'How to tell if a research-peptide vendor is legit: each one scored 0–100 on third-party COAs, per-batch testing, purity and policies. Never ranked on commission.',
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'peptide vendor reviews',
     'research peptide supplier reviews',
     'best peptide company reviews',
     'is it legit peptide vendor',
+    'how to tell if a peptide vendor is legit',
     'peptide company trust score',
-    'american peptide company reviews',
   ],
   openGraph: {
     images: [SITE_SHARE_IMAGE],
@@ -106,8 +106,14 @@ export default function VendorsIndexPage() {
             on the same 100-point Standard as the rest of the site, from the lab
             evidence and policies they actually publish. Never ranked by commission.
           </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
+            Checking whether a vendor is legit? Each review shows the evidence
+            behind its score: third-party testing, a certificate of analysis on
+            file, testing of every batch, and its refund and reship policies.
+          </p>
           <p className="mt-3 text-xs text-ink-subtle">
-            Research reference only. AmericanPeptide does not sell peptides.
+            Research reference only. AmericanPeptide does not sell peptides and is
+            distinct from the former American Peptide Company.
           </p>
         </div>
       </section>
