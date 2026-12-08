@@ -69,6 +69,8 @@ export interface VendorAffiliate {
    * product URL is a broken landing page and an unpaid referral.
    */
   productUrls?: Record<string, string>
+  /** Display label for a listing whose formulation differs from the catalog entry. */
+  productLabels?: Record<string, string>
   /** Coupon / referral code, if any. */
   code?: string
   /**
@@ -484,7 +486,11 @@ export const VENDORS: Vendor[] = [
       active: true,
       trackedPath: '/go/biolongevity-labs',
       url: 'https://biolongevitylabs.com/r/americanpeptide',
+      productLabels: {
+        'apelin-13': 'Apileen13XR (blend containing an Apelin-13 analog)',
+      },
       productUrls: {
+        'apelin-13': 'https://biolongevitylabs.com/product/apileen13xr?ref=americanpeptide',
         'bpc-157': 'https://biolongevitylabs.com/product/bpc157-10mg?ref=americanpeptide',
         'tb-500': 'https://biolongevitylabs.com/product/tb500-10mg?ref=americanpeptide',
         ipamorelin: 'https://biolongevitylabs.com/product/ipamorelin-10mg?ref=americanpeptide',
