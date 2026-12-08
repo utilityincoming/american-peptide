@@ -485,6 +485,12 @@ export const VENDORS: Vendor[] = [
       trackedPath: '/go/biolongevity-labs',
       url: 'https://biolongevitylabs.com/r/americanpeptide',
       productUrls: {
+        'bpc-157': 'https://biolongevitylabs.com/product/bpc157-10mg?ref=americanpeptide',
+        'tb-500': 'https://biolongevitylabs.com/product/tb500-10mg?ref=americanpeptide',
+        ipamorelin: 'https://biolongevitylabs.com/product/ipamorelin-10mg?ref=americanpeptide',
+        'ghk-cu': 'https://biolongevitylabs.com/product/ghk-cu-50mg?ref=americanpeptide',
+        'cjc-1295-no-dac': 'https://biolongevitylabs.com/product/cjc-1295-no-dac?ref=americanpeptide',
+        tesamorelin: 'https://biolongevitylabs.com/product/tesamorelin-10mg?ref=americanpeptide',
         glow: 'https://biolongevitylabs.com/product/glow-blend-ghk-cu-bpc-157-tb-500?ref=americanpeptide',
         'bpc-157-tb-500': 'https://biolongevitylabs.com/product/blend-bpc157-tb500-10mg-blend?ref=americanpeptide',
         'cjc-1295-ipamorelin': 'https://biolongevitylabs.com/product/cjc-1295-no-dac-ipamorelin-blend-10mg?ref=americanpeptide',
