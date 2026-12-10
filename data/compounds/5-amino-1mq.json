@@ -12,13 +12,10 @@
     "source": "pubchem:950107"
   },
   "cas": {
-    "value": "209783-80-2",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "Catalog value kept per policy.",
-    "conflict": {
-      "value": "685079-15-6",
-      "source": "pubchem:950107#xrefs-RN"
-    }
+    "value": "685079-15-6",
+    "source": "https://gsrs.ncats.nih.gov/ginas/app/ui/substances/6f07ddfc-fdef-4319-b81f-3614668ce23c",
+    "corroboratedBy": "pubchem:950107#xrefs-RN",
+    "note": "FDA GSRS: 5-Amino-1-methylquinolinium (UNII PMX593N4N3), the cation C10H11N2+ this record describes. The previous catalog value, 209783-80-2, is the CAS of entinostat (UNII 1ZNY4FKK9H), an unrelated compound. The iodide salt is 42464-96-0."
   },
   "pubchemCid": {
     "value": 950107,

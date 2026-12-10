@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Molecular formula | C14H22CuN6O4 [^1] | Computed: cu-complex(PubChem CID 73587) |
 | Molecular weight | 401.91 g/mol [^2] | Computed: average-mass(molecularFormula) |
-| CAS number | 49557-75-7 [^3] | AmericanPeptide catalog (no primary source on file) |
+| CAS number | 89030-95-5 [^3] | [FDA substance registry (GSRS)](https://gsrs.ncats.nih.gov/ginas/app/ui/substances/63d90537-8bc7-4f27-970a-60eab6009eb1) |
 | PubChem CID | [139035031](https://pubchem.ncbi.nlm.nih.gov/compound/139035031) [^4] | [PubChem CID 139035031](https://pubchem.ncbi.nlm.nih.gov/compound/139035031) |
 | Sequence | GHK [^5] | [PubChem CID 73587](https://pubchem.ncbi.nlm.nih.gov/compound/73587) |
 | N-terminus | free amine (H-) |  |
@@ -76,7 +76,7 @@ Retrieved 2026-12-10; 40 of 108 results, Best Match order. Not yet attached to s
 
 [^1]: Neutral Cu(II) complex: GHK (PubChem CID 73587, C14H24N6O4) + Cu − 2H. PubChem CID 139035031 holds an anionic form, C14H21CuN6O4− (400.90), so its formula and weight are not used.
 [^2]: Computed from C14H22CuN6O4 with IUPAC standard atomic weights.
-[^3]: Repository value kept per policy; no independent source on file. Conflict under review: PubChem CID 139035031 (registry cross-references) gives 89030-95-5. 49557-75-7 resolves in PubChem to the bare tripeptide GHK (CID 73587), not the copper complex.
-[^4]: This CID is an anionic deposit of the copper complex; see the molecular-formula conflict.
+[^3]: FDA GSRS: PREZATIDE COPPER (UNII 6BJQ43T1I9), C14H22N6O4·Cu, 401.91, the copper complex this record describes. The previous catalog value, 49557-75-7, is PREZATIDE: GHK without copper (UNII 39TG2H631E). The acetate salt is 130120-57-9. Corroborated by PubChem CID 139035031 (registry cross-references).
+[^4]: This CID is an anionic deposit of the copper complex; see the molecular-formula note.
 [^5]: PubChem synonym Gly-His-Lys.
 [^6]: Drugs@FDA (openFDA) returned no application for this active ingredient.

@@ -14,19 +14,15 @@
     "note": "Computed from C14H22CuN6O4 with IUPAC standard atomic weights."
   },
   "cas": {
-    "value": "49557-75-7",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "Repository value kept per policy; no independent source on file.",
-    "conflict": {
-      "value": "89030-95-5",
-      "source": "pubchem:139035031#xrefs-RN",
-      "note": "49557-75-7 resolves in PubChem to the bare tripeptide GHK (CID 73587), not the copper complex."
-    }
+    "value": "89030-95-5",
+    "source": "https://gsrs.ncats.nih.gov/ginas/app/ui/substances/63d90537-8bc7-4f27-970a-60eab6009eb1",
+    "corroboratedBy": "pubchem:139035031#xrefs-RN",
+    "note": "FDA GSRS: PREZATIDE COPPER (UNII 6BJQ43T1I9), C14H22N6O4·Cu, 401.91, the copper complex this record describes. The previous catalog value, 49557-75-7, is PREZATIDE: GHK without copper (UNII 39TG2H631E). The acetate salt is 130120-57-9."
   },
   "pubchemCid": {
     "value": 139035031,
     "source": "pubchem:139035031",
-    "note": "This CID is an anionic deposit of the copper complex; see the molecular-formula conflict."
+    "note": "This CID is an anionic deposit of the copper complex; see the molecular-formula note."
   },
   "sequence": {
     "value": "GHK",

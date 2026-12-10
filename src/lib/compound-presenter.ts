@@ -100,6 +100,7 @@ export function resolveSource(source: string): SourceRef {
     return { label: `Computed: ${m[1].replace(/\bpubchem:(\d+)/g, 'PubChem CID $1')}` }
   if (source.startsWith('repo:')) return { label: 'AmericanPeptide catalog (no primary source on file)' }
   if (source.startsWith('https://api.fda.gov/drug/drugsfda')) return { label: 'Drugs@FDA (openFDA)', href: source }
+  if (source.startsWith('https://gsrs.ncats.nih.gov/')) return { label: 'FDA substance registry (GSRS)', href: source }
   if (source.startsWith('https://')) {
     const host = new URL(source).hostname.replace(/^www\./, '')
     return { label: host === 'fda.gov' ? 'FDA' : host, href: source }

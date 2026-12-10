@@ -1378,7 +1378,7 @@ const SEED_PEPTIDES: Peptide[] = [
     // tripeptide is ~340.4 Da — do not use that here; this entry is the complex.
     molecularWeight: 401.91,
     molecularFormula: 'C14H22CuN6O4',
-    cas: '49557-75-7',
+    cas: '89030-95-5',
     storage:
       'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and use within weeks; copper complexes are light- and oxidation-sensitive.',
     handling:
@@ -4987,7 +4987,7 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'No — it is a research compound. This page is a research and educational reference.',
       },
     ],
-    cas: '209783-80-2',
+    cas: '685079-15-6',
   },
   {
     slug: 'nad-plus',
