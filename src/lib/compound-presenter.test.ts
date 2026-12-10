@@ -39,10 +39,15 @@ describe('presentCompound', () => {
   })
 
   it('flags a source conflict in a footnote without overwriting the kept value', () => {
-    const v = view('ghk-cu')
+    // No committed record has an open conflict, so inject one.
+    const base = rec('ghk-cu')
+    const v = presentCompound({
+      ...base,
+      cas: { value: '89030-95-5', source: 'repo:src/lib/peptides.ts', conflict: { value: '11111-11-1', source: 'pubchem:139035031#xrefs-RN' } },
+    })
     const cas = v.spec.find((r) => r.key === 'cas')!
-    expect(cas.value).toBe('49557-75-7')
-    expect(v.footnotes.find((f) => f.n === cas.footnote)?.text).toMatch(/Conflict under review: PubChem CID 139035031 .* gives 89030-95-5/)
+    expect(cas.value).toBe('89030-95-5')
+    expect(v.footnotes.find((f) => f.n === cas.footnote)?.text).toMatch(/Conflict under review: PubChem CID 139035031 .* gives 11111-11-1/)
   })
 
   it('states "No registered trials found" for an empty snapshot rather than rendering a blank', () => {
@@ -71,6 +76,7 @@ describe('presentCompound', () => {
   it('resolves source schemes to labelled links', () => {
     expect(resolveSource('pubchem:56843331')).toEqual({ label: 'PubChem CID 56843331', href: 'https://pubchem.ncbi.nlm.nih.gov/compound/56843331' })
     expect(resolveSource('uniprot:A0A0C5B5G6').href).toBe('https://www.uniprot.org/uniprotkb/A0A0C5B5G6')
+    expect(resolveSource('https://gsrs.ncats.nih.gov/ginas/app/ui/substances/63d90537-8bc7-4f27-970a-60eab6009eb1').label).toBe('FDA substance registry (GSRS)')
     expect(resolveSource('dailymed:27f15fac-7d98-4114-a2ec-92494a91da98').href).toMatch(/^https:\/\/dailymed\.nlm\.nih\.gov\//)
     expect(resolveSource('repo:src/lib/peptides.ts').href).toBeUndefined()
     expect(resolveSource('computed:average-mass(pubchem:1)').label).toBe('Computed: average-mass(PubChem CID 1)')

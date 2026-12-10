@@ -10,6 +10,7 @@
 // `source` is a URL or a short scheme the presenter resolves to one:
 //   pubchem:<CID>[#xrefs-RN]  dailymed:<setid>  uniprot:<accession>
 //   computed:<method>(...)    repo:<path>
+// or an https URL (openFDA, FDA GSRS and fda.gov get readable labels).
 // A `conflict` records a competing value from another source. Conflicts are
 // flagged for review, never silently resolved by overwriting.
 //
