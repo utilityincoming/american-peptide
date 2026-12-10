@@ -71,6 +71,10 @@ import AnalyticalMassLab from '@/components/AnalyticalMassLab'
 import CompoundStructureCard from '@/components/StructurePreview'
 import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
+import CompoundDossier, { type CompareRow } from '@/components/CompoundDossier'
+import { getCompoundRecord } from '@/lib/compound-source'
+import { presentCompound, compoundEntityInput, type CompoundView } from '@/lib/compound-presenter'
+import { comparisonHref } from '@/lib/comparison-ids'
 import {
   vendorHref,
   type Vendor,
@@ -82,6 +86,12 @@ const SITE = 'https://americanpeptide.com'
 // stays current without rebuilding. External fetches in getLatestResearch are
 // themselves day-cached and fail soft, so this never blocks or breaks a render.
 export const revalidate = 86400
+
+function viewOf(slug: string): CompoundView {
+  const found = getCompoundRecord(slug)
+  if (!found) throw new Error(`no compound record for catalog slug '${slug}'`)
+  return presentCompound(found.record, found.origin)
+}
 
 interface RouteParams {
   params: Promise<{ slug: string }>
@@ -120,6 +130,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const peptide = getPeptideBySlug(slug)
   if (!peptide) notFound()
 
+  // One path for identifiers, status, trials and literature: record → presenter.
+  // The page, the .md twin and the JSON-LD all print this view.
+  const view = viewOf(peptide.slug)
+
   const components = getComponents(peptide)
   const partOfBlends = getBlendsContaining(peptide.slug)
 
@@ -144,7 +158,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   // Strict reference-only JSON-LD: MolecularEntity derived strictly from
   // verified catalog fields (name, molecularWeight, sameAs PubChem/UniProt URLs,
   // license: CC BY 4.0). Zero Product, Offer, Drug, or MedicalEntity fields.
-  const entityLd = molecularEntityJsonLd(peptide)
+  const entityInput = {
+    ...compoundEntityInput(view),
+    shortDescription: peptide.shortDescription,
+    aliases: peptide.aliases,
+  }
+  const entityLd = molecularEntityJsonLd(entityInput)
 
   const breadcrumbLd = breadcrumbJsonLd([
     { name: 'Catalog', path: '/catalog' },
@@ -161,9 +180,31 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     mainEntityId: `${url}#entity`,
   })
 
+  // FAQPage has had no Google rich result since May 2026. It is emitted for
+  // entity extraction (answer engines and knowledge graphs read the Q&A pairs),
+  // not for a SERP feature.
   const faqLd = peptide.faqs?.length ? faqPageJsonLd(peptide.faqs) : null
-  const datasetLd = datasetJsonLd(peptide)
+  const datasetLd = datasetJsonLd(entityInput)
   const headToHeads = comparisonsFor([peptide.slug]).slice(0, 2)
+
+  // "Compare with": curated head-to-head partners first, then same-category
+  // neighbours; every row links into /catalog/compare via comparisonHref.
+  const partnerSlugs = [
+    ...comparisonsFor([peptide.slug]).map((c) => (c.aSlug === peptide.slug ? c.bSlug : c.aSlug)),
+    ...related.map((p) => p.slug),
+  ].filter((s, i, all): s is string => !!s && s !== peptide.slug && all.indexOf(s) === i && !!getPeptideBySlug(s))
+  const compareRows: CompareRow[] = partnerSlugs.slice(0, 3).map((s) => {
+    const other = viewOf(s)
+    const shown = (k: string) => other.spec.find((r) => r.key === k)?.display ?? ''
+    return {
+      slug: s,
+      name: other.name,
+      formula: shown('molecularFormula'),
+      weight: shown('molecularWeight'),
+      approval: shown('approvalStatus').split(' (')[0],
+      href: comparisonHref([peptide.slug, s]),
+    }
+  })
 
   const preset = reconPresetFor(peptide.slug)
   const analyticalState = {
@@ -331,6 +372,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           <WatchButton slug={peptide.slug} />
         </div>
       </section>
+
+      <CompoundDossier view={view} compare={compareRows} />
 
       {/* ── Body grid ── */}
       <section className="px-4 py-10 md:px-6 md:py-12">

@@ -67,6 +67,13 @@ jobs:
             sleep 1
           done
 
+      # JSON record ↔ .md twin ↔ the JSON-LD the HTML ships, byte for byte,
+      # for every catalog slug, plus the rel=alternate / rel=canonical Links.
+      - name: Check compound HTML ↔ .md ↔ JSON parity over HTTP
+        env:
+          PARITY_BASE_URL: http://localhost:3000
+        run: npx vitest run src/lib/compound-parity.http.test.ts
+
       # Security headers on every kind of response (pages, API, SW, redirects, 404).
       - name: Check security headers
         run: node scripts/smoke-headers.mjs

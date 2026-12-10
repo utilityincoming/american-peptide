@@ -1,0 +1,349 @@
+// The shared presenter: CompoundRecord → CompoundView, a pure function. The
+// HTML spec grid (CompoundDossier), the .md twin (compoundMarkdown) and the
+// MolecularEntity JSON-LD (compoundEntityInput) are all built from the view,
+// so the three cannot disagree on a value. compound-parity.test.ts holds them
+// byte-identical across every slug.
+//
+// Rules carried here:
+//   - An Unavailable field displays as UNAVAILABLE_TEXT, gets a numbered
+//     footnote with its reason, and is left out of JSON-LD entirely.
+//   - A conflict between sources is shown as a footnote, never resolved here.
+//   - Trial data is a dated registry snapshot; the NCT entry is the authority.
+//   - Literature sits at compound level, unbadged: no PMID is attached to a
+//     claim (or given a validation tier) until its abstract has been read.
+
+import { API_SITE, API_LICENSE, API_ATTRIBUTION } from './catalog-api'
+import { STATUS_STYLES } from './regulatory-503a'
+import { isUnavailable, type CompoundRecord, type FieldKey } from './compound-record'
+import type { RecordOrigin } from './compound-source'
+
+export const UNAVAILABLE_TEXT = 'Not publicly disclosed'
+export const NO_TRIALS_TEXT = 'No registered trials found'
+export const COMMERCIAL_STATUS =
+  'Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.'
+export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/'
+export const TRIAL_SNAPSHOT_NOTE =
+  'ClinicalTrials.gov changes daily. This is a dated snapshot; each NCT entry links to the registry, which is the authority.'
+
+export interface SourceRef {
+  label: string
+  href?: string
+}
+
+export interface SpecRow {
+  key: FieldKey | 'nTerm' | 'cTerm' | 'residueMods'
+  label: string
+  /** Exactly what every surface prints for this field. */
+  display: string
+  /** The raw value as the record stores it (stringified); absent when unavailable. */
+  value?: string
+  unavailable: boolean
+  mono: boolean
+  href?: string
+  source?: SourceRef
+  footnote?: number
+}
+
+export interface TrialItem {
+  nctId: string
+  href: string
+  title: string
+  phases: string
+  status: string
+  conditions: string
+}
+
+export interface TrialGroup {
+  phase: string
+  label: string
+  trials: TrialItem[]
+}
+
+export interface CompoundView {
+  slug: string
+  name: string
+  origin: RecordOrigin
+  canonicalUrl: string
+  markdownUrl: string
+  lastVerified: string | null
+  spec: SpecRow[]
+  footnotes: { n: number; text: string }[]
+  /** null when no registry snapshot exists for this slug (legacy adapter). */
+  trials: {
+    query: string
+    retrieved: string
+    matched: number
+    listed: number
+    /** Highest phase among listed trials, or null when there are none. */
+    stage: string | null
+    groups: TrialGroup[]
+  } | null
+  literature: {
+    query: string
+    retrieved: string
+    total: number
+    items: { pmid: string; href: string; title: string; journal: string; year: string }[]
+  } | null
+}
+
+// ── Sources ─────────────────────────────────────────────────────────────────
+
+export function resolveSource(source: string): SourceRef {
+  let m: RegExpMatchArray | null
+  if ((m = source.match(/^pubchem:(\d+)(#xrefs-RN)?$/)))
+    return {
+      label: `PubChem CID ${m[1]}${m[2] ? ' (registry cross-references)' : ''}`,
+      href: `https://pubchem.ncbi.nlm.nih.gov/compound/${m[1]}`,
+    }
+  if ((m = source.match(/^dailymed:([0-9a-f-]+)$/)))
+    return { label: 'FDA label (DailyMed)', href: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${m[1]}` }
+  if ((m = source.match(/^uniprot:([A-Z0-9]+)$/)))
+    return { label: `UniProt ${m[1]}`, href: `https://www.uniprot.org/uniprotkb/${m[1]}` }
+  if ((m = source.match(/^computed:(.+)$/)))
+    return { label: `Computed: ${m[1].replace(/\bpubchem:(\d+)/g, 'PubChem CID $1')}` }
+  if (source.startsWith('repo:')) return { label: 'AmericanPeptide catalog (no primary source on file)' }
+  if (source.startsWith('https://api.fda.gov/drug/drugsfda')) return { label: 'Drugs@FDA (openFDA)', href: source }
+  if (source.startsWith('https://')) {
+    const host = new URL(source).hostname.replace(/^www\./, '')
+    return { label: host === 'fda.gov' ? 'FDA' : host, href: source }
+  }
+  return { label: source }
+}
+
+// ── Formatting ──────────────────────────────────────────────────────────────
+
+const PHASE_ORDER = ['PHASE4', 'PHASE3', 'PHASE2', 'PHASE1', 'EARLY_PHASE1', 'NA'] as const
+const PHASE_LABEL: Record<string, string> = {
+  PHASE4: 'Phase 4',
+  PHASE3: 'Phase 3',
+  PHASE2: 'Phase 2',
+  PHASE1: 'Phase 1',
+  EARLY_PHASE1: 'Early Phase 1',
+  NA: 'Phase not applicable',
+}
+const phaseRank = (p: string) => {
+  const i = PHASE_ORDER.indexOf(p as (typeof PHASE_ORDER)[number])
+  return i === -1 ? PHASE_ORDER.length : i
+}
+const topPhase = (phases: readonly string[]) => [...phases].sort((a, b) => phaseRank(a) - phaseRank(b))[0]
+const statusLabel = (s: string) => s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' ')
+
+const APPROVAL_LABEL = { 'fda-approved': 'FDA-approved', 'not-approved': 'Not FDA-approved' } as const
+
+// ── The presenter ───────────────────────────────────────────────────────────
+
+export function presentCompound(record: CompoundRecord, origin: RecordOrigin): CompoundView {
+  const canonicalUrl = `${API_SITE}/catalog/${record.slug}`
+  const footnotes: { n: number; text: string }[] = []
+  const note = (text: string) => {
+    footnotes.push({ n: footnotes.length + 1, text })
+    return footnotes.length
+  }
+  const spec: SpecRow[] = []
+
+  type Field = NonNullable<CompoundRecord[FieldKey]>
+  const row = (key: FieldKey, label: string, field: Field, display: (f: never) => string, opts: { mono?: boolean; href?: (f: never) => string | undefined; value?: (f: never) => string } = {}) => {
+    if (isUnavailable(field)) {
+      spec.push({ key, label, display: UNAVAILABLE_TEXT, unavailable: true, mono: false, footnote: note(field.note ? `${field.reason} ${field.note}` : field.reason) })
+      return
+    }
+    const f = field as never
+    const src = field as { source: string; note?: string; corroboratedBy?: string; conflict?: { value: string; source: string; note?: string } }
+    const parts: string[] = []
+    if (src.note) parts.push(src.note)
+    if (src.corroboratedBy) parts.push(`Corroborated by ${resolveSource(src.corroboratedBy).label}.`)
+    if (src.conflict)
+      parts.push(`Conflict under review: ${resolveSource(src.conflict.source).label} gives ${src.conflict.value}.${src.conflict.note ? ` ${src.conflict.note}` : ''}`)
+    spec.push({
+      key,
+      label,
+      display: display(f),
+      value: opts.value ? opts.value(f) : String((field as { value: unknown }).value),
+      unavailable: false,
+      mono: opts.mono ?? false,
+      href: opts.href?.(f),
+      source: resolveSource(src.source),
+      ...(parts.length ? { footnote: note(parts.join(' ')) } : {}),
+    })
+  }
+
+  row('molecularFormula', 'Molecular formula', record.molecularFormula, (f: { value: string }) => f.value, { mono: true })
+  row('molecularWeight', 'Molecular weight', record.molecularWeight, (f: { value: number; unit: string }) => `${f.value} ${f.unit}`)
+  row('cas', 'CAS number', record.cas, (f: { value: string }) => f.value, { mono: true })
+  row('pubchemCid', 'PubChem CID', record.pubchemCid, (f: { value: number }) => String(f.value), {
+    mono: true,
+    href: (f: { value: number }) => `https://pubchem.ncbi.nlm.nih.gov/compound/${f.value}`,
+  })
+  if (record.uniprotId)
+    row('uniprotId', 'UniProt', record.uniprotId, (f: { value: string }) => f.value, {
+      mono: true,
+      href: (f: { value: string }) => `https://www.uniprot.org/uniprotkb/${f.value}`,
+    })
+  row('sequence', 'Sequence', record.sequence, (f: { value: string }) => f.value, { mono: true })
+  if (!isUnavailable(record.sequence) && record.sequence.modifications) {
+    const m = record.sequence.modifications
+    spec.push({ key: 'nTerm', label: 'N-terminus', display: m.nTerm, value: m.nTerm, unavailable: false, mono: false })
+    spec.push({ key: 'cTerm', label: 'C-terminus', display: m.cTerm, value: m.cTerm, unavailable: false, mono: false })
+    if (m.residues?.length) {
+      const d = m.residues.join('; ')
+      spec.push({ key: 'residueMods', label: 'Modifications', display: d, value: d, unavailable: false, mono: false })
+    }
+    if (record.sequence.notation) {
+      const last = spec[spec.findIndex((r) => r.key === 'sequence')]
+      const text = `Notation: ${record.sequence.notation}`
+      if (last.footnote) footnotes[last.footnote - 1].text = `${text} ${footnotes[last.footnote - 1].text}`
+      else last.footnote = note(text)
+    }
+  }
+  row('approvalStatus', 'FDA approval', record.approvalStatus, (f: { value: keyof typeof APPROVAL_LABEL; applications?: string[] }) =>
+    f.applications?.length ? `${APPROVAL_LABEL[f.value]} (${f.applications.join(', ')})` : APPROVAL_LABEL[f.value],
+  )
+  row('compoundingStatus', '503A compounding', record.compoundingStatus, (f: { value: keyof typeof STATUS_STYLES }) => STATUS_STYLES[f.value].label)
+
+  let trials: CompoundView['trials'] = null
+  if (record.trials) {
+    const items = record.trials.items
+    const groups = new Map<string, TrialItem[]>()
+    for (const t of items) {
+      const key = topPhase(t.phases)
+      const list = groups.get(key) ?? []
+      list.push({
+        nctId: t.nctId,
+        href: `https://clinicaltrials.gov/study/${t.nctId}`,
+        title: t.title,
+        phases: t.phases.map((p) => PHASE_LABEL[p] ?? p).join(' / '),
+        status: statusLabel(t.status),
+        conditions: t.conditions.join(', '),
+      })
+      groups.set(key, list)
+    }
+    const ordered = [...groups.keys()].sort((a, b) => phaseRank(a) - phaseRank(b))
+    trials = {
+      query: record.trials.query,
+      retrieved: record.trials.retrieved,
+      matched: record.trials.matched,
+      listed: items.length,
+      stage: ordered.length ? (PHASE_LABEL[ordered[0]] ?? ordered[0]) : null,
+      groups: ordered.map((phase) => ({ phase, label: PHASE_LABEL[phase] ?? phase, trials: groups.get(phase)! })),
+    }
+  }
+
+  const literature: CompoundView['literature'] = record.pmids
+    ? {
+        query: record.pmids.query,
+        retrieved: record.pmids.retrieved,
+        total: record.pmids.total,
+        items: record.pmids.items.map((a) => ({
+          pmid: a.pmid,
+          href: `https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,
+          title: a.title,
+          journal: a.journal,
+          year: a.year,
+        })),
+      }
+    : null
+
+  return {
+    slug: record.slug,
+    name: record.name,
+    origin,
+    canonicalUrl,
+    markdownUrl: `${canonicalUrl}.md`,
+    lastVerified: record.lastVerified ?? null,
+    spec,
+    footnotes,
+    trials,
+    literature,
+  }
+}
+
+// ── JSON-LD input ───────────────────────────────────────────────────────────
+
+/**
+ * Identifier fields for molecularEntityJsonLd / datasetJsonLd, taken from the
+ * view so the structured data matches the visible grid. Unavailable fields are
+ * absent, never empty. Editorial text (description, aliases) is merged by the
+ * caller.
+ */
+export function compoundEntityInput(view: CompoundView) {
+  const get = (k: FieldKey) => view.spec.find((r) => r.key === k && !r.unavailable)?.value
+  const mw = get('molecularWeight')
+  const cid = get('pubchemCid')
+  const uniprot = get('uniprotId')
+  return {
+    slug: view.slug,
+    name: view.name,
+    ...(get('molecularFormula') ? { molecularFormula: get('molecularFormula') } : {}),
+    ...(mw ? { molecularWeight: Number(mw) } : {}),
+    ...(get('cas') ? { cas: get('cas') } : {}),
+    ...(cid ? { pubchemCid: Number(cid) } : {}),
+    ...(uniprot ? { uniprotId: uniprot } : {}),
+  }
+}
+
+// ── Markdown ────────────────────────────────────────────────────────────────
+
+const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+
+/** Header lines for the top of a compound's .md document. */
+export function compoundMarkdownHeader(view: CompoundView): string[] {
+  return [
+    `Canonical: ${view.canonicalUrl}`,
+    `License: ${API_LICENSE} (${LICENSE_URL}). Attribution: ${API_ATTRIBUTION}.`,
+    `Commercial Status: ${COMMERCIAL_STATUS}`,
+    `Last verified: ${view.lastVerified ?? 'Not yet verified against primary sources (legacy catalog record)'}`,
+  ]
+}
+
+/** The identifiers, sequence, trials and literature as markdown. Golden-filed in __golden__/. */
+export function compoundMarkdown(view: CompoundView): string {
+  const lines: string[] = []
+  const fn = (r: { footnote?: number }) => (r.footnote ? ` [^${r.footnote}]` : '')
+
+  lines.push('## Identifiers & specification', '', '| Field | Value | Source |', '| --- | --- | --- |')
+  for (const r of view.spec) {
+    const value = r.href ? `[${cell(r.display)}](${r.href})` : cell(r.display)
+    const src = r.source ? (r.source.href ? `[${cell(r.source.label)}](${r.source.href})` : cell(r.source.label)) : ''
+    lines.push(`| ${r.label} | ${value}${fn(r)} | ${src} |`)
+  }
+  lines.push('')
+
+  const seq = view.spec.find((r) => r.key === 'sequence')
+  if (seq && !seq.unavailable) lines.push('## Sequence', '', '```text', seq.display, '```', '')
+
+  if (view.trials) {
+    const t = view.trials
+    lines.push('## Clinical trials', '')
+    lines.push(`Trial stage: ${t.stage ?? NO_TRIALS_TEXT}`, '')
+    lines.push(
+      `${TRIAL_SNAPSHOT_NOTE} Retrieved ${t.retrieved}; ${t.matched} matching ${t.matched === 1 ? 'study' : 'studies'}, ${t.listed} listed. Query: ${t.query}`,
+      '',
+    )
+    if (!t.groups.length) lines.push(`${NO_TRIALS_TEXT}.`, '')
+    for (const g of t.groups) {
+      lines.push(`### ${g.label}`, '')
+      for (const tr of g.trials) {
+        const meta = [tr.phases, tr.status, tr.conditions].filter(Boolean).join(' · ')
+        lines.push(`- [${tr.nctId}](${tr.href}) — ${tr.title} (${meta})`)
+      }
+      lines.push('')
+    }
+  }
+
+  if (view.literature) {
+    const l = view.literature
+    lines.push('## Literature (PubMed)', '')
+    lines.push(
+      `Retrieved ${l.retrieved}; ${l.items.length} of ${l.total} results, Best Match order. Not yet attached to specific claims. Query: ${l.query}`,
+      '',
+    )
+    for (const a of l.items) lines.push(`- PMID [${a.pmid}](${a.href}) — ${a.title} (${a.journal}, ${a.year})`)
+    lines.push('')
+  }
+
+  if (view.footnotes.length) {
+    for (const f of view.footnotes) lines.push(`[^${f.n}]: ${f.text}`)
+    lines.push('')
+  }
+  return lines.join('\n')
+}

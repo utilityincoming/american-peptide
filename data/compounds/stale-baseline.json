@@ -1,0 +1,13 @@
+{
+  "seededOn": "2026-12-10",
+  "note": "Dated fields that were already past reviewBy when the asOf gate was switched on. The gate asserts actualStale ⊆ stale, so this list may only shrink: remove an entry once that field has been re-reviewed against its primary source and its asOf moved. Never add to it to get CI green.",
+  "stale": [
+    "semaglutide.compoundingStatus",
+    "tirzepatide.compoundingStatus",
+    "retatrutide.compoundingStatus",
+    "bpc-157.compoundingStatus",
+    "ghk-cu.compoundingStatus",
+    "mots-c.compoundingStatus",
+    "epitalon.compoundingStatus"
+  ]
+}

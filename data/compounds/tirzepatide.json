@@ -1,0 +1,683 @@
+{
+  "slug": "tirzepatide",
+  "name": "Tirzepatide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C225H348N48O68",
+    "source": "pubchem:166567236",
+    "corroboratedBy": "dailymed:0818426a-53eb-4db7-9609-bbae1e7a3964"
+  },
+  "molecularWeight": {
+    "value": 4813.53,
+    "unit": "g/mol",
+    "source": "dailymed:0818426a-53eb-4db7-9609-bbae1e7a3964"
+  },
+  "cas": {
+    "value": "2023788-19-2",
+    "source": "pubchem:166567236#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 166567236,
+    "source": "pubchem:166567236"
+  },
+  "sequence": {
+    "value": "YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS",
+    "notation": "One-letter; Aib written as A.",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "amide (-NH2)",
+      "residues": [
+        "Aib2",
+        "Aib13",
+        "Lys20 acylated: C20 fatty diacid (1,20-eicosanedioic acid) via γGlu–2×OEG linker"
+      ]
+    },
+    "source": "pubchem:166567236",
+    "corroboratedBy": "dailymed:0818426a-53eb-4db7-9609-bbae1e7a3964",
+    "note": "Aib positions, C-terminal amide and Lys20 linker per the FDA label; residue composition verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA215866",
+      "NDA217806"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22TIRZEPATIDE%22&limit=50"
+  },
+  "compoundingStatus": {
+    "value": "copy-of-approved",
+    "detail": "FDA declared the shortage resolved on December 19, 2024 — the first of the class. Enforcement discretion ended February 18, 2025 for 503A pharmacies and March 19, 2025 for 503B outsourcing facilities.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize",
+    "since": "2025-02-18"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=tirzepatide&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 257,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07950371",
+        "title": "Effects of Tirzepatide on Corneal Nerve Morphology and Other Ocular Parameters in Adults With Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity (Disorder)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07900074",
+        "title": "Mechanisms of Weight Loss: Tirzepatide vs Semaglutide",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity (Disorder)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07893457",
+        "title": "Effects of Tirzepatide on Esophagogastric Junction Mechanics, Reflux Burden, and Gastric Physiology in Adults With Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obese Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07777575",
+        "title": "Resistance Training to Prevent Muscle Loss During Treatment With Tirzepatide",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity (BMI>30)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07756359",
+        "title": "Tirzepatide for Ileal Pouch-anal Anastomosis (IPAA) and Chronic High Bowel Frequency (I8F-NS-X008)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Pouch, Ileal",
+          "Pouches, Ileoanal",
+          "Bowel Diseases, Inflammatory"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07715929",
+        "title": "Effect of Tirzepatide on Recurrence of Atrial Fibrillation After Catheter Ablation in Obese Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Atrial Fibrillation",
+          "Obesity & Overweight",
+          "Catheter Ablation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07707778",
+        "title": "Tirzepatide's Effects on Epigenetic Aging and Metabolic Restoration in Virally Suppressed People With HIV",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "conditions": [
+          "Human Immunodeficiency Virus (HIV)",
+          "Metabolic Dysfunction Associated Steatotic Liver Disease",
+          "Dyslipidaemia",
+          "Diabetes Mellitus",
+          "Obesity & Overweight",
+          "Metabolic Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07706088",
+        "title": "Effect of Tirzepatide on Diabetic Peripheral Sensorimotor Neuropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Neuropathy, Small Fiber",
+          "Diabete Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07697391",
+        "title": "AI-Assisted Lifestyle Intervention Versus Tirzepatide for Obesity and Newly Diagnosed Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07630454",
+        "title": "Tirzepatide on Atrial Fibrillation Recurrence After Catheter Ablation in Patients With Obesity and HFpEF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Atrial Fibrillation",
+          "Heart Failure With Preserved Ejection Fraction (HFpEF)",
+          "Tirzepatide"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07588438",
+        "title": "Efficacy, Safety, and Tolerability of Tirzepatide in Real-World Conditions in Paraguay.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07555730",
+        "title": "AI-assisted Multi-domain Lifestyle Versus Tirzepatide for Weight Loss Maintenance in Adults With Type 2 Diabetes (AIM-MAINTAIN)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Overweight or Obesity; Type 2 Diabetes",
+          "Weight Loss Maintenance"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07554638",
+        "title": "Incretin Therapies in Obesity-related HFpEF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Heart Failure, Diastolic",
+          "Heart Failure With Preserved Ejection Fraction",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07483801",
+        "title": "DECODE - Haemodynamic Effects Of Semaglutide and Tirzepatide - a Series of Pilot Studies",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Cardiovascular Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07438444",
+        "title": "A Study of Tirzepatide (LY3298176) in Adult Participants in India With Either Type 2 Diabetes Mellitus or Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2",
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07423247",
+        "title": "Tirzepatide (Spartina) in Obese Kidney Transplant Recipients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Tirzepatide"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07326111",
+        "title": "A Clincial Study Testing Tirzepatide on Reproductive Function and Metabolic Health in Women With PCOS Who Are Overweight or Obese",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Polycystic Ovary Syndrome (PCOS)",
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07257484",
+        "title": "Tirzepatide's Role in Postmenopausal HR+ Breast Cancer Survivors",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity (Disorder)",
+          "Breast Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07247084",
+        "title": "A Study of Tirzepatide (LY3298176) Compared With Standard of Care in Adult Participants With Obesity and Without Diabetes (SURMOUNT-REAL UK)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07218445",
+        "title": "The Effect of Tirzepatide on Menopausal Vasomotor Symptoms and Biological Aging in Post-menopausal Women With Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Menopause Hot Flashes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07191873",
+        "title": "Tirzepatide in Idiopathic Intracranial Hypertension Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Idiopathic Intracranial Hypertension (IIH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07154719",
+        "title": "GLP-1R Actions on Muscle and the Skeleton",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Musculoskeletal Abnormalities",
+          "Obesity",
+          "Sarcopenic Obesity",
+          "Osteoporosis",
+          "Drug Effect"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07096908",
+        "title": "Tirzepatide Use in People With Obesity and Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type1diabetes",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07057310",
+        "title": "Aging Well: Targeting Obesity With GLP-1 Agonists to Enhance Physical and Vascular Health in Postmenopausal Women",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "conditions": [
+          "Obesity",
+          "Menopause"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06901245",
+        "title": "Tirzepatide in PWS, HO and GNSO",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Prader-Willi Syndrome",
+          "Hypothalamic Obesity",
+          "Obesity/Therapy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=tirzepatide%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 2901,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "38078870",
+        "title": "Continued Treatment With Tirzepatide for Maintenance of Weight Reduction in Adults With Obesity: The SURMOUNT-4 Randomized Clinical Trial.",
+        "year": "2024",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40353578",
+        "title": "Tirzepatide as Compared with Semaglutide for the Treatment of Obesity.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34170647",
+        "title": "Tirzepatide versus Semaglutide Once Weekly in Patients with Type 2 Diabetes.",
+        "year": "2021",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34003802",
+        "title": "GIPR agonism mediates weight-independent insulin sensitization by tirzepatide in obese mice.",
+        "year": "2021",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38856224",
+        "title": "Tirzepatide for Metabolic Dysfunction-Associated Steatohepatitis with Liver Fibrosis.",
+        "year": "2024",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35133415",
+        "title": "Effect of Subcutaneous Tirzepatide vs Placebo Added to Titrated Insulin Glargine on Glycemic Control in Patients With Type 2 Diabetes: The SURPASS-5 Randomized Clinical Trial.",
+        "year": "2022",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34186022",
+        "title": "Efficacy and safety of a novel dual GIP and GLP-1 receptor agonist tirzepatide in patients with type 2 diabetes (SURPASS-1): a double-blind, randomised, phase 3 trial.",
+        "year": "2021",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39632534",
+        "title": "Tirzepatide for overweight and obesity management.",
+        "year": "2025",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36498958",
+        "title": "Tirzepatide: A Systematic Update.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32730231",
+        "title": "Tirzepatide is an imbalanced and biased dual GIP and GLP-1 receptor agonist.",
+        "year": "2020",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40203836",
+        "title": "Tirzepatide did not impact metabolic adaptation in people with obesity, but increased fat oxidation.",
+        "year": "2025",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40975112",
+        "title": "Efficacy and safety of tirzepatide in children and adolescents with type 2 diabetes (SURPASS-PEDS): a randomised, double-blind, placebo-controlled, phase 3 trial.",
+        "year": "2025",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42119587",
+        "title": "Tirzepatide for maintenance of bodyweight reduction in people with obesity in the USA (SURMOUNT-MAINTAIN): a multicentre, double-blind, randomised, placebo-controlled trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34672967",
+        "title": "Tirzepatide versus insulin glargine in type 2 diabetes and increased cardiovascular risk (SURPASS-4): a randomised, open-label, parallel-group, multicentre, phase 3 trial.",
+        "year": "2021",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38388874",
+        "title": "Tirzepatide: A Review in Type 2 Diabetes.",
+        "year": "2024",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40886075",
+        "title": "Semaglutide and Tirzepatide in Patients With Heart Failure With Preserved Ejection Fraction.",
+        "year": "2025",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36857477",
+        "title": "Tirzepatide Reduces Appetite, Energy Intake, and Fat Mass in People With Type 2 Diabetes.",
+        "year": "2023",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37940101",
+        "title": "The impact of tirzepatide and glucagon-like peptide 1 receptor agonists on oral hormonal contraception.",
+        "year": "2024",
+        "journal": "Journal of the American Pharmacists Association : JAPhA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41032183",
+        "title": "Anti-inflammatory effects of tirzepatide: a systematic review and meta-analysis.",
+        "year": "2026",
+        "journal": "Reviews in endocrine & metabolic disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38613667",
+        "title": "Subcutaneously administered tirzepatide vs semaglutide for adults with type 2 diabetes: a systematic review and network meta-analysis of randomised controlled trials.",
+        "year": "2024",
+        "journal": "Diabetologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35210595",
+        "title": "Tirzepatide cardiovascular event risk assessment: a pre-specified meta-analysis.",
+        "year": "2022",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40031941",
+        "title": "Efficacy and safety of once-weekly tirzepatide in Japanese patients with obesity disease (SURMOUNT-J): a multicentre, randomised, double-blind, placebo-controlled phase 3 trial.",
+        "year": "2025",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40318682",
+        "title": "Tirzepatide and muscle composition changes in people with type 2 diabetes (SURPASS-3 MRI): a post-hoc analysis of a randomised, open-label, parallel-group, phase 3 trial.",
+        "year": "2025",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38328151",
+        "title": "Tirzepatide attenuates mammary tumor progression in diet-induced obese mice.",
+        "year": "2024",
+        "journal": "bioRxiv : the preprint server for biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41226777",
+        "title": "Tirzepatide as a Potential Disease-Modifying Therapy in Lipedema: A Narrative Review on Bridging Metabolism, Inflammation, and Fibrosis.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39344853",
+        "title": "Tirzepatide, a dual glucose-dependent insulinotropic polypeptide/glucagon-like peptide 1 receptor agonist, exhibits favourable effects on pancreatic β-cells and hepatic steatosis in obese type 2 diabetic db/db mice.",
+        "year": "2024",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36789109",
+        "title": "Adverse Events Related to Tirzepatide.",
+        "year": "2023",
+        "journal": "Journal of the Endocrine Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39038307",
+        "title": "Tirzepatide (Mounjaro®, Zepbound®).",
+        "year": "1994",
+        "journal": "MotherToBaby | Fact Sheets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36750526",
+        "title": "Efficacy and Safety of Tirzepatide in Type 2 Diabetes and Obesity Management.",
+        "year": "2023",
+        "journal": "Journal of obesity & metabolic syndrome",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39751188",
+        "title": "Cardiovascular effects of tirzepatide.",
+        "year": "2025",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35579691",
+        "title": "Management of type 2 diabetes with the dual GIP/GLP-1 receptor agonist tirzepatide: a systematic review and meta-analysis.",
+        "year": "2022",
+        "journal": "Diabetologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39212900",
+        "title": "Comparison of the effects of Liraglutide, Tirzepatide, and Retatrutide on diabetic kidney disease in db/db mice.",
+        "year": "2025",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40895971",
+        "title": "Effects of Tirzepatide on Skeletal Muscle Mass in Adults: A Systematic Review.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41161687",
+        "title": "Tirzepatide for adults living with obesity.",
+        "year": "2025",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34370970",
+        "title": "Once-weekly tirzepatide versus once-daily insulin degludec as add-on to metformin with or without SGLT2 inhibitors in patients with type 2 diabetes (SURPASS-3): a randomised, open-label, parallel-group, phase 3 trial.",
+        "year": "2021",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37908750",
+        "title": "Safety issues of tirzepatide (pancreatitis and gallbladder or biliary disease) in type 2 diabetes and obesity: a systematic review and meta-analysis.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36251836",
+        "title": "Tirzepatide.",
+        "year": "2026",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38356317",
+        "title": "Population pharmacokinetics of the GIP/GLP receptor agonist tirzepatide.",
+        "year": "2024",
+        "journal": "CPT: pharmacometrics & systems pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39388742",
+        "title": "Tirzepatide as an innovative treatment strategy in a pre-clinical model of obesity-driven endometrial cancer.",
+        "year": "2024",
+        "journal": "Gynecologic oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40555920",
+        "title": "Tirzepatide and cardiometabolic parameters in obesity: Summary of current evidence.",
+        "year": "2025",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+import Link from 'next/link'
+import LastUpdated from '@/components/LastUpdated'
+import {
+  NO_TRIALS_TEXT,
+  TRIAL_SNAPSHOT_NOTE,
+  type CompoundView,
+} from '@/lib/compound-presenter'
+
+// The above-fold reference dossier for a compound monograph. It renders a
+// CompoundView and nothing else: it never reads catalog data, so the HTML
+// cannot drift from the .md twin or the JSON-LD built from the same view.
+
+export interface CompareRow {
+  slug: string
+  name: string
+  formula: string
+  weight: string
+  approval: string
+  href: string
+}
+
+export default function CompoundDossier({ view, compare }: { view: CompoundView; compare: CompareRow[] }) {
+  const fnId = (n: number) => `${view.slug}-fn-${n}`
+  const Ref = ({ n }: { n?: number }) =>
+    n ? (
+      <sup className="ml-0.5">
+        <a href={`#${fnId(n)}`} id={`${fnId(n)}-ref`} className="text-accent underline underline-offset-2" aria-label={`Footnote ${n}`}>
+          {n}
+        </a>
+      </sup>
+    ) : null
+
+  return (
+    <section aria-labelledby="dossier-heading" className="border-b border-hairline px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="dossier-heading" className="text-lg font-semibold text-ink">
+            Specification
+          </h2>
+          {view.lastVerified ? (
+            <LastUpdated date={view.lastVerified} label="Last verified" className="text-xs text-ink-muted" />
+          ) : (
+            <p className="text-xs text-ink-muted">Last verified: not yet checked against primary sources (legacy catalog record)</p>
+          )}
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="sr-only">{view.name} identifiers and regulatory status, with sources</caption>
+            <thead>
+              <tr className="border-b border-hairline text-xs uppercase tracking-wider text-ink-subtle">
+                <th scope="col" className="py-2 pr-4 font-medium">Field</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Value</th>
+                <th scope="col" className="py-2 font-medium">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {view.spec.map((r) => (
+                <tr key={r.key} className="border-b border-hairline align-top">
+                  <th scope="row" className="py-2 pr-4 font-medium text-ink-muted">{r.label}</th>
+                  <td className={`py-2 pr-4 ${r.unavailable ? 'italic text-ink-muted' : 'text-ink'} ${r.mono ? 'break-all font-mono' : ''}`}>
+                    {r.href ? (
+                      <a href={r.href} className="text-accent underline underline-offset-2" rel="noopener">{r.display}</a>
+                    ) : (
+                      r.display
+                    )}
+                    <Ref n={r.footnote} />
+                  </td>
+                  <td className="py-2 text-xs text-ink-muted">
+                    {r.source?.href ? (
+                      <a href={r.source.href} className="underline underline-offset-2 hover:text-accent" rel="noopener">{r.source.label}</a>
+                    ) : (
+                      r.source?.label ?? ''
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {view.trials && (
+          <div className="mt-8">
+            <h3 className="mb-1 text-base font-semibold text-ink">Registered trials</h3>
+            <p className="mb-3 text-xs text-ink-muted">
+              {TRIAL_SNAPSHOT_NOTE} Snapshot retrieved{' '}
+              <time dateTime={view.trials.retrieved}>{view.trials.retrieved}</time>: {view.trials.listed} of{' '}
+              {view.trials.matched} matching {view.trials.matched === 1 ? 'study' : 'studies'} shown.
+            </p>
+            {view.trials.groups.length === 0 ? (
+              <p className="text-sm text-ink">{NO_TRIALS_TEXT}.</p>
+            ) : (
+              view.trials.groups.map((g) => (
+                <div key={g.phase} className="mb-4">
+                  <h4 className="mb-1 text-sm font-semibold text-ink-muted">{g.label}</h4>
+                  <ul className="space-y-1 text-sm">
+                    {g.trials.map((t) => (
+                      <li key={t.nctId}>
+                        <a href={t.href} className="font-mono text-accent underline underline-offset-2" rel="noopener">{t.nctId}</a>{' '}
+                        <span className="text-ink">{t.title}</span>{' '}
+                        <span className="text-xs text-ink-muted">({[t.phases, t.status, t.conditions].filter(Boolean).join(' · ')})</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {view.literature && (
+          <div className="mt-8">
+            <h3 className="mb-1 text-base font-semibold text-ink">Literature</h3>
+            <p className="mb-3 text-xs text-ink-muted">
+              PubMed, Best Match order, retrieved <time dateTime={view.literature.retrieved}>{view.literature.retrieved}</time>:{' '}
+              {view.literature.items.length} of {view.literature.total} results. Listed at compound level; not yet
+              attached to specific claims, so no validation tier is shown.
+            </p>
+            <details>
+              <summary className="cursor-pointer text-sm text-accent">Show {view.literature.items.length} PubMed records</summary>
+              <ul className="mt-2 space-y-1 text-sm">
+                {view.literature.items.map((a) => (
+                  <li key={a.pmid}>
+                    <a href={a.href} className="font-mono text-accent underline underline-offset-2" rel="noopener">PMID {a.pmid}</a>{' '}
+                    <span className="text-ink">{a.title}</span>{' '}
+                    <span className="text-xs text-ink-muted">({a.journal}, {a.year})</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        )}
+
+        {compare.length > 0 && (
+          <div className="mt-8">
+            <h3 className="mb-2 text-base font-semibold text-ink">Compare with</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">Compounds to compare with {view.name}</caption>
+                <thead>
+                  <tr className="border-b border-hairline text-xs uppercase tracking-wider text-ink-subtle">
+                    <th scope="col" className="py-2 pr-4 font-medium">Compound</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Formula</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Molecular weight</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">FDA approval</th>
+                    <th scope="col" className="py-2 font-medium"><span className="sr-only">Comparison link</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {compare.map((c) => (
+                    <tr key={c.slug} className="border-b border-hairline">
+                      <th scope="row" className="py-2 pr-4 font-medium">
+                        <Link href={`/catalog/${c.slug}`} className="text-accent underline underline-offset-2">{c.name}</Link>
+                      </th>
+                      <td className="break-all py-2 pr-4 font-mono text-ink">{c.formula}</td>
+                      <td className="py-2 pr-4 text-ink">{c.weight}</td>
+                      <td className="py-2 pr-4 text-ink">{c.approval}</td>
+                      <td className="py-2">
+                        <Link href={c.href} className="text-accent underline underline-offset-2">
+                          Compare {view.name} with {c.name}
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {view.footnotes.length > 0 && (
+          <ol className="mt-6 space-y-1 border-t border-hairline pt-3 text-xs text-ink-muted" aria-label="Footnotes">
+            {view.footnotes.map((f) => (
+              <li key={f.n} id={fnId(f.n)}>
+                <span className="font-mono">{f.n}.</span> {f.text}{' '}
+                <a href={`#${fnId(f.n)}-ref`} className="underline underline-offset-2" aria-label={`Back to reference ${f.n}`}>↩</a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  )
+}

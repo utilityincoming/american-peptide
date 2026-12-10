@@ -82,6 +82,13 @@ function faqBlock(faqs: { q: string; a: string }[]): string[] {
 // ── Single peptide → markdown ────────────────────────────────────────────────
 
 import type { LatestResearch } from './freshness'
+import { getCompoundRecord } from './compound-source'
+import {
+  presentCompound,
+  compoundMarkdown,
+  compoundMarkdownHeader,
+  type CompoundView,
+} from './compound-presenter'
 
 function latestResearchBlock(latest: LatestResearch): string[] {
   const lines: string[] = []
@@ -111,20 +118,26 @@ function latestResearchBlock(latest: LatestResearch): string[] {
   return lines
 }
 
+/** The presenter view for a catalog peptide: canonical record or legacy adapter. */
+function viewFor(p: Peptide): CompoundView {
+  const found = getCompoundRecord(p.slug)
+  if (!found) throw new Error(`no compound record for catalog slug '${p.slug}'`)
+  return presentCompound(found.record, found.origin)
+}
+
 export function peptideMarkdown(p: Peptide, latest?: LatestResearch): string {
   const canonical = `${API_SITE}/catalog/${p.slug}`
   const areas = getAreasForPeptide(p)
+  const view = viewFor(p)
   const lines: string[] = []
 
-  lines.push(`# ${p.name}`, '', `> ${p.shortDescription}`, '')
+  lines.push(`# ${p.name}`, '', ...compoundMarkdownHeader(view), '', `> ${p.shortDescription}`, '')
 
   const facts: string[] = []
   if (p.aliases?.length) facts.push(`- Also known as: ${p.aliases.join(', ')}`)
   facts.push(
     `- Class: ${p.categories.map((c) => getCategoryLabel(c)).join(', ')}`,
   )
-  facts.push(`- FDA approved: ${p.fdaApproved ? 'Yes' : 'No'}`)
-  facts.push(`- Canonical page: ${canonical}`)
   lines.push(...facts, '')
 
   lines.push('## Overview', '', p.description, '')
@@ -132,23 +145,9 @@ export function peptideMarkdown(p: Peptide, latest?: LatestResearch): string {
 
   if (p.mechanism) lines.push('## Mechanism', '', p.mechanism, '')
 
-  // Chemistry table — only rows we actually have.
-  const chem: [string, string][] = []
-  if (p.molecularFormula) chem.push(['Molecular formula', p.molecularFormula])
-  if (p.molecularWeight) chem.push(['Molecular weight', `${p.molecularWeight} Da`])
-  if (p.cas) chem.push(['CAS number', p.cas])
-  if (p.pubchemCid)
-    chem.push([
-      'PubChem CID',
-      `[${p.pubchemCid}](https://pubchem.ncbi.nlm.nih.gov/compound/${p.pubchemCid})`,
-    ])
-  if (p.uniprotId)
-    chem.push(['UniProt', `[${p.uniprotId}](https://www.uniprot.org/uniprotkb/${p.uniprotId})`])
-  if (chem.length) {
-    lines.push('## Chemistry', '', '| Property | Value |', '| --- | --- |')
-    lines.push(...chem.map(([k, v]) => `| ${k} | ${v} |`), '')
-  }
-  if (p.sequence) lines.push('## Sequence', '', '```', p.sequence, '```', '')
+  // Identifiers, sequence, trials and literature come from the shared presenter
+  // (src/lib/compound-presenter.ts), the same view the HTML page and JSON-LD use.
+  lines.push(compoundMarkdown(view))
 
   if (p.researchAreas?.length || areas.length) {
     lines.push('## Research areas')

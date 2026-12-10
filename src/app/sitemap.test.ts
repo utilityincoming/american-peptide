@@ -75,4 +75,8 @@ describe('sitemap', () => {
       expect(url.startsWith(`${SITE}/`) || url === SITE).toBe(true)
     }
   })
+
+  it('lists no .md twins: they are noindex agent surfaces, not search pages', () => {
+    expect(urls.filter((u) => u.endsWith('.md') || u.includes('/md/'))).toEqual([])
+  })
 })
