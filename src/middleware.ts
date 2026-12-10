@@ -3,6 +3,7 @@ import { redirect as partnerRedirect } from '../edge/redirect'
 import { IS_APP_BUILD } from './lib/platform'
 import { isNoncePath, newNonce, nonceCsp } from './lib/csp'
 import { THEME_INIT_SCRIPT_HASH } from './lib/theme-init-script'
+import { SITE_DISCOVERY_LINK } from './lib/discovery-links'
 
 // Per-request nonce CSP for the pages in NONCE_PATHS (src/lib/csp.ts). Next.js
 // reads the nonce from the request's CSP header and stamps it on its own
@@ -128,12 +129,23 @@ export function middleware(req: NextRequest) {
         url.pathname = twin
         const res = NextResponse.rewrite(url)
         res.headers.set('Vary', 'Accept')
+        // The markdown body served at an HTML URL still points home: a
+        // middleware Link wins over both the config Link and the handler's.
+        res.headers.set('Link', `<${CANONICAL_ORIGIN}${pathname === '/' ? '' : pathname}>; rel="canonical"`)
         return res
       }
       // Same URL can also yield markdown, so mark the HTML variant cacheable
       // per Accept.
       const res = NextResponse.next()
       res.headers.set('Vary', 'Accept')
+      // A compound's .md twin has no <head>, so its relations travel as Link
+      // headers: rel="alternate" here on the HTML, rel="canonical" on the .md
+      // (src/lib/llms.ts markdownHeaders). A middleware Link replaces the
+      // next.config one, so the site-wide discovery links are repeated here.
+      if (twin.startsWith('/md/catalog/')) {
+        const slug = twin.slice('/md/catalog/'.length)
+        res.headers.set('Link', `<${CANONICAL_ORIGIN}/catalog/${slug}.md>; rel="alternate"; type="text/markdown", ${SITE_DISCOVERY_LINK}`)
+      }
       return res
     }
     if (process.env.NODE_ENV === 'production' && isNoncePath(pathname)) return withNonceCsp(req)

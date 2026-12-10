@@ -1,0 +1,358 @@
+{
+  "slug": "mots-c",
+  "name": "MOTS-c",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C101H152N28O22S2",
+    "source": "pubchem:146675088"
+  },
+  "molecularWeight": {
+    "value": 2174.6,
+    "unit": "g/mol",
+    "source": "pubchem:146675088"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 1627580-64-6 (pubchem:146675088); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 146675088,
+    "source": "pubchem:146675088"
+  },
+  "sequence": {
+    "value": "MRWQEMGYIFYPRKLR",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "uniprot:A0A0C5B5G6",
+    "corroboratedBy": "pubchem:146675088",
+    "note": "UniProt \"Mitochondrial-derived peptide MOTS-c\"; residue composition verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MOTS-C%22&limit=50",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-recommended",
+    "detail": "Removed from Category 2 on April 22, 2026; PCAC recommended inclusion 7–5, with two abstentions, on July 23, 2026.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026",
+    "since": "2026-07-23"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=MOTS-c+OR+MOTSc&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07505745",
+        "title": "MOTS-c for Improving Insulin Sensitivity in Adults With Prediabetes and Overweight/Obesity",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Prediabetes",
+          "Insulin Resistance",
+          "Overweight/Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22MOTS-c%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 272,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36761202",
+        "title": "MOTS-c: A promising mitochondrial-derived peptide for therapeutic exploitation.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25738459",
+        "title": "The mitochondrial-derived peptide MOTS-c promotes metabolic homeostasis and reduces obesity and insulin resistance.",
+        "year": "2015",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39321430",
+        "title": "Mitochondrial-Derived Peptide MOTS-c Suppresses Ovarian Cancer Progression by Attenuating USP7-Mediated LARS1 Deubiquitination.",
+        "year": "2024",
+        "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33473109",
+        "title": "MOTS-c is an exercise-induced mitochondrial-encoded regulator of age-dependent physical decline and muscle homeostasis.",
+        "year": "2021",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34798268",
+        "title": "The mitochondrial-derived peptide MOTS-c relieves hyperglycemia and insulin resistance in gestational diabetes mellitus.",
+        "year": "2022",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40403491",
+        "title": "MOTS-c attenuates lung ischemia-reperfusion injury via MYH9-Dependent nuclear translocation and transcriptional activation of antioxidant genes.",
+        "year": "2025",
+        "journal": "Redox biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36677050",
+        "title": "MOTS-c Functionally Prevents Metabolic Disorders.",
+        "year": "2023",
+        "journal": "Metabolites",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29983246",
+        "title": "The Mitochondrial-Encoded Peptide MOTS-c Translocates to the Nucleus to Regulate Nuclear Gene Expression in Response to Metabolic Stress.",
+        "year": "2018",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39559755",
+        "title": "MOTS-c modulates skeletal muscle function by directly binding and activating CK2.",
+        "year": "2024",
+        "journal": "iScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41520850",
+        "title": "MOTS-c improves intrinsic muscle mitochondrial bioenergetic health and efficiency in a PGC-1α/AMPK-dependent manner.",
+        "year": "2026",
+        "journal": "Free radical biology & medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40172798",
+        "title": "MOTS-c: Magical Molecule for Diabetic Cardiomyopathy?",
+        "year": "2025",
+        "journal": "Cardiovascular drugs and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38170165",
+        "title": "Mitochondrial-derived microprotein MOTS-c attenuates immobilization-induced skeletal muscle atrophy by suppressing lipid infiltration.",
+        "year": "2024",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31378979",
+        "title": "MOTS-c: A Mitochondrial-Encoded Regulator of the Nucleus.",
+        "year": "2019",
+        "journal": "BioEssays : news and reviews in molecular, cellular and developmental biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37788894",
+        "title": "Novel function of MOTS-c in mitochondrial remodelling contributes to its antiviral role during HBV infection.",
+        "year": "2024",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30058454",
+        "title": "Mitochondrial-Derived Peptides Exacerbate Senescence.",
+        "year": "2018",
+        "journal": "Rejuvenation research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37307934",
+        "title": "MOTS-c: A potential anti-pulmonary fibrosis factor derived by mitochondria.",
+        "year": "2023",
+        "journal": "Mitochondrion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39616938",
+        "title": "MOTS-c regulates the ROS/TXNIP/NLRP3 pathway to alleviate diabetic cardiomyopathy.",
+        "year": "2024",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37200834",
+        "title": "Role of MOTS-c in the regulation of bone metabolism.",
+        "year": "2023",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32776825",
+        "title": "Mitochondrial-derived peptides in energy metabolism.",
+        "year": "2020",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36824008",
+        "title": "Mitochondrial-Encoded Peptide MOTS-c, Diabetes, and Aging-Related Diseases.",
+        "year": "2023",
+        "journal": "Diabetes & metabolism journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40035775",
+        "title": "MOTS-c Promotes Glycolysis via AMPK-HIF-1α-PFKFB3 Pathway to Ameliorate Cardiopulmonary Bypass-induced Lung Injury.",
+        "year": "2025",
+        "journal": "American journal of respiratory cell and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30788534",
+        "title": "MOTS-c: an equal opportunity insulin sensitizer.",
+        "year": "2019",
+        "journal": "Journal of molecular medicine (Berlin, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41083123",
+        "title": "MOTS-c in type 2 diabetes mellitus: From risk factors to cardiac complications and potential treatment.",
+        "year": "2025",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36670507",
+        "title": "Mitochondria-derived peptide MOTS-c: effects and mechanisms related to stress, metabolism and aging.",
+        "year": "2023",
+        "journal": "Journal of translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36233287",
+        "title": "MOTS-c, the Most Recent Mitochondrial Derived Peptide in Human Aging and Age-Related Diseases.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37834399",
+        "title": "MOTS-c Serum Concentration Positively Correlates with Lower-Body Muscle Strength and Is Not Related to Maximal Oxygen Uptake-A Preliminary Study.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34520826",
+        "title": "Mitochondrial-derived peptides and exercise.",
+        "year": "2021",
+        "journal": "Biochimica et biophysica acta. General subjects",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35842023",
+        "title": "MOTS-c promotes muscle differentiation in vitro.",
+        "year": "2022",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36687680",
+        "title": "MOTS-c repairs myocardial damage by inhibiting the CCN1/ERK1/2/EGR1 pathway in diabetic rats.",
+        "year": "2022",
+        "journal": "Frontiers in nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39469962",
+        "title": "Serum MOTS-c levels remain unchanged in patients with preeclampsia.",
+        "year": "2023",
+        "journal": "Ginekologia polska",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33337582",
+        "title": "MOTS-c promotes phosphorodiamidate morpholino oligomer uptake and efficacy in dystrophic mice.",
+        "year": "2021",
+        "journal": "EMBO molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35499074",
+        "title": "Mitochondria-derived peptides in aging and healthspan.",
+        "year": "2022",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37067760",
+        "title": "Effects of intracerebroventricular MOTS-c infusion on thyroid hormones and uncoupling proteins.",
+        "year": "2023",
+        "journal": "Biologia futura",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35370955",
+        "title": "MOTS-c and Exercise Restore Cardiac Function by Activating of NRG1-ErbB Signaling in Diabetic Rats.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40425777",
+        "title": "MOTS-c mimics exercise to combat diabetic liver fibrosis by targeting Keap1-Nrf2-Smad2/3.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39483983",
+        "title": "Editorial: Role of mitochondrial stress response in metabolic health.",
+        "year": "2024",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27216708",
+        "title": "MOTS-c: A novel mitochondrial-derived peptide regulating muscle and fat metabolism.",
+        "year": "2016",
+        "journal": "Free radical biology & medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35185787",
+        "title": "Mitochondrial-Derived Peptides in Diabetes and Its Complications.",
+        "year": "2021",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34320351",
+        "title": "Mitochondrial-encoded MOTS-c prevents pancreatic islet destruction in autoimmune diabetes.",
+        "year": "2021",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

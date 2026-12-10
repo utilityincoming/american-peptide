@@ -1,0 +1,682 @@
+{
+  "slug": "semaglutide",
+  "name": "Semaglutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C187H291N45O59",
+    "source": "pubchem:56843331",
+    "corroboratedBy": "dailymed:27f15fac-7d98-4114-a2ec-92494a91da98"
+  },
+  "molecularWeight": {
+    "value": 4113.58,
+    "unit": "g/mol",
+    "source": "dailymed:27f15fac-7d98-4114-a2ec-92494a91da98"
+  },
+  "cas": {
+    "value": "910463-68-2",
+    "source": "pubchem:56843331#xrefs-RN",
+    "note": "Repository value; PubChem also lists 250685-44-0, 910467-59-3."
+  },
+  "pubchemCid": {
+    "value": 56843331,
+    "source": "pubchem:56843331"
+  },
+  "sequence": {
+    "value": "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG",
+    "notation": "One-letter; Aib written as A.",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)",
+      "residues": [
+        "Aib2 (GLP-1 position 8)",
+        "Lys20 (GLP-1 position 26) acylated: C18 fatty diacid via γGlu–2×OEG linker",
+        "Arg28 (GLP-1 position 34)"
+      ]
+    },
+    "source": "pubchem:56843331",
+    "corroboratedBy": "dailymed:27f15fac-7d98-4114-a2ec-92494a91da98",
+    "note": "Modification positions per the FDA label; residue composition verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA220314",
+      "NDA209637",
+      "NDA213051",
+      "NDA213182",
+      "NDA215256",
+      "NDA218316"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SEMAGLUTIDE%22&limit=50"
+  },
+  "compoundingStatus": {
+    "value": "copy-of-approved",
+    "detail": "FDA declared the shortage resolved on February 21, 2025. Enforcement discretion for compounded copies ended April 22, 2025 for 503A pharmacies and May 22, 2025 for 503B outsourcing facilities. In April 2026 FDA proposed excluding semaglutide from the 503B bulks list, finding no clinical need for bulk compounding.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize",
+    "since": "2025-04-22"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=semaglutide&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 640,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07900438",
+        "title": "A Research Study Looking at Kidney and Heart Health in Adults With Type 2 Diabetes and Chronic Kidney Disease Treated With Semaglutide in China",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Cardiovascular Risk",
+          "Chronic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07900074",
+        "title": "Mechanisms of Weight Loss: Tirzepatide vs Semaglutide",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity (Disorder)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07872904",
+        "title": "FutureShape Family",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07870538",
+        "title": "A Neuropsychobiological Approach to Optimize Patient Selection for GLP-1-based Pharmacotherapy for Weight Management Across the Binge Eating Spectrum",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07859189",
+        "title": "Immediate Versus Criterion-triggered Semaglutide for Suboptimal Clinical Response One Year After Primary Metabolic and Bariatric Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Morbid Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07859176",
+        "title": "Tapered Versus Abrupt Discontinuation of Semaglutide After Treatment of Recurrent Weight Gain or Suboptimal Response Following Metabolic and Bariatric Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Morbid Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07859163",
+        "title": "Semaglutide Given Before and After Conversion of Sleeve Gastrectomy to Roux-en-Y Gastric Bypass for Recurrent Weight Gain",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Morbid Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07859150",
+        "title": "Semaglutide 2.4 mg Once Weekly for Recurrent Weight Gain After Metabolic and Bariatric Surgery (RESURGE)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Morbid Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07859137",
+        "title": "Semaglutide Before Primary Metabolic and Bariatric Surgery in Patients With BMI 60 kg/m² or Higher",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Morbid Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07858331",
+        "title": "Patient-centred Intervention With Virtual Support for Obesity and Kidney Transplant Access",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Chronic Kidney Disease",
+          "Chronic Renal Disease",
+          "CKD"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07783854",
+        "title": "A Randomized Controlled Study of Dose-tapering Regimen of Semaglutide for Weight-Loss Maintenance in Adults With Overweight or Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07770152",
+        "title": "Semaglutide in Youth With Autism Spectrum Disorder",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Autism Spectrum Disorder",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07769047",
+        "title": "Semaglutide and Structured Lifestyle Support to Improve Heart and Blood Vessel Health in Postmenopausal Obese Breast Cancer Survivors Taking Aromatase Inhibitors",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Anatomic Stage I Breast Cancer AJCC v8",
+          "Anatomic Stage II Breast Cancer AJCC v8",
+          "Anatomic Stage III Breast Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07732218",
+        "title": "Efficacy of Once Weekly Semaglutide in Patients With Type 2 Diabetes: a Non Randomized Clinical Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07728383",
+        "title": "A Proof-of-Concept Study to Evaluate Topical-Lingual Semaglutide in Adults With Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07617155",
+        "title": "GLP-1 Agonists for Prevention of Recurrent Hypertriglyceridemic Acute Pancreatitis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Hypertriglyceridemia Induced Acute Pancreatitis",
+          "Recurrent Acute Pancreatitis",
+          "Pancreatitis Relapsing",
+          "Hypertriglyceridemia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07592546",
+        "title": "Translational Health Research Into Vascular and Neurocognitive Effects of Weight Loss",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Class I/II Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07554417",
+        "title": "Combatting Muscle Loss in Obese Adult Patients on GLP-1 Medications Through Dietary Counseling and Exercise During Treatment Evaluates Whether a 12-week Exercise and Individualized Nutrition Program Can Reduce Muscle and Bone Loss and Improve Strength, Fitness, and Function in Obese Adults on GLP-1",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "GLP - 1",
+          "Obesity & Overweight",
+          "Muscle Loss",
+          "Exercise Intervention",
+          "Dietary Assessment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07547878",
+        "title": "Rapid and Simultaneous Initiation of Four Guideline-Directed CKD Therapies (RAPID-CKD)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "conditions": [
+          "Chronic Kidney Disease",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07513168",
+        "title": "Low-Dose Semaglutide for Weight Loss in Obese Non-Diabetic Pakistani Adults",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Weight Reduction",
+          "Cardiometabolic Risk Factors"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07485062",
+        "title": "Exercise and Diabetes Interventions to Improve Brain Health in Older Adults With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Cognitive Decline in Older Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07483801",
+        "title": "DECODE - Haemodynamic Effects Of Semaglutide and Tirzepatide - a Series of Pilot Studies",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Cardiovascular Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07401992",
+        "title": "Effects of Semaglutide on Clinical Outcomes and Metabolic Inflammation in Psoriasis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Psoriasis (PsO)",
+          "Obesity & Overweight",
+          "Diabetes Mellitus - Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07389941",
+        "title": "Semaglutide PrIor to CathEeter Ablation in Patients With Atrial Fibrillation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Atrial Fibrillation (AF)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07361874",
+        "title": "IMPACT-MACS: Adrenalectomy vs Semaglutide for Metabolic Outcomes in Mild Autonomous Cortisol Secretion",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Mild Autonomous Cortisol Secretion (MACS)",
+          "Autonomous Cortisol Secretion (ACS)",
+          "Subclinical Cushing's",
+          "Mild Autonomous Cortisol Excess"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=semaglutide%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 6098,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36578889",
+        "title": "Efficacy and Safety of Semaglutide for Weight Loss in Obesity Without Diabetes: A Systematic Review and Meta-Analysis.",
+        "year": "2022",
+        "journal": "Journal of the ASEAN Federation of Endocrine Societies",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37640171",
+        "title": "Obesity, Cardiovascular Disease, and the Promising Role of Semaglutide: Insights from the SELECT Trial.",
+        "year": "2024",
+        "journal": "Current problems in cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28266779",
+        "title": "Effects of once-weekly semaglutide on appetite, energy intake, control of eating, food preference and body weight in subjects with obesity.",
+        "year": "2017",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34305810",
+        "title": "Safety of Semaglutide.",
+        "year": "2021",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40886075",
+        "title": "Semaglutide and Tirzepatide in Patients With Heart Failure With Preserved Ejection Fraction.",
+        "year": "2025",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31031702",
+        "title": "The Discovery and Development of Liraglutide and Semaglutide.",
+        "year": "2019",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38613667",
+        "title": "Subcutaneously administered tirzepatide vs semaglutide for adults with type 2 diabetes: a systematic review and network meta-analysis of randomised controlled trials.",
+        "year": "2024",
+        "journal": "Diabetologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38952487",
+        "title": "Clinical Pharmacokinetics of Semaglutide: A Systematic Review.",
+        "year": "2024",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38574433",
+        "title": "Semaglutide attenuates doxorubicin-induced cardiotoxicity by ameliorating BNIP3-Mediated mitochondrial dysfunction.",
+        "year": "2024",
+        "journal": "Redox biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32213703",
+        "title": "Semaglutide lowers body weight in rodents via distributed neural pathways.",
+        "year": "2020",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30615985",
+        "title": "Comparative efficacy, safety, and cardiovascular outcomes with once-weekly subcutaneous semaglutide in the treatment of type 2 diabetes: Insights from the SUSTAIN 1-7 trials.",
+        "year": "2019",
+        "journal": "Diabetes & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39216535",
+        "title": "The GLP-1 medicines semaglutide and tirzepatide do not alter disease-related pathology, behaviour or cognitive function in 5XFAD and APP/PS1 mice.",
+        "year": "2024",
+        "journal": "Molecular metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38958939",
+        "title": "Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide.",
+        "year": "2024",
+        "journal": "JAMA ophthalmology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41765029",
+        "title": "Efficacy and safety of once-daily oral orforglipron compared with oral semaglutide in adults with type 2 diabetes (ACHIEVE-3): a multinational, multicentre, non-inferiority, open-label, randomised, phase 3 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34293304",
+        "title": "Efficacy and safety of once-weekly semaglutide 2·0 mg versus 1·0 mg in patients with type 2 diabetes (SUSTAIN FORTE): a double-blind, randomised, phase 3B trial.",
+        "year": "2021",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38774967",
+        "title": "Semaglutide for management of obesity in adolescents: efficacy, safety, and considerations for clinical practice.",
+        "year": "2024",
+        "journal": "Current opinion in pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38834564",
+        "title": "Semaglutide ameliorates cardiac remodeling in male mice by optimizing energy substrate utilization through the Creb5/NR4a1 axis.",
+        "year": "2024",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37192005",
+        "title": "The glucagon-like peptide-1 (GLP-1) analogue semaglutide reduces alcohol drinking and modulates central GABA neurotransmission.",
+        "year": "2023",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35131037",
+        "title": "Semaglutide once a week in adults with overweight or obesity, with or without type 2 diabetes in an east Asian population (STEP 6): a randomised, double-blind, double-dummy, placebo-controlled, phase 3a trial.",
+        "year": "2022",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29363040",
+        "title": "Semaglutide: First Global Approval.",
+        "year": "2018",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40055951",
+        "title": "Semaglutide and non-arteritic anterior ischaemic optic neuropathy: Review and interpretation of reported association.",
+        "year": "2025",
+        "journal": "Acta ophthalmologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36989942",
+        "title": "Novel LC-MS/MS analysis of the GLP-1 analog semaglutide with its application to pharmacokinetics and brain distribution studies in rats.",
+        "year": "2023",
+        "journal": "Journal of chromatography. B, Analytical technologies in the biomedical and life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29756388",
+        "title": "Semaglutide for type 2 diabetes mellitus: A systematic review and meta-analysis.",
+        "year": "2018",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39734391",
+        "title": "Semaglutide-Associated Gastric Pneumatosis.",
+        "year": "2025",
+        "journal": "ACG case reports journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39728000",
+        "title": "Spotlight on the Mechanism of Action of Semaglutide.",
+        "year": "2024",
+        "journal": "Current issues in molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39046272",
+        "title": "Evaluating the safety profile of semaglutide: an updated meta-analysis.",
+        "year": "2024",
+        "journal": "Current medical research and opinion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39082206",
+        "title": "Effect of oral semaglutide on energy intake, appetite, control of eating and gastric emptying in adults living with obesity: A randomized controlled trial.",
+        "year": "2024",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40458885",
+        "title": "Semaglutide: a key medication for managing cardiovascular-kidney-metabolic syndrome.",
+        "year": "2025",
+        "journal": "Future cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38555109",
+        "title": "Acute pancreatitis due to different semaglutide regimens: An updated meta-analysis.",
+        "year": "2024",
+        "journal": "Endocrinologia, diabetes y nutricion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37122431",
+        "title": "Semaglutide-eye-catching results.",
+        "year": "2023",
+        "journal": "World journal of diabetes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34248838",
+        "title": "Efficacy of Semaglutide in a Subcutaneous and an Oral Formulation.",
+        "year": "2021",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34260945",
+        "title": "Structure and dynamics of semaglutide- and taspoglutide-bound GLP-1R-Gs complexes.",
+        "year": "2021",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40761336",
+        "title": "Semaglutide-Induced Liver Injury.",
+        "year": "2025",
+        "journal": "ACG case reports journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37295046",
+        "title": "Semaglutide reduces alcohol intake and relapse-like drinking in male and female rats.",
+        "year": "2023",
+        "journal": "EBioMedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39708086",
+        "title": "A Bioequivalence Study of Two Formulations of Oral Semaglutide in Healthy Participants.",
+        "year": "2025",
+        "journal": "Diabetes therapy : research, treatment and education of diabetes and related disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33830968",
+        "title": "Semaglutide (Ozempic) for weight loss.",
+        "year": "2021",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28385659",
+        "title": "Efficacy and safety of once-weekly semaglutide versus once-daily sitagliptin as an add-on to metformin, thiazolidinediones, or both, in patients with type 2 diabetes (SUSTAIN 2): a 56-week, double-blind, phase 3a, randomised trial.",
+        "year": "2017",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38249445",
+        "title": "Semaglutide-induced Hyperemesis Gravidarum.",
+        "year": "2024",
+        "journal": "JCEM case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38265519",
+        "title": "Psychiatric adverse events associated with semaglutide, liraglutide and tirzepatide: a pharmacovigilance analysis of individual case safety reports submitted to the EudraVigilance database.",
+        "year": "2024",
+        "journal": "International journal of clinical pharmacy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36568109",
+        "title": "Semaglutide ameliorates metabolism and hepatic outcomes in an NAFLD mouse model.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -67,6 +67,13 @@ jobs:
             sleep 1
           done
 
+      # JSON record ↔ .md twin ↔ the JSON-LD the HTML ships, byte for byte,
+      # for every catalog slug, plus the rel=alternate / rel=canonical Links.
+      - name: Check compound HTML ↔ .md ↔ JSON parity over HTTP
+        env:
+          PARITY_BASE_URL: http://localhost:3000
+        run: npx vitest run src/lib/compound-parity.http.test.ts
+
       # Security headers on every kind of response (pages, API, SW, redirects, 404).
       - name: Check security headers
         run: node scripts/smoke-headers.mjs
@@ -112,11 +119,16 @@ jobs:
       # limits, bot blocking) and would make this guard noisy. PubChem image
       # proxy URLs have a local origin but still fetch the external upstream.
       # Exclude those URLs while checking all other local links and assets.
+      # Compare URLs with 3+ ids are skipped: /catalog/compare links every
+      # selection to "add one more" variants, so recursing from the 2-id
+      # "Compare with" links on each monograph explodes combinatorially. The
+      # 2-id links themselves are still checked. linkinator splits --skip on
+      # commas, hence \x2C.
       - name: Check internal links
         run: >-
           npx --yes linkinator http://localhost:3000/
           --recurse
-          --skip "^https?://(?!localhost)|^http://localhost:3000/_next/image\?url=https%3A%2F%2Fpubchem\.ncbi\.nlm\.nih\.gov%2Frest%2Fpug%2Fcompound%2Fcid%2F[0-9]+%2FPNG%3Fimage_size%3D600x600&"
+          --skip "^https?://(?!localhost)|^http://localhost:3000/_next/image\?url=https%3A%2F%2Fpubchem\.ncbi\.nlm\.nih\.gov%2Frest%2Fpug%2Fcompound%2Fcid%2F[0-9]+%2FPNG%3Fimage_size%3D600x600&|^http://localhost:3000/catalog/compare\?ids=[^\x2C&]+\x2C[^\x2C&]+\x2C"
           --timeout 20000
 
       - name: Stop server

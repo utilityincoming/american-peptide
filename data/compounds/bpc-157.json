@@ -1,0 +1,368 @@
+{
+  "slug": "bpc-157",
+  "name": "BPC-157",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C62H98N16O22",
+    "source": "pubchem:9941957"
+  },
+  "molecularWeight": {
+    "value": 1419.5,
+    "unit": "g/mol",
+    "source": "pubchem:9941957"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 137525-51-0 (pubchem:9941957); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 9941957,
+    "source": "pubchem:9941957"
+  },
+  "sequence": {
+    "value": "GEPPPGKPADDAGLV",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:9941957",
+    "note": "PubChem synonym H-GEPPPGKPADDAGLV-OH; residue composition verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22BPC-157%22&limit=50",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-recommended",
+    "detail": "Added to Category 2 in September 2023 and removed on April 22, 2026. PCAC then voted 8–6, with one abstention, to recommend it for the 503A bulks list. The vote does not authorize compounding.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026",
+    "since": "2026-07-23"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=BPC-157+OR+%22BPC+157%22+OR+BPC157+OR+%22PL+14736%22+OR+PL-14736&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 2,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07437547",
+        "title": "BPC 157 for Acute Hamstring Muscle Strain Repair",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Hamstring Muscle Strain",
+          "Skeletal Muscle Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07803250",
+        "title": "Impact of BPC-157 on Recovery Following Rotator Cuff Repair Surgery",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Rotator Cuff Tear"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22BPC+157%22%5Btiab%5D+OR+%22BPC-157%22%5Btiab%5D+OR+%22PL+14736%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 233,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40005999",
+        "title": "Multifunctionality and Possible Medical Application of the BPC 157 Peptide-Literature and Patent Review.",
+        "year": "2025",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40756949",
+        "title": "Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.",
+        "year": "2025",
+        "journal": "HSS journal : the musculoskeletal journal of Hospital for Special Surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34324435",
+        "title": "Intra-Articular Injection of BPC 157 for Multiple Types of Knee Pain.",
+        "year": "2021",
+        "journal": "Alternative therapies in health and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41476424",
+        "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30915550",
+        "title": "Gastric pentadecapeptide body protection compound BPC 157 and its role in accelerating musculoskeletal soft tissue healing.",
+        "year": "2019",
+        "journal": "Cell and tissue research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34267654",
+        "title": "Stable Gastric Pentadecapeptide BPC 157 and Wound Healing.",
+        "year": "2021",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39265666",
+        "title": "Injectable Therapeutic Peptides-An Adjunct to Regenerative Medicine and Sports Performance?",
+        "year": "2025",
+        "journal": "Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42578445",
+        "title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29998800",
+        "title": "BPC 157 and Standard Angiogenic Growth Factors. Gastrointestinal Tract Healing, Lessons from Tendon, Ligament, Muscle and Bone Healing.",
+        "year": "2018",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20225319",
+        "title": "Pentadecapeptide BPC 157 (PL 14736) improves ligament healing in the rat.",
+        "year": "2010",
+        "journal": "Journal of orthopaedic research : official publication of the Orthopaedic Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28641541",
+        "title": "\"Stress\" is 80 Years Old: From Hans Selye Original Paper in 1936 to Recent Advances in GI Ulceration.",
+        "year": "2017",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40789979",
+        "title": "Regeneration or Risk? A Narrative Review of BPC-157 for Musculoskeletal Healing.",
+        "year": "2025",
+        "journal": "Current reviews in musculoskeletal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14554208",
+        "title": "Gastric pentadecapeptide BPC 157 accelerates healing of transected rat Achilles tendon and in vitro stimulates tendocytes growth.",
+        "year": "2003",
+        "journal": "Journal of orthopaedic research : official publication of the Orthopaedic Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23782145",
+        "title": "BPC 157 and blood vessels.",
+        "year": "2014",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40131143",
+        "title": "Safety of Intravenous Infusion of BPC157 in Humans: A Pilot Study.",
+        "year": "2025",
+        "journal": "Alternative therapies in health and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21030672",
+        "title": "The promoting effect of pentadecapeptide BPC 157 on tendon healing involves tendon outgrowth, cell survival, and cell migration.",
+        "year": "2011",
+        "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39325560",
+        "title": "Effect of BPC-157 on Symptoms in Patients with Interstitial Cystitis: A Pilot Study.",
+        "year": "2024",
+        "journal": "Alternative therapies in health and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123471",
+        "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17186181",
+        "title": "Stable gastric pentadecapeptide BPC 157 in trials for inflammatory bowel disease (PL-10, PLD-116, PL 14736, Pliva, Croatia). Full and distended stomach, and vascular response.",
+        "year": "2006",
+        "journal": "Inflammopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41155566",
+        "title": "Reply to Sikiric et al. BPC 157 Therapy: Targeting Angiogenesis and Nitric Oxide's Cytotoxic and Damaging Actions, but Maintaining, Promoting, or Recovering Their Essential Protective Functions. Comment on \"Józwiak et al. Multifunctionality and Possible Medical Application of the BPC 157 Peptide-Literature and Patent Review. Pharmaceuticals 2025, 18, 185\".",
+        "year": "2025",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39204186",
+        "title": "Stable Gastric Pentadecapeptide BPC 157 and Intestinal Anastomoses Therapy in Rats-A Review.",
+        "year": "2024",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36200148",
+        "title": "Stable Gastric Pentadecapeptide BPC 157: Prompt Particular Activation of Collateral Pathways.",
+        "year": "2023",
+        "journal": "Current medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38980576",
+        "title": "New studies with stable gastric pentadecapeptide protecting gastrointestinal tract. significance of counteraction of vascular and multiorgan failure of occlusion/occlusion-like syndrome in cytoprotection/organoprotection.",
+        "year": "2024",
+        "journal": "Inflammopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16785777",
+        "title": "Accelerated healing of excisional skin wounds by PL 14736 in alloxan-hyperglycemic rats.",
+        "year": "2006",
+        "journal": "Skin pharmacology and physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34380875",
+        "title": "Pentadecapeptide BPC 157 and the central nervous system.",
+        "year": "2022",
+        "journal": "Neural regeneration research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32329684",
+        "title": "Fistulas Healing. Stable Gastric Pentadecapeptide BPC 157 Therapy.",
+        "year": "2020",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23755725",
+        "title": "Stable gastric pentadecapeptide BPC 157-NO-system relation.",
+        "year": "2014",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38139825",
+        "title": "From Selye's and Szabo's Cysteamine-Duodenal Ulcer in Rats to Dopamine in the Stomach: Therapy Significance and Possibilities.",
+        "year": "2023",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42021992",
+        "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging.",
+        "year": "2026",
+        "journal": "Frontiers in aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36551977",
+        "title": "Stable Gastric Pentadecapeptide BPC 157 and Striated, Smooth, and Heart Muscle.",
+        "year": "2022",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39909207",
+        "title": "Editorial Commentary: Testosterone, Growth Hormone, and Vitamin D Supplementation Is Not Routinely Indicated for Orthopaedic Surgery Patients.",
+        "year": "2025",
+        "journal": "Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32445447",
+        "title": "BPC 157 Rescued NSAID-cytotoxicity Via Stabilizing Intestinal Permeability and Enhancing Cytoprotection.",
+        "year": "2020",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41832718",
+        "title": "Stable Gastric Pentadecapeptide BPC 157 as a Therapy of Severe Electrolyte Disturbances in Rats.",
+        "year": "2026",
+        "journal": "Current neuropharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42198317",
+        "title": "BPC-157 as an Investigational Peptide Therapeutic: Biopharmaceutical Challenges, Formulation Strategies, and Translational Development Barriers.",
+        "year": "2026",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40573323",
+        "title": "Stable Gastric Pentadecapeptide BPC 157 as a Therapy and Safety Key: A Special Beneficial Pleiotropic Effect Controlling and Modulating Angiogenesis and the NO-System.",
+        "year": "2025",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37242459",
+        "title": "Stable Gastric Pentadecapeptide BPC 157 May Recover Brain-Gut Axis and Gut-Brain Axis Function.",
+        "year": "2023",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38675421",
+        "title": "The Stable Gastric Pentadecapeptide BPC 157 Pleiotropic Beneficial Activity and Its Possible Relations with Neurotransmitter Activity.",
+        "year": "2024",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20436226",
+        "title": "High hepatotoxic dose of paracetamol produces generalized convulsions and brain damage in rats. A counteraction with the stable gastric pentadecapeptide BPC 157 (PL 14736).",
+        "year": "2010",
+        "journal": "Journal of physiology and pharmacology : an official journal of the Polish Physiological Society",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

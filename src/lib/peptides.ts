@@ -155,7 +155,7 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'Yes — a 31-residue analog of human GLP-1 (~4,113.6 Da) built by solid-phase synthesis, with a C18 fatty-diacid chain on a linker attached to a lysine. The oral Rybelsus form co-formulates the same peptide with the SNAC absorption enhancer.',
       },
     ],
-    molecularWeight: 4113.6,
+    molecularWeight: 4113.58,
     molecularFormula: 'C187H291N45O59',
     cas: '910463-68-2',
     fdaApproved: true,
@@ -259,12 +259,12 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'Yes, for type 2 diabetes and chronic weight management under the brand names Mounjaro and Zepbound. This page is a research and educational reference.',
       },
     ],
-    molecularWeight: 4813.5,
+    molecularWeight: 4813.53,
     cas: '2023788-19-2',
     fdaApproved: true,
     // Backbone only. Aib2 is written as Ala. The C20 diacid is on Lys20.
     sequence:
-      'YAEGTFTSDYSIYLDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 as Ala; Lys20 acylated)',
+      'YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; Lys20 acylated; C-terminal amide)',
     synthesisNotes:
       'At 39 residues with a fatty-acid chain and a dual-receptor design, tirzepatide is a long, demanding synthesis — more coupling cycles mean more deletion and truncation impurities for purification to remove. Its length is exactly why a credible purity figure and an actual chromatogram matter here.',
     storage:
@@ -331,7 +331,7 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'Eli Lilly, which created it as LY3437943. This page is a research and educational reference, not medical advice or an offer for sale.',
       },
     ],
-    molecularWeight: 4731.5,
+    molecularWeight: 4731.42,
     molecularFormula: 'C221H342N46O68',
     storage:
       'Lyophilized: keep frozen and shielded from light. Reconstituted: store at 2–8 °C and use within weeks — like the rest of the acylated incretin class, the fatty-acid tail does not protect against slow degradation in solution.',
@@ -1375,7 +1375,7 @@ const SEED_PEPTIDES: Peptide[] = [
     sequence: 'GHK',
     // GHK-Cu is the copper(II) complex C14H22CuN6O4 (~401.9 Da). The bare GHK
     // tripeptide is ~340.4 Da — do not use that here; this entry is the complex.
-    molecularWeight: 401.9,
+    molecularWeight: 401.91,
     molecularFormula: 'C14H22CuN6O4',
     cas: '49557-75-7',
     storage:

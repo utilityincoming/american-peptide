@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import path from 'node:path'
 import { STATIC_CSP, STATIC_CSP_SOURCE } from './src/lib/csp'
+import { SITE_DISCOVERY_LINK, SITE_LINK_SOURCE } from './src/lib/discovery-links'
 
 // Content Security Policy lives in src/lib/csp.ts: STATIC_CSP here on every
 // path but the nonce pages, whose per-request policy the middleware sets.
@@ -100,14 +101,10 @@ const nextConfig: NextConfig = {
         // convention; `rel="api-catalog"` is the RFC 9727 relation. (A Link
         // header on a static asset or JSON response is simply ignored by
         // clients that don't care.)
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'Link',
-            value:
-              '<https://americanpeptide.com/llms.txt>; rel="alternate"; type="text/markdown"; title="LLM-friendly index", <https://americanpeptide.com/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
-          },
-        ],
+        // Not on the markdown surfaces: they set their own rel="canonical" Link,
+        // which this header would replace (src/lib/discovery-links.ts).
+        source: SITE_LINK_SOURCE,
+        headers: [{ key: 'Link', value: SITE_DISCOVERY_LINK }],
       },
       {
         // app.americanpeptide.com is the Android TWA host. It serves the same

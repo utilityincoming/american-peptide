@@ -113,6 +113,7 @@ describe('middleware markdown content negotiation', () => {
     )
     expect(rewriteTarget(res)).toBe('/md/catalog/bpc-157')
     expect(res.headers.get('vary')).toBe('Accept')
+    expect(res.headers.get('link')).toBe('<https://americanpeptide.com/catalog/bpc-157>; rel="canonical"')
   })
 
   it('rewrites research-area and compare pages to their markdown twins', () => {
@@ -134,6 +135,20 @@ describe('middleware markdown content negotiation', () => {
     expect(rewriteTarget(res)).toBeNull()
     expect(res.headers.get('location')).toBeNull()
     expect(res.headers.get('vary')).toBe('Accept')
+  })
+
+  it('advertises the .md twin of a catalog page with a rel="alternate" Link header', () => {
+    const res = middleware(
+      request('https://americanpeptide.com/catalog/bpc-157', 'americanpeptide.com', HTML),
+    )
+    const link = res.headers.get('link') ?? ''
+    expect(link.startsWith('<https://americanpeptide.com/catalog/bpc-157.md>; rel="alternate"; type="text/markdown", ')).toBe(true)
+    // The site-wide discovery links survive alongside it.
+    expect(link).toContain('<https://americanpeptide.com/llms.txt>; rel="alternate"')
+    expect(link).toContain('rel="api-catalog"')
+    // Other negotiable pages have no .md URL of their own, so no alternate.
+    const area = middleware(request('https://americanpeptide.com/research-areas/obesity', 'americanpeptide.com', HTML))
+    expect(area.headers.get('link')).toBeNull()
   })
 
   it('does not treat */* or text/* as a markdown request', () => {

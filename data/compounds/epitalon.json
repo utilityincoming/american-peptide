@@ -1,0 +1,342 @@
+{
+  "slug": "epitalon",
+  "name": "Epitalon",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C14H22N4O9",
+    "source": "pubchem:219042"
+  },
+  "molecularWeight": {
+    "value": 390.35,
+    "unit": "g/mol",
+    "source": "pubchem:219042"
+  },
+  "cas": {
+    "value": "307297-39-8",
+    "source": "pubchem:219042#xrefs-RN",
+    "note": "Repository value; PubChem also lists 35561-07-0, 64082-79-7."
+  },
+  "pubchemCid": {
+    "value": 219042,
+    "source": "pubchem:219042"
+  },
+  "sequence": {
+    "value": "AEDG",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:219042",
+    "note": "PubChem synonym Ala-Glu-Asp-Gly; residue composition verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22EPITALON%22&limit=50",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-recommended",
+    "detail": "Removed from Category 2 on April 22, 2026 and reviewed on July 24, 2026, where the committee favored inclusion.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026",
+    "since": "2026-07-24"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=epitalon+OR+epithalon+OR+AEDG&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=epitalon%5Btiab%5D+OR+epithalon%5Btiab%5D+OR+%22Ala-Glu-Asp-Gly%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 141,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12374906",
+        "title": "Peptides and Ageing.",
+        "year": "2002",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40141333",
+        "title": "Overview of Epitalon-Highly Bioactive Pineal Tetrapeptide with Promising Properties.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35413689",
+        "title": "Epitalon protects against post-ovulatory aging-related damage of mouse oocytes in vitro.",
+        "year": "2022",
+        "journal": "Aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40908429",
+        "title": "Epitalon increases telomere length in human cell lines through telomerase upregulation or ALT activity.",
+        "year": "2025",
+        "journal": "Biogerontology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40493162",
+        "title": "The Antioxidant Tetrapeptide Epitalon Enhances Delayed Wound Healing in an in Vitro Model of Diabetic Retinopathy.",
+        "year": "2025",
+        "journal": "Stem cell reviews and reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12459848",
+        "title": "Epithalon decelerates aging and suppresses development of breast adenocarcinomas in transgenic her-2/neu mice.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12096440",
+        "title": "[Aging of the pineal gland].",
+        "year": "2002",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12049808",
+        "title": "Inhibitory effect of peptide Epitalon on colon carcinogenesis induced by 1,2-dimethylhydrazine in rats.",
+        "year": "2002",
+        "journal": "Cancer letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12500171",
+        "title": "Epitalon influences pineal secretion in stress-exposed rats in the daytime.",
+        "year": "2002",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12101568",
+        "title": "[Effect of Epitalon and Vilon treatment on mammary carcinogenesis in transgenic erbB-2/NEU mice].",
+        "year": "2002",
+        "journal": "Voprosy onkologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39788414",
+        "title": "Epitalon-activated telomerase enhance bovine oocyte maturation rate and post-thawed embryo development.",
+        "year": "2025",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12964022",
+        "title": "Epitalon and colon carcinogenesis in rats: proliferative activity and apoptosis in colon tumors and mucosa.",
+        "year": "2003",
+        "journal": "International journal of molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11713572",
+        "title": "Tissue-specific effects of peptides.",
+        "year": "2001",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16634527",
+        "title": "Effect of the synthetic pineal peptide epitalon on spontaneous carcinogenesis in female C3H/He mice.",
+        "year": "2006",
+        "journal": "In vivo (Athens, Greece)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10977918",
+        "title": "Effect of pineal tetrapeptide on antioxidant defense in Drosophila melanogaster.",
+        "year": "2000",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12360355",
+        "title": "Effects of epithalon on activities gastrointestinal enzymes in young and old rats.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17955380",
+        "title": "Effects of intranasal administration of epitalon on neuron activity in the rat neocortex.",
+        "year": "2007",
+        "journal": "Neuroscience and behavioral physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12937684",
+        "title": "Effects of peptides on proliferative activity of retinal and pigmented epithelial cells.",
+        "year": "2003",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16705247",
+        "title": "Anti-aging peptide bioregulators induce reactivation of chromatin.",
+        "year": "2006",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42021992",
+        "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging.",
+        "year": "2026",
+        "journal": "Frontiers in aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39518916",
+        "title": "Short Peptides Protect Fibroblast-Derived Induced Neurons from Age-Related Changes.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12360356",
+        "title": "Studies of the effects of Vilon and Epithalon on gene expression in mouse heart using DNA-microarray technology.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15085253",
+        "title": "Effects of short peptides on lymphocyte chromatin in senile subjects.",
+        "year": "2004",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17317455",
+        "title": "Antioxidant properties of geroprotective peptides of the pineal gland.",
+        "year": "2007",
+        "journal": "Archives of gerontology and geriatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12209581",
+        "title": "Inhibitory effect of the peptide epitalon on the development of spontaneous mammary tumors in HER-2/neu transgenic mice.",
+        "year": "2002",
+        "journal": "International journal of cancer",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12360351",
+        "title": "Effect of epithalon on the incidence of chromosome aberrations in senescence-accelerated mice.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14666197",
+        "title": "Effect of regulatory peptides on gene transcription.",
+        "year": "2003",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12420072",
+        "title": "Effects of short peptides on thymocyte blast transformation and signal transduction along the sphingomyelin pathway.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12195242",
+        "title": "Pineal-regulating tetrapeptide epitalon improves eye retina condition in retinitis pigmentosa.",
+        "year": "2002",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12428286",
+        "title": "Epithalon inhibits tumor growth and expression of HER-2/neu oncogene in breast tumors in transgenic mice characterized by accelerated aging.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11087911",
+        "title": "Effect of epitalon on the lifespan increase in Drosophila melanogaster.",
+        "year": "2000",
+        "journal": "Mechanisms of ageing and development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15723138",
+        "title": "Effect of melatonin and tetrapeptide on gene expression in mouse brain.",
+        "year": "2004",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14743609",
+        "title": "[Peptide correction of age-related pineal disturbances in monkeys].",
+        "year": "2003",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12500162",
+        "title": "Effect of epitalon on interleukin-1beta signal transduction and the reaction of thymocyte blast transformation under stress.",
+        "year": "2002",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18856211",
+        "title": "Effect of Ala-Glu-Asp-Gly peptide on life span and development of spontaneous tumors in female rats exposed to different illumination regimes.",
+        "year": "2007",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24423684",
+        "title": "[Functional regulation of genome with peptide bioregulators by hypertrophic cardiomyopathy (by patients and relatives)].",
+        "year": "2013",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11276315",
+        "title": "Peptide bioregulators inhibit apoptosis.",
+        "year": "2000",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11524632",
+        "title": "Synthetic tetrapeptide epitalon restores disturbed neuroendocrine regulation in senescent monkeys.",
+        "year": "2001",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19110597",
+        "title": "Geroprotective effect of ala-glu-asp-gly peptide in male rats exposed to different illumination regimens.",
+        "year": "2008",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "slug": "retatrutide",
+  "name": "Retatrutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C221H342N46O68",
+    "source": "pubchem:171390338"
+  },
+  "molecularWeight": {
+    "value": 4731.42,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:171390338)",
+    "note": "PubChem reports 4731 (rounded); computed from the PubChem formula with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 2381089-83-2 (pubchem:171390338); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 171390338,
+    "source": "pubchem:171390338"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue-level sequence with modifications from a primary source on file.",
+    "note": "Investigational; the sponsor has not published a label. PubChem holds a deposited structure (pubchem:171390338)."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22RETATRUTIDE%22&limit=50",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "not-nominated",
+    "detail": "Investigational and not approved anywhere. There is no lawful compounding route for an investigational compound, and it is not on the 503A bulks docket.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=retatrutide+OR+LY3437943&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 34,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07357415",
+        "title": "A Study of Retatrutide (LY3437943) in Participants Without Type 2 Diabetes Who Have Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07232719",
+        "title": "A Study of Retatrutide (LY3437943) in Participants With Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07165028",
+        "title": "A Master Protocol of Multiple Agents in Adults With Metabolic Dysfunction-Associated Steatotic Liver Disease (SYNERGY-Outcomes)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Dysfunction-Associated Steatotic Liver Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07035093",
+        "title": "A Study of Retatrutide (LY3437943) in Participants Who Have Obesity or Overweight and Chronic Low Back Pain",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Chronic Low Back Pain (CLBP)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06859268",
+        "title": "A Study of Retatrutide (LY3437943) in the Maintenance of Weight Reduction in Individuals With Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06662383",
+        "title": "A Study of Retatrutide (LY3437943) Compared to Tirzepatide (LY3298176) in Adults Who Have Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06383390",
+        "title": "The Effect of Retatrutide Once Weekly on Cardiovascular Outcomes and Kidney Outcomes in Adults Living With Obesity (TRIUMPH-Outcomes)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Atherosclerotic Cardiovascular Disease (ASCVD)",
+          "Chronic Kidney Disease (CKD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06354660",
+        "title": "Effect of Retatrutide Compared With Placebo in Adult Participants With Type 2 Diabetes and Inadequate Glycemic Control With Diet and Exercise Alone (TRANSCEND-T2D-1)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06297603",
+        "title": "Effect of Retatrutide Compared With Placebo in Participants With Type 2 Diabetes and Moderate or Severe Renal Impairment, With Inadequate Glycemic Control on Basal Insulin, With or Without Metformin and/or SGLT2 Inhibitor (TRANSCEND-T2D-3)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06260722",
+        "title": "Effect of Retatrutide Compared With Semaglutide in Adult Participants With Type 2 Diabetes and Inadequate Glycemic Control With Metformin With or Without SGLT2 Inhibitor (TRANSCEND-T2D-2)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05931367",
+        "title": "A Study of Retatrutide (LY3437943) Once Weekly in Participants Who Have Obesity or Overweight and Osteoarthritis of the Knee",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Osteo Arthritis Knee"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05929079",
+        "title": "A Study of Retatrutide (LY3437943) in Participants With Type 2 Diabetes Mellitus Who Have Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Obesity",
+          "Overweight",
+          "Obstructive Sleep Apnea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05929066",
+        "title": "A Study of Retatrutide (LY3437943) in Participants Who Have Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Osteoarthritis, Knee",
+          "Obstructive Sleep Apnea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05882045",
+        "title": "A Study of Retatrutide (LY3437943) in Participants With Obesity and Cardiovascular Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Cardiovascular Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07467447",
+        "title": "Effect of Retatrutide Versus Placebo in Participants Who Have Obesity or Are Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05936151",
+        "title": "A Study of Retatrutide (LY3437943) on Renal Function in Participants With Overweight or Obesity and Chronic Kidney Disease With or Without Type 2 Diabetes",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight or Obesity",
+          "CKD",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04881760",
+        "title": "A Study of LY3437943 in Participants Who Have Obesity or Are Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04867785",
+        "title": "A Study of LY3437943 in Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06982859",
+        "title": "A Study to Evaluate the Effect of Retatrutide on Insulin Secretion and Insulin Sensitivity in Adult Participants With Type 2 Diabetes Mellitus",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus",
+          "Insulin Sensitivity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06982846",
+        "title": "A Study to Investigate the Response of Participants With Type 2 Diabetes Mellitus on Once-Weekly Retatrutide to Hypoglycemia",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06808802",
+        "title": "To Investigate the Effect of Retatrutide (LY3437943) on Metoprolol Pharmacokinetics in Healthy Participants",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06313528",
+        "title": "A Study to Measure Calorie Consumption and Usage in Participants With Obesity Using LY3437943",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06039826",
+        "title": "A Study of LY3437943 in Postmenopausal Female Participants Who Are Overweight or Obese",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06003465",
+        "title": "A Research Study Looking at Similarity Between LY3437943 Versions for Different Injection Devices",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05959096",
+        "title": "A Study of LY3437943 in Healthy Participants With a High Body Mass Index",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=retatrutide%5Btiab%5D+OR+LY3437943%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 229,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "37366315",
+        "title": "Triple-Hormone-Receptor Agonist Retatrutide for Obesity - A Phase 2 Trial.",
+        "year": "2023",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40563436",
+        "title": "Retatrutide-A Game Changer in Obesity Pharmacotherapy.",
+        "year": "2025",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39429457",
+        "title": "Retatrutide.",
+        "year": "2024",
+        "journal": "Clinical diabetes : a publication of the American Diabetes Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38843460",
+        "title": "Efficacy and Safety of GLP-1 Medicines for Type 2 Diabetes and Obesity.",
+        "year": "2024",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41090431",
+        "title": "Retatrutide for the treatment of obesity, obstructive sleep apnea and knee osteoarthritis: Rationale and design of the TRIUMPH registrational clinical trials.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39952695",
+        "title": "Emerging pharmacotherapies for obesity: A systematic review.",
+        "year": "2025",
+        "journal": "Pharmacological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35985340",
+        "title": "LY3437943, a novel triple glucagon, GIP, and GLP-1 receptor agonist for glycemic control and weight loss: From discovery to clinical proof of concept.",
+        "year": "2022",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42250575",
+        "title": "Efficacy and safety of retatrutide, a GIP, GLP-1, and glucagon receptor agonist, in people with type 2 diabetes and inadequate glycaemic control with diet and exercise (TRANSCEND-T2D-1): a double-blind, randomised, phase 3 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39761578",
+        "title": "Efficacy and Safety of Glucagon-Like Peptide-1 Receptor Agonists for Weight Loss Among Adults Without Diabetes : A Systematic Review of Randomized Controlled Trials.",
+        "year": "2025",
+        "journal": "Annals of internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42814954",
+        "title": "Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity.",
+        "year": "2026",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39515565",
+        "title": "The power of three: Retatrutide's role in modern obesity and diabetes therapy.",
+        "year": "2024",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40094000",
+        "title": "Incretin triple agonist retatrutide (LY3437943) alleviates obesity-associated cancer progression.",
+        "year": "2025",
+        "journal": "npj metabolic health and disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38687506",
+        "title": "Incretin-Based Weight Loss Pharmacotherapy: Can Resistance Exercise Optimize Changes in Body Composition?",
+        "year": "2024",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38511400",
+        "title": "Gut hormones and appetite regulation.",
+        "year": "2024",
+        "journal": "Current opinion in endocrinology, diabetes, and obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40741227",
+        "title": "Triple Agonism Based Therapies for Obesity.",
+        "year": "2025",
+        "journal": "Current cardiovascular risk reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38858523",
+        "title": "Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial.",
+        "year": "2024",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40865172",
+        "title": "Weight management treatment in obesity.",
+        "year": "2025",
+        "journal": "Medicina clinica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37385280",
+        "title": "Retatrutide, a GIP, GLP-1 and glucagon receptor agonist, for people with type 2 diabetes: a randomised, double-blind, placebo and active-controlled, parallel-group, phase 2 trial conducted in the USA.",
+        "year": "2023",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37888925",
+        "title": "Triple-Hormone-Receptor Agonist Retatrutide for Obesity.",
+        "year": "2023",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38302593",
+        "title": "What is the pipeline for future medications for obesity?",
+        "year": "2025",
+        "journal": "International journal of obesity (2005)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42419792",
+        "title": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis.",
+        "year": "2026",
+        "journal": "BMJ (Clinical research ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41785010",
+        "title": "Retatrutide in type 2 diabetes mellitus and obesity: an overview.",
+        "year": "2026",
+        "journal": "Expert review of clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40291085",
+        "title": "Efficacy and safety of retatrutide, a novel GLP-1, GIP, and glucagon receptor agonist for obesity treatment: a systematic review and meta-analysis of randomized controlled trials.",
+        "year": "2025",
+        "journal": "Proceedings (Baylor University. Medical Center)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37947489",
+        "title": "Retatrutide showing promise in obesity (and type 2 diabetes).",
+        "year": "2023",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40728138",
+        "title": "Efficacy and safety of retatrutide for the treatment of obesity: a systematic review of clinical trials.",
+        "year": "2025",
+        "journal": "Journal of basic and clinical physiology and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40609566",
+        "title": "Effects of retatrutide on body composition in people with type 2 diabetes: a substudy of a phase 2, double-blind, parallel-group, placebo-controlled, randomised trial.",
+        "year": "2025",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39096466",
+        "title": "Pharmacological Treatment of Binge Eating Disorder and Frequent Comorbid Diseases.",
+        "year": "2024",
+        "journal": "CNS drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40604322",
+        "title": "Incretin-based therapies for the treatment of obesity-related diseases.",
+        "year": "2024",
+        "journal": "npj metabolic health and disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37888926",
+        "title": "Triple-Hormone-Receptor Agonist Retatrutide for Obesity.",
+        "year": "2023",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42810372",
+        "title": "Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39481534",
+        "title": "The impact of weight loss on fat-free mass, muscle, bone and hematopoiesis health: Implications for emerging pharmacotherapies aiming at fat reduction and lean mass preservation.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40489581",
+        "title": "Efficacy of GLP-1-based Therapies on Metabolic Dysfunction-associated Steatotic Liver Disease and Metabolic Dysfunction-associated Steatohepatitis: A Systematic Review and Meta-analysis.",
+        "year": "2025",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39318607",
+        "title": "Effects of once-weekly subcutaneous retatrutide on weight and metabolic markers: A systematic review and meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39305981",
+        "title": "Seven glucagon-like peptide-1 receptor agonists and polyagonists for weight loss in patients with obesity or overweight: an updated systematic review and network meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36354040",
+        "title": "LY3437943, a novel triple GIP, GLP-1, and glucagon receptor agonist in people with type 2 diabetes: a phase 1b, multicentre, double-blind, placebo-controlled, randomised, multiple-ascending dose trial.",
+        "year": "2022",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40583149",
+        "title": "Efficacy of Tirzepatide, Retatrutide, and Semaglutide for Weight Loss in Obese Individuals Without Diabetes.",
+        "year": "2025",
+        "journal": "Academic emergency medicine : official journal of the Society for Academic Emergency Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37888927",
+        "title": "Triple-Hormone-Receptor Agonist Retatrutide for Obesity. Reply.",
+        "year": "2023",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40042613",
+        "title": "[Glucagon-like peptide-1 receptor agonists: a new pharmacological treatment option for psychiatric illnesses?].",
+        "year": "2025",
+        "journal": "Der Nervenarzt",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40685589",
+        "title": "Efficacy and Safety of GLP-1 Receptor Agonists, Dual Agonists, and Retatrutide for Weight Loss in Adults With Overweight or Obesity: A Bayesian NMA.",
+        "year": "2025",
+        "journal": "Obesity (Silver Spring, Md.)",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}
