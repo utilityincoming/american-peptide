@@ -4,17 +4,15 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C990H1528N262O300S7",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "computed:residue-sum(uniprot:P01241)",
+    "note": "Residue sum of UniProt P01241 residues 27–217 (the 191-residue mature hormone) with two disulfide bonds (−4H)."
   },
   "molecularWeight": {
-    "value": 22124,
+    "value": 22125,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "22125.07",
-      "source": "computed:average-mass(molecularFormula)"
-    },
-    "note": "Average mass of the catalog formula is 22125.07."
+    "source": "dailymed:62b01d29-90f0-45b2-a0c4-3a750ba36c8a",
+    "corroboratedBy": "computed:average-mass(molecularFormula)",
+    "note": "Serostim states 22,125 Da; Humatrope and Omnitrope state about 22,125; Genotropin and Zomacton state 22,124. Average mass of C990H1528N262O300S7 with IUPAC standard atomic weights: 22125.07."
   },
   "cas": {
     "value": "12629-01-5",

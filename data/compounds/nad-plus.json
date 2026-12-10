@@ -4,17 +4,13 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C21H27N7O14P2",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "C21H28N7O14P2+",
-      "source": "pubchem:5893"
-    }
+    "source": "pubchem:5892",
+    "note": "Neutral NAD+ (nadide). PubChem CID 5893 is the same molecule drawn with both phosphates protonated, C21H28N7O14P2+ (664.4)."
   },
   "molecularWeight": {
     "value": 663.4,
     "unit": "g/mol",
-    "source": "computed:average-mass(molecularFormula)",
-    "note": "Average mass of C21H27N7O14P2 with IUPAC standard atomic weights; PubChem reports 664.4."
+    "source": "pubchem:5892"
   },
   "cas": {
     "value": "53-84-9",
@@ -22,8 +18,9 @@
     "note": "PubChem also lists 121053-11-0, 151411-04-0, 3692-69-1, 64417-72-7, 65085-09-8, 865-05-4."
   },
   "pubchemCid": {
-    "value": 5893,
-    "source": "pubchem:5893"
+    "value": 5892,
+    "source": "pubchem:5892",
+    "note": "Nadide (CAS 53-84-9). Previously CID 5893, the protonated cation, which did not match the catalog formula."
   },
   "sequence": {
     "unavailable": true,

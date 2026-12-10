@@ -4,17 +4,14 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C228H388N86O64",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "pubchem:167312269",
+    "note": "PubChem lists this formula for FOXO4-DRI (the record title names the TFA salt form; the formula is the free peptide)."
   },
   "molecularWeight": {
-    "value": 5358.2,
+    "value": 5358.15,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "5358.15",
-      "source": "computed:average-mass(molecularFormula)"
-    },
-    "note": "Average mass of the catalog formula is 5358.15."
+    "source": "computed:average-mass(pubchem:167312269)",
+    "note": "Average mass of C228H388N86O64 with IUPAC standard atomic weights; PubChem reports 5358."
   },
   "cas": {
     "value": "2460055-10-9",

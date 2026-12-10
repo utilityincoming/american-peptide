@@ -74,7 +74,8 @@ describe('canonical record provenance', () => {
       const mw = r.molecularWeight
       const mf = r.molecularFormula
       if ('unavailable' in mw || 'unavailable' in mf || !mw.source.startsWith('computed:')) continue
-      expect(mw.value, r.slug).toBe(Number(averageMass(mf.value).toFixed(decimals(mw.value))))
+      const d = decimals(mw.value)
+      expect(mw.value, r.slug).toBe(Math.round(Number(averageMass(mf.value).toFixed(6)) * 10 ** d) / 10 ** d)
       checked++
     }
     expect(checked).toBeGreaterThan(0)

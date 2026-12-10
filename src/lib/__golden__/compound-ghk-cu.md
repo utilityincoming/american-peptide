@@ -74,8 +74,8 @@ Retrieved 2026-12-10; 40 of 108 results, Best Match order. Not yet attached to s
 - PMID [35936787](https://pubmed.ncbi.nlm.nih.gov/35936787/) — Glycyl-L-histidyl-L-lysine-Cu(2+) attenuates cigarette smoke-induced pulmonary emphysema and inflammation by reducing oxidative stress pathway. (Frontiers in molecular biosciences, 2022)
 - PMID [42619529](https://pubmed.ncbi.nlm.nih.gov/42619529/) — The Regenerative Potential of GHK-Cu in Aesthetic Medicine. (Aesthetic surgery journal, 2026)
 
-[^1]: Neutral Cu(II) complex: GHK (PubChem CID 73587, C14H24N6O4) + Cu − 2H. Conflict under review: PubChem CID 139035031 gives C14H21CuN6O4-. PubChem deposits an anionic form under this CID.
-[^2]: Computed from C14H22CuN6O4 with IUPAC standard atomic weights. Conflict under review: PubChem CID 139035031 gives 400.90.
+[^1]: Neutral Cu(II) complex: GHK (PubChem CID 73587, C14H24N6O4) + Cu − 2H. PubChem CID 139035031 holds an anionic form, C14H21CuN6O4− (400.90), so its formula and weight are not used.
+[^2]: Computed from C14H22CuN6O4 with IUPAC standard atomic weights.
 [^3]: Repository value kept per policy; no independent source on file. Conflict under review: PubChem CID 139035031 (registry cross-references) gives 89030-95-5. 49557-75-7 resolves in PubChem to the bare tripeptide GHK (CID 73587), not the copper complex.
 [^4]: This CID is an anionic deposit of the copper complex; see the molecular-formula conflict.
 [^5]: PubChem synonym Gly-His-Lys.

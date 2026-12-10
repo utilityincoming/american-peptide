@@ -4,18 +4,16 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C153H225N43O49S",
-    "source": "computed:residue-sum(sequence)",
-    "note": "Equals the residue sum of the catalog sequence."
+    "source": "dailymed:c5c431b4-5618-4ff4-954e-4c0fbfed67b6",
+    "corroboratedBy": "computed:residue-sum(sequence)",
+    "note": "Stated on the glucagon for injection label; equals the residue sum of the 29-residue sequence. Also PubChem CID 16132283."
   },
   "molecularWeight": {
-    "value": 3485,
+    "value": 3482.8,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "3482.8",
-      "source": "computed:average-mass(molecularFormula)"
-    },
-    "note": "Average mass of the catalog formula is 3482.8."
+    "source": "dailymed:15b49500-0aae-4e25-9a1d-709983233cc6",
+    "corroboratedBy": "computed:average-mass(molecularFormula)",
+    "note": "Other glucagon labels round to 3483 Da. Average mass of C153H225N43O49S with IUPAC standard atomic weights: 3482.80."
   },
   "cas": {
     "value": "16941-32-5",

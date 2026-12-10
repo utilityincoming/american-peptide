@@ -7,14 +7,10 @@
     "source": "pubchem:638793"
   },
   "molecularWeight": {
-    "value": 1182.29,
+    "value": 1182.31,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "1182.3",
-      "source": "pubchem:638793"
-    },
-    "note": "Average mass of the catalog formula is 1182.31."
+    "source": "computed:average-mass(pubchem:638793)",
+    "note": "Average mass of C55H75N17O13 with IUPAC standard atomic weights; PubChem reports 1182.3."
   },
   "cas": {
     "value": "33515-09-2",

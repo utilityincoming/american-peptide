@@ -4,17 +4,16 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C40H50N8O10",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "computed:residue-sum(Tyr-D-Ala-Phe-Gly-Tyr-Pro-Ser-NH2)",
+    "corroboratedBy": "pubchem:5485199",
+    "note": "Residue sum of H-Tyr-D-Ala-Phe-Gly-Tyr-Pro-Ser-NH2, the sequence PubChem CID 5485199 lists for dermorphin."
   },
   "molecularWeight": {
-    "value": 803.9,
+    "value": 802.89,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "802.89",
-      "source": "computed:average-mass(molecularFormula)"
-    },
-    "note": "Average mass of the catalog formula is 802.89."
+    "source": "computed:average-mass(molecularFormula)",
+    "corroboratedBy": "pubchem:5485199",
+    "note": "Average mass of C40H50N8O10 with IUPAC standard atomic weights; PubChem CID 5485199 reports 802.9."
   },
   "cas": {
     "unavailable": true,
