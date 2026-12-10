@@ -283,7 +283,7 @@ export function compoundEntityInput(view: CompoundView) {
 
 // ── Markdown ────────────────────────────────────────────────────────────────
 
-const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+const cell = (s: string) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 /** Header lines for the top of a compound's .md document. */
 export function compoundMarkdownHeader(view: CompoundView): string[] {
