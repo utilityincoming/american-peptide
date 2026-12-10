@@ -31,13 +31,15 @@
     "note": "Not yet verified against a primary source. Catalog annotation: 2–7 disulfide, C-terminal amide."
   },
   "approvalStatus": {
-    "value": "fda-approved",
+    "value": "approved-discontinued",
     "applications": [
       "NDA021332"
     ],
     "asOf": "2026-12-10",
-    "reviewBy": "2027-12-10",
-    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PRAMLINTIDE%22&limit=100"
+    "reviewBy": "2027-02-01",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PRAMLINTIDE%22&limit=100",
+    "corroboratedBy": "https://api.fda.gov/drug/ndc.json?search=generic_name:%22pramlintide%22&limit=10",
+    "note": "Symlin / SymlinPen (pramlintide acetate, AstraZeneca), approved 2005-03-16. Drugs@FDA lists every product as Discontinued; the FDA NDC directory sets a marketing end date of 2027-01-31 for both SymlinPen packages, so remaining stock may still be sold until then. Review after that date."
   },
   "compoundingStatus": {
     "unavailable": true,

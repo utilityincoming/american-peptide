@@ -31,11 +31,8 @@
     "value": "not-approved",
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "applications BLA761463",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MSTN%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MSTN%22&limit=100",
+    "note": "Myostatin is a drug target, not a drug. The only Drugs@FDA match (BLA761463) is Isembyld, apitegromab-mstn, an antibody against myostatin; its suffix \"-mstn\" names the target."
   },
   "compoundingStatus": {
     "unavailable": true,

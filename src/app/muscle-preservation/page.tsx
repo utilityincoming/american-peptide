@@ -221,7 +221,7 @@ const FAQS = [
   },
   {
     q: 'Are any muscle-preservation drugs FDA-approved?',
-    a: 'Not for muscle preservation. Garetosmab (Pasatru) was FDA-approved in August 2026 for the rare bone disease FOP — the first agent of the axis to reach the market — and apitegromab is under FDA review for spinal muscular atrophy. Every obesity and muscle-preservation use here is investigational. The pathway is also banned in sport.',
+    a: 'Not for muscle preservation. Garetosmab (Pasatru) was FDA-approved in August 2026 for the rare bone disease FOP — the first agent of the axis to reach the market — and apitegromab (Isembyld) followed in September 2026 for spinal muscular atrophy. Every obesity and muscle-preservation use here is investigational. The pathway is also banned in sport.',
   },
   {
     q: 'Can I buy these to preserve muscle on a GLP-1?',

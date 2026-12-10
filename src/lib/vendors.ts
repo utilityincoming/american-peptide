@@ -445,7 +445,7 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/paramount-peptides',
-      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&campaign=ampep',
+      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5&campaign=ampep',
       // Deep links for the three incretins — our highest-intent traffic. REAL
       // product URLs from Paramount's own product sitemap (2026-11-11), each
       // identity-checked against the CAS number printed on the page (910463-68-2 /
@@ -453,17 +453,19 @@ export const VENDORS: Vendor[] = [
       // names. Other compounds come in several sizes/forms with no canonical
       // page, so they stay on the homepage link until Paramount names one.
       productUrls: withCampaignMap({
-        'semaglutide': 'https://paramountpeptides.com/product/glp-1-s/?ref=AMERICANPEPTIDE',
-        'tirzepatide': 'https://paramountpeptides.com/product/glp-2-t/?ref=AMERICANPEPTIDE',
-        'retatrutide': 'https://paramountpeptides.com/product/glp-3-r/?ref=AMERICANPEPTIDE',
+        'semaglutide': 'https://paramountpeptides.com/product/glp-1-s/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'tirzepatide': 'https://paramountpeptides.com/product/glp-2-t/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'retatrutide': 'https://paramountpeptides.com/product/glp-3-r/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
       }, 'campaign'),
-      // The referral PARAM (?ref=AMERICANPEPTIDE) and the checkout COUPON are
-      // different strings — confirmed against Paramount's affiliate dashboard
-      // (2026-11-22): the link is ?ref=AMERICANPEPTIDE but the coupon a buyer
-      // types is `fv-americanpeptide`. Publish the coupon as the fallback for a
-      // reader whose referral cookie doesn't stick; the ?ref= links above are
-      // unchanged and remain correct for link attribution (30% commission).
-      code: 'fv-americanpeptide',
+      // Paramount's affiliate dashboard (2026-12-10) lists two coupons:
+      // `fv-americanpeptide` (0% off) and `americanpeptide5` (5% off). Both
+      // credit us. Every link carries ?ref=AMERICANPEPTIDE (referral, 30%
+      // commission) plus ?coupon_code=americanpeptide5, which the store's
+      // Advanced Coupons plugin applies on arrival ("Coupon code applied
+      // successfully." on a product page, checked 2026-12-10). The code is also
+      // published for a reader who lands without it.
+      code: 'americanpeptide5',
+      offer: '5% off your order.',
       active: true,
     },
     spotlightNote:
