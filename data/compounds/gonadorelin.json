@@ -30,14 +30,15 @@
     "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
   },
   "approvalStatus": {
-    "value": "not-approved",
+    "value": "approved-discontinued",
+    "applications": [
+      "NDA018123",
+      "NDA019687"
+    ],
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "applications NDA018123, NDA019687",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GONADORELIN%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GONADORELIN%22&limit=100",
+    "note": "Factrel (gonadorelin hydrochloride, NDA018123, approved 1982-09-30) and Lutrepulse (gonadorelin acetate, NDA019687, approved 1989-10-10). Drugs@FDA lists every product as Discontinued."
   },
   "compoundingStatus": {
     "unavailable": true,

@@ -31,14 +31,15 @@
     "note": "Residue composition and termini verified against the PubChem molecular formula."
   },
   "approvalStatus": {
-    "value": "not-approved",
+    "value": "approved-discontinued",
+    "applications": [
+      "NDA019863",
+      "NDA020443"
+    ],
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "applications NDA019863, NDA020443",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SERMORELIN%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SERMORELIN%20ACETATE%22&limit=100",
+    "note": "Geref (sermorelin acetate): NDA019863 approved 1990-12-28 and NDA020443 approved 1997-09-26. Drugs@FDA lists every product as Discontinued."
   },
   "compoundingStatus": {
     "value": "not-nominated",

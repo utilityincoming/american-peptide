@@ -125,7 +125,11 @@ const phaseRank = (p: string) => {
 const topPhase = (phases: readonly string[]) => [...phases].sort((a, b) => phaseRank(a) - phaseRank(b))[0]
 const statusLabel = (s: string) => s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' ')
 
-const APPROVAL_LABEL = { 'fda-approved': 'FDA-approved', 'not-approved': 'Not FDA-approved' } as const
+const APPROVAL_LABEL = {
+  'fda-approved': 'FDA-approved',
+  'approved-discontinued': 'FDA-approved, since discontinued',
+  'not-approved': 'Not FDA-approved',
+} as const
 
 // ── The presenter ───────────────────────────────────────────────────────────
 

@@ -41,6 +41,7 @@ export interface Peptide {
   cas?: string
   pubchemCid?: number
   uniprotId?: string
+  /** An FDA-approved product is on the market (Drugs@FDA). Approved-then-discontinued compounds are false; their record says approved-discontinued. */
   fdaApproved?: boolean
   /** Storage guidance — lyophilized + reconstituted stability, temperature. */
   storage?: string
@@ -2909,14 +2910,14 @@ const SEED_PEPTIDES: Peptide[] = [
     researchAreas: ['Mitochondrial myopathy', 'Barth syndrome', 'Heart failure'],
     background: [
       'SS-31 (elamipretide, formerly Bendavia) is a synthetic tetrapeptide engineered to concentrate in the inner mitochondrial membrane, where it binds the phospholipid cardiolipin. Cardiolipin is essential to the organization of the electron-transport chain, and stabilizing it is the peptide’s proposed mechanism.',
-      'Unlike many catalogued peptides, SS-31 has advanced into clinical trials — for primary mitochondrial myopathy, Barth syndrome, and heart failure — though it has not received FDA approval. It is among the most clinically studied mitochondria-targeted compounds.',
+      'Unlike many catalogued peptides, SS-31 has advanced through clinical trials — for primary mitochondrial myopathy, Barth syndrome, and heart failure — and in September 2025 the FDA granted elamipretide (Forzinity) accelerated approval to improve muscle strength in Barth syndrome. Its other indications remain investigational. It is among the most clinically studied mitochondria-targeted compounds.',
     ],
     keyResearch: [
       'Cardiolipin binding — concentrates in the inner mitochondrial membrane to stabilize cristae.',
       'ETC efficiency — studied for preserved electron-transport-chain function.',
       'Mitochondrial myopathy & Barth syndrome — clinical-trial contexts.',
       'Heart failure — examined for cardiac energetics.',
-      'Investigational — in clinical trials, not FDA-approved.',
+      'FDA accelerated approval (2025, Forzinity) for Barth syndrome only; other uses investigational.',
     ],
     faqs: [
       {
@@ -2933,11 +2934,12 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'Is it approved?',
-        a: 'No — it remains investigational despite clinical trials. This page is a research and educational reference.',
+        a: 'Yes, for one use: in September 2025 the FDA granted elamipretide (Forzinity) accelerated approval to improve muscle strength in Barth syndrome in patients weighing at least 30 kg, with continued approval tied to a confirmatory trial. Its other uses, including primary mitochondrial myopathy and heart failure, remain investigational. This page is a research and educational reference.',
       },
     ],
     sequence: 'D-Arg-Dmt-Lys-Phe-NH2',
     cas: '736992-21-5',
+    fdaApproved: true,
   },
   {
     slug: 'epitalon',
@@ -5414,6 +5416,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
     ],
     sequence: 'HSDGTFTSELSRLREGARLQRLLQGLV (C-terminal amide; human)',
+    fdaApproved: true,
     molecularWeight: 3039.4,
     synthesisNotes:
       'A 27-residue C-terminal-amide peptide of the secretin/glucagon/VIP family, made by solid-phase synthesis with a terminal amidation step. The meaningful modern change is provenance rather than chemistry: the clinical agent (synthetic human secretin, ChiRhoStim) replaced earlier porcine material extracted from animal tissue. That shift — from variable animal extract to a defined, sequence-verified synthetic product with a certificate of analysis — is the core quality story for older hormone peptides and exactly the transparency this catalog tracks.',

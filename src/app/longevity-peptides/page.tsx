@@ -128,7 +128,7 @@ const FAQS = [
   },
   {
     q: 'Are any longevity peptides FDA-approved?',
-    a: 'None of the compounds on this page are FDA-approved for anti-aging indications. SS-31 (elamipretide) has the most advanced clinical profile, with trials in defined mitochondrial diseases — but it has not been approved. Longevity endpoints are among the hardest to validate in controlled trials (long timelines, complex endpoints), which is why approved evidence in this area remains limited.',
+    a: 'None of the compounds on this page are FDA-approved for anti-aging indications. SS-31 (elamipretide) has the most advanced clinical profile: it received FDA accelerated approval in 2025 (Forzinity) for one defined mitochondrial disease, Barth syndrome, but not for any aging indication. Longevity endpoints are among the hardest to validate in controlled trials (long timelines, complex endpoints), which is why approved evidence in this area remains limited.',
   },
 ]
 

@@ -29,11 +29,8 @@
     "value": "not-approved",
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "applications NDA018469, NDA020079",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GLUTATHIONE%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GLUTATHIONE%22&limit=100",
+    "note": "The only Drugs@FDA matches (NDA018469, NDA020079) list glutathione disulfide as one ingredient of BSS Plus intraocular irrigating solution. No application approves glutathione as a drug."
   },
   "compoundingStatus": {
     "unavailable": true,

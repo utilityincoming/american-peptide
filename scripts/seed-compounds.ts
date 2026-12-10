@@ -289,28 +289,42 @@ async function build(p: Peptide) {
     )
 
   // FDA approval: the catalog flag is kept; Drugs@FDA corroborates or conflicts.
+  // fdaApproved in the catalog means an approved product is on the market, so
+  // an application whose products are all Discontinued is approved-discontinued.
+  type FdaApp = { application_number: string; products?: { marketing_status?: string }[] }
   let apps: string[] = []
+  let marketed = false
   let fdaQuery = ''
   // Ingredient names in Drugs@FDA are plain ASCII; openFDA rejects other characters.
   for (const term of terms(p).filter((t) => /^[\x20-\x7E]+$/.test(t)).slice(0, 4)) {
     fdaQuery = `https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22${encodeURIComponent(term.toUpperCase())}%22&limit=100`
-    const r = (await getJson(fdaQuery)) as { results: { application_number: string }[] } | null
-    if (r?.results?.length) {
-      apps = [...new Set(r.results.map((x) => x.application_number))].filter((a) => /^A?NDA\d+$|^BLA\d+$/.test(a)).sort()
-      if (apps.length) break
+    const r = (await getJson(fdaQuery)) as { results: FdaApp[] } | null
+    const hits = (r?.results ?? []).filter((x) => /^A?NDA\d+$|^BLA\d+$/.test(x.application_number))
+    if (hits.length) {
+      apps = [...new Set(hits.map((x) => x.application_number))].sort()
+      marketed = hits.some((x) => (x.products ?? []).some((pr) => pr.marketing_status !== 'Discontinued'))
+      break
     }
   }
+  // Every mismatch is a conflict for review: a phrase match can hit another
+  // ingredient (e.g. GLUTATHIONE in GLUTATHIONE DISULFIDE) or miss a name
+  // Drugs@FDA spells differently (hMG as MENOTROPINS).
   const dated = { asOf: TODAY, reviewBy: addDays(TODAY, 365) }
+  const found = !apps.length ? 'not-approved' : marketed ? 'fda-approved' : 'approved-discontinued'
+  const catalog = p.fdaApproved ? 'fda-approved' : found === 'approved-discontinued' ? 'approved-discontinued' : 'not-approved'
   let approvalStatus: object
-  if (p.fdaApproved && apps.length) approvalStatus = { value: 'fda-approved', applications: apps, ...dated, source: fdaQuery }
-  else if (!p.fdaApproved && !apps.length)
-    approvalStatus = { value: 'not-approved', ...dated, source: fdaQuery, note: 'Drugs@FDA (openFDA) returned no application for this active ingredient.' }
-  else if (p.fdaApproved) {
-    approvalStatus = { value: 'fda-approved', ...dated, source: REPO, conflict: { value: 'no application found', source: fdaQuery } }
-    flag('approvalStatus', 'catalog says FDA-approved; Drugs@FDA query found no application')
-  } else {
-    approvalStatus = { value: 'not-approved', ...dated, source: REPO, conflict: { value: `applications ${apps.join(', ')}`, source: fdaQuery } }
-    flag('approvalStatus', `catalog says not approved; Drugs@FDA lists ${apps.join(', ')}`)
+  if (catalog === found)
+    approvalStatus = {
+      value: found,
+      ...(apps.length ? { applications: apps } : {}),
+      ...dated,
+      source: fdaQuery,
+      ...(found === 'not-approved' ? { note: 'Drugs@FDA (openFDA) returned no application for this active ingredient.' } : {}),
+      ...(found === 'approved-discontinued' ? { note: 'Drugs@FDA lists every product under these applications as Discontinued.' } : {}),
+    }
+  else {
+    approvalStatus = { value: catalog, ...dated, source: REPO, conflict: { value: apps.length ? `${found}: ${apps.join(', ')}` : 'no application found', source: fdaQuery } }
+    flag('approvalStatus', `catalog says ${catalog}; Drugs@FDA query gives ${found}${apps.length ? ` (${apps.join(', ')})` : ''}`)
   }
 
   const reg = regulatoryFor(p.slug)

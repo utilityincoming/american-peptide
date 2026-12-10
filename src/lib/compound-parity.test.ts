@@ -49,7 +49,9 @@ describe('peptides.ts ↔ data/compounds drift guard', () => {
       expect(val(r.pubchemCid), 'pubchemCid').toBe(p.pubchemCid)
       expect(val(r.uniprotId), 'uniprotId').toBe(p.uniprotId)
       expect(val(r.sequence), 'sequence').toBe(p.sequence?.trim().match(/^[A-Z]+(?=\s|\(|$)/)?.[0])
-      expect(val(r.approvalStatus), 'approvalStatus').toBe(p.fdaApproved ? 'fda-approved' : 'not-approved')
+      // fdaApproved means an approved product is on the market; approved-then-discontinued is false.
+      if (p.fdaApproved) expect(val(r.approvalStatus), 'approvalStatus').toBe('fda-approved')
+      else expect(['not-approved', 'approved-discontinued'], 'approvalStatus').toContain(val(r.approvalStatus))
       expect(val(r.compoundingStatus), 'compoundingStatus').toBe(regulatoryFor(slug)?.status)
     })
   }

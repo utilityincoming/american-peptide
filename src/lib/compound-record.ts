@@ -62,7 +62,10 @@ const Sequence = z.strictObject({
   ...provenance,
 })
 
-export const APPROVAL_VALUES = ['fda-approved', 'not-approved'] as const
+// 'approved-discontinued': an application was approved, but Drugs@FDA lists
+// every product under it as Discontinued. The catalog's fdaApproved flag is
+// false for these (nothing approved is on the market).
+export const APPROVAL_VALUES = ['fda-approved', 'approved-discontinued', 'not-approved'] as const
 const Approval = z.strictObject({
   value: z.enum(APPROVAL_VALUES),
   applications: z.array(z.string().regex(/^A?NDA\d+$|^BLA\d+$/)).min(1).optional(),
