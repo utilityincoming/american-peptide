@@ -1,0 +1,171 @@
+{
+  "slug": "adipotide",
+  "name": "Adipotide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C111H206N36O28S2",
+    "source": "pubchem:163360068"
+  },
+  "molecularWeight": {
+    "value": 2557.2,
+    "unit": "g/mol",
+    "source": "pubchem:163360068"
+  },
+  "cas": {
+    "value": "859216-15-2",
+    "source": "pubchem:163360068#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 163360068,
+    "source": "pubchem:163360068"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CKGGRAKDC-GG-D(KLAKLAK)2%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Adipotide+OR+FTPP+OR+%22Prohibitin-targeting+peptide-1%22+OR+CKGGRAKDC-GG-D%28KLAKLAK%292&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Adipotide%22%5Btiab%5D+OR+%22FTPP%22%5Btiab%5D+OR+%22Prohibitin-targeting+peptide-1%22%5Btiab%5D+OR+%22CKGGRAKDC-GG-D%28KLAKLAK%292%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 17,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "35414642",
+        "title": "PET imaging of mitochondrial function in acute doxorubicin-induced cardiotoxicity: a proof-of-principle study.",
+        "year": "2022",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39017962",
+        "title": "Fluorinated High-Valent Sn(IV) Porphyrins Show Remarkable Photodynamic Activity in Cancer Cells.",
+        "year": "2024",
+        "journal": "ChemMedChem",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37028066",
+        "title": "Saturation-Tolerant Prescribed Control for Nonlinear Systems With Unknown Control Directions and External Disturbances.",
+        "year": "2024",
+        "journal": "IEEE transactions on cybernetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34694133",
+        "title": "Reversible On-Off Switching of Excitation-Wavelength-Dependent Emission of a Phosphorescent Soft Salt Based on Platinum(II) Complexes.",
+        "year": "2021",
+        "journal": "Journal of the American Chemical Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34016139",
+        "title": "A novel \"three-dimensional-printed individual guide template-assisted percutaneous vertebroplasty\" for osteoporotic vertebral compression fracture: a prospective, controlled study.",
+        "year": "2021",
+        "journal": "Journal of orthopaedic surgery and research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21143055",
+        "title": "Fitness-to-practise policies in Australian medical schools--are they fit for purpose?",
+        "year": "2010",
+        "journal": "The Medical journal of Australia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23871959",
+        "title": "A comparative study between nanoparticle-targeted therapeutics and bioconjugates as obesity medication.",
+        "year": "2013",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20563755",
+        "title": "Evaluation of (4-[18F]Fluorophenyl)triphenylphosphonium ion. A potential myocardial blood flow agent for PET.",
+        "year": "2011",
+        "journal": "Molecular imaging and biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22539771",
+        "title": "Comment on \"a peptidomimetic targeting white fat causes weight loss and improved insulin resistance in obese monkeys\".",
+        "year": "2012",
+        "journal": "Science translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15872363",
+        "title": "A new strategy to screen molecular imaging probe uptake in cell culture without radiolabeling using matrix-assisted laser desorption/ionization time-of-flight mass spectrometry.",
+        "year": "2005",
+        "journal": "Journal of nuclear medicine : official publication, Society of Nuclear Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22323669",
+        "title": "The effects on length of stay of introducing a fast track patient pathway for myocardial infarction: a before and after evaluation.",
+        "year": "2012",
+        "journal": "Health services management research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22072637",
+        "title": "A peptidomimetic targeting white fat causes weight loss and improved insulin resistance in obese monkeys.",
+        "year": "2011",
+        "journal": "Science translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40715686",
+        "title": "In vivo 3D myocardial membrane potential mapping in humans using PET/MRI.",
+        "year": "2025",
+        "journal": "EJNMMI research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40673971",
+        "title": "Mn(III) porphyrins as photosensitizers: structural, photophysical and anticancer studies.",
+        "year": "2025",
+        "journal": "Dalton transactions (Cambridge, England : 2003)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42000216",
+        "title": "Waypoints tracking for USVs employing fixed-time prescribed performance fuzzy inverse optimal control with marine experiment.",
+        "year": "2026",
+        "journal": "ISA transactions",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29376633",
+        "title": "Organelle-Directed Staudinger Reaction Enabling Fluorescence-on Resolution of Mitochondrial Electropotentials via a Self-Immolative Charge Reversal Probe.",
+        "year": "2018",
+        "journal": "Analytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17696479",
+        "title": "96-well plate-to-plate gravity fluorous solid-phase extraction (F-SPE) for solution-phase library purification.",
+        "year": "2007",
+        "journal": "Journal of combinatorial chemistry",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

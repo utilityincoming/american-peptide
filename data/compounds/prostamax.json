@@ -1,0 +1,90 @@
+{
+  "slug": "prostamax",
+  "name": "Prostamax",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C20H33N5O9",
+    "source": "computed:residue-sum(sequence)",
+    "note": "Equals the residue sum of the catalog sequence."
+  },
+  "molecularWeight": {
+    "value": 487.5,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C20H33N5O9 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KEDP",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KEDP%20TETRAPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Prostamax+OR+Lys-Glu-Asp-Pro+OR+%22KEDP+tetrapeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Prostamax%22%5Btiab%5D+OR+%22Lys-Glu-Asp-Pro%22%5Btiab%5D+OR+%22KEDP+tetrapeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 5,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "15085253",
+        "title": "Effects of short peptides on lymphocyte chromatin in senile subjects.",
+        "year": "2004",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17152728",
+        "title": "[The tissue-specific effect of synthetic peptides-biologic regulators in organotypic tissues culture in young and old rats].",
+        "year": "2006",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23221144",
+        "title": "[Deheterochromatinization of the chromatin in old age induced by oligopeptide bioregulator (Lys-Glu-Asp-Pro)].",
+        "year": "2012",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19359734",
+        "title": "Microcalorimetric study of human blood lymphocytes culture at presence of copper, cadmium and prostamax.",
+        "year": "2009",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15612551",
+        "title": "[The influence of the peptide bioregulator prostamax on heterochromatin of human lymphocytes in situ].",
+        "year": "2004",
+        "journal": "Biofizika",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

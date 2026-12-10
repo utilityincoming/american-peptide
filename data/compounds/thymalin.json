@@ -1,0 +1,332 @@
+{
+  "slug": "thymalin",
+  "name": "Thymalin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "value": "86402-19-7",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22THYMUS%20POLYPEPTIDE%20FRACTION%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Thymalin+OR+%22Thymulin+%28distinct%29%22+OR+%22Thymus+polypeptide+fraction%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Thymalin%22%5Btiab%5D+OR+%22Thymulin+%28distinct%29%22%5Btiab%5D+OR+%22Thymus+polypeptide+fraction%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 234,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "12374906",
+        "title": "Peptides and Ageing.",
+        "year": "2002",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33237528",
+        "title": "Thymalin: Activation of Differentiation of Human Hematopoietic Stem Cells.",
+        "year": "2020",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12577695",
+        "title": "[Geroprotective effect of thymalin and epithalamin].",
+        "year": "2002",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35408963",
+        "title": "Peptides Regulating Proliferative Activity and Inflammatory Pathways in the Monocyte/Macrophage THP-1 Cell Line.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33575961",
+        "title": "Results and Prospects of Using Activator of Hematopoietic Stem Cell Differentiation in Complex Therapy for Patients with COVID-19.",
+        "year": "2021",
+        "journal": "Stem cell reviews and reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38431810",
+        "title": "Reparative osteogenesis in mandible in cases of filling a bone defect with hydroxyapatite-containing osteotropic material and injecting the surrounding soft tissues with thymalin: experimental and morphological study.",
+        "year": "2024",
+        "journal": "Wiadomosci lekarskie (Warsaw, Poland : 1960)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26033592",
+        "title": "Chrono- and Immunocorrection of Inflammatory Disorders of Internal Reproductive Organs in Women of Reproductive Age.",
+        "year": "2015",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15605441",
+        "title": "Immuno-, phagocytosis-modulating, and antitoxic properties of amino acids and peptide preparations.",
+        "year": "1998",
+        "journal": "Drug development and industrial pharmacy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12447484",
+        "title": "Age-related changes of thymalin content in human epidermis.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28230819",
+        "title": "Chornobyl catastrophe: cytogenetic effects of low dose ionizing radiation and their modification.",
+        "year": "2016",
+        "journal": "Experimental oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12937685",
+        "title": "Thymalin in developing respiratory organs of human fetus.",
+        "year": "2003",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9637345",
+        "title": "Natural and synthetic thymic peptides as therapeutics for immune dysfunction.",
+        "year": "1997",
+        "journal": "International journal of immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32362097",
+        "title": "[Age features of bioregulatory therapy of dental diseases.].",
+        "year": "2020",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26390619",
+        "title": "[POLYPEPTIDES INFLUENCE ON TISSUE CELL CULTURES REGENERATION OF VARIOUS AGE RATS].",
+        "year": "2015",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38642352",
+        "title": "Expression features of T-lymphocytes, B-lymphocytes and macrophages in the post-traumatic regenerate of the mandible rats under conditions of filling a bone defect with hydroxyapatite-containing osteotropic material and thymalin injecting the surrounding soft tissues.",
+        "year": "2024",
+        "journal": "Polski merkuriusz lekarski : organ Polskiego Towarzystwa Lekarskiego",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36169363",
+        "title": "[Morphological compound and indicators of the blood clotting system in severe COVID-19 patients of middle aged and elderly during treatment of Tocilizumab and Thymalin.].",
+        "year": "2022",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14523363",
+        "title": "Peptides of pineal gland and thymus prolong human life.",
+        "year": "2003",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12096446",
+        "title": "[Tissue-specific action of peptides in tissue culture of rats of various ages].",
+        "year": "2002",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37686182",
+        "title": "The Influence of KE and EW Dipeptides in the Composition of the Thymalin Drug on Gene Expression and Protein Synthesis Involved in the Pathogenesis of COVID-19.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6895337",
+        "title": "[Development of an experimental tuberculous process in the presence of immune deficiency and immunostimulation].",
+        "year": "1981",
+        "journal": "Biulleten' eksperimental'noi biologii i meditsiny",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12687147",
+        "title": "Modern Immunotherapy in Clinical Medicine: Present and Future.",
+        "year": "1999",
+        "journal": "Russian journal of immunology : RJI : official journal of Russian Society of Immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21510076",
+        "title": "[Influence of peptides from pineal gland on thymus function at aging].",
+        "year": "2010",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2990599",
+        "title": "[Effect of thymalin on the function of the blood kallikrein-kinin system in thymectomized rats].",
+        "year": "1985",
+        "journal": "Biulleten' eksperimental'noi biologii i meditsiny",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21957575",
+        "title": "[Thymus and adaptive changes of bone marrow cell composition in animals of different age].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1481512",
+        "title": "[The effect of thymalin on lipid metabolism and the clinical course of ischemic heart disease].",
+        "year": "1992",
+        "journal": "Likars'ka sprava",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3433946",
+        "title": "[Effect of thymalin on the motor activity of the progeny of neurosensitized rats].",
+        "year": "1987",
+        "journal": "Zhurnal vysshei nervnoi deiatelnosti imeni I P Pavlova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29797130",
+        "title": "Effect of Thymalin on the Tumor and Thymus under Conditions of Activation Therapy In Vivo.",
+        "year": "2018",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10424021",
+        "title": "[Thymalin in the combined treatment of parkinsonism patients].",
+        "year": "1999",
+        "journal": "Likars'ka sprava",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2382426",
+        "title": "[The effect of thymalin on biochemical and immunological indices of lymphocyte differentiation and functional activity].",
+        "year": "1990",
+        "journal": "Voprosy meditsinskoi khimii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17969591",
+        "title": "[Thymic factors influence on melatonin-producing pineal function in mice of different age: the possible mechanisms].",
+        "year": "2007",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6282361",
+        "title": "[Effect of thymalin on the cyclic nucleotide system in the mouse spleen].",
+        "year": "1982",
+        "journal": "Biulleten' eksperimental'noi biologii i meditsiny",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3754668",
+        "title": "[Use of thymalin and heparin in acute peritonitis].",
+        "year": "1986",
+        "journal": "Vestnik khirurgii imeni I. I. Grekova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2967015",
+        "title": "[Effect of thymalin on the development of experimental hyperlipidemia and atherosclerosis].",
+        "year": "1988",
+        "journal": "Voprosy meditsinskoi khimii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6547012",
+        "title": "[Use of thymalin in trauma patients].",
+        "year": "1984",
+        "journal": "Vestnik khirurgii imeni I. I. Grekova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8771678",
+        "title": "[New approaches to therapy in glomerulonephritis patients].",
+        "year": "1996",
+        "journal": "Terapevticheskii arkhiv",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3857729",
+        "title": "[Use of thymalin in treating periodontitis patients].",
+        "year": "1985",
+        "journal": "Stomatologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15560588",
+        "title": "[The application efficacy of immunomodulators in complex of treatment of an acute necrotic pancreatitis].",
+        "year": "2004",
+        "journal": "Klinichna khirurhiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3312790",
+        "title": "[Thymalin in the treatment of patients with erysipelas].",
+        "year": "1987",
+        "journal": "Klinicheskaia meditsina",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2923977",
+        "title": "[Characteristics of memory in MRL/1 mice and the effect of thymic peptides].",
+        "year": "1989",
+        "journal": "Biulleten' eksperimental'noi biologii i meditsiny",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21809618",
+        "title": "[Characteristics of the pineal gland and thymus relationship in aging].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

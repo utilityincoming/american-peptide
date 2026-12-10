@@ -1,0 +1,333 @@
+{
+  "slug": "vesugen",
+  "name": "Vesugen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 390.4,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KED",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KED%20TRIPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Vesugen+OR+Lys-Glu-Asp+OR+%22KED+tripeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Vesugen%22%5Btiab%5D+OR+%22Lys-Glu-Asp%22%5Btiab%5D+OR+%22KED+tripeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 58,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "25051766",
+        "title": "[Epigenetic aspects of peptidergic regulation of vascular endothelial cell proliferation during aging].",
+        "year": "2014",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39518916",
+        "title": "Short Peptides Protect Fibroblast-Derived Induced Neurons from Age-Related Changes.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26390612",
+        "title": "[EFFECT OF SYNTHETIC PEPTIDES ON AGING OF PATIENTS WITH CHRONIC POLYMORBIDITY AND ORGANIC BRAIN SYNDROME OF THE CENTRAL NERVOUS SYSTEM IN REMISSION].",
+        "year": "2015",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803057",
+        "title": "Peptidegic stimulation of differentiation of pineal immune cells.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37042594",
+        "title": "EPIGENETIC MODIFICATION UNDER THE INFLUENCE OF PEPTIDE BIOREGULATORS ON THE \"OLD\" CHROMATIN.",
+        "year": "2023",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34173097",
+        "title": "Peptide KED: Molecular-Genetic Aspects of Neurogenesis Regulation in Alzheimer's Disease.",
+        "year": "2021",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25541832",
+        "title": "[Genomic instability in atherosclerosis].",
+        "year": "2014",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27711373",
+        "title": "Mechanisms of peptide hydrolysis by aspartyl and metalloproteases.",
+        "year": "2016",
+        "journal": "Physical chemistry chemical physics : PCCP",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22808515",
+        "title": "Peptides tissue-specifically stimulate cell differentiation during their aging.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22312461",
+        "title": "Peptides regulate cortical thymocytes differentiation, proliferation, and apoptosis.",
+        "year": "2011",
+        "journal": "Journal of amino acids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803085",
+        "title": "Effect of bioregulatory tripeptides on the culture of skin cells from young and old rats.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30791821",
+        "title": "Effect of short peptides on neuronal differentiation of stem cells.",
+        "year": "2019",
+        "journal": "International journal of immunopathology and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32399807",
+        "title": "Gene expression in human mesenchymal stem cell aging cultures: modulation by short peptides.",
+        "year": "2020",
+        "journal": "Molecular biology reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40803046",
+        "title": "One single hydrogen bond guarantees conformational stability and activity in coproheme decarboxylase from Corynebacterium diphtheriae.",
+        "year": "2025",
+        "journal": "Journal of inorganic biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41432463",
+        "title": "Precision Labeling of Native Antibodies with Lock Coupling.",
+        "year": "2026",
+        "journal": "Journal of the American Chemical Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38944767",
+        "title": "[Prospects for use of short peptides in pharmacotherapeutic correction of Alzheimer's disease.].",
+        "year": "2024",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18546825",
+        "title": "[Investigation of antihypoxic properties of short peptides].",
+        "year": "2008",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24909721",
+        "title": "Short peptides stimulate serotonin expression in cells of brain cortex.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2968815",
+        "title": "Acid-stable trypsin-plasmin inhibitors formed enzymatically from plasma precursor protein.",
+        "year": "1988",
+        "journal": "Biochimica et biophysica acta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40807317",
+        "title": "The Inhibitory Effect and Adsorption Properties of Testagen Peptide on Copper Surfaces in Saline Environments: An Experimental and Computational Study.",
+        "year": "2025",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6379109",
+        "title": "Molecular organization of the protein A gene and its expression in recombinant host organisms.",
+        "year": "1984",
+        "journal": "Journal of biological response modifiers",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24770759",
+        "title": "Study of interactions between DNA and tetrapeptides using methods of molecular mechanics.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28509452",
+        "title": "[Adhesion molecule JAM-A, its function and mechanism of epigenetic regulation].",
+        "year": "2015",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803060",
+        "title": "Effect of short peptides on expression of signaling molecules in organotypic pineal cell culture.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18642713",
+        "title": "Effect of pancragen on blood glucose level, capillary permeability and adhesion in rats with experimental diabetes mellitus.",
+        "year": "2007",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23658898",
+        "title": "Effect of peptides Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly on the morphology of the thymus in hypophysectomized young and old birds.",
+        "year": "2013",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36307781",
+        "title": "Efficient secretory production of proline/alanine/serine (PAS) biopolymers in Corynebacterium glutamicum yielding a monodisperse biological alternative to polyethylene glycol (PEG).",
+        "year": "2022",
+        "journal": "Microbial cell factories",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22977872",
+        "title": "Effect of tripeptide Lys-Glu-Asp on physiological activity of neuroimmunoendocrine system cells.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27183783",
+        "title": "[The Role of Cytokines MIC-1/GDF15 in Development of the Old Age Disease].",
+        "year": "2015",
+        "journal": "Uspekhi fiziologicheskikh nauk",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8227358",
+        "title": "Novel nuclear autoantigen with splicing factor motifs identified with antibody from hepatocellular carcinoma.",
+        "year": "1993",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18803867",
+        "title": "Sequence based residue depth prediction using evolutionary information and predicted secondary structure.",
+        "year": "2008",
+        "journal": "BMC bioinformatics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23734516",
+        "title": "[Tetrapeptide stimulates functional activity of the pancreatic cells in aging].",
+        "year": "2012",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28539025",
+        "title": "[Molecular aspects of vasoprotective peptide KED activity during atherosclerosis and restenosis].",
+        "year": "2016",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22117547",
+        "title": "Penetration of short fluorescence-labeled peptides into the nucleus in HeLa cells and in vitro specific interaction of the peptides with deoxyribooligonucleotides and DNA.",
+        "year": "2011",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23581987",
+        "title": "Interaction of short peptides with FITC-labeled wheat histones and their complexes with deoxyribooligonucleotides.",
+        "year": "2013",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6929554",
+        "title": "Purification and primary structure of two neuroactive peptides that cause bag cell afterdischarge and egg-laying in Aplysia.",
+        "year": "1980",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33526740",
+        "title": "EPIGENETIC MODIFICATION UNDER THE INFLUENCE OF PEPTIDE BIOREGULATORS ON \"AGED\" HETEROCHROMATIN.",
+        "year": "2020",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16496040",
+        "title": "Synthetic peptides mimicking antigenic epitope of Helicobacter pylori urease.",
+        "year": "2006",
+        "journal": "Acta biochimica Polonica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21809626",
+        "title": "[Effects of Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly peptides on hormonal activity and thyroid morphology in hypophysectomized mature and old birds].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32362099",
+        "title": "[The influence of polypeptide liver complex and tetrapeptide KEDA on organism physiological function in norm and age-related pathology.].",
+        "year": "2020",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "cjc-1295-ipamorelin",
+  "name": "CJC-1295 (no DAC) + Ipamorelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "A blend of cjc-1295-no-dac, ipamorelin; identifiers are recorded per component."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "A blend of cjc-1295-no-dac, ipamorelin; identifiers are recorded per component."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "A blend of cjc-1295-no-dac, ipamorelin; identifiers are recorded per component."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "A blend of cjc-1295-no-dac, ipamorelin; identifiers are recorded per component."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "A blend of cjc-1295-no-dac, ipamorelin; identifiers are recorded per component."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MOD%20GRF%201-29%20%2B%20IPAMORELIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "A blend of cjc-1295-no-dac, ipamorelin; identifiers are recorded per component."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22CJC-1295+%2B+Ipamorelin%22+OR+%22no+DAC%22+OR+CJC-1295%2FIpamorelin+OR+%22Mod+GRF+1-29+%2B+Ipamorelin%22+OR+%22CJC+Ipa%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22CJC-1295+%2B+Ipamorelin%22%5Btiab%5D+OR+%22no+DAC%22%5Btiab%5D+OR+%22CJC-1295%2FIpamorelin%22%5Btiab%5D+OR+%22Mod+GRF+1-29+%2B+Ipamorelin%22%5Btiab%5D+OR+%22CJC+Ipa%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 0,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": []
+  }
+}

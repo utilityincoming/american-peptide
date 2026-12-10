@@ -1,0 +1,468 @@
+{
+  "slug": "cagrisema",
+  "name": "CagriSema",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CAGRILINTIDE%20%2B%20SEMAGLUTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=CagriSema+OR+Cagrilintide%2Fsemaglutide+OR+%22cagrilintide+%2B+semaglutide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 11,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07919405",
+        "title": "A Research Study to Investigate How Well the Medicine CagriSema Lowers High Blood Pressure in People Living With High Blood Pressure and Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Hypertension",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07817251",
+        "title": "Research Study on How People With Type 2 Diabetes Tolerate Switching From Semaglutide to Cagrisema",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07564414",
+        "title": "A Research Study to Look at How Two Different Doses of CagriSema and One Dose of Semaglutide Help People Living With Obesity With or Without Type 2 Diabetes Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07357766",
+        "title": "A Research Study to Compare Different Versions of Injectable CagriSema and Placebo in People With Excess Body Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07282613",
+        "title": "A Research Study to See How Much CagriSema Lowers Blood Sugar and Body Weight Compared to Placebo in Children and Adolescents With Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07011667",
+        "title": "A Research Study to Look at How Well CagriSema Helps People Living With Obesity Lose Weight and Maintain Weight Loss in the Long-term",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07357740",
+        "title": "A Research Study to Compare Two Different Versions of Injectable CagriSema in People With Type 2 Diabetes",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06797869",
+        "title": "A Research Study to Investigate the Effects of CagriSema Compared to Placebo in People With Type 2 Diabetes and Painful Diabetic Peripheral Neuropathy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2",
+          "Diabetic Peripheral Neuropathy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06409130",
+        "title": "Effects of NNC0194-0499, Cagrilintide, and Semaglutide Alone or in Combinations on Liver Damage and Alcohol Use in People With Alcohol-related Liver Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Alcohol-related Liver Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07184086",
+        "title": "A Study to See How Metabolism is Influenced by Weight Loss Due to Intervention With Cagrilintide and Semaglutide Compared to Diet",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06716307",
+        "title": "A Research Study to Compare Blood Levels of Cagrilintide and Semaglutide After Single Doses of Different Versions of Injectable CagriSema in Adults With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22CagriSema%22%5Btiab%5D+OR+%22Cagrilintide%2Fsemaglutide%22%5Btiab%5D+OR+%22cagrilintide+%2B+semaglutide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 84,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40544433",
+        "title": "Coadministered Cagrilintide and Semaglutide in Adults with Overweight or Obesity.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40544432",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity and Type 2 Diabetes.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38286487",
+        "title": "Comparative effectiveness of GLP-1 receptor agonists on glycaemic control, body weight, and lipid profile for type 2 diabetes: systematic review and network meta-analysis.",
+        "year": "2024",
+        "journal": "BMJ (Clinical research ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42419792",
+        "title": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis.",
+        "year": "2026",
+        "journal": "BMJ (Clinical research ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40865172",
+        "title": "Weight management treatment in obesity.",
+        "year": "2025",
+        "journal": "Medicina clinica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39676787",
+        "title": "Efficacy and Safety of Cagrilintide Alone and in Combination with Semaglutide (Cagrisema) as Anti-Obesity Medications: A Systematic Review and Meta-Analysis.",
+        "year": "2024",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39952695",
+        "title": "Emerging pharmacotherapies for obesity: A systematic review.",
+        "year": "2025",
+        "journal": "Pharmacological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42208956",
+        "title": "Beyond weight loss: multisystem benefits of obesity medications.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38302593",
+        "title": "What is the pipeline for future medications for obesity?",
+        "year": "2025",
+        "journal": "International journal of obesity (2005)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37364590",
+        "title": "Efficacy and safety of co-administered once-weekly cagrilintide 2·4 mg with once-weekly semaglutide 2·4 mg in type 2 diabetes: a multicentre, randomised, double-blind, active-controlled, phase 2 trial.",
+        "year": "2023",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42251860",
+        "title": "Efficacy and safety of once-weekly cagrilintide-semaglutide (CagriSema) in adults with type 2 diabetes inadequately controlled on diet and exercise (REIMAGINE 1): a randomised, double-blind, placebo-controlled, phase 3a study.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42251859",
+        "title": "Cagrilintide-semaglutide (CagriSema) versus semaglutide or cagrilintide in people with type 2 diabetes (REIMAGINE 2): a double-blind, randomised, controlled, phase 3 study.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259767",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34783910",
+        "title": "Drugs for Treating Obesity.",
+        "year": "2022",
+        "journal": "Handbook of experimental pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259765",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39279639",
+        "title": "Cagrilintide is not associated with clinically relevant QTc prolongation: A thorough QT study in healthy participants.",
+        "year": "2024",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259764",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259768",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity. Reply.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40332747",
+        "title": "Amylin: From Mode of Action to Future Clinical Potential in Diabetes and Obesity.",
+        "year": "2025",
+        "journal": "Diabetes therapy : research, treatment and education of diabetes and related disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40604322",
+        "title": "Incretin-based therapies for the treatment of obesity-related diseases.",
+        "year": "2024",
+        "journal": "npj metabolic health and disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259766",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38150106",
+        "title": "Polyagonists in Type 2 Diabetes Management.",
+        "year": "2024",
+        "journal": "Current diabetes reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40081498",
+        "title": "Multifunctional incretin peptides in therapies for type 2 diabetes, obesity and associated co-morbidities.",
+        "year": "2025",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40629149",
+        "title": "CagriSema drives weight loss in rats by reducing energy intake and preserving energy expenditure.",
+        "year": "2025",
+        "journal": "Nature metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37364591",
+        "title": "CagriSema and the link between obesity and type 2 diabetes.",
+        "year": "2023",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41747885",
+        "title": "Long-acting amylin-related peptides as therapies for obesity and type 2 diabetes.",
+        "year": "2026",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41328546",
+        "title": "CagriSema Reduces Blood Pressure in Adults With Overweight or Obesity: REDEFINE 1.",
+        "year": "2026",
+        "journal": "Hypertension (Dallas, Tex. : 1979)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42180166",
+        "title": "Cagrilintide and CagriSema for weight reduction and metabolic risk modification in overweight or obesity: a systematic review and meta-analysis.",
+        "year": "2026",
+        "journal": "Journal of diabetes and metabolic disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259769",
+        "title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity. Reply.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34176426",
+        "title": "Emerging glucagon-like peptide 1 receptor agonists for the treatment of obesity.",
+        "year": "2021",
+        "journal": "Expert opinion on emerging drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42251858",
+        "title": "Cagrilintide-semaglutide: a new option for patients with type 2 diabetes.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41052437",
+        "title": "In adults with overweight or obesity, weekly subcutaneous cagrilintide-semaglutide increased weight loss at 68 wk.",
+        "year": "2025",
+        "journal": "Annals of internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40935040",
+        "title": "Development of a potent Xenopus GLP-1-derived GLP-1/GIP/Y(2) receptor tri-agonist for obesity and type 2 diabetes.",
+        "year": "2025",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41333115",
+        "title": "Harnessing GLP-1 Receptor Agonists for Obesity Treatment: Prospects and Obstacles on the Horizon.",
+        "year": "2025",
+        "journal": "Journal of obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38184193",
+        "title": "Recent advances in peptide-based therapies for obesity and type 2 diabetes.",
+        "year": "2024",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43033821",
+        "title": "Efficacy and safety of co-administered cagrilintide-semaglutide (CagriSema) 1·7 mg each and 1·0 mg each in adults with overweight or obesity (REDEFINE 9): a multicentre, randomised, double-blind within-dose-level, placebo-controlled, parallel-group, phase 3b trial.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41207308",
+        "title": "Amylin and the renin-angiotensin system: risk or opportunity in amylin-based therapy?",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37653675",
+        "title": "Promising translatable pharmacological interventions for body weight management in individuals with severe mental illness - a narrative review.",
+        "year": "2023",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42673585",
+        "title": "Efficacy and Safety of Glucagon-like Peptide-1 Receptor Agonists and Co-agonists for Weight Loss Among Adults Without Diabetes : An Updated Systematic Review.",
+        "year": "2026",
+        "journal": "Annals of internal medicine",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

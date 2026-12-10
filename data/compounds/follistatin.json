@@ -1,0 +1,412 @@
+{
+  "slug": "follistatin",
+  "name": "Follistatin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 34000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P19883",
+    "source": "uniprot:P19883"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22FOLLISTATIN-344%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Follistatin+OR+FS-288+OR+FS-315+OR+follistatin-344+OR+follistatin-334+OR+%22Follistatin+334%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 6,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07443826",
+        "title": "CALM-AF-AI: Counteracting Age-related Loss of Muscle With AAV-Follistatin Combined With Angiogenesis-Inducing VEGF Plasmid Gene Therapy",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Age-related Muscle Decline"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06411366",
+        "title": "Phase I: Safety and Efficacy of an Injectable Follistatin Plasmid Gene Therapy in Humans",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Frailty",
+          "Aging"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07285629",
+        "title": "Safety and Efficacy of Klotho and Follistatin Gene Therapy",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07804719",
+        "title": "Possible Sarcopenia, Sarcopenia, and Functional Status in Patients With Primary Sjögren's Syndrome",
+        "phases": [
+          "NA"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Primary Sjögren Syndrome",
+          "Sarcopenia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06730958",
+        "title": "Evaluation of Serum Follistatin-Like Protein 1 Levels in Behcet's Disease and Its Association With Disease Activity",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Behcet Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06229899",
+        "title": "Follistatin Levels in Metabolically Healthy and Unhealthy Obese Individuals",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Follistatin%22%5Btiab%5D+OR+%22FS-288%22%5Btiab%5D+OR+%22FS-315%22%5Btiab%5D+OR+%22follistatin-344%22%5Btiab%5D+OR+%22follistatin-334%22%5Btiab%5D+OR+%22Follistatin+334%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 3009,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "9785474",
+        "title": "Follistatin.",
+        "year": "1998",
+        "journal": "The international journal of biochemistry & cell biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18407081",
+        "title": "Follistatin/activin-binding protein.",
+        "year": "1992",
+        "journal": "Trends in endocrinology and metabolism: TEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42523409",
+        "title": "Teneurins Are SPARCL1 Receptors.",
+        "year": "2026",
+        "journal": "bioRxiv : the preprint server for biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10077456",
+        "title": "Activin/follistatin and atherosclerosis--a review.",
+        "year": "1998",
+        "journal": "Journal of atherosclerosis and thrombosis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19074460",
+        "title": "Delivery of recombinant follistatin lessens disease severity in a mouse model of spinal muscular atrophy.",
+        "year": "2009",
+        "journal": "Human molecular genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37644728",
+        "title": "New aspects of activin biology in epididymal function and immunopathology.",
+        "year": "2024",
+        "journal": "Andrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31874826",
+        "title": "Discovery of a follistatin-derived myostatin inhibitory peptide.",
+        "year": "2020",
+        "journal": "Bioorganic & medicinal chemistry letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39420092",
+        "title": "Follistatin-mediated vascular protection via inhibition of activin A in essential and secondary hypertension.",
+        "year": "2024",
+        "journal": "Hypertension research : official journal of the Japanese Society of Hypertension",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36689846",
+        "title": "Myostatin and follistatin as monitoring and prognostic biomarkers in dysferlinopathy.",
+        "year": "2023",
+        "journal": "Neuromuscular disorders : NMD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28620643",
+        "title": "Activin Biology After Lung Transplantation.",
+        "year": "2017",
+        "journal": "Transplantation direct",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23863459",
+        "title": "Micro-dystrophin and follistatin co-delivery restores muscle function in aged DMD model.",
+        "year": "2013",
+        "journal": "Human molecular genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36781971",
+        "title": "The lymphatic endothelium-derived follistatin: activin A axis regulates neutrophil motility in response to Pseudomonas aeruginosa.",
+        "year": "2023",
+        "journal": "Integrative biology : quantitative biosciences from nano to macro",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36842630",
+        "title": "Postprandial secretion of follistatin after gastric bypass surgery and sleeve gastrectomy.",
+        "year": "2023",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36843579",
+        "title": "Circulating follistatin concentrations in adolescent PCOS: Divergent effects of randomized treatments.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27264073",
+        "title": "Circulating follistatin in relation to energy metabolism.",
+        "year": "2016",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9799587",
+        "title": "Follistatin: a multifunctional regulatory protein.",
+        "year": "1998",
+        "journal": "Frontiers in neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1883364",
+        "title": "Site-specific mutagenesis of human follistatin.",
+        "year": "1991",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38793069",
+        "title": "Follistatin as a Potential Biomarker for Identifying Metabolically Healthy and Unhealthy Obesity: A Cross-Sectional Study.",
+        "year": "2024",
+        "journal": "Journal of personalized medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27399349",
+        "title": "Impaired Follistatin Secretion in Cirrhosis.",
+        "year": "2016",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34440203",
+        "title": "Follistatin-Like Proteins: Structure, Functions and Biomedical Importance.",
+        "year": "2021",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25574420",
+        "title": "Follistatin alleviates synovitis and articular cartilage degeneration induced by carrageenan.",
+        "year": "2014",
+        "journal": "International journal of inflammation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36718082",
+        "title": "Follistatin Forms a Stable Complex With Inhibin A That Does Not Interfere With Activin A Antagonism.",
+        "year": "2023",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33625513",
+        "title": "The Activin/Follistatin Axis Is Severely Deregulated in COVID-19 and Independently Associated With In-Hospital Mortality.",
+        "year": "2021",
+        "journal": "The Journal of infectious diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39300291",
+        "title": "Follistatin lowers blood pressure and improves vascular structure and function in essential and secondary hypertension.",
+        "year": "2024",
+        "journal": "Hypertension research : official journal of the Japanese Society of Hypertension",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24514266",
+        "title": "Follistatin interacts with Noggin in the development of the axial skeleton.",
+        "year": "2014",
+        "journal": "Mechanisms of development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30167514",
+        "title": "Follistatin-Like 1: Growing Evidence for Its Beneficial Role in Heart Failure.",
+        "year": "2016",
+        "journal": "JACC. Basic to translational science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33460286",
+        "title": "Detection of black market follistatin 344.",
+        "year": "2020",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31365569",
+        "title": "Intraperitoneal administration of follistatin promotes adipocyte browning in high-fat diet-induced obese mice.",
+        "year": "2019",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42657471",
+        "title": "Follistatin Alleviates Vascular Dysfunction by Reducing Oxidative Stress and Promoting Browning in Perivascular Adipose Tissue.",
+        "year": "2026",
+        "journal": "Hypertension (Dallas, Tex. : 1979)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35747585",
+        "title": "Follistatin Protein Enhances Satellite Cell Counts in Reinnervated Muscle.",
+        "year": "2022",
+        "journal": "Journal of brachial plexus and peripheral nerve injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27621190",
+        "title": "Activin A and follistatin in patients with nonalcoholic fatty liver disease.",
+        "year": "2016",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31182152",
+        "title": "The activin-follistatin anti-inflammatory cycle is deregulated in synovial fibroblasts.",
+        "year": "2019",
+        "journal": "Arthritis research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31492508",
+        "title": "The caveolin-1 regulated protein follistatin protects against diabetic kidney disease.",
+        "year": "2019",
+        "journal": "Kidney international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9395712",
+        "title": "Follistatin and its role as an activin-binding protein.",
+        "year": "1997",
+        "journal": "The journal of medical investigation : JMI",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29575577",
+        "title": "Smad7 deficiency decreases iron and haemoglobin through hepcidin up-regulation by multilayer compensatory mechanisms.",
+        "year": "2018",
+        "journal": "Journal of cellular and molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34740999",
+        "title": "Serum Myostatin and Follistatin Levels in Patients With Dermatomyositis and Polymyositis.",
+        "year": "2022",
+        "journal": "Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38534369",
+        "title": "Potential Utility of Urinary Follistatin as a Non-Invasive Indicator of Acute Tubular Damage in Patients with Acute Kidney Injury.",
+        "year": "2024",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10902786",
+        "title": "Release of activin and follistatin during cardiovascular procedures is largely due to heparin administration.",
+        "year": "2000",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36587801",
+        "title": "Activins, follistatins and inhibins in postmenopausal osteoporosis: A proof of concept, case-control study.",
+        "year": "2023",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

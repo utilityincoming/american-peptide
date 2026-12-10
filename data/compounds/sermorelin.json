@@ -1,0 +1,345 @@
+{
+  "slug": "sermorelin",
+  "name": "Sermorelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C149H246N44O42S",
+    "source": "pubchem:16132413"
+  },
+  "molecularWeight": {
+    "value": 3358,
+    "unit": "g/mol",
+    "source": "pubchem:16132413",
+    "note": "PubChem reports 3357.9."
+  },
+  "cas": {
+    "value": "86168-78-7",
+    "source": "pubchem:16132413#xrefs-RN",
+    "note": "PubChem also lists 114466-38-5."
+  },
+  "pubchemCid": {
+    "value": 16132413,
+    "source": "pubchem:16132413"
+  },
+  "sequence": {
+    "value": "YADAIFTNSYRKVLGQLSARKLLQDIMSR",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "amide (-NH2)"
+    },
+    "source": "pubchem:16132413",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "applications NDA019863, NDA020443",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SERMORELIN%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "value": "not-nominated",
+    "detail": "Approved as Geref in 1990 and later withdrawn from the market for commercial reasons. It does not appear on the current Category 2 list.",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sermorelin+OR+%22GRF+1-29%22+OR+Geref&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Sermorelin%22%5Btiab%5D+OR+%22GRF+1-29%22%5Btiab%5D+OR+%22Geref%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 202,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34665524",
+        "title": "Advances in the detection of growth hormone releasing hormone synthetic analogs.",
+        "year": "2021",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36787346",
+        "title": "Online large volume sample staking preconcentration and separation of enantiomeric GHRH analogs by capillary electrophoresis.",
+        "year": "2023",
+        "journal": "Electrophoresis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37688464",
+        "title": "In-house standards derived from doping peptides: Enzymatic and serum stability and degradation profile of GHRP and GHRH-related peptides.",
+        "year": "2023",
+        "journal": "Biomedical chromatography : BMC",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37806509",
+        "title": "Cationic exchange SPE combined with triple quadrupole UHPLC-MS/MS for detection of GHRHs in urine samples.",
+        "year": "2023",
+        "journal": "Analytical biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7641401",
+        "title": "The effects of high altitude on hypothalamic-pituitary secretory dynamics in men.",
+        "year": "1995",
+        "journal": "Clinical endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11994347",
+        "title": "The impact of cranial irradiation on GH responsiveness to GHRH plus GH-releasing peptide-6.",
+        "year": "2002",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38716080",
+        "title": "Probing for peptidic drugs (2-10 kDa) in doping control blood samples.",
+        "year": "2022",
+        "journal": "Analytical science advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30136411",
+        "title": "Glycine-modified growth hormone secretagogues identified in seized doping material.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33842627",
+        "title": "A potentially effective drug for patients with recurrent glioma: sermorelin.",
+        "year": "2021",
+        "journal": "Annals of translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26382721",
+        "title": "Expanded test method for peptides >2 kDa employing immunoaffinity purification and LC-HRMS/MS.",
+        "year": "2015",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35298973",
+        "title": "An antibody-free, ultrafiltration-based assay for the detection of growth hormone-releasing hormones in urine at low pg/mL concentrations using nanoLC-HRMS/MS.",
+        "year": "2022",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8612852",
+        "title": "Growth hormone (GH)-releasing hormone-induced GH response in hypothalamic amenorrhea: evidence of altered central neuromodulation.",
+        "year": "1996",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18046908",
+        "title": "Sermorelin: a better approach to management of adult-onset growth hormone insufficiency?",
+        "year": "2006",
+        "journal": "Clinical interventions in aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30489688",
+        "title": "An immuno polymerase chain reaction screen for the detection of CJC-1295 and other growth-hormone-releasing hormone analogs in equine plasma.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32257855",
+        "title": "Beyond the androgen receptor: the role of growth hormone secretagogues in the modern management of body composition in hypogonadal males.",
+        "year": "2020",
+        "journal": "Translational andrology and urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26456392",
+        "title": "Operation resistance: A snapshot of falsified antibiotics and biopharmaceutical injectables in Europe.",
+        "year": "2016",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14499707",
+        "title": "PEGylation of growth hormone-releasing hormone (GRF) analogues.",
+        "year": "2003",
+        "journal": "Advanced drug delivery reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24935659",
+        "title": "Endogenous inhibition of hippocampal LTD and depotentiation by vasoactive intestinal peptide VPAC1 receptors.",
+        "year": "2014",
+        "journal": "Hippocampus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23559086",
+        "title": "Macimorelin (AEZS-130)-stimulated growth hormone (GH) test: validation of a novel oral stimulation test for the diagnosis of adult GH deficiency.",
+        "year": "2013",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7681769",
+        "title": "Effect of galanin on the growth hormone (GH) response to GH-releasing hormone in patients with Cushing's disease.",
+        "year": "1993",
+        "journal": "Endocrine research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9035479",
+        "title": "Growth acceleration in children with chronic renal failure treated with growth-hormone-releasing hormone (GHRH).",
+        "year": "1996",
+        "journal": "Medicina",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42465868",
+        "title": "Anterior cervical osteophyte-related dysphagia in a long-term growth hormone user: a case report.",
+        "year": "2026",
+        "journal": "Frontiers in surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19173226",
+        "title": "Vasoactive intestinal peptide acts via multiple signal pathways to regulate hippocampal NMDA receptors and synaptic transmission.",
+        "year": "2009",
+        "journal": "Hippocampus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8590958",
+        "title": "Plasma GH responses to human GHRH-antagonist in normal subjects.",
+        "year": "1996",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3687318",
+        "title": "Growth hormone, somatomedin levels and growth regulation in Turner's syndrome.",
+        "year": "1987",
+        "journal": "Acta endocrinologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10231196",
+        "title": "Functional characterization of a receptor for vasoactive-intestinal-peptide-related peptides in cultured dermal melanophores from Xenopus laevis.",
+        "year": "1999",
+        "journal": "Pigment cell research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1747749",
+        "title": "Inhibition of growth hormone-releasing factor suppresses both sleep and growth hormone secretion in the rat.",
+        "year": "1991",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3186683",
+        "title": "Secretin receptors in human pancreatic membranes.",
+        "year": "1988",
+        "journal": "Pancreas",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1965033",
+        "title": "High affinity receptors for vasoactive intestinal peptide on a human glioma cell line.",
+        "year": "1990",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2107369",
+        "title": "GRF-induced GH response in attention-deficit hyperactivity disorder.",
+        "year": "1990",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9428996",
+        "title": "Presence of a bioactive and immunoreactive growth-hormone-releasing-factor-like substance in porcine placenta.",
+        "year": "1997",
+        "journal": "Biology of the neonate",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41138283",
+        "title": "Analysis of growth hormone releasing hormone and its analogs in urine using nano liquid chromatography coupled with quadrupole/orbitrap mass spectrometry.",
+        "year": "2026",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3127424",
+        "title": "Role of vasoactive intestinal polypeptide in the internal anal sphincter relaxation of the opossum.",
+        "year": "1988",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32971474",
+        "title": "Comparison of magnetic bead surface functionalities for the immunopurification of growth hormone-releasing hormones prior to liquid chromatography-high resolution mass spectrometry.",
+        "year": "2020",
+        "journal": "Journal of chromatography. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1661904",
+        "title": "Properties and distribution of receptors for pituitary adenylate cyclase activating peptide (PACAP) in rat brain and spinal cord.",
+        "year": "1991",
+        "journal": "Regulatory peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7862261",
+        "title": "Evidence that endogenous vasoactive intestinal peptide (VIP) is involved in the regulation of rat pituitary-adrenocortical function: in vivo studies with a VIP antagonist.",
+        "year": "1994",
+        "journal": "Neuropeptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2172943",
+        "title": "The novel VIP-like hypothalamic polypeptide PACAP interacts with high affinity receptors in the human neuroblastoma cell line NB-OK.",
+        "year": "1990",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2116494",
+        "title": "Sex difference in growth hormone feedback in the rat.",
+        "year": "1990",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

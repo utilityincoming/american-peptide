@@ -1,0 +1,65 @@
+{
+  "slug": "ahk-cu",
+  "name": "AHK-Cu",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C15H24CuN6O4",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "C15H24ClCuN6O4-",
+      "source": "pubchem:168431292"
+    }
+  },
+  "molecularWeight": {
+    "value": 415.9,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C15H24CuN6O4 with IUPAC standard atomic weights; PubChem reports 451.39."
+  },
+  "cas": {
+    "value": "682809-81-0",
+    "source": "pubchem:168431292#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 168431292,
+    "source": "pubchem:168431292"
+  },
+  "sequence": {
+    "value": "AHK",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ALA-HIS-LYS%20COPPER%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=AHK-Cu+OR+%22Copper+Tripeptide+AHK%22+OR+%22Ala-His-Lys+Copper%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22AHK-Cu%22%5Btiab%5D+OR+%22Copper+Tripeptide+AHK%22%5Btiab%5D+OR+%22Ala-His-Lys+Copper%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 1,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "17703734",
+        "title": "The effect of tripeptide-copper complex on human hair growth in vitro.",
+        "year": "2007",
+        "journal": "Archives of pharmacal research",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

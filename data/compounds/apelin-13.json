@@ -1,0 +1,532 @@
+{
+  "slug": "apelin-13",
+  "name": "Apelin-13",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C69H111N23O16S",
+    "source": "pubchem:25078060"
+  },
+  "molecularWeight": {
+    "value": 1550.8,
+    "unit": "g/mol",
+    "source": "pubchem:25078060"
+  },
+  "cas": {
+    "value": "217082-58-1",
+    "source": "pubchem:25078060#xrefs-RN",
+    "note": "PubChem also lists 217082-60-5."
+  },
+  "pubchemCid": {
+    "value": 25078060,
+    "source": "pubchem:25078060"
+  },
+  "uniprotId": {
+    "value": "Q9ULZ1",
+    "source": "uniprot:Q9ULZ1"
+  },
+  "sequence": {
+    "value": "QRPRLSHKGPMPF",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:25078060",
+    "corroboratedBy": "uniprot:Q9ULZ1",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22APJ%20RECEPTOR%20AGONIST%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Apelin-13+OR+Apelin+OR+APLN%2865%E2%80%9377%29+OR+%22APJ+receptor+agonist%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 15,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT03449251",
+        "title": "A Series of Pilot Studies to Evaluate the haemoDynamic and mEtabolic Effects oF apelIn aNd rElaxin",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Cardiovascular Diseases",
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02724566",
+        "title": "Effect of Apelin on Insulin Sensitivity in Type 2 Diabetic Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02033473",
+        "title": "Effect of Apelin on Insulin Sensitivity: Proof of Concept in Healthy Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01590108",
+        "title": "The Study of Apelin-APJ System on Pulmonary Hypertension Patients and Healthy Subjects",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Idiopathic Pulmonary Arterial Hypertension"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02259686",
+        "title": "Cardiovascular Effects of Apelin In Healthy Volunteers",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06277336",
+        "title": "Effects of Intravenous [Pyr1]Apelin-13 on Healthy Volunteers With Artificially Induced SIAD",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "SIAD - Syndrome of Inappropriate Antidiuresis",
+          "Hyponatremia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05205044",
+        "title": "Evaluation of Apelin-13 and Apelin-36 in Women With Recurrent Pregnancy Loss",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Recurrent Pregnancy Loss"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04380584",
+        "title": "Relation Between Plasma Apelin Level and Diabetic Nephropathy in Type 2 Diabetes Patients.",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetic Nephropathies"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03956576",
+        "title": "Apelin as a Potential Treatment for Chronic Kidney Disease",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chronic Kidney Diseases",
+          "Cardiovascular Diseases",
+          "Endothelial Dysfunction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02574234",
+        "title": "Influence of Apelin Levels on Postoperative Cognitive Disorders After Orthopedic Surgery in Elderlies (APOCOGNIT)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Delirium"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02150694",
+        "title": "Local Haemodynamic Effects of Apelin Agonists and Antagonists in Man in Vivo",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cardiovascular Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01457170",
+        "title": "Effects of Apelin on the Lung Circulation in Pulmonary Hypertension",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Pulmonary Arterial Hypertension",
+          "Heart Failure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01179061",
+        "title": "Investigating the Inotropic Potential of Apelin",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Failure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00901888",
+        "title": "Interaction of Apelin and Angiotensin in the Human Forearm Circulation",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Disease",
+          "Vasodilation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00901719",
+        "title": "Investigating Systemic and Local Vascular Responses to Apelin in the Context of Renin-angiotensin Upregulation",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Disease",
+          "Heart Failure",
+          "Vasodilatation"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Apelin-13%22%5Btiab%5D+OR+%22Apelin%22%5Btiab%5D+OR+%22APLN%2865%E2%80%9377%29%22%5Btiab%5D+OR+%22APJ+receptor+agonist%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 3077,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "32545380",
+        "title": "Apelin Controls Angiogenesis-Dependent Glioblastoma Growth.",
+        "year": "2020",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37167808",
+        "title": "Intravenous administration of apeling-13 induces a depressor response by releasing an unidentified substance.",
+        "year": "2023",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25652330",
+        "title": "Effects of apelin on the cardiovascular system.",
+        "year": "2015",
+        "journal": "Heart failure reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38137673",
+        "title": "Influence of the Apelinergic System on Conduction Disorders in Patients after Myocardial Infarction.",
+        "year": "2023",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26254105",
+        "title": "Apelinergic system in endothelial cells and its role in angiogenesis in myocardial ischemia.",
+        "year": "2016",
+        "journal": "Vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39794784",
+        "title": "A reactive oxygen species-responsive hydrogel loaded with Apelin-13 promotes the repair of spinal cord injury by regulating macrophage M1/M2 polarization and neuroinflammation.",
+        "year": "2025",
+        "journal": "Journal of nanobiotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35953806",
+        "title": "Correlation between apelin and VEGF levels in retinopathy of prematurity: a matched case-control study.",
+        "year": "2022",
+        "journal": "BMC ophthalmology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37175901",
+        "title": "Apelin as a Potential Regulator of Peak Athletic Performance.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39681256",
+        "title": "Effects and mechanisms of Apelin in treating central nervous system diseases.",
+        "year": "2025",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39362462",
+        "title": "Effects of Apelin-13 on auditory system in STZ-induced diabetic rats.",
+        "year": "2024",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25629252",
+        "title": "Apelin's effects on young rat gastrointestinal tract maturation.",
+        "year": "2015",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38380581",
+        "title": "Apelin-13 alleviates osteoclast formation and osteolysis through Nrf2-pyroptosis pathway.",
+        "year": "2024",
+        "journal": "Microscopy research and technique",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26394665",
+        "title": "Downregulation of apelin in the human placental chorionic villi from preeclamptic pregnancies.",
+        "year": "2015",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15907343",
+        "title": "Emerging roles of apelin in biology and medicine.",
+        "year": "2005",
+        "journal": "Pharmacology & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37716542",
+        "title": "Apelin-13: A Protective Role in Vascular Diseases.",
+        "year": "2024",
+        "journal": "Current problems in cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36084017",
+        "title": "Feedback Interaction Between Apelin and Endoplasmic Reticulum Stress in the Rat Myocardium.",
+        "year": "2023",
+        "journal": "Journal of cardiovascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31270645",
+        "title": "Apelin promotes hepatic fibrosis through ERK signaling in LX-2 cells.",
+        "year": "2019",
+        "journal": "Molecular and cellular biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35578855",
+        "title": "Potassium Channels Contributes to Apelin-induced Vasodilation in Rat Thoracic Aorta.",
+        "year": "2022",
+        "journal": "Protein and peptide letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42876529",
+        "title": "Apelin aggravates inflammatory response and hepatic steatosis in alcohol-associated liver disease via ERK signaling pathway.",
+        "year": "2026",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36041497",
+        "title": "Neuropeptide apelin presented in the dopaminergic neurons modulates the neuronal excitability in the substantia nigra pars compacta.",
+        "year": "2022",
+        "journal": "Neuropharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37111357",
+        "title": "Chronic Effects of Apelin on Cardiovascular Regulation and Angiotensin II-Induced Hypertension.",
+        "year": "2023",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34894944",
+        "title": "The effects of apelin-13 against cisplatin-induced nephrotoxicity in rats.",
+        "year": "2023",
+        "journal": "Drug and chemical toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37723076",
+        "title": "Apelin-13 alleviates contrast-induced acute kidney injury by inhibiting endoplasmic reticulum stress.",
+        "year": "2023",
+        "journal": "Renal failure",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29405731",
+        "title": "Apelin-13 increased food intake with serum ghrelin and leptin levels in male rats.",
+        "year": "2018",
+        "journal": "Bratislavske lekarske listy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40464056",
+        "title": "Exogenous [Pyr(1)]apelin-13 prevents bupivacaine-induced cardiotoxicity via the apelin (APJ) receptor.",
+        "year": "2025",
+        "journal": "Clinical toxicology (Philadelphia, Pa.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38089606",
+        "title": "Beneficial effects of Apelin-13 on metabolic diseases and exercise.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33929015",
+        "title": "Fucoxanthin alters the apelin-13/APJ pathway in certain organs of γ-irradiated mice.",
+        "year": "2021",
+        "journal": "Journal of radiation research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39930135",
+        "title": "SEC62-dependent ER-phagy contributes to apelin-13/APJ-induced monocyte-vascular endothelial cell adhesion in atherosclerosis pathogenesis.",
+        "year": "2025",
+        "journal": "Acta pharmacologica Sinica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39423326",
+        "title": "The effects of apelin-13 in a mouse model of post-traumatic stress disorder.",
+        "year": "2024",
+        "journal": "Neuroreport",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36034795",
+        "title": "The beneficial roles of apelin-13/APJ system in cerebral ischemia: Pathogenesis and therapeutic strategies.",
+        "year": "2022",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39663768",
+        "title": "Maternal serum apelin-13 levels in early- and late-onset preeclampsia.",
+        "year": "2024",
+        "journal": "Turkish journal of obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35406586",
+        "title": "Apelin Resistance Contributes to Muscle Loss during Cancer Cachexia in Mice.",
+        "year": "2022",
+        "journal": "Cancers",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38844244",
+        "title": "Fluorinated apelin-13 mediates neuroprotective effects in multiple sclerosis models.",
+        "year": "2024",
+        "journal": "Neurobiology of disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31441348",
+        "title": "Enteric apelin enhances the stress-induced stimulation of colonic motor functions.",
+        "year": "2020",
+        "journal": "Stress (Amsterdam, Netherlands)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33455513",
+        "title": "Maternal serum Apelin 13 and APLN gene promoter variant -1860T > C in preeclampsia.",
+        "year": "2022",
+        "journal": "The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24247978",
+        "title": "Apelin inhibits the development of diabetic nephropathy by regulating histone acetylation in Akita mouse.",
+        "year": "2014",
+        "journal": "The Journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19861585",
+        "title": "Apelin is necessary for the maintenance of insulin sensitivity.",
+        "year": "2010",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39966959",
+        "title": "Apelin-13 attenuates optic nerve damage in glaucomatous mice by regulating glucose metabolism.",
+        "year": "2025",
+        "journal": "Journal of translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27494693",
+        "title": "Effects of apelin on reproductive functions: relationship with feeding behavior and energy metabolism.",
+        "year": "2017",
+        "journal": "Archives of physiology and biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41475686",
+        "title": "Apelin-13 activates TFEB-mediated autophagy via AMPK to attenuate senescence and pyroptosis in nucleus pulposus cells during intervertebral disc degeneration.",
+        "year": "2026",
+        "journal": "Mechanisms of ageing and development",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

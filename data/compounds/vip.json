@@ -1,0 +1,668 @@
+{
+  "slug": "vip",
+  "name": "VIP (Vasoactive Intestinal Peptide)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C147H237N43O43S",
+    "source": "pubchem:53314964"
+  },
+  "molecularWeight": {
+    "value": 3326.8,
+    "unit": "g/mol",
+    "source": "pubchem:53314964"
+  },
+  "cas": {
+    "value": "37221-79-7",
+    "source": "pubchem:53314964#xrefs-RN",
+    "note": "PubChem also lists 40077-57-4."
+  },
+  "pubchemCid": {
+    "value": 53314964,
+    "source": "pubchem:53314964"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AVIPTADIL%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=VIP+OR+%22Vasoactive+Intestinal+Peptide%22+OR+Aviptadil&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 38,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06729606",
+        "title": "Aviptadil for Severely Ill Inpatients With COVID-19 (An ACTIV-3b/TESICO Treatment Trial)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Covid19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05137795",
+        "title": "Inhaled ZYESAMI (Aviptadil Acetate) for Treatment of Severe COVID-19",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "SARS-CoV 2",
+          "COVID",
+          "ARDS",
+          "ALI",
+          "Acute Lung Injury/Acute Respiratory Distress Syndrome (ARDS)",
+          "Dyspnea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04843761",
+        "title": "ACTIV-3b: Therapeutics for Severely Ill Inpatients With COVID-19",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Covid19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04360096",
+        "title": "Inhaled ZYESAMI™ (Aviptadil Acetate) for the Treatment of Severe COVID-19",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "SARS-CoV 2",
+          "COVID",
+          "ARDS",
+          "ALI",
+          "Acute Lung Injury/Acute Respiratory Distress Syndrome (ARDS)",
+          "Dyspnea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04311697",
+        "title": "Intravenous Aviptadil for Critical COVID-19 With Respiratory Failure",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Critical COVID-19 With Respiratory Failure",
+          "Acute Respiratory Distress Syndrome (ARDS)",
+          "Corona Virus Infection",
+          "Acute Lung Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00970385",
+        "title": "Study About Treatment of Newly Diagnosed Non Cutaneous Peripheral T Cell Lymphoma",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Peripheral T Cell Lymphoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04844580",
+        "title": "A Clinical Study Evaluating Inhaled Aviptadil on COVID-19",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Covid19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04536350",
+        "title": "Inhaled Aviptadil for the Treatment of COVID-19 in Patients at High Risk for ARDS",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Covid19",
+          "Corona Virus Infection",
+          "ARDS",
+          "Aviptadil"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04488081",
+        "title": "I-SPY COVID-19 TRIAL: An Adaptive Platform Trial for Critically Ill Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "COVID-19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00004494",
+        "title": "Phase I Study of Vasoactive Intestinal Peptide in Patients With Acute Respiratory Distress Syndrome and Sepsis",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sepsis",
+          "Respiratory Distress Syndrome",
+          "Respiratory Distress Syndrome, Adult"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02828605",
+        "title": "Virtual Interactive Platform (VIP) Transplant Research Study",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Transplant Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07882823",
+        "title": "Developing Virtual Reality Programs to Address Social Skills Deficits in Youth With ADHD",
+        "phases": [
+          "NA"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Attention-Deficit/Hyperactivity Disorder (ADHD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07055906",
+        "title": "Video-feedback Intervention to Promote Racial-Ethnic Socialization Competency (VIP-RACE)",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Depressive Symptoms",
+          "Anxiety Symptoms",
+          "Conduct Problems"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06238713",
+        "title": "Extraperitoneal SINgle-port rObotic-assisted Radical Prostatectomy (RARP) Versus Transperitoneal Multi-port RARP in the Treatment Of Prostate Cancer (SINO-TOP)",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma",
+          "Localized Prostate Carcinoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06089109",
+        "title": "Creating VIP Corps to Reduce Maternal Deaths",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Maternal Morbidity and Mortality"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05958914",
+        "title": "Neuropeptide Expression During the Ovarian Cycle and in Patients With PCOS",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "PCOS"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05337696",
+        "title": "Circumferential Vertebral Reconstruction of Osteoporotic Compression Fractures Using a Novel Bipedicular Peek Implant",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Vertebral Compression Fractures",
+          "Osteoporotic Vertebral Compression Fractures"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05334095",
+        "title": "Angio-seal VIP Versus Perclose ProGlide for Closure of the Femoral Artery in Peripheral Vascular Disease",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Peripheral Vascular Diseases",
+          "Percutaneous Intervention Via Femoral Artery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05198739",
+        "title": "Video Interaction Project in Brazil",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Parenting"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04879342",
+        "title": "Evaluation of Values in Perspective (VIP) Program",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Risk Behavior"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04453839",
+        "title": "ZYESAMI (Aviptadil) Intermediate Population Expanded Access Protocol (SAMICARE)",
+        "phases": [
+          "NA"
+        ],
+        "status": "NO_LONGER_AVAILABLE",
+        "conditions": [
+          "Critical COVID-19 With Respiratory Failure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04260035",
+        "title": "The Effects of a Long-lasting Infusion of Vasoactive Intestinal Peptide (VIP) in Episodic Migraine Patients",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Migraine",
+          "Pain",
+          "Neurologic Manifestations",
+          "Signs and Symptoms",
+          "Brain Diseases",
+          "Central Nervous System Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03989817",
+        "title": "The Effects of a Long-lasting Infusion of Vasoactive Intestinal Peptide (VIP) on Headache, Cranial Hemodynamic and Autonomic Symptoms in Healthy Volunteers",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Headache Disorders"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03627702",
+        "title": "Treatment of Bedsores With VIP Light",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Light; Therapy; Bedsore"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03426488",
+        "title": "Northern Sweden Health and Disease Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Cardiovascular Diseases",
+          "Cancer",
+          "Neurodegenerative Diseases",
+          "Respiratory Disease",
+          "Infection"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22VIP%22%5Btiab%5D+OR+%22Vasoactive+Intestinal+Peptide%22%5Btiab%5D+OR+%22Aviptadil%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 28445,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36499231",
+        "title": "Vasoactive Intestinal Peptide (VIP) Protects Nile Tilapia (Oreochromis niloticus) against Streptococcus agalatiae Infection.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11566015",
+        "title": "Aviptadil (Senatek).",
+        "year": "2001",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36044317",
+        "title": "The Use of IV Vasoactive Intestinal Peptide (Aviptadil) in Patients With Critical COVID-19 Respiratory Failure: Results of a 60-Day Randomized Controlled Trial.",
+        "year": "2022",
+        "journal": "Critical care medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "298740",
+        "title": "Vasoactive intestinal peptide (VIP).",
+        "year": "1978",
+        "journal": "Journal of clinical pathology. Supplement (Association of Clinical Pathologists)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25819279",
+        "title": "Vasoactive Intestinal Peptide (VIP) Nanoparticles for Diagnostics and for Controlled and Targeted Drug Delivery.",
+        "year": "2015",
+        "journal": "Advances in protein chemistry and structural biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41368449",
+        "title": "Aviptadil Therapy in Acute Respiratory Distress Syndrome Patients: A Systematic Review and Meta-analysis.",
+        "year": "2025",
+        "journal": "Indian journal of critical care medicine : peer-reviewed, official publication of Indian Society of Critical Care Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29896593",
+        "title": "Immunomodulatory vasoactive intestinal peptide amphiphile micelles.",
+        "year": "2018",
+        "journal": "Biomaterials science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2421587",
+        "title": "Vasoactive intestinal peptide receptor antagonist [4Cl-D-Phe6, Leu17] VIP.",
+        "year": "1986",
+        "journal": "The American journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37742737",
+        "title": "The role of vasoactive intestinal peptide in pulmonary diseases.",
+        "year": "2023",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23094826",
+        "title": "Editorial: vasoactive intestinal peptide (vip): historic perspective and future potential.",
+        "year": "2012",
+        "journal": "Endocrine, metabolic & immune disorders drug targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33794534",
+        "title": "A Role for Vasoactive Intestinal Peptide Interneurons in Neurodevelopmental Disorders.",
+        "year": "2021",
+        "journal": "Developmental neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18978135",
+        "title": "Inhalation of vasoactive intestinal peptide in pulmonary hypertension.",
+        "year": "2008",
+        "journal": "The European respiratory journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33676371",
+        "title": "microRNA Deficiency in VIP+ Interneurons Leads to Cortical Circuit Dysfunction.",
+        "year": "2020",
+        "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27553659",
+        "title": "Role of vasoactive intestinal peptide in osteoarthritis.",
+        "year": "2016",
+        "journal": "Journal of biomedical science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27786097",
+        "title": "The effects of vasoactive intestinal peptide in neurodegenerative disorders.",
+        "year": "2017",
+        "journal": "Neurological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36127739",
+        "title": "Inhaled aviptadil for the possible treatment of COVID-19 in patients at high risk for ARDS: study protocol for a randomized, placebo-controlled, and multicenter trial.",
+        "year": "2022",
+        "journal": "Trials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41342973",
+        "title": "Investigation of vasoactive intestinal peptide expression and significance in a congenital diaphragmatic hernia animal model.",
+        "year": "2025",
+        "journal": "Pediatric surgery international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39550744",
+        "title": "Vasoactive Intestinal Peptide (VIP) and its Receptors in Adipose Tissue: Implications for Cold Stress Adaptation.",
+        "year": "2025",
+        "journal": "Cell biochemistry and biophysics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10637552",
+        "title": "Immunobiology of vasoactive intestinal peptide (VIP).",
+        "year": "2000",
+        "journal": "Immunology today",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37506142",
+        "title": "Vasoactive intestinal peptide exerts therapeutic action by regulating PTEN in a model of Sjögren's disease.",
+        "year": "2023",
+        "journal": "Immunity, inflammation and disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40670769",
+        "title": "Suprachiasmatic Nucleus Vasoactive Intestinal Peptide Neurons Mediate Light-induced Transient Forgetting.",
+        "year": "2025",
+        "journal": "Neuroscience bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8627335",
+        "title": "Embryonic expression of vasoactive intestinal peptide (VIP) and VIP receptor genes.",
+        "year": "1996",
+        "journal": "Journal of neurochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12672605",
+        "title": "Brain delivery of vasoactive intestinal peptide (VIP) following nasal administration to rats.",
+        "year": "2003",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31429729",
+        "title": "Therapeutic effect of vasoactive intestinal peptide on form-deprived amblyopic kittens.",
+        "year": "2019",
+        "journal": "BMC ophthalmology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31559013",
+        "title": "Recent advances in vasoactive intestinal peptide physiology and pathophysiology: focus on the gastrointestinal system.",
+        "year": "2019",
+        "journal": "F1000Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31449808",
+        "title": "Vasoactive intestinal peptide infusion reverses existing myocardial fibrosis in the rat.",
+        "year": "2019",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41421442",
+        "title": "Myopia pathogenesis and vasoactive intestinal peptide: Molecular mechanisms, experimental models, and clinical implications.",
+        "year": "2026",
+        "journal": "Experimental eye research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30390393",
+        "title": "Vasoactive intestinal peptide increases apoptosis of hepatocellular carcinoma by inhibiting the cAMP/Bcl-xL pathway.",
+        "year": "2019",
+        "journal": "Cancer science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40675136",
+        "title": "Inhaled Aviptadil for Post-COVID Lung Injury: Early Promise, Future Directions.",
+        "year": "2026",
+        "journal": "Medical principles and practice : international journal of the Kuwait University, Health Science Centre",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22139413",
+        "title": "Vasoactive intestinal peptide: a neuropeptide with pleiotropic immune functions.",
+        "year": "2013",
+        "journal": "Amino acids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33898282",
+        "title": "Vasoactive intestinal peptide in canine portosystemic shunt in the absence of portal hypertension.",
+        "year": "2021",
+        "journal": "Open veterinary journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18328650",
+        "title": "Inhalable liposomal formulation for vasoactive intestinal peptide.",
+        "year": "2008",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1605471",
+        "title": "Occurrence of vasoactive intestinal peptide (VIP) in lymphoid organs from rat and mouse.",
+        "year": "1992",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17430171",
+        "title": "Vasoactive intestinal peptide in neurodevelopmental disorders: therapeutic potential.",
+        "year": "2007",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2365706",
+        "title": "Site specificity of a catalytic vasoactive intestinal peptide antibody. An inhibitory vasoactive intestinal peptide subsequence distant from the scissile peptide bond.",
+        "year": "1990",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38284716",
+        "title": "Heparin Oligosaccharides as Vasoactive Intestinal Peptide Inhibitors via their Binding Process Characterization.",
+        "year": "2024",
+        "journal": "Current protein & peptide science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20709445",
+        "title": "Vasoactive intestinal peptide (VIP) induces malignant transformation of the human prostate epithelial cell line RWPE-1.",
+        "year": "2010",
+        "journal": "Cancer letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18292497",
+        "title": "Cutting edge: vasoactive intestinal peptide (VIP) induces differentiation of Th17 cells with a distinctive cytokine profile.",
+        "year": "2008",
+        "journal": "Journal of immunology (Baltimore, Md. : 1950)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31244924",
+        "title": "Vasoactive intestinal peptide stabilizes intestinal immune homeostasis through maintaining interleukin-10 expression in regulatory B cells.",
+        "year": "2019",
+        "journal": "Theranostics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6263686",
+        "title": "Vasoactive intestinal peptide (VIP) control of glycogenolysis in the human colon carcinoma cell line HT-29 in culture.",
+        "year": "1981",
+        "journal": "FEBS letters",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

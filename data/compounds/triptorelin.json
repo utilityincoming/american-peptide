@@ -1,0 +1,665 @@
+{
+  "slug": "triptorelin",
+  "name": "Triptorelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C64H82N18O13",
+    "source": "pubchem:25074470"
+  },
+  "molecularWeight": {
+    "value": 1311.4,
+    "unit": "g/mol",
+    "source": "pubchem:25074470"
+  },
+  "cas": {
+    "value": "57773-63-4",
+    "source": "pubchem:25074470#xrefs-RN",
+    "note": "PubChem also lists 124508-66-3, 57773-64-5."
+  },
+  "pubchemCid": {
+    "value": 25074470,
+    "source": "pubchem:25074470"
+  },
+  "uniprotId": {
+    "value": "P01148",
+    "source": "uniprot:P01148"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA020715",
+      "NDA021288",
+      "NDA022437",
+      "NDA208956"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22TRIPTORELIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Triptorelin+OR+Trelstar+OR+Decapeptyl+OR+%22Triptorelin+pamoate%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 164,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07696351",
+        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Deep Infiltrating Endometriosis (DIE)",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06763926",
+        "title": "Intranasal Nafarelin For Triggering Oocyte Maturation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Fertility Preservation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06487143",
+        "title": "Efficacy, Metabolism and BMD of the 3-month TP Compared to the 1-month TP in ICPP",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Central Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05321511",
+        "title": "Comparison of Triggers in Double Ovarian Stimulation (DuoStim).",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF",
+          "LOW OVARIAN RESPONSE"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727684",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology in Polycystic Ovary Syndrome Patients During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Infertility",
+          "Intracytoplasmic Sperm Injection",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727671",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes in Polycystic Ovary Syndrome Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724486",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724343",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04248621",
+        "title": "Androgen Deprivation Therapy on Bone Mineral Density Change in Prostate Cancer Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Prostatic Neoplasms"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03809221",
+        "title": "The Effectiveness and Safety of the Prolonged Down-regulation Protocol for Controlled Ovarian Hyperstimulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03169166",
+        "title": "The Use of GnRH Agonist Trigger for Final Follicle Maturation in Women Undergoing Assisted Reproductive Technologies",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sterility",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03118830",
+        "title": "Long Protocol and Freeze All Embryos vs Antagonist Protocol With Fresh Embryo Transfer in PCOS Patients Undergoing ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Invitro Fertilization"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03115307",
+        "title": "Luteal Phase Support in Insemination Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02825290",
+        "title": "Modified Luteal Support for Frozen-Thawed Embryo Transfer - A Prospective Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Embryo Transfer",
+          "Luteal Support"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02749825",
+        "title": "Comparison of Trelstar Versus Lupron or Zoladex in Advanced Prostate Cancer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02715232",
+        "title": "Effects of Sex Steroids on the Serotonin System",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Gender Dysphoria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02655146",
+        "title": "the Effects of GnRHa Add up to Routine Luteal Phase Support on Frozen Embryo Implantation in Frozen Embryo Transfer .",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02620124",
+        "title": "GnRH Agonist as Luteal Support in FET Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02312089",
+        "title": "GnRHa for Luteal Phase Support in GnRH Antagonist Protocol Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02312076",
+        "title": "GnRHa for Luteal Phase Support in Long GnRHa Protocol Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02201914",
+        "title": "Clomiphene Citrate Plus Gonadotropins and GnRH Antagonist Versus Flexible GnRH Antagonist Protocol Versus Microdose GnRH Agonist Protocol in Poor Responders Undergoing IVF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Poor Responders",
+          "IVF",
+          "Clomiphene Citrate",
+          "GnRH Agonist",
+          "GnRH Antagonist"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02102646",
+        "title": "MRI Substudy; Metabolic Changes Due to Iatrogenic Hypogonadism",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer",
+          "Metabolic Syndrome",
+          "Hypogonadism",
+          "Fatty Liver"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02070198",
+        "title": "Long Acting FSH Plus Antagonist Versus Daily FSH Plus Antagonist Versus Short Agonist Protocol in Poor Responders Undergoing IVF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Female Infertility",
+          "Poor Responder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01753297",
+        "title": "A Study of Immediate 9 Months Adjuvant Hormone Therapy With Triptorelin 11.25 mg Versus Active Surveillance After Radical Prostatectomy in High Risk Prostate Cancer Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01714648",
+        "title": "Can GnRH Agonist Trigger Prevent Ovarian Hyperstimulation Syndrome?",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Ovarian Hyperstimulation Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Triptorelin%22%5Btiab%5D+OR+%22Trelstar%22%5Btiab%5D+OR+%22Decapeptyl%22%5Btiab%5D+OR+%22Triptorelin+pamoate%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 1186,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "12058149",
+        "title": "Triptorelin pamoate (Trelstar).",
+        "year": "2002",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31644065",
+        "title": "Triptorelin.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26319639",
+        "title": "A protocol for assay of poly(lactide-co-glycolide) in clinical products.",
+        "year": "2015",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24832495",
+        "title": "Triptorelin for the treatment of endometriosis.",
+        "year": "2014",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25603001",
+        "title": "An overview of treatments for endometriosis.",
+        "year": "2015",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15822863",
+        "title": "[Pharmacodynamics of triptorelin].",
+        "year": "2005",
+        "journal": "La Revue du praticien",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26403651",
+        "title": "Are we ready to change clinical practice after the 'soft and text' results?",
+        "year": "2015",
+        "journal": "Future oncology (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20166771",
+        "title": "Triptorelin embonate (6-month formulation).",
+        "year": "2010",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20826425",
+        "title": "Targeting of the orphan receptor GPR35 by pamoic acid: a potent activator of extracellular signal-regulated kinase and β-arrestin2 with antinociceptive activity.",
+        "year": "2010",
+        "journal": "Molecular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37387211",
+        "title": "Triptorelin nanoparticle-loaded microneedles for use in assisted reproductive technology.",
+        "year": "2023",
+        "journal": "Drug delivery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38291760",
+        "title": "Long-term efficacy of a triptorelin 3-month depot in girls with central precocious puberty.",
+        "year": "2024",
+        "journal": "Annals of pediatric endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34606489",
+        "title": "Leuprolide acetate (Fensolvi) for central precocious puberty.",
+        "year": "2021",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38546114",
+        "title": "GnRH analogue triptorelin acetate induces ovulation in jennies during oestrus.",
+        "year": "2024",
+        "journal": "Reproduction in domestic animals = Zuchthygiene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16302716",
+        "title": "[Pharmacokinetics and pharmacodynamics of triptorelin].",
+        "year": "2005",
+        "journal": "Annales d'urologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40890214",
+        "title": "Triptorelin associated adverse events evaluated using FAERS pharmacovigilance data.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39347205",
+        "title": "Central Precocious Puberty in a Male Child With Down Syndrome: A Case Report.",
+        "year": "2024",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36875449",
+        "title": "Impact of 6-month triptorelin formulation on predicted adult height and basal gonadotropin levels in patients with central precocious puberty.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29438592",
+        "title": "Are all gonadotrophin-releasing hormone agonists equivalent for the treatment of prostate cancer? A systematic review.",
+        "year": "2018",
+        "journal": "BJU international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35947347",
+        "title": "Assessment of Two Formulations of Triptorelin in Chinese Patients with Endometriosis: A Phase 3, Randomized Controlled Trial.",
+        "year": "2022",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38469007",
+        "title": "Tamoxifen- and Triptorelin-Induced Major Hypertriglyceridemia: A Case Report.",
+        "year": "2024",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35909557",
+        "title": "Long-Term Treatment With Letrozole in a Boy With Familial Male-Limited Precocious Puberty.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35323085",
+        "title": "Single-administered GnRH agonist as luteal phase support in insemination cycles: a randomized controlled trial.",
+        "year": "2022",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36268040",
+        "title": "Gonadotropin-releasing hormone analog therapies for children with central precocious puberty in the United States.",
+        "year": "2022",
+        "journal": "Frontiers in pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24639699",
+        "title": "Decapeptyl ameliorates cyclophosphamide-induced reproductive toxicity in male Balb/C mice: histomorphometric, stereologic and hormonal evidences.",
+        "year": "2013",
+        "journal": "Iranian journal of reproductive medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30388320",
+        "title": "Metabolic consequences of gonadotropin-releasing hormone agonists vs orchiectomy: a randomized clinical study.",
+        "year": "2019",
+        "journal": "BJU international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7748810",
+        "title": "Effect of Decapeptyl (a GnRH analogue) and of transforming growth factor-alpha (TGF-alpha), in the presence of heparin, on the sulfatase activity of human breast cancer cells.",
+        "year": "1995",
+        "journal": "The Journal of steroid biochemistry and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8163039",
+        "title": "Allergic vasculitis induced by Decapeptyl: confirmation by macrophage migration inhibition factor (MIF) test.",
+        "year": "1993",
+        "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36274204",
+        "title": "Modified Bismuth Nanoparticles: A New Targeted Nanoprobe for Computed Tomography Imaging of Cancer.",
+        "year": "2022",
+        "journal": "Cell journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25627266",
+        "title": "Development of a subcutaneous endometriosis rat model.",
+        "year": "2015",
+        "journal": "Acta cirurgica brasileira",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31500470",
+        "title": "Evaluating triptorelin as a treatment option for breast cancer.",
+        "year": "2019",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32231921",
+        "title": "Triptorelin Acetate  (Veterinary Medicinal Products).",
+        "year": "2016",
+        "journal": "Food safety (Tokyo, Japan)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27246172",
+        "title": "An Update on Triptorelin: Current Thinking on Androgen Deprivation Therapy for Prostate Cancer.",
+        "year": "2016",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26887034",
+        "title": "Efficacy and safety of triptorelin 6-month formulation in patients with central precocious puberty.",
+        "year": "2016",
+        "journal": "Journal of pediatric endocrinology & metabolism : JPEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37266535",
+        "title": "Leuprolide and triptorelin treatment in children with idiopathic central precocious puberty: an efficacy/tolerability comparison study.",
+        "year": "2023",
+        "journal": "Frontiers in pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29294465",
+        "title": "Triptorelin (Triptodur) for central precocious puberty.",
+        "year": "2018",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38002921",
+        "title": "Use of the Subcutaneous Triptorelin Stimulation Test for Diagnosis of Central Precocious Puberty.",
+        "year": "2023",
+        "journal": "Children (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41793064",
+        "title": "Efficacy of 24-weekly vs 12-weekly decapeptyl SR treatment in central precocious puberty: a UK multicentre retrospective cohort study.",
+        "year": "2026",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23252566",
+        "title": "Triptorelin in the management of prostate cancer.",
+        "year": "2013",
+        "journal": "Future oncology (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36653328",
+        "title": "Endocrine Responses to Triptorelin in Healthy Women, Women With Polycystic Ovary Syndrome, and Women With Hypothalamic Amenorrhea.",
+        "year": "2023",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36840459",
+        "title": "Triptorelin Peptide Conjugated Alginate Coated Gold Nanoparticles as A New Contrast Media for Targeted Computed Tomography Imaging of Cancer Cells.",
+        "year": "2023",
+        "journal": "Cell journal",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

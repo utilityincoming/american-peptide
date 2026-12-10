@@ -1,0 +1,56 @@
+{
+  "slug": "5-amino-1mq",
+  "name": "5-Amino-1MQ",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C10H11N2+",
+    "source": "pubchem:950107"
+  },
+  "molecularWeight": {
+    "value": 159.21,
+    "unit": "g/mol",
+    "source": "pubchem:950107"
+  },
+  "cas": {
+    "value": "209783-80-2",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Catalog value kept per policy.",
+    "conflict": {
+      "value": "685079-15-6",
+      "source": "pubchem:950107#xrefs-RN"
+    }
+  },
+  "pubchemCid": {
+    "value": 950107,
+    "source": "pubchem:950107"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%225-AMINO-1MQ%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=5-Amino-1MQ&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%225-Amino-1MQ%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 0,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": []
+  }
+}

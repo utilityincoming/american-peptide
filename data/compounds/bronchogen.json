@@ -1,0 +1,151 @@
+{
+  "slug": "bronchogen",
+  "name": "Bronchogen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 446.5,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "ADEL",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ADEL%20TETRAPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Bronchogen+OR+Ala-Asp-Glu-Leu+OR+%22ADEL+tetrapeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Bronchogen%22%5Btiab%5D+OR+%22Ala-Asp-Glu-Leu%22%5Btiab%5D+OR+%22ADEL+tetrapeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 14,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "21240358",
+        "title": "Effect of the peptide bronchogen (Ala-Asp-Glu-Leu) on DNA thermostability.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26468022",
+        "title": "Modulating Effect of Peptide Therapy on the Morphofunctional State of Bronchial Epithelium in Rats with Obstructive Lung Pathology.",
+        "year": "2015",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22808515",
+        "title": "Peptides tissue-specifically stimulate cell differentiation during their aging.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25015171",
+        "title": "Peptide regulation of gene expression and protein synthesis in bronchial epithelium.",
+        "year": "2014",
+        "journal": "Lung",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30199201",
+        "title": "[ANTIINFLAMMATORY AND REGENERATIVE EFFECT OF PEPTIDE THERAPY IN THE MODEL OF OBSTRUCTIVE LUNG PATHOLOGY].",
+        "year": "2017",
+        "journal": "Rossiiskii fiziologicheskii zhurnal imeni I.M. Sechenova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32736274",
+        "title": "Structural stability of the SARS-CoV-2 main protease: Can metal ions affect function?",
+        "year": "2020",
+        "journal": "Journal of inorganic biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17152728",
+        "title": "[The tissue-specific effect of synthetic peptides-biologic regulators in organotypic tissues culture in young and old rats].",
+        "year": "2006",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28371610",
+        "title": "Short Exogenous Peptides Regulate Expression of CLE, KNOX1, and GRF Family Genes in Nicotiana tabacum.",
+        "year": "2017",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1373379",
+        "title": "Analysis of the BiP gene and identification of an ER retention signal in Schizosaccharomyces pombe.",
+        "year": "1992",
+        "journal": "The EMBO journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30104059",
+        "title": "Development of an online two-dimensional high-performance liquid chromatographic system in combination with tandem mass spectrometric detection for enantiomeric analysis of free amino acids in human physiological fluid.",
+        "year": "2018",
+        "journal": "Journal of chromatography. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22117547",
+        "title": "Penetration of short fluorescence-labeled peptides into the nucleus in HeLa cells and in vitro specific interaction of the peptides with deoxyribooligonucleotides and DNA.",
+        "year": "2011",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9472008",
+        "title": "HiPER1, a phosphatase of the endoplasmic reticulum with a role in chondrocyte maturation.",
+        "year": "1998",
+        "journal": "Journal of cell science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2419121",
+        "title": "Placental protein 12 is a decidual protein that binds somatomedin and has an identical N-terminal amino acid sequence with somatomedin-binding protein from human amniotic fluid.",
+        "year": "1986",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21685526",
+        "title": "Influence of tetrapeptide on chromatin thermostability.",
+        "year": "2011",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

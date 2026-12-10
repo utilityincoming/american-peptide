@@ -1,0 +1,51 @@
+{
+  "slug": "snap-8",
+  "name": "SNAP-8",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C41H70N16O16S",
+    "source": "pubchem:76283482"
+  },
+  "molecularWeight": {
+    "value": 1075.2,
+    "unit": "g/mol",
+    "source": "pubchem:76283482"
+  },
+  "cas": {
+    "value": "868844-74-0",
+    "source": "pubchem:76283482#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 76283482,
+    "source": "pubchem:76283482"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AC-EEMQRRAD-NH2%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=SNAP-8+OR+%22Acetyl+Octapeptide-3%22+OR+%22Acetyl+Octapeptide-1%22+OR+Ac-EEMQRRAD-NH2&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22SNAP-8%22%5Btiab%5D+OR+%22Acetyl+Octapeptide-3%22%5Btiab%5D+OR+%22Acetyl+Octapeptide-1%22%5Btiab%5D+OR+%22Ac-EEMQRRAD-NH2%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 0,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": []
+  }
+}

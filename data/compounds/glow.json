@@ -1,0 +1,493 @@
+{
+  "slug": "glow",
+  "name": "GLOW",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500; identifiers are recorded per component."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500; identifiers are recorded per component."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500; identifiers are recorded per component."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500; identifiers are recorded per component."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500; identifiers are recorded per component."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GHK-CU%20%2B%20BPC-157%20%2B%20TB-500%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500; identifiers are recorded per component."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=GLOW+OR+%22GLOW+blend%22+OR+%22GHK-Cu+%2B+BPC-157+%2B+TB-500%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 11,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT05426629",
+        "title": "Hydraderm for Androgenic Alopecia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Androgenic Alopecia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07946536",
+        "title": "A Clinical Trial to Evaluate the Effects of Glow Shakes Premium Collagen Meal Replacement on Nutritional Adequacy, Body Composition, Skin Health, Satiety, and Overall Wellness in Adults Using GLP-1 or Dual-Incretin Medications for Weight Management",
+        "phases": [
+          "NA"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Weight Management",
+          "Obesity",
+          "Nutritional Adequacy",
+          "Body Composition",
+          "Skin Health",
+          "Hunger and Satiety",
+          "GLP-1 Receptor Agonist Use"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07946471",
+        "title": "A Clinical Trial to Evaluate the Effects of Glow Shakes Premium Collagen Meal Replacement on Body Composition, Weight Management, Skin, Hair, Nail, Gut, and Overall Health Outcomes",
+        "phases": [
+          "NA"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Weight Management",
+          "Body Composition",
+          "Overweight",
+          "Skin Health",
+          "Hair Health",
+          "Nail Health",
+          "Gut Health"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07900308",
+        "title": "A Clinical Study to Assess the Effectiveness of the Hyper Glow Serum on Skin Complexion and Hydration",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Poor Facial Skin Complexion",
+          "Skin Hydration",
+          "Skin Texture",
+          "Skin Evenness",
+          "Skin Tightness"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06452810",
+        "title": "A Clinical Trial to Evaluate the Effects of a Skin Balm on the Appearance of the Eye Area",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Skin Health"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06357169",
+        "title": "Mechanical Intervention on the Scalp Microbiome: Setting the Stage for the Future Management of Cicatricial Alopecias",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Lichen Planopilaris of Scalp",
+          "Alopecia Areata"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05535842",
+        "title": "Diabetes Companion App for Adults With Diabetes and Their Carers",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes",
+          "Diabetes Mellitus, Type 2",
+          "Diabetes Mellitus",
+          "Diabetes Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05499247",
+        "title": "A Proof-of-Concept, Safety and Efficacy Study of SkinQ Glow Bright Wonder Mask in Healthy Human Subjects",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Human Volunteers With Visibly Tanned Skin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04297969",
+        "title": "Hyperopia Detection GCK With Glow Fixation",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Amblyopia Bilateral",
+          "Hyperopia of Both Eyes",
+          "Astigmatism Bilateral",
+          "Accommodation Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04154423",
+        "title": "Engaging Mothers & Babies; Reimagining Antenatal Care for Everyone (EMBRACE) Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Premature Birth",
+          "Pregnancy Preterm",
+          "Prenatal Stress",
+          "Depression, Anxiety",
+          "Depression, Postpartum",
+          "Satisfaction, Patient",
+          "Health Problems in Pregnancy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00985452",
+        "title": "The Impact of GlowCaps Connect™ and Its Services on Hypertension Medication Adherence",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Medication Adherence"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22GLOW%22%5Btiab%5D+OR+%22GLOW+blend%22%5Btiab%5D+OR+%22GHK-Cu+%2B+BPC-157+%2B+TB-500%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 3740,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "37852180",
+        "title": "SPOTlight on GLOW.",
+        "year": "2023",
+        "journal": "Cell reports. Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40728802",
+        "title": "Glow.",
+        "year": "2025",
+        "journal": "Journal of general internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39244400",
+        "title": "GLOW: Global Ophthalmic Women.",
+        "year": "2024",
+        "journal": "Contact lens & anterior eye : the journal of the British Contact Lens Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37710031",
+        "title": "Warming up cool cooperators.",
+        "year": "2023",
+        "journal": "Nature human behaviour",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39210629",
+        "title": "Glucose-Operated Widget (GLOW) for Closed-Loop Optogenetic Glycemic Control.",
+        "year": "2024",
+        "journal": "Advanced materials (Deerfield Beach, Fla.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28634024",
+        "title": "Follow the glow.",
+        "year": "2017",
+        "journal": "The Journal of thoracic and cardiovascular surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31896705",
+        "title": "Electrostatics affect the glow.",
+        "year": "2020",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34791053",
+        "title": "Colonoscopic tattooing: ready, steady, glow.",
+        "year": "2022",
+        "journal": "The British journal of surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39014738",
+        "title": "DNA Glow.",
+        "year": "2020",
+        "journal": "Scientific American",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29895910",
+        "title": "Glow-in-the-dark semiconductor seashells.",
+        "year": "2018",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21853711",
+        "title": "Warm glow.",
+        "year": "2011",
+        "journal": "Journal of Christian nursing : a quarterly publication of Nurses Christian Fellowship",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "5704880",
+        "title": "Butterfly glow.",
+        "year": "1968",
+        "journal": "Journal of ultrastructure research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37117620",
+        "title": "A blueprint for glow tag engineering.",
+        "year": "2022",
+        "journal": "Nature reviews. Chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41734018",
+        "title": "Glow in the dark.",
+        "year": "2026",
+        "journal": "Orbit (Amsterdam, Netherlands)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37899018",
+        "title": "Does artificial light at night alter moth community composition?",
+        "year": "2023",
+        "journal": "Philosophical transactions of the Royal Society of London. Series B, Biological sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "545118",
+        "title": "Thermoluminescence in hydroxyapatite.",
+        "year": "1979",
+        "journal": "Medical physics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32020101",
+        "title": "Encoding the glow.",
+        "year": "2020",
+        "journal": "Nature methods",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38301696",
+        "title": "The GLOW trial in chronic lymphocytic leukaemia.",
+        "year": "2024",
+        "journal": "The Lancet. Oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38301697",
+        "title": "The GLOW trial in chronic lymphocytic leukaemia.",
+        "year": "2024",
+        "journal": "The Lancet. Oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41264674",
+        "title": "Scrub Nurse in the Glow.",
+        "year": "2026",
+        "journal": "The Journal of bone and joint surgery. American volume",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39660070",
+        "title": "Warm glow feelings can promote green behavior.",
+        "year": "2024",
+        "journal": "PNAS nexus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37151801",
+        "title": "Indocyanine Green-based Glow Nanoparticles Probe for Cancer Imaging.",
+        "year": "2023",
+        "journal": "Nanotheranostics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37035117",
+        "title": "Green synthesis of MgO nanoparticles and its antibacterial properties.",
+        "year": "2023",
+        "journal": "Frontiers in chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19361016",
+        "title": "Intellectual glow worms.",
+        "year": "2009",
+        "journal": "Journal of allied health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26119157",
+        "title": "Vimentin gets a new glow from zinc.",
+        "year": "2015",
+        "journal": "Oncotarget",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10625361",
+        "title": "Glow worm.",
+        "year": "2000",
+        "journal": "Nature biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32417079",
+        "title": "Neonatal Hypoglycemia: GLOW at the End of the Tunnel?",
+        "year": "2020",
+        "journal": "The Journal of pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37819257",
+        "title": "\"Glow ELISA\": sensitive immunoassay with minimal equipment and stable reagents.",
+        "year": "2023",
+        "journal": "The Analyst",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35486816",
+        "title": "Glow and Flash Adjustable Chemiluminescence with Tunable Waveband from the Same CuInS(2)@ZnS Nanocrystal Luminophore.",
+        "year": "2022",
+        "journal": "Analytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37931289",
+        "title": "Thermoluminescence Characteristics of Copper and Terbium Co-Doped Lithium Tetraborate Glass.",
+        "year": "2023",
+        "journal": "Radiation research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17813423",
+        "title": "THE GLOW-LAMP.",
+        "year": "1885",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32713973",
+        "title": "On the Emergence Mechanism of Carrot Sprites.",
+        "year": "2020",
+        "journal": "Geophysical research letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39336333",
+        "title": "Impact of Glow-Discharge Nitriding Technology on the Properties of 3D-Printed Grade 2 Titanium Alloy.",
+        "year": "2024",
+        "journal": "Materials (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40866666",
+        "title": "Glow-in-the-dark houseplants shine in rainbow of colours.",
+        "year": "2025",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40590625",
+        "title": "Direct and Glow Chemiluminescence of Dual-Stabilizer-Capped Au Nanocrystals for Automatic Immunoassays.",
+        "year": "2025",
+        "journal": "Analytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38301698",
+        "title": "The GLOW trial in chronic lymphocytic leukaemia - Authors' reply.",
+        "year": "2024",
+        "journal": "The Lancet. Oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36060254",
+        "title": "Grid batch-dependent tuning of glow discharge parameters.",
+        "year": "2022",
+        "journal": "Frontiers in molecular biosciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35200019",
+        "title": "GLOW: A Workflow Integrating Gaussian-Accelerated Molecular Dynamics and Deep Learning for Free Energy Profiling.",
+        "year": "2022",
+        "journal": "Journal of chemical theory and computation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37681674",
+        "title": "We Glow Together: A Dialogue on Luminescent Compounds.",
+        "year": "2023",
+        "journal": "Inorganic chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36718839",
+        "title": "Cera-Glow, ferment lysates of Lacticaseibacillus rhamnosus IDCC 3201, improves skin barrier function in clinical study.",
+        "year": "2023",
+        "journal": "Journal of cosmetic dermatology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

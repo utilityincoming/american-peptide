@@ -72,7 +72,7 @@ import CompoundStructureCard from '@/components/StructurePreview'
 import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import CompoundDossier, { type CompareRow } from '@/components/CompoundDossier'
-import { getCompoundRecord } from '@/lib/compound-source'
+import { getCompoundRecord } from '@/lib/compound-records'
 import { presentCompound, compoundEntityInput, type CompoundView } from '@/lib/compound-presenter'
 import { comparisonHref } from '@/lib/comparison-ids'
 import {
@@ -88,9 +88,9 @@ const SITE = 'https://americanpeptide.com'
 export const revalidate = 86400
 
 function viewOf(slug: string): CompoundView {
-  const found = getCompoundRecord(slug)
-  if (!found) throw new Error(`no compound record for catalog slug '${slug}'`)
-  return presentCompound(found.record, found.origin)
+  const record = getCompoundRecord(slug)
+  if (!record) throw new Error(`no compound record for catalog slug '${slug}'`)
+  return presentCompound(record)
 }
 
 interface RouteParams {

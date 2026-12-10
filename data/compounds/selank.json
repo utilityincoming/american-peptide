@@ -1,0 +1,337 @@
+{
+  "slug": "selank",
+  "name": "Selank",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C33H57N11O9",
+    "source": "pubchem:11765600"
+  },
+  "molecularWeight": {
+    "value": 751.9,
+    "unit": "g/mol",
+    "source": "pubchem:11765600"
+  },
+  "cas": {
+    "value": "129954-34-3",
+    "source": "pubchem:11765600#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 11765600,
+    "source": "pubchem:11765600"
+  },
+  "sequence": {
+    "value": "TKPRPGP",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:11765600",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SELANK%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Selank&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Selank%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 68,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "32342318",
+        "title": "Functional Connectomic Approach to Studying Selank and Semax Effects.",
+        "year": "2020",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36322304",
+        "title": "Selank, a Peptide Analog of Tuftsin, Attenuates Aversive Signs of Morphine Withdrawal in Rats.",
+        "year": "2022",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32621722",
+        "title": "The Influence of Selank on the Level of Cytokines Under the Conditions of \"Social\" Stress.",
+        "year": "2021",
+        "journal": "Current reviews in clinical and experimental pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26924987",
+        "title": "Selank Administration Affects the Expression of Some Genes Involved in GABAergic Neurotransmission.",
+        "year": "2016",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28293190",
+        "title": "GABA, Selank, and Olanzapine Affect the Expression of Genes Involved in GABAergic Neurotransmission in IMR-32 Cells.",
+        "year": "2017",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28853100",
+        "title": "Effect of Selank on Functional State of Rat Hepatocytes under Conditions of Restraint Stress.",
+        "year": "2017",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28361410",
+        "title": "Effect of Selank on Spontaneous Synaptic Activity of Rat Hippocampal CA1 Neurons.",
+        "year": "2017",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31625062",
+        "title": "Selank, Peptide Analogue of Tuftsin, Protects Against Ethanol-Induced Memory Impairment by Regulating of BDNF Content in the Hippocampus and Prefrontal Cortex in Rats.",
+        "year": "2019",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27878720",
+        "title": "Selank Inhibits Ethanol-Induced Hyperlocomotion and Manifestation of Behavioral Sensitization in DBA/2 Mice.",
+        "year": "2016",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28745220",
+        "title": "Tuftsin - Properties and Analogs.",
+        "year": "2017",
+        "journal": "Current medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26356395",
+        "title": "[Optimization of the treatment of anxiety disorders with selank].",
+        "year": "2015",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18577961",
+        "title": "[Immunomodulatory effects of selank in patients with anxiety-asthenic disorders].",
+        "year": "2008",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15835541",
+        "title": "[Effect of new synthetic anxiolytic selank on gastric wall blood flow and mesenteryc lymphatic vessels contractility in anesthetized rats].",
+        "year": "2005",
+        "journal": "Rossiiskii fiziologicheskii zhurnal imeni I.M. Sechenova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29787664",
+        "title": "[COMPARISON OF PHARMACOLOGICAL EFFECTS OF HEPTAPEPTIDE SELANK AFTER INTRANASAL AND INTRAPERITONEAL ADMINISTRATION TO BALB/c AND C57BL/6 MICE.].",
+        "year": "2016",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20919548",
+        "title": "[Experimental optimization of learning and memory processes by selank].",
+        "year": "2010",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18019011",
+        "title": "Selank and its metabolites maintain homeostasis in the gastric mucosa.",
+        "year": "2007",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19093364",
+        "title": "[Effects of heptapeptide selank on the content of monoamines and their metabolites in the brain of BALB/C and C57Bl/6 mice: a comparative study].",
+        "year": "2008",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24291245",
+        "title": "The temporary dynamics of inflammation-related genes expression under tuftsin analog Selank action.",
+        "year": "2014",
+        "journal": "Molecular immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31236882",
+        "title": "State of Colon Microbiota in Rats during Chronic Restraint Stress and Selank Treatment.",
+        "year": "2019",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18197389",
+        "title": "Use of Selank to correct measures of integrative brain activity and biogenic amine levels in adult rats resulting from antenatal hypoxia.",
+        "year": "2008",
+        "journal": "Neuroscience and behavioral physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12449836",
+        "title": "[Optimizing action of synthetic peptide Selank on active avoidance conditioning test in rats].",
+        "year": "2002",
+        "journal": "Zhurnal vysshei nervnoi deiatelnosti imeni I P Pavlova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24913576",
+        "title": "Efficacy of peptide anxiolytic selank during modeling of withdrawal syndrome in rats with stable alcoholic motivation.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28702721",
+        "title": "Peptides semax and selank affect the behavior of rats with 6-OHDA induced PD-like parkinsonism.",
+        "year": "2017",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30255741",
+        "title": "Peptide-based Anxiolytics: The Molecular Aspects of Heptapeptide Selank Biological Activity.",
+        "year": "2018",
+        "journal": "Protein and peptide letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11550013",
+        "title": "The inhibitory effect of Selank on enkephalin-degrading enzymes as a possible mechanism of its anxiolytic activity.",
+        "year": "2001",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32651826",
+        "title": "Morphological Changes in the Large Intestine of Rats Subjected to Chronic Restraint Stress and Treated with Selank.",
+        "year": "2020",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19882898",
+        "title": "[Antiviral activity of immunomodulator Selank in experimental influenza infection].",
+        "year": "2009",
+        "journal": "Voprosy virusologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11443939",
+        "title": "[Semax and selank inhibit the enkephalin-degrading enzymes from human serum]].",
+        "year": "2001",
+        "journal": "Bioorganicheskaia khimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14969422",
+        "title": "Selank and short peptides of the tuftsin family in the regulation of adaptive behavior in stress.",
+        "year": "2003",
+        "journal": "Neuroscience and behavioral physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17385425",
+        "title": "[Selank-induced normalizing effects on the integrative brain activity and biogenic amine level disorders due to antenatal hypoxia].",
+        "year": "2006",
+        "journal": "Rossiiskii fiziologicheskii zhurnal imeni I.M. Sechenova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17415472",
+        "title": "Naloxone-blocked depriming effect of anxiolytic selank on apomorphine-induced behavioral manifestations of hyperfunction of dopamine system.",
+        "year": "2006",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29181670",
+        "title": "Anticoagulant Effects of Arginine-Containing Peptides of the Glyproline Family (His-Phe-Arg-Trp-Pro-Gly-Pro and Thr-Lys-Pro-Arg-Pro-Gly-Pro) Revealed by Thromboelastography.",
+        "year": "2017",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19803361",
+        "title": "[Comparison of the effects of selank and tuftsin on the metabolism of serotonin in the brain of rats pretreated with PCPA].",
+        "year": "2009",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12432865",
+        "title": "Effects of Selank on behavioral reactions and activities of plasma enkephalin-degrading enzymes in mice with different phenotypes of emotional and stress reactions.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21609736",
+        "title": "Expression of inflammation-related genes in mouse spleen under tuftsin analog Selank.",
+        "year": "2011",
+        "journal": "Regulatory peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15837162",
+        "title": "Natural and hybrid (\"chimeric\") stable regulatory glyproline peptides.",
+        "year": "2005",
+        "journal": "Pathophysiology : the official journal of the International Society for Pathophysiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18683497",
+        "title": "Effect of selank on cognitive processes after damage inflicted to the cerebral catecholamine system during early ontogeny.",
+        "year": "2007",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24450168",
+        "title": "[Transcriptome alteration in hippocampus under the treatment of tuftsin analog Selank].",
+        "year": "2013",
+        "journal": "Zhurnal vysshei nervnoi deiatelnosti imeni I P Pavlova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18841804",
+        "title": "Intranasal administration of the peptide Selank regulates BDNF expression in the rat hippocampus in vivo.",
+        "year": "2008",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

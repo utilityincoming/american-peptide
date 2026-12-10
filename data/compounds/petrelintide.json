@@ -1,0 +1,268 @@
+{
+  "slug": "petrelintide",
+  "name": "Petrelintide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C185H305N49O61",
+    "source": "pubchem:172915807"
+  },
+  "molecularWeight": {
+    "value": 4192,
+    "unit": "g/mol",
+    "source": "pubchem:172915807"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 2766385-23-1 (pubchem:172915807); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 172915807,
+    "source": "pubchem:172915807"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ZP8396%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Petrelintide+OR+ZP8396&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 12,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07843498",
+        "title": "A Phase III Study to Evaluate the Efficacy and Safety of Petrelintide in Participants With Overweight or Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07843485",
+        "title": "A Phase III Study to Evaluate the Efficacy and Safety of Petrelintide in Participants With Overweight or Obesity and Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07843472",
+        "title": "A Phase III Study to Evaluate the Efficacy and Safety of Petrelintide in Participants With Overweight or Obesity and Established Cardiovascular Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight",
+          "Cardiovascular Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07589686",
+        "title": "A Dose-Finding Study of Petrelintide With Enicepatide (RO7795068) in Adults With Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06951854",
+        "title": "Phase II Clinical Trial to Evaluate the Efficacy and Safety of NV01-A02 in Children With Autism Spectrum Disorder",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Autism Spectrum Disorder (ASD"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06926842",
+        "title": "Efficacy and Safety of Petrelintide in Participants With Overweight or Obesity and Type 2 Diabetes (ZUPREME 2)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Type 2 Diabetes",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06662539",
+        "title": "Once-weekly Petrelintide Versus Placebo for Obesity or Overweight With Co-morbidities",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07682818",
+        "title": "Pharmacokinetics of Petrelintide in Participants With Impaired Hepatic Function",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Impaired Hepatic Function"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07338214",
+        "title": "Investigating the Pharmacokinetics of Petrelintide Using Different Drug Product Concentrations",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07076030",
+        "title": "Pharmacokinetics of Petrelintide Following Administration to Participants With Impaired Renal Function",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Renal Impairment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05613387",
+        "title": "A Research Study Looking at the Safety of Multiple Doses of ZP8396 and How it Works in the Body of Healthy Participants",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Healthy Volunteers",
+          "Obese"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05096598",
+        "title": "A First-in-human Study Looking at the Safety of ZP8396 and How it Works in the Body of Healthy Trial Participants",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Petrelintide%22%5Btiab%5D+OR+%22ZP8396%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 9,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40608546",
+        "title": "Discovery of BGM1812, a Novel Dual Amylin and Calcitonin Receptor Agonist for Obesity Treatment.",
+        "year": "2025",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41217931",
+        "title": "Development of Petrelintide: a Potent, Stable, Long-Acting Human Amylin Analogue.",
+        "year": "2025",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42452898",
+        "title": "Amylin Analogs: The Next Major Class of Weight Loss Therapy: A Review of Experimental Data and Early-Phase Clinical Trials.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41344603",
+        "title": "Amylin receptors as therapeutic targets in obesity: Emerging peptide-based strategies.",
+        "year": "2026",
+        "journal": "Vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42810355",
+        "title": "Petrelintide, a human amylin analogue for the treatment of obesity (ZUPREME 1): a randomised, double-blind, placebo-controlled, phase 2 trial.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42017294",
+        "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of Petrelintide for Weight Management: Two Randomized, Controlled Phase 1 Trials.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41747885",
+        "title": "Long-acting amylin-related peptides as therapies for obesity and type 2 diabetes.",
+        "year": "2026",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42586227",
+        "title": "Beyond GLP-1: Amylin-based pharmacotherapy and the search for better-tolerated weight-loss drugs.",
+        "year": "2026",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42810353",
+        "title": "Petrelintide and the evolving role of amylin agonism in obesity.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "slug": "klow",
+  "name": "KLOW",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500, kpv; identifiers are recorded per component."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500, kpv; identifiers are recorded per component."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500, kpv; identifiers are recorded per component."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500, kpv; identifiers are recorded per component."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500, kpv; identifiers are recorded per component."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GHK-CU%20%2B%20BPC-157%20%2B%20TB-500%20%2B%20KPV%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "A blend of ghk-cu, bpc-157, tb-500, kpv; identifiers are recorded per component."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=KLOW+OR+%22KLOW+blend%22+OR+%22GHK-Cu+%2B+BPC-157+%2B+TB-500+%2B+KPV%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22KLOW%22%5Btiab%5D+OR+%22KLOW+blend%22%5Btiab%5D+OR+%22GHK-Cu+%2B+BPC-157+%2B+TB-500+%2B+KPV%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 32,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "21204317",
+        "title": "(R)-(-)-2-Chloro-N-[1-(11)C-propyl]n-propylnorapomorphine.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641398",
+        "title": "(-)-N-[(11)C]Propyl-norapomorphine.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641389",
+        "title": "(+/-)-2-(N-Cyclohexylethyl-N-[(11)C]propyl)amino-5-hydroxytetralin.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641295",
+        "title": "(R,S)-2-(N-Propyl-N-5'-[(18)F]fluoropentyl)amino-5-hydroxytetralin.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641325",
+        "title": "(R,S)-2-(N-Propyl-N-1'-[(11)C]-propyl)amino-5-hydroxytetralin.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641879",
+        "title": "(R)-2-[(11)C]Methoxy-N-n-propylnorapomorphine.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41384503",
+        "title": "Steepest near-infrared spectroscopy-derived deoxygenation slopes during arterial occlusions provide more reliable assessments of muscle mitochondrial capacity.",
+        "year": "2026",
+        "journal": "Experimental physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641608",
+        "title": "[(11)C](+)-4-N-Propyl-,3,4a,5,6,10b-hexahydro-2H-naphth[1,2-b][1,4]-oxazin-9-ol.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28551786",
+        "title": "Mitochondrial Bioenergetics During Ischemia and Reperfusion.",
+        "year": "2017",
+        "journal": "Advances in experimental medicine and biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36796104",
+        "title": "Ferroelectric Domain Wall Engineering Enables Thermal Modulation in PMN-PT Single Crystals.",
+        "year": "2023",
+        "journal": "Advanced materials (Deerfield Beach, Fla.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35930524",
+        "title": "Near-infrared spectroscopy estimation of combined skeletal muscle oxidative capacity and O(2) diffusion capacity in humans.",
+        "year": "2022",
+        "journal": "The Journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24824161",
+        "title": "Sailing between Scylla and Charybdis: the high serum K-low dialysate K quandary.",
+        "year": "2014",
+        "journal": "Seminars in dialysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7910948",
+        "title": "N-0923, a selective dopamine D2 receptor agonist, is efficacious in rat and monkey models of Parkinson's disease.",
+        "year": "1994",
+        "journal": "Movement disorders : official journal of the Movement Disorder Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7791095",
+        "title": "[3H]WIN 35,428 ([3H]CFT) binds to multiple charge-states of the solubilized dopamine transporter in primate striatum.",
+        "year": "1995",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41747650",
+        "title": "Dietary potassium and fiber intake, survival, and health-related quality of life, in a prospective multi-center hemodialysis cohort.",
+        "year": "2026",
+        "journal": "Clinical nutrition (Edinburgh, Scotland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9125453",
+        "title": "Identification of time-varying stiffness dynamics of the human ankle joint during an imposed movement.",
+        "year": "1997",
+        "journal": "Experimental brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2194822",
+        "title": "Paraxanthine displaces the binding of [3H]SCH 23390 from rat striatal membranes.",
+        "year": "1990",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28527376",
+        "title": "The effectiveness of cutoff walls to control saltwater intrusion in multi-layered coastal aquifers: Experimental and numerical study.",
+        "year": "2017",
+        "journal": "Journal of environmental management",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41602453",
+        "title": "Exploring the physiological limits of aging: a case study of the male 50-km world record in the 80+ age category.",
+        "year": "2025",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17644676",
+        "title": "Differential heating and cooling rates in bigeye tuna (Thunnus obesus Lowe): a model of non-steady state heat exchange.",
+        "year": "2007",
+        "journal": "The Journal of experimental biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21325756",
+        "title": "Aquaporin-1 expression in canine peripheral erythrocytes and its relation to cell volume.",
+        "year": "2011",
+        "journal": "Experimental animals",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "462528",
+        "title": "Extracellular fluid of the kidney preserved by the Collins technique.",
+        "year": "1979",
+        "journal": "Transplantation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1908906",
+        "title": "Polyamines and the calcium paradox in rat hearts.",
+        "year": "1991",
+        "journal": "Journal of molecular and cellular cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9681183",
+        "title": "Ca uptake by heart cells: II. Most entering Ca appears to leave without mixing with the sarcoplasmic reticulum Ca pool.",
+        "year": "1998",
+        "journal": "Cell calcium",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7207642",
+        "title": "The use of the De Deckere-Ten Hoor preparation for study of nicotinic and potassium-evoked dopamine beta-hydroxylase release from the rabbit heart.",
+        "year": "1980",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23643742",
+        "title": "How does hemoglobin generate such diverse functionality of physiological relevance?",
+        "year": "2013",
+        "journal": "Biochimica et biophysica acta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37581005",
+        "title": "Calibration and simulation of a silicon dosemeter for ambient dose equivalent in low-earth orbit space.",
+        "year": "2023",
+        "journal": "Radiation protection dosimetry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641291",
+        "title": "(+/-)-2-(N-Phenethyl-N-1'-[(11)C]propyl)amino-5-hydroxytetralin.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40285365",
+        "title": "Oxidative and O(2) diffusive function in triceps brachii of recreational to world class swimmers.",
+        "year": "2025",
+        "journal": "Experimental physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21994970",
+        "title": "N-(4-(4-(2-(2-[(18)F]Fluoroethoxy)phenyl)piperazine-1-yl)butyl)-4-(3-thienyl)benzamide.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7514614",
+        "title": "Characterization of regulatory volume decrease in the THP-1 and HL-60 human myelocytic cell lines.",
+        "year": "1994",
+        "journal": "Journal of cellular physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3795262",
+        "title": "Imaging intracellular elemental distribution and ion fluxes in cultured cells using ion microscopy: a freeze-fracture methodology.",
+        "year": "1986",
+        "journal": "Journal of microscopy",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

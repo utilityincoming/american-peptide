@@ -1,0 +1,161 @@
+{
+  "slug": "b7-33",
+  "name": "B7-33",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "value": "1818415-56-3",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P04090",
+    "source": "uniprot:P04090"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22RELAXIN%20B7-33%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=B7-33+OR+%22Single-chain+relaxin%22+OR+%22relaxin+B7-33%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22B7-33%22%5Btiab%5D+OR+%22Single-chain+relaxin%22%5Btiab%5D+OR+%22relaxin+B7-33%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 15,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "30641102",
+        "title": "Single chain peptide agonists of relaxin receptors.",
+        "year": "2019",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41430305",
+        "title": "Dual-functional nanovesicles simultaneously inhibit stromal fibrosis and angiogenesis to suppress cholangiocarcinoma progression.",
+        "year": "2025",
+        "journal": "Journal of nanobiotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36753958",
+        "title": "The single-chain relaxin mimetic, B7-33, maintains the cardioprotective effects of relaxin and more rapidly reduces left ventricular fibrosis compared to perindopril in an experimental model of cardiomyopathy.",
+        "year": "2023",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31713411",
+        "title": "Coatings Releasing the Relaxin Peptide Analogue B7-33 Reduce Fibrotic Encapsulation.",
+        "year": "2019",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33908676",
+        "title": "Assessment of renal fibrosis and anti-fibrotic agents using a novel diagnostic and stain-free second-harmonic generation platform.",
+        "year": "2021",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41382190",
+        "title": "Immune cell uptake of glycinated nanoparticles conjugated to anti-fibrotic peptides enables their prolonged activity and oral administration.",
+        "year": "2025",
+        "journal": "Journal of biomedical science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37047588",
+        "title": "A Lipidated Single-B-Chain Derivative of Relaxin Exhibits Improved In Vitro Serum Stability without Altering Activity.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1633650",
+        "title": "An HLA study in 74 Danish haemochromatosis patients and in 21 of their families.",
+        "year": "1992",
+        "journal": "Clinical genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34159282",
+        "title": "Analgesic effect of central relaxin receptor activation on persistent inflammatory pain in mice: behavioral and neurochemical data.",
+        "year": "2021",
+        "journal": "Pain reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23582346",
+        "title": "Treatment of hepatocellular carcinoma in Child-Pugh B patients.",
+        "year": "2013",
+        "journal": "Digestive and liver disease : official journal of the Italian Society of Gastroenterology and the Italian Association for the Study of the Liver",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8406520",
+        "title": "Study of HLA antigens in patients with osteosarcoma.",
+        "year": "1993",
+        "journal": "Human heredity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28478069",
+        "title": "B7-33 replicates the vasoprotective functions of human relaxin-2 (serelaxin).",
+        "year": "2017",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37628851",
+        "title": "Further Developments towards a Minimal Potent Derivative of Human Relaxin-2.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32295457",
+        "title": "B7-33, a Functionally Selective Relaxin Receptor 1 Agonist, Attenuates Myocardial Infarction-Related Adverse Cardiac Remodeling in Mice.",
+        "year": "2020",
+        "journal": "Journal of the American Heart Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30155023",
+        "title": "A single-chain derivative of the relaxin hormone is a functionally selective agonist of the G protein-coupled receptor, RXFP1.",
+        "year": "2016",
+        "journal": "Chemical science",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

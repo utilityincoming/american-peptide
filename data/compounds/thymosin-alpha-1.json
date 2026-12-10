@@ -1,0 +1,661 @@
+{
+  "slug": "thymosin-alpha-1",
+  "name": "Thymosin Alpha-1",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C129H215N33O55",
+    "source": "pubchem:16130571"
+  },
+  "molecularWeight": {
+    "value": 3108.3,
+    "unit": "g/mol",
+    "source": "pubchem:16130571"
+  },
+  "cas": {
+    "value": "62304-98-7",
+    "source": "pubchem:16130571#xrefs-RN",
+    "note": "PubChem also lists 1337515-90-8, 69440-99-9, 69521-94-4."
+  },
+  "pubchemCid": {
+    "value": 16130571,
+    "source": "pubchem:16130571"
+  },
+  "sequence": {
+    "value": "SDAAVDTSSEITTKDLKEKKEVVEEAEN",
+    "modifications": {
+      "nTerm": "acetyl (Ac-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:16130571",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ZADAXIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22Thymosin+Alpha-1%22+OR+Thymalfasin+OR+Zadaxin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 28,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07922954",
+        "title": "Thymosin Alpha 1 and IgM Levels in Sepsis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02281266",
+        "title": "Thymalfasin Adjuvant Therapy in Hepatitis B Virus (HBV)-Related Hepatocellular Carcinoma (HCC) After Curative Resection",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Curable Hepatitis B Virus-Related Hepatocellular Carcinoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00040027",
+        "title": "Thymosin Plus PEG-Interferon in Non-Cirrhotic Hepatitis C Patients Who Did Not Respond to Interferon or Interferon Plus Ribavirin",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatitis C",
+          "Hepatitis C, Chronic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00039962",
+        "title": "Thymosin Plus PEG-Interferon in Hepatitis C Patients With Cirrhosis Who Did Not Respond to Interferon or Interferon Plus Ribavirin",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatitis C",
+          "Hepatitis C, Chronic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07884201",
+        "title": "Thymalfasin Combined With Chemotherapy and Immunotherapy in TNBC Neoadjuvant Treatment",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Breast Cancer",
+          "TNBC - Triple-Negative Breast Cancer",
+          "Immunotherapy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07780721",
+        "title": "Study of Adebrelimab Combined With Thymalfasin and Chemotherapy for Neoadjuvant Treatment of Esophageal Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Esophageal Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06829355",
+        "title": "\"Thymalfasin Immunotherapy Study with Triple Regimen in Advanced MSS/pMMR Colorectal Cancer\"",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "MCRC"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06584006",
+        "title": "Thymalfasin and Recombinant Human IL-2 Injections in Treating Lymphocytopenia for Patients With Malignant Hematological Tumors",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Hematological Malignancy",
+          "Lymphocytopenia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06573398",
+        "title": "Radiotherapy With Sequential Chemotherapy Combined With PD-1 Inhibitor and Thymalfasin for BRPC",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Carcinoma, Pancreatic Ductal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06461910",
+        "title": "Efficacy and Safety of Anti-PD-1, Thymalfasin, and SOX in Neoadjuvant Treatment of cStage III Gastric/Gastroesophageal Junction Adenocarcinoma",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Gastric Cancer",
+          "Esophagogastric Junction Adenocarcinoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06056804",
+        "title": "Neoadjuvant Chemoradiotherapy Combined With PD-1 Inhibitor and Thymalfasin for pMMR/MSS Locally Advanced Mid-low Rectal Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Locally Advanced Rectal Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05790447",
+        "title": "Thymalfasin-based PRaG Mode for Advanced Refractory Solid Tumors",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Advanced Solid Tumor",
+          "Refractory Tumor"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04487444",
+        "title": "Thymalfasin (Thymosin Alpha 1) to Treat COVID-19 Infection",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Covid19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04428008",
+        "title": "Thymosin Alpha 1 to Prevent COVID-19 Infection in Renal Dialysis Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "COVID-19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02906163",
+        "title": "First Line Bio-immunotherapy With Thymosin Alpha 1 in Patients With Sensitizing EGFR Mutation Positive Non Small Cell Lung Cancer Who Are Taking Standard of Care Therapy",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "EGFR Mutation Positive Non Small Cell Lung Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02906150",
+        "title": "Thymosin Alpha 1 Plus Maintenance Therapy With the Standard of Care (SoC) in Patients With Metastatic Non-Small Cell Lung Cancer (NSCLC), EGFR Wild Type",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Non-Small Cell Lung Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02646189",
+        "title": "Therapeutic Safety and Efficacy of REP 2139 (REP 9AC') in HBV Infected Patients",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatitis B, Chronic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02545751",
+        "title": "SBRT Combined With Thymalfasin for Metastatic Esophageal Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Esophageal Cancer",
+          "Metastatic Esophageal Cancer",
+          "Stereotactic Body Radiation Therapy",
+          "Thymalfasin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02542930",
+        "title": "Abscopal Effect for Metastatic Non-small Cell Lung Cancer.",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Non-small Cell Lung Cancer",
+          "Metastatic Non-small Cell Lung Cancer",
+          "Radiotherapy",
+          "Thymalfasin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02542137",
+        "title": "Abscopal Effect for Metastatic Small Cell Lung Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Small Cell Lung Cancer",
+          "Radiotherapy",
+          "Thymalfasin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02535988",
+        "title": "Abscopal Effect for Metastatic Colorectal Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Colorectal Cancer",
+          "Metastatic Colorectal Cancer",
+          "Thymalfasin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00082082",
+        "title": "A Trial of Thymalfasin in Adult Patients With Hepatocellular Carcinoma",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Carcinoma, Hepatocellular"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06821100",
+        "title": "Thymalfasin (Thymosin Alpha 1; Ta1) as an Enhancer of Vaccine Response Among Older Adults Receiving Booster Doses of COVID-19 Vaccine",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Vaccine Response",
+          "COVID-19 Vaccine",
+          "Immune Response to Covid 19 Vaccination"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00001036",
+        "title": "The Safety and Effectiveness of a Type of Interleukin-2 Plus Zidovudine Plus Thymosin in HIV-Positive Patients With and Without Symptoms of Infection",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "HIV Infections"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04963712",
+        "title": "Zadaxin and HIV-positive Patients With Immune Reconstitution Disorder",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "HIV-1-infection"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Thymosin+Alpha-1%22%5Btiab%5D+OR+%22Thymalfasin%22%5Btiab%5D+OR+%22Zadaxin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 633,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "11381492",
+        "title": "Thymosin alpha-1.",
+        "year": "2001",
+        "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27450728",
+        "title": "Structures of Thymosin Proteins.",
+        "year": "2016",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36056913",
+        "title": "A Pilot Trial of Thymalfasin (Thymosin-α-1) to Treat Hospitalized Patients With Hypoxemia and Lymphocytopenia Due to Coronavirus Disease 2019 Infection.",
+        "year": "2023",
+        "journal": "The Journal of infectious diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37743481",
+        "title": "Thymalfasin therapy accelerates COVID-19 pneumonia rehabilitation through anti-inflammatory mechanisms.",
+        "year": "2023",
+        "journal": "Pneumonia (Nathan Qld.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30063865",
+        "title": "Unmet needs in cystic fibrosis.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7806429",
+        "title": "T-cell adjuvants.",
+        "year": "1994",
+        "journal": "International journal of immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9629262",
+        "title": "Thymic endocrinology.",
+        "year": "1998",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30063866",
+        "title": "Thymosin alpha 1 treatment for patients with sepsis.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38131310",
+        "title": "Therapeutic applications of thymosin peptides: a patent landscape 2018-present.",
+        "year": "2023",
+        "journal": "Expert opinion on therapeutic patents",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38903817",
+        "title": "Phenotypic drug discovery: a case for thymosin alpha-1.",
+        "year": "2024",
+        "journal": "Frontiers in medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27450734",
+        "title": "Immune Modulation with Thymosin Alpha 1 Treatment.",
+        "year": "2016",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7922712",
+        "title": "Clinical applications of thymosin alpha-1.",
+        "year": "1994",
+        "journal": "Cancer investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35364609",
+        "title": "Thymosin α-1 Reverses M2 Polarization of Tumor-Associated Macrophages during Efferocytosis.",
+        "year": "2022",
+        "journal": "Cancer research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36812669",
+        "title": "Thymosin α-1 in cancer therapy: Immunoregulation and potential applications.",
+        "year": "2023",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2493778",
+        "title": "[Immunostimulants--therapeutic aspects].",
+        "year": "1989",
+        "journal": "Archiv fur Geschwulstforschung",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1899869",
+        "title": "Nuclear targeting of prothymosin alpha.",
+        "year": "1991",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31067016",
+        "title": "Thymosin alpha-1; a natural peptide inhibits cellular proliferation, cell migration, the level of reactive oxygen species and promotes the activity of antioxidant enzymes in human lung epithelial adenocarcinoma cell line (A549).",
+        "year": "2019",
+        "journal": "Environmental toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26098768",
+        "title": "Historical review of thymosin α 1 in infectious diseases.",
+        "year": "2015",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36871535",
+        "title": "Thymosin alpha 1 - Reimagine its broader applications in the immuno-oncology era.",
+        "year": "2023",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42641753",
+        "title": "Thymosin α-1 in cancer therapy: Immunomodulatory mechanisms, clinical applications, and translational perspectives.",
+        "year": "2026",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25640173",
+        "title": "Thymosin alpha-1 treatment in chronic hepatitis B.",
+        "year": "2015",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15641208",
+        "title": "Thymalfasin (thymosin-alpha 1) therapy in patients with chronic hepatitis B.",
+        "year": "2004",
+        "journal": "Journal of gastroenterology and hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36989892",
+        "title": "Thymosin alpha 1 restores the immune homeostasis in lymphocytes during Post-Acute sequelae of SARS-CoV-2 infection.",
+        "year": "2023",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37701432",
+        "title": "Mechanism and clinical application of thymosin in the treatment of lung cancer.",
+        "year": "2023",
+        "journal": "Frontiers in immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15641209",
+        "title": "Combination therapy of thymalfasin (thymosin-alpha 1) and peginterferon alfa-2a in patients with chronic hepatitis C virus infection who are non-responders to standard treatment.",
+        "year": "2004",
+        "journal": "Journal of gastroenterology and hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15546253",
+        "title": "Thymalfasin: an immune system enhancer for the treatment of liver disease.",
+        "year": "2004",
+        "journal": "Journal of gastroenterology and hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33362999",
+        "title": "Thymosin alpha 1: A comprehensive review of the literature.",
+        "year": "2020",
+        "journal": "World journal of virology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36207535",
+        "title": "Identification and determination of structurally related peptide impurities in thymalfasin by liquid chromatography-high-resolution mass spectrometry.",
+        "year": "2022",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38883367",
+        "title": "Effect of thymalfasin on myeloid-derived suppressor cells in patients with non-small cell lung cancer.",
+        "year": "2024",
+        "journal": "American journal of translational research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31311979",
+        "title": "Bioactive Thymosin Alpha-1 Does Not Influence F508del-CFTR Maturation and Activity.",
+        "year": "2019",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3595856",
+        "title": "On the molecular size of thymosins.",
+        "year": "1987",
+        "journal": "FEBS letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37248723",
+        "title": "A Prospective and Randomized Control Study on Effects of Thymalfasin for Injection on Perioperative Immune Function and Long-term Prognosis of Patients with Colorectal Cancer.",
+        "year": "2024",
+        "journal": "Biotechnology & genetic engineering reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32749105",
+        "title": "Pharmacological and Genomic Approaches in Management of Cystic Fibrosis.",
+        "year": "2020",
+        "journal": "Critical reviews in eukaryotic gene expression",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17411155",
+        "title": "Dynamic behaviors on zadaxin getting into carbon nanotubes.",
+        "year": "2007",
+        "journal": "The Journal of chemical physics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33271780",
+        "title": "Covid-19-Associated Pulmonary Aspergillosis: The Other Side of the Coin.",
+        "year": "2020",
+        "journal": "Vaccines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7027442",
+        "title": "Thymosin stimulates secretion of luteinizing hormone-releasing factor.",
+        "year": "1981",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33506065",
+        "title": "Thymosin Alpha 1 Mitigates Cytokine Storm in Blood Cells From Coronavirus Disease 2019 Patients.",
+        "year": "2021",
+        "journal": "Open forum infectious diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10027483",
+        "title": "Pharmacokinetics of thymosin alpha1 after subcutaneous injection of three different formulations in healthy volunteers.",
+        "year": "1999",
+        "journal": "International journal of clinical pharmacology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17600289",
+        "title": "Thymalfasin for the treatment of chronic hepatitis C infection.",
+        "year": "2007",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15546255",
+        "title": "Combination therapy of thymalfasin (thymosin-alpha 1) and peginterferon alfa-2a in patients with chronic hepatitis C virus infection who are non-responders to standard treatment.",
+        "year": "2004",
+        "journal": "Journal of gastroenterology and hepatology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

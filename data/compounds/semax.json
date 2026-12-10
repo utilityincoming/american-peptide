@@ -1,0 +1,341 @@
+{
+  "slug": "semax",
+  "name": "Semax",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C37H51N9O10S",
+    "source": "pubchem:9811102"
+  },
+  "molecularWeight": {
+    "value": 813.9,
+    "unit": "g/mol",
+    "source": "pubchem:9811102"
+  },
+  "cas": {
+    "value": "80714-61-0",
+    "source": "pubchem:9811102#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 9811102,
+    "source": "pubchem:9811102"
+  },
+  "sequence": {
+    "value": "MEHFPGP",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:9811102",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SEMAX%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-recommended",
+    "detail": "The heptapeptide form was removed from Category 2 on April 22, 2026 and reviewed on the second day of the July 2026 PCAC meeting, which favored inclusion.",
+    "since": "2026-07-24",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semax&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Semax%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 210,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "32342318",
+        "title": "Functional Connectomic Approach to Studying Selank and Semax Effects.",
+        "year": "2020",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33418449",
+        "title": "Semax, synthetic ACTH(4-10) analogue, attenuates behavioural and neurochemical alterations following early-life fluvoxamine exposure in white rats.",
+        "year": "2021",
+        "journal": "Neuropeptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28875850",
+        "title": "Pharmacological Aspects of Neuro-Immune Interactions.",
+        "year": "2018",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28255762",
+        "title": "Semax, an analog of ACTH((4-7)), regulates expression of immune response genes during ischemic brain injury in rats.",
+        "year": "2017",
+        "journal": "Molecular genetics and genomics : MGG",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30225715",
+        "title": "Effects of Semax on the Default Mode Network of the Brain.",
+        "year": "2018",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40692165",
+        "title": "Semax peptide targets the μ opioid receptor gene Oprm1 to promote deubiquitination and functional recovery after spinal cord injury in female mice.",
+        "year": "2025",
+        "journal": "British journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41171324",
+        "title": "The Effect of Peptide Semax, an ACTH(4-10) Analogue, on Intracellular Calcium Dynamics in Rat Brain Neurons.",
+        "year": "2025",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29798983",
+        "title": "[The efficacy of semax in the tretament of patients at different stages of ischemic stroke].",
+        "year": "2018",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39767736",
+        "title": "ACTH-like Peptides Compensate Rat Brain Gene Expression Profile Disrupted by Ischemia a Day After Experimental Stroke.",
+        "year": "2024",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40496623",
+        "title": "Semax, a Copper Chelator Peptide, Decreases the Cu(II)-Catalyzed ROS Production and Cytotoxicity of aβ by Metal Ion Stripping and Redox Silencing.",
+        "year": "2025",
+        "journal": "Bioinorganic chemistry and applications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35080861",
+        "title": "Semax, a Synthetic Regulatory Peptide, Affects Copper-Induced Abeta Aggregation and Amyloid Formation in Artificial Membrane Models.",
+        "year": "2022",
+        "journal": "ACS chemical neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24661604",
+        "title": "The peptide semax affects the expression of genes related to the immune and vascular systems in rat brain focal ischemia: genome-wide transcriptional analysis.",
+        "year": "2014",
+        "journal": "BMC genomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16635254",
+        "title": "Semax, an analogue of adrenocorticotropin (4-10), binds specifically and increases levels of brain-derived neurotrophic factor protein in rat basal forebrain.",
+        "year": "2006",
+        "journal": "Journal of neurochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16362768",
+        "title": "Semax, an ACTH(4-10) analogue with nootropic properties, activates dopaminergic and serotoninergic brain systems in rodents.",
+        "year": "2005",
+        "journal": "Neurochemical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16996699",
+        "title": "Semax, an analogue of adrenocorticotropin (4-10), is a potential agent for the treatment of attention-deficit hyperactivity disorder and Rett syndrome.",
+        "year": "2007",
+        "journal": "Medical hypotheses",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27411820",
+        "title": "Semax prevents learning and memory inhibition by heavy metals.",
+        "year": "2016",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19633950",
+        "title": "Semax and Pro-Gly-Pro activate the transcription of neurotrophins and their receptor genes after cerebral ischemia.",
+        "year": "2010",
+        "journal": "Cellular and molecular neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42021992",
+        "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging.",
+        "year": "2026",
+        "journal": "Frontiers in aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23821048",
+        "title": "Semax corrects brain dysfunction caused by prenatal introduction of valproic acid.",
+        "year": "2013",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36553646",
+        "title": "Insight into Glyproline Peptides' Activity through the Modulation of the Inflammatory and Neurosignaling Genetic Response Following Cerebral Ischemia-Reperfusion.",
+        "year": "2022",
+        "journal": "Genes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21268834",
+        "title": "[Nootropic and analgesic effects of Semax following different routes of administration].",
+        "year": "2010",
+        "journal": "Rossiiskii fiziologicheskii zhurnal imeni I.M. Sechenova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23652441",
+        "title": "Stability of Semax acetyl to proteolysis in various biological media.",
+        "year": "2013",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25310602",
+        "title": "Semax, an ACTH4-10 peptide analog with high affinity for copper(II) ion and protective ability against metal induced cell toxicity.",
+        "year": "2015",
+        "journal": "Journal of inorganic biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28514338",
+        "title": "[A comparative chemoreactome analysis of mexidol].",
+        "year": "2017",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23888777",
+        "title": "[The effect of semax and its C-end peptide PGP on Vegfa gene expression in the rat brain during incomplete global ischemia].",
+        "year": "2013",
+        "journal": "Molekuliarnaia biologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27921334",
+        "title": "Synacton and individual activity of synthetic and natural corticotropins.",
+        "year": "2017",
+        "journal": "Journal of molecular recognition : JMR",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16996037",
+        "title": "Semax, an analog of ACTH(4-10) with cognitive effects, regulates BDNF and trkB expression in the rat hippocampus.",
+        "year": "2006",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28702721",
+        "title": "Peptides semax and selank affect the behavior of rats with 6-OHDA induced PD-like parkinsonism.",
+        "year": "2017",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36828803",
+        "title": "Synthetic corticotropins and the GABA-receptor system: Direct and delayed effects.",
+        "year": "2023",
+        "journal": "Chemical biology & drug design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15088389",
+        "title": "Effects of Semax on dopaminergic and serotoninergic systems of the brain.",
+        "year": "2004",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18204410",
+        "title": "Therapeutic possibility of \"Semax\" for depression.",
+        "year": "2008",
+        "journal": "CNS spectrums",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803132",
+        "title": "Semax attenuates the influence of neonatal maternal deprivation on the behavior of adolescent white rats.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11443939",
+        "title": "[Semax and selank inhibit the enkephalin-degrading enzymes from human serum]].",
+        "year": "2001",
+        "journal": "Bioorganicheskaia khimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17278839",
+        "title": "Specific binding of semax in different regions of the rat brain.",
+        "year": "2006",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12802399",
+        "title": "Effect of Semax peptide on survival of cultured rat pheochromocytoma cells during oxidative stress.",
+        "year": "2003",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12459874",
+        "title": "Therapy of peptic ulcer with semax peptide.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15341218",
+        "title": "The neuroprotective effects of Semax in conditions of MPTP-induced lesions of the brain dopaminergic system.",
+        "year": "2004",
+        "journal": "Neuroscience and behavioral physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14556513",
+        "title": "The heptapeptide SEMAX stimulates BDNF expression in different areas of the rat brain in vivo.",
+        "year": "2003",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34097675",
+        "title": "[The Peptide Drug ACTH(4-7)PGP (Semax) Suppresses mRNA Transcripts Encoding Proinflammatory Mediators Induced by Reversible Ischemia of the Rat Brain].",
+        "year": "2021",
+        "journal": "Molekuliarnaia biologiia",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

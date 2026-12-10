@@ -1,0 +1,76 @@
+{
+  "slug": "hgh-fragment-176-191",
+  "name": "HGH Fragment 176-191",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C78H123N23O22S2",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 1799.1,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C78H123N23O22S2 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "value": "66004-57-7",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "FLRIVQCRSVEGSCGF",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SOMATROPIN%20FRAGMENT%20176-191%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22HGH+Fragment+176-191%22+OR+%22HGH+Frag+176-191%22+OR+%22hGH+176-191%22+OR+%22Somatropin+fragment+176-191%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22HGH+Fragment+176-191%22%5Btiab%5D+OR+%22HGH+Frag+176-191%22%5Btiab%5D+OR+%22hGH+176-191%22%5Btiab%5D+OR+%22Somatropin+fragment+176-191%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 3,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "42395176",
+        "title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis: bridging the gap between clinical evidence and patient self-administration.",
+        "year": "2026",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35783198",
+        "title": "Human Growth Hormone Fragment 176-191 Peptide Enhances the Toxicity of Doxorubicin-Loaded Chitosan Nanoparticles Against MCF-7 Breast Cancer Cells.",
+        "year": "2022",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42328738",
+        "title": "Rapid and harmonized analytical workflow for the determination of peptidic and non-peptidic doping agents in dried and liquid blood matrices.",
+        "year": "2026",
+        "journal": "The Analyst",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

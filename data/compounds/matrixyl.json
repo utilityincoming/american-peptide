@@ -1,0 +1,299 @@
+{
+  "slug": "matrixyl",
+  "name": "Matrixyl (Palmitoyl Pentapeptide-4)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 802,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "214047-00-4",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KTTKS",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PAL-KTTKS%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Matrixyl+OR+%22Palmitoyl+Pentapeptide-4%22+OR+Pal-KTTKS&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Matrixyl%22%5Btiab%5D+OR+%22Palmitoyl+Pentapeptide-4%22%5Btiab%5D+OR+%22Pal-KTTKS%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 35,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "18492182",
+        "title": "Topical palmitoyl pentapeptide provides improvement in photoaged human facial skin.",
+        "year": "2005",
+        "journal": "International journal of cosmetic science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39422705",
+        "title": "Self-Assembly and Wound Healing Activity of Biomimetic Cycloalkane-Based Lipopeptides.",
+        "year": "2024",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38399273",
+        "title": "Liposome Encapsulation of the Palmitoyl-KTTKS Peptide: Structural and Functional Characterization.",
+        "year": "2024",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39783908",
+        "title": "Bioactive Glycyrrhizic Acid Ionic Liquid Self-Assembled Nanomicelles for Enhanced Transdermal Delivery of Anti-Photoaging Signal Peptides.",
+        "year": "2025",
+        "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40871567",
+        "title": "Synergistic Effects of Injectable Platelet-Rich Fibrin and Bioactive Peptides on Dermal Fibroblast Viability and Extracellular Matrix Gene Expression: An In Vitro Study.",
+        "year": "2025",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38850353",
+        "title": "Mesenchymal stem cell therapy using Pal-KTTKS-enriched carboxylated cellulose improves burn wound in rat model.",
+        "year": "2024",
+        "journal": "Archives of dermatological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31061314",
+        "title": "The Reparative Effect of Dendrobium officinale Protocorms against Photodamage Caused by UV-Irradiation in Hairless Mice.",
+        "year": "2019",
+        "journal": "Biological & pharmaceutical bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30603464",
+        "title": "Effect of Palmitoyl-Pentapeptide (Pal-KTTKS) on Wound Contractile Process in Relation with Connective Tissue Growth Factor and α-Smooth Muscle Actin Expression.",
+        "year": "2017",
+        "journal": "Tissue engineering and regenerative medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42317129",
+        "title": "Nanostructure and Collagen-Stimulating Activity of Cationic Pentapeptide Lipopeptides.",
+        "year": "2026",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31618846",
+        "title": "The Effects of a Novel Series of KTTKS Analogues on Cytotoxicity and Proteolytic Activity.",
+        "year": "2019",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33281001",
+        "title": "Susceptibility of cosmeceutical peptides to proteases activity: Development of dermal stability test by LC-MS/MS analysis.",
+        "year": "2021",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42790608",
+        "title": "Permeation behaviour of cosmetic actives into the human stratum corneum.",
+        "year": "2026",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35874243",
+        "title": "Matrixyl Patch vs Matrixyl Cream: A Comparative In Vivo Investigation of Matrixyl (MTI) Effect on Wound Healing.",
+        "year": "2022",
+        "journal": "ACS omega",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42969504",
+        "title": "Collagen-stimulating activity of a pentapeptide conjugate and self-assembly into micelles.",
+        "year": "2026",
+        "journal": "Nanoscale",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23320752",
+        "title": "Collagen stimulating effect of peptide amphiphile C16-KTTKS on human fibroblasts.",
+        "year": "2013",
+        "journal": "Molecular pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25033398",
+        "title": "Microneedle enhanced delivery of cosmeceutically relevant peptides in human skin.",
+        "year": "2014",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31481944",
+        "title": "Turning a Collagenesis-Inducing Peptide Into a Potent Antibacterial and Antibiofilm Agent Against Multidrug-Resistant Gram-Negative Bacteria.",
+        "year": "2019",
+        "journal": "Frontiers in microbiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39694719",
+        "title": "Dually functionalized dendrimer for stimuli-responsive release of active ingredients into the skin.",
+        "year": "2025",
+        "journal": "Acta biomaterialia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31487895",
+        "title": "N-Terminal Acetylation and C-Terminal Amidation of Spirulina platensis-Derived Hexapeptide: Anti-Photoaging Activity and Proteomic Analysis.",
+        "year": "2019",
+        "journal": "Marine drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35950860",
+        "title": "Boosting Cosmeceutical Peptides: Coupling Imidazolium-Based Ionic Liquids to Pentapeptide-4 Originates New Leads with Antimicrobial and Collagenesis-Inducing Activities.",
+        "year": "2022",
+        "journal": "Microbiology spectrum",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34272744",
+        "title": "Combinations of peptides synergistically activate the regenerative capacity of skin cells in vitro.",
+        "year": "2021",
+        "journal": "International journal of cosmetic science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15127162",
+        "title": "Thêta-Cream versus Bepanthol lotion in breast cancer patients under radiotherapy. A new prophylactic agent in skin care?",
+        "year": "2004",
+        "journal": "Strahlentherapie und Onkologie : Organ der Deutschen Rontgengesellschaft ... [et al]",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22670614",
+        "title": "Application of genomics to breakthroughs in the cosmetic treatment of skin ageing and discoloration.",
+        "year": "2012",
+        "journal": "The British journal of dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25143811",
+        "title": "Dermal Stability and In Vitro Skin Permeation of Collagen Pentapeptides (KTTKS and palmitoyl-KTTKS).",
+        "year": "2014",
+        "journal": "Biomolecules & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43093630",
+        "title": "Palmitoyl Pentapeptide-4-Functionalized Ethosomes with Surfactant-Tailored Bilayers for Enhanced Dermal Delivery of Chlorogenic Acid.",
+        "year": "2026",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31407889",
+        "title": "Self-Assembly, Tunable Hydrogel Properties, and Selective Anti-Cancer Activity of a Carnosine-Derived Lipidated Peptide.",
+        "year": "2019",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31829923",
+        "title": "Effect of Palmitic Acid Conjugation on Physicochemical Properties of Peptide KTTKS: A Preformulation Study.",
+        "year": "2019",
+        "journal": "Journal of cosmetic science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23786618",
+        "title": "Practical application of cellular bioenergetics to the care of aged skin.",
+        "year": "2013",
+        "journal": "The British journal of dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19623777",
+        "title": "Understanding metabolic pathways for skin anti-aging.",
+        "year": "2009",
+        "journal": "Journal of drugs in dermatology : JDD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42500768",
+        "title": "Use of a Serum With the Infinite Glow® Device Improves Signs of Facial Aging: A Split-Face Case Report Using VISIA Analysis.",
+        "year": "2026",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42942246",
+        "title": "Peptides in Aesthetic Dermatology: Classification, Fibroblast-Centered Mechanisms, Delivery Technologies, and Clinical Evidence.",
+        "year": "2026",
+        "journal": "Life (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19735523",
+        "title": "Efficacy of anti-aging products for periorbital wrinkles as measured by 3-D imaging.",
+        "year": "2009",
+        "journal": "Journal of cosmetic dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41953401",
+        "title": "A framework for the safety evaluation of peptides in cosmetics.",
+        "year": "2026",
+        "journal": "Current research in toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36909866",
+        "title": "Double-blind, Randomized Trial on the Effectiveness of Acetylhexapeptide-3 Cream and Palmitoyl Pentapeptide-4 Cream for Crow's Feet.",
+        "year": "2023",
+        "journal": "The Journal of clinical and aesthetic dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19393372",
+        "title": "Development of a LC-MS/MS method to monitor palmitoyl peptides content in anti-wrinkle cosmetics.",
+        "year": "2009",
+        "journal": "Analytica chimica acta",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

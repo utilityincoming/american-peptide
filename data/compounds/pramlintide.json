@@ -1,0 +1,657 @@
+{
+  "slug": "pramlintide",
+  "name": "Pramlintide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C171H267N51O53S2",
+    "source": "pubchem:70691388"
+  },
+  "molecularWeight": {
+    "value": 3949.4,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:70691388)",
+    "note": "Average mass of C171H267N51O53S2 with IUPAC standard atomic weights; PubChem reports 3949."
+  },
+  "cas": {
+    "value": "151126-32-8",
+    "source": "pubchem:70691388#xrefs-RN",
+    "note": "PubChem also lists 196078-30-5."
+  },
+  "pubchemCid": {
+    "value": 70691388,
+    "source": "pubchem:70691388"
+  },
+  "uniprotId": {
+    "value": "P10997",
+    "source": "uniprot:P10997"
+  },
+  "sequence": {
+    "value": "KCNTATCATQRLANFLVHSSNNFGPILPPTNVGSNTY",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: 2–7 disulfide, C-terminal amide."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA021332"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PRAMLINTIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pramlintide+OR+Symlin+OR+AC-137+OR+Tripro-amylin+OR+%22Amylin+analog%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 57,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01841359",
+        "title": "Pramlintide (Symlin) for the Treatment of Hypoglycemia Following Gastric Bypass Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypoglycemia",
+          "Evidence of Previous Gastric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01269047",
+        "title": "Use of Exenatide and Pramlintide to Decrease Post-prandial Hyperglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00950677",
+        "title": "The Effect of Byetta and Symlin on Post-meal Meal Blood Sugar Levels in Children With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00690235",
+        "title": "Demonstrate the Effects of Pramlintide on Weight Reduction in Schizophrenia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Schizophrenia",
+          "Schizoaffective Disorder",
+          "Diabetes",
+          "Weight Gain"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00505882",
+        "title": "Efficacy of Pramlintide on Prevention of Weight Gain Early Onset of Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Type 1 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00502138",
+        "title": "A Pilot Study of Continuous Subcutaneous Pramlintide Infusion Therapy in Patients With Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "IDDM"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00467649",
+        "title": "A Study to Characterize Regimens of Basal Insulin Intensified With Either Symlin® or Rapid Acting Insulin in Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00442767",
+        "title": "Post-meal Insulin Dosing With Adjuvant Pre-meal Pramlintide in Children With Type 1 Diabetes Mellitus",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00291772",
+        "title": "Continuous Subcutaneous Infusion of Pramlintide and Insulin",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00240253",
+        "title": "A Study Evaluating the Efficacy and Safety of Adding Symlin® to Lantus® (Insulin Glargine) in Subjects With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06619015",
+        "title": "Tailoring Obesity Treatment Trial",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Obesity",
+          "Appetite Regulation",
+          "PreDiabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06046417",
+        "title": "A Fully Automated Lyumjev and Pramlintide Delivery System for Adults With Type 1 Diabetes",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "type1diabetes",
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01137695",
+        "title": "Efficacy Study of High Dose Symlin to Treat Type 2 Diabetes Mellitus",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00206297",
+        "title": "The Effect of Prolonged Pramlintide Infusion in Pediatric Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00206258",
+        "title": "The Role of Amylin and Glucagon in T1DM",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00108004",
+        "title": "Clinical Utility and Safety of Pramlintide in Subjects With Type 1 and Type 2 Diabetes Mellitus",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes Mellitus",
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00107107",
+        "title": "Study of the Long-Term Safety of Pramlintide in Subjects With Type 1 Diabetes Mellitus",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00042458",
+        "title": "Evaluation of Dose-titration of Pramlintide During Initiation of Therapy in Patients Trying to Improve Glucose Control",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04074317",
+        "title": "Phase 2, Randomized, Open-Label, Crossover, PD/PK Study of a Novel Pram-Insulin Co-Formulation in Adults With T1D",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 1",
+          "Insulin-dependent Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01235741",
+        "title": "A Study To Examine The Efficacy And Safety Of Pramlintide+Metreleptin In Obese Subjects",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01165944",
+        "title": "Effectiveness Study of Pramlintide to Treat Post-Transplant Diabetes Mellitus",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00819234",
+        "title": "Extension Study of Protocol DFA102 to Examine the Long-Term Safety, Tolerability, and Effect on Body Weight of Pramlintide Administered in Combination With Metreleptin",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00673387",
+        "title": "Study to Examine Safety, Tolerability, and Effect on Body Weight of Metreleptin Administered in Conjunction With Pramlintide in Obese and Overweight Subjects",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00444561",
+        "title": "Exploratory Study to Evaluate Various Pharmacodynamic Effects of Subcutaneously Infused or Injected Pramlintide in Obese Subjects",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00402077",
+        "title": "A Study to Examine the Safety, Tolerability, and Body Weight Effect of Pramlintide Alone and in Combination With Oral Antiobesity Agents in Overweight and Obese Subjects",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Pramlintide%22%5Btiab%5D+OR+%22Symlin%22%5Btiab%5D+OR+%22AC-137%22%5Btiab%5D+OR+%22Tripro-amylin%22%5Btiab%5D+OR+%22Amylin+analog%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 476,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "28485843",
+        "title": "Amylin.",
+        "year": "2017",
+        "journal": "Headache",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30000033",
+        "title": "Pramlintide.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41708975",
+        "title": "The story of amylin: from physiology to therapy.",
+        "year": "2026",
+        "journal": "Nature metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34288673",
+        "title": "Development of Cagrilintide, a Long-Acting Amylin Analogue.",
+        "year": "2021",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39317404",
+        "title": "Amylin analogs for the treatment of obesity without diabetes: present and future.",
+        "year": "2024",
+        "journal": "Expert review of clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31644254",
+        "title": "Pramlintide.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41109426",
+        "title": "Eloralintide (LY3841136), a novel amylin receptor agonist for the treatment of obesity: From discovery to clinical proof of concept.",
+        "year": "2025",
+        "journal": "Molecular metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39998445",
+        "title": "Insulin Resistance in Type 1 Diabetes: Pathophysiological, Clinical, and Therapeutic Relevance.",
+        "year": "2025",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17128544",
+        "title": "Endocrinology update 2006.",
+        "year": "2006",
+        "journal": "Cleveland Clinic journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11220287",
+        "title": "Promising new approaches.",
+        "year": "1999",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16278328",
+        "title": "Pramlintide acetate.",
+        "year": "2005",
+        "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12534323",
+        "title": "Pramlintide: (AC 137, AC 0137, Symlin, Tripro-Amylin).",
+        "year": "2003",
+        "journal": "BioDrugs : clinical immunotherapeutics, biopharmaceuticals and gene therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16492555",
+        "title": "Clinical studies.",
+        "year": "2005",
+        "journal": "Advances in pharmacology (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41167578",
+        "title": "Multi-Omics discovery and clinical validation of IGFBP2, B2M, and CST3 as a serum biomarker panel for diabetic kidney disease progression.",
+        "year": "2026",
+        "journal": "Gene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35137513",
+        "title": "Pramlintide for post-bariatric hypoglycaemia.",
+        "year": "2022",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38960379",
+        "title": "NN1213 - A Potent, Long-Acting, and Selective Analog of Human Amylin.",
+        "year": "2024",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29993319",
+        "title": "Combination Therapies for Obesity.",
+        "year": "2018",
+        "journal": "Metabolic syndrome and related disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40332747",
+        "title": "Amylin: From Mode of Action to Future Clinical Potential in Diabetes and Obesity.",
+        "year": "2025",
+        "journal": "Diabetes therapy : research, treatment and education of diabetes and related disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10820656",
+        "title": "Pramlintide. AC 137, ACO 137, Normylin, Symlin, Tripro-amylin.",
+        "year": "1999",
+        "journal": "Drugs in R&D",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31770362",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32008883",
+        "title": "Anti-diabetic drugs recent approaches and advancements.",
+        "year": "2020",
+        "journal": "Bioorganic & medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38493922",
+        "title": "Chronic pramlintide decreases feeding via a reduction in meal size in male rats.",
+        "year": "2024",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39884261",
+        "title": "International Society for Pediatric and Adolescent Diabetes Clinical Practice Consensus Guidelines 2024: Insulin and Adjunctive Treatments in Children and Adolescents with Diabetes.",
+        "year": "2024",
+        "journal": "Hormone research in paediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33727283",
+        "title": "AM833 Is a Novel Agonist of Calcitonin Family G Protein-Coupled Receptors: Pharmacological Comparison with Six Selective and Nonselective Agonists.",
+        "year": "2021",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12643107",
+        "title": "New pharmacologic agents for diabetes.",
+        "year": "2001",
+        "journal": "Current diabetes reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39044524",
+        "title": "The Insulin Sensitizer KBP-336 Prevents Diabetes-Induced Cognitive decline in ZDF Rats.",
+        "year": "2024",
+        "journal": "The journal of prevention of Alzheimer's disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34929674",
+        "title": "Amylin as a Future Obesity Treatment.",
+        "year": "2021",
+        "journal": "Journal of obesity & metabolic syndrome",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11549192",
+        "title": "Importance of postprandial glucose control.",
+        "year": "2001",
+        "journal": "Southern medical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36917177",
+        "title": "Human IAPP is a contributor to painful diabetic peripheral neuropathy.",
+        "year": "2023",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16492543",
+        "title": "Inhibition of gastric emptying.",
+        "year": "2005",
+        "journal": "Advances in pharmacology (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16492544",
+        "title": "Effects on digestive secretions.",
+        "year": "2005",
+        "journal": "Advances in pharmacology (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42452898",
+        "title": "Amylin Analogs: The Next Major Class of Weight Loss Therapy: A Review of Experimental Data and Early-Phase Clinical Trials.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33332928",
+        "title": "Adjunctive therapies in type 1 diabetes mellitus.",
+        "year": "2021",
+        "journal": "Current opinion in endocrinology, diabetes, and obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12841822",
+        "title": "Pramlintide for the treatment of diabetes mellitus.",
+        "year": "2003",
+        "journal": "The Annals of pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16188170",
+        "title": "Drugs on the horizon for diabesity.",
+        "year": "2005",
+        "journal": "Current diabetes reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17617279",
+        "title": "Pramlintide acetate injection for the treatment of type 1 and type 2 diabetes mellitus.",
+        "year": "2007",
+        "journal": "Clinical therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17619527",
+        "title": "Therapies for diabetes: pramlintide and exenatide.",
+        "year": "2007",
+        "journal": "American family physician",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36446825",
+        "title": "Zn(II) binding to pramlintide results in a structural kink, fibril formation and antifungal activity.",
+        "year": "2022",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34499434",
+        "title": "Ultra-Fast Insulin-Pramlintide Co-Formulation for Improved Glucose Management in Diabetic Rats.",
+        "year": "2021",
+        "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16330288",
+        "title": "Pramlintide in the treatment of type 1 and type 2 diabetes mellitus.",
+        "year": "2005",
+        "journal": "Clinical therapeutics",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

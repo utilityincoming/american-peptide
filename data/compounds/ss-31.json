@@ -1,0 +1,651 @@
+{
+  "slug": "ss-31",
+  "name": "SS-31",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C32H49N9O5",
+    "source": "pubchem:11764719"
+  },
+  "molecularWeight": {
+    "value": 639.8,
+    "unit": "g/mol",
+    "source": "pubchem:11764719"
+  },
+  "cas": {
+    "value": "736992-21-5",
+    "source": "pubchem:11764719#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 11764719,
+    "source": "pubchem:11764719"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "applications NDA215244",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ELAMIPRETIDE%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=SS-31+OR+Elamipretide+OR+Bendavia&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 27,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07531251",
+        "title": "Clinical Trial in Patients With Barth Syndrome- 4TAZPower",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Barth Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06373731",
+        "title": "ReNEW:Phase 3 Study of Efficacy, Safety & Pharmacokinetics of Subcutaneous Injections of Elamipretide in Subjects With Dry Age-Related Macular Degeneration (Dry AMD)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Age Related Macular Degeneration (ARMD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05162768",
+        "title": "Study to Evaluate Efficacy and Safety of Elamipretide in Subjects With Primary Mitochondrial Disease From Nuclear DNA Mutations (nPMD)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Mitochondrial Myopathies",
+          "Mitochondrial Pathology",
+          "Mitochondrial DNA Mutation",
+          "Mitochondrial Diseases",
+          "Mitochondrial DNA Deletion",
+          "Mitochondrial DNA Depletion",
+          "Mitochondrial Metabolism Defect",
+          "Mitochondrial Complex I Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03323749",
+        "title": "A Trial to Evaluate Safety and Efficacy of Elamipretide Primary Mitochondrial Myopathy Followed by Open-Label Extension",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Primary Mitochondrial Myopathy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03098797",
+        "title": "A Trial to Evaluate Safety, Tolerability and Efficacy of Elamipretide in Subjects With Barth Syndrome",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Barth Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07275424",
+        "title": "Study of Healthy Aging and Physical Function With Elamipretide",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Aging, Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05168774",
+        "title": "FRDA Investigator Initiated Study (IIS) With Elamipretide",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Friedreich Ataxia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03891875",
+        "title": "ReCLAIM-2 Study to Evaluate Safety,Efficacy & Pharmacokinetics of Elamipretide in Subjects With AMD With Non-central GA",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Age-related Macular Degeneration"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02976038",
+        "title": "Open-Label Extension Trial to Characterize the Long-term Safety and Tolerability of Elamipretide in Subjects With Genetically Confirmed Primary Mitochondrial Myopathy (PMM)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Primary Mitochondrial Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02914665",
+        "title": "A Phase 2 Study to Evaluate the Cardiac and Renal Effects of Short Term Treatment With Elamipretide in Patients Hospitalized With Congestion Due to Heart Failure",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Failure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02814097",
+        "title": "A Study to Evaluate the Effects of 4 Weeks Treatment With Subcutaneous Elamipretide on Left Ventricular Function in Subjects With Stable Heart Failure With Preserved Ejection Fraction",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chronic Heart Failure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02805790",
+        "title": "Safety, Tolerability, Efficacy of MTP-131 for Treatment of Mitochondrial Disease in Subjects From the MMPOWER Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Primary Mitochondrial Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02788747",
+        "title": "Effect of Elamipretide on Left Ventricular Function in Subjects With Stable Heart Failure With Reduced Ejection Fraction",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Failure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02693119",
+        "title": "A Study Investigating the Safety, Tolerability, and Efficacy of Elamipretide Topical Ophthalmic Solution for Treatment of Leber's Hereditary Optic Neuropathy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Leber's Hereditary Optic Neuropathy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02653391",
+        "title": "A Study Investigating the Safety, Tolerability, and Efficacy of Elamipretide Topical Ophthalmic Solution for the Treatment of Fuchs' Corneal Endothelial Dystrophy (FCED)",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Fuchs' Corneal Endothelial Dystrophy (FCED)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02367014",
+        "title": "Safety, Tolerability, and Efficacy of MTP-131 for the Treatment of Mitochondrial Myopathy",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Mitochondrial Myopathy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02245620",
+        "title": "A Phase 2 Study to Evaluate the Impact of MTP-131 (Bendavia™) on Skeletal Muscle Function in Elderly",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Skeletal Muscle Mitochondrial Dysfunction in the Elderly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01755858",
+        "title": "Effects of Intravenous Bendavia™ on Reperfusion Injury in Patients Undergoing Angioplasty of the Renal Artery",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Renal Artery Obstruction",
+          "Hypertension, Renovascular",
+          "Ischemia Reperfusion Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01572909",
+        "title": "Evaluation of Myocardial Effects of MTP-131 for Reducing Reperfusion Injury in Patients With Acute Coronary Events",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Reperfusion Injury",
+          "STEMI"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07927972",
+        "title": "Study to Evaluate Pharmacokinetics, Safety, and Tolerability of Subcutaneous Injections of Elamipretide in Pediatric Subjects With Barth Syndrome",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Barth Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02848313",
+        "title": "An Open-Label, Phase 1 Clinical Study to Evaluate the Safety and Tolerability of Subcutaneous Elamipretide in Subjects With Intermediate Age-Related Macular Degeneration",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Age-Related Macular Degeneration"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01786915",
+        "title": "Safety and Pharmacokinetic (PK) Study of Oral Bendavia Administered for 7 Days",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01754818",
+        "title": "A Phase 1 Study Examining the Pharmacokinetics and Tolerability of a Single Oral Dose of Bendavia (MTP-131)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01518985",
+        "title": "The Impact of Intravenous Bendavia™ on Endothelial Reactivity Dysfunction in Cigarette Smoking",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01513200",
+        "title": "Study to Assess the Pharmacodynamic Effects of Unfractionated Heparin (UFH) in Healthy Volunteers With and Without Bendavia",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22SS-31%22%5Btiab%5D+OR+%22Elamipretide%22%5Btiab%5D+OR+%22Bendavia%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 464,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31747905",
+        "title": "Elamipretide (SS-31) improves mitochondrial dysfunction, synaptic and memory impairment induced by lipopolysaccharide in mice.",
+        "year": "2019",
+        "journal": "Journal of neuroinflammation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41206662",
+        "title": "Elamipretide Hydrochloride.",
+        "year": "2026",
+        "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39940712",
+        "title": "Elamipretide: A Review of Its Structure, Mechanism of Action, and Therapeutic Potential.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41335372",
+        "title": "Elamipretide: First Approval.",
+        "year": "2026",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35037146",
+        "title": "Targeting mitochondrial dysfunction with elamipretide.",
+        "year": "2022",
+        "journal": "Heart failure reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34572131",
+        "title": "Potential Therapeutic Candidates for Age-Related Macular Degeneration (AMD).",
+        "year": "2021",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37268435",
+        "title": "Efficacy and Safety of Elamipretide in Individuals With Primary Mitochondrial Myopathy: The MMPOWER-3 Randomized Clinical Trial.",
+        "year": "2023",
+        "journal": "Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25104110",
+        "title": "Mitochondria-targeted therapies for acute kidney injury.",
+        "year": "2014",
+        "journal": "Expert reviews in molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39574155",
+        "title": "Genotype-specific effects of elamipretide in patients with primary mitochondrial myopathy: a post hoc analysis of the MMPOWER-3 trial.",
+        "year": "2024",
+        "journal": "Orphanet journal of rare diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39243913",
+        "title": "The bioenergetics of traumatic brain injury and its long-term impact for brain plasticity and function.",
+        "year": "2024",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39848110",
+        "title": "SS-31@Fer-1 Alleviates ferroptosis in hypoxia/reoxygenation cardiomyocytes via mitochondrial targeting.",
+        "year": "2025",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34480713",
+        "title": "Elamipretide (SS-31) treatment attenuates age-associated post-translational modifications of heart proteins.",
+        "year": "2021",
+        "journal": "GeroScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36934127",
+        "title": "Elamipretide mitigates ischemia-reperfusion injury in a swine model of hemorrhagic shock.",
+        "year": "2023",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40319468",
+        "title": "Beyond the injection: delivery systems reshaping retinal disease management.",
+        "year": "2025",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36609266",
+        "title": "Elamipretide alleviates pyroptosis in traumatically injured spinal cord by inhibiting cPLA2-induced lysosomal membrane permeabilization.",
+        "year": "2023",
+        "journal": "Journal of neuroinflammation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40497970",
+        "title": "Mitochondrial Dysfunction: The Silent Catalyst of Kidney Disease Progression.",
+        "year": "2025",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37041653",
+        "title": "Identifying responders to elamipretide in Barth syndrome: Hierarchical clustering for time series data.",
+        "year": "2023",
+        "journal": "Orphanet journal of rare diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31408013",
+        "title": "Advances in primary mitochondrial myopathies.",
+        "year": "2019",
+        "journal": "Current opinion in neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38602181",
+        "title": "Long-term efficacy and safety of elamipretide in patients with Barth syndrome: 168-week open-label extension results of TAZPOWER.",
+        "year": "2024",
+        "journal": "Genetics in medicine : official journal of the American College of Medical Genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34953771",
+        "title": "Elamipretide treatment during pregnancy ameliorates the progression of polycystic kidney disease in maternal and neonatal mice with PKD1 mutations.",
+        "year": "2022",
+        "journal": "Kidney international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34623544",
+        "title": "Elamipretide for Barth syndrome cardiomyopathy: gradual rebuilding of a failed power grid.",
+        "year": "2022",
+        "journal": "Heart failure reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37462785",
+        "title": "The mitochondrially targeted peptide elamipretide (SS-31) improves ADP sensitivity in aged mitochondria by increasing uptake through the adenine nucleotide translocator (ANT).",
+        "year": "2023",
+        "journal": "GeroScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40816230",
+        "title": "Elamipretide in the Management of Barth Syndrome: Current Evidence and a Case Report.",
+        "year": "2025",
+        "journal": "Molecular genetics and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36840897",
+        "title": "Intermittent treatment with elamipretide preserves exercise tolerance in aged female mice.",
+        "year": "2023",
+        "journal": "GeroScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32680996",
+        "title": "The cardiolipin-binding peptide elamipretide mitigates fragmentation of cristae networks following cardiac ischemia reperfusion in rats.",
+        "year": "2020",
+        "journal": "Communications biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37923251",
+        "title": "Elamipretide Topical Ophthalmic Solution for the Treatment of Subjects with Leber Hereditary Optic Neuropathy: A Randomized Trial.",
+        "year": "2024",
+        "journal": "Ophthalmology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19076459",
+        "title": "Mitochondrial approaches for neuroprotection.",
+        "year": "2008",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40294492",
+        "title": "Contemporary insights into elamipretide's mitochondrial mechanism of action and therapeutic effects.",
+        "year": "2025",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24947415",
+        "title": "Mitochondrial protection restores renal function in swine atherosclerotic renovascular disease.",
+        "year": "2014",
+        "journal": "Cardiovascular research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38648553",
+        "title": "Effect of Elamipretide on the Vitrification of Mouse Ovarian Tissue by Freezing.",
+        "year": "2024",
+        "journal": "Biopreservation and biobanking",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35848825",
+        "title": "A ROS-Responsive Liposomal Composite Hydrogel Integrating Improved Mitochondrial Function and Pro-Angiogenesis for Efficient Treatment of Myocardial Infarction.",
+        "year": "2022",
+        "journal": "Advanced healthcare materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38272196",
+        "title": "Doxycycline induces mitochondrial dysfunction in aortic smooth muscle cells.",
+        "year": "2024",
+        "journal": "Vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42290373",
+        "title": "Targeting Mitochondrial Dysfunction With Elamipretide (SS-31) Improves Skeletal Muscle Performance in a HFpEF Rat Model.",
+        "year": "2026",
+        "journal": "Circulation. Heart failure",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38136142",
+        "title": "Elamipretide(SS-31) Attenuates Idiopathic Pulmonary Fibrosis by Inhibiting the Nrf2-Dependent NLRP3 Inflammasome in Macrophages.",
+        "year": "2023",
+        "journal": "Antioxidants (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38200543",
+        "title": "ALCAT1-mediated abnormal cardiolipin remodelling promotes mitochondrial injury in podocytes in diabetic kidney disease.",
+        "year": "2024",
+        "journal": "Cell communication and signaling : CCS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25299040",
+        "title": "Barth Syndrome.",
+        "year": "1993",
+        "journal": "GeneReviews(®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33675580",
+        "title": "Antioxidant effect of Elamipretide on bull's sperm cells during freezing/thawing process.",
+        "year": "2021",
+        "journal": "Andrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27855593",
+        "title": "Protective Effect of Bendavia (SS-31) Against Oxygen/Glucose-Deprivation Stress-Induced Mitochondrial Damage in Human Brain Microvascular Endothelial Cells.",
+        "year": "2017",
+        "journal": "Current neurovascular research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32903868",
+        "title": "Elamipretide Attenuates Pyroptosis and Perioperative Neurocognitive Disorders in Aged Mice.",
+        "year": "2020",
+        "journal": "Frontiers in cellular neuroscience",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

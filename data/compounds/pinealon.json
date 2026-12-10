@@ -1,0 +1,333 @@
+{
+  "slug": "pinealon",
+  "name": "Pinealon",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 418.4,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "EDR",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22EDR%20TRIPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pinealon+OR+Glu-Asp-Arg+OR+%22EDR+tripeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Pinealon%22%5Btiab%5D+OR+%22Glu-Asp-Arg%22%5Btiab%5D+OR+%22EDR+tripeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 46,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26390612",
+        "title": "[EFFECT OF SYNTHETIC PEPTIDES ON AGING OF PATIENTS WITH CHRONIC POLYMORBIDITY AND ORGANIC BRAIN SYNDROME OF THE CENTRAL NERVOUS SYSTEM IN REMISSION].",
+        "year": "2015",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39518916",
+        "title": "Short Peptides Protect Fibroblast-Derived Induced Neurons from Age-Related Changes.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22708445",
+        "title": "[Analysis of some parameters of biological age and adaptation possibilities of workers of locomotive brigades].",
+        "year": "2012",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22567179",
+        "title": "Pinealon protects the rat offspring from prenatal hyperhomocysteinemia.",
+        "year": "2012",
+        "journal": "International journal of clinical and experimental medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33396470",
+        "title": "EDR Peptide: Possible Mechanism of Gene Expression and Protein Synthesis Regulation Involved in the Pathogenesis of Alzheimer's Disease.",
+        "year": "2020",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21809624",
+        "title": "[Effects of introduction of short peptides before carotid artery occlusion on behaviour and caspase-3 activity in the brain of old rats].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24909721",
+        "title": "Short peptides stimulate serotonin expression in cells of brain cortex.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28976148",
+        "title": "[Effect of peptide geroprotectors on the navigation system learning and caspase-3 in brain structures in rats of different age].",
+        "year": "2013",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803085",
+        "title": "Effect of bioregulatory tripeptides on the culture of skin cells from young and old rats.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36706884",
+        "title": "Effect of seabuckthorn seed protein and its arginine-enriched peptides on combating memory impairment in mice.",
+        "year": "2023",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26742748",
+        "title": "Short Peptides and Telomere Length Regulator Hormone Irisin.",
+        "year": "2016",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24738258",
+        "title": "[Neuroprotective effects of peptides bioregulators in people of various age].",
+        "year": "2013",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38944767",
+        "title": "[Prospects for use of short peptides in pharmacotherapeutic correction of Alzheimer's disease.].",
+        "year": "2024",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9880800",
+        "title": "Subsite preferences of pepstatin-insensitive carboxyl proteinases from bacteria.",
+        "year": "1999",
+        "journal": "Journal of biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18546825",
+        "title": "[Investigation of antihypoxic properties of short peptides].",
+        "year": "2008",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25051764",
+        "title": "[Regulation of content of cytokines in blood serum and of caspase-3 activity in brains of old rats in model of sharp hypoxic hypoxia with Cortexin and Pinealon].",
+        "year": "2014",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15634012",
+        "title": "Modeled structure of a G-protein-coupled receptor: the cholecystokinin-1 receptor.",
+        "year": "2005",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28509493",
+        "title": "[Pinealon and Cortexin influence on behavior and neurochemical processes in 18-month aged rats within hypoxia and hypothermia].",
+        "year": "2015",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25420772",
+        "title": "Angiotensin II restricted analogs with biological activity in the erythrocytic cycle of Plasmodium falciparum.",
+        "year": "2015",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9144791",
+        "title": "Curious structure in \"canonical\" alanine-based peptides.",
+        "year": "1997",
+        "journal": "Proteins",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22117547",
+        "title": "Penetration of short fluorescence-labeled peptides into the nucleus in HeLa cells and in vitro specific interaction of the peptides with deoxyribooligonucleotides and DNA.",
+        "year": "2011",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15229298",
+        "title": "Mutational analysis of the highly conserved ERY motif of the thromboxane A2 receptor: alternative role in G protein-coupled receptor signaling.",
+        "year": "2004",
+        "journal": "Molecular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2891705",
+        "title": "Sequence of peptides from Saccharomyces cerevisiae glutamine synthetase. N-terminal peptide and ATP-binding domain.",
+        "year": "1988",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1429596",
+        "title": "Isolation, cDNA cloning, and characterization of an 18-kDa hemagglutinin and amebocyte aggregation factor from Limulus polyphemus.",
+        "year": "1992",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23581987",
+        "title": "Interaction of short peptides with FITC-labeled wheat histones and their complexes with deoxyribooligonucleotides.",
+        "year": "2013",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18546826",
+        "title": "[Biological activity of regulatory peptides in model experiments in vitro].",
+        "year": "2008",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3142868",
+        "title": "Primary structure of the mating pheromone Er-1 of the ciliate Euplotes raikovi.",
+        "year": "1988",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9405602",
+        "title": "Structure and function in rhodopsin: rhodopsin mutants with a neutral amino acid at E134 have a partially activated conformation in the dark state.",
+        "year": "1997",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10648631",
+        "title": "Mutational analysis of the highly conserved arginine within the Glu/Asp-Arg-Tyr motif of the alpha(1b)-adrenergic receptor: effects on receptor isomerization and activation.",
+        "year": "2000",
+        "journal": "Molecular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18495483",
+        "title": "Synthesis, nano-scale assembly, and in vivo anti-thrombotic activity of novel short peptides containing L-Arg and L-Asp or L-Glu.",
+        "year": "2008",
+        "journal": "Bioorganic & medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21978084",
+        "title": "Pinealon increases cell viability by suppression of free radical levels and activating proliferative processes.",
+        "year": "2011",
+        "journal": "Rejuvenation research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28539017",
+        "title": "[Comparative analysis of different methods of geroprotective].",
+        "year": "2016",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24931192",
+        "title": "Constitutive activity in gonadotropin receptors.",
+        "year": "2014",
+        "journal": "Advances in pharmacology (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23734521",
+        "title": "[The peptide correction of neurotic disorders among professional truck-drivers].",
+        "year": "2012",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30762356",
+        "title": "Role of Mono- and Divalent Ions in Peptide Glu-Asp-Arg-DNA Interaction.",
+        "year": "2019",
+        "journal": "The journal of physical chemistry. B",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803060",
+        "title": "Effect of short peptides on expression of signaling molecules in organotypic pineal cell culture.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12803541",
+        "title": "Gamma III-crystallin is the primary target of glycation in the bovine lens incubated under physiological conditions.",
+        "year": "2003",
+        "journal": "The Biochemical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31982792",
+        "title": "Radiolabelling of lipid-based nanocarriers with fluorine-18 for in vivo tracking by PET.",
+        "year": "2020",
+        "journal": "Colloids and surfaces. B, Biointerfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22977870",
+        "title": "Tetrapeptide H-Ala-Glu-Asp-Arg-OH stimulates expression of cytoskeletal and nuclear matrix proteins.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

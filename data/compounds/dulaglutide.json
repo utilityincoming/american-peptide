@@ -1,0 +1,652 @@
+{
+  "slug": "dulaglutide",
+  "name": "Dulaglutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 59700,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "923950-08-7",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA125469"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22DULAGLUTIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dulaglutide+OR+Trulicity+OR+LY2189265&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 115,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07537088",
+        "title": "Efficacy and Safety of Triple Therapy With Dulaglutide, SGLT2 Inhibitors, and Finerenone in Chinese Adults With Type 2 Diabetes and Chronic Kidney Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "T2DM (Type 2 Diabetes Mellitus)",
+          "CKD - Chronic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06851962",
+        "title": "Impact of Pharmacogenetic-Guided Treatment on Type 2 Diabetes.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06324461",
+        "title": "GLP-1 Receptor Agonist for Reduction of Myocardial Injury After Non-cardiac Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Myocardial Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05659537",
+        "title": "A Study of Dulaglutide (LY2189265) in Participants With Type 2 Diabetes Mellitus in India",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05564039",
+        "title": "A Study of Tirzepatide (LY3298176) in Adult Participants With Type 2 Diabetes Switching From Dulaglutide (SURPASS-SWITCH)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05218915",
+        "title": "Basal Plus GLP1-ra on Glycemic Variability in CKD",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus",
+          "Diabetic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05140694",
+        "title": "Effect of Empagliflozin and Dulaglutide on MAFLD in Patients With T2D",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Metabolic-associated Fatty Liver Disease",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05005741",
+        "title": "The Effects of Glucose Control and Weight Loss Between Beinaglutide and Dulaglutide in Type 2 Diabetes With Overweight or Obesity.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2",
+          "Overweight or Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04893148",
+        "title": "Efficacy and Safety of iGlarLixi Versus Insulin Glargine Plus Dulaglutide in Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Type 2 Diabetes Mellitus",
+          "Glucose, High Blood"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04862234",
+        "title": "Perioperative Stress Hyperglycemia in General and Vascular Surgery Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hyperglycemia Stress"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04387201",
+        "title": "GLP-1 Therapy: The Role of IL-6 Signaling and Adipose Tissue Remodeling in Metabolic Response",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Glucose Intolerance",
+          "Overweight and Obesity",
+          "Drug Effect",
+          "Adiposity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04189848",
+        "title": "Comparison of Injection Site Pain Experience for Semaglutide and Dulaglutide sc",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers",
+          "Diabetes Mellitus, Type 2",
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03824002",
+        "title": "Dulaglutide in Diabetic Patients, Relationship Between Arterial Stiffness, Endothelial Function, Clinical and Laboratory Variables",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03743025",
+        "title": "Metabolic Phenotyping During Stress Hyperglycemia in Cardiac Surgery Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Stress Hyperglycemia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03724981",
+        "title": "A Study Comparing the Dulaglutide Pen and the Semaglutide Pen",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03648554",
+        "title": "Researching an Effect of GLP-1 Agonist on Liver STeatosis (REALIST)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2",
+          "NASH - Nonalcoholic Steatohepatitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03444142",
+        "title": "Effect of Exenatide LAR or Dulaglutide on the Variability of 24-hour Heart Rate and Blood Pressure in Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03315780",
+        "title": "A Study of the Glucodynamic Effects of Dulaglutide (LY2189265) in Japanese Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02750410",
+        "title": "A Study of Dulaglutide in Japanese Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07834398",
+        "title": "Weekly GLP-1 Receptor Agonists in Obese Individuals Without Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Non-diabetec Obesity",
+          "Obesity (Disorder)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07820111",
+        "title": "Comparative Study of Different Weekly GLP-1 Receptor Agonists Among Diabetic and Non-Diabetic Patients: Clinical Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obese Diabetics",
+          "Obese Non Diabetic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07668336",
+        "title": "A Study of Orforglipron (LY3502970) Compared With Dulaglutide in Pediatric Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07282041",
+        "title": "Role of GLP1 RA Dulaglutide on Severe Intracranial Atherosclerosis",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Intracranial Atherosclerosis",
+          "Stroke, Ischemic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07156539",
+        "title": "A Phase 3 Study of HS-20094 in Patients With T2DM",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06739122",
+        "title": "A Study of Dulaglutide (LY2189265) 3.0 mg and 4.5 mg in Pediatric Participants With Type 2 Diabetes Mellitus (AWARD-PEDS PLUS)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Dulaglutide%22%5Btiab%5D+OR+%22Trulicity%22%5Btiab%5D+OR+%22LY2189265%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 1368,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41406444",
+        "title": "Cardiovascular Outcomes with Tirzepatide versus Dulaglutide in Type 2 Diabetes.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29397376",
+        "title": "Semaglutide versus dulaglutide once weekly in patients with type 2 diabetes (SUSTAIN 7): a randomised, open-label, phase 3b trial.",
+        "year": "2018",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30000038",
+        "title": "Dulaglutide.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31643312",
+        "title": "Dulaglutide.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37369232",
+        "title": "Efficacy and safety of oral orforglipron in patients with type 2 diabetes: a multicentre, randomised, dose-response, phase 2 study.",
+        "year": "2023",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31048937",
+        "title": "Dulaglutide efficacy.",
+        "year": "2019",
+        "journal": "Australian prescriber",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31643819",
+        "title": "Glucagon-Like Peptide-1 (GLP-1) Analogues.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33880568",
+        "title": "REWIND Diabetes for Octogenarians.",
+        "year": "2021",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40444045",
+        "title": "Comparative effectiveness of semaglutide versus liraglutide, dulaglutide or tirzepatide: a systematic review and meta-analysis.",
+        "year": "2025",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37991022",
+        "title": "Effects of dulaglutide on alcohol consumption during smoking cessation.",
+        "year": "2023",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25367716",
+        "title": "Dulaglutide: first global approval.",
+        "year": "2014",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38691645",
+        "title": "A new indication for semaglutide (Wegovy).",
+        "year": "2024",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25516691",
+        "title": "Pharmaceutical approval update.",
+        "year": "2014",
+        "journal": "P & T : a peer-reviewed journal for formulary management",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36384763",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2022",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37821008",
+        "title": "Trends in glucagon-like peptide 1 receptor agonist use, 2014 to 2022.",
+        "year": "2024",
+        "journal": "Journal of the American Pharmacists Association : JAPhA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35658022",
+        "title": "Once-Weekly Dulaglutide for the Treatment of Youths with Type 2 Diabetes.",
+        "year": "2022",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33236115",
+        "title": "Dual GIP and GLP-1 Receptor Agonist Tirzepatide Improves Beta-cell Function and Insulin Sensitivity in Type 2 Diabetes.",
+        "year": "2021",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35914543",
+        "title": "Efficacy and safety of tirzepatide monotherapy compared with dulaglutide in Japanese patients with type 2 diabetes (SURPASS J-mono): a double-blind, multicentre, randomised, phase 3 trial.",
+        "year": "2022",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30293770",
+        "title": "Efficacy and safety of LY3298176, a novel dual GIP and GLP-1 receptor agonist, in patients with type 2 diabetes: a randomised, placebo-controlled and active comparator-controlled phase 2 trial.",
+        "year": "2018",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41407860",
+        "title": "Mazdutide versus dulaglutide in Chinese adults with type 2 diabetes.",
+        "year": "2026",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42127399",
+        "title": "Dulaglutide-Associated Choroidal Lymphoid Hyperplasia.",
+        "year": "2026",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31770362",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40183678",
+        "title": "Comparison of Dose Escalation Versus Switching to Tirzepatide Among People With Type 2 Diabetes Inadequately Controlled on Lower Doses of Dulaglutide : A Randomized Clinical Trial.",
+        "year": "2025",
+        "journal": "Annals of internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30410215",
+        "title": "Dulaglutide for type 2 diabetes.",
+        "year": "2018",
+        "journal": "Australian prescriber",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34511847",
+        "title": "Cardiovascular Outcomes Trials of Incretin-Based Therapies.",
+        "year": "2021",
+        "journal": "Diabetes spectrum : a publication of the American Diabetes Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35802842",
+        "title": "Tirzepatide (Mounjaro) for type 2 diabetes.",
+        "year": "2022",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259100",
+        "title": "Noninsulin drugs for type 2 diabetes.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32002850",
+        "title": "Dulaglutide: A Review in Type 2 Diabetes.",
+        "year": "2020",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41778928",
+        "title": "Comparative Effectiveness of Tirzepatide Versus Dulaglutide or Semaglutide on Major Cardiovascular Events in Type 2 Diabetes and Cardiovascular Disease: Insights From Two Target-Trial Emulations.",
+        "year": "2026",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38174426",
+        "title": "Dulaglutide as a demethylating agent to improve the outcome of breast cancer.",
+        "year": "2023",
+        "journal": "Epigenomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40172827",
+        "title": "Are Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists Central Nervous System (CNS) Penetrant: A Narrative Review.",
+        "year": "2025",
+        "journal": "Neurology and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33817486",
+        "title": "Dulaglutide Alleviates LPS-Induced Injury in Cardiomyocytes.",
+        "year": "2021",
+        "journal": "ACS omega",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37284401",
+        "title": "Dulaglutide (Trulicity)-Induced Acute Pancreatitis: A Case Report.",
+        "year": "2023",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39292847",
+        "title": "Mazdutide Versus Dulaglutide for Weight Loss and Diabetes Management: Meta-Analysis of Randomized Clinical Trials.",
+        "year": "2024",
+        "journal": "American journal of therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38310883",
+        "title": "Safety and Effectiveness of Dulaglutide in the Treatment of Type 2 Diabetes Mellitus: A Korean Real-World Post-Marketing Study.",
+        "year": "2024",
+        "journal": "Diabetes & metabolism journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38942076",
+        "title": "Cutaneous hypersensitivity reaction to dulaglutide: A case report of an allergic reaction.",
+        "year": "2024",
+        "journal": "Diabetes & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36722623",
+        "title": "Improvement of glycaemic control and treatment satisfaction by switching from liraglutide or dulaglutide to subcutaneous semaglutide in patients with type 2 diabetes: A multicentre, prospective, randomized, open-label, parallel-group comparison study (SWITCH-SEMA 1 study).",
+        "year": "2023",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37303364",
+        "title": "A Case of Dulaglutide-Induced Vaginal Bleed.",
+        "year": "2023",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43102603",
+        "title": "Dulaglutide inhibits atrial steatosis and atrial fibrillation in transgenic mice with cardiac-specific perilipin 2-overexpression.",
+        "year": "2026",
+        "journal": "Heart and vessels",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31185450",
+        "title": "Dulaglutide mitigates inflammatory response in fibroblast-like synoviocytes.",
+        "year": "2019",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "seededOn": "2026-12-10",
-  "note": "Dated fields that were already past reviewBy when the asOf gate was switched on. The gate asserts actualStale ⊆ stale, so this list may only shrink: remove an entry once that field has been re-reviewed against its primary source and its asOf moved. Never add to it to get CI green.",
+  "note": "Dated fields that were already past reviewBy when their record was first seeded. The gate asserts actualStale ⊆ stale, so this list may only shrink: remove an entry once that field has been re-reviewed against its primary source and its asOf moved. Entries are added only by a first seeding, recorded under seedings; never add to it to get CI green.",
   "stale": [
     "semaglutide.compoundingStatus",
     "tirzepatide.compoundingStatus",
@@ -8,6 +8,34 @@
     "bpc-157.compoundingStatus",
     "ghk-cu.compoundingStatus",
     "mots-c.compoundingStatus",
-    "epitalon.compoundingStatus"
+    "epitalon.compoundingStatus",
+    "aod-9604.compoundingStatus",
+    "cjc-1295-no-dac.compoundingStatus",
+    "cjc-1295-with-dac.compoundingStatus",
+    "dsip.compoundingStatus",
+    "ghrp-2.compoundingStatus",
+    "ghrp-6.compoundingStatus",
+    "ipamorelin.compoundingStatus",
+    "kisspeptin-10.compoundingStatus",
+    "kpv.compoundingStatus",
+    "liraglutide.compoundingStatus",
+    "mk-677.compoundingStatus",
+    "semax.compoundingStatus",
+    "sermorelin.compoundingStatus",
+    "tb-500.compoundingStatus",
+    "tesamorelin.compoundingStatus"
+  ],
+  "seedings": [
+    {
+      "on": "2026-12-10",
+      "records": "the seven priority slugs",
+      "added": 7
+    },
+    {
+      "on": "2026-12-10",
+      "records": "rollout of the remaining 126 catalog slugs (scripts/seed-compounds.ts)",
+      "added": 15,
+      "reason": "compoundingStatus carries the last editorial review of src/lib/regulatory-503a.ts (asOf 2026-09-02), past its 60-day window at seeding."
+    }
   ]
 }

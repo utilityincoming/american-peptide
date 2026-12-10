@@ -1,0 +1,500 @@
+{
+  "slug": "amylin",
+  "name": "Amylin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 3903.3,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "122384-88-7",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KCNTATCATQRLANFLVHSSNNFGAILSSTNVGSNTY",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: 2–7 disulfide, C-terminal amide; human."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PRAMLINTIDE%20(ANALOG)%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Amylin+OR+IAPP+OR+%22Islet+amyloid+polypeptide%22+OR+%22Pramlintide+%28analog%29%22+OR+Symlin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 11,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01580514",
+        "title": "Myocardial Protection of Exenatide in AMI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Myocardial Infarction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00950677",
+        "title": "The Effect of Byetta and Symlin on Post-meal Meal Blood Sugar Levels in Children With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00467649",
+        "title": "A Study to Characterize Regimens of Basal Insulin Intensified With Either Symlin® or Rapid Acting Insulin in Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03916640",
+        "title": "A Trial to Assess a Co-formulation of an Insulin Analog and Pramlintide in Subjects With Type 1 Diabetes Mellitus",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03512236",
+        "title": "A Trial to Investigate Pharmacokinetics, Pharmacodynamics, Safety and Tolerability of BioChaperone® Pramlintide Insulin in Patients With Type 1 Diabetes Mellitus",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07506369",
+        "title": "Pancreatic Polypeptide as a Modulator of Amylin- Induced Satiety in Healthy Humans",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07340788",
+        "title": "Amylin-Induced Migraine Attacks Without Aura",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Headache Disorders, Primary",
+          "Headache Disorders",
+          "Brain Diseases",
+          "Nervous System Diseases",
+          "Central Nervous System Diseases",
+          "Neurologic Manifestations",
+          "Signs and Symptoms",
+          "Pathological Conditions, Signs and Symptoms",
+          "Migraine Disorders",
+          "Headache",
+          "Pain",
+          "Peptide Hormones",
+          "Hormones",
+          "Hormones, Hormone Substitutes, and Hormone Antagonists",
+          "Peptides",
+          "Amino Acids, Peptides, and Proteins",
+          "Amylin",
+          "Pramlintide"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07340775",
+        "title": "Hypersensitivity to Amylin in Post-Traumatic Headache",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Headache Disorders, Secondary",
+          "Brain Diseases",
+          "Headache Disorders",
+          "Nervous System Diseases",
+          "Central Nervous System Diseases",
+          "Neurologic Manifestations",
+          "Signs and Symptoms",
+          "Pathological Conditions, Signs and Symptoms",
+          "Post-Traumatic Headache",
+          "Pain",
+          "Peptide Hormones",
+          "Hormones",
+          "Hormones, Hormone Substitutes, and Hormone Antagonists",
+          "Peptides",
+          "Amino Acids, Peptides, and Proteins",
+          "Amylin",
+          "Pramlintide"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03598075",
+        "title": "Amylin and CGRP Head to Head Provocation in Migraine Without Aura Patients",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Migraine Without Aura"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03587415",
+        "title": "Serum Preptin and Amylin Levels in Polycystic Ovary Syndrome Patients",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00691158",
+        "title": "A Study of the Functional Magnetic Resonance Imaging Response to Leptin and Pramlintide",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Amylin%22%5Btiab%5D+OR+%22IAPP%22%5Btiab%5D+OR+%22Islet+amyloid+polypeptide%22%5Btiab%5D+OR+%22Pramlintide+%28analog%29%22%5Btiab%5D+OR+%22Symlin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 4600,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "35183619",
+        "title": "Creating the amylin story.",
+        "year": "2022",
+        "journal": "Appetite",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12534323",
+        "title": "Pramlintide: (AC 137, AC 0137, Symlin, Tripro-Amylin).",
+        "year": "2003",
+        "journal": "BioDrugs : clinical immunotherapeutics, biopharmaceuticals and gene therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38645166",
+        "title": "IAPP Marks Mono-hormonal Stem-cell Derived β Cells that Maintain Stable Insulin Production in vitro and in vivo.",
+        "year": "2024",
+        "journal": "bioRxiv : the preprint server for biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12431815",
+        "title": "Pathogenesis of feline diabetes mellitus.",
+        "year": "2002",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37317631",
+        "title": "Is islet amyloid polypeptide indeed expressed in the human brain?",
+        "year": "2023",
+        "journal": "Neuropathology and applied neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30919775",
+        "title": "Human Amylin: From Pathology to Physiology and Pharmacology.",
+        "year": "2019",
+        "journal": "Current protein & peptide science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23745697",
+        "title": "Islet amyloid polypeptide and diabetes.",
+        "year": "2013",
+        "journal": "Current protein & peptide science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37729105",
+        "title": "Diabetes mellitus drug discovery: insights into targeting feline and human amylin with small molecules.",
+        "year": "2023",
+        "journal": "The veterinary quarterly",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39028826",
+        "title": "Decreased islet amyloid polypeptide staining in the islets of insulinoma patients.",
+        "year": "2024",
+        "journal": "Islets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34835247",
+        "title": "Anti-IAPP Monoclonal Antibody Improves Clinical Symptoms in a Mouse Model of Type 2 Diabetes.",
+        "year": "2021",
+        "journal": "Vaccines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37126782",
+        "title": "Interspecies Variation Affects Islet Amyloid Polypeptide Membrane Binding.",
+        "year": "2023",
+        "journal": "Journal of the American Society for Mass Spectrometry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42888478",
+        "title": "Inhibitory Activity of Red Panda Islet Amyloid Polypeptide on Human IAPP Aggregation.",
+        "year": "2026",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9392147",
+        "title": "[Amylin (IAPP) gene].",
+        "year": "1997",
+        "journal": "Nihon rinsho. Japanese journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28054630",
+        "title": "Disaggregation of Amylin Aggregate by Novel Conformationally Restricted Aminobenzoic Acid containing α/β and α/γ Hybrid Peptidomimetics.",
+        "year": "2017",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37948788",
+        "title": "TPE conjugated islet amyloid polypeptide probe for detection of peptide oligomers.",
+        "year": "2024",
+        "journal": "Biophysical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23337872",
+        "title": "Mechanisms of islet amyloidosis toxicity in type 2 diabetes.",
+        "year": "2013",
+        "journal": "FEBS letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24627476",
+        "title": "Thioredoxin-interacting protein promotes islet amyloid polypeptide expression through miR-124a and FoxA2.",
+        "year": "2014",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10820656",
+        "title": "Pramlintide. AC 137, ACO 137, Normylin, Symlin, Tripro-amylin.",
+        "year": "1999",
+        "journal": "Drugs in R&D",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35275530",
+        "title": "Novel Amylin Analogues Reduce Amyloid-β Cross-Seeding Aggregation and Neurotoxicity.",
+        "year": "2022",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34636428",
+        "title": "Islet amyloid toxicity: From genesis to counteracting mechanisms.",
+        "year": "2022",
+        "journal": "Journal of cellular physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26649319",
+        "title": "Islet Amyloid Polypeptide: Structure, Function, and Pathophysiology.",
+        "year": "2016",
+        "journal": "Journal of diabetes research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33227292",
+        "title": "The human islet amyloid polypeptide in protein misfolding disorders: Mechanisms of aggregation and interaction with biomembranes.",
+        "year": "2021",
+        "journal": "Chemistry and physics of lipids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19501206",
+        "title": "Membrane permeabilization by Islet Amyloid Polypeptide.",
+        "year": "2009",
+        "journal": "Chemistry and physics of lipids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22609945",
+        "title": "Conformational dynamics of human IAPP monomers.",
+        "year": "2012",
+        "journal": "Biophysical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35093145",
+        "title": "Islet amyloid polypeptide cross-seeds tau and drives the neurofibrillary pathology in Alzheimer's disease.",
+        "year": "2022",
+        "journal": "Molecular neurodegeneration",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35216095",
+        "title": "Disaggregation of Islet Amyloid Polypeptide Fibrils as a Potential Anti-Fibrillation Mechanism of Tetrapeptide TNGQ.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35749314",
+        "title": "Membrane-Catalyzed Aggregation of Islet Amyloid Polypeptide Is Dominated by Secondary Nucleation.",
+        "year": "2022",
+        "journal": "Biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36835187",
+        "title": "Plasma IAPP-Autoantibody Levels in Alzheimer's Disease Patients Are Affected by APOE4 Status.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32077246",
+        "title": "Pro-islet amyloid polypeptide in micelles contains a helical prohormone segment.",
+        "year": "2020",
+        "journal": "The FEBS journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39892470",
+        "title": "Amylin is incorporated into extracellular vesicles in an ESCRT-dependent manner and regulates senescence.",
+        "year": "2025",
+        "journal": "Biochimica et biophysica acta. Molecular basis of disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33007295",
+        "title": "Interaction of human IAPP and Aβ(1)-(42) aggravated the AD-related pathology and impaired the cognition in mice.",
+        "year": "2020",
+        "journal": "Experimental neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29526462",
+        "title": "Translocon Declogger Ste24 Protects against IAPP Oligomer-Induced Proteotoxicity.",
+        "year": "2018",
+        "journal": "Cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40060942",
+        "title": "The role of amylin, a gut-brain axis hormone, in metabolic and neurological disorders.",
+        "year": "2025",
+        "journal": "FASEB bioAdvances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39661009",
+        "title": "Combined training and hormones/enzymes with insulinotropic actions in individuals with overweight and type 2 diabetes mellitus: A randomized controlled trial.",
+        "year": "2024",
+        "journal": "European journal of sport science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21486192",
+        "title": "Amyloid in the islets of Langerhans: thoughts and some historical aspects.",
+        "year": "2011",
+        "journal": "Upsala journal of medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26655697",
+        "title": "Hypothalamic Amylin Acts in Concert with Leptin to Regulate Food Intake.",
+        "year": "2015",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23528352",
+        "title": "Inhibition of human islet amyloid polypeptide or amylin aggregation by two manganese-salen derivatives.",
+        "year": "2013",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18314421",
+        "title": "Islet amyloid in type 2 diabetes, and the toxic oligomer hypothesis.",
+        "year": "2008",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37121365",
+        "title": "Impact of Ca(2+) on membrane catalyzed IAPP amyloid formation and IAPP induced vesicle leakage.",
+        "year": "2023",
+        "journal": "Biochimica et biophysica acta. Biomembranes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36793785",
+        "title": "Studies on alpha-synuclein and islet amyloid polypeptide interaction.",
+        "year": "2023",
+        "journal": "Frontiers in molecular biosciences",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

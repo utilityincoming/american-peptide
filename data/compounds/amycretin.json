@@ -1,0 +1,417 @@
+{
+  "slug": "amycretin",
+  "name": "Amycretin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ZENAGAMTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Amycretin+OR+Zenagamtide&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 13,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07931599",
+        "title": "A Research Study Investigating How Well Zenagamtide at Lower Dose Levels Lowers Blood Sugar and Body Weight Compared to Semaglutide at Lower Dose Levels in People With Type 2 Diabetes Treated With Metformin, Sodium-Glucose Cotransporter 2 Inhibitors (SGLT2i), or Both",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07931573",
+        "title": "AMBITION 3: A Research Study Investigating How Well Zenagamtide at Higher Dose Levels Lowers Blood Sugar and Body Weight Compared to Semaglutide in People With Type 2 Diabetes Treated With Metformin, SGLT2i, or Both",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07931547",
+        "title": "A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Placebo in People With Type 2 Diabetes and Chronic Kidney Disease Treated With Once Daily Basal Insulin Alone or in Combination With Metformin, SGLT2i, or Both",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Chronic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07931495",
+        "title": "A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Placebo in People With Type 2 Diabetes Treated With Diet and Exercise",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07861100",
+        "title": "A Research Study to Look at How Well Zenagamtide Works Compared to Placebo in People With Established Atherosclerotic Cardiovascular Disease and Either Overweight or Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Cardiovascular Risk",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07797335",
+        "title": "AMBITION 7: A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Insulin Glargine in People With Type 2 Diabetes and Increased Risk of Diseases That Affect the Heart and Blood Vessels Treated With 1-3 Other Diabetes Medications",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Cardiovascular Risk"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07720271",
+        "title": "AMAZE 9: A Research Study Investigating How Well Zenagamtide Tablets Help People With Excess Body Weight Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07668414",
+        "title": "A Research Study Investigating How Well the Medicine Zenagamtide Helps People With Excess Body Weight Lose Weight Compared to Semaglutide",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07668401",
+        "title": "AMAZE 13: A Research Study Investigating How Well the Medicine Zenagamtide Helps People in Asia With Excess Body Weight Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07944118",
+        "title": "Examination of How the Duration of Fasting and Temporary Stopping of Zenagamtide Dosing Affect the Amount of Food Left in the Stomach in Adults With Overweight or Obesity, With or Without Type 2 Diabetes",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07868354",
+        "title": "A Research Study Investigating How Adults With Overweight or Obesity, With or Without Type 2 Diabetes, Tolerate Switching to a New Treatment (Zenagamtide) From Their Current Tirzepatide Medication",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07855133",
+        "title": "A Research Study Investigating How Adults With Overweight or Obesity, With or Without Type 2 Diabetes, Tolerate Switching to a New Treatment (Zenagamtide) From Their Current Semaglutide Medication",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07815067",
+        "title": "A Research Study Looking at the Effect of Timing of Meal After Dosing and Water Volume at Dosing on How the Medicine Zenagamtide is Taken up by the Body of Participants With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Amycretin%22%5Btiab%5D+OR+%22Zenagamtide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 28,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "42208956",
+        "title": "Beyond weight loss: multisystem benefits of obesity medications.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40550231",
+        "title": "Amycretin, a novel, unimolecular GLP-1 and amylin receptor agonist administered subcutaneously: results from a phase 1b/2a randomised controlled study.",
+        "year": "2025",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42803913",
+        "title": "New Amylin-Based Agonists for the Treatment of Obesity and Type 2 Diabetes Mellitus.",
+        "year": "2026",
+        "journal": "Diabetes therapy : research, treatment and education of diabetes and related disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42452898",
+        "title": "Amylin Analogs: The Next Major Class of Weight Loss Therapy: A Review of Experimental Data and Early-Phase Clinical Trials.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40706446",
+        "title": "The effect of amycretin, a unimolecular glucagon-like peptide-1 and amylin receptor agonist, on body weight and metabolic dysfunction in mice and rats.",
+        "year": "2025",
+        "journal": "EBioMedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40206909",
+        "title": "Comparative Effectiveness of Semaglutide, Liraglutide, Orlistat, and Phentermine for Weight Loss in Obese Individuals: A Systematic Review.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41850421",
+        "title": "Amycretin in obesity: Mechanisms, clinical efficacy, and future perspectives.",
+        "year": "2026",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40081498",
+        "title": "Multifunctional incretin peptides in therapies for type 2 diabetes, obesity and associated co-morbidities.",
+        "year": "2025",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41255585",
+        "title": "Synthetic target trial emulation and predictive modeling of amylin-pathway therapies for obesity and type 2 diabetes.",
+        "year": "2025",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40550229",
+        "title": "Safety, tolerability, pharmacokinetics, and pharmacodynamics of the first-in-class GLP-1 and amylin receptor agonist, amycretin: a first-in-human, phase 1, double-blind, randomised, placebo-controlled trial.",
+        "year": "2025",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41747885",
+        "title": "Long-acting amylin-related peptides as therapies for obesity and type 2 diabetes.",
+        "year": "2026",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42568490",
+        "title": "Incretin analogues as cardiovascular agents: a state-of-the-art review.",
+        "year": "2026",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39204092",
+        "title": "Managing Post-Transplant Diabetes Mellitus after Kidney Transplantation: Challenges and Advances in Treatment.",
+        "year": "2024",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42532080",
+        "title": "Efficacy and safety of once-weekly subcutaneous zenagamtide, a novel unimolecular GLP-1 and amylin receptor agonist, in type 2 diabetes: a multicentre, randomised, parallel, double-blind, placebo-controlled, dose-finding, phase 2 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42532079",
+        "title": "Efficacy and safety of once-daily oral zenagamtide, a novel unimolecular GLP-1 and amylin receptor agonist, in adults with type 2 diabetes: a multicentre, randomised, parallel, double-blind, placebo-controlled, dose-finding, phase 2 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41948476",
+        "title": "Obesity pharmacotherapy reimagined: The era of multi-receptor agonists and next-generation metabolic modulators, perspectives and controversies.",
+        "year": "2026",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40550232",
+        "title": "GLP-1 and amylin receptor multiagonism with amycretin for obesity management.",
+        "year": "2025",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42315994",
+        "title": "Peptide Marriages: Modular Assembly of Multi-Agonist Therapeutics.",
+        "year": "2026",
+        "journal": "Chemistry (Weinheim an der Bergstrasse, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42673585",
+        "title": "Efficacy and Safety of Glucagon-like Peptide-1 Receptor Agonists and Co-agonists for Weight Loss Among Adults Without Diabetes : An Updated Systematic Review.",
+        "year": "2026",
+        "journal": "Annals of internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42443140",
+        "title": "Renal Impairment Does Not Affect Pharmacokinetics, Safety or Tolerability of Zenagamtide.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41344603",
+        "title": "Amylin receptors as therapeutic targets in obesity: Emerging peptide-based strategies.",
+        "year": "2026",
+        "journal": "Vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42444567",
+        "title": "Medical treatments for obesity: what does the future have in store?",
+        "year": "2026",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40949933",
+        "title": "Efficacy and safety of incretin co-agonists: Transformative advances in cardiometabolic healthcare.",
+        "year": "2025",
+        "journal": "World journal of cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42853576",
+        "title": "Unapproved GLP-1 Drugs Retatrutide and Zenagamtide Sold Online Are No Bargain.",
+        "year": "2026",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42768195",
+        "title": "Future GLP-1 receptor co-agonists and their cardiac effects.",
+        "year": "2026",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42889249",
+        "title": "Modern Obesity Treatment: Efficacy, Safety, and Future Directions of GLP-1 (Glucagon-Like Peptide-1) and GIP (Glucose-Dependent Insulinotropic Polypeptide) Receptor Agonists.",
+        "year": "2026",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42175595",
+        "title": "Novel Amylin-Based Therapies for Weight Management in Adults With Overweight or Obesity Without Diabetes: A Network Meta-Analysis.",
+        "year": "2026",
+        "journal": "Endocrinology, diabetes & metabolism",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "slug": "teriparatide",
+  "name": "Teriparatide (PTH 1-34)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C181H291N55O51S2",
+    "source": "computed:residue-sum(sequence)",
+    "note": "Equals the residue sum of the catalog sequence."
+  },
+  "molecularWeight": {
+    "value": 4117.8,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C181H291N55O51S2 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "value": "52232-67-4",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "SVSEIQLMHNLGKHLNSMERVEWLRKKLQDVHNF",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA208569",
+      "ANDA211097",
+      "ANDA213641",
+      "ANDA214412",
+      "NDA019498",
+      "NDA021318",
+      "NDA211939",
+      "NDA218771"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22TERIPARATIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Teriparatide+OR+%22PTH+1-34%22+OR+PTH%281-34%29+OR+Forteo+OR+Bonsity+OR+%22recombinant+parathyroid+hormone%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 143,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06558188",
+        "title": "Combined Anabolic Therapy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Osteoporosis, Postmenopausal",
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06264609",
+        "title": "Precision Medicine Approach for Osteoporosis - Follow Up Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06061354",
+        "title": "Teriparatide on Maxillary Sinus Floor Osseointegration",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Bone Regeneration"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05151484",
+        "title": "Novel Precision Medicine Approach to Treatment of Osteoporosis Based on Bone Turnover",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Age-Related Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04589819",
+        "title": "Fracture Recovery for Returning to Duty (Teriparatide STRONG)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "conditions": [
+          "Stress Fracture of Tibia or Fibula"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04522622",
+        "title": "Treatment of Adynamic Bone Disorder With Parathyroid Hormone in Chronic Kidney Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Adynamic Bone Disease",
+          "Chronic Kidney Diseases",
+          "Cardiac Disease",
+          "Chronic Kidney Disease-Mineral and Bone Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04026256",
+        "title": "Bone Modeling Effects of Combined Anabolic/Antiresorptive Administration",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postmenopausal Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03994172",
+        "title": "Novel Combination Therapy for Osteoporosis in Men",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Male Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03735537",
+        "title": "Treatment of Osteogenesis Imperfecta With Parathyroid Hormone and Zoledronic Acid",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteogenesis Imperfecta"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03472846",
+        "title": "MiDeTe - microRNA Levels Under Denosumab and Teriparatide Therapy in Postmenopausal Osteoporosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postmenopausal Osteoporosis",
+          "Diabetes Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02416271",
+        "title": "The Forteo Alendronate Comparator Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02176382",
+        "title": "Denosumab and Teriparatide Study (DATA-HD and DATA-EX)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postmenopausal Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02156960",
+        "title": "Changes of Bone Metabolic Markers and Bone Mineral Density After Denosumab and/or Teriparatide Treatment in Japanese Osteoporotic Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02090244",
+        "title": "Does PTH 1-34 (Teriparatide) Enhance Spinal Fusion in Humans?",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Spinal Stenosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01945788",
+        "title": "Clinical Comparison of Efficacy and Safety of Two Teriparatide Formulations: Osteofortil and Forteo",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Postmenopausal Osteoporosis With Pathological Fracture"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01753856",
+        "title": "Effects of Teriparatide or Denosumab on Bone in Postmenopausal Women With Osteoporosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01750086",
+        "title": "Acute Effect of Teriparatide With Bisphosphonate or Denosumab on Bone Resorption",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postmenopausal Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01734824",
+        "title": "Treatment of Atraumatic Bone Marrow Edema With Denosumab and Teriparatide vs Placebo",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "SUSPENDED",
+        "conditions": [
+          "Bone Marrow Oedema Syndrome",
+          "High Turnover Bone Disease",
+          "Quality of Life"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01709110",
+        "title": "VERtebral Fracture Treatment Comparisons in Osteoporotic Women",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postmenopausal Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01705587",
+        "title": "Fracture (FX) Improvement With Teriparatide: FiX-IT Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis",
+          "Atypical Femoral Fracture"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01535027",
+        "title": "Combined Administration of Teripapartide and Antiresorptive Agents in Postmenopausal Osteoporosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01430104",
+        "title": "A Study of Teriparatide in Japanese Osteoporosis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01400516",
+        "title": "Teriparatide for Joint Erosions in Rheumatoid Arthritis: The TERA Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Rheumatoid Arthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01360424",
+        "title": "Teriparatide Treatment in Patients With Inherited Osteoporosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01293292",
+        "title": "Teriparatide (Forsteo) Treatment in Postmenopausal Women: Mechanism of Action",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Teriparatide%22%5Btiab%5D+OR+%22PTH+1-34%22%5Btiab%5D+OR+%22PTH%281-34%29%22%5Btiab%5D+OR+%22Forteo%22%5Btiab%5D+OR+%22Bonsity%22%5Btiab%5D+OR+%22recombinant+parathyroid+hormone%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 4525,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "26261924",
+        "title": "[Hypoparathyroidism].",
+        "year": "2015",
+        "journal": "Deutsche medizinische Wochenschrift (1946)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40847810",
+        "title": "Advances in Parathyroid Hormone-based medicines.",
+        "year": "2025",
+        "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29487102",
+        "title": "Teriparatide-induced atrial tachycardia.",
+        "year": "2018",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35442604",
+        "title": "Teriparatide.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37794621",
+        "title": "Bone-Targeted Biomimetic Nanogels Re-Establish Osteoblast/Osteoclast Balance to Treat Postmenopausal Osteoporosis.",
+        "year": "2024",
+        "journal": "Small (Weinheim an der Bergstrasse, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37258510",
+        "title": "An injectable liposome-anchored teriparatide incorporated gallic acid-grafted gelatin hydrogel for osteoarthritis treatment.",
+        "year": "2023",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32483878",
+        "title": "Teriparatide (recombinant parathyroid hormone 1-34) enhances bone allograft integration in a clinically relevant pig model of segmental mandibulectomy.",
+        "year": "2020",
+        "journal": "Journal of tissue engineering and regenerative medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32728009",
+        "title": "Drugs for postmenopausal osteoporosis.",
+        "year": "2020",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32618592",
+        "title": "Teriparatide for the Treatment of Medication-Related Osteonecrosis of the Jaw.",
+        "year": "2020",
+        "journal": "American journal of therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38981102",
+        "title": "Drugs for postmenopausal osteoporosis.",
+        "year": "2024",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37324424",
+        "title": "3D bioprinted hydrogel/polymer scaffold with factor delivery and mechanical support for growth plate injury repair.",
+        "year": "2023",
+        "journal": "Frontiers in bioengineering and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40153305",
+        "title": "Dimeric (R25C)PTH(1-34) activates the parathyroid hormone-1 receptor in vitro and stimulates bone formation in osteoporotic female mice.",
+        "year": "2025",
+        "journal": "eLife",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33765268",
+        "title": "Numaswitch: an efficient high-titer expression platform to produce peptides and small proteins.",
+        "year": "2021",
+        "journal": "AMB Express",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40254729",
+        "title": "Palopegteriparatide (Yorvipath) for hypoparathyroidism.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12882381",
+        "title": "Recombinant human PTH 1-34 (Forteo): an anabolic drug for osteoporosis.",
+        "year": "2003",
+        "journal": "Cleveland Clinic journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15775412",
+        "title": "[PTH].",
+        "year": "2002",
+        "journal": "Clinical calcium",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36609338",
+        "title": "Potential effects of teriparatide (PTH (1-34)) on osteoarthritis: a systematic review.",
+        "year": "2023",
+        "journal": "Arthritis research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37868433",
+        "title": "Effects of Teriparatide Treatment on Bone Mineral Density in Patients With Osteoporosis: A Short-Term Dose-Response Study.",
+        "year": "2023",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38974666",
+        "title": "Multifunctional surface of the nano-morphic PEEK implant with enhanced angiogenic, osteogenic and antibacterial properties.",
+        "year": "2024",
+        "journal": "Regenerative biomaterials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26354487",
+        "title": "Emerging Therapies for Osteoporosis.",
+        "year": "2015",
+        "journal": "Endocrinology and metabolism (Seoul, Korea)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30480915",
+        "title": "Parathyroid hormone influence on chondrogenic progenitor cells differentiation.",
+        "year": "2016",
+        "journal": "TSitologiia i genetika",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29632590",
+        "title": "Perspectives on the Search for a True Physiologic Replacement Therapy for Hypoparathyroidism.",
+        "year": "2016",
+        "journal": "European endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29179165",
+        "title": "[Bone remodeling and modeling/mini-modeling.].",
+        "year": "2017",
+        "journal": "Clinical calcium",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37791038",
+        "title": "The Risk of Developing Osteosarcoma After Teriparatide Use: A Systematic Review.",
+        "year": "2023",
+        "journal": "Orthopedic research and reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38578978",
+        "title": "Oral daily PTH(1-34) tablets (EB613) in postmenopausal women with low BMD or osteoporosis: a randomized, placebo-controlled, 6-month, phase 2 study.",
+        "year": "2024",
+        "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34224692",
+        "title": "Parathyroid hormone and its related peptides in bone metabolism.",
+        "year": "2021",
+        "journal": "Biochemical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28287044",
+        "title": "No effect of teriparatide on migration in total knee replacement.",
+        "year": "2017",
+        "journal": "Acta orthopaedica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27957280",
+        "title": "The influence of teriparatide in induced tooth movement: A systematic review.",
+        "year": "2016",
+        "journal": "Journal of clinical and experimental dentistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28680788",
+        "title": "Profile of Abaloparatide and Its Potential in the Treatment of Postmenopausal Osteoporosis.",
+        "year": "2017",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38151816",
+        "title": "Combining PTH(1-34) and mechanical loading has increased benefit to tibia bone mechanics in ovariectomised mice.",
+        "year": "2024",
+        "journal": "Journal of orthopaedic research : official publication of the Orthopaedic Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30296889",
+        "title": "Does short-term weekly teriparatide improve healing in unstable intertrochanteric fractures?",
+        "year": "2018",
+        "journal": "Journal of orthopaedic surgery (Hong Kong)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36104963",
+        "title": "[Experience in using teriparatide for the treatment of postoperative hypoparathyroidism in hemodialysis patients].",
+        "year": "2022",
+        "journal": "Problemy endokrinologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27007999",
+        "title": "Relative bioavailability between two teriparatide formulations in healthy volunteers.",
+        "year": "2016",
+        "journal": "International journal of clinical pharmacology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15117021",
+        "title": "Teriparatide (Forteo) for osteoporosis.",
+        "year": "2004",
+        "journal": "American family physician",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12571538",
+        "title": "Teriparatide (forteo) for osteoporsis.",
+        "year": "2003",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31170119",
+        "title": "Romosozumab (Evenity) for postmenopausal osteoporosis.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30390821",
+        "title": "New Directions in Treatment of Hypoparathyroidism.",
+        "year": "2018",
+        "journal": "Endocrinology and metabolism clinics of North America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39222329",
+        "title": "Teriparatide in postmenopausal osteoporosis: uncovering novel insights into efficacy and safety compared to other treatments - a systematic review and meta-analysis.",
+        "year": "2024",
+        "journal": "EFORT open reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33717971",
+        "title": "Present and future scope of recombinant parathyroid hormone therapy in orthopaedics.",
+        "year": "2021",
+        "journal": "Journal of clinical orthopaedics and trauma",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30243992",
+        "title": "Advances in the treatment of hypoparathyroidism with PTH 1-34.",
+        "year": "2019",
+        "journal": "Bone",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

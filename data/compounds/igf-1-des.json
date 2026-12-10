@@ -1,0 +1,257 @@
+{
+  "slug": "igf-1-des",
+  "name": "IGF-1 DES",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 7371.5,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "112603-35-7",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "TLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22DES(1-3)%20IGF-1%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22IGF-1+DES%22+OR+DES%281-3%29IGF-1+OR+des-IGF-1+OR+%22DES%281-3%29+IGF-1%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22IGF-1+DES%22%5Btiab%5D+OR+%22DES%281-3%29IGF-1%22%5Btiab%5D+OR+%22des-IGF-1%22%5Btiab%5D+OR+%22DES%281-3%29+IGF-1%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 29,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "23930605",
+        "title": "Vitamin D and benign prostatic hyperplasia -- a review.",
+        "year": "2013",
+        "journal": "The Canadian journal of urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9554468",
+        "title": "The role of the insulin-like growth factor system in the developing brain.",
+        "year": "1998",
+        "journal": "Hormone research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32645861",
+        "title": "Transcriptomic Profile of Primary Culture of Skeletal Muscle Cells Isolated from Semitendinosus Muscle of Beef and Dairy Bulls.",
+        "year": "2020",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15985695",
+        "title": "Functional characterization of des-IGF-1 action at excitatory synapses in the CA1 region of rat hippocampus.",
+        "year": "2005",
+        "journal": "Journal of neurophysiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22138333",
+        "title": "Necdin-E2F4 interaction provides insulin-sensitizing effect after weight loss induced by gastric bypass surgery.",
+        "year": "2013",
+        "journal": "Surgery for obesity and related diseases : official journal of the American Society for Bariatric Surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12745670",
+        "title": "Des(1-3)IGF-1 treatment normalizes type 1 IGF receptor and phospho-Akt (Thr 308) immunoreactivity in predegenerative retina of diabetic rats.",
+        "year": "2003",
+        "journal": "International journal of experimental diabesity research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9578825",
+        "title": "Erythrocyte insulin-like growth factor-L binding in younger and older males.",
+        "year": "1998",
+        "journal": "Clinical endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2539101",
+        "title": "Insulin-like growth factor (IGF)-binding proteins inhibit the biological activities of IGF-1 and IGF-2 but not des-(1-3)-IGF-1.",
+        "year": "1989",
+        "journal": "The Biochemical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15322112",
+        "title": "Myogenin protein stability is decreased by BMP-2 through a mechanism implicating Id1.",
+        "year": "2004",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12190109",
+        "title": "Differential effects of des IGF-1 on Erks, AKT-1 and P70 S6K activation in mouse skeletal and cardiac muscle.",
+        "year": "2002",
+        "journal": "Molecular and cellular biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12767906",
+        "title": "Insulin-like growth factor-1 downregulates nuclear factor kappa B activation and upregulates interleukin-8 gene expression induced by tumor necrosis factor alpha.",
+        "year": "2003",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7609879",
+        "title": "Insulin-like growth factor-1 stimulation of protein synthesis is attenuated in cerebral cortex of aging rats.",
+        "year": "1995",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2973786",
+        "title": "Classification of the insulin-like growth factor binding proteins into three distinct categories according to their binding specificities.",
+        "year": "1988",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8977425",
+        "title": "Regulation of myeloid growth and differentiation by the insulin-like growth factor I receptor.",
+        "year": "1997",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8603600",
+        "title": "The effects of insulin-like growth factor (IGF)-1, IGF-2, and des-IGF-1 on neuronal loss after hypoxic-ischemic brain injury in adult rats: evidence for a role for IGF binding proteins.",
+        "year": "1996",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11145572",
+        "title": "Insulin-like growth factor (IGF) binding protein-3 inhibits type 1 IGF receptor activation independently of its IGF binding affinity.",
+        "year": "2001",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9135565",
+        "title": "IGF-I has a dual effect on insulin release from isolated, perifused adult rat islets of Langerhans.",
+        "year": "1997",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18837392",
+        "title": "[Expression of mechano-growth factor in Escherichia coli and activity analysis].",
+        "year": "2008",
+        "journal": "Sheng wu gong cheng xue bao = Chinese journal of biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2559737",
+        "title": "Effects of insulin-like growth factors on protein metabolism: why are some molecular variants more potent?",
+        "year": "1989",
+        "journal": "Biochemical Society symposium",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11025411",
+        "title": "Interactions of IGF-1 with the blood-brain barrier in vivo and in situ.",
+        "year": "2000",
+        "journal": "Neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7558127",
+        "title": "Expression of functional insulin-like growth factor-1 receptor on lymphoid cell subsets of rats.",
+        "year": "1995",
+        "journal": "Immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2730580",
+        "title": "A key functional role for the insulin-like growth factor 1 N-terminal pentapeptide.",
+        "year": "1989",
+        "journal": "The Biochemical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11348998",
+        "title": "Defect in insulin-like growth factor-1 survival mechanism in atherosclerotic plaque-derived vascular smooth muscle cells is mediated by reduced surface binding and signaling.",
+        "year": "2001",
+        "journal": "Circulation research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11014363",
+        "title": "Reduction in the chondrocyte response to insulin-like growth factor 1 in aging and osteoarthritis: studies in a non-human primate model of naturally occurring disease.",
+        "year": "2000",
+        "journal": "Arthritis and rheumatism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7684715",
+        "title": "Insulinlike growth factor-binding protein modulates the growth response to insulinlike growth factor 1 by human gastric cancer cells.",
+        "year": "1993",
+        "journal": "Gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1713160",
+        "title": "The direct in vitro effect of insulin-like growth factors (IGFs) on normal bovine mammary cell proliferation and production of IGF binding proteins.",
+        "year": "1991",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18026134",
+        "title": "Enforced epithelial expression of IGF-1 causes hyperplastic prostate growth while negative selection is requisite for spontaneous metastogenesis.",
+        "year": "2008",
+        "journal": "Oncogene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18236437",
+        "title": "Quantification of human insulin-like growth factor-1 and qualitative detection of its analogues in plasma using liquid chromatography/electrospray ionisation tandem mass spectrometry.",
+        "year": "2008",
+        "journal": "Rapid communications in mass spectrometry : RCM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9867252",
+        "title": "Involvement of insulin-like growth factor-1 and its binding proteins in proliferation and differentiation of murine bone marrow-derived macrophage precursors.",
+        "year": "1998",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

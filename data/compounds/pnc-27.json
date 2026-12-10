@@ -1,0 +1,240 @@
+{
+  "slug": "pnc-27",
+  "name": "PNC-27",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PNC27%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=PNC-27+OR+PNC27&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22PNC-27%22%5Btiab%5D+OR+%22PNC27%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 27,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "37086514",
+        "title": "The role of ETFS amino acids on the stability and inhibition of p53-MDM2 complex of anticancer p53-derivatives peptides: Density functional theory and molecular docking studies.",
+        "year": "2023",
+        "journal": "Journal of molecular graphics & modelling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38927351",
+        "title": "Poptosis or Peptide-Induced Transmembrane Pore Formation: A Novel Way to Kill Cancer Cells without Affecting Normal Cells.",
+        "year": "2024",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20484051",
+        "title": "Chondroitin sulfate as a molecular portal that preferentially mediates the apoptotic killing of tumor cells by penetratin-directed mitochondria-disrupting peptides.",
+        "year": "2010",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28565974",
+        "title": "PNC27 anticancer peptide as targeting ligand significantly improved antitumor efficacy of Doxil in HDM2-expressing cells.",
+        "year": "2017",
+        "journal": "Nanomedicine (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40750238",
+        "title": "HDM-2-Targeting Peptide PNC-27 Kills Cervical Cancer Cells but not Normal Cervical Cells.",
+        "year": "2025",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37760956",
+        "title": "Ketone Bodies Induce Unique Inhibition of Tumor Cell Proliferation and Enhance the Efficacy of Anti-Cancer Agents.",
+        "year": "2023",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36311203",
+        "title": "Conjugated PNC-27 peptide/PEI-superparamagnetic iron oxide nanoparticles (SPIONs) as a double targeting agent for early cancer diagnosis: In vitro study.",
+        "year": "2022",
+        "journal": "Iranian journal of basic medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25586490",
+        "title": "Production of cell-penetrating peptides in Escherichia coli using an intein-mediated system.",
+        "year": "2015",
+        "journal": "Applied biochemistry and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33419797",
+        "title": "Molecular Targeting of H/MDM-2 Oncoprotein in Human Colon Cancer Cells and Stem-like Colonic Epithelial-derived Progenitor Cells.",
+        "year": "2021",
+        "journal": "Anticancer research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20182728",
+        "title": "The anti-cancer peptide, PNC-27, induces tumor cell lysis as the intact peptide.",
+        "year": "2010",
+        "journal": "Cancer chemotherapy and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31337857",
+        "title": "Targeting cell membrane HDM2: A novel therapeutic approach for acute myeloid leukemia.",
+        "year": "2020",
+        "journal": "Leukemia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21728981",
+        "title": "Anti-cancer peptides from ras-p21 and p53 proteins.",
+        "year": "2011",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38802154",
+        "title": "Anti-Cancer Peptide PNC-27 Kills Cancer Cells by Unique Interactions with Plasma Membrane-Bound hdm-2 and with Mitochondrial Membranes Causing Mitochondrial Disruption.",
+        "year": "2024",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15994461",
+        "title": "A case-crossover analysis of out-of-hospital coronary deaths and air pollution in Rome, Italy.",
+        "year": "2005",
+        "journal": "American journal of respiratory and critical care medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33067207",
+        "title": "Anti-Cancer Tumor Cell Necrosis of Epithelial Ovarian Cancer Cell Lines Depends on High Expression of HDM-2 Protein in Their Membranes.",
+        "year": "2020",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20080680",
+        "title": "Anticancer peptide PNC-27 adopts an HDM-2-binding conformation and kills cancer cells by binding to HDM-2 in their membranes.",
+        "year": "2010",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17472350",
+        "title": "Electronic structure and physicochemical properties characterization of the amino acids 12-26 of TP53: a theoretical study.",
+        "year": "2007",
+        "journal": "The journal of physical chemistry. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26663795",
+        "title": "Ex vivo Efficacy of Anti-Cancer Drug PNC-27 in the Treatment of Patient-Derived Epithelial Ovarian Cancer.",
+        "year": "2015",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30404661",
+        "title": "Death of preceding child and maternal healthcare services utilisation in Nigeria: investigation using lagged logit models.",
+        "year": "2018",
+        "journal": "Journal of health, population, and nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25117093",
+        "title": "The anti-cancer peptide, PNC-27, induces tumor cell necrosis of a poorly differentiated non-solid tissue human leukemia cell line that depends on expression of HDM-2 in the plasma membrane of these cells.",
+        "year": "2014",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28667027",
+        "title": "Synergy between Paclitaxel and Anti-Cancer Peptide PNC-27 in the Treatment of Ovarian Cancer.",
+        "year": "2017",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24885242",
+        "title": "Design and implementation of a high yield production system for recombinant expression of peptides.",
+        "year": "2014",
+        "journal": "Microbial cell factories",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18931881",
+        "title": "The penetratin sequence in the anticancer PNC-28 peptide causes tumor cell necrosis rather than apoptosis of human pancreatic cancer cells.",
+        "year": "2008",
+        "journal": "Annals of surgical oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35625682",
+        "title": "PNC-27, a Chimeric p53-Penetratin Peptide Binds to HDM-2 in a p53 Peptide-like Structure, Induces Selective Membrane-Pore Formation and Leads to Cancer Cell Lysis.",
+        "year": "2022",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32878773",
+        "title": "Targeting Membrane HDM-2 by PNC-27 Induces Necrosis in Leukemia Cells But Not in Normal Hematopoietic Cells.",
+        "year": "2020",
+        "journal": "Anticancer research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26654047",
+        "title": "P53-Derived peptides conjugation to PEI: an approach to producing versatile and highly efficient targeted gene delivery carriers into cancer cells.",
+        "year": "2016",
+        "journal": "Expert opinion on drug delivery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14967026",
+        "title": "NMR solution structure of a peptide from the mdm-2 binding domain of the p53 protein that is selectively cytotoxic to cancer cells.",
+        "year": "2004",
+        "journal": "Biochemistry",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

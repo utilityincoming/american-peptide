@@ -8,6 +8,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { COMPOUND_RECORDS } from './compound-records'
+import { PRIORITY_SLUGS } from './compound-fixtures'
 import { CompoundRecord, staleFields, datedFields, addDays, FRESHNESS_WINDOW_DAYS } from './compound-record'
 
 const baseline = JSON.parse(readFileSync(join(process.cwd(), 'data/compounds/stale-baseline.json'), 'utf8')) as {
@@ -50,21 +51,40 @@ describe('asOf freshness gate', () => {
   })
 })
 
-// Computed molecular weights must reproduce from the formula they cite.
-const AW: Record<string, number> = { C: 12.011, H: 1.008, N: 14.007, O: 15.999, S: 32.06, Cu: 63.546 }
+// Computed molecular weights must reproduce from the formula they cite, at the
+// precision the record states them (IUPAC standard atomic weights, abridged).
+const AW: Record<string, number> = {
+  C: 12.011, H: 1.008, N: 14.007, O: 15.999, S: 32.06, P: 30.974, F: 18.998, Cl: 35.45, Br: 79.904, I: 126.9,
+  Na: 22.99, K: 39.098, Ca: 40.078, Mg: 24.305, Zn: 65.38, Cu: 63.546, Fe: 55.845, Se: 78.971,
+}
 function averageMass(formula: string): number {
   let m = 0
-  for (const [, el, n] of formula.replace(/[+-]$/, '').matchAll(/([A-Z][a-z]?)(\d*)/g)) m += AW[el] * Number(n || 1)
-  return Math.round(m * 100) / 100
+  for (const [, el, n] of formula.replace(/[+-]\d*$/, '').matchAll(/([A-Z][a-z]?)(\d*)/g)) {
+    if (!(el in AW)) throw new Error(`no atomic weight for ${el}`)
+    m += AW[el] * Number(n || 1)
+  }
+  return m
 }
+const decimals = (n: number) => (String(n).split('.')[1] ?? '').length
 
 describe('canonical record provenance', () => {
-  it('every computed molecular weight equals the average mass of the record formula', () => {
+  it('every computed molecular weight equals the average mass of the record formula, at its stated precision', () => {
+    let checked = 0
     for (const r of records) {
       const mw = r.molecularWeight
       const mf = r.molecularFormula
       if ('unavailable' in mw || 'unavailable' in mf || !mw.source.startsWith('computed:')) continue
-      expect(mw.value, r.slug).toBe(averageMass(mf.value))
+      expect(mw.value, r.slug).toBe(Number(averageMass(mf.value).toFixed(decimals(mw.value))))
+      checked++
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+
+  it('a catalog-only (repo:) sequence never states termini; the seven hand-verified records all do', () => {
+    for (const r of records) {
+      if ('unavailable' in r.sequence) continue
+      if (r.sequence.source.startsWith('repo:')) expect(r.sequence.modifications, r.slug).toBeUndefined()
+      if ((PRIORITY_SLUGS as readonly string[]).includes(r.slug)) expect(r.sequence.modifications, r.slug).toBeDefined()
     }
   })
 

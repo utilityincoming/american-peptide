@@ -5,7 +5,7 @@
 // PARITY_BASE_URL set; skipped (and reported as skipped) without it.
 
 import { describe, it, expect } from 'vitest'
-import { getCompoundRecord } from './compound-source'
+import { getCompoundRecord } from './compound-records'
 import { isUnavailable } from './compound-record'
 import { UNAVAILABLE_TEXT } from './compound-presenter'
 import { ALL_SLUGS } from './compound-fixtures'
@@ -32,7 +32,7 @@ describe.runIf(!!BASE)(`HTML ↔ .md ↔ JSON over HTTP (${BASE ?? 'PARITY_BASE_
       expect(twin.headers.get('link')).toContain(`<https://americanpeptide.com/catalog/${slug}>; rel="canonical"`)
       const md = await twin.text()
 
-      const { record } = getCompoundRecord(slug)!
+      const record = getCompoundRecord(slug)!
       const ids = (entity.identifier as { propertyID: string; value: string }[] | undefined) ?? []
       const checks = [
         ['molecularFormula', 'Molecular formula', entity.molecularFormula],

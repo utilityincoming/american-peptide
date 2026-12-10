@@ -1,0 +1,363 @@
+{
+  "slug": "thymosin-beta-4",
+  "name": "Thymosin β4",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 4963.5,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "77591-33-4",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P62328",
+    "source": "uniprot:P62328"
+  },
+  "sequence": {
+    "value": "SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES",
+    "source": "uniprot:P62328",
+    "note": "Residues 2–44 of the UniProt sequence; terminal state not verified."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22THYMOSIN%20BETA-4%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22Thymosin+%CE%B24%22+OR+TMSB4X+OR+%22thymosin+beta-4%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 2,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT04555850",
+        "title": "A Phase 1b Study of Thymosin Beta 4 in Healthy Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04555824",
+        "title": "A Phase 1a Study of Thymosin Beta 4 in Healthy Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Thymosin+%CE%B24%22%5Btiab%5D+OR+%22TMSB4X%22%5Btiab%5D+OR+%22thymosin+beta-4%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 1219,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40816274",
+        "title": "Thymosin beta 4 as an Alzheimer disease intervention target identified using human brain organoids.",
+        "year": "2025",
+        "journal": "Stem cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27450738",
+        "title": "Thymosin β4 Promotes Dermal Healing.",
+        "year": "2016",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40362372",
+        "title": "Thymosin Beta-4 Modulates Cardiac Remodeling by Regulating ROCK1 Expression in Adult Mammals.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22074294",
+        "title": "Thymosin β4: a multi-functional regenerative peptide. Basic properties and clinical applications.",
+        "year": "2012",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27450736",
+        "title": "Cardioprotection by Thymosin Beta 4.",
+        "year": "2016",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "4088087",
+        "title": "Thymosin beta 4.",
+        "year": "1985",
+        "journal": "Methods in enzymology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40096904",
+        "title": "Proteomic biomarkers in psoriatic arthritis.",
+        "year": "2025",
+        "journal": "Clinica chimica acta; international journal of clinical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36580759",
+        "title": "Thymosin β4 and the anti-fibrotic switch.",
+        "year": "2023",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29864422",
+        "title": "Crybb2 associates with Tmsb4X and is crucial for dendrite morphogenesis.",
+        "year": "2018",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30063857",
+        "title": "Thymosin β4-mediated protective effects in the heart.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30063848",
+        "title": "Thymosin β4 limits inflammation through autophagy.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35932611",
+        "title": "Promoting effect of Tmsb4x on the differentiation of peripheral blood mononuclear cells to dendritic cells during septicemia.",
+        "year": "2022",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34546850",
+        "title": "Circular RNA PIP5K1A (circPIP5K1A) accelerates endometriosis progression by regulating the miR-153-3p/Thymosin Beta-4 X-Linked (TMSB4X) pathway.",
+        "year": "2021",
+        "journal": "Bioengineered",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30854877",
+        "title": "Tβ4-Ac-SDKP pathway: Any relevance for the cardiovascular system?",
+        "year": "2019",
+        "journal": "Canadian journal of physiology and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26296056",
+        "title": "Identification of novel osteochondrosis--Associated genes.",
+        "year": "2016",
+        "journal": "Journal of orthopaedic research : official publication of the Orthopaedic Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36709593",
+        "title": "Thymosin beta-4 denotes new directions towards developing prosperous anti-aging regenerative therapies.",
+        "year": "2023",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24039044",
+        "title": "Comparative expression and regulation of TMSB4X in male reproductive tissues of rats and chickens.",
+        "year": "2013",
+        "journal": "Journal of experimental zoology. Part A, Ecological genetics and physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39443925",
+        "title": "Thymosin β4 promotes zebrafish Mauthner axon regeneration by facilitating actin polymerization through binding to G-actin.",
+        "year": "2024",
+        "journal": "BMC biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26006229",
+        "title": "Potential role of thymosin Beta 4 in liver fibrosis.",
+        "year": "2015",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29727205",
+        "title": "Thymosin-β4: A key modifier of renal disease.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25015963",
+        "title": "Thymosin-β4 prevents cardiac rupture and improves cardiac function in mice with myocardial infarction.",
+        "year": "2014",
+        "journal": "American journal of physiology. Heart and circulatory physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34348450",
+        "title": "Thymosin β4 is essential for thrombus formation by controlling the G-actin/F-actin equilibrium in platelets.",
+        "year": "2022",
+        "journal": "Haematologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34495765",
+        "title": "Discovery of thymosin β4 as a human exerkine and growth factor.",
+        "year": "2021",
+        "journal": "American journal of physiology. Cell physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25613458",
+        "title": "Thymosin β4 as a restorative/regenerative therapy for neurological injury and neurodegenerative diseases.",
+        "year": "2015",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27450733",
+        "title": "Thymosin Beta 4 Is a Potential Regulator of Hepatic Stellate Cells.",
+        "year": "2016",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30063846",
+        "title": "The role of Thymosin β4 in angiotensin II-induced cardiomyocytes growth.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38824027",
+        "title": "Therapeutic potential of thymosin beta 4 in a variety of diseases.",
+        "year": "2024",
+        "journal": "Asian journal of surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40912522",
+        "title": "Mechanistic study of the Tβ4/SLC7A11 signaling pathway regulating breast cancer evolution.",
+        "year": "2025",
+        "journal": "Cellular signalling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36131066",
+        "title": "Lysine-40 succinylation of TAGLN2 induces glioma angiogenesis and tumor growth through regulating TMSB4X.",
+        "year": "2023",
+        "journal": "Cancer gene therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37018981",
+        "title": "Thymosin beta 4: A potential novel adjunct treatment for bacterial keratitis.",
+        "year": "2023",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12852258",
+        "title": "Thymosin beta 4 interactions.",
+        "year": "2003",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36125329",
+        "title": "Thymosin β4 and prothymosin α promote cardiac regeneration post-ischaemic injury in mice.",
+        "year": "2023",
+        "journal": "Cardiovascular research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36321670",
+        "title": "Aberrant Expression of Thymosin Beta-4 Correlates With Advanced Disease and BRAF V600E Mutation in Thyroid Cancer.",
+        "year": "2022",
+        "journal": "The journal of histochemistry and cytochemistry : official journal of the Histochemistry Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41162376",
+        "title": "Prelimbic cortex to ventral tegmental area projection regulates early social isolation stress-potentiated heroin seeking in mice.",
+        "year": "2025",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40070869",
+        "title": "Tβ4-exosome-loaded hemostatic and antibacterial hydrogel to improve vascular regeneration and modulate macrophage polarization for diabetic wound treatment.",
+        "year": "2025",
+        "journal": "Materials today. Bio",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37175390",
+        "title": "The Pathophysiological Role of Thymosin β4 in the Kidney Glomerulus.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30063853",
+        "title": "Thymosin beta 4 and the eye: the journey from bench to bedside.",
+        "year": "2018",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41570941",
+        "title": "Thymosin beta 4: An emerging therapeutic candidate for kidney diseases.",
+        "year": "2026",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33310787",
+        "title": "Thymosin β4 is essential for adherens junction stability and epidermal planar cell polarity.",
+        "year": "2020",
+        "journal": "Development (Cambridge, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42849444",
+        "title": "A spatiotemporal atlas of radiation-induced brain injury reveals dysfunction of the blood-CSF barrier.",
+        "year": "2026",
+        "journal": "Cell reports. Medicine",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

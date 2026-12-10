@@ -1,0 +1,332 @@
+{
+  "slug": "ara-290",
+  "name": "ARA-290",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C51H84N16O21",
+    "source": "pubchem:91810664"
+  },
+  "molecularWeight": {
+    "value": 1257.3,
+    "unit": "g/mol",
+    "source": "pubchem:91810664"
+  },
+  "cas": {
+    "value": "1208243-50-8",
+    "source": "pubchem:91810664#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 91810664,
+    "source": "pubchem:91810664"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PYROGLUTAMATE%20HELIX%20B%20SURFACE%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=ARA-290+OR+Cibinetide+OR+pHBSP+OR+%22Pyroglutamate+helix+B+surface+peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22ARA-290%22%5Btiab%5D+OR+%22Cibinetide%22%5Btiab%5D+OR+%22pHBSP%22%5Btiab%5D+OR+%22Pyroglutamate+helix+B+surface+peptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 65,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "28419985",
+        "title": "Erythropoietin-Derived Peptide Protects Against Acute Lung Injury After Rat Traumatic Brain Injury.",
+        "year": "2017",
+        "journal": "Cellular physiology and biochemistry : international journal of experimental cellular physiology, biochemistry, and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26459940",
+        "title": "Nonerythropoietic Erythropoietin-Derived Peptide Suppresses Adipogenesis, Inflammation, Obesity and Insulin Resistance.",
+        "year": "2015",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11209757",
+        "title": "Activation of proPHBSP, the zymogen of a plasma hyaluronan binding serine protease, by an intermolecular autocatalytic mechanism.",
+        "year": "2000",
+        "journal": "Biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22415011",
+        "title": "Delayed administration of pyroglutamate helix B surface peptide (pHBSP), a novel nonerythropoietic analog of erythropoietin, attenuates acute kidney injury.",
+        "year": "2012",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33423557",
+        "title": "The time to develop treatments for diabetic neuropathy.",
+        "year": "2021",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12452440",
+        "title": "The hyaluronan-binding serine protease from human plasma cleaves HMW and LMW kininogen and releases bradykinin.",
+        "year": "2002",
+        "journal": "Biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40216181",
+        "title": "ARA290, an alternative of erythropoietin, inhibits activation of NLRP3 inflammasome in schwann cells after sciatic nerve injury.",
+        "year": "2025",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21607291",
+        "title": "A nonerythropoietic peptide that mimics the 3D structure of erythropoietin reduces organ injury/dysfunction and inflammation in experimental hemorrhagic shock.",
+        "year": "2011",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35096335",
+        "title": "Assessment of the Nephroprotective Properties of the Erythropoietin Mimetic Peptide and Infliximab in Kidney Ischemia-Reperfusion Injury in Rats.",
+        "year": "2021",
+        "journal": "Archives of Razi Institute",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42635865",
+        "title": "Peptides in Regenerative Medicine: A Comprehensive Review of Clinical Applications in Tissue Repair and Chronic Pain Management.",
+        "year": "2026",
+        "journal": "Current pain and headache reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29549285",
+        "title": "Corneal nerve fiber size adds utility to the diagnosis and assessment of therapeutic response in patients with small fiber neuropathy.",
+        "year": "2018",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12437095",
+        "title": "Factor VII activating protease (FSAP): a novel protease in hemostasis.",
+        "year": "2002",
+        "journal": "Biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21545288",
+        "title": "Neuroprotection with an erythropoietin mimetic peptide (pHBSP) in a model of mild traumatic brain injury complicated by hemorrhagic shock.",
+        "year": "2012",
+        "journal": "Journal of neurotrauma",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32942669",
+        "title": "Erythropoietin Mimetic Peptide (pHBSP) Corrects Endothelial Dysfunction in a Rat Model of Preeclampsia.",
+        "year": "2020",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10456326",
+        "title": "Detection of a novel plasma serine protease during purification of vitamin K-dependent coagulation factors.",
+        "year": "1999",
+        "journal": "FEBS letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32674280",
+        "title": "A Phase 2 Clinical Trial on the Use of Cibinetide for the Treatment of Diabetic Macular Edema.",
+        "year": "2020",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35008482",
+        "title": "The Non-Erythropoietic EPO Analogue Cibinetide Inhibits Osteoclastogenesis In Vitro and Increases Bone Mineral Density in Mice.",
+        "year": "2021",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25387363",
+        "title": "ARA 290, a nonerythropoietic peptide engineered from erythropoietin, improves metabolic control and neuropathic symptoms in patients with type 2 diabetes.",
+        "year": "2015",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28475703",
+        "title": "Cibinetide Improves Corneal Nerve Fiber Abundance in Patients With Sarcoidosis-Associated Small Nerve Fiber Loss and Neuropathic Pain.",
+        "year": "2017",
+        "journal": "Investigative ophthalmology & visual science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27507833",
+        "title": "Managing fatigue in sarcoidosis - A systematic review of the evidence.",
+        "year": "2017",
+        "journal": "Chronic respiratory disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32345869",
+        "title": "Improvement of Islet Allograft Function Using Cibinetide, an Innate Repair Receptor Ligand.",
+        "year": "2020",
+        "journal": "Transplantation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34498509",
+        "title": "Cibinetide Protects Isolated Human Islets in a Stressful Environment and Improves Engraftment in the Perspective of Intra Portal Islet Transplantation.",
+        "year": "2021",
+        "journal": "Cell transplantation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43011877",
+        "title": "Regenerative peptides for inferior alveolar nerve injury: a narrative review.",
+        "year": "2026",
+        "journal": "Frontiers in dental medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41749083",
+        "title": "Retraction Note: Delayed administration of pyroglutamate helix B surface peptide (pHBSP), a novel nonerythropoietic analog of erythropoietin, attenuates acute kidney injury.",
+        "year": "2026",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36085231",
+        "title": "Mechanistic Approach for Protective Effect of ARA290, a Specific Ligand for the Erythropoietin/CD131 Heteroreceptor, against Cisplatin-Induced Nephrotoxicity, the Involvement of Apoptosis and Inflammation Pathways.",
+        "year": "2023",
+        "journal": "Inflammation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25382550",
+        "title": "Detecting peptidic drugs, drug candidates and analogs in sports doping: current status and future directions.",
+        "year": "2014",
+        "journal": "Expert review of proteomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24529189",
+        "title": "ARA 290, a peptide derived from the tertiary structure of erythropoietin, produces long-term relief of neuropathic pain coupled with suppression of the spinal microglia response.",
+        "year": "2014",
+        "journal": "Molecular pain",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25728128",
+        "title": "Flipping the molecular switch for innate protection and repair of tissues: Long-lasting effects of a non-erythropoietic small peptide engineered from erythropoietin.",
+        "year": "2015",
+        "journal": "Pharmacology & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26349058",
+        "title": "Low Oxygen Tension Primes Aortic Endothelial Cells to the Reparative Effect of Tissue-Protective Cytokines.",
+        "year": "2015",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22827443",
+        "title": "Treatment of mild traumatic brain injury with an erythropoietin-mimetic peptide.",
+        "year": "2013",
+        "journal": "Journal of neurotrauma",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28941172",
+        "title": "Characterization of in vitro generated metabolites of selected peptides <2 kDa prohibited in sports.",
+        "year": "2017",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23615965",
+        "title": "Erythropoietin receptor (EpoR) agonism is used to treat a wide range of disease.",
+        "year": "2013",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24603865",
+        "title": "Erythropoietin-derived nonerythropoietic peptide ameliorates experimental autoimmune neuritis by inflammation suppression and tissue protection.",
+        "year": "2014",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23936499",
+        "title": "Ketamine does not produce relief of neuropathic pain in mice lacking the β-common receptor (CD131).",
+        "year": "2013",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24555851",
+        "title": "ARA 290 for treatment of small fiber neuropathy in sarcoidosis.",
+        "year": "2014",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41933665",
+        "title": "Immunometabolic dysregulation drives selective executive cognitive dysfunction in male db/db mice.",
+        "year": "2026",
+        "journal": "Neurobiology of disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28336839",
+        "title": "Synthesis of Polyhydroxybutyrate Particles with Micro-to-Nanosized Structures and Application as Protective Coating for Packaging Papers.",
+        "year": "2016",
+        "journal": "Nanomaterials (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35317117",
+        "title": "Synthesis and evaluation of (99m)Tc-DOTA-ARA-290 as potential SPECT tracer for targeting cardiac ischemic region.",
+        "year": "2021",
+        "journal": "Iranian journal of basic medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42876687",
+        "title": "Case Report: Regenerative peptides for Inferior alveolar nerve injury: a narrative review with hypothesis-generating three clinical cases.",
+        "year": "2026",
+        "journal": "Frontiers in oral health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32417522",
+        "title": "Corrigendum to \"Technetium-99 m-PEGylated dendrimer-G(2)-(Dabcyle-Lys(6),Phe(7))-pHBSP: A novel Nano-Radiotracer for molecular and early detecting of cardiac ischemic region\" [Bioorg. Chem. 98 (2020) 103731].",
+        "year": "2020",
+        "journal": "Bioorganic chemistry",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

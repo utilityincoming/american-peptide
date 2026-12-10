@@ -1,0 +1,337 @@
+{
+  "slug": "mgf",
+  "name": "MGF (Mechano Growth Factor)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 2868.2,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P05019",
+    "source": "uniprot:P05019"
+  },
+  "sequence": {
+    "value": "YQPPSTNKNTKSQRRKGSTFEERK",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22IGF-1%20EC%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=MGF+OR+%22Mechano+Growth+Factor%22+OR+IGF-1Ec+OR+%22IGF-1+Ec%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22MGF%22%5Btiab%5D+OR+%22Mechano+Growth+Factor%22%5Btiab%5D+OR+%22IGF-1Ec%22%5Btiab%5D+OR+%22IGF-1+Ec%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 1658,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36467694",
+        "title": "Mechano-growth factor E-domain modulates cardiac contractile function through 14-3-3 protein interactomes.",
+        "year": "2022",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38193124",
+        "title": "Mechanochemical coupling of MGF mediates periodontal regeneration.",
+        "year": "2024",
+        "journal": "Bioengineering & translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42446133",
+        "title": "African swine fever virus MGF_110-3L and MGF_110-4L signal TLR2-mediated lethal inflammation.",
+        "year": "2026",
+        "journal": "Protein & cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33458836",
+        "title": "Neuroprotective mechanisms of mangiferin in neurodegenerative diseases.",
+        "year": "2021",
+        "journal": "Drug development research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15501012",
+        "title": "Growth factors and muscle ageing.",
+        "year": "2004",
+        "journal": "Experimental gerontology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41012121",
+        "title": "African Swine Fever Virus MGF 360-2L Disrupts Host Antiviral Immunity Based on Transcriptomic Analysis.",
+        "year": "2025",
+        "journal": "Vaccines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35472635",
+        "title": "PPARβ mediates mangiferin-induced neuronal differentiation of neural stem cells through DNA demethylation.",
+        "year": "2022",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27571686",
+        "title": "Possible role of the Ec peptide of IGF‑1Ec in cartilage repair.",
+        "year": "2016",
+        "journal": "Molecular medicine reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27534809",
+        "title": "Mangiferin modulation of metabolism and metabolic syndrome.",
+        "year": "2016",
+        "journal": "BioFactors (Oxford, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27366820",
+        "title": "Intraoperative graft verification in coronary surgery.",
+        "year": "2017",
+        "journal": "Journal of cardiovascular medicine (Hagerstown, Md.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25569803",
+        "title": "Oncogenic Role of the Ec Peptide of the IGF-1Ec Isoform in Prostate Cancer.",
+        "year": "2015",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32772171",
+        "title": "Increased expression of IGF-1Ec with increasing colonic polyp dysplasia and colorectal cancer.",
+        "year": "2020",
+        "journal": "Journal of cancer research and clinical oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37112759",
+        "title": "Involvement of the MGF 110-11L Gene in the African Swine Fever Replication and Virulence.",
+        "year": "2023",
+        "journal": "Vaccines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12023866",
+        "title": "Gene expression in skeletal muscle.",
+        "year": "2002",
+        "journal": "Biochemical Society transactions",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38229712",
+        "title": "An amorphous MgF(2) anti-reflective thin film for enhanced performance of inverted organic-inorganic perovskite solar cells.",
+        "year": "2024",
+        "journal": "RSC advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16024511",
+        "title": "Mechanical signals, IGF-I gene splicing, and muscle adaptation.",
+        "year": "2005",
+        "journal": "Physiology (Bethesda, Md.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36717640",
+        "title": "Antireflection of optical anisotropic dielectric metasurfaces.",
+        "year": "2023",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34408231",
+        "title": "Green nanotechnology of MGF-AuNPs for immunomodulatory intervention in prostate cancer therapy.",
+        "year": "2021",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39245002",
+        "title": "Transcriptome analysis reveals the anti-Parkinson's activity of Mangiferin in zebrafish.",
+        "year": "2024",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35261185",
+        "title": "Detection of insulin analogues and large peptides >2 kDa in urine.",
+        "year": "2022",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27931832",
+        "title": "The role of the IGF-1 Ec in myoskeletal system and osteosarcoma pathophysiology.",
+        "year": "2016",
+        "journal": "Critical reviews in oncology/hematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25847391",
+        "title": "MGF enhances tenocyte invasion through MMP-2 activity via the FAK-ERK1/2 pathway.",
+        "year": "2015",
+        "journal": "Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32700803",
+        "title": "Multiomics data reveals the influences of myasthenia gravis on thymoma and its precision treatment.",
+        "year": "2021",
+        "journal": "Journal of cellular physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36499655",
+        "title": "Mangiferin Ameliorates Obesity-Associated Inflammation and Autophagy in High-Fat-Diet-Fed Mice: In Silico and In Vivo Approaches.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36503467",
+        "title": "The Roles of IGF-1 and MGF on Nerve Regeneration under Hypoxia- Ischemia, Inflammation, Oxidative Stress, and Physical Trauma.",
+        "year": "2023",
+        "journal": "Current protein & peptide science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12535315",
+        "title": "Ageing and local growth factors in muscle.",
+        "year": "2003",
+        "journal": "Scandinavian journal of medicine & science in sports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18567511",
+        "title": "MGF- and myostatin-mRNA regulation in masseter muscle after orthognathic surgery.",
+        "year": "2008",
+        "journal": "Oral surgery, oral medicine, oral pathology, oral radiology, and endodontics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29315239",
+        "title": "Mangiferin Accelerates Glycolysis and Enhances Mitochondrial Bioenergetics.",
+        "year": "2018",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35707686",
+        "title": "Transferrin-Modified Mangiferin-Loaded SLNs: Preparation, Characterization, and Application in A549 Lung Cancer Cell.",
+        "year": "2022",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38998063",
+        "title": "Identification of Two Linear Epitopes on MGF_110-13L Protein of African Swine Fever Virus with Monoclonal Antibodies.",
+        "year": "2024",
+        "journal": "Animals : an open access journal from MDPI",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36559338",
+        "title": "Effects of Mangiferin on LPS-Induced Inflammation and SARS-CoV-2 Viral Adsorption in Human Lung Cells.",
+        "year": "2022",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35830694",
+        "title": "Magnitude Filter Combined with Mass Filter: A Reliable Strategy to Improve the Reproducibility of ESI-FT-ICR-MS Analysis on the Fingerprint of Dissolved Organic Matter.",
+        "year": "2022",
+        "journal": "Analytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36676415",
+        "title": "A Novel PLLA/MgF(2) Coating on Mg Alloy by Ultrasonic Atomization Spraying for Controlling Degradation and Improving Biocompatibility.",
+        "year": "2023",
+        "journal": "Materials (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28755011",
+        "title": "Impact of Chiropractic Manipulation on Bone and Skeletal Muscle of Ovariectomized Rats.",
+        "year": "2017",
+        "journal": "Calcified tissue international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36012816",
+        "title": "Increased Attraction and Stability of Beauveria bassiana-Formulated Microgranules for Aedes aegypti Biocontrol.",
+        "year": "2022",
+        "journal": "Journal of fungi (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41244473",
+        "title": "Mangiferin as a Novel In Vitro Polyphenolic Inhibitor of Amyloid Aggregation.",
+        "year": "2025",
+        "journal": "ACS omega",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38183139",
+        "title": "Combination of mangiferin and T0901317 targeting autophagy promotes cholesterol efflux from macrophage foam cell in atherosclerosis.",
+        "year": "2024",
+        "journal": "Chinese medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40955374",
+        "title": "A hierarchical MgF(2)/polyurethane/pitavastatin coating alleviates degradation and enhances endothelialization of bioresorbable magnesium alloy stents.",
+        "year": "2025",
+        "journal": "Bioactive materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39705815",
+        "title": "An injectable sodium-mangiferin homopolymeric hydrogel accelerated skin full-thickness wound healing in guinea pig model.",
+        "year": "2024",
+        "journal": "Biomedical materials (Bristol, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35610329",
+        "title": "Reliability of shear wave elastography for the assessment of gastrocnemius fascia elasticity in healthy individual.",
+        "year": "2022",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

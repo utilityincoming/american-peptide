@@ -15,7 +15,6 @@
 import { API_SITE, API_LICENSE, API_ATTRIBUTION } from './catalog-api'
 import { STATUS_STYLES } from './regulatory-503a'
 import { isUnavailable, type CompoundRecord, type FieldKey } from './compound-record'
-import type { RecordOrigin } from './compound-source'
 
 export const UNAVAILABLE_TEXT = 'Not publicly disclosed'
 export const NO_TRIALS_TEXT = 'No registered trials found'
@@ -62,13 +61,11 @@ export interface TrialGroup {
 export interface CompoundView {
   slug: string
   name: string
-  origin: RecordOrigin
   canonicalUrl: string
   markdownUrl: string
-  lastVerified: string | null
+  lastVerified: string
   spec: SpecRow[]
   footnotes: { n: number; text: string }[]
-  /** null when no registry snapshot exists for this slug (legacy adapter). */
   trials: {
     query: string
     retrieved: string
@@ -77,13 +74,13 @@ export interface CompoundView {
     /** Highest phase among listed trials, or null when there are none. */
     stage: string | null
     groups: TrialGroup[]
-  } | null
+  }
   literature: {
     query: string
     retrieved: string
     total: number
     items: { pmid: string; href: string; title: string; journal: string; year: string }[]
-  } | null
+  }
 }
 
 // ── Sources ─────────────────────────────────────────────────────────────────
@@ -132,7 +129,7 @@ const APPROVAL_LABEL = { 'fda-approved': 'FDA-approved', 'not-approved': 'Not FD
 
 // ── The presenter ───────────────────────────────────────────────────────────
 
-export function presentCompound(record: CompoundRecord, origin: RecordOrigin): CompoundView {
+export function presentCompound(record: CompoundRecord): CompoundView {
   const canonicalUrl = `${API_SITE}/catalog/${record.slug}`
   const footnotes: { n: number; text: string }[] = []
   const note = (text: string) => {
@@ -194,62 +191,61 @@ export function presentCompound(record: CompoundRecord, origin: RecordOrigin): C
       if (last.footnote) footnotes[last.footnote - 1].text = `${text} ${footnotes[last.footnote - 1].text}`
       else last.footnote = note(text)
     }
+  } else if (!isUnavailable(record.sequence)) {
+    // Residues are on file but no source has stated the terminal state: say so, don't guess.
+    const n = note('Terminal state not verified against a primary source.')
+    spec.push({ key: 'nTerm', label: 'N-terminus', display: UNAVAILABLE_TEXT, unavailable: true, mono: false, footnote: n })
+    spec.push({ key: 'cTerm', label: 'C-terminus', display: UNAVAILABLE_TEXT, unavailable: true, mono: false, footnote: n })
   }
   row('approvalStatus', 'FDA approval', record.approvalStatus, (f: { value: keyof typeof APPROVAL_LABEL; applications?: string[] }) =>
     f.applications?.length ? `${APPROVAL_LABEL[f.value]} (${f.applications.join(', ')})` : APPROVAL_LABEL[f.value],
   )
   row('compoundingStatus', '503A compounding', record.compoundingStatus, (f: { value: keyof typeof STATUS_STYLES }) => STATUS_STYLES[f.value].label)
 
-  let trials: CompoundView['trials'] = null
-  if (record.trials) {
-    const items = record.trials.items
-    const groups = new Map<string, TrialItem[]>()
-    for (const t of items) {
-      const key = topPhase(t.phases)
-      const list = groups.get(key) ?? []
-      list.push({
-        nctId: t.nctId,
-        href: `https://clinicaltrials.gov/study/${t.nctId}`,
-        title: t.title,
-        phases: t.phases.map((p) => PHASE_LABEL[p] ?? p).join(' / '),
-        status: statusLabel(t.status),
-        conditions: t.conditions.join(', '),
-      })
-      groups.set(key, list)
-    }
-    const ordered = [...groups.keys()].sort((a, b) => phaseRank(a) - phaseRank(b))
-    trials = {
-      query: record.trials.query,
-      retrieved: record.trials.retrieved,
-      matched: record.trials.matched,
-      listed: items.length,
-      stage: ordered.length ? (PHASE_LABEL[ordered[0]] ?? ordered[0]) : null,
-      groups: ordered.map((phase) => ({ phase, label: PHASE_LABEL[phase] ?? phase, trials: groups.get(phase)! })),
-    }
+  const items = record.trials.items
+  const groups = new Map<string, TrialItem[]>()
+  for (const t of items) {
+    const key = topPhase(t.phases)
+    const list = groups.get(key) ?? []
+    list.push({
+      nctId: t.nctId,
+      href: `https://clinicaltrials.gov/study/${t.nctId}`,
+      title: t.title,
+      phases: t.phases.map((p) => PHASE_LABEL[p] ?? p).join(' / '),
+      status: statusLabel(t.status),
+      conditions: t.conditions.join(', '),
+    })
+    groups.set(key, list)
+  }
+  const ordered = [...groups.keys()].sort((a, b) => phaseRank(a) - phaseRank(b))
+  const trials: CompoundView['trials'] = {
+    query: record.trials.query,
+    retrieved: record.trials.retrieved,
+    matched: record.trials.matched,
+    listed: items.length,
+    stage: ordered.length ? (PHASE_LABEL[ordered[0]] ?? ordered[0]) : null,
+    groups: ordered.map((phase) => ({ phase, label: PHASE_LABEL[phase] ?? phase, trials: groups.get(phase)! })),
   }
 
-  const literature: CompoundView['literature'] = record.pmids
-    ? {
-        query: record.pmids.query,
-        retrieved: record.pmids.retrieved,
-        total: record.pmids.total,
-        items: record.pmids.items.map((a) => ({
-          pmid: a.pmid,
-          href: `https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,
-          title: a.title,
-          journal: a.journal,
-          year: a.year,
-        })),
-      }
-    : null
+  const literature: CompoundView['literature'] = {
+    query: record.pmids.query,
+    retrieved: record.pmids.retrieved,
+    total: record.pmids.total,
+    items: record.pmids.items.map((a) => ({
+      pmid: a.pmid,
+      href: `https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,
+      title: a.title,
+      journal: a.journal,
+      year: a.year,
+    })),
+  }
 
   return {
     slug: record.slug,
     name: record.name,
-    origin,
     canonicalUrl,
     markdownUrl: `${canonicalUrl}.md`,
-    lastVerified: record.lastVerified ?? null,
+    lastVerified: record.lastVerified,
     spec,
     footnotes,
     trials,
@@ -292,7 +288,7 @@ export function compoundMarkdownHeader(view: CompoundView): string[] {
     `Canonical: ${view.canonicalUrl}`,
     `License: ${API_LICENSE} (${LICENSE_URL}). Attribution: ${API_ATTRIBUTION}.`,
     `Commercial Status: ${COMMERCIAL_STATUS}`,
-    `Last verified: ${view.lastVerified ?? 'Not yet verified against primary sources (legacy catalog record)'}`,
+    `Last verified: ${view.lastVerified}`,
   ]
 }
 

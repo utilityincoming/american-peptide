@@ -1,0 +1,308 @@
+{
+  "slug": "tb-500",
+  "name": "TB-500",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C38H68N10O14",
+    "source": "pubchem:62707662"
+  },
+  "molecularWeight": {
+    "value": 889,
+    "unit": "g/mol",
+    "source": "pubchem:62707662"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 885340-08-9 (pubchem:62707662); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 62707662,
+    "source": "pubchem:62707662"
+  },
+  "sequence": {
+    "value": "LKKTETQ",
+    "modifications": {
+      "nTerm": "acetyl (Ac-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:62707662",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22THYMOSIN%20BETA-4%20FRAGMENT%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-recommended",
+    "detail": "Nominated as the thymosin β4 fragment LKKTETQ. Removed from Category 2 on April 22, 2026; recommended by PCAC on the same 8–6 vote as BPC-157 and KPV.",
+    "since": "2026-07-23",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=TB-500+OR+%22Thymosin+Beta-4+fragment%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07487363",
+        "title": "TB-500 (Thymosin Beta 4 17-23 Fragment) for Cardiovascular Biomarkers in Stable ASCVD",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Atherosclerotic Cardiovascular Diseases",
+          "Endothelial Dysfunction"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22TB-500%22%5Btiab%5D+OR+%22Thymosin+Beta-4+fragment%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 33,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41476424",
+        "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42578445",
+        "title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24906629",
+        "title": "Analytical approaches for the detection of emerging therapeutics and non-approved drugs in human doping controls.",
+        "year": "2014",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42757290",
+        "title": "Dangers of Injectable Peptides and Other Unregulated \"Biohacking\" Drugs.",
+        "year": "2026",
+        "journal": "Missouri medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33318598",
+        "title": "Logistic regression analysis of environmental and other variables and incidences of tuberculosis in respiratory patients.",
+        "year": "2020",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1977520",
+        "title": "Sympathomimetic amines and cardiac arrhythmias.",
+        "year": "1990",
+        "journal": "Cardiovascular research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25382550",
+        "title": "Detecting peptidic drugs, drug candidates and analogs in sports doping: current status and future directions.",
+        "year": "2014",
+        "journal": "Expert review of proteomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25469748",
+        "title": "In vitro models for metabolic studies of small peptide hormones in sport drug testing.",
+        "year": "2015",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26472487",
+        "title": "Solid-phase extraction of small biologically active peptides on cartridges and microelution 96-well plates from human urine.",
+        "year": "2016",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22962027",
+        "title": "Synthesis and characterization of the N-terminal acetylated 17-23 fragment of thymosin beta 4 identified in TB-500, a product suspected to possess doping potential.",
+        "year": "2012",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27569051",
+        "title": "Comparison of various in vitro model systems of the metabolism of synthetic doping peptides: Proteolytic enzymes, human blood serum, liver and kidney microsomes and liver S9 fraction.",
+        "year": "2016",
+        "journal": "Journal of proteomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23318763",
+        "title": "Doping control analysis of seven bioactive peptides in horse plasma by liquid chromatography-mass spectrometry.",
+        "year": "2013",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42752426",
+        "title": "Synthetic Peptides in Pharmacy Compounding: Analysis of PCAC Recommendations and Industry Safety Standards.",
+        "year": "2026",
+        "journal": "International journal of pharmaceutical compounding",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42876687",
+        "title": "Case Report: Regenerative peptides for Inferior alveolar nerve injury: a narrative review with hypothesis-generating three clinical cases.",
+        "year": "2026",
+        "journal": "Frontiers in oral health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43011877",
+        "title": "Regenerative peptides for inferior alveolar nerve injury: a narrative review.",
+        "year": "2026",
+        "journal": "Frontiers in dental medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40681595",
+        "title": "Comparative effects of dietary sodium butyrate and tributyrin on broiler chickens' performance, gene expression, intestinal histomorphometry, blood indices, and litter.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42542926",
+        "title": "Effects of BPC-157 and TB-500 on Achilles tendon healing in rats: A histopathological and biomechanical study.",
+        "year": "2026",
+        "journal": "Joint diseases and related surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8837245",
+        "title": "Elimination of theobromine metabolites in healthy adults.",
+        "year": "1996",
+        "journal": "Scandinavian journal of clinical and laboratory investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12290626",
+        "title": "[Human immunodeficiency virus infection in Guatemala].",
+        "year": "1992",
+        "journal": "Revista del Colegio de Medicos y Cirujanos de Guatemala",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43056390",
+        "title": "Popularity Without Proof: A Narrative Review of Peptide Adjuncts to Testosterone Therapy in Body Composition and Functional-Driven Use.",
+        "year": "2026",
+        "journal": "American journal of men's health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43122278",
+        "title": "Rising documented use of unapproved BPC-157 and associated patient-reported outcomes curated from clinical notes.",
+        "year": "2026",
+        "journal": "Biology methods & protocols",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31791503",
+        "title": "Residual effects of tobacco biochar along with different fixing agents on stabilization of trace elements in multi-metal contaminated soils.",
+        "year": "2020",
+        "journal": "Journal of environmental sciences (China)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23084823",
+        "title": "Doping control analysis of TB-500, a synthetic version of an active region of thymosin β₄, in equine urine and plasma by liquid chromatography-mass spectrometry.",
+        "year": "2012",
+        "journal": "Journal of chromatography. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42635865",
+        "title": "Peptides in Regenerative Medicine: A Comprehensive Review of Clinical Applications in Tissue Repair and Chronic Pain Management.",
+        "year": "2026",
+        "journal": "Current pain and headache reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35730516",
+        "title": "Letter to the Editor: Rethinking The Cost Of Antipsychotic Treatment: The Average Cost Of The Drugs Used In Turkey In 2020.",
+        "year": "2022",
+        "journal": "Turk psikiyatri dergisi = Turkish journal of psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42021992",
+        "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging.",
+        "year": "2026",
+        "journal": "Frontiers in aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42937313",
+        "title": "Investigational Peptides in Orthopaedic Practice: Evidence, Safety, and Patient Counseling for BPC-157, Thymosin Beta-4, and TB-500.",
+        "year": "2026",
+        "journal": "The Journal of the American Academy of Orthopaedic Surgeons",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38382158",
+        "title": "Simultaneous quantification of TB-500 and its metabolites in in-vitro experiments and rats by UHPLC-Q-Exactive orbitrap MS/MS and their screening by wound healing activities in-vitro.",
+        "year": "2024",
+        "journal": "Journal of chromatography. B, Analytical technologies in the biomedical and life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26578461",
+        "title": "Simplifying and expanding the screening for peptides <2 kDa by direct urine injection, liquid chromatography, and ion mobility mass spectrometry.",
+        "year": "2016",
+        "journal": "Journal of separation science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28887173",
+        "title": "Adsorption effects of the doping relevant peptides Insulin Lispro, Synachten, TB-500 and GHRP 5.",
+        "year": "2017",
+        "journal": "Analytical biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20726336",
+        "title": "Neuroprotective effect of hydroalcoholic extract of dried fruits of Trapa bispinosa Roxb on lipofuscinogenesis and fluorescence product in brain of D-galactose induced ageing accelerated mice.",
+        "year": "2010",
+        "journal": "Indian journal of experimental biology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

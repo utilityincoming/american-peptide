@@ -1,0 +1,344 @@
+{
+  "slug": "p21",
+  "name": "P21 (P021)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CNTF-DERIVED%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=P21+OR+P021+OR+P-21+OR+%22CNTF-derived+peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01549054",
+        "title": "A Study in Healthy Subjects to Evaluate Bioavailability of 4 Formulations of E5501",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Idiopathic Thrombocytopenic Purpura"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22P21%22%5Btiab%5D+OR+%22P021%22%5Btiab%5D+OR+%22P-21%22%5Btiab%5D+OR+%22CNTF-derived+peptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 43966,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "17832205",
+        "title": "Erratum.",
+        "year": "1989",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27156098",
+        "title": "Multiple functions of p21 in cell cycle, apoptosis and transcriptional regulation after DNA damage.",
+        "year": "2016",
+        "journal": "DNA repair",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36291618",
+        "title": "Alzheimer's Disease: Challenges and a Therapeutic Opportunity to Treat It with a Neurotrophic Compound.",
+        "year": "2022",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29257643",
+        "title": "Corrigenda.",
+        "year": "1816",
+        "journal": "The Medico-chirurgical journal and review",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35024619",
+        "title": "An inducible p21-Cre mouse model to monitor and manipulate p21-highly-expressing senescent cells in vivo.",
+        "year": "2021",
+        "journal": "Nature aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28655344",
+        "title": "Prevention of dendritic and synaptic deficits and cognitive impairment with a neurotrophic compound.",
+        "year": "2017",
+        "journal": "Alzheimer's research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29330094",
+        "title": "P21 activated kinase signaling in cancer.",
+        "year": "2019",
+        "journal": "Seminars in cancer biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32854771",
+        "title": "Prenatal to early postnatal neurotrophic treatment prevents Alzheimer-like behavior and pathology in mice.",
+        "year": "2020",
+        "journal": "Alzheimer's research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38515714",
+        "title": "Variants located in intron 6 of SMN1 lead to misdiagnosis in genetic detection and screening for SMA.",
+        "year": "2024",
+        "journal": "Heliyon",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27400746",
+        "title": "Neurotrophic factor small-molecule mimetics mediated neuroregeneration and synaptic repair: emerging therapeutic modality for Alzheimer's disease.",
+        "year": "2016",
+        "journal": "Molecular neurodegeneration",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26401692",
+        "title": "Elevated Tau Level in Aged Rat Cerebrospinal Fluid Reduced by Treatment with a Neurotrophic Compound.",
+        "year": "2015",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34057082",
+        "title": "Neurotrophic Treatment Initiated During Early Postnatal Development Prevents the Alzheimer-Like Behavior and Synaptic Dysfunction.",
+        "year": "2021",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28387677",
+        "title": "Prevention of Amyloid-β and Tau Pathologies, Associated Neurodegeneration, and Cognitive Deficit by Early Treatment with a Neurotrophic Compound.",
+        "year": "2017",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38468256",
+        "title": "Optimized MLPA workflow for spinal muscular atrophy diagnosis: identification of a novel variant, NC_000005.10:g.(70919941_70927324)del in isolated exon 1 of SMN1 gene through long-range PCR.",
+        "year": "2024",
+        "journal": "BMC neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37042028",
+        "title": "The development of peptide- and oligonucleotide-based drugs to prevent the formation of abnormal tau in tauopathies.",
+        "year": "2023",
+        "journal": "Expert opinion on drug discovery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24794532",
+        "title": "P21-activated kinase in inflammatory and cardiovascular disease.",
+        "year": "2014",
+        "journal": "Cellular signalling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37317037",
+        "title": "Social play behavior shapes the development of prefrontal inhibition in a region-specific manner.",
+        "year": "2023",
+        "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35443176",
+        "title": "Functional elements of the cis-regulatory lincRNA-p21.",
+        "year": "2022",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36672500",
+        "title": "P-21 Activated Kinases in Liver Disorders.",
+        "year": "2023",
+        "journal": "Cancers",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25046994",
+        "title": "Disease modifying effect of chronic oral treatment with a neurotrophic peptidergic compound in a triple transgenic mouse model of Alzheimer's disease.",
+        "year": "2014",
+        "journal": "Neurobiology of disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28356905",
+        "title": "Corrigendum: Matrix Metalloproteinase-7 and Kidney Fibrosis.",
+        "year": "2017",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31803044",
+        "title": "Inhibition of AMD-Like Pathology With a Neurotrophic Compound in Aged Rats and 3xTg-AD Mice.",
+        "year": "2019",
+        "journal": "Frontiers in aging neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40116678",
+        "title": "Pten Loss Triggers Progressive Photoreceptor Degeneration in an mTORC1-Independent Manner.",
+        "year": "2025",
+        "journal": "Investigative ophthalmology & visual science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31881009",
+        "title": "Sirt1-inducible deacetylation of p21 promotes cardiomyocyte proliferation.",
+        "year": "2019",
+        "journal": "Aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24811999",
+        "title": "Tracing PAKs from GI inflammation to cancer.",
+        "year": "2014",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38118311",
+        "title": "Postnatal feeding with high-fat combined with high-glucose diet induces precocious puberty in Sprague‒Dawley rat pups.",
+        "year": "2024",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38763182",
+        "title": "PAK6 acts downstream of IQGAP3 to promote contractility in triple negative breast cancer cells.",
+        "year": "2024",
+        "journal": "Cellular signalling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22841487",
+        "title": "LincRNA-p21 suppresses target mRNA translation.",
+        "year": "2012",
+        "journal": "Molecular cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37516865",
+        "title": "Developmental delays in cortical auditory temporal processing in a mouse model of Fragile X syndrome.",
+        "year": "2023",
+        "journal": "Journal of neurodevelopmental disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39283950",
+        "title": "A p21 reporter iPSC line for evaluating CRISPR-Cas9 and vector-induced stress responses.",
+        "year": "2024",
+        "journal": "Stem cells (Dayton, Ohio)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31556320",
+        "title": "p21(-/-) Mice Exhibit Spontaneous Articular Cartilage Regeneration Post-Injury.",
+        "year": "2021",
+        "journal": "Cartilage",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38914499",
+        "title": "[The expression and secretion of human lactoferrin in Bacillus subtilis].",
+        "year": "2024",
+        "journal": "Sheng wu gong cheng xue bao = Chinese journal of biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40783411",
+        "title": "An unexpected tumor-resistant phenotype from floxing PAK1 in a mouse model of colitis associated cancer.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30009418",
+        "title": "Isoproterenol-induced cardiac ischemia and fibrosis: Plant-based approaches for intervention.",
+        "year": "2018",
+        "journal": "Phytotherapy research : PTR",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36586159",
+        "title": "Inka2 expression in smooth muscle cells and its involvement in cell migration.",
+        "year": "2023",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24277930",
+        "title": "A p21-ZEB1 complex inhibits epithelial-mesenchymal transition through the microRNA 183-96-182 cluster.",
+        "year": "2014",
+        "journal": "Molecular and cellular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26966072",
+        "title": "Rac1-PAK2 pathway is essential for zebrafish heart regeneration.",
+        "year": "2016",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34808017",
+        "title": "LincRNA-p21 exon 1 expression correlates with Cdkn1a expression in vivo.",
+        "year": "2022",
+        "journal": "Genes to cells : devoted to molecular & cellular mechanisms",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38721703",
+        "title": "p21/Zbtb18 repress the expression of cKit to regulate the self-renewal of hematopoietic stem cells.",
+        "year": "2024",
+        "journal": "Protein & cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35622529",
+        "title": "Identification of novel proteins in the Dictyostelium discoideum chemorepulsion pathway using REMI.",
+        "year": "2022",
+        "journal": "microPublication biology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

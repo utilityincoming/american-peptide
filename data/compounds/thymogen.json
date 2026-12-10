@@ -1,0 +1,333 @@
+{
+  "slug": "thymogen",
+  "name": "Thymogen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C16H19N3O5",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 333.34,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C16H19N3O5 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22BESTIM%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Thymogen+OR+Glutamyl-Tryptophan+OR+%22Glu-Trp+dipeptide%22+OR+Bestim&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Thymogen%22%5Btiab%5D+OR+%22Glutamyl-Tryptophan%22%5Btiab%5D+OR+%22Glu-Trp+dipeptide%22%5Btiab%5D+OR+%22Bestim%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 94,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40678554",
+        "title": "Systematic elucidation of the effective constituents and potential mechanisms of Scrophulariae Radix against neoplasm based on LC-MS, network pharmacology, and molecular docking approaches.",
+        "year": "2025",
+        "journal": "Frontiers in plant science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29652309",
+        "title": "[Dynamics of clinical and biological indices of the asthenic symptom-complex during immunotropic therapy of patients with schizophrenia].",
+        "year": "2018",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37861903",
+        "title": "Reparative and Antioxidant Effects of New Analogues of Immunomodulator Thymogen in Experimental Model of Liver Damage.",
+        "year": "2023",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25322647",
+        "title": "[The influence of immunotropic drugs on reparative processes in the lungs experimental chemotherapy drug resistant tuberculosis].",
+        "year": "2014",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40442470",
+        "title": "Hepatoprotective Effects of Thymogen Analogues in Hydrazine Hepatopathy in Rats.",
+        "year": "2025",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27089710",
+        "title": "[IMMUNE SYSTEM DATA IN PATIENTS WITH PERSISTENT RECURENT HERPES VIRUS INFECTIONS IN DYNAMICS OF COMPLEX THERAPY].",
+        "year": "2015",
+        "journal": "Likars'ka sprava",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38158980",
+        "title": "[Endoscopic and morphometric analysis of the reduction of acute inflammatory process in the gastric mucosa after therapy with Regasthym Gastro].",
+        "year": "2023",
+        "journal": "Terapevticheskii arkhiv",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35408963",
+        "title": "Peptides Regulating Proliferative Activity and Inflammatory Pathways in the Monocyte/Macrophage THP-1 Cell Line.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19355963",
+        "title": "Synthetic and natural immunomodulators acting as interferon inducers.",
+        "year": "2009",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32058926",
+        "title": "Novel platform for the preparation of synthetic orally active peptidomimetics with hemoregulating activity. II. Hemosuppressor activity of 2,5-diketopiperazine-based cyclopeptides.",
+        "year": "2020",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37272441",
+        "title": "[Repair stimulator alpha-glutamyl-tryptophan in the complex therapy of chronic atrophic gastritis: results of histological examination].",
+        "year": "2023",
+        "journal": "Arkhiv patologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38732260",
+        "title": "The First Reciprocal Activities of Chiral Peptide Pharmaceuticals: Thymogen and Thymodepressin, as Examples.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1300740",
+        "title": "[The effect of the synthetic immunomodulator thymogen on radiation-induced carcinogenesis in rats].",
+        "year": "1992",
+        "journal": "Voprosy onkologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18365736",
+        "title": "[Interaction of the synthetic immunomodulatory dipeptide bestim with murine macrophages and thymocytes].",
+        "year": "2008",
+        "journal": "Bioorganicheskaia khimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8293106",
+        "title": "[Radioprotective effect of synthetic immunomodulators on hemopoietic CFU-S].",
+        "year": "1993",
+        "journal": "Radiatsionnaia biologiia, radioecologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27457274",
+        "title": "Chemical Platform for the Preparation of Synthetic Orally Active Peptidomimetics with Hemoregulating Activity.",
+        "year": "2016",
+        "journal": "ChemMedChem",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1476231",
+        "title": "[Thymogen in the complex treatment of inflammatory diseases of the female genital system].",
+        "year": "1992",
+        "journal": "Akusherstvo i ginekologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21510076",
+        "title": "[Influence of peptides from pineal gland on thymus function at aging].",
+        "year": "2010",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9637345",
+        "title": "Natural and synthetic thymic peptides as therapeutics for immune dysfunction.",
+        "year": "1997",
+        "journal": "International journal of immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7660690",
+        "title": "[The efficacy of using thymogen in an experimental infection caused by Yersinia enterocolitica].",
+        "year": "1995",
+        "journal": "Zhurnal mikrobiologii, epidemiologii i immunobiologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32362097",
+        "title": "[Age features of bioregulatory therapy of dental diseases.].",
+        "year": "2020",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12227096",
+        "title": "[Immune mechanisms of hepatoprotector effects of etomersol and thymogen].",
+        "year": "2002",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9026934",
+        "title": "[Thymogen in the treatment of type-1 diabetes mellitus].",
+        "year": "1996",
+        "journal": "Terapevticheskii arkhiv",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10563202",
+        "title": "[Conjugates of 2',3'-didehydro-3'-deoxythymidine with thymogen. Synthesis and anti-HIV activity].",
+        "year": "1999",
+        "journal": "Bioorganicheskaia khimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10605346",
+        "title": "[The effect of thymogen on the state of immunity in destructive pulmonary tuberculosis].",
+        "year": "1999",
+        "journal": "Voenno-meditsinskii zhurnal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2327170",
+        "title": "[The immunocorrective therapy of pyoderma caused by staphylococci multiply resistant to antibiotics].",
+        "year": "1990",
+        "journal": "Vestnik dermatologii i venerologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8118007",
+        "title": "[The replacement of accessory T-lymphocytes by synthetic peptides during the formation of splenic hematopoietic colonies].",
+        "year": "1993",
+        "journal": "Biulleten' eksperimental'noi biologii i meditsiny",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7625021",
+        "title": "[Thymogen immunocorrection in the surgical treatment of complicated forms of cholelithiasis].",
+        "year": "1994",
+        "journal": "Vestnik khirurgii imeni I. I. Grekova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10067345",
+        "title": "[Immunotherapy of pulmonary tuberculosis].",
+        "year": "1998",
+        "journal": "Problemy tuberkuleza",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21809618",
+        "title": "[Characteristics of the pineal gland and thymus relationship in aging].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11707921",
+        "title": "Immunomodulatory synthetic dipeptide L-Glu-L-Trp slows down aging and inhibits spontaneous carcinogenesis in rats.",
+        "year": "2000",
+        "journal": "Biogerontology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37131521",
+        "title": "The Effect of Drugs with α-Glutamyl-Tryptophan for Cytokine Secretion and Level of Surface Molecule ICAM-1 In Vitro.",
+        "year": "2023",
+        "journal": "Cell and tissue biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24003726",
+        "title": "[Peptide bioregulators: the new class of geroprotectors. Message 2. Clinical studies results].",
+        "year": "2013",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21957588",
+        "title": "[Application thymogen for preoperative preparation of elderly patients with tumor processes in abdominal cavity].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9542399",
+        "title": "[Use of thymogen in the treatment of various forms of acute abdominal disorders in an experiment].",
+        "year": "1998",
+        "journal": "Patologicheskaia fiziologiia i eksperimental'naia terapiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15495616",
+        "title": "[Application of immunomodulators for correction of changes in the immune system in conditions of experimental hypothyroidism].",
+        "year": "2004",
+        "journal": "Klinichna khirurhiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10439949",
+        "title": "[The effect of thymogen on the postintoxication immunodeficiency state induced by acute acetonitrile poisoning].",
+        "year": "1999",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8498021",
+        "title": "[The clinico-epidemiological efficacy of thymogen in acute respiratory viral infections in a military collective].",
+        "year": "1993",
+        "journal": "Voenno-meditsinskii zhurnal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2337388",
+        "title": "[The effect of a synthetic thymus peptide (thymogen) on the immune system in candidiasis under immunodepression].",
+        "year": "1990",
+        "journal": "Arkhiv patologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9026996",
+        "title": "[The effect of thymogen on the chromosome aberration level in a culture of human peripheral blood lymphocytes].",
+        "year": "1996",
+        "journal": "TSitologiia i genetika",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

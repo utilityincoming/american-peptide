@@ -1,0 +1,699 @@
+{
+  "slug": "glucagon",
+  "name": "Glucagon",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C153H225N43O49S",
+    "source": "computed:residue-sum(sequence)",
+    "note": "Equals the residue sum of the catalog sequence."
+  },
+  "molecularWeight": {
+    "value": 3485,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "3482.8",
+      "source": "computed:average-mass(molecularFormula)"
+    },
+    "note": "Average mass of the catalog formula is 3482.8."
+  },
+  "cas": {
+    "value": "16941-32-5",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "HSQGTFTSDYSKYLDSRRAQDFVQWLMNT",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA071022",
+      "ANDA071023",
+      "ANDA204468",
+      "ANDA208086",
+      "ANDA214457",
+      "ANDA218813",
+      "NDA012122",
+      "NDA020918",
+      "NDA020928",
+      "NDA201849",
+      "NDA210134",
+      "NDA212097"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GLUCAGON%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Glucagon+OR+GlucaGen+OR+Baqsimi+OR+Gvoke&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 2600,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06986603",
+        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypoglycemia",
+          "Hypoglycemia, Reactive",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06461377",
+        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06461377",
+        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06461377",
+        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06461377",
+        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06461377",
+        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Glucagon%22%5Btiab%5D+OR+%22GlucaGen%22%5Btiab%5D+OR+%22Baqsimi%22%5Btiab%5D+OR+%22Gvoke%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 57500,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "30725767",
+        "title": "Physiology, Glucagon.",
+        "year": "2023",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38300523",
+        "title": "Hepatic glucagon action: beyond glucose mobilization.",
+        "year": "2024",
+        "journal": "Physiological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37367959",
+        "title": "100 years of glucagon and 100 more.",
+        "year": "2023",
+        "journal": "Diabetologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25905350",
+        "title": "Glucagon Physiology.",
+        "year": "2000",
+        "journal": "Endotext",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39706194",
+        "title": "A famsin-glucagon axis mediates glucose homeostasis.",
+        "year": "2025",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38224759",
+        "title": "Glucagon: Delivery advancements for hypoglycemia management.",
+        "year": "2024",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39614598",
+        "title": "Transmucosal glucagon rapidly increases blood glucose concentration in healthy cats.",
+        "year": "2024",
+        "journal": "Journal of feline medicine and surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33886178",
+        "title": "Glucagon.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36323234",
+        "title": "The past, present, and future physiology and pharmacology of glucagon.",
+        "year": "2022",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31671603",
+        "title": "Glucagon Regulation of Energy Expenditure.",
+        "year": "2019",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38847591",
+        "title": "Clinical Pharmacology of Glucagon.",
+        "year": "2024",
+        "journal": "Clinical pharmacology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29944966",
+        "title": "Extrapancreatic glucagon: Present status.",
+        "year": "2019",
+        "journal": "Diabetes research and clinical practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37989563",
+        "title": "Antiobesity interventions: options, evidence and value.",
+        "year": "2024",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36550552",
+        "title": "Use of glucagon in severe hypoglycemia is scarce in most countries, and has not been expanded by new ready-to-use glucagons.",
+        "year": "2022",
+        "journal": "Diabetology & metabolic syndrome",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24367972",
+        "title": "Glucose regulation of glucagon secretion.",
+        "year": "2014",
+        "journal": "Diabetes research and clinical practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18292967",
+        "title": "Glucagon receptors.",
+        "year": "2008",
+        "journal": "Cellular and molecular life sciences : CMLS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26786687",
+        "title": "GLP-1 based therapies: clinical implications for gastroenterologists.",
+        "year": "2016",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37739778",
+        "title": "Shorter-acting glucagon-like peptide-1 receptor agonists are associated with increased development of gastro-oesophageal reflux disease and its complications in patients with type 2 diabetes mellitus: a population-level retrospective matched cohort study.",
+        "year": "2024",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37629010",
+        "title": "Glucagon and Its Receptors in the Mammalian Heart.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29877875",
+        "title": "Role of glucagon in protein catabolism.",
+        "year": "2018",
+        "journal": "Current opinion in critical care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33792899",
+        "title": "Glucagon's Metabolic Action in Health and Disease.",
+        "year": "2021",
+        "journal": "Comprehensive physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2234610",
+        "title": "Pancreatic glucagon signals postprandial satiety.",
+        "year": "1990",
+        "journal": "Neuroscience and biobehavioral reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29415555",
+        "title": "Stable Liquid Glucagon: Beyond Emergency Hypoglycemia Rescue.",
+        "year": "2018",
+        "journal": "Journal of diabetes science and technology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36082602",
+        "title": "[Nasal glucagon (Baqsimi®), new treatment for hypoglycaemic coma].",
+        "year": "2022",
+        "journal": "Revue medicale de Liege",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31068828",
+        "title": "Glucagon Receptor Signaling and Lipid Metabolism.",
+        "year": "2019",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36760580",
+        "title": "Managing Severe Hypoglycaemia in Patients with Diabetes: Current Challenges and Emerging Therapies.",
+        "year": "2023",
+        "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38072640",
+        "title": "Glucagon Enhances Chemotherapy Efficacy By Inhibition of Tumor Vessels in Colorectal Cancer.",
+        "year": "2024",
+        "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27115412",
+        "title": "Glucagon is the key factor in the development of diabetes.",
+        "year": "2016",
+        "journal": "Diabetologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34544102",
+        "title": "Dasiglucagon (Zegalogue) for severe hypoglycemia.",
+        "year": "2021",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29412830",
+        "title": "Glucagon receptor signaling in metabolic diseases.",
+        "year": "2018",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34198107",
+        "title": "Glucagon delivery - An overview of current and future devices.",
+        "year": "2021",
+        "journal": "Diabetes & metabolic syndrome",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35872982",
+        "title": "Postprandial Dynamics of Proglucagon Cleavage Products and Their Relation to Metabolic Health.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37494670",
+        "title": "Glucose Controls Glucagon Secretion by Regulating Fatty Acid Oxidation in Pancreatic α-Cells.",
+        "year": "2023",
+        "journal": "Diabetes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39101175",
+        "title": "Advances in clinical research on glucagon.",
+        "year": "2024",
+        "journal": "Diabetology international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38579751",
+        "title": "Glucagon resistance and metabolic-associated steatotic liver disease: a review of the evidence.",
+        "year": "2024",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29546411",
+        "title": "Hemodynamic Effects of Glucagon: A Literature Review.",
+        "year": "2018",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34074109",
+        "title": "[Glucagon in treatment of hypoglycemia - novelties].",
+        "year": "2021",
+        "journal": "Vnitrni lekarstvi",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31983511",
+        "title": "Pancreatic α-cells - The unsung heroes in islet function.",
+        "year": "2020",
+        "journal": "Seminars in cell & developmental biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32418420",
+        "title": "Nasal glucagon - a new way to treat severe hypoglycemia in patients with diabetes.",
+        "year": "2020",
+        "journal": "Pediatric endocrinology, diabetes, and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34252289",
+        "title": "Immunogenicity of the Novel Glucagon Analogue Dasiglucagon: Results of a Dedicated Immunogenicity Trial in Type 1 Diabetes.",
+        "year": "2021",
+        "journal": "Diabetes technology & therapeutics",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "slug": "dihexa",
+  "name": "Dihexa",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C27H44N4O5",
+    "source": "pubchem:129010512"
+  },
+  "molecularWeight": {
+    "value": 504.7,
+    "unit": "g/mol",
+    "source": "pubchem:129010512"
+  },
+  "cas": {
+    "value": "1401708-83-5",
+    "source": "pubchem:129010512#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 129010512,
+    "source": "pubchem:129010512"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22N-HEXANOIC-TYR-ILE-(6)%20AMINOHEXANOIC%20AMIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dihexa+OR+PNB-0408+OR+%22N-hexanoic-Tyr-Ile-%286%29+aminohexanoic+amide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Dihexa%22%5Btiab%5D+OR+%22PNB-0408%22%5Btiab%5D+OR+%22N-hexanoic-Tyr-Ile-%286%29+aminohexanoic+amide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 18,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25674052",
+        "title": "Hepatocyte growth factor mimetic protects lateral line hair cells from aminoglycoside exposure.",
+        "year": "2015",
+        "journal": "Frontiers in cellular neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35410439",
+        "title": "Efficiently generate functional hepatic cells from human pluripotent stem cells by complete small-molecule strategy.",
+        "year": "2022",
+        "journal": "Stem cell research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23055539",
+        "title": "Evaluation of metabolically stabilized angiotensin IV analogs as procognitive/antidementia agents.",
+        "year": "2013",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25649658",
+        "title": "The Brain Hepatocyte Growth Factor/c-Met Receptor System: A New Target for the Treatment of Alzheimer's Disease.",
+        "year": "2015",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25187433",
+        "title": "The procognitive and synaptogenic effects of angiotensin IV-derived peptides are dependent on activation of the hepatocyte growth factor/c-met system.",
+        "year": "2014",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18097939",
+        "title": "Dimeric DOTA-alpha-melanocyte-stimulating hormone analogs: synthesis and in vivo characteristics of radiopeptides with high in vitro activity.",
+        "year": "2007",
+        "journal": "Journal of receptor and signal transduction research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38489193",
+        "title": "Effects of an Angiotensin IV Analog on 3-Nitropropionic Acid-Induced Huntington's Disease-Like Symptoms in Rats.",
+        "year": "2024",
+        "journal": "Journal of Huntington's disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29733881",
+        "title": "Cognitive benefits of angiotensin IV and angiotensin-(1-7): A systematic review of experimental studies.",
+        "year": "2018",
+        "journal": "Neuroscience and biobehavioral reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27532814",
+        "title": "Small-Molecule-Directed Hepatocyte-Like Cell Differentiation of Human Pluripotent Stem Cells.",
+        "year": "2016",
+        "journal": "Current protocols in stem cell biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34827486",
+        "title": "AngIV-Analog Dihexa Rescues Cognitive Impairment and Recovers Memory in the APP/PS1 Mouse via the PI3K/AKT Signaling Pathway.",
+        "year": "2021",
+        "journal": "Brain sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34703584",
+        "title": "Stem cell, Granulocyte-Colony Stimulating Factor and/or Dihexa to promote limb function recovery in a rat sciatic nerve damage-repair model: Experimental animal studies.",
+        "year": "2021",
+        "journal": "Annals of medicine and surgery (2012)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25455861",
+        "title": "The development of small molecule angiotensin IV analogs to treat Alzheimer's and Parkinson's diseases.",
+        "year": "2015",
+        "journal": "Progress in neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15745423",
+        "title": "Studies on the subcellular localization of the porphycene CPO.",
+        "year": "2005",
+        "journal": "Photochemistry and photobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24914896",
+        "title": "Effect of structure on the interactions between five natural antimicrobial compounds and phospholipids of bacterial cell membrane on model monolayers.",
+        "year": "2014",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25332729",
+        "title": "Phase segregation of polymerizable lipids to construct filters for separating lipid-membrane-embedded species.",
+        "year": "2014",
+        "journal": "Biomicrofluidics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1514645",
+        "title": "Localization of alveolar surfactant clearance in rabbit lung cells.",
+        "year": "1992",
+        "journal": "The American journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42825082",
+        "title": "Hepatocyte Growth Factor/MET Activator Rescues Working Memory Deficits after Repeated Mild Traumatic Brain Injury.",
+        "year": "2025",
+        "journal": "Neurotrauma reports",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

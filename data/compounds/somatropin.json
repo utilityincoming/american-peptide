@@ -1,0 +1,670 @@
+{
+  "slug": "somatropin",
+  "name": "Somatropin (rHGH)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C990H1528N262O300S7",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 22124,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "22125.07",
+      "source": "computed:average-mass(molecularFormula)"
+    },
+    "note": "Average mass of the catalog formula is 22125.07."
+  },
+  "cas": {
+    "value": "12629-01-5",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P01241",
+    "source": "uniprot:P01241"
+  },
+  "sequence": {
+    "value": "FPTIPLSRLFDNAMLRAHRLHQLAFDTYQEFEEAYIPKEQKYSFLQNPQTSLCFSESIPTPSNREETQQKSNLELLRISLLLIQSWLEPVQFLRSVFANSLVYGASDSNVYDLLKDLEEGIQTLMGRLEDGSPRTGQIFKQTYSKFDTNSHNDDALLKNYGLLYCFRKDMDKVETFLRIVQCRSVEGSCGF",
+    "source": "uniprot:P01241",
+    "note": "Residues 27–217 of the UniProt sequence; terminal state not verified."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA019640",
+      "BLA019676",
+      "BLA019764",
+      "BLA019774",
+      "BLA020168",
+      "BLA020280",
+      "BLA020522",
+      "BLA020604",
+      "BLA021148",
+      "BLA021426",
+      "BLA021538",
+      "BLA021597"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SOMATROPIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Somatropin+OR+rHGH+OR+%22Recombinant+human+growth+hormone%22+OR+%22191aa+HGH%22+OR+%22Human+growth+hormone%22+OR+Genotropin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 279,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07691125",
+        "title": "Phase IV Study of rhGH Injection in Adult Short Bowel Syndrome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Short Bowel Syndrome (SBS) in Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07481656",
+        "title": "Effects of Recombinant Human Growth Hormone in Elderly Patients With Moderate to Severe Acute Brain Injury (GH-ABI-RCT)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Acute Brain Injuries",
+          "Moderate to Severe Traumatic Brain Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06863363",
+        "title": "PEG-rhGH and Semaglutide Combination Therapy in Non-Diabetic Obese Adults",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Non-diabetic Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06448195",
+        "title": "Effects of Growth Hormone Therapy on Metabolic Function in Fatty Liver Post-Pituitary Adenoma Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Growth Hormone Treatment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05353192",
+        "title": "A Study to Evaluate the Efficacy and Safety of Recombinant Human Growth Hormone in Children With Achondroplasia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Achondroplasia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05144035",
+        "title": "A Real World Study of the Effect of Early PEG-rhGH Therapy on Cognitive Development of SGA Infants",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Small for Gestational Age Infant",
+          "Growth Hormone Treatment",
+          "Cognitive Developmental Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03759301",
+        "title": "Efficacy of Growth Hormone Supplementation With Gonadotrophins in IVF/ICSI for Poor Responders",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03634514",
+        "title": "Non-inferiority Evaluation of Pain Intensity After Biomatrop (Somatropin) Application in Relation to Hormotrop (Somatropin), in Healthy Subjects",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Healthy Subjects"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03290235",
+        "title": "Extension Study of Pegylated Somatropin to Treat Growth Retardation Caused by Endogenous Growth Hormone Deficiency in Children",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Growth Retardation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03249480",
+        "title": "Pegylated Somatropin (PEG Somatropin) in the Treatment of Children With Growth Hormone Deficiency",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03015909",
+        "title": "Evaluation of the Ease of Use, Preference, and Safety of EutropinPen Inj.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Short Stature, Idiopathic",
+          "Infant, Small for Gestational Age",
+          "Growth Hormone Deficiency",
+          "Chronic Renal Failure",
+          "Turner Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02976675",
+        "title": "Pegylated Somatropin (PEG Somatropin) in the Treatment of Children With Growth Hormone Deficiency",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02908958",
+        "title": "Clinical Study of Pegylated Somatropin to Treat Children Growth Hormone Deficiency",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02380235",
+        "title": "Phase IV Clinical Study of Pegylated Somatropin (PEG Somatropin) to Treat Growth Hormone Deficiency Children (Clinical Trial I)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02314676",
+        "title": "Phase IV Clinical Study of Pegylated Somatropin (PEG Somatropin) to Treat Growth Hormone Deficiency Children",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Dwarfism, Pituitary"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02311894",
+        "title": "A Post-Marketing Study of the Immunogenicity of Somatropin (Ribosomal Deoxyribo Nucleic Acid [rDNA] Origin) Injection (Nutropin AQ®) in Children With Growth Hormone Deficiency",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01859949",
+        "title": "Long Term Study of Genotropin (Somatropin) for Short Children Born Small for Gestational Age (SGA)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Short Stature Born Small for Gestational Age (SGA)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01734486",
+        "title": "Growth Response in Girls With Turner Syndrome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Genetic Disorder",
+          "Turner Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01734447",
+        "title": "Long Term Effect of Somatropin in Subjects With Intrauterine Growth Retardation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Foetal Growth Problem",
+          "Small for Gestational Age"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01698944",
+        "title": "Cardiovascular Effects on Growth Hormone Therapy in Adults With Growth Hormone Deficiency",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Growth Hormone Disorder",
+          "Adult Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01697644",
+        "title": "Growth Hormone Treatment of Children Diagnosed of Intrauterine Growth Retardation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Foetal Growth Problem",
+          "Small for Gestational Age"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01605331",
+        "title": "Safety and Efficacy of SR-hGH (Sustained-release Human Growth Hormone, Declage Inj.)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01562834",
+        "title": "Effect of Somatropin on Left Ventricular Mass in Growth Hormone Deficient Adult Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Growth Hormone Disorder",
+          "Adult Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01518062",
+        "title": "Safety of Somatropin and Induction of Puberty With 17-beta-oestradiol in Girls With Turner Syndrome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Genetic Disorder",
+          "Turner Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01438801",
+        "title": "Predictive Value of the Insulin-like Growth Factor-1 (IGF-1) Generation Test for the Growth Response to Growth Hormone Treatment (PRED-IGF)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Idiopathic Short Stature"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Somatropin%22%5Btiab%5D+OR+%22rHGH%22%5Btiab%5D+OR+%22Recombinant+human+growth+hormone%22%5Btiab%5D+OR+%22191aa+HGH%22%5Btiab%5D+OR+%22Human+growth+hormone%22%5Btiab%5D+OR+%22Genotropin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 9558,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "30000556",
+        "title": "Somatropin.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30000557",
+        "title": "Somatrem.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40864839",
+        "title": "Somatrogon.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36102184",
+        "title": "Safety and Efficacy of Pediatric Growth Hormone Therapy: Results From the Full KIGS Cohort.",
+        "year": "2022",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35405011",
+        "title": "Efficacy and Safety of Weekly Somatrogon vs Daily Somatropin in Children With Growth Hormone Deficiency: A Phase 3 Study.",
+        "year": "2022",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29693323",
+        "title": "Single step recombinant human growth hormone (rhGH) purification from milk by peptide affinity chromatography.",
+        "year": "2018",
+        "journal": "Biotechnology progress",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8534718",
+        "title": "Recombinant human growth hormone (rhGH) in dialysis patients: update 1995.",
+        "year": "1995",
+        "journal": "Advances in peritoneal dialysis. Conference on Peritoneal Dialysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27459425",
+        "title": "High purity recombinant human growth hormone (rhGH) expression in Escherichia coli under phoA promoter.",
+        "year": "2017",
+        "journal": "Bioengineered",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35573994",
+        "title": "A Randomized Controlled Phase 3 Study on the Efficacy and Safety of Recombinant Human Growth Hormone in Children With Idiopathic Short Stature.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35683483",
+        "title": "Response to Treatment with Recombinant Human Growth Hormone (rhGH) of Short Stature Children Born Too Small for Gestational Age (SGA) in Selected Centres in Poland.",
+        "year": "2022",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32698347",
+        "title": "PLGA Microspheres of hGH of Preserved Native State Prepared Using a Self-Regulated Process.",
+        "year": "2020",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18802875",
+        "title": "PEGylation of somatropin (recombinant human growth hormone): impact on its clearance in humans.",
+        "year": "2008",
+        "journal": "Xenobiotica; the fate of foreign compounds in biological systems",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39026482",
+        "title": "Primary response in GHD children treatment as a predictor for long-term therapy effectiveness therapy effectiveness.",
+        "year": "2024",
+        "journal": "Pediatric endocrinology, diabetes, and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32357117",
+        "title": "Turner syndrome with rapidly progressive puberty: a case report and literature review.",
+        "year": "2020",
+        "journal": "The Journal of international medical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33035189",
+        "title": "The effect of treatment with recombinant human growth hormone (rhGH) on linear growth and adult height in children with idiopathic short stature (ISS): a systematic review and meta-analysis.",
+        "year": "2020",
+        "journal": "Journal of pediatric endocrinology & metabolism : JPEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36998968",
+        "title": "Acromicric dysplasia caused by a mutation of fibrillin 1 in a family: A case report.",
+        "year": "2023",
+        "journal": "World journal of clinical cases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29932857",
+        "title": "The Use and Abuse of Human Growth Hormone in Sports.",
+        "year": "2018",
+        "journal": "Sports health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26210627",
+        "title": "Short Stature: Is It a Psychosocial Problem and Does Changing Height Matter?",
+        "year": "2015",
+        "journal": "Pediatric clinics of North America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41638751",
+        "title": "Recombinant human growth hormone (rHGH) for muscle enhancement in knee osteoarthritis: protocol for a pilot, randomised placebo-controlled trial.",
+        "year": "2026",
+        "journal": "BMJ open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28553081",
+        "title": "Ten years of biosimilar recombinant human growth hormone in Europe.",
+        "year": "2017",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39607675",
+        "title": "A Novel Y-Shaped Pegylated Recombinant Human Growth Hormone for Children With Growth Hormone Deficiency.",
+        "year": "2025",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38814208",
+        "title": "Recombinant human growth hormone promotes wound angiogenesis in burned mice through the ERK signaling pathway.",
+        "year": "2024",
+        "journal": "Cellular and molecular biology (Noisy-le-Grand, France)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1768809",
+        "title": "Growth hormone and the kidney: the use of recombinant human growth hormone (rhGH) in growth-retarded children with chronic renal insufficiency.",
+        "year": "1991",
+        "journal": "Journal of the American Society of Nephrology : JASN",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7747627",
+        "title": "Skeletal response to recombinant human growth hormone (rhGH) in children treated with long-term corticosteroids.",
+        "year": "1995",
+        "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2105579",
+        "title": "Recombinant human growth hormone (rhGH) treatment of children with renal insufficiency.",
+        "year": "1990",
+        "journal": "Advances in nephrology from the Necker Hospital",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16526830",
+        "title": "Mammalian cell-derived somatropin : a review of its use in the management of HIV-associated wasting.",
+        "year": "2006",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36807340",
+        "title": "Spectroscopic analysis of recombinant human growth hormone in the presence of sucrose and trehalose.",
+        "year": "2023",
+        "journal": "Biotechnology and applied biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38802902",
+        "title": "[Safety considerations for the clinical application of recombinant human growth hormone].",
+        "year": "2024",
+        "journal": "Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37661024",
+        "title": "PLGA and PEG based porous microparticles as vehicles for pulmonary somatropin delivery.",
+        "year": "2023",
+        "journal": "European journal of pharmaceutics and biopharmaceutics : official journal of Arbeitsgemeinschaft fur Pharmazeutische Verfahrenstechnik e.V",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31511031",
+        "title": "Effects of recombinant human growth hormone treatment on growth, body composition, and safety in infants or toddlers with Prader-Willi syndrome: a randomized, active-controlled trial.",
+        "year": "2019",
+        "journal": "Orphanet journal of rare diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16372270",
+        "title": "Massspectrometrical analysis of recombinant human growth hormone Norditropin reveals amino acid exchange at M14_V14 rhGH.",
+        "year": "2006",
+        "journal": "Proteomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37445427",
+        "title": "Difficulties in Interpreting IGF-1 Levels in Short Stature Children Born Small for Gestational Age (SGA) Treated with Recombinant Human Growth Hormone (rhGH) Based on Data from Six Clinical Centers in Poland.",
+        "year": "2023",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9337058",
+        "title": "Growth after recombinant human growth hormone (rhGH) treatment in transplanted thalassemic patients.",
+        "year": "1997",
+        "journal": "Bone marrow transplantation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39922928",
+        "title": "Effect of rhGH treatment on lipidome and brown fat activity in prepuberal small for gestational age children: a pilot study.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27355624",
+        "title": "Height Outcome of Recombinant Human Growth Hormone Treatment in Achondroplasia Children: A Meta-Analysis.",
+        "year": "2016",
+        "journal": "Hormone research in paediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38460623",
+        "title": "Development of nano-liposomal human growth hormone as a topical formulation for preventing uvb-induced skin damage.",
+        "year": "2024",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30422727",
+        "title": "Preparation and in vivo pharmacokinetics of rhGH-loaded PLGA microspheres.",
+        "year": "2019",
+        "journal": "Pharmaceutical development and technology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40963965",
+        "title": "Adherence to recombinant human growth hormone therapy in children: influencing factors and clinical implications.",
+        "year": "2025",
+        "journal": "Frontiers in pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8995020",
+        "title": "Recombinant human growth hormone (rhGH) is effective in pubertal patients.",
+        "year": "1996",
+        "journal": "British journal of clinical practice. Supplement",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15707495",
+        "title": "Mass spectrometrical analysis of recombinant human growth hormone (Genotropin(R)) reveals amino acid substitutions in 2% of the expressed protein.",
+        "year": "2005",
+        "journal": "Proteome science",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

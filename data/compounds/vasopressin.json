@@ -1,0 +1,662 @@
+{
+  "slug": "vasopressin",
+  "name": "Vasopressin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 1084.2,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "113-79-1",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "CYFQNCPRG",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: 1–6 disulfide, C-terminal amide."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA211538",
+      "ANDA211857",
+      "ANDA212068",
+      "ANDA212069",
+      "ANDA212944",
+      "ANDA212945",
+      "ANDA213206",
+      "ANDA213988",
+      "ANDA214314",
+      "ANDA216963",
+      "ANDA217987",
+      "NDA003402",
+      "NDA204485",
+      "NDA212593",
+      "NDA217569",
+      "NDA217766"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22VASOPRESSIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Vasopressin+OR+%22Arginine+vasopressin%22+OR+%22Antidiuretic+hormone%22+OR+Vasostrict+OR+%22Desmopressin+%28analog%29%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 104,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07102615",
+        "title": "Intracervical Vasopressin",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Retained Products of Conception"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06934798",
+        "title": "Inotropic Effects of Vasopressin Versus Noradrenaline In Patients With Vasoplegic Syndrome After Cardiac Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Vasoplegic Syndrome of Cardiac Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06709573",
+        "title": "Early Versus Late Adjunctive Vasopressin in Septic Shock",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06471231",
+        "title": "Renal Outcomes in the Early Use of Vasopressin in the Treatment of Septic Shock",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Septic Shock",
+          "Renal Function Replacement"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06419075",
+        "title": "Tranexamic Acid in Vaginal Reconstructive Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Pelvic Organ Prolapse"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06290596",
+        "title": "Vasopressin Versus Tranexamic Acid for Control of Blood Loss Related to Abdominal Hysterectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Uterine Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06217562",
+        "title": "Vasopressin for Septic Shock Pragmatic Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05886192",
+        "title": "The Construction and Application of Therapeutic System of Intelligent Decision-Oriented Hemodynamic Organized Therapy for Shock Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05806307",
+        "title": "Methods Decreasing Bleeding in Open Myomectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Misoprostol Allergy",
+          "Oxytocin Allergy",
+          "Tranexamic Acid Allergy",
+          "Ethamsylate Allergy",
+          "Myoma",
+          "Blood Loss, Surgical"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05506319",
+        "title": "Hypotension in the Weaning From Vasopressor Drugs",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05439460",
+        "title": "Management of Acute Pulmonary Hypertensive Crisis in Children With Known Pulmonary Arterial Hypertension",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pulmonary Arterial Hypertension"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05193370",
+        "title": "Angiotensin II vs. Vasopressin in Septic Shock",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04935814",
+        "title": "Cardiac Output Response to Vasopressin Infusion In Abdominal Surgery Patients Under Mechanical Ventilation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Major Abdominal Surgery",
+          "General Anesthesia",
+          "Mechanical Ventilation",
+          "Vasopressin Infusion"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04602767",
+        "title": "Low Dose Vasopressin vs Phenylephrine in Cardiac Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Acute Kidney Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02454348",
+        "title": "NOrepinephrine and VasoprEssin Versus Norepinephrine aLone in Critically Ill Patients With Septic Shock",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Shock, Septic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02118467",
+        "title": "Vasoactive Drugs in Intensive Care Unit",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01700478",
+        "title": "Study of the Use of Misoprostol to Decrease Bleeding During a Myomectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hemorrhage"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01393704",
+        "title": "Vasopressin Administration During Laparoscopic Myomectomy: a Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Blood Loss, Surgical"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00799292",
+        "title": "Comparison of the Effects of Cervical Vasopressin Versus no Premedication on Blood Loss During Vaginal Hysterectomy: A Randomized, Placebo Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Blood Loss During Vaginal Hysterectomy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00127907",
+        "title": "Vasopressin and Epinephrine Versus Epinephrine Alone in Cardiac Arrest",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cardiac Arrest"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07423156",
+        "title": "Tranexamic Acid vs Vasopressin in Placenta Previa Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Placenta Previa"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07067866",
+        "title": "Weaning Approaches for Vasopressin in Sepsis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07052084",
+        "title": "Systematic Adjunction of Vasopressine in Septic Shock",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06464510",
+        "title": "Norepinephrine and Vasopressin for Rescue Versus Early Vasopressin for Vasopressor Dependent Sepsis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06344442",
+        "title": "Low-dose Arginine-vasopressin Supplementation on Post-transplant Acute Kidney Injury After Liver Transplantation (AVENIR Trial)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Acute Kidney Injury Post Liver Transplantation"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Vasopressin%22%5Btiab%5D+OR+%22Arginine+vasopressin%22%5Btiab%5D+OR+%22Antidiuretic+hormone%22%5Btiab%5D+OR+%22Vasostrict%22%5Btiab%5D+OR+%22Desmopressin+%28analog%29%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 43272,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "29999710",
+        "title": "Vasopressin.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30000372",
+        "title": "Desmopressin.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30252325",
+        "title": "Physiology, Vasopressin.",
+        "year": "2023",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32809568",
+        "title": "Anatomy, Neurohypophysis.",
+        "year": "2026",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28008190",
+        "title": "Central diabetes insipidus.",
+        "year": "2016",
+        "journal": "Nagoya journal of medical science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31312322",
+        "title": "[Nephrogenic syndrome of inappropriate antidiuresis].",
+        "year": "2019",
+        "journal": "The Pan African medical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11181969",
+        "title": "Nephrogenic diabetes insipidus.",
+        "year": "2001",
+        "journal": "Annual review of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1609254",
+        "title": "Monosymptomatic bedwetting.",
+        "year": "1992",
+        "journal": "Scandinavian journal of urology and nephrology. Supplementum",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40731360",
+        "title": "Vasopressin and its analogues in patients with septic shock: holy Grail or unfulfilled promise?",
+        "year": "2025",
+        "journal": "Critical care (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32073757",
+        "title": "Copeptin in anorexia nervosa.",
+        "year": "2020",
+        "journal": "Brain and behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36242751",
+        "title": "The role of copeptin in kidney disease.",
+        "year": "2023",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33156095",
+        "title": "Hyponatremia in Cirrhosis: An Update.",
+        "year": "2020",
+        "journal": "The American journal of gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26904464",
+        "title": "Diabetes insipidus: The other diabetes.",
+        "year": "2016",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16580609",
+        "title": "Nephrogenic diabetes insipidus.",
+        "year": "2006",
+        "journal": "Advances in chronic kidney disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37293495",
+        "title": "V2 vasopressin receptor mutations: future personalized therapy based on individual molecular biology.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27156759",
+        "title": "Diabetes insipidus: Differential diagnosis and management.",
+        "year": "2016",
+        "journal": "Best practice & research. Clinical endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34238460",
+        "title": "Differential diagnosis of familial diabetes insipidus.",
+        "year": "2021",
+        "journal": "Handbook of clinical neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25805925",
+        "title": "Hyponatremia in cirrhosis: pathophysiology and management.",
+        "year": "2015",
+        "journal": "World journal of gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21694950",
+        "title": "Tolvaptan, hyponatremia, and heart failure.",
+        "year": "2011",
+        "journal": "International journal of nephrology and renovascular disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42919603",
+        "title": "Adipsic hypernatraemia without hypothalamic structural abnormality.",
+        "year": "2026",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41048428",
+        "title": "The endocrine spectrum of Rathke cleft cysts.",
+        "year": "2025",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37440212",
+        "title": "Many kinases for controlling the water channel aquaporin-2.",
+        "year": "2024",
+        "journal": "The Journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27156762",
+        "title": "Genetic forms of neurohypophyseal diabetes insipidus.",
+        "year": "2016",
+        "journal": "Best practice & research. Clinical endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16713497",
+        "title": "Acquired nephrogenic diabetes insipidus.",
+        "year": "2006",
+        "journal": "Seminars in nephrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28580075",
+        "title": "Role of vasopressin in current anesthetic practice.",
+        "year": "2017",
+        "journal": "Korean journal of anesthesiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24239889",
+        "title": "Vasopressin receptors and pharmacological chaperones: from functional rescue to promising therapeutic strategies.",
+        "year": "2014",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25908038",
+        "title": "Hyponatremia in cancer patients.",
+        "year": "2015",
+        "journal": "Tumori",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41076427",
+        "title": "New potential treatment options for syndrome of inappropriate antidiuresis.",
+        "year": "2026",
+        "journal": "Best practice & research. Clinical endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21981960",
+        "title": "Pediatric disorders of water balance.",
+        "year": "2011",
+        "journal": "Pediatric clinics of North America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41210502",
+        "title": "Correction: Inflammation and vasopressin hypersecretion in aging.",
+        "year": "2025",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19337422",
+        "title": "Tolvaptan and its potential in the treatment of hyponatremia.",
+        "year": "2008",
+        "journal": "Therapeutics and clinical risk management",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29125546",
+        "title": "Hereditary Nephrogenic Diabetes Insipidus: Pathophysiology and Possible Treatment. An Update.",
+        "year": "2017",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22503803",
+        "title": "Physiopathology and diagnosis of nephrogenic diabetes insipidus.",
+        "year": "2012",
+        "journal": "Annales d'endocrinologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18777208",
+        "title": "Treatment options for hyponatremia in heart failure.",
+        "year": "2009",
+        "journal": "Heart failure reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23776817",
+        "title": "Vaptans: A new option in the management of hyponatremia.",
+        "year": "2012",
+        "journal": "International journal of applied & basic medical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35740731",
+        "title": "Copeptin Release in Arterial Hypotension and Its Association with Severity of Disease in Critically Ill Children.",
+        "year": "2022",
+        "journal": "Children (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14344233",
+        "title": "ANTIDIURETIC HORMONE.",
+        "year": "1965",
+        "journal": "Federation proceedings",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34020960",
+        "title": "Cryo-electron microscopy structure of the antidiuretic hormone arginine-vasopressin V2 receptor signaling complex.",
+        "year": "2021",
+        "journal": "Science advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15872203",
+        "title": "Nephrogenic syndrome of inappropriate antidiuresis.",
+        "year": "2005",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22744229",
+        "title": "Cell biology of vasopressin-regulated aquaporin-2 trafficking.",
+        "year": "2012",
+        "journal": "Pflugers Archiv : European journal of physiology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

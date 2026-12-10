@@ -1,0 +1,641 @@
+{
+  "slug": "somatostatin",
+  "name": "Somatostatin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 1637.9,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "38916-34-6",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "AGCKNFFWKTFTSC",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: 3–14 disulfide."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GHIH%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Somatostatin+OR+%22Somatotropin+release-inhibiting+factor%22+OR+SRIF+OR+GHIH+OR+%22Octreotide+%28analog%29%22+OR+Sandostatin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 89,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT05701241",
+        "title": "Continuing Somatostatin Analogues Upon Progression in Neuroendocrine Tumour pAtients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Gastroenteropancreatic Neuroendocrine Tumor"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04358016",
+        "title": "Terlipression Prevent Developing of Acute Kidney Injury During Upper-gastroentestinal Bleeding",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cirrhosis, Liver",
+          "Upper Gastrointestinal Bleeding"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04140409",
+        "title": "Sandostatin (Octreotide LAR) May Lead to Clinical Improvement Through Receptor Occupation Optimisation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Neuroendocrine Tumors",
+          "Carcinoid Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04107428",
+        "title": "Somatostatin in Living Donor Liver Transplantation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "End Stage Liver DIsease",
+          "Portal Hypertension"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03998709",
+        "title": "Effect of Fasting Free Fatty Acids and Fasting Glucose on 1st and 2nd Phase Insulin Secretion",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03998293",
+        "title": "Direct Measurement of Proinsulin Clearance in Humans",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03349424",
+        "title": "Somatostatin Prevent Post-operation Pancreatic Fistula in Intermediate Risk Patients After Pancreaticoduodenectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pancreatic Fistula"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02757703",
+        "title": "Vasoactive Drugs in Real World Practice",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Vasoconstrictor Choice on Acute Variceal Bleeding"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02427295",
+        "title": "Hormonal Outcomes in Acromegalic Patients With Treated Surgery With or Without Long Acting Somatostatin Analogues",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01992198",
+        "title": "Multi-center Clinical Study of Early Antibios of Severe Acute Pancreatitis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Pancreatitis,Acute Necrotizing"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01914692",
+        "title": "Application of Somatostatin for Advanced Gastric Cancer After D2 Lymph Node Dissection",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Gastric Cancer After D2 Lymph Node Dissection"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01789281",
+        "title": "Everolimus Roll-over Protocol for Patients Who Have Completed a Previous Novartis-sponsored Everolimus Study.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Neoplasms"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01618513",
+        "title": "Treatment of Acromegaly With Somatostatin Analogs: GH vs. IGF-I as Primary Biochemical Target",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01424241",
+        "title": "Effects of Sandostatin LAR® in Acromegaly",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01278342",
+        "title": "Study to Evaluate the Efficacy and Safety of Sandostatin LAR at High Dose or in Combination Either With GH-receptor Antagonist or Dopamine-agonist in Acromegalic Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01112852",
+        "title": "EVL (Endoscopic Variceal Ligation) Plus Vasoconstrictor vs.Ligation Plus PPI( Proton Pump Inhibitor) in the Control of Acute Esophageal Variceal Bleeding",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Esophageal Varices",
+          "Bleeding"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01082627",
+        "title": "Identifying the Effect of Somatostatin Treatment in Early Postoperative Simple Small Bowel Obstruction",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Small Bowel Obstruction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00966355",
+        "title": "Comparison of Terlipressin, Somatostatin, and Octreotide for Control of Variceal Bleeding",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Variceal Bleeding, Cirrhosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00595140",
+        "title": "Acute Application of Pegvisomant and Octreotide in Acromegaly",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00076362",
+        "title": "Pediatric Hypothalamic Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00068042",
+        "title": "A Study To Compare The Efficacy And Safety Of Pegvisomant To That Of Sandostatin Lar Depot In Patients With Acromegaly",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00068029",
+        "title": "Pegvisomant And Sandostatin LAR Combination Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00050635",
+        "title": "STOP Trial - Sandostatin LAR Depot Trial for the Optimum Prevention of Chemotherapy Induced Diarrhea",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Neoplasms",
+          "Diarrhea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07842172",
+        "title": "Somatostatin Analogues vs. Observation After Peptide Receptor Radionuclide Therapy (PRRT) in Nonfunctional Neuroendocrine Neoplasms",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Neuroendocrine Neoplasm",
+          "Gastroenteropancreatic Neuroendocrine Neoplasm"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07623824",
+        "title": "A Phase III Clinical Trial to Evaluate the Efficacy and Safety of Octreotide Long-acting Injection in Patients With Acromegaly",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Diagnosed With Acromegaly, Currently in the Active Stage of the Disease"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Somatostatin%22%5Btiab%5D+OR+%22Somatotropin+release-inhibiting+factor%22%5Btiab%5D+OR+%22SRIF%22%5Btiab%5D+OR+%22GHIH%22%5Btiab%5D+OR+%22Octreotide+%28analog%29%22%5Btiab%5D+OR+%22Sandostatin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 35964,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "23136682",
+        "title": "(68)Ga-1,4,7,10-Tetraazacyclododecane-1,4,7,10-tetraacetic acid-p-Cl-Phe-cyclo(D-Cys-Tyr-D-4-amino-Phe(carbamoyl)-Lys-Thr-Cys)D-Tyr-NH(2).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8719032",
+        "title": "Somatostatin.",
+        "year": "1995",
+        "journal": "Cellular and molecular neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641851",
+        "title": "(64)Cu-4,11-Bis(carboxymethyl)-1,4,8,11-tetraazabicyclo[6.6.2]hexadecane-Phe(4-NO(2))-cyclo(D-Cys-Tyr-D-Trp-Lys-Thr-Cys)-D-Tyr-NH(2).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22896865",
+        "title": "(64)Cu-4,11-Bis(carboxymethyl)-1,4,8,11-tetraazabicyclo[6.6.2]hexadecane-p-Cl-Phe-cyclo(D-Cys-Tyr-D-4-amino-Phe(carbamoyl)-Lys-Thr-Cys)D-Tyr-NH(2).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14507421",
+        "title": "Somatostatin receptors.",
+        "year": "2003",
+        "journal": "Biochimica et biophysica acta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22896864",
+        "title": "(64)Cu-1,4,7-Triazacyclononane,1-glutaric acid-4,7-acetic acid-p-Cl-Phe-cyclo(D-Cys-Tyr-D-4-amino-Phe(carbamoyl)-Lys-Thr-Cys)D-Tyr-NH(2).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641308",
+        "title": "(64)Cu-4,11-Bis(carboxymethyl)-1,4,8,11-tetraazabicyclo[6.6.2]hexadecane-D-Phe-cyclo(Cys-Tyr-D-Trp-Lys-Thr-Cys)-Thr(OH).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641886",
+        "title": "(111)In-Tetraazacyclododecane-N,N',N'',N'''-tetraacetic acid-c(D-Cys-Phe-Tyr-D-AgI(8)(Me,2-naphthoyl)-Lys-Thr-Phe-Cys)-OH.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641841",
+        "title": "(111)In-Tetraazacyclododecane-N,N',N'',N'''-tetraacetic acid-Phe(4-NO(2))-cyclo(D-Cys-Tyr-D-Trp-Lys-Thr-Cys)-D-Tyr-NH(2).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1976202",
+        "title": "Somatostatin regulation by cytokines.",
+        "year": "1990",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23136680",
+        "title": "(68)Ga-1,4,7-Triazacyclononane,1-glutaric acid-4,7-acetic acid-p-Cl-Phe-cyclo(D-Cys-Tyr-D-4-amino-Phe(carbamoyl)-Lys-Thr-Cys)D-Tyr-NH(2).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20641621",
+        "title": "(64)Cu-1,4,8,11-Tetraazacyclotetradecane-N,N',N\",N\"'-tetraacetic acid-D-Phe-cyclo(Cys-Tyr-D-Trp-Lys-Thr-Cys)-Thr(OH).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23304757",
+        "title": "(68)Ga-1,4,7-Triazacyclononane,1-glutaric acid-4,7-acetic acid-Cpa-cyclo(d-Cys-amino-Phe-hydroorotic acid-D-4-amino-Phe(carbamoyl)-Lys-Thr-Cys)-D-Tyr-NH(2) (JR11).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18359553",
+        "title": "Somatostatin and Alzheimer's disease.",
+        "year": "2008",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8769396",
+        "title": "Somatostatin and cancer.",
+        "year": "1996",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2205787",
+        "title": "Future medical prospects for Sandostatin.",
+        "year": "1990",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39013601",
+        "title": "Somatostatin: Linking Cognition and Alzheimer Disease to Therapeutic Targeting.",
+        "year": "2024",
+        "journal": "Pharmacological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15853632",
+        "title": "Somatostatin: a hormone for the heart?",
+        "year": "2005",
+        "journal": "Current vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7907281",
+        "title": "The neurobiology of somatostatin.",
+        "year": "1994",
+        "journal": "Critical reviews in neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2902702",
+        "title": "[Somatotropin: endocrinological aspects].",
+        "year": "1988",
+        "journal": "Tijdschrift voor diergeneeskunde",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7679236",
+        "title": "Molecular biology of somatostatin receptors.",
+        "year": "1993",
+        "journal": "Trends in neurosciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34829972",
+        "title": "Somatostatin and Its Receptor System in Colorectal Cancer.",
+        "year": "2021",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1357521",
+        "title": "Somatostatin in Alzheimer's disease and depression.",
+        "year": "1992",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "604191",
+        "title": "Somatostatin therapy of acute experimental pancreatitis.",
+        "year": "1977",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24780840",
+        "title": "Somatostatin system: molecular mechanisms regulating anterior pituitary hormones.",
+        "year": "2014",
+        "journal": "Journal of molecular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30736175",
+        "title": "Somatostatin receptor pathophysiology in the neuroendocrine system.",
+        "year": "2013",
+        "journal": "Expert review of endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23304755",
+        "title": "(68)Ga-1,4,7,10-Tetraazacyclododecane-1,4,7,10-tetraacetic acid-Cpa-cyclo(d-Cys-amino-Phe-hydroorotic acid-D-4-amino-Phe(carbamoyl)-Lys-Thr-Cys)-D-Tyr-NH(2) (JR11).",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15078190",
+        "title": "Delineating somatostatin's neuronal actions.",
+        "year": "2004",
+        "journal": "Current drug targets. CNS and neurological disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17719647",
+        "title": "An update on somatostatin receptor signaling in native systems and new insights on their pathophysiology.",
+        "year": "2007",
+        "journal": "Pharmacology & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1980778",
+        "title": "Future medical prospects for Sandostatin.",
+        "year": "1990",
+        "journal": "Zeitschrift fur Gastroenterologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7870182",
+        "title": "Molecular pharmacology of somatostatin receptors.",
+        "year": "1994",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7912834",
+        "title": "Somatostatin analogs for diagnosis and treatment of cancer.",
+        "year": "1993",
+        "journal": "Pharmacology & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10914919",
+        "title": "Progressive nuclear translocation of somatostatin analogs.",
+        "year": "2000",
+        "journal": "Journal of nuclear medicine : official publication, Society of Nuclear Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2900204",
+        "title": "Clinical applications of somatostatin.",
+        "year": "1988",
+        "journal": "Hormone research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8769373",
+        "title": "Receptor-specific somatostatin analogs: correlations with biological activity.",
+        "year": "1996",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6102881",
+        "title": "Distribution of somatostatin in the rat brain: telencephalon and diencephalon.",
+        "year": "1980",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2877422",
+        "title": "Somatostatin binding sites in human leptomeninx.",
+        "year": "1986",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7538774",
+        "title": "Somatostatin receptor activation of cellular effector systems.",
+        "year": "1995",
+        "journal": "Cellular signalling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14513869",
+        "title": "On the role of somatostatin in seizure control: clues from the hippocampus.",
+        "year": "2003",
+        "journal": "Reviews in the neurosciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15658865",
+        "title": "Somatostatin receptor 1 selective analogues: 3. Dicyclic peptides.",
+        "year": "2005",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

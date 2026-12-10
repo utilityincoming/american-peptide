@@ -1,0 +1,135 @@
+{
+  "slug": "slu-pp-332",
+  "name": "SLU-PP-332",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SLU%20PP%20332%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=SLU-PP-332+OR+%22SLU+PP+332%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22SLU-PP-332%22%5Btiab%5D+OR+%22SLU+PP+332%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 12,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "37739806",
+        "title": "A Synthetic ERR Agonist Alleviates Metabolic Syndrome.",
+        "year": "2024",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37717940",
+        "title": "Estrogen-Related Receptor Agonism Reverses Mitochondrial Dysfunction and Inflammation in the Aging Kidney.",
+        "year": "2023",
+        "journal": "The American journal of pathology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37961903",
+        "title": "Novel Pan-ERR Agonists Ameliorate Heart Failure Through Enhancing Cardiac Fatty Acid Metabolism and Mitochondrial Function.",
+        "year": "2024",
+        "journal": "Circulation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36988910",
+        "title": "Synthetic ERRα/β/γ Agonist Induces an ERRα-Dependent Acute Aerobic Exercise Response and Enhances Exercise Capacity.",
+        "year": "2023",
+        "journal": "ACS chemical biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41850449",
+        "title": "Chemical optimization of the exercise mimetic SLU-PP-332 enables insight into estrogen-related receptor signaling.",
+        "year": "2026",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41688415",
+        "title": "Analysis and Identification of In Vitro Metabolites of Exercise Mimetic SLU-PP-332 ERRα/β/γ Agonist for Doping-Control Purposes.",
+        "year": "2026",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41421047",
+        "title": "An orally active estrogen receptor-related receptor agonist, SLU-PP-915, enhances aerobic exercise capacity.",
+        "year": "2026",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43036973",
+        "title": "Emerging Interest in SLU-PP-332: Implications for Public Health and Doping Control.",
+        "year": "2026",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40692696",
+        "title": "Targeting ERRs to counteract age-related muscle atrophy associated with physical inactivity: a pilot study.",
+        "year": "2025",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41588687",
+        "title": "In Vitro Metabolism and Analytical Characterization of SLU-PP-332 and SLU-PP-915: Novel Pan-ERR Agonists With Doping Potential.",
+        "year": "2026",
+        "journal": "Rapid communications in mass spectrometry : RCM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43158096",
+        "title": "Case Study: Detection of the Novel Pan-ERR Agonist SLU-PP-332 and Its Metabolites in a Patient's Urine Sample.",
+        "year": "2026",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42024694",
+        "title": "[Pharmacological Activation of ERRα/β/γ as an Exercise Mimetic: Potential Therapeutic Applications].",
+        "year": "2026",
+        "journal": "Revista medica de Chile",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

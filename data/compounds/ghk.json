@@ -1,0 +1,348 @@
+{
+  "slug": "ghk",
+  "name": "GHK",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C14H24N6O4",
+    "source": "computed:residue-sum(sequence)",
+    "note": "Equals the residue sum of the catalog sequence."
+  },
+  "molecularWeight": {
+    "value": 340.4,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C14H24N6O4 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "GHK",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GHK%20TRIPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=GHK+OR+Gly-His-Lys+OR+%22copper-free+GHK%22+OR+%22GHK+tripeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07437586",
+        "title": "Topical GHK-Cu Gel for Acute Skin Wound Healing",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Acute Standardized Cutaneous Wounds (Punch-biopsy Wounds)"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22GHK%22%5Btiab%5D+OR+%22Gly-His-Lys%22%5Btiab%5D+OR+%22copper-free+GHK%22%5Btiab%5D+OR+%22GHK+tripeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 340,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "35083444",
+        "title": "The potential of GHK as an anti-aging peptide.",
+        "year": "2020",
+        "journal": "Aging pathobiology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29986520",
+        "title": "Regenerative and Protective Actions of the GHK-Cu Peptide in the Light of the New Gene Data.",
+        "year": "2018",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39963574",
+        "title": "Topically applied GHK as an anti-wrinkle peptide: Advantages, problems and prospective.",
+        "year": "2025",
+        "journal": "BioImpacts : BI",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41476424",
+        "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42578445",
+        "title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36905132",
+        "title": "Glycyl-l-histidyl-l-lysine-Cu(2+) rescues cigarette smoking-induced skeletal muscle dysfunction via a sirtuin 1-dependent pathway.",
+        "year": "2023",
+        "journal": "Journal of cachexia, sarcopenia and muscle",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39795193",
+        "title": "Are We Ready to Measure Skin Permeation of Modern Antiaging GHK-Cu Tripeptide Encapsulated in Liposomes?",
+        "year": "2025",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38026438",
+        "title": "Thermodynamically stable ionic liquid microemulsions pioneer pathways for topical delivery and peptide application.",
+        "year": "2024",
+        "journal": "Bioactive materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15561301",
+        "title": "Axonal excitability revisited.",
+        "year": "2005",
+        "journal": "Progress in biophysics and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37035833",
+        "title": "GHK peptide prevents sleep-deprived learning impairment in aging mice.",
+        "year": "2023",
+        "journal": "Aging pathobiology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37144381",
+        "title": "Evaluation of GHK peptide-heparin interactions in multifunctional liposomal covering.",
+        "year": "2024",
+        "journal": "Journal of liposome research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38345677",
+        "title": "Effects of Gly-His-Lys-D-Ala Peptide on Skin Wound Regeneration Processes.",
+        "year": "2024",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38014118",
+        "title": "Intranasal GHK peptide enhances resilience to cognitive decline in aging mice.",
+        "year": "2023",
+        "journal": "bioRxiv : the preprint server for biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37062921",
+        "title": "Synergy of GHK-Cu and hyaluronic acid on collagen IV upregulation via fibroblast and ex-vivo skin tests.",
+        "year": "2023",
+        "journal": "Journal of cosmetic dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38056886",
+        "title": "Design, synthesis, and characterization of type I collagen mimetic peptides.",
+        "year": "2024",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123471",
+        "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12447473",
+        "title": "Tripeptide Gly-His-Lys is a hepatotropic immunosuppressor.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9087159",
+        "title": "Clinical manifestations of IgE hypogammaglobulinemia.",
+        "year": "1997",
+        "journal": "Annals of allergy, asthma & immunology : official publication of the American College of Allergy, Asthma, & Immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38606686",
+        "title": "Addressing Challenges in Ion-Selectivity Characterization in Nanopores.",
+        "year": "2024",
+        "journal": "Journal of the American Chemical Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38027006",
+        "title": "Role of peptide-cell surface interactions in cosmetic peptide application.",
+        "year": "2023",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37624577",
+        "title": "Ultrasensitive and Label-Free Detection of Copper Ions by GHK-Modified Asymmetric Nanochannels.",
+        "year": "2023",
+        "journal": "Analytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38387323",
+        "title": "Tripeptides Ghk and GhkCu-modified silver nanoparticles for enhanced antibacterial and wound healing activities.",
+        "year": "2024",
+        "journal": "Colloids and surfaces. B, Biointerfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34730942",
+        "title": "Ternary Cu(2+) Complexes of Human Serum Albumin and Glycyl-l-histidyl-l-lysine.",
+        "year": "2021",
+        "journal": "Inorganic chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25302294",
+        "title": "GHK and DNA: resetting the human genome to health.",
+        "year": "2014",
+        "journal": "BioMed research international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37896245",
+        "title": "Liposomes as Carriers of GHK-Cu Tripeptide for Cosmetic Application.",
+        "year": "2023",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36528123",
+        "title": "Synthesis and neuroprotective effects of H(2)S-donor-peptide hybrids on hippocampal neuronal cells.",
+        "year": "2023",
+        "journal": "Free radical biology & medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39937124",
+        "title": "Nanoengineered Self-Assembling Peptides with Increased Proteolytic Stability Promote Wound Healing.",
+        "year": "2025",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39175412",
+        "title": "A self-assembling bioactive oligopeptide hydrogel for the treatment of edema following prepuce surgery.",
+        "year": "2024",
+        "journal": "Journal of materials chemistry. B",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31809714",
+        "title": "Protective effects of GHK-Cu in bleomycin-induced pulmonary fibrosis via anti-oxidative stress and anti-inflammation pathways.",
+        "year": "2020",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31937863",
+        "title": "D-tyrosine adds an anti-melanogenic effect to cosmetic peptides.",
+        "year": "2020",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35936787",
+        "title": "Glycyl-L-histidyl-L-lysine-Cu(2+) attenuates cigarette smoke-induced pulmonary emphysema and inflammation by reducing oxidative stress pathway.",
+        "year": "2022",
+        "journal": "Frontiers in molecular biosciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30294253",
+        "title": "Glycine-Histidine-Lysine (GHK) Alleviates Neuronal Apoptosis Due to Intracerebral Hemorrhage via the miR-339-5p/VEGFA Pathway.",
+        "year": "2018",
+        "journal": "Frontiers in neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28370978",
+        "title": "GHK-Cu-liposomes accelerate scald wound healing in mice by promoting cell proliferation and angiogenesis.",
+        "year": "2017",
+        "journal": "Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38394858",
+        "title": "Rigid-flexible nanocarriers loaded with active peptides for antioxidant and anti-inflammatory applications in skin.",
+        "year": "2024",
+        "journal": "Colloids and surfaces. B, Biointerfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34546742",
+        "title": "Thiolactone-Functional Pullulan for In Situ Forming Biogels.",
+        "year": "2021",
+        "journal": "Biomacromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39451062",
+        "title": "Novel Applications of CE-ICP-MS/MS: Monitoring of Antiaging GHK-Cu Cosmetic Component Encapsulation in Liposomes.",
+        "year": "2024",
+        "journal": "Electrophoresis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40672369",
+        "title": "Exploring the beneficial effects of GHK-Cu on an experimental model of colitis and the underlying mechanisms.",
+        "year": "2025",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40123442",
+        "title": "Copper Complexes with New Glycyl-l-histidyl-l-lysine-Hyaluronan Conjugates Show Antioxidant Properties and Osteogenic and Angiogenic Synergistic Effects.",
+        "year": "2025",
+        "journal": "Bioconjugate chemistry",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "slug": "survodutide",
+  "name": "Survodutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C192H289N47O61",
+    "source": "pubchem:171378821"
+  },
+  "molecularWeight": {
+    "value": 4232,
+    "unit": "g/mol",
+    "source": "pubchem:171378821"
+  },
+  "cas": {
+    "value": "2805997-46-8",
+    "source": "pubchem:171378821#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 171378821,
+    "source": "pubchem:171378821"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22BI%20456906%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Survodutide+OR+%22BI+456906%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 36,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07855900",
+        "title": "SYNCHRONIZE®-START- A Study to Test Whether Survodutide Helps People Living With Overweight or Obesity Who do Not Have Diabetes to Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07850063",
+        "title": "ELEVATE-LIVER: A Study to Test Whether Survodutide Helps Improve Heart Structure and Function in People With Overweight or Obesity and Fatty Liver Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Metabolic Dysfunction-associated Steatotic Liver Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07850050",
+        "title": "SYNCHRONIZE®-HERA: A Study to Test Whether Survodutide Helps Women Who Are Living With Overweight or Obesity and Are Going Through or Have Finished Menopause, to Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07754461",
+        "title": "A Study to Test Whether Survodutide Helps People With Type 2 Diabetes Control Their Blood Sugar",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06632457",
+        "title": "LIVERAGE™ - Cirrhosis: A Study to Test Whether Survodutide Helps People With a Liver Disease Called NASH/MASH Who Have Cirrhosis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Dysfunction Associated Steatohepatitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06632444",
+        "title": "LIVERAGE™: A Study to Test Whether Survodutide Helps People With a Liver Disease Called NASH/MASH Who Have Moderate or Advanced Liver Fibrosis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Dysfunction Associated Steatohepatitis (MASH)",
+          "Liver Fibrosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06309992",
+        "title": "A Study to Test Whether Survodutide Helps People Living With Obesity or Overweight and With a Confirmed or Presumed Liver Disease Called Non-alcoholic Steatohepatitis (NASH) to Reduce Liver Fat and to Lose Weight (SYNCHRONIZE-MASLD)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Non-Alcoholic SteatoHepatitis (NASH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06214741",
+        "title": "A Study to Test Whether Survodutide (BI 456906) Helps Chinese People Living With Overweight or Obesity to Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06176365",
+        "title": "A Study to Test Whether Survodutide Helps Japanese People Living With Obesity Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06077864",
+        "title": "A Study to Test the Effect of Survodutide (BI 456906) on Cardiovascular Safety in People With Overweight or Obesity (SYNCHRONIZE™ - CVOT)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06066528",
+        "title": "A Study to Test Whether Survodutide (BI 456906) Helps People Living With Overweight or Obesity Who Also Have Diabetes to Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06066515",
+        "title": "A Study to Test Whether Survodutide (BI 456906) Helps People Living With Overweight or Obesity Who do Not Have Diabetes to Lose Weight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07206290",
+        "title": "Albuminuria Reduction Study With Survodutide Treatment in Kidney Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Chronic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04771273",
+        "title": "A Study to Test Safety and Efficacy of Survodutide (BI456906) in Adults With Non-alcoholic Steatohepatitis (NASH) and Fibrosis (F1-F3)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Non-alcoholic Steatohepatitis (NASH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04667377",
+        "title": "A Study to Test Whether Different Doses of BI 456906 Help People With Overweight or Obesity to Lose Weight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04153929",
+        "title": "A Study to Test Whether Different Doses of BI 456906 Are Effective in Treating Adults With Type 2 Diabetes.",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07940244",
+        "title": "A Study to Compare How Survodutide is Taken up by the Body When Given in 2 Formulations to People With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Healthy",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07768813",
+        "title": "A Study to Compare How 2 Different Formulations of Survodutide Are Taken up in the Body When Given by Injection in Healthy Men and Women With and Without Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Healthy",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07413913",
+        "title": "A Study in Healthy People or Otherwise Healthy With Overweight or Obesity to Compare 2 Formulations of Survodutide Given in Different Ways, Either as a Pre-filled Syringe or a Pen-like Injector",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07221591",
+        "title": "A Study in Healthy People to Compare How 2 Different Formulations of Survodutide Are Taken up by the Body",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07071974",
+        "title": "A Study in Healthy People to Compare How 2 Different Formulations of Survodutide Are Taken up in the Body",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06772532",
+        "title": "A Study in Healthy People to Compare How 3 Different Formulations of Survodutide Are Taken up in the Body",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06745284",
+        "title": "A Study to Test Whether Survodutide Improves How the Body Uses Energy and Breaks Down Fat in People With Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06564441",
+        "title": "A Study to Test Whether BI 456906 (Survodutide) Influences the Amount of Bupropion, Caffeine and Midazolam in the Blood in People With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06492135",
+        "title": "A Study in Chinese People With Overweight or Obesity to Test How Different Doses of Survodutide Are Taken up in the Body",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Survodutide%22%5Btiab%5D+OR+%22BI+456906%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 105,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "38847460",
+        "title": "A Phase 2 Randomized Trial of Survodutide in MASH and Fibrosis.",
+        "year": "2024",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38843460",
+        "title": "Efficacy and Safety of GLP-1 Medicines for Type 2 Diabetes and Obesity.",
+        "year": "2024",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40865172",
+        "title": "Weight management treatment in obesity.",
+        "year": "2025",
+        "journal": "Medicina clinica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40685589",
+        "title": "Efficacy and Safety of GLP-1 Receptor Agonists, Dual Agonists, and Retatrutide for Weight Loss in Adults With Overweight or Obesity: A Bayesian NMA.",
+        "year": "2025",
+        "journal": "Obesity (Silver Spring, Md.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39903735",
+        "title": "Comparison of pharmacological therapies in metabolic dysfunction-associated steatohepatitis for fibrosis regression and MASH resolution: Systematic review and network meta-analysis.",
+        "year": "2025",
+        "journal": "Hepatology (Baltimore, Md.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39453356",
+        "title": "Survodutide for the Treatment of Obesity: Rationale and Design of the SYNCHRONIZE Cardiovascular Outcomes Trial.",
+        "year": "2024",
+        "journal": "JACC. Heart failure",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39952695",
+        "title": "Emerging pharmacotherapies for obesity: A systematic review.",
+        "year": "2025",
+        "journal": "Pharmacological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40489581",
+        "title": "Efficacy of GLP-1-based Therapies on Metabolic Dysfunction-associated Steatotic Liver Disease and Metabolic Dysfunction-associated Steatohepatitis: A Systematic Review and Meta-analysis.",
+        "year": "2025",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38330987",
+        "title": "Glucagon and GLP-1 receptor dual agonist survodutide for obesity: a randomised, double-blind, placebo-controlled, dose-finding phase 2 trial.",
+        "year": "2024",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42208956",
+        "title": "Beyond weight loss: multisystem benefits of obesity medications.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42253238",
+        "title": "Survodutide Once Weekly for the Treatment of Adults with Obesity.",
+        "year": "2026",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40364529",
+        "title": "Review Article: GLP-1 Receptor Agonists and Glucagon/GIP/GLP-1 Receptor Dual or Triple Agonists-Mechanism of Action and Emerging Therapeutic Landscape in MASLD.",
+        "year": "2025",
+        "journal": "Alimentary pharmacology & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38560764",
+        "title": "The dual GCGR/GLP-1R agonist survodutide: Biomarkers and pharmacological profiling for clinical candidate selection.",
+        "year": "2024",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40590228",
+        "title": "Therapeutic horizons in metabolic dysfunction-associated steatohepatitis.",
+        "year": "2025",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36356832",
+        "title": "BI 456906: Discovery and preclinical pharmacology of a novel GCGR/GLP-1R dual agonist with robust anti-obesity efficacy.",
+        "year": "2022",
+        "journal": "Molecular metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39481534",
+        "title": "The impact of weight loss on fat-free mass, muscle, bone and hematopoiesis health: Implications for emerging pharmacotherapies aiming at fat reduction and lean mass preservation.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38857788",
+        "title": "Efficacy, tolerability and pharmacokinetics of survodutide, a glucagon/glucagon-like peptide-1 receptor dual agonist, in cirrhosis.",
+        "year": "2024",
+        "journal": "Journal of hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39735270",
+        "title": "GLP-1, GIP/GLP-1, and GCGR/GLP-1 receptor agonists: Novel therapeutic agents for metabolic dysfunction-associated steatohepatitis.",
+        "year": "2024",
+        "journal": "World journal of gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42252333",
+        "title": "Survodutide in adults with obesity and metabolic dysfunction-associated steatotic liver disease: SYNCHRONIZE-MASLD, a randomized, double-blind, placebo-controlled phase 3 trial.",
+        "year": "2026",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38095657",
+        "title": "Dose-response effects on HbA(1c) and bodyweight reduction of survodutide, a dual glucagon/GLP-1 receptor agonist, compared with placebo and open-label semaglutide in people with type 2 diabetes: a randomised clinical trial.",
+        "year": "2024",
+        "journal": "Diabetologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39676791",
+        "title": "Approved and Emerging Hormone-Based Anti-Obesity Medications: A Review Article.",
+        "year": "2024",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39495965",
+        "title": "Survodutide for treatment of obesity: rationale and design of two randomized phase 3 clinical trials (SYNCHRONIZE™-1 and -2).",
+        "year": "2025",
+        "journal": "Obesity (Silver Spring, Md.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42822760",
+        "title": "Survodutide for the treatment of obesity: Mechanistic rationale, clinical evidence, and remaining uncertainties.",
+        "year": "2026",
+        "journal": "Contemporary clinical trials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41187967",
+        "title": "Survodutide for treatment of obesity: Baseline characteristics of participants in a randomized, double-blind, placebo-controlled, phase 3 trial (SYNCHRONIZE™-1).",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42820639",
+        "title": "Survodutide Once Weekly in Adults with Obesity and Type 2 Diabetes.",
+        "year": "2026",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40081498",
+        "title": "Multifunctional incretin peptides in therapies for type 2 diabetes, obesity and associated co-morbidities.",
+        "year": "2025",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41329105",
+        "title": "Survodutide for the Treatment of Obesity: Baseline Characteristics of the SYNCHRONIZE Cardiovascular Outcomes Trial.",
+        "year": "2026",
+        "journal": "JACC. Heart failure",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39663847",
+        "title": "Survodutide in MASH: bridging the gap between hepatic and systemic metabolic dysfunction.",
+        "year": "2024",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40922121",
+        "title": "Efficacy and safety of survodutide on glycemic control and weight loss in adults: A systematic review and meta-analysis.",
+        "year": "2025",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42777696",
+        "title": "MASLD: Established Knowledge and Emerging Directions - Guideline Updates.",
+        "year": "2026",
+        "journal": "Zeitschrift fur Gastroenterologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40963161",
+        "title": "Survodutide: A Dual GLP-1/Glucagon Agonist Reshaping Cardiometabolic Care.",
+        "year": "2025",
+        "journal": "Cardiology in review",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37330144",
+        "title": "Perspectives in weight control in diabetes - Survodutide.",
+        "year": "2024",
+        "journal": "Diabetes research and clinical practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42254697",
+        "title": "How does survodutide work? Plain language review of a potential new medication for obesity and liver disease.",
+        "year": "2026",
+        "journal": "Therapeutic advances in gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36974349",
+        "title": "A randomized Phase I study of the safety, tolerability, pharmacokinetics and pharmacodynamics of BI 456906, a dual glucagon receptor/glucagon-like peptide-1 receptor agonist, in healthy Japanese men with overweight/obesity.",
+        "year": "2023",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41855048",
+        "title": "A review of survodutide: a new dual acting agonist.",
+        "year": "2026",
+        "journal": "Minerva endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41638399",
+        "title": "Survodutide acts through circumventricular organs in the brain and activates neuronal regions associated with appetite regulation.",
+        "year": "2026",
+        "journal": "Molecular metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41948476",
+        "title": "Obesity pharmacotherapy reimagined: The era of multi-receptor agonists and next-generation metabolic modulators, perspectives and controversies.",
+        "year": "2026",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39508238",
+        "title": "Effect of survodutide, a glucagon and GLP-1 receptor dual agonist, on weight loss: a meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Diabetology & metabolic syndrome",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41216778",
+        "title": "Baseline characteristics in the SYNCHRONIZE™-2 randomized phase 3 trial of survodutide, a glucagon receptor/GLP-1 receptor dual agonist, for obesity in people with type 2 diabetes.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

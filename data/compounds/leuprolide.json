@@ -1,0 +1,677 @@
+{
+  "slug": "leuprolide",
+  "name": "Leuprolide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C59H84N16O12",
+    "source": "pubchem:657181"
+  },
+  "molecularWeight": {
+    "value": 1209.4,
+    "unit": "g/mol",
+    "source": "pubchem:657181"
+  },
+  "cas": {
+    "value": "53714-56-0",
+    "source": "pubchem:657181#xrefs-RN",
+    "note": "PubChem also lists 74381-53-6."
+  },
+  "pubchemCid": {
+    "value": 657181,
+    "source": "pubchem:657181"
+  },
+  "uniprotId": {
+    "value": "P01148",
+    "source": "uniprot:P01148"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA074728",
+      "ANDA075471",
+      "ANDA075721",
+      "ANDA078885",
+      "ANDA212963",
+      "ANDA213829",
+      "ANDA215336",
+      "ANDA215826",
+      "ANDA217437",
+      "ANDA217957",
+      "NDA019010",
+      "NDA019732",
+      "NDA019943",
+      "NDA020011",
+      "NDA020263",
+      "NDA020517",
+      "NDA020708",
+      "NDA021088",
+      "NDA021343",
+      "NDA021379",
+      "NDA021488",
+      "NDA021731",
+      "NDA203696",
+      "NDA205054",
+      "NDA211488",
+      "NDA213150",
+      "NDA213225",
+      "NDA219745"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LEUPROLIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Leuprolide+OR+Leuprorelin+OR+Lupron+OR+Eligard+OR+%22Leuprolide+acetate%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 325,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07710430",
+        "title": "A Study of Leuprorelin 1-Month (4-Week) Formulation in Children With Central Precocious Puberty",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Central Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06926933",
+        "title": "Efficacy and Safety of Leuprolide Acetate 45 mg in Subjects With Central Precocious Puberty",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "CPP"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06627530",
+        "title": "COACTION Trial - COmbination Androgen bloCkade in inTermediate to hIgh-risk prOstate caNcer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05341115",
+        "title": "A Study of Leuprolide Acetate Depot in Children With Central Precocious Puberty",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Central Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05304169",
+        "title": "Study to Evaluate the Safety and Efficacy of Switching From Zoladex® Monthly or Quarterly, to Eligard® Semiannual.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04248621",
+        "title": "Androgen Deprivation Therapy on Bone Mineral Density Change in Prostate Cancer Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Prostatic Neoplasms"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04094467",
+        "title": "Comparison Between Two Different Protocols in Polycystic Ovary Symdrome Women Undergoing Intra-cytoplasmic Injection",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03963752",
+        "title": "Clinical Trial of Rapid Progressive Central Precocious Puberty With Integrative Chinese and Western Medicine",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Idiopathic Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03421639",
+        "title": "Aromatase Plus GnRH Analogue Versus GnRH Analog Alone in Adenomyosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Uterine Adenomyosis",
+          "Recurrent Implantation Failure",
+          "Menstrual Pain"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03035032",
+        "title": "A Study of ELIGARD® in Hormone-dependent Prostate Cancer Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02974270",
+        "title": "Analysis of Body Mass Index in Central Precocious Puberty Patients Treated With Leuprolide Acetate",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Precocious Puberty, Central"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02969590",
+        "title": "Regulation of Cervical Mucus Secretion",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Fertility",
+          "Contraception"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02920515",
+        "title": "Study of Comprehensive Diagnosis and Treatment for Children Precocious Puberty",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Central Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02749825",
+        "title": "Comparison of Trelstar Versus Lupron or Zoladex in Advanced Prostate Cancer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02715336",
+        "title": "Efficacy and Safety of Medication Used to Stimulate Ovulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF Cycle",
+          "Ovarian Stimulation",
+          "Egg Retrieval",
+          "Pregnancy",
+          "Miscarriages",
+          "Ovarian Hyperstimulation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02427958",
+        "title": "A Study to Assess the Safety and Efficacy of Leuprorelin in Central Precocious Puberty in Chinese Participants",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Central Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02393482",
+        "title": "Psychological Impact of Amenorrhea in Women With Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Amenorrhea",
+          "Endometriosis",
+          "Quality of Life"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02361905",
+        "title": "Ulipristal Acetate for the Preoperative Management of Hypoechoic Cellular Leiomyomas",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Fibroid"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02361879",
+        "title": "Ulipristal Acetate Versus GnRH Analogue Treatment Before Hysteroscopic Resection of Uterine Leiomyoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Fibroid"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02357563",
+        "title": "Ulipristal Acetate Versus GnRH Analogue and Myometrial Preservation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Fibroid"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02158845",
+        "title": "Levonorgestrel-releasing Intrauterine System in Patients With Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Endometriosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02069808",
+        "title": "Efficacy of Recombinant FSH/GnRH Antagonist Protocol With and Without LH Adjunct for Egg Bank Donation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Egg Donation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01933022",
+        "title": "A Study in Patients With Metastatic Prostate Cancer to Assess How the Drug Eligard®, Affects Certain Markers in Blood and Urine, Which Are Indicators for the Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Metastatic Prostate Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01921166",
+        "title": "Maximal Stimulation and Delayed Fertilization for Diminished Ovarian Reserve: a Randomized Pilot Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01634321",
+        "title": "The Clinical Trial to Evaluate the Efficacy and Safety of Luphere Depot Inj. 3.75mg(Leuprolide Acetate 3.75mg) in Patients With Precocious Puberty",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Central Precocious Puberty"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Leuprolide%22%5Btiab%5D+OR+%22Leuprorelin%22%5Btiab%5D+OR+%22Lupron%22%5Btiab%5D+OR+%22Eligard%22%5Btiab%5D+OR+%22Leuprolide+acetate%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 3103,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31869126",
+        "title": "Leuprolide.",
+        "year": "2026",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26101682",
+        "title": "Postinjection Muscle Fibrosis from Lupron.",
+        "year": "2015",
+        "journal": "Case reports in pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36404242",
+        "title": "Leuprolide Acetate for Puberty Suppression in Transgender and Gender Diverse Youth: A Comparison of Subcutaneous Eligard Versus Intramuscular Lupron.",
+        "year": "2023",
+        "journal": "The Journal of adolescent health : official publication of the Society for Adolescent Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30280294",
+        "title": "Reverse Engineering the 1-Month Lupron Depot®.",
+        "year": "2018",
+        "journal": "The AAPS journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12667884",
+        "title": "Eligard: leuprolide acetate in a novel sustained-release delivery system.",
+        "year": "2003",
+        "journal": "Urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11075293",
+        "title": "Autoimmune progesterone urticaria.",
+        "year": "2000",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35280654",
+        "title": "ELIGANT: a Phase 4, interventional, safety study of leuprorelin acetate (ELIGARD(®)) in Asian men with prostate cancer.",
+        "year": "2022",
+        "journal": "Translational andrology and urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16684425",
+        "title": "Effect of a new leuprorelin formulation on testosterone levels in patients with advanced prostate cancer.",
+        "year": "2006",
+        "journal": "Current medical research and opinion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8072437",
+        "title": "Estrogens and Parkinson's disease.",
+        "year": "1994",
+        "journal": "Medical hypotheses",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39153499",
+        "title": "Transient synovitis associated with leuprolide depot (Lupron).",
+        "year": "2024",
+        "journal": "Endocrinology, diabetes & metabolism case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29197875",
+        "title": "Efficacy and Tolerability of Leuprorelin Acetate (Eligard®) in Daily Practice in Germany: Pooled Data from 2 Prospective, Non-Interventional Studies with 3- or 6-Month Depot Formulations in Patients with Advanced Prostate Cancer.",
+        "year": "2018",
+        "journal": "Urologia internationalis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37768169",
+        "title": "Puberty Suppression Followed by Testosterone Therapy Does Not Impair Reproductive Potential in Female Mice.",
+        "year": "2023",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7996307",
+        "title": "Uses of GnRH agonists.",
+        "year": "1994",
+        "journal": "Journal of obstetric, gynecologic, and neonatal nursing : JOGNN",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35612551",
+        "title": "Advanced delivery of leuprorelin acetate for the treatment of prostatic cancer.",
+        "year": "2022",
+        "journal": "Expert review of anticancer therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39349184",
+        "title": "Implant dynamics, inner structure, and their impact on drug release of in situ forming implants uncovered through CT imaging.",
+        "year": "2024",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1794035",
+        "title": "Leuprorelin. A review of its pharmacology and therapeutic use in prostatic disorders.",
+        "year": "1991",
+        "journal": "Drugs & aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24918569",
+        "title": "Leuprolide acetate-induced generalized papular eruption.",
+        "year": "2014",
+        "journal": "Journal of drugs in dermatology : JDD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38537244",
+        "title": "The effect of antiangiogenic agent aflibercept on surgically induced endometriosis in a rat model.",
+        "year": "2024",
+        "journal": "Cirugia y cirujanos",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35343198",
+        "title": "Gonadotropin-releasing hormone agonists in prostate cancer: A comparative review of efficacy and safety.",
+        "year": "2022",
+        "journal": "Indian journal of cancer",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27586180",
+        "title": "Pituitary Apoplexy After Initial Leuprolide Injection.",
+        "year": "2016",
+        "journal": "World neurosurgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37223757",
+        "title": "Clinical development of the GnRH agonist leuprolide acetate depot.",
+        "year": "2023",
+        "journal": "F&S reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38323376",
+        "title": "Enzalutamide and leuprolide acetate in non-metastatic hormone-sensitive prostate cancer: the sooner the better?",
+        "year": "2024",
+        "journal": "Future oncology (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32046415",
+        "title": "NAV3, a Tumor Suppressor Gene, Is Decreased in Uterine Leiomyoma Tissue and Cells.",
+        "year": "2020",
+        "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30383729",
+        "title": "Elagolix (Orilissa)--an oral GnRH antagonist for endometriosis pain.",
+        "year": "2018",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39176344",
+        "title": "Diffuse Maculopapular Dermatitis Associated With Leuprorelin Acetate Androgen Deprivation Therapy.",
+        "year": "2024",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28550793",
+        "title": "Acute gonadotropin-releasing hormone agonist treatment enhances extinction memory in male rats.",
+        "year": "2017",
+        "journal": "Psychoneuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7675416",
+        "title": "Leuprolide acetate and intravascular leiomyomatosis.",
+        "year": "1995",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9464714",
+        "title": "Leuprolide acetate depot and hormonal add-back in endometriosis: a 12-month study. Lupron Add-Back Study Group.",
+        "year": "1998",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16513161",
+        "title": "GnRH agonist Lupron (leuprolide acetate) pre-treatments prevent ovulation in response to gonadotropin stimulation in the clouded leopard (Neofelis nebulosa).",
+        "year": "2006",
+        "journal": "Theriogenology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36895314",
+        "title": "Leuprolide Acetate and QTc Interval in Gender-Diverse Youth.",
+        "year": "2023",
+        "journal": "Transgender health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31301338",
+        "title": "Development of Level A in vitro-in vivo correlations for peptide loaded PLGA microspheres.",
+        "year": "2019",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35348746",
+        "title": "A Review of GnRH Antagonists as Treatment for Abnormal Uterine Bleeding-Leiomyoma (AUB-L) and Their Influence on the Readiness of Service Members.",
+        "year": "2023",
+        "journal": "Military medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2118858",
+        "title": "Lupron depot (leuprolide acetate for depot suspension) in the treatment of endometriosis: a randomized, placebo-controlled, double-blind study. Lupron Study Group.",
+        "year": "1990",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36473470",
+        "title": "Case - Leuprolide acetate-induced necrotic skin ulceration.",
+        "year": "2023",
+        "journal": "Canadian Urological Association journal = Journal de l'Association des urologues du Canada",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34606489",
+        "title": "Leuprolide acetate (Fensolvi) for central precocious puberty.",
+        "year": "2021",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31654687",
+        "title": "In vitro-in vivo correlation of parenteral PLGA microspheres: Effect of variable burst release.",
+        "year": "2019",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25097577",
+        "title": "Efficacy and tolerability of 1- and 3-month leuprorelin acetate depot formulations (Eligard(®)/Depo-Eligard(®)) for advanced prostate cancer in daily practice: a Belgian prospective non-interventional study.",
+        "year": "2014",
+        "journal": "Archives of medical science : AMS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25090631",
+        "title": "The effect of captopril on endometriotic implants in a rat model.",
+        "year": "2014",
+        "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36609535",
+        "title": "Chronic periadolescent leuprolide exposure affects the development of reproductive physiology and behavior of female and male rats differently, but both mature after treatment termination.",
+        "year": "2023",
+        "journal": "Biology of sex differences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30003804",
+        "title": "Trends in the \"Off-Label\" Use of GnRH Agonists Among Pediatric Patients in the United States.",
+        "year": "2018",
+        "journal": "Clinical pediatrics",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "slug": "adamax",
+  "name": "Adamax",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ADAMAX%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Adamax+OR+%22Adamax+peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Adamax%22%5Btiab%5D+OR+%22Adamax+peptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 41,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41266780",
+        "title": "Effective skin cancer classification by modified and optimized inception-ResNet-V2 model.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38259883",
+        "title": "Indoor surface classification for mobile robots.",
+        "year": "2024",
+        "journal": "PeerJ. Computer science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33195909",
+        "title": "Mine Gas Concentration Forecasting Model Based on an Optimized BiGRU Network.",
+        "year": "2020",
+        "journal": "ACS omega",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38434054",
+        "title": "Optimizing home energy management: Robust and efficient solutions powered by attention networks.",
+        "year": "2024",
+        "journal": "Heliyon",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39224246",
+        "title": "Leveraging electrocardiography signals for deep learning-driven cardiovascular disease classification model.",
+        "year": "2024",
+        "journal": "Heliyon",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37679099",
+        "title": "A hybrid deep learning-based intrusion detection system for IoT networks.",
+        "year": "2023",
+        "journal": "Mathematical biosciences and engineering : MBE",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37089598",
+        "title": "A two-stage renal disease classification based on transfer learning with hyperparameters optimization.",
+        "year": "2023",
+        "journal": "Frontiers in medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36003775",
+        "title": "SkinNet-16: A deep learning approach to identify benign and malignant skin lesions.",
+        "year": "2022",
+        "journal": "Frontiers in oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38228639",
+        "title": "An intelligent LinkNet-34 model with EfficientNetB7 encoder for semantic segmentation of brain tumor.",
+        "year": "2024",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37960498",
+        "title": "Automatic Calibration of Microscopic Traffic Simulation Models Using Artificial Neural Networks.",
+        "year": "2023",
+        "journal": "Sensors (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39381813",
+        "title": "Brain tumor classification using fine-tuned transfer learning models on magnetic resonance imaging (MRI) images.",
+        "year": "2024",
+        "journal": "Digital health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41326571",
+        "title": "Artificial Intelligence-based fine-tuning model for fall activity recognition in disabled persons within an IoT environment.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32635409",
+        "title": "State-of-the-Art CNN Optimizer for Brain Tumor Segmentation in Magnetic Resonance Images.",
+        "year": "2020",
+        "journal": "Brain sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40989412",
+        "title": "Research on furniture image classification based on MobileNetNAK.",
+        "year": "2025",
+        "journal": "PeerJ. Computer science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36085670",
+        "title": "Comparing Prediction of Early TBI Mortality with Multilayer Perceptron Neural Network and Convolutional Neural Network.",
+        "year": "2022",
+        "journal": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35535200",
+        "title": "Emotion Analysis Model of Microblog Comment Text Based on CNN-BiLSTM.",
+        "year": "2022",
+        "journal": "Computational intelligence and neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36765839",
+        "title": "Hyperparameter Optimizer with Deep Learning-Based Decision-Support Systems for Histopathological Breast Cancer Diagnosis.",
+        "year": "2023",
+        "journal": "Cancers",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32906742",
+        "title": "Comparative Analysis of Machine Learning Models for Nanofluids Viscosity Assessment.",
+        "year": "2020",
+        "journal": "Nanomaterials (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40839497",
+        "title": "Adaptive Learning Rate Methods for Complex-Valued Neural Networks.",
+        "year": "2025",
+        "journal": "IEEE transactions on neural networks and learning systems",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40587439",
+        "title": "Augmented Multimodal Fusion for Optimized Brain Tumor Detection: Evaluation and Comparative Analysis.",
+        "year": "2025",
+        "journal": "Journal of visualized experiments : JoVE",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37895472",
+        "title": "An Intelligent Attention-Based Transfer Learning Model for Accurate Differentiation of Bone Marrow Stains to Diagnose Hematological Disorder.",
+        "year": "2023",
+        "journal": "Life (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38031738",
+        "title": "Signal-to-noise ratio to assess magnitude, kinetics and impact on pharmacokinetics of the immune response to an adalimumab biosimilar.",
+        "year": "2024",
+        "journal": "Bioanalysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40783578",
+        "title": "Deep learning model for early acute lymphoblastic leukemia detection using microscopic images.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41023344",
+        "title": "Enhancing SDN security with deep learning and F-balanced cross-entropy for DDoS detection.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40854933",
+        "title": "Bayesian optimized CNN ensemble for efficient potato blight detection using fuzzy image enhancement.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37823024",
+        "title": "Enhancing accuracy in brain stroke detection: Multi-layer perceptron with Adadelta, RMSProp and AdaMax optimizers.",
+        "year": "2023",
+        "journal": "Frontiers in bioengineering and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41193653",
+        "title": "End-to-end CNN-based detection of permanent first molars and prediction of root development stages from panoramic radiographs.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38195582",
+        "title": "Using meta-analysis and CNN-NLP to review and classify the medical literature for normal tissue complication probability in head and neck cancer.",
+        "year": "2024",
+        "journal": "Radiation oncology (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42151239",
+        "title": "A robust stacked ensemble strategy with multi-optimizer CNN models for skin cancer classification.",
+        "year": "2026",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30963340",
+        "title": "Diagnosis of Autism Spectrum Disorders in Young Children Based on Resting-State Functional Magnetic Resonance Imaging Data Using Convolutional Neural Networks.",
+        "year": "2019",
+        "journal": "Journal of digital imaging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41241764",
+        "title": "Neural Controlled Differential Equation and Its Application in Pharmacokinetics and Pharmacodynamics.",
+        "year": "2026",
+        "journal": "CPT: pharmacometrics & systems pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40310446",
+        "title": "Improving TMJ Diagnosis: A Deep Learning Approach for Detecting Mandibular Condyle Bone Changes.",
+        "year": "2025",
+        "journal": "Diagnostics (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35632016",
+        "title": "A New Intrusion Detection System for the Internet of Things via Deep Convolutional Neural Network and Feature Engineering.",
+        "year": "2022",
+        "journal": "Sensors (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33643406",
+        "title": "Automatic Impervious Surface Area Detection Using Image Texture Analysis and Neural Computing Models with Advanced Optimizers.",
+        "year": "2021",
+        "journal": "Computational intelligence and neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42151246",
+        "title": "Optimized CNN-based ensemble deep learning approach for potato leaf disease detection with data augmentation.",
+        "year": "2026",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41803168",
+        "title": "Anomaly-based intrusion detection on benchmark datasets for network security: a comprehensive evaluation.",
+        "year": "2026",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42236259",
+        "title": "Diabetes Management Through Glucose Dynamics Analysis Network: A Novel Approach for Accurate Blood Glucose Level Forecasting.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41789888",
+        "title": "Prediction of penicillin concentration using time series forecasting and machine learning techniques.",
+        "year": "2026",
+        "journal": "Drug development and industrial pharmacy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41129968",
+        "title": "PerturbSynX: Deep learning framework for predicting drug combination synergy scores using drug induced gene perturbation data.",
+        "year": "2026",
+        "journal": "Computational biology and chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42930257",
+        "title": "Artificial Intelligence-Driven Neural Computing for Navigation Decision Classification in Autonomous Vehicles.",
+        "year": "2026",
+        "journal": "Biomimetics (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}
