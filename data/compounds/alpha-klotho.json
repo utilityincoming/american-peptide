@@ -1,0 +1,404 @@
+{
+  "slug": "alpha-klotho",
+  "name": "α-Klotho",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 130000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "Q9UEF7",
+    "source": "uniprot:Q9UEF7"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SKLOTHO%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%CE%B1-Klotho+OR+alpha-Klotho+OR+Klotho+OR+%22soluble+Klotho%22+OR+sKlotho&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 5,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07216781",
+        "title": "Safety and Efficacy of Injectable Klotho Plasmid Gene Therapy in Humans",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Healthy Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07285629",
+        "title": "Safety and Efficacy of Klotho and Follistatin Gene Therapy",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05777954",
+        "title": "Klotho and Mineral Bone Density in Systemic Sclerosis",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Systemic Sclerosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05214872",
+        "title": "The Impact of Selected Factors on the Cardiovascular System in Chronic Kidney Disease",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Atherosclerosis of Artery",
+          "Inflammation",
+          "Chronic Kidney Diseases",
+          "Dialysis; Complications",
+          "Cardiovascular Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03489993",
+        "title": "FGF23 and Angiotensin-(1-7) in Hypophosphatemia (GAP)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypophosphatemia",
+          "X-linked Hypophosphatemia",
+          "Renin-angiotensin System",
+          "Left Ventricular Hypertrophy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22%CE%B1-Klotho%22%5Btiab%5D+OR+%22alpha-Klotho%22%5Btiab%5D+OR+%22Klotho%22%5Btiab%5D+OR+%22soluble+Klotho%22%5Btiab%5D+OR+%22sKlotho%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 4554,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "29342138",
+        "title": "α-Klotho is a non-enzymatic molecular scaffold for FGF23 hormone signalling.",
+        "year": "2018",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39272986",
+        "title": "Anti-Inflammatory Role of the Klotho Protein and Relevance to Aging.",
+        "year": "2024",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37778940",
+        "title": "Structural asymmetry in FGF23 signaling.",
+        "year": "2023",
+        "journal": "Trends in pharmacological sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38496408",
+        "title": "Conformational landscape of soluble α-klotho revealed by cryogenic electron microscopy.",
+        "year": "2024",
+        "journal": "bioRxiv : the preprint server for biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20590845",
+        "title": "Klotho protein deficiency and aging.",
+        "year": "2010",
+        "journal": "Geriatrics & gerontology international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32134975",
+        "title": "Munc13 mediates klotho-inhibitable diacylglycerol-stimulated exocytotic insertion of pre-docked TRPC6 vesicles.",
+        "year": "2020",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37850343",
+        "title": "LMS-Based Pediatric Reference Values for Parameters of Phosphate Homeostasis in the HARP Cohort.",
+        "year": "2024",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29493420",
+        "title": "Activity-dependent neuronal Klotho enhances astrocytic aerobic glycolysis.",
+        "year": "2019",
+        "journal": "Journal of cerebral blood flow and metabolism : official journal of the International Society of Cerebral Blood Flow and Metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30860544",
+        "title": "Soluble α-Klotho in Liver Cirrhosis and Alcoholism.",
+        "year": "2019",
+        "journal": "Alcohol and alcoholism (Oxford, Oxfordshire)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39747283",
+        "title": "Conformational landscape of soluble α-klotho revealed by cryogenic electron microscopy.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36627269",
+        "title": "Age-related matrix stiffening epigenetically regulates α-Klotho expression and compromises chondrocyte integrity.",
+        "year": "2023",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37626257",
+        "title": "Serum soluble α-Klotho levels in patients with diabetic nephropathy.",
+        "year": "2024",
+        "journal": "Irish journal of medical science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39300827",
+        "title": "α-Klotho: the hidden link between dietary inflammatory index and accelerated ageing.",
+        "year": "2024",
+        "journal": "The British journal of nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41036747",
+        "title": "Association between Serum Klotho Levels and Sarcopenia: Result from the NHANES (2011-2016).",
+        "year": "2026",
+        "journal": "Current medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40309444",
+        "title": "NSAID use may decrease serum Klotho levels.",
+        "year": "2025",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36982322",
+        "title": "Role of Klotho and AGE/RAGE-Wnt/β-Catenin Signalling Pathway on the Development of Cardiac and Renal Fibrosis in Diabetes.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35665306",
+        "title": "Regulation of aged skeletal muscle regeneration by circulating extracellular vesicles.",
+        "year": "2021",
+        "journal": "Nature aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40578152",
+        "title": "Soluble α-Klotho protects dermal microvascular endothelial cells against endothelial-to-mesenchymal transition.",
+        "year": "2025",
+        "journal": "Tissue & cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30535376",
+        "title": "Low magnesium diet aggravates phosphate-induced kidney injury.",
+        "year": "2019",
+        "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41141519",
+        "title": "Klotho's Impact on Cardiovascular Disease, Fractures, and Mortality in Hemodialysis.",
+        "year": "2025",
+        "journal": "Kidney international reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35053218",
+        "title": "Association between Soluble α-Klotho Protein and Metabolic Syndrome in the Adult Population.",
+        "year": "2022",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33313060",
+        "title": "The Protective Role of Klotho in CKD-Associated Cardiovascular Disease.",
+        "year": "2020",
+        "journal": "Kidney diseases (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22551879",
+        "title": "Serum soluble α-klotho in hemodialysis patients.",
+        "year": "2012",
+        "journal": "Clinical nephrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40716919",
+        "title": "Phosphaturic Mesenchymal Tumors: Histologic Mimics and Updates.",
+        "year": "2025",
+        "journal": "Surgical pathology clinics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36902451",
+        "title": "Fibrosis of Peritoneal Membrane, Molecular Indicators of Aging and Frailty Unveil Vulnerable Patients in Long-Term Peritoneal Dialysis.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35286490",
+        "title": "Soluble α-Klotho levels, glycemic control and renal function in US adults with type 2 diabetes.",
+        "year": "2022",
+        "journal": "Acta diabetologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27387242",
+        "title": "Soluble α-Klotho - a new marker of acromegaly?",
+        "year": "2016",
+        "journal": "Endokrynologia Polska",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29962352",
+        "title": "Role of Exercise on S-Klotho Protein Regulation: A Systematic Review.",
+        "year": "2018",
+        "journal": "Current aging science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36637200",
+        "title": "Association between Serum α-Klotho Levels and Behçet Disease.",
+        "year": "2023",
+        "journal": "Laboratory medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42474531",
+        "title": "Klotho revisited: tubular heterogeneity reshapes mineral metabolism, aging, and CKD.",
+        "year": "2026",
+        "journal": "Pflugers Archiv : European journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36986200",
+        "title": "Serum and Urinary Soluble α-Klotho as Markers of Kidney and Vascular Impairment.",
+        "year": "2023",
+        "journal": "Nutrients",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40112321",
+        "title": "Associations of KLOTHO-VS heterozygosity and α-Klotho protein with cerebrospinal fluid Alzheimer's disease biomarkers.",
+        "year": "2025",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37575950",
+        "title": "Klotho and Fibroblast Growth Factor 23 Are Independent of Vitamin D, and Unlike Vitamin D, Are Not Associated With Graft- and Patient Survival After Kidney Transplantation.",
+        "year": "2023",
+        "journal": "Transplantation direct",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27017221",
+        "title": "Klotho and fibroblast growth factor 23 in cerebrospinal fluid in children.",
+        "year": "2017",
+        "journal": "Journal of bone and mineral metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33159963",
+        "title": "Targeting fibroblast growth factor 23-responsive pathways uncovers controlling genes in kidney mineral metabolism.",
+        "year": "2021",
+        "journal": "Kidney international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25185859",
+        "title": "Plasma levels of fibroblast growth factor-23 are associated with muscle mass in haemodialysis patients.",
+        "year": "2014",
+        "journal": "Nephrology (Carlton, Vic.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27470332",
+        "title": "Ursolic acid regulates aging process through enhancing of metabolic sensor proteins level.",
+        "year": "2016",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25495997",
+        "title": "Soluble Klotho is not independently associated with cardiovascular disease in a population of dialysis patients.",
+        "year": "2014",
+        "journal": "BMC nephrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35602513",
+        "title": "The Role of Alterations in Alpha-Klotho and FGF-23 in Kidney Transplantation and Kidney Donation.",
+        "year": "2022",
+        "journal": "Frontiers in medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39959415",
+        "title": "Relationship of sKlotho with hemoglobin level in patients undergoing maintenance hemodialysis: a case-control study.",
+        "year": "2025",
+        "journal": "Therapeutic advances in chronic disease",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

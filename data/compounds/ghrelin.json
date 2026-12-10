@@ -1,0 +1,649 @@
+{
+  "slug": "ghrelin",
+  "name": "Ghrelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 3370.9,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "304853-26-7",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "GSSFLSPEHQRVQQRKESKKPPAKLQPR",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: Ser3 O-octanoylated; human."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ACYL-GHRELIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ghrelin+OR+Lenomorelin+OR+%22the+hunger+hormone%22+OR+acyl-ghrelin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 44,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT05560529",
+        "title": "Dialectical Behavioral Therapy As A Therapeutic Tool In Patients With Binge Eating Disorder",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Binge Eating Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00681486",
+        "title": "Ghrelin - A Possible Opportunity to Improve Appetite",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05726240",
+        "title": "RCT of Ghrelin in Stroke Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Stroke, Ischemic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05318924",
+        "title": "Effects of Ghrelin Administration on Dopamine and Effort",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Major Depressive Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05277415",
+        "title": "Translational and Clinical Aspects of Metabolic, Anabolic and Endothelial Dysfunction in Heart Failure",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Failure With Reduced Ejection Fraction HFrEF"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04558346",
+        "title": "Ghrelin (OXE--103) for Acute Concussion Management",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Concussion, Brain",
+          "Traumatic Brain Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04377126",
+        "title": "Unacylated Ghrelin to Improve Functioning in PAD",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Peripheral Artery Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03358355",
+        "title": "Unacylated Ghrelin to Improve FuncTioning in PAD: The GIFT Trial",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Peripheral Artery Disease",
+          "PAD",
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01898611",
+        "title": "Ghrelin Plus Strength Training in Frail Elderly Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Frailty Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01833078",
+        "title": "Ghrelin Repeated Dose Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Frailty in Aging"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01779024",
+        "title": "Ghrelin for Alcohol Use in Non-Treatment-Seeking Heavy Drinkers",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "fMRI",
+          "Alcohol Drinking",
+          "Alcoholism"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01605435",
+        "title": "Ghrelin Dose Finding In Frail Elderly",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "The Frailty Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00933361",
+        "title": "Individual Dose-escalated Bi-daily Subcutaneously (sc) Ghrelin in Cancer Cachexia: a Phase I/II Study",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Advanced Cancer",
+          "Cachexia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00520884",
+        "title": "Ghrelin in Healthy and Frail Older Women",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Frailty"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03198143",
+        "title": "Effect of Ghrelin on Decision-Making",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Healthy Volunteers",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02953587",
+        "title": "Effect of Ghrelin on Glucose Metabolism After Bariatric Surgery",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02913703",
+        "title": "Preprandial Ghrelin Effect",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02528422",
+        "title": "The Effect of Acyl-Ghrelin on Kidney Function and Blood Pressure in Healthy Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Renal Tubular Transport"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02272647",
+        "title": "Progesterone Amplifies Estrogen-stimulated Growth Hormone Secretion in Older Women",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02271282",
+        "title": "Estradiol-Receptor Blockade in Older Men and Women",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Normal Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01474785",
+        "title": "RYGB and the Gastric Adipose Axis",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00884494",
+        "title": "Ghrelin and Insulin Resistance",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Insulin Resistance",
+          "Normal Weight,Healthy Controls"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00771940",
+        "title": "Peripheral Metabolic Effects of Ghrelin",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Controls"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00512525",
+        "title": "Ghrelin Decreases Insulin Sensitivity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Subjects"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00377377",
+        "title": "Oral Ghrelin Agonist in Healthy Subjects",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Subjects"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Ghrelin%22%5Btiab%5D+OR+%22Lenomorelin%22%5Btiab%5D+OR+%22the+hunger+hormone%22%5Btiab%5D+OR+%22acyl-ghrelin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 13185,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "32923960",
+        "title": "Ghrelin and vascular protection.",
+        "year": "2019",
+        "journal": "Vascular biology (Bristol, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17983856",
+        "title": "Ghrelin and feedback systems.",
+        "year": "2008",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21396419",
+        "title": "Ghrelin and glucose homeostasis.",
+        "year": "2011",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26732975",
+        "title": "Ghrelin O-acyltransferase (GOAT) and energy metabolism.",
+        "year": "2016",
+        "journal": "Science China. Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38999843",
+        "title": "Peripheral Biomarkers of Anorexia Nervosa: A Meta-Analysis.",
+        "year": "2024",
+        "journal": "Nutrients",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38759494",
+        "title": "Ghrelin is associated with an elevated mood after an overnight fast in depression.",
+        "year": "2024",
+        "journal": "Journal of psychiatric research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27899023",
+        "title": "Ghrelin function in human obesity and type 2 diabetes: a concise review.",
+        "year": "2017",
+        "journal": "Obesity reviews : an official journal of the International Association for the Study of Obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37294903",
+        "title": "Acyl-ghrelin therapy for heart failure: already a novel inotrope or even more?",
+        "year": "2023",
+        "journal": "European heart journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40939947",
+        "title": "Investigating ghrelin and its isoforms in eating disorders: a network meta-analysis.",
+        "year": "2025",
+        "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26002375",
+        "title": "Des-acyl ghrelin attenuates pilocarpine-induced limbic seizures via the ghrelin receptor and not the orexin pathway.",
+        "year": "2015",
+        "journal": "Neuropeptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27396373",
+        "title": "Functions of Ghrelin in Brain, Gut and Liver.",
+        "year": "2016",
+        "journal": "CNS & neurological disorders drug targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28771924",
+        "title": "Less is more: Caloric regulation of neurogenesis and adult brain function.",
+        "year": "2017",
+        "journal": "Journal of neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35845996",
+        "title": "Acylation, a Conductor of Ghrelin Function in Brain Health and Disease.",
+        "year": "2022",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25462915",
+        "title": "The orexigenic hormone acyl-ghrelin increases adult hippocampal neurogenesis and enhances pattern separation.",
+        "year": "2015",
+        "journal": "Psychoneuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36009817",
+        "title": "Effect of Ghrelin on the Cardiovascular System.",
+        "year": "2022",
+        "journal": "Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41303478",
+        "title": "Beyond Hunger: The Structure, Signaling, and Systemic Roles of Ghrelin.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39082900",
+        "title": "Effect of ghrelin on glucose tolerance, gut hormones, appetite, and food intake after sleeve gastrectomy.",
+        "year": "2024",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24381790",
+        "title": "Structure and physiological actions of ghrelin.",
+        "year": "2013",
+        "journal": "Scientifica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22041973",
+        "title": "Structure, regulation and function of ghrelin.",
+        "year": "2012",
+        "journal": "Journal of biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28119851",
+        "title": "Ghrelin and Breast Cancer: Emerging Roles in Obesity, Estrogen Regulation, and Cancer.",
+        "year": "2016",
+        "journal": "Frontiers in oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23229444",
+        "title": "Ghrelin and leptin pathophysiology in chronic kidney disease.",
+        "year": "2013",
+        "journal": "Pediatric nephrology (Berlin, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21868197",
+        "title": "Ghrelin and anorexia nervosa: a psychosomatic perspective.",
+        "year": "2011",
+        "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38965230",
+        "title": "Des-acyl ghrelin reduces alcohol intake and alcohol-induced reward in rodents.",
+        "year": "2024",
+        "journal": "Translational psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30735697",
+        "title": "ETV5 regulates GOAT/ghrelin system in an mTORC1-dependent manner.",
+        "year": "2019",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20975294",
+        "title": "Ghrelin: new molecular pathways modulating appetite and adiposity.",
+        "year": "2010",
+        "journal": "Obesity facts",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39082104",
+        "title": "Potential mechanisms of acyl-ghrelin in heart failure: Insights into cholinergic modulation.",
+        "year": "2024",
+        "journal": "ESC heart failure",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35180934",
+        "title": "Ghrelin-O-acyltransferase (GOAT) acylates ghrelin in the hippocampus.",
+        "year": "2022",
+        "journal": "Vitamins and hormones",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23882111",
+        "title": "From endocrine to rheumatism: do gut hormones play roles in rheumatoid arthritis?",
+        "year": "2014",
+        "journal": "Rheumatology (Oxford, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21193324",
+        "title": "Appetite-regulating hormones in chronic kidney disease patients.",
+        "year": "2011",
+        "journal": "Journal of renal nutrition : the official journal of the Council on Renal Nutrition of the National Kidney Foundation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21443713",
+        "title": "Ghrelin: a gut hormonal basis of motility regulation and functional dyspepsia.",
+        "year": "2011",
+        "journal": "Journal of gastroenterology and hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21548864",
+        "title": "Ghrelin: new insight to mechanisms and treatment of postoperative gastric ileus.",
+        "year": "2011",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38382621",
+        "title": "Effects of ghrelin on food caching behaviour and body composition in black-capped chickadees (Poecile atricapillus).",
+        "year": "2024",
+        "journal": "General and comparative endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25785049",
+        "title": "Assessment of serum and urine ghrelin levels in patients with acute stroke.",
+        "year": "2015",
+        "journal": "International journal of clinical and experimental medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25111866",
+        "title": "The role of ghrelin in metabolic regulation.",
+        "year": "2014",
+        "journal": "Current opinion in clinical nutrition and metabolic care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15777186",
+        "title": "Ghrelin and energy balance: focus on current controversies.",
+        "year": "2005",
+        "journal": "Current drug targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36217837",
+        "title": "Total sleep deprivation decreases saliva ghrelin levels in adolescents.",
+        "year": "2023",
+        "journal": "Journal of sleep research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34946685",
+        "title": "In Search of Small Molecules That Selectively Inhibit MBOAT4.",
+        "year": "2021",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28973869",
+        "title": "Butyrylcholinesterase gene transfer in obese mice prevents postdieting body weight rebound by suppressing ghrelin signaling.",
+        "year": "2017",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24808888",
+        "title": "Neuroactive peptides as putative mediators of antiepileptic ketogenic diets.",
+        "year": "2014",
+        "journal": "Frontiers in neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29643360",
+        "title": "Ghrelin is a persistent biomarker for chronic stress exposure in adolescent rats and humans.",
+        "year": "2018",
+        "journal": "Translational psychiatry",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

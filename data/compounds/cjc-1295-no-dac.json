@@ -1,0 +1,314 @@
+{
+  "slug": "cjc-1295-no-dac",
+  "name": "CJC-1295 (no DAC)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C152H252N44O42",
+    "source": "pubchem:56841945"
+  },
+  "molecularWeight": {
+    "value": 3367.9,
+    "unit": "g/mol",
+    "source": "pubchem:56841945"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 446036-97-1, 446262-90-4, 863288-34-0 (pubchem:56841945); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 56841945,
+    "source": "pubchem:56841945"
+  },
+  "sequence": {
+    "value": "YADAIFTQSYRKVLAQLSARKLLQDILSR",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "amide (-NH2)"
+    },
+    "source": "pubchem:56841945",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MOD%20GRF%201-29%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-declined",
+    "detail": "FDA proposed that the CJC-1295 salts and free bases, with and without DAC, not be included on the 503A bulks list. PCAC voted against inclusion on December 4, 2024.",
+    "since": "2024-12-04",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/media/184043/download"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=CJC-1295+OR+%22no+DAC%22+OR+%22Modified+GRF+%281-29%29%22+OR+%22Mod+GRF+1-29%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22CJC-1295%22%5Btiab%5D+OR+%22no+DAC%22%5Btiab%5D+OR+%22Modified+GRF+%281-29%29%22%5Btiab%5D+OR+%22Mod+GRF+1-29%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 36,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16352683",
+        "title": "Prolonged stimulation of growth hormone (GH) and insulin-like growth factor I secretion by CJC-1295, a long-acting analog of GH-releasing hormone, in healthy adults.",
+        "year": "2006",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41476424",
+        "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42578445",
+        "title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123471",
+        "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19386527",
+        "title": "Activation of the GH/IGF-1 axis by CJC-1295, a long-acting GHRH analog, results in serum protein profile changes in normal adult subjects.",
+        "year": "2009",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34665524",
+        "title": "Advances in the detection of growth hormone releasing hormone synthetic analogs.",
+        "year": "2021",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30136411",
+        "title": "Glycine-modified growth hormone secretagogues identified in seized doping material.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42160466",
+        "title": "Injectable Peptides in Sports Medicine: A Structured Narrative Review of Evidence, Safety, and Antidoping Implications.",
+        "year": "2026",
+        "journal": "JBJS reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30938069",
+        "title": "A method for confirming CJC-1295 abuse in equine plasma samples by LC-MS/MS.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38716080",
+        "title": "Probing for peptidic drugs (2-10 kDa) in doping control blood samples.",
+        "year": "2022",
+        "journal": "Analytical science advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26771670",
+        "title": "Netnography of Female Use of the Synthetic Growth Hormone CJC-1295: Pulses and Potions.",
+        "year": "2016",
+        "journal": "Substance use & misuse",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37806509",
+        "title": "Cationic exchange SPE combined with triple quadrupole UHPLC-MS/MS for detection of GHRHs in urine samples.",
+        "year": "2023",
+        "journal": "Analytical biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34736642",
+        "title": "Early detection of cannabinoids in biological samples based on their affinity interaction with the growth hormone secretagogue receptor.",
+        "year": "2022",
+        "journal": "Talanta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26382721",
+        "title": "Expanded test method for peptides >2 kDa employing immunoaffinity purification and LC-HRMS/MS.",
+        "year": "2015",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35298973",
+        "title": "An antibody-free, ultrafiltration-based assay for the detection of growth hormone-releasing hormones in urine at low pg/mL concentrations using nanoLC-HRMS/MS.",
+        "year": "2022",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30489688",
+        "title": "An immuno polymerase chain reaction screen for the detection of CJC-1295 and other growth-hormone-releasing hormone analogs in equine plasma.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16822960",
+        "title": "Once-daily administration of CJC-1295, a long-acting growth hormone-releasing hormone (GHRH) analog, normalizes growth in the GHRH knockout mouse.",
+        "year": "2006",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25382550",
+        "title": "Detecting peptidic drugs, drug candidates and analogs in sports doping: current status and future directions.",
+        "year": "2014",
+        "journal": "Expert review of proteomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17018654",
+        "title": "Pulsatile secretion of growth hormone (GH) persists during continuous stimulation by CJC-1295, a long-acting GH-releasing hormone analog.",
+        "year": "2006",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27710891",
+        "title": "The study of doping market: How to produce intelligence from Internet forums.",
+        "year": "2016",
+        "journal": "Forensic science international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42876013",
+        "title": "Detection of CJC-1295 in Equine Plasma by ELISA.",
+        "year": "2026",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32971474",
+        "title": "Comparison of magnetic bead surface functionalities for the immunopurification of growth hormone-releasing hormones prior to liquid chromatography-high resolution mass spectrometry.",
+        "year": "2020",
+        "journal": "Journal of chromatography. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21871962",
+        "title": "Immunoaffinity purification of peptide hormones prior to liquid chromatography-mass spectrometry in doping controls.",
+        "year": "2012",
+        "journal": "Methods (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23318763",
+        "title": "Doping control analysis of seven bioactive peptides in horse plasma by liquid chromatography-mass spectrometry.",
+        "year": "2013",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41138283",
+        "title": "Analysis of growth hormone releasing hormone and its analogs in urine using nano liquid chromatography coupled with quadrupole/orbitrap mass spectrometry.",
+        "year": "2026",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42862021",
+        "title": "Peptides in urology and sexual medicine: clinical effectiveness, dosing, indications, and safety: a narrative review.",
+        "year": "2026",
+        "journal": "Sexual medicine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42021992",
+        "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging.",
+        "year": "2026",
+        "journal": "Frontiers in aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41880199",
+        "title": "A new era of doping? Use of peptide and peptide-analog drugs in recreational and professional sport and bodybuilding: a critical review.",
+        "year": "2026",
+        "journal": "The Journal of sports medicine and physical fitness",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15817669",
+        "title": "Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats: identification of CJC-1295 as a long-lasting GRF analog.",
+        "year": "2005",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21204297",
+        "title": "Identification of CJC-1295, a growth-hormone-releasing peptide, in an unknown pharmaceutical preparation.",
+        "year": "2010",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19332789",
+        "title": "Neuronal M3 muscarinic acetylcholine receptors are essential for somatotroph proliferation and normal somatic growth.",
+        "year": "2009",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26879649",
+        "title": "Qualitative identification of growth hormone-releasing hormones in human plasma by means of immunoaffinity purification and LC-HRMS/MS.",
+        "year": "2016",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38197510",
+        "title": "Chromatographic-mass spectrometric analysis of peptidic analytes (2-10 kDa) in doping control urine samples.",
+        "year": "2024",
+        "journal": "Journal of mass spectrometry : JMS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42395176",
+        "title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis: bridging the gap between clinical evidence and patient self-administration.",
+        "year": "2026",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

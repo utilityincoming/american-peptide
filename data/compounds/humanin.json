@@ -1,0 +1,337 @@
+{
+  "slug": "humanin",
+  "name": "Humanin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C119H204N34O32S2",
+    "source": "pubchem:16131438"
+  },
+  "molecularWeight": {
+    "value": 2687.2,
+    "unit": "g/mol",
+    "source": "pubchem:16131438"
+  },
+  "cas": {
+    "value": "330936-69-1",
+    "source": "pubchem:16131438#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 16131438,
+    "source": "pubchem:16131438"
+  },
+  "sequence": {
+    "value": "MAPRGFSCLLLLTSEIDLPVKRRA",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:16131438",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MT-RNR2%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Humanin+OR+%22MT-RNR2+peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Humanin%22%5Btiab%5D+OR+%22MT-RNR2+peptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 557,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36642986",
+        "title": "Mitochondrial stress and mitokines in aging.",
+        "year": "2023",
+        "journal": "Aging cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39053460",
+        "title": "Myeloid cells coordinately induce glioma cell-intrinsic and cell-extrinsic pathways for chemoresistance via GP130 signaling.",
+        "year": "2024",
+        "journal": "Cell reports. Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32776825",
+        "title": "Mitochondrial-derived peptides in energy metabolism.",
+        "year": "2020",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37468558",
+        "title": "Mitochondria-derived peptide SHLP2 regulates energy homeostasis through the activation of hypothalamic neurons.",
+        "year": "2023",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35843407",
+        "title": "Humanin derivative, HNG, enhances neurotransmitter release.",
+        "year": "2022",
+        "journal": "Biochimica et biophysica acta. General subjects",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35650177",
+        "title": "Epigenome-wide DNA methylation in obsessive-compulsive disorder.",
+        "year": "2022",
+        "journal": "Translational psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37730689",
+        "title": "Neuron-derived extracellular vesicles in blood reveal effects of exercise in Alzheimer's disease.",
+        "year": "2023",
+        "journal": "Alzheimer's research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35499074",
+        "title": "Mitochondria-derived peptides in aging and healthspan.",
+        "year": "2022",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32980480",
+        "title": "Detection of mitochondria-pertinent components in exosomes.",
+        "year": "2020",
+        "journal": "Mitochondrion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38663202",
+        "title": "Single cell transcriptomics of cerebrospinal fluid cells from patients with recent-onset narcolepsy.",
+        "year": "2024",
+        "journal": "Journal of autoimmunity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35086467",
+        "title": "Humanin Ameliorates Late-onset Hypogonadism in Aged Male Rats.",
+        "year": "2022",
+        "journal": "Current molecular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36824008",
+        "title": "Mitochondrial-Encoded Peptide MOTS-c, Diabetes, and Aging-Related Diseases.",
+        "year": "2023",
+        "journal": "Diabetes & metabolism journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30058454",
+        "title": "Mitochondrial-Derived Peptides Exacerbate Senescence.",
+        "year": "2018",
+        "journal": "Rejuvenation research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36605935",
+        "title": "Editorial: The effects of circulating non-sex hormones in cardiovascular disease.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27082450",
+        "title": "Humanin: Functional Interfaces with IGF-I.",
+        "year": "2016",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34626746",
+        "title": "Humanin and Alzheimer's disease: The beginning of a new field.",
+        "year": "2022",
+        "journal": "Biochimica et biophysica acta. General subjects",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21335658",
+        "title": "Humanin signal for Alzheimer's disease.",
+        "year": "2011",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39730568",
+        "title": "[Gly14]-Humanin ameliorates high glucose-induced endothelial senescence via SIRT6.",
+        "year": "2024",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37917869",
+        "title": "SERUM HUMANIN IN PEDIATRIC SEPTIC SHOCK-ASSOCIATED MULTIPLE-ORGAN DYSFUNCTION SYNDROME.",
+        "year": "2024",
+        "journal": "Shock (Augusta, Ga.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31131430",
+        "title": "Mitochondrial peptides-appropriate options for therapeutic exploitation.",
+        "year": "2019",
+        "journal": "Cell and tissue research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32910336",
+        "title": "Mitochondrial-derived peptides in aging and age-related diseases.",
+        "year": "2021",
+        "journal": "GeroScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33899108",
+        "title": "Humanin: A Potential Treatment for PCOS?",
+        "year": "2021",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35185787",
+        "title": "Mitochondrial-Derived Peptides in Diabetes and Its Complications.",
+        "year": "2021",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26667157",
+        "title": "Potential Roles of Humanin on Apoptosis in the Heart.",
+        "year": "2016",
+        "journal": "Cardiovascular therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36626066",
+        "title": "Humanin gene expression in subjects with Parkinson's disease.",
+        "year": "2023",
+        "journal": "Molecular biology reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37437978",
+        "title": "Mitochondria-derived peptides in healthy ageing and therapy of age-related diseases.",
+        "year": "2023",
+        "journal": "Advances in protein chemistry and structural biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38942749",
+        "title": "Humanin activates integrin αV-TGFβ axis and leads to glioblastoma progression.",
+        "year": "2024",
+        "journal": "Cell death & disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38160808",
+        "title": "Mitochondrial-derived peptides: Antidiabetic functions and evolutionary perspectives.",
+        "year": "2024",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15655255",
+        "title": "Humanin: after the discovery.",
+        "year": "2004",
+        "journal": "Molecular neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34471251",
+        "title": "Abnormal levels of mitochondrial proteins in plasma neuronal extracellular vesicles in major depressive disorder.",
+        "year": "2021",
+        "journal": "Molecular psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34626748",
+        "title": "The role of humanin in the regulation of reproduction.",
+        "year": "2022",
+        "journal": "Biochimica et biophysica acta. General subjects",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32592613",
+        "title": "Biochemical determinants of the IGFBP-3-hyaluronan interaction.",
+        "year": "2020",
+        "journal": "FEBS open bio",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32846213",
+        "title": "Decoding the rosetta stone of mitonuclear communication.",
+        "year": "2020",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38256114",
+        "title": "Impaired Expression of Humanin during Adrenocortical Carcinoma.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37926362",
+        "title": "Humanin ameliorates TBI-related cognitive impairment by attenuating mitochondrial dysfunction and inflammation.",
+        "year": "2024",
+        "journal": "Biochimica et biophysica acta. Molecular basis of disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38029849",
+        "title": "Effects of Humanin G (HNG) on angiogenesis and neurodegeneration markers in Age-related Macular Degeneration (AMD).",
+        "year": "2024",
+        "journal": "Mitochondrion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37079467",
+        "title": "PROTECTIVE EFFECTS OF HUMANIN-G IN HEMORRHAGIC SHOCK IN FEMALE MICE VIA AMPKα1-INDEPENDENT MECHANISMS.",
+        "year": "2023",
+        "journal": "Shock (Augusta, Ga.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34367543",
+        "title": "Human-in-the-Loop Predictive Analytics Using Statistical Learning.",
+        "year": "2021",
+        "journal": "Journal of healthcare engineering",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39433756",
+        "title": "Mitochondrial-derived peptides, HNG and SHLP3, protect cochlear hair cells against gentamicin.",
+        "year": "2024",
+        "journal": "Cell death discovery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39002796",
+        "title": "ROS-responsive charge reversal mesoporous silica nanoparticles as promising drug delivery system for neovascular retinal diseases.",
+        "year": "2024",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

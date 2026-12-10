@@ -1,0 +1,655 @@
+{
+  "slug": "acth",
+  "name": "ACTH (Corticotropin)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 4541.1,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "9002-60-2",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "SYSMEHFRWGKPVGKKRRPVKVYPNGAEDESAEAFPLEF",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: human 1–39."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA088772",
+      "NDA007504",
+      "NDA008317",
+      "NDA008372",
+      "NDA008975",
+      "NDA009854",
+      "NDA010831",
+      "NDA022432"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CORTICOTROPIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=ACTH+OR+Corticotropin+OR+%22Adrenocorticotropic+hormone%22+OR+Acthar+OR+%22Cosyntropin+%281%E2%80%9324+analog%29%22+OR+Tetracosactide&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 116,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06964269",
+        "title": "Use of Acthar Gel Single-Dose Pre-Filled SelfJectTM Injector in Patients With Moderate-Severe Keratitis and Autoimmune Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Autoimmune Diseases",
+          "Dry Eye",
+          "Neurotrophic Keratitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05546047",
+        "title": "A Study of Acthar Gel Alone or With Tacrolimus to Reduce Proteinuria in Fibrillary Glomerulopathy Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Fibrillary Glomerulonephritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05071781",
+        "title": "Effect of CRH on Duodenal Markers and Gastric Sensorimotor Function",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "GI Motility Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04169061",
+        "title": "Impact of Acthar on Everyday Life of Participants With Severe Keratitis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Keratitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04080076",
+        "title": "Comparative and Efficacy Study of ACTHar Gel Alone or in Combination With Tacrolimus in Fibrillary Glomerulopathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03656692",
+        "title": "Safety and Effectiveness of Acthar Gel for Inflammation of the Eye's Uvea (Middle Layer)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Uveitis, Posterior",
+          "Uveitis, Intermediate",
+          "Panuveitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03419650",
+        "title": "Clinical Impact of Acthar in the Psoriatic Arthritis Patient (CLIPS)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Psoriatic Arthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03408405",
+        "title": "ACTHAR Gel for Drug REsistant Nephrotic Syndrome in Children",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Steroid-Resistant Nephrotic Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03398018",
+        "title": "Repository Corticotropin Injection in Keratoconjunctivitis Sicca",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Keratoconjunctivitis Sicca"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03320070",
+        "title": "Acthar Gel in Participants With Pulmonary Sarcoidosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sarcoidosis, Pulmonary"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03287635",
+        "title": "Clinical Efficacy of H.P. Acthar Gel 80 U/ml to Improve the Signs and Symptoms in Subjects With Dry Eye Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Dry Eye Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03126760",
+        "title": "Acthar Gel for Multiple Sclerosis That Keeps Getting Better and Worse (RRMS)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Multiple Sclerosis, Relapsing-Remitting"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03082573",
+        "title": "Efficacy, Radiographic and Laboratory Changes in Refractory Rheumatoid Arthritis Patients Treated With H.P. Acthar Gel",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Rheumatoid Arthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03066869",
+        "title": "Efficacy and Safety of H.P. ACTHAR GEL in Adults With Retinal Vasculitis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Uveitis, Posterior",
+          "Vasculitis Retinal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03025828",
+        "title": "Adrenocorticotropic Hormone in Membranous Nephropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Membranous Nephropathy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03021317",
+        "title": "Effects of ACTHAR on Advanced MRI Surrogate Markers of Disease Activity and on Comprehensive Immune Signature During MS Relapses",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Multiple Sclerosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02953821",
+        "title": "Acthar Gel for Active Systemic Lupus Erythematosus (SLE)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Lupus Erythematosus, Systemic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02920710",
+        "title": "ACTHAR Therapy for Central Nervous System Sarcoidosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Sarcoidosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02919761",
+        "title": "Safety and Effectiveness of Acthar Gel in Participants With Rheumatoid Arthritis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Arthritis, Rheumatoid"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02779153",
+        "title": "Acthar SLE (Systemic Lupus Erythematosus)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Systemic Lupus Erythematosus (SLE)",
+          "Repository Corticotropin Injection"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02769702",
+        "title": "Open Label Study of Acthar SQ Gel Injection in Patients With Active Anterior Uveitis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Uveitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02764697",
+        "title": "Study of H.P. ACTHAR Subcutaneous Gelatin (Gel)(Highly Purified Gel Injection) in Uveitis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Uveitis",
+          "Anterior Uveitis",
+          "Intermediate Uveitis",
+          "Posterior Uveitis",
+          "Scleritis",
+          "Clinically Significant Macular Edema"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02633046",
+        "title": "Acthar for Treatment-Resistant or Treatment-Intolerant Proteinuria",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Idiopathic Focal Segmental Glomerulosclerosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02546492",
+        "title": "Treatment of Chronic Antibody-mediated Rejection in Kidney Transplant With Acthar",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Transplant Glomerulopathy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02541955",
+        "title": "Use of Acthar in Rheumatoid Arthritis (RA) Related Flares",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Rheumatoid Arthritis (RA)"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22ACTH%22%5Btiab%5D+OR+%22Corticotropin%22%5Btiab%5D+OR+%22Adrenocorticotropic+hormone%22%5Btiab%5D+OR+%22Acthar%22%5Btiab%5D+OR+%22Cosyntropin+%281%E2%80%9324+analog%29%22%5Btiab%5D+OR+%22Tetracosactide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 62916,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "28846264",
+        "title": "Cushing Disease.",
+        "year": "2023",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40240539",
+        "title": "Crinecerfont: First Approval.",
+        "year": "2025",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23757611",
+        "title": "Atypical hypocortisolism.",
+        "year": "2013",
+        "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12386486",
+        "title": "Steroids.",
+        "year": "2002",
+        "journal": "Current opinion in critical care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2561298",
+        "title": "Adrenocorticotropic hormone (ACTH).",
+        "year": "1989",
+        "journal": "Japanese journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37062818",
+        "title": "Acthar Gel Inhibits the Activation of CD4(+) and CD8(+) T Cells.",
+        "year": "2023",
+        "journal": "Journal of interferon & cytokine research : the official journal of the International Society for Interferon and Cytokine Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36966453",
+        "title": "A Narrative Review of Acthar Gel for the Treatment of Myositis.",
+        "year": "2023",
+        "journal": "Rheumatology and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37868649",
+        "title": "Cost-Effectiveness of Acthar Gel versus Standard of Care for the Treatment of Advanced Symptomatic Sarcoidosis.",
+        "year": "2023",
+        "journal": "ClinicoEconomics and outcomes research : CEOR",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25410153",
+        "title": "Acthar gel treatment suppresses acute exacerbations in a murine model of relapsing-remitting multiple sclerosis.",
+        "year": "2015",
+        "journal": "Autoimmunity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34928397",
+        "title": "[Morbidity and mortality in Cushing's syndrome].",
+        "year": "2022",
+        "journal": "Der Internist",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37792273",
+        "title": "Acthar(®) Gel Treatment for Patients with Autoimmune and Inflammatory Diseases: An Historical Perspective and Characterization of Clinical Evidence.",
+        "year": "2023",
+        "journal": "Clinical drug investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22581010",
+        "title": "Infantile spasms: treatment challenges.",
+        "year": "2012",
+        "journal": "Current treatment options in neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34830130",
+        "title": "Hypothalamic Regulation of Corticotropin-Releasing Factor under Stress and Stress Resilience.",
+        "year": "2021",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36266383",
+        "title": "Cost-Effectiveness of Acthar Gel Versus Standard of Care for the Treatment of Exacerbations in Moderate-to-Severe Systemic Lupus Erythematosus.",
+        "year": "2023",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25639315",
+        "title": "Cushing's disease: predicting long-term remission after surgical treatment.",
+        "year": "2015",
+        "journal": "Neurosurgical focus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26507974",
+        "title": "Direct effects of HP Acthar Gel on human B lymphocyte activation in vitro.",
+        "year": "2015",
+        "journal": "Arthritis research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40980649",
+        "title": "Efficacy of Acthar gel and Tacrolimus in DNA-JB9 Positive Fibrillary Glomerulopathy.",
+        "year": "2025",
+        "journal": "Kidney international reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32938265",
+        "title": "Distinct binding and signaling activity of Acthar Gel compared to other melanocortin receptor agonists.",
+        "year": "2021",
+        "journal": "Journal of receptor and signal transduction research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37728695",
+        "title": "Corticosteroid Use and Adherence in Patients Treated with Acthar Gel for Advanced Sarcoidosis.",
+        "year": "2023",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39450663",
+        "title": "Clinical assessment of the potential use of a novel single-dose prefilled injection device for the administration of Acthar Gel in children: a narrative review.",
+        "year": "2024",
+        "journal": "Journal of comparative effectiveness research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35528002",
+        "title": "Neuroendocrine Regulation of Plasma Cortisol Levels During Smoltification and Seawater Acclimation of Atlantic Salmon.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38341198",
+        "title": "Immunoassay interferences: laboratory pitfall in the diagnosis of adrenocortical carcinoma.",
+        "year": "2024",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35204017",
+        "title": "Effectiveness of ACTH in Patients with Infantile Spasms.",
+        "year": "2022",
+        "journal": "Brain sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40784353",
+        "title": "Melanocortin Receptor-Mediated Anti-Inflammatory Effect of Acthar® Gel in Human Myeloid Cells.",
+        "year": "2025",
+        "journal": "Neuroimmunomodulation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42550679",
+        "title": "Crinecerfont: emerging role in the management of congenital adrenal hyperplasia.",
+        "year": "2026",
+        "journal": "Expert review of endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25219545",
+        "title": "Detection of tetracosactide in plasma by enzyme-linked immunosorbent assay (ELISA).",
+        "year": "2015",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37435647",
+        "title": "Electroacupuncture in the treatment of IBS in rats: investigation of the mechanisms of CRH(+) neurons in the paraventricular nucleus.",
+        "year": "2023",
+        "journal": "Journal of neurophysiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20960775",
+        "title": "[Adrenocorticotropic hormone (ACTH)].",
+        "year": "2010",
+        "journal": "Nihon rinsho. Japanese journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39862361",
+        "title": "Subcutaneous route is a reliable alternative for ACTH-stimulated steroid profiling.",
+        "year": "2025",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27418857",
+        "title": "Adrenocorticotropic hormone analog use for podocytopathies.",
+        "year": "2016",
+        "journal": "International medical case reports journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29941562",
+        "title": "Autoantibodies reactive to adrenocorticotropic hormone can alter cortisol secretion in both aggressive and nonaggressive humans.",
+        "year": "2018",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25880719",
+        "title": "Spontaneous and tetracosactide-induced anti-ACTH antibodies in man.",
+        "year": "2016",
+        "journal": "Clinical endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40952620",
+        "title": "A Narrative Review of the Immunomodulatory Effects of Acthar(®) Gel Beyond Its Steroidogenic Properties.",
+        "year": "2025",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34737084",
+        "title": "Effects of crowding stress on the hypothalamo-pituitary-interrenal axis of the self-fertilizing fish, Kryptolebias marmoratus.",
+        "year": "2022",
+        "journal": "Comparative biochemistry and physiology. Part A, Molecular & integrative physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30084678",
+        "title": "Latent Adrenal Insufficiency: Concept, Clues to Detection, and Diagnosis.",
+        "year": "2018",
+        "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8753236",
+        "title": "[Adrenocorticotropic hormone (ACTH)].",
+        "year": "1995",
+        "journal": "Nihon rinsho. Japanese journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39005054",
+        "title": "Diagnostic work-up of ACTH-dependent Cushing's syndrome in the context of CRH shortage: recommendation of a task force from the European Society of Endocrinology.",
+        "year": "2024",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32497440",
+        "title": "Safety of repository corticotropin injection as an adjunctive therapy for the treatment of rheumatoid arthritis.",
+        "year": "2020",
+        "journal": "Expert opinion on drug safety",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34350170",
+        "title": "Leukemia Inhibitory Factor Induces Proopiomelanocortin via CRH/CRHR Pathway in Mouse Trophoblast.",
+        "year": "2021",
+        "journal": "Frontiers in cell and developmental biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43129352",
+        "title": "Euglycemic diabetic ketoacidosis with immune checkpoint inhibitor-induced adrenocorticotropic hormone deficiency.",
+        "year": "2027",
+        "journal": "JCEM case reports",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

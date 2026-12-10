@@ -1,0 +1,652 @@
+{
+  "slug": "igf-1",
+  "name": "IGF-1 (Mecasermin)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C331H512N94O101S7",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 7649,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C331H512N94O101S7 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "value": "68562-41-4",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P05019",
+    "source": "uniprot:P05019"
+  },
+  "sequence": {
+    "value": "GPETLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
+    "source": "uniprot:P05019",
+    "note": "Residues 49–118 of the UniProt sequence; terminal state not verified."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA021839",
+      "BLA021884"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MECASERMIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=IGF-1+OR+Mecasermin+OR+%22Insulin-like+growth+factor+1%22+OR+Increlex+OR+%22Somatomedin+C%22+OR+rhIGF-1&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 45,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT00151437",
+        "title": "Canadian Pegvisomant Compassionate Study In Acromegalic Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01301183",
+        "title": "Effects of Anorexia Nervosa on Peak Bone Mass",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Anorexia Nervosa"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01020955",
+        "title": "Metabolic Effects of GH and IGF-I in Growth Hormone Deficient(GHD) and Diabetes and Impaired Glucose Tolerance(IGT)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00764699",
+        "title": "Effect of Increlex® on Children With Crohn Disease",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Crohn Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00673309",
+        "title": "Assessment of Mechanisms of Improved Wound Healing",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Burns"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00571727",
+        "title": "Long-Term Treatment With rhIGF-1 in GHIS",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Growth Hormone Insensitivity Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00330668",
+        "title": "Treatment of Children and Adolescents With Growth Failure Associated With Primary IGF-1 Deficiency",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Growth Disorders"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00125190",
+        "title": "Recombinant Human Insulin-Like Growth Factor (rhIGF-1) Treatment of Short Stature Associated With IGF-1 Deficiency",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Insulin-Like Growth Factor-1 Deficiency",
+          "Growth Disorders"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00125164",
+        "title": "Prepubertal Children With Growth Failure Associated With Primary Insulin-Like Growth Factor-1 (IGF-1) Deficiency",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Growth Disorders",
+          "Insulin-Like Growth Factor-1 Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02636270",
+        "title": "IGF-1 Treatment for Individuals With Short Stature Due to PAPP-A2 Deficiency",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Short Stature"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02386839",
+        "title": "Long-term Safety and Efficacy Outcome Study Comparing Children Previously Enrolled in Study ROPP-2008-01 for the Prevention of Retinopathy of Prematurity (ROP)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Retinopathy of Prematurity (ROP)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01970345",
+        "title": "A Pilot Treatment Study of Insulin-Like Growth Factor-1 (IGF-1) in Autism Spectrum Disorder",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Autism Spectrum Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01777542",
+        "title": "Treatment of Rett Syndrome With Recombinant Human IGF-1",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Rett Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01525901",
+        "title": "Clinical Trial in 22q13 Deletion Syndrome(Phelan-McDermid Syndrome)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "22q13 Deletion Syndrome",
+          "Phelan-McDermid Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01438086",
+        "title": "Evaluation of the Safety and Efficacy of Using Insulin-like Growth Factor-1 in Patients With a Heart Attack",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Heart Failure",
+          "Myocardial Infarction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01207908",
+        "title": "Safety and Efficacy Study of IGF-1 in Duchenne Muscular Dystrophy",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Duchenne Muscular Dystrophy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00720122",
+        "title": "Effects of rhIGF-1 on Bone Metabolism in Adolescent Girls With Anorexia Nervosa",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Disorder of Bone Density and Structure, Unspecified"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00684957",
+        "title": "Differential Effects of rhGH vs. rhIGF-1 on Cardiovascular Risk Factors",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00572156",
+        "title": "rhGH and rhIGF-1 Combination Therapy in Children With Short Stature Associated With IGF-1 Deficiency",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Insulin-like Growth Factor-1 Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00516386",
+        "title": "Safety Profile of Insulin Like Growth Factor-1 (IGF-I) Administration in Adolescents",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Anorexia Nervosa"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00490100",
+        "title": "Treatment for Growth Failure in Patients With X-Linked Severe Combined Immunodeficiency: Phase 2 Study of Insulin-Like Growth Factor-1",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Growth Failure",
+          "X-linked Severe Combined Immunodeficiency (XSCID)",
+          "Growth Hormone Resistence"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00351221",
+        "title": "Research Study Using Recombinant Human Insulin-Like Growth Factor-1/Recombinant Human Insulin-Like Growth Factor Binding Protein-3 for Children With Noonan Syndrome",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Noonan Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00001669",
+        "title": "A 48-Week (24-Week Baseline Followed by a 24-Week Treatment) Phase II Pilot Study of the Tolerability and Effect/Efficacy of Subcutaneously Administered Insulin-Like Growth Factor-1 (rhIGF) (CEP-151) in Multiple Sclerosis (MS) Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Multiple Sclerosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01329744",
+        "title": "Effects of IGF-I in HIV Metabolic Disease",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "HIV Lipodystrophy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01253317",
+        "title": "Treatment of Rett Syndrome With rhIGF-1 (Mecasermin [rDNA]Injection)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Rett Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22IGF-1%22%5Btiab%5D+OR+%22Mecasermin%22%5Btiab%5D+OR+%22Insulin-like+growth+factor+1%22%5Btiab%5D+OR+%22Increlex%22%5Btiab%5D+OR+%22Somatomedin+C%22%5Btiab%5D+OR+%22rhIGF-1%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 32850,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "39288034",
+        "title": "Precision Medicine in Acromegaly: The Potential of Multimodal Therapy.",
+        "year": "2025",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36447835",
+        "title": "Blurry Vision and Bitemporal Hemianopia in a 24-Year-Old Man.",
+        "year": "2022",
+        "journal": "AACE clinical case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34363749",
+        "title": "Selective loss of resident macrophage-derived insulin-like growth factor-1 abolishes adaptive cardiac growth to stress.",
+        "year": "2021",
+        "journal": "Immunity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32739295",
+        "title": "Disorders caused by genetic defects associated with GH-dependent genes: PAPPA2 defects.",
+        "year": "2020",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17380212",
+        "title": "Mecasermin rinfabate.",
+        "year": "2007",
+        "journal": "Drugs of today (Barcelona, Spain : 1998)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32109132",
+        "title": "rhIGF-1 Therapy: A Silver Bullet for Bronchopulmonary Dysplasia Prevention?",
+        "year": "2020",
+        "journal": "American journal of respiratory and critical care medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33727117",
+        "title": "Acromegaly in dogs and cats.",
+        "year": "2021",
+        "journal": "Annales d'endocrinologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36479333",
+        "title": "Mecasermin for primary insulin-like growth factor-1 deficiency.",
+        "year": "2022",
+        "journal": "Australian prescriber",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37246759",
+        "title": "Dysregulation of insulin-like growth factor-1 signaling in postnatal bone elongation.",
+        "year": "2023",
+        "journal": "Biochemistry and cell biology = Biochimie et biologie cellulaire",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42989517",
+        "title": "Serum Insulin-Like Growth Factor-1 (IGF-1) in Parkinson's Disease: A Systematic Review and Meta-Analysis.",
+        "year": "2026",
+        "journal": "Brain and behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29233786",
+        "title": "Insulin-like Growth Factor 1 (IGF-1) as a marker of cognitive decline in normal ageing: A review.",
+        "year": "2018",
+        "journal": "Ageing research reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29560377",
+        "title": "Placebo-controlled crossover assessment of mecasermin for the treatment of Rett syndrome.",
+        "year": "2018",
+        "journal": "Annals of clinical and translational neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33674953",
+        "title": "IGF1R signaling regulates astrocyte-mediated neurovascular coupling in mice: implications for brain aging.",
+        "year": "2021",
+        "journal": "GeroScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34717735",
+        "title": "Insulin-like growth factor-1 in articular cartilage repair for osteoarthritis treatment.",
+        "year": "2021",
+        "journal": "Arthritis research & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10379908",
+        "title": "Insulin-like growth factor-1 (IGF-1) and growth hormone (GH) in immunity and inflammation.",
+        "year": "1999",
+        "journal": "Cytokine & growth factor reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31195912",
+        "title": "Insulin-like growth factor-1 (IGF-1) poly (lactic-co-glycolic acid) (PLGA) microparticles - development, characterisation, and in vitro assessment of bioactivity for cardiac applications.",
+        "year": "2019",
+        "journal": "Journal of microencapsulation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26615583",
+        "title": "[Insulin-like growth factor-1 (IGF-1) - structure and the role in the human body].",
+        "year": "2015",
+        "journal": "Pediatric endocrinology, diabetes, and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16625824",
+        "title": "Mecasermin Tercica.",
+        "year": "2006",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15777106",
+        "title": "Mecasermin rinfabate: insulin-like growth factor-I/insulin-like growth factor binding protein-3, mecaserimin rinfibate, rhIGF-I/rhIGFBP-3.",
+        "year": "2005",
+        "journal": "Drugs in R&D",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1833551",
+        "title": "Somatomedin C (insulin-like growth factor 1) in adults with Down's syndrome.",
+        "year": "1991",
+        "journal": "Journal of mental deficiency research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34249891",
+        "title": "Insulin-Like Growth Factor-1: A Promising Therapeutic Target for Peripheral Nerve Injury.",
+        "year": "2021",
+        "journal": "Frontiers in bioengineering and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22090255",
+        "title": "Recombinant human IGF-1 (insulin-like growth factor) therapy: where do we stand today?",
+        "year": "2012",
+        "journal": "Indian journal of pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37690840",
+        "title": "Proposed reference intervals of serum insulin-like growth factor-1 (IGF-1) levels in older Japanese populations.",
+        "year": "2023",
+        "journal": "Endocrine journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26634242",
+        "title": "Intrauterine Growth Retardation (IUGR) as a Novel Condition of Insulin-Like Growth Factor-1 (IGF-1) Deficiency.",
+        "year": "2016",
+        "journal": "Reviews of physiology, biochemistry and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37423521",
+        "title": "Insulin-like growth factor-1 and retinopathy of prematurity: A systemic review and meta-analysis.",
+        "year": "2023",
+        "journal": "Survey of ophthalmology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17354613",
+        "title": "The role of the insulin-like growth factor 1 (IGF-1) in skeletal muscle physiology.",
+        "year": "2007",
+        "journal": "In vivo (Athens, Greece)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38941670",
+        "title": "When IGF-1 Meets Metabolic Inflammation and Polycystic Ovary Syndrome.",
+        "year": "2024",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29695048",
+        "title": "Mecasermin in Insulin Receptor-Related Severe Insulin Resistance Syndromes: Case Report and Review of the Literature.",
+        "year": "2018",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34791112",
+        "title": "Region-Specific KCC2 Rescue by rhIGF-1 and Oxytocin in a Mouse Model of Rett Syndrome.",
+        "year": "2022",
+        "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27038749",
+        "title": "The role of Insulin-Like Growth Factor 1 (IGF-1) in brain development, maturation and neuroplasticity.",
+        "year": "2016",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26712712",
+        "title": "Endothelial IGF-1 Receptor Signalling in Diabetes and Insulin Resistance.",
+        "year": "2016",
+        "journal": "Trends in endocrinology and metabolism: TEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39781288",
+        "title": "Insulin-Like Growth Factor-1 (IGF-1) Deficiency and Metabolic-Dysfunction-Associated Steatotic Liver Disease in a Young Patient.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32871240",
+        "title": "IGF-1R stimulation alters microglial polarization via TLR4/NF-κB pathway after cerebral hemorrhage in mice.",
+        "year": "2020",
+        "journal": "Brain research bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41020895",
+        "title": "Insulin-like Growth Factor 1 (IGF-1) in Hair Regeneration: Mechanistic Pathways and Therapeutic Potential.",
+        "year": "2025",
+        "journal": "Current issues in molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39536910",
+        "title": "Insulin-like growth factor-1 and cognitive health: Exploring cellular, preclinical, and clinical dimensions.",
+        "year": "2025",
+        "journal": "Frontiers in neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3447942",
+        "title": "Somatomedin C/insulin-like growth factor 1: an intratesticular differentiative factor of Leydig cells?",
+        "year": "1987",
+        "journal": "Hormone research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32498386",
+        "title": "Effects of GH/IGF on the Aging Mitochondria.",
+        "year": "2020",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25792745",
+        "title": "Insulin and Insulin-like Growth Factor 1 (IGF-1) Modulate Cytoplasmic Glucose and Glycogen Levels but Not Glucose Transport across the Membrane in Astrocytes.",
+        "year": "2015",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9076340",
+        "title": "Signal transduction mechanism of insulin and insulin-like growth factor-1.",
+        "year": "1996",
+        "journal": "Endocrine journal",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

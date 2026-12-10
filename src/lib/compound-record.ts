@@ -17,10 +17,8 @@
 // against its source) and `reviewBy` (when it must be checked again). The
 // window depends on how fast the field moves: see FRESHNESS_WINDOW_DAYS.
 //
-// The schema is shared with the legacy adapter (compound-adapter.ts), which
-// cannot supply dates, trial snapshots or sequence modifications, so those are
-// optional here. assertCanonical() holds data/compounds/*.json to the full
-// standard: a canonical record must carry all of them.
+// Every catalog slug has a record (seeded by scripts/seed-compounds.ts).
+// assertCanonical() adds the cross-field rules the schema can't express.
 
 import { z } from 'zod'
 
@@ -114,8 +112,7 @@ export const PMID_CAP = 40
 export const CompoundRecord = z.strictObject({
   slug: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   name: z.string().min(1),
-  /** Absent on legacy (adapter) records, which no one has verified field by field. */
-  lastVerified: isoDate.optional(),
+  lastVerified: isoDate,
   molecularFormula: z.union([Formula, Unavailable]),
   molecularWeight: z.union([Weight, Unavailable]),
   cas: z.union([Cas, Unavailable]),
@@ -127,20 +124,20 @@ export const CompoundRecord = z.strictObject({
   compoundingStatus: z.union([Compounding, Unavailable]),
   // A snapshot of a live registry: the registry entry stays the authority.
   // An empty `items` is a recorded fact ("no registered trials found").
-  trials: z.optional(z.strictObject({
+  trials: z.strictObject({
     query: z.url(),
     retrieved: isoDate,
     matched: z.number().int().nonnegative(),
     selection: z.string().min(1),
     items: z.array(Trial).max(TRIAL_CAP),
-  })),
-  pmids: z.optional(z.strictObject({
+  }),
+  pmids: z.strictObject({
     query: z.url(),
     retrieved: isoDate,
     total: z.number().int().nonnegative(),
     selection: z.string().min(1),
     items: z.array(Article).max(PMID_CAP),
-  })),
+  }),
 })
 export type CompoundRecord = z.infer<typeof CompoundRecord>
 
@@ -208,16 +205,20 @@ export function staleFields(record: CompoundRecord, today: string): DatedField[]
   return datedFields(record).filter((f) => f.reviewBy < today)
 }
 
+/** True when a field's value is still only the legacy catalog's, unconfirmed by a primary source. */
+export const isCatalogOnly = (source: string) => source.startsWith('repo:')
+
 /**
- * The stricter contract for data/compounds/*.json: every dated field is dated
- * with a reviewBy inside its window, every sequence states its termini, and the
- * trial and literature snapshots are present (possibly empty, never missing).
+ * The cross-field contract for data/compounds/*.json: every dated field is
+ * dated with a reviewBy inside its window. Sequence termini are recorded only
+ * where a source states them (e.g. a formula match on PubChem); a sequence
+ * still sourced only to the legacy catalog (repo:) never carries them, and the
+ * presenter shows its termini as not disclosed rather than guessing.
  */
 export function assertCanonical(record: CompoundRecord): void {
   const fail = (msg: string) => {
     throw new Error(`data/compounds/${record.slug}.json: ${msg}`)
   }
-  if (!record.lastVerified) fail('lastVerified is required')
   for (const field of ['approvalStatus', 'compoundingStatus'] as const) {
     const f = record[field]
     if (isUnavailable(f)) continue
@@ -225,7 +226,7 @@ export function assertCanonical(record: CompoundRecord): void {
     else if (f.reviewBy > addDays(f.asOf, windowFor(field)))
       fail(`${field}.reviewBy ${f.reviewBy} is past asOf + ${windowFor(field)} days`)
   }
-  if (!isUnavailable(record.sequence) && !record.sequence.modifications) fail('sequence needs modifications (nTerm, cTerm)')
-  if (!record.trials) fail('trials snapshot is required (items may be empty)')
-  if (!record.pmids) fail('pmids snapshot is required (items may be empty)')
+  const seq = record.sequence
+  if (!isUnavailable(seq) && seq.modifications && isCatalogOnly(seq.source))
+    fail('termini on a catalog-only sequence were not verified; cite the source that states them')
 }

@@ -1,0 +1,682 @@
+{
+  "slug": "oxytocin",
+  "name": "Oxytocin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C43H66N12O12S2",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 1007.19,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C43H66N12O12S2 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "value": "50-56-6",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA077453",
+      "ANDA091676",
+      "ANDA200219",
+      "NDA012285",
+      "NDA018243",
+      "NDA018245",
+      "NDA018248",
+      "NDA018261",
+      "NDA019185"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22OXYTOCIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Oxytocin+OR+Pitocin+OR+Syntocinon+OR+%22the+love+hormone%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 664,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07943052",
+        "title": "Intrauterine Misoprostol in Cesarean Delivery: Effect on Postpartum Hemorrhage",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Cesarean Section"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07853924",
+        "title": "Effect of Intravenous Oxytocin on Post Dural Puncture Headache After Caesarean Sections",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Post Dural Puncture Headache"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07688512",
+        "title": "Oxytocin Bolus Versus Infusion in High-Risk Patients Undergoing Elective Cesarean Section (INBOX-HR)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Uterine Atony",
+          "Uterine Atony With Hemorrhage",
+          "Elective Cesarean Section"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07636421",
+        "title": "Carbetocin Monotherapy Versus Carbetocin Plus Oxytocin Infusion in Elective Cesarean Delivery: A Non-Inferiority Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Uterine Atony",
+          "Cesarean Section",
+          "Blood Loss, Surgical"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07566455",
+        "title": "Comparing Intra-Umbilical Versus Intravenous Oxytocin in Women During the Third Stage of Labor for Reducing Blood Loss",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Bleeding",
+          "Oxytocin",
+          "Third Stage of Labour"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07401524",
+        "title": "Carbetocin Uterotonic Treatment in Twin Pregnancies for Prevention of Postpartum Hemorrhage",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Twin Pregnancy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07119398",
+        "title": "Oxytocin/Foley vs. Oxytocin for Induction in Patients With PPROM",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Preterm PROM (Pregnancy)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06990217",
+        "title": "Comparing High Versus Low Dose of Oxytocin, in Gravida Women With BMI 30 and Above Which Are Undergoing Induction of Labor",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Induction of Labor",
+          "Augmentation of Labor"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06580782",
+        "title": "Calcium Carbonate to Augment Labor Contractions",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Labor Dystocia",
+          "Labor Induction",
+          "Labor Augmentation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05823441",
+        "title": "Effect of Oxytocin Nasal Inhalation on Empathy Analgesia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Oxytocin",
+          "Pain",
+          "Empathy",
+          "Social Familiarity",
+          "Analgesia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05806307",
+        "title": "Methods Decreasing Bleeding in Open Myomectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Misoprostol Allergy",
+          "Oxytocin Allergy",
+          "Tranexamic Acid Allergy",
+          "Ethamsylate Allergy",
+          "Myoma",
+          "Blood Loss, Surgical"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05782816",
+        "title": "Low-Dose Versus High-Dose Oxytocin Dosing for Induction and Augmentation of Labor",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Labor Long"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05742854",
+        "title": "Comparison Of The Effects Of Carbetocin And Oxytocin In C-Sectıon",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Carbetocin",
+          "Oxytocic Drugs Causing Adverse Effects in Therapeutic Use"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05664659",
+        "title": "Efficacy of Carbetocin Versus Oxytocin Plus Misoprostol in Decreasing Blood Loss During Cesarean Section",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Blood Loss, Surgical",
+          "Intrapartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05608070",
+        "title": "IV Oxytocin for Post Operative Pain After Minimally Invasive Hysterectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Pain, Postoperative",
+          "Analgesia",
+          "Postoperative Pain",
+          "Pain, Post Operative",
+          "Oxytocin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05568745",
+        "title": "Balloon + Oxytocin Versus Oral Misoprostol to Induce Labor in Case of PROM (RUBAPRO2)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Induction of Labor",
+          "Cervical Ripening",
+          "Premature Rupture of Fetal Membranes",
+          "Nulliparous"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05340205",
+        "title": "Blood Loss During Cesarean Delivery in Placenta Previa Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Placenta Previa"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05289869",
+        "title": "A Pilot Study: High Versus Low Oxytocin Dosing for Induction of Labor in Pregnant Patients With Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pregnant Patients With Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05236985",
+        "title": "Oxytocin Bolus Versus Infusion in Elective Cesarean Section\"",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Elective Cesarean Section"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05215873",
+        "title": "Induction of Labor in Pregnant Women With Prelabor Rupture of Membranes - Oxytocin or Misoprostol",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prelabor Rupture of Membranes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05110482",
+        "title": "Carbetocin Versus Syntocinon for Prevention of Postpartum Hemorrhage in Cardiac Patients Undergoing Caesarean Section",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Adverse Effect of Oxytocic Drugs"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05079841",
+        "title": "The Stimulation To Induce Mothers Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Oxytocin",
+          "Labor Pain",
+          "Induction of Labor Affected Fetus / Newborn",
+          "Physiologic Effects of Drugs"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04760496",
+        "title": "Effect of Increased Oxytocin Doses on the Mode of Delivery in Obese Primiparous Women With Spontaneous or Induced Labour",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obese",
+          "Primiparous Women",
+          "Oxytocin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04595812",
+        "title": "Methods to Reduce Blood Loss in Abdominal Myomectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Abdominal Myomectomy",
+          "Blood Loss"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04105998",
+        "title": "Effects of Intramuscular (IM) Oxytocin on Pupil Diameter and Heart Rate Variability (HRV)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chronic Pain Due to Injury"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Oxytocin%22%5Btiab%5D+OR+%22Pitocin%22%5Btiab%5D+OR+%22Syntocinon%22%5Btiab%5D+OR+%22the+love+hormone%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 29838,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "37460365",
+        "title": "Oxytocin: physiology, pharmacology, and clinical application for labor management.",
+        "year": "2024",
+        "journal": "American journal of obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30000550",
+        "title": "Oxytocin.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18655879",
+        "title": "Oxytocin and appetite.",
+        "year": "2008",
+        "journal": "Progress in brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14886755",
+        "title": "Prolonged labor.",
+        "year": "1952",
+        "journal": "California medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13484179",
+        "title": "Intravenous pitocin infusion.",
+        "year": "1957",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25503617",
+        "title": "Oxytocin for frontotemporal dementia: a randomized dose-finding study of safety and tolerability.",
+        "year": "2015",
+        "journal": "Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9054804",
+        "title": "Pitocin induction and autism.",
+        "year": "1997",
+        "journal": "The American journal of psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13402822",
+        "title": "Pitocin; 1955.",
+        "year": "1957",
+        "journal": "American journal of obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10338597",
+        "title": "Pitocin caution.",
+        "year": "1998",
+        "journal": "Midwifery today with international midwife",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13436807",
+        "title": "PITOCIN drip.",
+        "year": "1957",
+        "journal": "British medical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1494489",
+        "title": "Oxytocin in obsessive compulsive disorder.",
+        "year": "1992",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30765440",
+        "title": "Ergometrine-induced atrial fibrillation at caesarean section.",
+        "year": "2019",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35008574",
+        "title": "Roles of Oxytocin in Stress Responses, Allostasis and Resilience.",
+        "year": "2021",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38784104",
+        "title": "The intertwining of oxytocin's effects on social affiliation and inflammation.",
+        "year": "2024",
+        "journal": "Comprehensive psychoneuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12757361",
+        "title": "Brief report: pitocin induction in autistic and nonautistic individuals.",
+        "year": "2003",
+        "journal": "Journal of autism and developmental disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35842075",
+        "title": "Identification of oxytocin expression in human and murine microglia.",
+        "year": "2022",
+        "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40881343",
+        "title": "Predicting oxytocin binding dynamics in receptor genetic variants through computational modeling.",
+        "year": "2025",
+        "journal": "npj women's health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25123119",
+        "title": "Treatment of insufficient lactation is often not evidence-based.",
+        "year": "2014",
+        "journal": "Danish medical journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "4025768",
+        "title": "Anaphylactoid reaction to oxytocin in pregnancy.",
+        "year": "1985",
+        "journal": "Anaesthesia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16310312",
+        "title": "Neuroactive steroids attenuate oxytocin stress responses in late pregnancy.",
+        "year": "2006",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14372493",
+        "title": "[Intravenous diluted pitocin].",
+        "year": "1954",
+        "journal": "Revista de obstetricia y ginecologia de Venezuela",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13964528",
+        "title": "[Intravenous syntocinon test].",
+        "year": "1962",
+        "journal": "Nordisk medicin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12475730",
+        "title": "Oxytocin links mothering received, mothering bestowed and adult stress responses.",
+        "year": "2002",
+        "journal": "Stress (Amsterdam, Netherlands)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13163634",
+        "title": "Pitocin in labor.",
+        "year": "1954",
+        "journal": "Journal of the Medical Association of the State of Alabama",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39892837",
+        "title": "Association of postpartum oxytocin dose and postpartum bleeding outcomes in nulliparous patients at term.",
+        "year": "2025",
+        "journal": "American journal of obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13739184",
+        "title": "[Syntocinon in galactostasis].",
+        "year": "1960",
+        "journal": "Medizinische Klinik",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13648366",
+        "title": "[Experiences with syntocinon].",
+        "year": "1959",
+        "journal": "Wiener medizinische Wochenschrift (1946)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33473069",
+        "title": "Validation of a newly generated oxytocin antibody for enzyme-linked immunosorbent assays.",
+        "year": "2021",
+        "journal": "The Journal of veterinary medical science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40445489",
+        "title": "Complexity of the Hypothalamic Oxytocin System and its Involvement in Brain Functions and Diseases.",
+        "year": "2025",
+        "journal": "Neuroscience bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25350407",
+        "title": "[Pharmaceutical treatment of lactation deficiency lacks evidence].",
+        "year": "2014",
+        "journal": "Ugeskrift for laeger",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "13367914",
+        "title": "The pitocin drip.",
+        "year": "1956",
+        "journal": "The Journal of obstetrics and gynaecology of the British Empire",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12763111",
+        "title": "The role of oxytocin in parturition.",
+        "year": "2003",
+        "journal": "BJOG : an international journal of obstetrics and gynaecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25707712",
+        "title": "Oxytocin-augmented labor and risk for autism in males.",
+        "year": "2015",
+        "journal": "Behavioural brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33193084",
+        "title": "Oxytocin in the Male Reproductive Tract; The Therapeutic Potential of Oxytocin-Agonists and-Antagonists.",
+        "year": "2020",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32592695",
+        "title": "Pharmacologic intervention for the management of retained placenta: a systematic review and meta-analysis of randomized trials.",
+        "year": "2020",
+        "journal": "American journal of obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24472136",
+        "title": "Beyond labor: the role of natural and synthetic oxytocin in the transition to motherhood.",
+        "year": "2014",
+        "journal": "Journal of midwifery & women's health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9166360",
+        "title": "Oxytocin and its receptor in pregnancy and parturition: current concepts and clinical implications.",
+        "year": "1997",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32442673",
+        "title": "Salivary oxytocin after oxytocin administration: Examining the moderating role of childhood trauma.",
+        "year": "2020",
+        "journal": "Biological psychology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32509991",
+        "title": "Perspectives of Pitocin administration on behavioral outcomes in the pediatric population: recent insights and future implications.",
+        "year": "2020",
+        "journal": "Heliyon",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25252517",
+        "title": "Where does ergometrine stand in prevention of postpartum haemorrhage in caesarean section?",
+        "year": "2014",
+        "journal": "JPMA. The Journal of the Pakistan Medical Association",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

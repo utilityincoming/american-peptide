@@ -1,0 +1,558 @@
+{
+  "slug": "bimagrumab",
+  "name": "Bimagrumab",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 150000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22BYM338%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Bimagrumab+OR+BYM338&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 18,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT02573467",
+        "title": "An Extension Study of the Efficacy, Safety and Tolerability of BYM338 (Bimagrumab) in Patients With Sporadic Inclusion Body Myositis Who Previously Participated in the Core Study CBYM338B2203",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sporadic Inclusion Body Myositis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02250443",
+        "title": "Study of Long-term Safety, Efficacy Tolerability of BYM338 in Patients With Sporadic Inclusion Body Myositis",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sporadic Inclusion Body Myositis (sIBM)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01925209",
+        "title": "Efficacy and Safety of Bimagrumab/BYM338 at 52 Weeks on Physical Function, Muscle Strength, Mobility in sIBM Patients",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sporadic Inclusion Body Myositis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07920887",
+        "title": "A Study of Bimagrumab in Participants With HFpEF",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Heart Failure, Diastolic",
+          "Diastolic Heart Failure",
+          "Heart Failure, Normal Ejection Fraction",
+          "Heart Failure, Preserved Ejection Fraction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06901349",
+        "title": "A Study of Bimagrumab (LY3985863) and Tirzepatide (LY3298176), Alone or in Combination, in Participants With Obesity or Overweight With Type 2 Diabetes",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06643728",
+        "title": "A Study to Investigate Weight Management With Bimagrumab (LY3985863) and Tirzepatide (LY3298176), Alone or in Combination, in Adults With Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05933499",
+        "title": "Effect of Tirzepatide and Bimagrumab on Body Composition, Insulin Sensitivity, and Bone in Adults With Obesity",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05616013",
+        "title": "Safety and Efficacy of Bimagrumab and Semaglutide in Adults Who Are Overweight or Obese",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Obese",
+          "Overweight or Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03005288",
+        "title": "Safety, Pharmacokinetics and Efficacy of Bimagrumab in Overweight and Obese Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02468674",
+        "title": "A 24-week Off-drug Extension Study in Sarcopenic Elderly Who Completed Treatment in the 6-month Core Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sarcopenia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02333331",
+        "title": "Dose Range Finding Study of Bimagrumab in Sarcopenia",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sarcopenia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02152761",
+        "title": "Study of Efficacy and Safety of Bimagrumab in Patients After Hip Fracture Surgery",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Muscle Wasting (Atrophy) After Hip Fracture Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01868685",
+        "title": "Study of Muscle Effects of BYM338 in Mechanically Ventilated Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Mechanical Ventilation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01669174",
+        "title": "BYM338 in Chronic Obstructive Pulmonary Disease (COPD) Patients With Cachexia",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease (COPD) With Cachexia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01601600",
+        "title": "A Multi-center Study to Assess the Effects of BYM338 on Skeletal Muscle in Sarcopenic Adults",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Skeletal Muscle"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01433263",
+        "title": "Clinical Study of BYM338 for the Treatment of Unintentional Weight Loss in Patients With Cancer of the Lung or the Pancreas",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cachexia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01423110",
+        "title": "Efficacy, Safety and Tolerability of BYM338 in Patients With Sporadic Inclusion Body Myositis",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sporadic Inclusion Body Myositis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06890611",
+        "title": "A Study of Bimagrumab Alone (LY3985863) and Bimagrumab With Tirzepatide (LY900042) in Healthy Participants",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Bimagrumab%22%5Btiab%5D+OR+%22BYM338%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 84,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36527600",
+        "title": "Pharmacokinetics and Pharmacodynamics of Bimagrumab (BYM338).",
+        "year": "2023",
+        "journal": "Clinical pharmacokinetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26946707",
+        "title": "[Neurology].",
+        "year": "2016",
+        "journal": "Revue medicale suisse",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24298022",
+        "title": "An antibody blocking activin type II receptors induces strong skeletal muscle hypertrophy and protects from atrophy.",
+        "year": "2014",
+        "journal": "Molecular and cellular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33439265",
+        "title": "Effect of Bimagrumab vs Placebo on Body Fat Mass Among Adults With Type 2 Diabetes and Obesity: A Phase 2 Randomized Clinical Trial.",
+        "year": "2021",
+        "journal": "JAMA network open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39251484",
+        "title": "Effect of Bimagrumab on body composition: a systematic review and meta-analysis.",
+        "year": "2024",
+        "journal": "Aging clinical and experimental research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38218536",
+        "title": "Antibody blockade of activin type II receptors preserves skeletal muscle mass and enhances fat loss during GLP-1 receptor agonism.",
+        "year": "2024",
+        "journal": "Molecular metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41772149",
+        "title": "Bimagrumab plus semaglutide alone or in combination for the treatment of obesity: a randomized phase 2 trial.",
+        "year": "2026",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29109273",
+        "title": "Blockade of activin type II receptors with a dual anti-ActRIIA/IIB antibody is critical to promote maximal skeletal muscle hypertrophy.",
+        "year": "2017",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40401903",
+        "title": "Nutrition support whilst on glucagon-like peptide-1 based therapy. Is it necessary?",
+        "year": "2025",
+        "journal": "Current opinion in clinical nutrition and metabolic care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33074327",
+        "title": "Bimagrumab vs Optimized Standard of Care for Treatment of Sarcopenia in Community-Dwelling Older Adults: A Randomized Clinical Trial.",
+        "year": "2020",
+        "journal": "JAMA network open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39481534",
+        "title": "The impact of weight loss on fat-free mass, muscle, bone and hematopoiesis health: Implications for emerging pharmacotherapies aiming at fat reduction and lean mass preservation.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28653345",
+        "title": "Treatment of Sarcopenia with Bimagrumab: Results from a Phase II, Randomized, Controlled, Proof-of-Concept Study.",
+        "year": "2017",
+        "journal": "Journal of the American Geriatrics Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35658164",
+        "title": "Treatment for inclusion body myositis.",
+        "year": "2015",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24707881",
+        "title": "Novel investigational biologics for the treatment of cancer cachexia.",
+        "year": "2014",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41027967",
+        "title": "Diabetes reshapes pancreatic cancer-associated endothelial niche by accelerating senescence.",
+        "year": "2025",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25215417",
+        "title": "Inclusion body myositis: update.",
+        "year": "2014",
+        "journal": "Current opinion in rheumatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40580805",
+        "title": "Therapeutic advances in sarcopenia management: From traditional interventions to personalized medicine.",
+        "year": "2025",
+        "journal": "Clinical nutrition (Edinburgh, Scotland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41248895",
+        "title": "Bimagrumab: Novel Medical Therapy for Inclusion Body Myositis, Sarcopenia, and Medication-Induced Lean Body Mass Loss.",
+        "year": "2025",
+        "journal": "Cardiology in review",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31397289",
+        "title": "Safety and efficacy of intravenous bimagrumab in inclusion body myositis (RESILIENT): a randomised, double-blind, placebo-controlled phase 2b trial.",
+        "year": "2019",
+        "journal": "The Lancet. Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27167138",
+        "title": "Does Activin Receptor Blockade by Bimagrumab (BYM338) Pose Detrimental Effects on Bone Healing in a Rat Fibula Osteotomy Model?",
+        "year": "2016",
+        "journal": "Calcified tissue international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25484055",
+        "title": "Antibodies to watch in 2015.",
+        "year": "2015",
+        "journal": "mAbs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31761834",
+        "title": "[Late phase II/III study of BYM338 in patients with sporadic inclusion body myositis (RESILIENT): Japanese cohort data].",
+        "year": "2019",
+        "journal": "Rinsho shinkeigaku = Clinical neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34405505",
+        "title": "Blocking the activin IIB receptor with bimagrumab (BYM338) increases walking performance: A meta-analysis.",
+        "year": "2021",
+        "journal": "Geriatrics & gerontology international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25056249",
+        "title": "Phase II drugs that are currently in development for the treatment of cachexia.",
+        "year": "2014",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40320499",
+        "title": "New drugs for the treatment of obesity: do we need approaches to preserve muscle mass?",
+        "year": "2025",
+        "journal": "Reviews in endocrine & metabolic disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35394612",
+        "title": "Antibody Therapies in Autoimmune Inflammatory Myopathies: Promising Treatment Options.",
+        "year": "2022",
+        "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28643356",
+        "title": "Bimagrumab improves body composition and insulin sensitivity in insulin-resistant individuals.",
+        "year": "2018",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41178728",
+        "title": "Pharmacological intervention: Challenges and promising outcomes for fat loss and preservation of lean body mass in the treatment of overweight and type 2 diabetes.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30095981",
+        "title": "Activin Type II Receptor Blockade for Treatment of Muscle Depletion in Chronic Obstructive Pulmonary Disease. A Randomized Trial.",
+        "year": "2019",
+        "journal": "American journal of respiratory and critical care medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41948476",
+        "title": "Obesity pharmacotherapy reimagined: The era of multi-receptor agonists and next-generation metabolic modulators, perspectives and controversies.",
+        "year": "2026",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32686522",
+        "title": "Therapeutic potential of muscle growth promoters in a stress urinary incontinence model.",
+        "year": "2020",
+        "journal": "American journal of physiology. Renal physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32690797",
+        "title": "Long-term safety and tolerability of bimagrumab (BYM338) in sporadic inclusion body myositis.",
+        "year": "2020",
+        "journal": "Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42383941",
+        "title": "Imaging-Derived Sarcopenic Obesity and Cardiovascular Outcomes: Insights Into Heart Failure Risk and Muscle Biology.",
+        "year": "2026",
+        "journal": "Journal of the American College of Cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33264516",
+        "title": "Safety and pharmacokinetics of bimagrumab in healthy older and obese adults with body composition changes in the older cohort.",
+        "year": "2020",
+        "journal": "Journal of cachexia, sarcopenia and muscle",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42348067",
+        "title": "Advances in Clinical Management Strategies for Sarcopenia: From Exercise and Nutrition to Pharmacotherapy and Comprehensive Interventions.",
+        "year": "2026",
+        "journal": "Molecular neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24880707",
+        "title": "Mechanisms of skeletal muscle ageing; avenues for therapeutic intervention.",
+        "year": "2014",
+        "journal": "Current opinion in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41298802",
+        "title": "Identification of causal plasma proteins and targeted therapy for primary hepatic carcinoma via proteome-wide Mendelian randomization.",
+        "year": "2025",
+        "journal": "Communications biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41049763",
+        "title": "High-fat diet induced obesity and anti-activin receptor antibody: Effects on bone properties in mice.",
+        "year": "2025",
+        "journal": "Bone reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27382931",
+        "title": "Novel therapeutic options for cachexia and sarcopenia.",
+        "year": "2016",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39843353",
+        "title": "Efficacy and safety of pharmacological treatments in inclusion body myositis: a systematic review.",
+        "year": "2025",
+        "journal": "RMD open",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

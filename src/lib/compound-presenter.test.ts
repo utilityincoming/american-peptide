@@ -9,22 +9,18 @@ import {
 } from './compound-presenter'
 import { COMPOUND_RECORDS } from './compound-records'
 import type { CompoundRecord } from './compound-record'
-import { PRIORITY_SLUGS, SEEDED_SLUGS } from './compound-fixtures'
+import { GOLDEN_SLUGS } from './compound-fixtures'
 
 const rec = (slug: string): CompoundRecord => {
   const r = COMPOUND_RECORDS.get(slug)
   if (!r) throw new Error(`missing record ${slug}`)
   return r
 }
-const view = (slug: string) => presentCompound(rec(slug), 'canonical')
+const view = (slug: string) => presentCompound(rec(slug))
 
 describe('presentCompound', () => {
-  it('seeds exactly the seven priority slugs', () => {
-    expect([...SEEDED_SLUGS].sort()).toEqual([...PRIORITY_SLUGS].sort())
-  })
-
   it('is pure: the same record always yields the same view', () => {
-    expect(presentCompound(rec('semaglutide'), 'canonical')).toEqual(presentCompound(rec('semaglutide'), 'canonical'))
+    expect(presentCompound(rec('semaglutide'))).toEqual(presentCompound(rec('semaglutide')))
   })
 
   it('renders an unavailable field as "Not publicly disclosed" with a reason footnote, and leaves it out of JSON-LD', () => {
@@ -85,10 +81,10 @@ describe('compoundMarkdown table escaping', () => {
   it('escapes backslashes before pipes so data cannot break out of a cell', () => {
     const base = COMPOUND_RECORDS.get('bpc-157')!
     const md = compoundMarkdown(
-      presentCompound({ ...base, cas: { unavailable: true, reason: 'x', note: 'ends in \\| then a pipe' } }, 'canonical'),
+      presentCompound({ ...base, cas: { unavailable: true, reason: 'x', note: 'ends in \\| then a pipe' } }),
     )
     // Footnote text is outside the table; the reason text inside it is escaped.
-    const tricky = presentCompound({ ...base, molecularFormula: { value: 'C1\\', source: 'repo:x' } } as never, 'canonical')
+    const tricky = presentCompound({ ...base, molecularFormula: { value: 'C1\\', source: 'repo:x' } } as never)
     const row = compoundMarkdown(tricky).split('\n').find((l) => l.startsWith('| Molecular formula | '))!
     expect(row).toContain('C1\\\\ |')
     expect(row.split(/(?<!\\)\|/).length).toBe(5)
@@ -97,7 +93,7 @@ describe('compoundMarkdown table escaping', () => {
 })
 
 describe('compoundMarkdown golden files', () => {
-  for (const slug of PRIORITY_SLUGS) {
+  for (const slug of GOLDEN_SLUGS) {
     it(`${slug} serializes to its golden file`, async () => {
       await expect(compoundMarkdown(view(slug))).toMatchFileSnapshot(`./__golden__/compound-${slug}.md`)
     })

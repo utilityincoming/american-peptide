@@ -1,0 +1,342 @@
+{
+  "slug": "dsip",
+  "name": "DSIP",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C35H48N10O15",
+    "source": "pubchem:68816"
+  },
+  "molecularWeight": {
+    "value": 848.8,
+    "unit": "g/mol",
+    "source": "pubchem:68816"
+  },
+  "cas": {
+    "value": "62568-57-4",
+    "source": "pubchem:68816#xrefs-RN",
+    "note": "PubChem also lists 69431-45-4, 86349-55-5."
+  },
+  "pubchemCid": {
+    "value": 68816,
+    "source": "pubchem:68816"
+  },
+  "sequence": {
+    "value": "WAGGDASGE",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:68816",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22DELTA%20SLEEP-INDUCING%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-declined",
+    "detail": "Nominated as emideltide. Removed from Category 2 in April 2026, but on July 24, 2026 PCAC voted 7–6, with one abstention, against 503A inclusion — the only rejection of the meeting.",
+    "since": "2026-07-24",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=DSIP+OR+%22Delta+Sleep-Inducing+Peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22DSIP%22%5Btiab%5D+OR+%22Delta+Sleep-Inducing+Peptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 462,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "11437870",
+        "title": "Delta sleep-inducing peptide.",
+        "year": "2001",
+        "journal": "European journal of anaesthesiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16539679",
+        "title": "Delta sleep-inducing peptide (DSIP): a still unresolved riddle.",
+        "year": "2006",
+        "journal": "Journal of neurochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25805003",
+        "title": "Peptides and the blood-brain barrier.",
+        "year": "2015",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6145137",
+        "title": "Delta-sleep-inducing peptide (DSIP): a review.",
+        "year": "1984",
+        "journal": "Neuroscience and biobehavioral reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3550726",
+        "title": "Delta-sleep-inducing peptide (DSIP): an update.",
+        "year": "1986",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11630267",
+        "title": "Die Anfänge moderner Schlafforschung.",
+        "year": "1994",
+        "journal": "Zurcher medizingeschichtliche Abhandlungen",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37884638",
+        "title": "Practical N-to-C peptide synthesis with minimal protecting groups.",
+        "year": "2023",
+        "journal": "Communications chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6391926",
+        "title": "A clinical trial with DSIP.",
+        "year": "1984",
+        "journal": "European neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25063142",
+        "title": "Delta-sleep inducing peptide entrapment in the charged macroporous matrices.",
+        "year": "2014",
+        "journal": "Materials science & engineering. C, Materials for biological applications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3420012",
+        "title": "Passage of delta sleep-inducing peptide (DSIP) across the blood-cerebrospinal fluid barrier.",
+        "year": "1988",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1815223",
+        "title": "Phosphorylation of delta sleep-inducing peptide (DSIP) by casein kinase II in vitro.",
+        "year": "1991",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34500605",
+        "title": "Delta Sleep-Inducing Peptide Recovers Motor Function in SD Rats after Focal Stroke.",
+        "year": "2021",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7817664",
+        "title": "[DSIP: the sleep peptide or an unknown hypothalamic hormone?].",
+        "year": "1994",
+        "journal": "Zhurnal evoliutsionnoi biokhimii i fiziologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2664725",
+        "title": "Delta sleep-inducing peptide (DSIP)-like immunoreactivity in gut: coexistence with known peptide hormones.",
+        "year": "1989",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9456470",
+        "title": "Neuropeptides and human sleep.",
+        "year": "1997",
+        "journal": "Sleep",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3017833",
+        "title": "Delta-sleep-inducing peptide (DSIP) inhibited CRF-induced ACTH secretion from rat anterior pituitary gland in vitro.",
+        "year": "1986",
+        "journal": "Hormone and metabolic research = Hormon- und Stoffwechselforschung = Hormones et metabolisme",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6110198",
+        "title": "Peptides and thermoregulation.",
+        "year": "1980",
+        "journal": "Neuroscience and biobehavioral reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6548968",
+        "title": "Effects of DSIP on narcolepsy.",
+        "year": "1984",
+        "journal": "European neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7028502",
+        "title": "The influence of synthetic DSIP (delta-sleep-inducing-peptide) on disturbed human sleep.",
+        "year": "1981",
+        "journal": "Experientia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "568769",
+        "title": "The delta EEG (sleep)-inducing peptide (DSIP). XI. Amino-acid analysis, sequence, synthesis and activity of the nonapeptide.",
+        "year": "1978",
+        "journal": "Pflugers Archiv : European journal of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19849801",
+        "title": "Delta sleep-inducing peptide and glucocorticoid-induced leucine zipper: potential links between circadian mechanisms and obesity?",
+        "year": "2009",
+        "journal": "Obesity reviews : an official journal of the International Association for the Study of Obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6391925",
+        "title": "DSIP in insomnia.",
+        "year": "1984",
+        "journal": "European neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6548030",
+        "title": "Delta sleep-inducing peptide (DSIP)-like material exists in peripheral organs of rats in large dissociable forms.",
+        "year": "1984",
+        "journal": "Proceedings of the Society for Experimental Biology and Medicine. Society for Experimental Biology and Medicine (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3758119",
+        "title": "DSIP in sleep disturbances.",
+        "year": "1986",
+        "journal": "European neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1475566",
+        "title": "Delta sleep-inducing-peptide-like immunoreactivity (DSIP-LI) and delta sleep in schizophrenic volunteers.",
+        "year": "1992",
+        "journal": "Sleep",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "265572",
+        "title": "Characterization of a delta-electroencephalogram (-sleep)-inducing peptide.",
+        "year": "1977",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16645330",
+        "title": "Delta-sleep-inducing peptide potentiates anticonvulsive activity of valproate against metaphit-provoked audiogenic seizure in rats.",
+        "year": "2006",
+        "journal": "Pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "530466",
+        "title": "The delta-sleep inducing peptide (DSIP) increases duration of sleep in rats.",
+        "year": "1979",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6112579",
+        "title": "Synthetic delta-sleep-inducing peptide improves sleep in insomniacs.",
+        "year": "1981",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8312250",
+        "title": "Delta-sleep-inducing peptide: solution conformational studies of a membrane-permeable peptide.",
+        "year": "1994",
+        "journal": "Biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2448424",
+        "title": "Comparison of DSIP- (delta sleep-inducing peptide) and P-DSIP-like (phosphorylated) immunoreactivity in cerebrospinal fluid of patients with senile dementia of Alzheimer type, multi-infarct syndrome, communicating hydrocephalus and Parkinson's disease.",
+        "year": "1987",
+        "journal": "Journal of neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "862769",
+        "title": "The delta sleep inducing peptide (DSIP). Comparative properties of the original and synthetic nonapeptide.",
+        "year": "1977",
+        "journal": "Experientia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3628078",
+        "title": "Degradation and aggregation of delta sleep-inducing peptide (DSIP) and two analogs in plasma and serum.",
+        "year": "1987",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17957464",
+        "title": "Interaction of Delta sleep-inducing peptide and valproate on metaphit audiogenic seizure model in rats.",
+        "year": "2007",
+        "journal": "Cellular and molecular neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2706459",
+        "title": "Delta-sleep-inducing peptide (DSIP) stimulates the release of immunoreactive Met-enkephalin from rat lower brainstem slices in vitro.",
+        "year": "1989",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14751449",
+        "title": "Delta sleep-inducing peptide and its tetrapeptide analogue alleviate severity of metaphit seizures.",
+        "year": "2004",
+        "journal": "Pharmacology, biochemistry, and behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3754216",
+        "title": "Delta sleep-inducing peptide (DSIP) has potent analgesic activity in mice.",
+        "year": "1986",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3755534",
+        "title": "Delta sleep-inducing peptide in spontaneously hypertensive rats.",
+        "year": "1986",
+        "journal": "Pharmacology, biochemistry, and behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2853064",
+        "title": "Potent antinociceptive effect of centrally administered delta-sleep-inducing peptide (DSIP).",
+        "year": "1988",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -82,7 +82,7 @@ function faqBlock(faqs: { q: string; a: string }[]): string[] {
 // ── Single peptide → markdown ────────────────────────────────────────────────
 
 import type { LatestResearch } from './freshness'
-import { getCompoundRecord } from './compound-source'
+import { getCompoundRecord } from './compound-records'
 import {
   presentCompound,
   compoundMarkdown,
@@ -118,11 +118,11 @@ function latestResearchBlock(latest: LatestResearch): string[] {
   return lines
 }
 
-/** The presenter view for a catalog peptide: canonical record or legacy adapter. */
+/** The presenter view for a catalog peptide, from its data/compounds record. */
 function viewFor(p: Peptide): CompoundView {
-  const found = getCompoundRecord(p.slug)
-  if (!found) throw new Error(`no compound record for catalog slug '${p.slug}'`)
-  return presentCompound(found.record, found.origin)
+  const record = getCompoundRecord(p.slug)
+  if (!record) throw new Error(`no compound record for catalog slug '${p.slug}'`)
+  return presentCompound(record)
 }
 
 export function peptideMarkdown(p: Peptide, latest?: LatestResearch): string {

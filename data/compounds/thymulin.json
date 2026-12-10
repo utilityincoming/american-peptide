@@ -1,0 +1,333 @@
+{
+  "slug": "thymulin",
+  "name": "Thymulin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 857.9,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "EAKSQGGSN",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ZINC-THYMULIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Thymulin+OR+%22Serum+thymic+factor%22+OR+%22Facteur+thymique+s%C3%A9rique%22+OR+Zinc-thymulin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Thymulin%22%5Btiab%5D+OR+%22Serum+thymic+factor%22%5Btiab%5D+OR+%22Facteur+thymique+s%C3%A9rique%22%5Btiab%5D+OR+%22Zinc-thymulin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 549,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "233313",
+        "title": "Thymic hormones.",
+        "year": "1979",
+        "journal": "Journal of immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9629262",
+        "title": "Thymic endocrinology.",
+        "year": "1998",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32700610",
+        "title": "Precursors of thymic peptides as stress sensors.",
+        "year": "2020",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2657247",
+        "title": "Thymulin, a zinc-dependent hormone.",
+        "year": "1989",
+        "journal": "Medical oncology and tumor pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20055713",
+        "title": "Immunomodulatory role of thymulin in lung diseases.",
+        "year": "2010",
+        "journal": "Expert opinion on therapeutic targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37529610",
+        "title": "Thymus-derived hormonal and cellular control of cancer.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12860163",
+        "title": "Immunodeficiency and cancer: prospects for correction.",
+        "year": "2003",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10950159",
+        "title": "Neuroendocrine control of thymus physiology.",
+        "year": "2000",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42481458",
+        "title": "Thymulin restrains age-associated myeloid inflammation and enhances cancer immunotherapy.",
+        "year": "2026",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2493778",
+        "title": "[Immunostimulants--therapeutic aspects].",
+        "year": "1989",
+        "journal": "Archiv fur Geschwulstforschung",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15003367",
+        "title": "Thymulin and the neuroendocrine system.",
+        "year": "2004",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9823012",
+        "title": "Zinc and immunity.",
+        "year": "1998",
+        "journal": "Molecular and cellular biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6195118",
+        "title": "Effect of a synthetic thymic factor (facteur thymique serique) on natural killer cell activity in humans.",
+        "year": "1983",
+        "journal": "International journal of immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7193192",
+        "title": "Synthesis of analogs of the serum thymic nonapeptide, \"facteur thymique serique\" (FTS). Part II.",
+        "year": "1980",
+        "journal": "International journal of peptide and protein research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1418292",
+        "title": "Thymulin and its role in immunomodulation.",
+        "year": "1992",
+        "journal": "Journal of autoimmunity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9814605",
+        "title": "Role of prolactin and growth hormone on thymus physiology.",
+        "year": "1998",
+        "journal": "Developmental immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30851702",
+        "title": "Thymulin treatment attenuates inflammatory pain by modulating spinal cellular and molecular signaling pathways.",
+        "year": "2019",
+        "journal": "International immunopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6162253",
+        "title": "Cytoplasmic localization of FTS (facteur thymique sérique) in thymic epithelial cells. An immunoelectronmicroscopical study.",
+        "year": "1980",
+        "journal": "Thymus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3927699",
+        "title": "Thymulin (Zn-facteur thymique serique) activity in anorexia nervosa patients.",
+        "year": "1985",
+        "journal": "The American journal of clinical nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2728580",
+        "title": "[Secondary atherosclerotic immunodeficiency].",
+        "year": "1989",
+        "journal": "Vestnik Akademii meditsinskikh nauk SSSR",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9818729",
+        "title": "Thymulin stimulates prolactin and thyrotropin release in an age-related manner.",
+        "year": "1998",
+        "journal": "Mechanisms of ageing and development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1375054",
+        "title": "Clinical implications of trace elements in endocrinology.",
+        "year": "1992",
+        "journal": "Biological trace element research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33779346",
+        "title": "Thymulin and peroxiredoxin 6 have protective effects against streptozotocin-induced type 1 diabetes in mice.",
+        "year": "2021",
+        "journal": "International journal of immunopathology and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "385190",
+        "title": "Circulating thymic factor, facteur thymique serique (FTS), in mycosis fungoides and Sezary syndrome.",
+        "year": "1979",
+        "journal": "Clinical immunology and immunopathology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17447187",
+        "title": "Relationship between thymulin and growth hormone secretion in healthy human neonates.",
+        "year": "2007",
+        "journal": "American journal of perinatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3298595",
+        "title": "Bone marrow transplantation in DiGeorge syndrome.",
+        "year": "1987",
+        "journal": "The Journal of pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1600927",
+        "title": "Thymulin activity during very-low-calorie diet.",
+        "year": "1992",
+        "journal": "European journal of clinical nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3652525",
+        "title": "Growth hormone treatment stimulates thymulin production in aged dogs.",
+        "year": "1987",
+        "journal": "Clinical and experimental immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11493757",
+        "title": "Primary thymic endocrine failure in HIV-1-infected children.",
+        "year": "2000",
+        "journal": "Pathobiology : journal of immunopathology, molecular and cellular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10971509",
+        "title": "Distribution of age-related thymulin titres in normal subjects through the course of life.",
+        "year": "2000",
+        "journal": "Clinical and experimental immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3597705",
+        "title": "Thymulin deficiency and low 3,5,3'-triiodothyronine syndrome in infants with low birth weight syndromes.",
+        "year": "1987",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24556417",
+        "title": "DNA nanoparticle-mediated thymulin gene therapy prevents airway remodeling in experimental allergic asthma.",
+        "year": "2014",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18511508",
+        "title": "Thymulin inhibits monocrotaline-induced pulmonary hypertension modulating interleukin-6 expression and suppressing p38 pathway.",
+        "year": "2008",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22700775",
+        "title": "Neonatal thymulin gene therapy prevents ovarian dysgenesis and attenuates reproductive derangements in nude female mice.",
+        "year": "2012",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3802571",
+        "title": "Circulating thymic hormone activity in young cancer patients.",
+        "year": "1986",
+        "journal": "Clinical and experimental immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10801955",
+        "title": "Therapeutic application of zinc in human immunodeficiency virus against opportunistic infections.",
+        "year": "2000",
+        "journal": "The Journal of nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24588820",
+        "title": "Physiology and therapeutic potential of the thymic peptide thymulin.",
+        "year": "2014",
+        "journal": "Current pharmaceutical design",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37153635",
+        "title": "Reaction of different cell types of the brain on neurotoxin cuprizone and hormone melatonin treatment in young and aging mice.",
+        "year": "2023",
+        "journal": "Frontiers in cellular neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10574153",
+        "title": "Role of thymic peptides as transmitters between the neuroendocrine and immune systems.",
+        "year": "1999",
+        "journal": "Annals of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3511724",
+        "title": "Thymic epithelium in AIDS. An immunohistologic study.",
+        "year": "1986",
+        "journal": "The American journal of pathology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

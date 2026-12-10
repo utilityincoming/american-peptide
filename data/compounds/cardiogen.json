@@ -1,0 +1,206 @@
+{
+  "slug": "cardiogen",
+  "name": "Cardiogen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 489.5,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "AEDR",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AEDR%20TETRAPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cardiogen+OR+Ala-Glu-Asp-Arg+OR+%22AEDR+tetrapeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01424774",
+        "title": "Prospective Evaluation of Strontium in Patients After CardioGen-82 PET MPI Scanning",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Radiation Exposure"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Cardiogen%22%5Btiab%5D+OR+%22Ala-Glu-Asp-Arg%22%5Btiab%5D+OR+%22AEDR+tetrapeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 20,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "22393230",
+        "title": "Update on CardioGen-82.",
+        "year": "2012",
+        "journal": "Journal of nuclear medicine : official publication, Society of Nuclear Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33714941",
+        "title": "[Extracorporeal membrane oxygenation in intensive care unit].",
+        "year": "2021",
+        "journal": "Orvosi hetilap",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39933637",
+        "title": "Cardiogenetics and uncertainty: Evaluation of professional vulnerability in France.",
+        "year": "2025",
+        "journal": "European journal of medical genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27039995",
+        "title": "[Evaluation of the diagnostic value of bedside ultrasonography in the emergency care].",
+        "year": "2016",
+        "journal": "Orvosi hetilap",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20210190",
+        "title": "[The effect of the amino acids and cardiogen on the development of myocard tissue culture from young and old rats].",
+        "year": "2009",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24552361",
+        "title": "2011 investigation of internal contamination with radioactive strontium following rubidium Rb 82 cardiac PET scan.",
+        "year": "2014",
+        "journal": "Biosecurity and bioterrorism : biodefense strategy, practice, and science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21885807",
+        "title": "Recall of CardioGen-82.",
+        "year": "2011",
+        "journal": "Journal of nuclear medicine : official publication, Society of Nuclear Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18766311",
+        "title": "[Worsening in patients treated in acute stroke units--results of the Austrian Stroke Unit Registry].",
+        "year": "2008",
+        "journal": "Wiener medizinische Wochenschrift (1946)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26004940",
+        "title": "Significance of ST-segment deviation in patients with acute pulmonary embolism and negative T waves.",
+        "year": "2015",
+        "journal": "Cardiology journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28110572",
+        "title": "[Cardiomyopathy and ion channel diseases registry: the Szeged CardioGen Registry].",
+        "year": "2017",
+        "journal": "Orvosi hetilap",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12122874",
+        "title": "[Investigation of insertion/deletion polymorphism of the ACE gene in stroke patients].",
+        "year": "2002",
+        "journal": "Ideggyogyaszati szemle",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17152728",
+        "title": "[The tissue-specific effect of synthetic peptides-biologic regulators in organotypic tissues culture in young and old rats].",
+        "year": "2006",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25956692",
+        "title": "An Analysis of 3 Common CardioGen-82 82Rb Infusion System Injection Methods and Their Impact on Clinical Volume and Image Counts.",
+        "year": "2015",
+        "journal": "Journal of nuclear medicine technology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20586252",
+        "title": "[Peptidergic regulation of the expression of signal factors of fibroblast differentiation in the human prostate gland in cell aging].",
+        "year": "2010",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23581987",
+        "title": "Interaction of short peptides with FITC-labeled wheat histones and their complexes with deoxyribooligonucleotides.",
+        "year": "2013",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32436115",
+        "title": "Rubidium-82 generator yield and efficiency for PET perfusion imaging: Comparison of two clinical systems.",
+        "year": "2020",
+        "journal": "Journal of nuclear cardiology : official publication of the American Society of Nuclear Cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20396706",
+        "title": "Tumor-modifying effect of cardiogen peptide on M-1 sarcoma in senescent rats.",
+        "year": "2009",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27184903",
+        "title": "Limitations of Rb-82 weight-adjusted dosing accuracy at low doses.",
+        "year": "2017",
+        "journal": "Journal of nuclear cardiology : official publication of the American Society of Nuclear Cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29999675",
+        "title": "Rubidium Chloride Rb 82.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29183138",
+        "title": "[Experimental model for cardiogenic shock with pericardial tamponade].",
+        "year": "2017",
+        "journal": "Magyar sebeszet",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

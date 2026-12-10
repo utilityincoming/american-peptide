@@ -1,0 +1,361 @@
+{
+  "slug": "ipamorelin",
+  "name": "Ipamorelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C38H49N9O5",
+    "source": "pubchem:9831659"
+  },
+  "molecularWeight": {
+    "value": 711.9,
+    "unit": "g/mol",
+    "source": "pubchem:9831659"
+  },
+  "cas": {
+    "value": "170851-70-4",
+    "source": "pubchem:9831659#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 9831659,
+    "source": "pubchem:9831659"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22IPAMORELIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-declined",
+    "detail": "Reviewed on October 29, 2024. FDA recommended against inclusion and PCAC voted against adding ipamorelin to the 503A bulks list. Ipamorelin acetate remains in Category 2 for 503B outsourcing facilities.",
+    "since": "2024-10-29",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ipamorelin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 2,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01280344",
+        "title": "Safety and Efficacy of Ipamorelin Compared to Placebo for the Recovery of Gastrointestinal Function",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Gastrointestinal Dysmotility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00672074",
+        "title": "Safety and Efficacy of Ipamorelin for Management of Post-Operative Ileus",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Ileus"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Ipamorelin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 51,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "9849822",
+        "title": "Ipamorelin, the first selective growth hormone secretagogue.",
+        "year": "1998",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41476424",
+        "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42578445",
+        "title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10496658",
+        "title": "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers.",
+        "year": "1999",
+        "journal": "Pharmaceutical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39043357",
+        "title": "The growth hormone secretagogue receptor 1a agonists, anamorelin and ipamorelin, inhibit cisplatin-induced weight loss in ferrets: Anamorelin also exhibits anti-emetic effects via a central mechanism.",
+        "year": "2024",
+        "journal": "Physiology & behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123471",
+        "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10373343",
+        "title": "Ipamorelin, a new growth-hormone-releasing peptide, induces longitudinal bone growth in rats.",
+        "year": "1999",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32801950",
+        "title": "Attenuation of Visceral and Somatic Nociception by Ghrelin Mimetics.",
+        "year": "2020",
+        "journal": "Journal of experimental pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42160466",
+        "title": "Injectable Peptides in Sports Medicine: A Structured Narrative Review of Evidence, Safety, and Antidoping Implications.",
+        "year": "2026",
+        "journal": "JBJS reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29864719",
+        "title": "Analysis of new growth promoting black market products.",
+        "year": "2018",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19289567",
+        "title": "Efficacy of ipamorelin, a novel ghrelin mimetic, in a rodent model of postoperative ileus.",
+        "year": "2009",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11162489",
+        "title": "Growth hormone (GH)-independent stimulation of adiposity by GH secretagogues.",
+        "year": "2001",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11735244",
+        "title": "The growth hormone secretagogue ipamorelin counteracts glucocorticoid-induced decrease in bone formation of adult rats.",
+        "year": "2001",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12168778",
+        "title": "Influence of chronic treatment with the growth hormone secretagogue Ipamorelin, in young female rats: somatotroph response in vitro.",
+        "year": "2002",
+        "journal": "Histology and histopathology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15665799",
+        "title": "Mechanism of ipamorelin-evoked insulin release from the pancreas of normal and diabetic rats.",
+        "year": "2004",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9733496",
+        "title": "Novel orally active growth hormone secretagogues.",
+        "year": "1998",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30136411",
+        "title": "Glycine-modified growth hormone secretagogues identified in seized doping material.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26811125",
+        "title": "Structure-activity relationship for peptídic growth hormone secretagogues.",
+        "year": "2017",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10828840",
+        "title": "The GH secretagogues ipamorelin and GH-releasing peptide-6 increase bone mineral content in adult female rats.",
+        "year": "2000",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9733495",
+        "title": "A new series of highly potent growth hormone-releasing peptides derived from ipamorelin.",
+        "year": "1998",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27497113",
+        "title": "Doping control container for urine stabilization: a pilot study.",
+        "year": "2017",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32257855",
+        "title": "Beyond the androgen receptor: the role of growth hormone secretagogues in the modern management of body composition in hypogonadal males.",
+        "year": "2020",
+        "journal": "Translational andrology and urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25869809",
+        "title": "Determination of growth hormone releasing peptides metabolites in human urine after nasal administration of GHRP-1, GHRP-2, GHRP-6, Hexarelin, and Ipamorelin.",
+        "year": "2015",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11322495",
+        "title": "Do growth hormone-releasing peptides act as ghrelin secretagogues?",
+        "year": "2001",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30168238",
+        "title": "A stable meta-carborane enables the generation of boron-rich peptide agonists targeting the ghrelin receptor.",
+        "year": "2018",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14630569",
+        "title": "Growth hormone (GH) hypersecretion and GH receptor resistance in streptozotocin diabetic mice in response to a GH secretagogue.",
+        "year": "2003",
+        "journal": "Experimental diabesity research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30282322",
+        "title": "Peptidomimetic growth hormone secretagogue derivatives for positron emission tomography imaging of the ghrelin receptor.",
+        "year": "2018",
+        "journal": "European journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26472487",
+        "title": "Solid-phase extraction of small biologically active peptides on cartridges and microelution 96-well plates from human urine.",
+        "year": "2016",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23318763",
+        "title": "Doping control analysis of seven bioactive peptides in horse plasma by liquid chromatography-mass spectrometry.",
+        "year": "2013",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24574167",
+        "title": "A high-throughput LC-MS/MS screen for GHRP in equine and human urine, featuring peptide derivatization for improved chromatography.",
+        "year": "2014",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10427162",
+        "title": "Pharmacological characterisation of a new oral GH secretagogue, NN703.",
+        "year": "1999",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10629165",
+        "title": "Methylprednisolone does not inhibit the release of growth hormone after intravenous injection of a novel growth hormone secretagogue in rats.",
+        "year": "1999",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15556068",
+        "title": "Stimulation of growth hormone secretion from seabream pituitary cells in primary culture by growth hormone secretagogues is independent of growth hormone transcription.",
+        "year": "2004",
+        "journal": "Comparative biochemistry and physiology. Toxicology & pharmacology : CBP",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16648303",
+        "title": "Seabream ghrelin: cDNA cloning, genomic organization and promoter studies.",
+        "year": "2006",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21298258",
+        "title": "Determination of growth hormone releasing peptides (GHRP) and their major metabolites in human urine for doping controls by means of liquid chromatography mass spectrometry.",
+        "year": "2011",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42862021",
+        "title": "Peptides in urology and sexual medicine: clinical effectiveness, dosing, indications, and safety: a narrative review.",
+        "year": "2026",
+        "journal": "Sexual medicine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27186127",
+        "title": "Efficacy of ipamorelin, a ghrelin mimetic, on gastric dysmotility in a rodent model of postoperative ileus.",
+        "year": "2012",
+        "journal": "Journal of experimental pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25331030",
+        "title": "Prospective, randomized, controlled, proof-of-concept study of the Ghrelin mimetic ipamorelin for the management of postoperative ileus in bowel resection patients.",
+        "year": "2014",
+        "journal": "International journal of colorectal disease",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

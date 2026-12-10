@@ -37,11 +37,7 @@ export default function CompoundDossier({ view, compare }: { view: CompoundView;
           <h2 id="dossier-heading" className="text-lg font-semibold text-ink">
             Specification
           </h2>
-          {view.lastVerified ? (
-            <LastUpdated date={view.lastVerified} label="Last verified" className="text-xs text-ink-muted" />
-          ) : (
-            <p className="text-xs text-ink-muted">Last verified: not yet checked against primary sources (legacy catalog record)</p>
-          )}
+          <LastUpdated date={view.lastVerified} label="Last verified" className="text-xs text-ink-muted" />
         </div>
 
         <div className="overflow-x-auto">

@@ -1,0 +1,366 @@
+{
+  "slug": "myostatin",
+  "name": "Myostatin (GDF-8)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 12400,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "O14793",
+    "source": "uniprot:O14793"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "applications BLA761463",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MSTN%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Myostatin+OR+GDF-8+OR+%22Growth+differentiation+factor+8%22+OR+MSTN&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 2,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07804719",
+        "title": "Possible Sarcopenia, Sarcopenia, and Functional Status in Patients With Primary Sjögren's Syndrome",
+        "phases": [
+          "NA"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Primary Sjögren Syndrome",
+          "Sarcopenia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04730622",
+        "title": "Study of Parameters of Osteosarcopenia in Patients With Hip Fracture",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Osteoporotic Fracture of Femur",
+          "Osteoarthritis, Hip"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Myostatin%22%5Btiab%5D+OR+%22GDF-8%22%5Btiab%5D+OR+%22Growth+differentiation+factor+8%22%5Btiab%5D+OR+%22MSTN%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 4801,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36266260",
+        "title": "Myostatin: A Skeletal Muscle Chalone.",
+        "year": "2023",
+        "journal": "Annual review of physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33938454",
+        "title": "Targeting the myostatin signaling pathway to treat muscle loss and metabolic dysfunction.",
+        "year": "2021",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35299949",
+        "title": "Viscera Characteristics of MSTN-Edited Heterozygous Pigs.",
+        "year": "2022",
+        "journal": "Frontiers in genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32900939",
+        "title": "Targeting myostatin/activin A protects against skeletal muscle and bone loss during spaceflight.",
+        "year": "2020",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30325085",
+        "title": "Myostatin promotes the epithelial-to-mesenchymal transition of the dermomyotome during somitogenesis.",
+        "year": "2018",
+        "journal": "Developmental dynamics : an official publication of the American Association of Anatomists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36430183",
+        "title": "Myostatin Knockout Affects Mitochondrial Function by Inhibiting the AMPK/SIRT1/PGC1α Pathway in Skeletal Muscle.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32100378",
+        "title": "Generation of myostatin-knockout chickens mediated by D10A-Cas9 nickase.",
+        "year": "2020",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32454508",
+        "title": "Circulating Myostatin Levels Decrease Transiently after Implantation of a Hip Hemi-Arthroplasty.",
+        "year": "2020",
+        "journal": "Gerontology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37288303",
+        "title": "Myostatin: a potential therapeutic target for metabolic syndrome.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39448522",
+        "title": "The impact of myostatin variants on growth traits in South African Bonsmara beef cattle.",
+        "year": "2024",
+        "journal": "Tropical animal health and production",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37367877",
+        "title": "Effect of Genetically Reduced Maternal Myostatin on Late Gestation Maternal, Fetal, and Placental Metabolomes in Mice.",
+        "year": "2023",
+        "journal": "Metabolites",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35658834",
+        "title": "Effects of myostatin gene knockout on porcine extraocular muscles.",
+        "year": "2023",
+        "journal": "Animal biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32974666",
+        "title": "Myostatin and muscle atrophy during chronic kidney disease.",
+        "year": "2021",
+        "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23344003",
+        "title": "Small RNA-Mediated Epigenetic Myostatin Silencing.",
+        "year": "2012",
+        "journal": "Molecular therapy. Nucleic acids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36958132",
+        "title": "Plasma growth differentiation factor - 8 / Myostatin level as prognostic biomarker of patients with ischemic stroke and acute revascularization therapy. PARADISE study.",
+        "year": "2023",
+        "journal": "Journal of the neurological sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31044074",
+        "title": "Myostatin gene promoter: structure, conservation and importance as a target for muscle modulation.",
+        "year": "2019",
+        "journal": "Journal of animal science and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27461387",
+        "title": "Efficient TALEN-mediated myostatin gene editing in goats.",
+        "year": "2016",
+        "journal": "BMC developmental biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35738447",
+        "title": "Identification and functional characterization of Pomstna in Japanese flounder (Paralichthys olivaceus).",
+        "year": "2022",
+        "journal": "Gene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28627746",
+        "title": "Hepatic perivascular mesenchymal stem cells with myogenic properties.",
+        "year": "2018",
+        "journal": "Journal of tissue engineering and regenerative medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123420",
+        "title": "Myostatin Research: From Molecular Understanding to Clinical Translation for Musculoskeletal and Metabolic Disorders.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38791317",
+        "title": "Inactivation of Myostatin Delays Senescence via TREX1-SASP in Bovine Skeletal Muscle Cells.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33854530",
+        "title": "Deciphering Myostatin's Regulatory, Metabolic, and Developmental Influence in Skeletal Diseases.",
+        "year": "2021",
+        "journal": "Frontiers in genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35457038",
+        "title": "MIF1 and MIF2 Myostatin Peptide Inhibitors as Potent Muscle Mass Regulators.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28676454",
+        "title": "Myostatin deficiency is associated with lipidomic abnormalities in skeletal muscles.",
+        "year": "2017",
+        "journal": "Biochimica et biophysica acta. Molecular and cell biology of lipids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25695746",
+        "title": "Myostatin gene mutated mice induced with tale nucleases.",
+        "year": "2015",
+        "journal": "Animal biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39927343",
+        "title": "A review of myostatin gene mutations: Enhancing meat production and potential in livestock genetic selection.",
+        "year": "2024",
+        "journal": "Open veterinary journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40699830",
+        "title": "Loss of Myostatin Shapes the Transcriptomic and Epigenetic Landscapes Across Multiple Muscle Types in Cattle.",
+        "year": "2025",
+        "journal": "Current issues in molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26944368",
+        "title": "Protective effect of myostatin gene deletion on aging-related muscle metabolic decline.",
+        "year": "2016",
+        "journal": "Experimental gerontology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35180681",
+        "title": "Myostatin mutation causing double muscling could affect increased psoroptic mange sensitivity in dual purpose Belgian Blue cattle.",
+        "year": "2022",
+        "journal": "Animal : an international journal of animal bioscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35978205",
+        "title": "Myostatin deficiency decreases cardiac extracellular matrix in pigs.",
+        "year": "2022",
+        "journal": "Transgenic research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36263449",
+        "title": "Maternal rodent exposure to di-(2-ethylhexyl) phthalate decreases muscle mass in the offspring by increasing myostatin.",
+        "year": "2022",
+        "journal": "Journal of cachexia, sarcopenia and muscle",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32286342",
+        "title": "Enhanced myostatin expression and signalling promote tubulointerstitial inflammation in diabetic nephropathy.",
+        "year": "2020",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31830002",
+        "title": "Glucocorticoids counteract hypertrophic effects of myostatin inhibition in dystrophic muscle.",
+        "year": "2020",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20190380",
+        "title": "Myostatin (GDF-8) as a key factor linking muscle mass and bone structure.",
+        "year": "2010",
+        "journal": "Journal of musculoskeletal & neuronal interactions",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36194928",
+        "title": "Silencing myostatin increases area fraction of smooth muscle in the corpus cavernosum of pigs.",
+        "year": "2022",
+        "journal": "Animal reproduction science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37892843",
+        "title": "Systematic Myostatin Expression Screening Platform for Identification and Evaluation of Myogenesis-Related Phytogenic in Pigs.",
+        "year": "2023",
+        "journal": "Bioengineering (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34131275",
+        "title": "Deficiency of myostatin protects skeletal muscle cells from ischemia reperfusion injury.",
+        "year": "2021",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35195284",
+        "title": "Combinatorial Inhibition of Myostatin and Activin A Improves Femoral Bone Properties in the G610C Mouse Model of Osteogenesis Imperfecta.",
+        "year": "2022",
+        "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37064889",
+        "title": "Effects of a myostatin mutation in Japanese quail (Coturnix japonica) on the physicochemical and histochemical characteristics of the pectoralis major muscle.",
+        "year": "2023",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37738042",
+        "title": "Growth differentiation factor myostatin regulates epithelial-mesenchymal transition genes and enhances invasion by increasing serine protease inhibitors E1 and E2 in human trophoblast cells.",
+        "year": "2023",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

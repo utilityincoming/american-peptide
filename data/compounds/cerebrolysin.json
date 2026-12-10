@@ -1,0 +1,647 @@
+{
+  "slug": "cerebrolysin",
+  "name": "Cerebrolysin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22PORCINE%20BRAIN-DERIVED%20PEPTIDE%20PREPARATION%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cerebrolysin+OR+FPF-1070+OR+%22porcine+brain-derived+peptide+preparation%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 41,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06899464",
+        "title": "Safety and Feasibility of Using Cerebrolysin in the Treatment of Primary Intracerebral Hemorrhage - a Prospective Randomized Open Blinded End-point Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Intracerebral Hemorrhage",
+          "Hemorrhagic Stroke, Intracerebral",
+          "Hemorrhagic Stroke",
+          "Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06273020",
+        "title": "Effect of Cerebrolysin on the Blood Brain Barrier in Patients With Diabetes and Ischemic Stroke",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Ischemic Stroke, Acute",
+          "Diabetes Mellitus, Type 2",
+          "Blood Brain Barrier"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06208540",
+        "title": "Clinical Characteristics and Treatment of Anosmia and Ageusia Due to SARS-CoV2 Variants",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Post-covid-19 Persistent Smell and Taste Disorders"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06078215",
+        "title": "CERebrolysine Effect on Blood-brain Barrier in acUte Ischemic Stroke",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Acute Ischemic Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04913831",
+        "title": "Effects of Cerebrolysin on Level of Consciousness and Brain Metabolism in Disorder of Consciousness After Stroke: Single Center Randomized Controlled Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04427241",
+        "title": "Efficacy and Safety of Cerebrolysin on Prolonged Disorders of Consciousness",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Disorder of Consciousness",
+          "Hemorrhagic Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02768571",
+        "title": "Effects of Cerebrolysin Combined With Rehabilitation on Motor Recovery in Stroke",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02581371",
+        "title": "Comprehensive Reparative Therapy in Ischemic Stroke COMplex Repair in Ischemic Stroke-Arm",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Ischemic Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01996761",
+        "title": "Effects of Cerebrolysin on Motor Recovery in Patients With Subacute Stroke",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cerebrolysin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01822951",
+        "title": "Cerebrolysin Compared to Donepezil in Patients With Mild to Moderate Dementia of Alzheimer's Type (DAT)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Alzheimer Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01606111",
+        "title": "The CAPTAIN Trial: Cerebrolysin Asian Pacific Trial in Acute Brain Injury and Neurorecovery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Traumatic Brain Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00947531",
+        "title": "A Clinical Trial to Evaluate the Safety and Efficacy of 20 ml Cerebrolysin in Patients With Vascular Dementia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Vascular Dementia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00868283",
+        "title": "The Safety and Efficacy of Cerebrolysin in Patients With Acute Ischemic Stroke",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Ischemic Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06052787",
+        "title": "Combined Cerebrolysin and Amantadine Sulfate Administration for Patients With Traumatic Brain Injury in the ICU",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Traumatic Brain Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05124353",
+        "title": "Early Administration of Cerebrolysin on the Outcome of Patients With Acute Stroke Undergoing EVT",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Stroke, Acute, Ischemic"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04904341",
+        "title": "Efficacy of Cerebrolysin Treatment as an add-on Therapy to Mechanical Thrombectomy in Acute Ischemic Stroke.",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Stroke, Ischemic",
+          "Stroke, Acute",
+          "Stroke Sequelae"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04830943",
+        "title": "Cerebrolycin for Treatment of Covid-related Anosmia and Ageusia",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Covid19 Related Anosmia and Aguesia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01787123",
+        "title": "Randomized, Double-blind, Placebo-controlled Trial to Investigate Safety and Efficacy of Cerebrolysin™ in Patients With Aneurysmal Subarachnoid Hemorrhage",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Subarachnoid Hemorrhage",
+          "Intracranial Aneurysm",
+          "Delayed Cerebral Ischemia",
+          "Delayed Ischemic Neurological Deficit"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01388738",
+        "title": "Navigation Brain Stimulation for Evaluation of the Neuroprotective Drug Efficiency in Patients After Ischemic Stroke.",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00840671",
+        "title": "Combined Treatment With Alteplase (Rt-PA) and Cerebrolysin® in Acute Ischemic Hemispheric Stroke",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06339411",
+        "title": "Cerebrolysin After Reperfusion in Extended-window EndoVascular Thrombectomy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Acute Ischemic Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05821075",
+        "title": "Efficacy of Prednisolone Versus Cerebrolysin in the Treatment of Bell's Palsy",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Bell Palsy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05755997",
+        "title": "CERebrolysin In CADASIL",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Cadasil"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04751136",
+        "title": "the Effect of Cerebrolysin on Physical and Mental Functions of Down Syndrome",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Down Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04124367",
+        "title": "IMPULSE - StIMulation of Brain Plasticity to Improve Upper Limb Recovery After StrokE",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Chronic Stroke",
+          "Subacute Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Cerebrolysin%22%5Btiab%5D+OR+%22FPF-1070%22%5Btiab%5D+OR+%22porcine+brain-derived+peptide+preparation%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 642,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "38948647",
+        "title": "Current neuroprotective agents in stroke.",
+        "year": "2024",
+        "journal": "Turkish journal of physical medicine and rehabilitation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27918088",
+        "title": "Cerebrolysin for acute ischaemic stroke.",
+        "year": "2016",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23805635",
+        "title": "[Cerebrolysin for acute ischemic stroke].",
+        "year": "2013",
+        "journal": "Vestnik Rossiiskoi akademii meditsinskikh nauk",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31710397",
+        "title": "Cerebrolysin for vascular dementia.",
+        "year": "2019",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26083192",
+        "title": "Cerebrolysin for acute ischaemic stroke.",
+        "year": "2015",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32662068",
+        "title": "Cerebrolysin for acute ischaemic stroke.",
+        "year": "2020",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28430363",
+        "title": "Cerebrolysin for acute ischaemic stroke.",
+        "year": "2017",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40722733",
+        "title": "Is Cerebrolysin Useful in Psychiatry Disorders?",
+        "year": "2025",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30961868",
+        "title": "Nanodelivery of cerebrolysin reduces pathophysiology of Parkinson's disease.",
+        "year": "2019",
+        "journal": "Progress in brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20155999",
+        "title": "Spotlight on cerebrolysin in dementia.",
+        "year": "2010",
+        "journal": "CNS drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23440834",
+        "title": "Cerebrolysin for vascular dementia.",
+        "year": "2013",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32621476",
+        "title": "[Cognitive rehabilitation of patients with neurodegenerative diseases].",
+        "year": "2020",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36411485",
+        "title": "Cerebrolysin induces hair repigmentation associated to MART-1/Melan-A reactivation.",
+        "year": "2022",
+        "journal": "European journal of medical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35268364",
+        "title": "Role and Impact of Cerebrolysin for Ischemic Stroke Care.",
+        "year": "2022",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42054336",
+        "title": "[Therapy prospects for post-stroke aphasia].",
+        "year": "2026",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27827552",
+        "title": "Alzheimer's disease: cerebrolysin and nanotechnology as a therapeutic strategy.",
+        "year": "2016",
+        "journal": "Neurodegenerative disease management",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22013558",
+        "title": "Cerebrolysin in Alzheimer's disease.",
+        "year": "2011",
+        "journal": "Drugs of today (Barcelona, Spain : 1998)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37309634",
+        "title": "Cerebrolysin Amelioration of Spinal Cord Ischemia/ Reperfusion Injury in Rabbit Model.",
+        "year": "2023",
+        "journal": "Turkish neurosurgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41460391",
+        "title": "Cerebrolysin Ameliorates Age-Induced Dendritic Spine Degeneration and Memory Decline in C57BL6 Mice.",
+        "year": "2025",
+        "journal": "Neurochemical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37239783",
+        "title": "Cost-Effectiveness of Cerebrolysin after Ischemic Stroke: Secondary Analysis of the CARS Study.",
+        "year": "2023",
+        "journal": "Healthcare (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36979317",
+        "title": "Cerebrolysin in Patients with TBI: Systematic Review and Meta-Analysis.",
+        "year": "2023",
+        "journal": "Brain sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39055722",
+        "title": "Life-Threatening Anaphylaxis due to Cerebrolysin®.",
+        "year": "2024",
+        "journal": "Case reports in neurological medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37273080",
+        "title": "Cerebrolysin reduces excitotoxicity by modulation of cell-death proteins in delayed hours of ischemic reperfusion injury.",
+        "year": "2023",
+        "journal": "Metabolic brain disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19848437",
+        "title": "Cerebrolysin: a review of its use in dementia.",
+        "year": "2009",
+        "journal": "Drugs & aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36333611",
+        "title": "Cerebrolysin Alleviating Effect on Glutamate-Mediated Neuroinflammation Via Glutamate Transporters and Oxidative Stress.",
+        "year": "2022",
+        "journal": "Journal of molecular neuroscience : MN",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41204270",
+        "title": "Cerebrolysin ameliorates ketamine-mediated anxiety and cognitive impairments via modulation of mitochondrial function and CREB/PGC-1α pathway.",
+        "year": "2025",
+        "journal": "Molecular brain",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38734304",
+        "title": "Acute Combined Cerebrolysin and Nicotinamide Administration Promote Cognitive Recovery Through Neuronal Changes in the Hippocampus of Rats with Permanent Middle Cerebral Artery Occlusion.",
+        "year": "2024",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39044922",
+        "title": "QEEG indices in traumatic brain injury - insights from the CAPTAIN RTMS trial.",
+        "year": "2024",
+        "journal": "Journal of medicine and life",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36155516",
+        "title": "Modulation of Amyloid-β and Tau in Alzheimer's Disease Plasma Neuronal-Derived Extracellular Vesicles by Cerebrolysin® and Donepezil.",
+        "year": "2022",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32779216",
+        "title": "Natural products present neurotrophic properties in neurons of the limbic system in aging rodents.",
+        "year": "2020",
+        "journal": "Synapse (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37892776",
+        "title": "Cerebrolysin in Patients with Subarachnoid Hemorrhage: A Systematic Review and Meta-Analysis.",
+        "year": "2023",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38062874",
+        "title": "Treatment with Cerebrolysin Prolongs Lifespan in a Mouse Model of Cerebral Autosomal Dominant Arteriopathy with Subcortical Infarcts and Leukoencephalopathy.",
+        "year": "2024",
+        "journal": "Advanced biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30004268",
+        "title": "Cerebrolysin: a multi-target drug for recovery after stroke.",
+        "year": "2018",
+        "journal": "Expert review of neurotherapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33205930",
+        "title": "[The use of neuroprotectors in the treatment of late depression].",
+        "year": "2020",
+        "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39113920",
+        "title": "Cerebrolysin Concentrate: Therapeutic Potential for Severe Oral Apraxia After Stroke: A Case Report.",
+        "year": "2024",
+        "journal": "Brain & NeuroRehabilitation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11145001",
+        "title": "Neurotrophic effects of FPF-1070 (Cerebrolysin) on cultured neurons from chicken embryo dorsal root ganglia, ciliary ganglia, and sympathetic trunks.",
+        "year": "2000",
+        "journal": "Journal of neural transmission (Vienna, Austria : 1996)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38897418",
+        "title": "The administration of Cerebrolysin elicits neuroprotective and neurorepair effects in an animal model of type 1 diabetes mellitus.",
+        "year": "2024",
+        "journal": "Behavioural brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28131658",
+        "title": "Cerebrolysin reduces mechanical allodynia in a rodent model of peripheral inflammation.",
+        "year": "2017",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34493699",
+        "title": "Role of Cerebrolysin® in Rehabilitation in Ischemic Stroke: A Case Report.",
+        "year": "2021",
+        "journal": "The American journal of case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28458521",
+        "title": "Cerebrolysin for functional recovery in patients with acute ischemic stroke: a meta-analysis of randomized controlled trials.",
+        "year": "2017",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

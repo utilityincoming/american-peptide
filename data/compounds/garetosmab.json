@@ -1,0 +1,310 @@
+{
+  "slug": "garetosmab",
+  "name": "Garetosmab",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 150000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA761508"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GARETOSMAB%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Garetosmab+OR+REGN2477+OR+Pasatru+OR+garetosmab-grts&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 10,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07559513",
+        "title": "A Study to Investigate the Safety, Pharmacokinetics (PK), and Efficacy of Garetosmab in Children and Adolescents With Fibrodysplasia Ossificans Progressiva (FOP)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Fibrodysplasia Ossificans Progressiva",
+          "FOP"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05394116",
+        "title": "A Study to Assess Safety, Tolerability and Efficacy of Garetosmab Versus Placebo Administered Intravenously (IV) in Adult Participants With Fibrodysplasia Ossificans Progressiva (FOP)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Fibrodysplasia Ossificans Progressiva"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04577820",
+        "title": "Study to Assess the Efficacy and Safety of Garetosmab in Japanese Adult Patients With Fibrodysplasia Ossificans Progressiva (FOP)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Fibrodyplasia Ossificans Progressiva (FOP)",
+          "Heterotopic Ossification (HO)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06299098",
+        "title": "A Study to Test if Trevogrumab or Trevogrumab With Garetosmab When Taken With Semaglutide is Safe and How Well They Work in Adult Patients With Obesity for Weight Loss, Fat Loss, and Lean Mass Preservation",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03710941",
+        "title": "Safety and Efficacy of REGN2477+REGN1033 in Patients With Sporadic Inclusion Body Myositis",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Sporadic Inclusion Body Myositis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03188666",
+        "title": "A Study to Examine the Safety, Tolerability and Effects on Abnormal Bone Formation of REGN2477 in Patients With Fibrodysplasia Ossificans Progressiva",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Fibrodysplasia Ossificans Progressiva"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06970405",
+        "title": "Study of Safety and Effects of Garetosmab in Healthy Obese Men and Post-Menopausal Women",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02943239",
+        "title": "Study of Safety, Tolerability, and Pharmacokinetics of REGN2477 Alone and in Combination With REGN1033 in Healthy Postmenopausal Women and Healthy Adult Men",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02870400",
+        "title": "A Study to Examine the Safety and Tolerability of Single Ascending Doses of REGN2477",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07301450",
+        "title": "An Expanded Access Program of Garetosmab in Adult Patients With Fibrodysplasia Ossificans Progressiva (FOP)",
+        "phases": [
+          "NA"
+        ],
+        "status": "APPROVED_FOR_MARKETING",
+        "conditions": [
+          "Fibrodysplasia Ossificans Progressiva (FOP)"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Garetosmab%22%5Btiab%5D+OR+%22REGN2477%22%5Btiab%5D+OR+%22Pasatru%22%5Btiab%5D+OR+%22garetosmab-grts%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 19,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "42798232",
+        "title": "Garetosmab-grts.",
+        "year": "2026",
+        "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37770652",
+        "title": "Garetosmab in fibrodysplasia ossificans progressiva: a randomized, double-blind, placebo-controlled phase 2 trial.",
+        "year": "2023",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39481534",
+        "title": "The impact of weight loss on fat-free mass, muscle, bone and hematopoiesis health: Implications for emerging pharmacotherapies aiming at fat reduction and lean mass preservation.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38254701",
+        "title": "How Activin A Became a Therapeutic Target in Fibrodysplasia Ossificans Progressiva.",
+        "year": "2024",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33459118",
+        "title": "Antibodies to watch in 2021.",
+        "year": "2021",
+        "journal": "mAbs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39395655",
+        "title": "Comparison of PET/CT versus CT only in the assessment of new heterotopic ossification bone lesions in patients with fibrodysplasia ossificans progressiva.",
+        "year": "2025",
+        "journal": "Bone",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43123492",
+        "title": "Garetosmab: First Approval.",
+        "year": "2026",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39216107",
+        "title": "Characterization of flare-ups and impact of garetosmab in adults with fibrodysplasia ossificans progressiva: a post hoc analysis of the randomized, double-blind, placebo-controlled LUMINA-1 trial.",
+        "year": "2024",
+        "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41017808",
+        "title": "A Narrative Review of Phase II and III Clinical Trials for the Pharmacological Treatment of Fibrodysplasia Ossificans Progressiva (FOP): Efficacy, Safety, and Challenges in Treatment Strategies.",
+        "year": "2025",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41178728",
+        "title": "Pharmacological intervention: Challenges and promising outcomes for fat loss and preservation of lean body mass in the treatment of overweight and type 2 diabetes.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39223366",
+        "title": "INHBA promotes tumor growth and induces resistance to PD-L1 blockade by suppressing IFN-γ signaling.",
+        "year": "2025",
+        "journal": "Acta pharmacologica Sinica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32557665",
+        "title": "Pharmacokinetics and Pharmacodynamics of Garetosmab (Anti-Activin A): Results From a First-in-Human Phase 1 Study.",
+        "year": "2020",
+        "journal": "Journal of clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37694449",
+        "title": "Garetosmab in Fibrodysplasia Ossificans Progressiva: Clinical Pharmacology Results from the Phase 2 LUMINA-1 Trial.",
+        "year": "2024",
+        "journal": "Journal of clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40033065",
+        "title": "A Generic Detection Method for the Doping Control Analysis of Fc-Fusion Proteins and Monoclonal Antibodies in Equine Plasma.",
+        "year": "2025",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41806277",
+        "title": "Content Validation of the Flares Diary: A Qualitative Analysis of the Flares Experience Within the Fibrodysplasia Ossificans Progressiva (FOP) Population.",
+        "year": "2026",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43020651",
+        "title": "Alcohol-induced hepatic secretome identifies the FSTL3-activin A-ActRII axis as a therapeutic target in alcohol-related liver disease.",
+        "year": "2026",
+        "journal": "Gut",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42805227",
+        "title": "Efficacy and safety of garetosmab, an activin A-blocking antibody, in fibrodysplasia ossificans progressiva (OPTIMA): a randomised, double-blind, placebo-controlled, phase 3 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42962877",
+        "title": "YAP-driven Activin A signaling links invasion to genotoxic-stress adaptation in a human epithelial cancer model of platinum resistance.",
+        "year": "2027",
+        "journal": "The international journal of biochemistry & cell biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43014326",
+        "title": "Trevogrumab (anti-GDF8) with or without garetosmab (anti-activin A) for prevention of muscle loss during semaglutide-induced weight reduction in people with obesity (COURAGE): a two-part, phase 2, double-blind, placebo-controlled, randomised trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

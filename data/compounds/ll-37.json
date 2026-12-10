@@ -1,0 +1,379 @@
+{
+  "slug": "ll-37",
+  "name": "LL-37",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C205H340N60O53",
+    "source": "pubchem:16198951"
+  },
+  "molecularWeight": {
+    "value": 4493.3,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:16198951)",
+    "note": "Average mass of C205H340N60O53 with IUPAC standard atomic weights; PubChem reports 4493."
+  },
+  "cas": {
+    "value": "154947-66-7",
+    "source": "pubchem:16198951#xrefs-RN",
+    "note": "PubChem also lists 597562-32-8."
+  },
+  "pubchemCid": {
+    "value": 16198951,
+    "source": "pubchem:16198951"
+  },
+  "sequence": {
+    "value": "LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:16198951",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22HCAP-18%20FRAGMENT%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=LL-37+OR+Cathelicidin+OR+%22hCAP-18+fragment%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 3,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06867250",
+        "title": "Peri-implant Vitamin D and Cathelicidin (LL-37) Levels",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Peri-Implantitis and Peri-implant Mucositis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04292548",
+        "title": "Salivary TAS, TOS, LL-37 and Dental Status in Passive Smoking Children",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Passive Smoking",
+          "Oxidative Stress",
+          "Dental Caries",
+          "Children"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03923218",
+        "title": "Effects of Smoking and Vitamin D3 on the Levels of Human Cathelicidin Peptide LL-37",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Periodontitis"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22LL-37%22%5Btiab%5D+OR+%22Cathelicidin%22%5Btiab%5D+OR+%22hCAP-18+fragment%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 4397,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "32947991",
+        "title": "Psoriasis and Antimicrobial Peptides.",
+        "year": "2020",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36497142",
+        "title": "Cathelicidin-Related Antimicrobial Peptide Negatively Regulates Bacterial Endotoxin-Induced Glial Activation.",
+        "year": "2022",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36413063",
+        "title": "Nanomolar LL-37 induces permeability of a biomimetic mitochondrial membrane.",
+        "year": "2022",
+        "journal": "Nanoscale",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37090695",
+        "title": "Role of antimicrobial peptide cathelicidin in thrombosis and thromboinflammation.",
+        "year": "2023",
+        "journal": "Frontiers in immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38642493",
+        "title": "Vitamin D triggers hCAP18/LL-37 production: Implications for LL-37-induced human osteoblast cytotoxicity.",
+        "year": "2024",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39770352",
+        "title": "Effects of the Tobacco Defensin NaD1 Against Susceptible and Resistant Strains of Candida albicans.",
+        "year": "2024",
+        "journal": "Pathogens (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40063262",
+        "title": "Human antimicrobial/host defense peptide LL-37 may prevent the spread of a local infection through multiple mechanisms: an update.",
+        "year": "2025",
+        "journal": "Inflammation research : official journal of the European Histamine Research Society ... [et al.]",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35930707",
+        "title": "Engineered Exosomes Containing Cathelicidin/LL-37 Exhibit Multiple Biological Functions.",
+        "year": "2022",
+        "journal": "Advanced healthcare materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33202331",
+        "title": "Role of 4-hydroxybutyrate in increased resistance to surgical site infections associated with surgical meshes.",
+        "year": "2021",
+        "journal": "Biomaterials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37042619",
+        "title": "A Self-Healing Multifunctional Hydrogel System Accelerates Diabetic Wound Healing through Orchestrating Immunoinflammatory Microenvironment.",
+        "year": "2023",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16630942",
+        "title": "Cathelicidin deficiency predisposes to eczema herpeticum.",
+        "year": "2006",
+        "journal": "The Journal of allergy and clinical immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26556394",
+        "title": "The human cathelicidin LL-37--A pore-forming antibacterial peptide and host-cell modulator.",
+        "year": "2016",
+        "journal": "Biochimica et biophysica acta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35038500",
+        "title": "Endogenous cathelicidin is required for protection against ZIKV-caused testis damage via inactivating virons.",
+        "year": "2022",
+        "journal": "Antiviral research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36707289",
+        "title": "Vitamin D and cathelicidin levels and susceptibility to Mycobacterium tuberculosis infection acquisition in household contacts.",
+        "year": "2023",
+        "journal": "Enfermedades infecciosas y microbiologia clinica (English ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32019695",
+        "title": "Cathelicidin LL-37 (an antimicrobial peptide)-induced colistin dependence in Acinetobacter baumannii.",
+        "year": "2020",
+        "journal": "Diagnostic microbiology and infectious disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16751768",
+        "title": "The antimicrobial peptide cathelicidin protects the urinary tract against invasive bacterial infection.",
+        "year": "2006",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38287973",
+        "title": "Salivary Cathelicidin (LL-37) in Children and Adolescents Living with HIV.",
+        "year": "2024",
+        "journal": "Biomedicine hub",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39728453",
+        "title": "Cathelicidin: Insights into Its Impact on Metabolic Syndrome and Chronic Inflammation.",
+        "year": "2024",
+        "journal": "Metabolites",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36781570",
+        "title": "Antibiofilm properties of cathelicidin LL-37: an in-depth review.",
+        "year": "2023",
+        "journal": "World journal of microbiology & biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24454930",
+        "title": "Antimicrobial cathelicidin peptide LL-37 inhibits the LPS/ATP-induced pyroptosis of macrophages by dual mechanism.",
+        "year": "2014",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26978373",
+        "title": "Potential Use of Antimicrobial Peptides as Vaginal Spermicides/Microbicides.",
+        "year": "2016",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40735968",
+        "title": "Cathelicidin regulates goblet cell mucus secretion and mucus-associated proteins in Citrobacter rodentium-induced colitis.",
+        "year": "2025",
+        "journal": "Gut microbes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12960280",
+        "title": "Cathelicidins, multifunctional peptides of the innate immunity.",
+        "year": "2004",
+        "journal": "Journal of leukocyte biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35954305",
+        "title": "LL-37, a Multi-Faceted Amphipathic Peptide Involved in NETosis.",
+        "year": "2022",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32604872",
+        "title": "Cathelicidin-Related Antimicrobial Peptide Regulates CD73 Expression in Mouse Th17 Cells via p38.",
+        "year": "2020",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36421248",
+        "title": "Novel Alligator Cathelicidin As-CATH8 Demonstrates Anti-Infective Activity against Clinically Relevant and Crocodylian Bacterial Pathogens.",
+        "year": "2022",
+        "journal": "Antibiotics (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38010345",
+        "title": "Endopeptidase O promotes Streptococcus suis immune evasion by cleaving the host- defence peptide cathelicidins.",
+        "year": "2023",
+        "journal": "Virulence",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25336727",
+        "title": "Cathelicidin augments epithelial receptivity and pathogenesis in experimental Escherichia coli cystitis.",
+        "year": "2015",
+        "journal": "The Journal of infectious diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25089904",
+        "title": "Human cathelicidin production by the cervix.",
+        "year": "2014",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29077044",
+        "title": "Inhibition of Human Kallikrein 5 Protease by Triterpenoids from Natural Sources.",
+        "year": "2017",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15778507",
+        "title": "Pulmonary defense and the human cathelicidin hCAP-18/LL-37.",
+        "year": "2005",
+        "journal": "Immunologic research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38271479",
+        "title": "Cathelicidin peptide analogues inhibit EV71 infection through blocking viral entry and uncoating.",
+        "year": "2024",
+        "journal": "PLoS pathogens",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40285744",
+        "title": "Assessment of serum cathelicidin in chronic spontaneous urticaria patients.",
+        "year": "2025",
+        "journal": "The Egyptian journal of immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39052704",
+        "title": "Antileishmanial Activity of Cathelicidin and its Modulation by Leishmania donovani in a cAMP Response Element Modulator-Dependent Manner in Infection.",
+        "year": "2024",
+        "journal": "The Journal of infectious diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25565877",
+        "title": "Cathelicidin suppresses colon cancer development by inhibition of cancer associated fibroblasts.",
+        "year": "2015",
+        "journal": "Clinical and experimental gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28272976",
+        "title": "Cathelicidin peptide rescues G. mellonella infected with B. anthracis.",
+        "year": "2018",
+        "journal": "Virulence",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36614313",
+        "title": "The Antimicrobial Peptide Cathelicidin Exerts Immunomodulatory Effects via Scavenger Receptors.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38057654",
+        "title": "Antifungal properties of cathelicidin LL-37: current knowledge and future research directions.",
+        "year": "2023",
+        "journal": "World journal of microbiology & biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26434733",
+        "title": "Unique features of human cathelicidin LL-37.",
+        "year": "2015",
+        "journal": "BioFactors (Oxford, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27117377",
+        "title": "LL-37: Cathelicidin-related antimicrobial peptide with pleiotropic activity.",
+        "year": "2016",
+        "journal": "Pharmacological reports : PR",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

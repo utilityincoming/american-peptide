@@ -3,7 +3,7 @@
 // @type, and no null, empty string, empty array or empty object at any depth.
 
 import { describe, it, expect } from 'vitest'
-import { getCompoundRecord } from './compound-source'
+import { getCompoundRecord } from './compound-records'
 import { presentCompound, compoundEntityInput } from './compound-presenter'
 import { molecularEntityJsonLd, breadcrumbJsonLd, faqPageJsonLd, datasetJsonLd } from './schema'
 import { getPeptideBySlug } from './peptides'
@@ -29,8 +29,7 @@ describe('catalog JSON-LD shape', () => {
   for (const slug of ALL_SLUGS) {
     it(slug, () => {
       const p = getPeptideBySlug(slug)!
-      const found = getCompoundRecord(slug)!
-      const input = { ...compoundEntityInput(presentCompound(found.record, found.origin)), shortDescription: p.shortDescription, aliases: p.aliases }
+      const input = { ...compoundEntityInput(presentCompound(getCompoundRecord(slug)!)), shortDescription: p.shortDescription, aliases: p.aliases }
       const blocks: [string, unknown][] = [
         ['MolecularEntity', molecularEntityJsonLd(input)],
         ['Dataset', datasetJsonLd(input)],

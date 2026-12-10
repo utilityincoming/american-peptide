@@ -1,0 +1,392 @@
+{
+  "slug": "pemvidutide",
+  "name": "Pemvidutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ALT-801%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pemvidutide+OR+ALT-801&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 16,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07795164",
+        "title": "Phase 3 Study of the Efficacy, Safety, and Clinical Outcomes of Pemvidutide in MASH",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Dysfunction-Associated Steatohepatitis (MASH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07009860",
+        "title": "RESTORE TRIAL: Study of the Efficacy and Safety of Pemvidutide in the Treatment of Alcohol-Associated Liver Disease (ALD)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Alcohol-associated Liver Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06987513",
+        "title": "RECLAIM STUDY: Phase 2 Study of the Efficacy and Safety of Pemvidutide in the Treatment of Alcohol Use Disorder (AUD) in Subjects With Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Alcohol Use Disorder (AUD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05989711",
+        "title": "IMPACT TRIAL: Efficacy and Safety of Pemvidutide in Subjects With Nonalcoholic Steatohepatitis (NASH)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Non-Alcoholic Steatohepatitis (NASH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05295875",
+        "title": "Efficacy and Safety of ALT-801 in the Treatment of Obesity",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity/Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01670994",
+        "title": "QUILT-3.020: A Study of ALT-801 in Patients With Relapsed or Refractory Multiple Myeloma",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Relapsed or Refractory Multiple Myeloma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01625260",
+        "title": "A Study of ALT-801 in Patients With Bacillus Calmette-Guerin (BCG) Failure Non-Muscle Invasive Bladder Cancer",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Non-muscle Invasive Bladder Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01326871",
+        "title": "A Study of ALT-801 in Combination With Cisplatin and Gemcitabine in Muscle Invasive or Metastatic Urothelial Cancer",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Transitional Cell Carcinoma of Bladder",
+          "Urethra Cancer",
+          "Ureter Cancer",
+          "Malignant Tumor of Renal Pelvis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01029873",
+        "title": "QUILT-2.008: Study of ALT-801 With Cisplatin in Patients With Metastatic Melanoma",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Metastatic Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05292911",
+        "title": "Extension of ALT-801 in Diabetic and Non-Diabetic Overweight and Obese Subjects With (NAFLD)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Non-Alcoholic Fatty Liver Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05134662",
+        "title": "ALT-801 in Overweight and Obese Subjects With Type 2 Diabetes Mellitus (T2DM)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05006885",
+        "title": "ALT-801 in Diabetic and Non-Diabetic Overweight and Obese Subjects With Non-alcoholic Fatty Liver Disease (NAFLD)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Non-Alcoholic Fatty Liver Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04972396",
+        "title": "Pemvidutide (ALT-801) DDI Study in Healthy Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "NASH - Nonalcoholic Steatohepatitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04561245",
+        "title": "ALT-801 (Pemvidutide) in Healthy Overweight and Obese Volunteers to Study Safety and Tolerability",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Nonalcoholic Steatohepatitis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01478074",
+        "title": "ALT-801-activated Natural Killer Cells After FLAG Induction for Acute Myeloid Leukemia",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Acute Myeloid Leukemia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00496860",
+        "title": "Safety and Efficacy Study of ALT-801 to Treat Progressive Metastatic Malignancies",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Progressive Metastatic Malignancies"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Pemvidutide%22%5Btiab%5D+OR+%22ALT-801%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 20,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "39002641",
+        "title": "Effect of pemvidutide, a GLP-1/glucagon dual receptor agonist, on MASLD: A randomized, double-blind, placebo-controlled study.",
+        "year": "2025",
+        "journal": "Journal of hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41661442",
+        "title": "Systemic Pharmacokinetic Principles of Therapeutic Peptides.",
+        "year": "2026",
+        "journal": "Clinical pharmacokinetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40081498",
+        "title": "Multifunctional incretin peptides in therapies for type 2 diabetes, obesity and associated co-morbidities.",
+        "year": "2025",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41352959",
+        "title": "The dual GLP-1-glucagon agonist pemvidutide in MASH: a phase 2b trial.",
+        "year": "2025",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39676791",
+        "title": "Approved and Emerging Hormone-Based Anti-Obesity Medications: A Review Article.",
+        "year": "2024",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41362110",
+        "title": "Muscle Loss in Obesity Therapy as a Therapeutic Target: Trial Design and Endpoints for Regulatory Discussions.",
+        "year": "2025",
+        "journal": "Journal of cachexia, sarcopenia and muscle",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41113119",
+        "title": "Safety and efficacy of 24 weeks of pemvidutide in metabolic dysfunction-associated steatotic liver disease: A randomized, controlled clinical trial.",
+        "year": "2025",
+        "journal": "JHEP reports : innovation in hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41237796",
+        "title": "Safety and efficacy of weekly pemvidutide versus placebo for metabolic dysfunction-associated steatohepatitis (IMPACT): 24-week results from a multicentre, randomised, double-blind, phase 2b study.",
+        "year": "2025",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41696398",
+        "title": "Glucagon-like peptide 1 receptor agonists in substance use disorders: A systematic review of ClinicalTrials.Gov.",
+        "year": "2026",
+        "journal": "Addictive behaviors reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40734920",
+        "title": "Review: Special Issue: Real-world evidence on the use of GLP1 receptor agonists: Emerging concepts in obesity management: focus on glucagon receptor agonist combinations.",
+        "year": "2025",
+        "journal": "Drugs in context",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20383346",
+        "title": "Gateways to clinical trials.",
+        "year": "2010",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41879841",
+        "title": "Efficacy and safety of pemvidutide in metabolic dysfunction-associated steatohepatitis: a GRADE-assessed meta-analysis of randomized controlled trials.",
+        "year": "2026",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35461369",
+        "title": "Effects of ALT-801, a GLP-1 and glucagon receptor dual agonist, in a translational mouse model of non-alcoholic steatohepatitis.",
+        "year": "2022",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40063921",
+        "title": "Current priorities in research on metabolic-associated fatty liver disease based on the results of EASL - 2024.",
+        "year": "2025",
+        "journal": "Polski merkuriusz lekarski : organ Polskiego Towarzystwa Lekarskiego",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42529769",
+        "title": "Efficacy and Safety of Dual and Triple Glucagon-Like Peptide-1-Based Polyagonists in Metabolic Dysfunction-Associated Steatotic Liver Disease and Steatohepatitis: A Systematic Review and Meta-Analysis.",
+        "year": "2026",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43027901",
+        "title": "From Oxyntomodulin to Retatrutide: A Translational Review of Metabolic Polyagonism.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43002386",
+        "title": "GLP-1/Glucagon Receptor Dual Agonists for Metabolic Dysfunction-Associated Steatohepatitis and Steatotic Liver Disease (MASH/MASLD): A Systematic Review and Meta-Analysis.",
+        "year": "2026",
+        "journal": "Digestive diseases (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43014327",
+        "title": "Safety and efficacy of weekly pemvidutide versus placebo for metabolic dysfunction-associated steatohepatitis (IMPACT): 48-week results from a multicentre, randomised, double-blind, phase 2b study.",
+        "year": "2027",
+        "journal": "The lancet. Gastroenterology & hepatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21994418",
+        "title": "Phase I trial of ALT-801, an interleukin-2/T-cell receptor fusion protein targeting p53 (aa264-272)/HLA-A*0201 complex, in patients with advanced malignancies.",
+        "year": "2011",
+        "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43099378",
+        "title": "Dual GLP-1/glucagon receptor agonists in metabolic dysfunction-associated steatotic liver disease: a meta-analysis of randomized controlled trials.",
+        "year": "2026",
+        "journal": "BMC gastroenterology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

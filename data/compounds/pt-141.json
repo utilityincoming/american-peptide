@@ -1,0 +1,457 @@
+{
+  "slug": "pt-141",
+  "name": "PT-141",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C50H68N14O10",
+    "source": "pubchem:9941379"
+  },
+  "molecularWeight": {
+    "value": 1025.2,
+    "unit": "g/mol",
+    "source": "pubchem:9941379"
+  },
+  "cas": {
+    "value": "189691-06-3",
+    "source": "pubchem:9941379#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 9941379,
+    "source": "pubchem:9941379"
+  },
+  "sequence": {
+    "value": "LDHFRWK",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: Nle as Leu; lactam Asp–Lys; N-acetyl."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA210557"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22BREMELANOTIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=PT-141+OR+Bremelanotide+OR+Vyleesi&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 10,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06867835",
+        "title": "Single Dose of Vyleesi in Lactating Female Subjects to Measure the Concentration of Bremelanotide in Breast Milk",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Lactating Mother"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04179734",
+        "title": "Role of the Melanocortin-4 Receptor in Hypoactive Sexual Desire Disorder",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypoactive Sexual Desire Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04943068",
+        "title": "A Phase 3, Bridging, Multicenter, Randomized, Double-blind, Placebo-controlled, Parallel-group Trial to Evaluate the Efficacy and Safety of Subcutaneously Administered Bremelanotide in Premenopausal Women With Hypoactive Sexual Desire Disorder (With or Without Decreased Arousal)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypoactive Sexual Desire Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02338960",
+        "title": "2. Study to Evaluate the Efficacy/Safety of Bremelanotide in Premenopausal Women With Hypoactive Sexual Desire Disorder",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypoactive Sexual Desire Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02333071",
+        "title": "1. Study to Evaluate the Efficacy/Safety of Bremelanotide in Premenopausal Women With Hypoactive Sexual Desire Disorder",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypoactive Sexual Desire Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06565611",
+        "title": "A Phase 2 Study Evaluating the Co-Administration of Bremelanotide With Tirzepatide for the Treatment of Obesity",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05709444",
+        "title": "A Phase IIb, Multicenter, Open-Label, Prospective Study of Bremelanotide in Diabetic Kidney Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01382719",
+        "title": "Bremelanotide in Premenopausal Women With Female Sexual Arousal Disorder and/or Hypoactive Sexual Desire Disorder",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Female Sexual Arousal Disorder",
+          "Hypoactive Sexual Desire Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00425256",
+        "title": "Evaluate the Safety and Efficacy of Bremelanotide in Women With Female Sexual Arousal Disorder (FSAD)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sexual Arousal Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03973047",
+        "title": "Study to Evaluate Rate of Nausea in Healthy Premenopausal Female Subjects Treated With Single Dose of Bremelanotide Alone or With Zofran",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nausea"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22PT-141%22%5Btiab%5D+OR+%22Bremelanotide%22%5Btiab%5D+OR+%22Vyleesi%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 115,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31429064",
+        "title": "Bremelanotide: First Approval.",
+        "year": "2019",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35147466",
+        "title": "Safety Profile of Bremelanotide Across the Clinical Development Program.",
+        "year": "2022",
+        "journal": "Journal of women's health (2002)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31369224",
+        "title": "Bremelanotide.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15134289",
+        "title": "PT-141 Palatin.",
+        "year": "2004",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36242769",
+        "title": "An evaluation of bremelanotide injection for the treatment of hypoactive sexual desire disorder.",
+        "year": "2023",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31893927",
+        "title": "Bremelanotide: New Drug Approved for Treating Hypoactive Sexual Desire Disorder.",
+        "year": "2020",
+        "journal": "The Annals of pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12851303",
+        "title": "PT-141: a melanocortin agonist for the treatment of sexual dysfunction.",
+        "year": "2003",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34510696",
+        "title": "Hypoactive Sexual Desire Disorder in Women: Physiology, Assessment, Diagnosis, and Treatment.",
+        "year": "2021",
+        "journal": "Journal of midwifery & women's health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31599840",
+        "title": "Bremelanotide for the Treatment of Hypoactive Sexual Desire Disorder: Two Randomized Phase 3 Trials.",
+        "year": "2019",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37365323",
+        "title": "Targeting the central melanocortin system for the treatment of metabolic disorders.",
+        "year": "2023",
+        "journal": "Nature reviews. Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30290453",
+        "title": "Bremelanotide: the female Viagra?",
+        "year": "2006",
+        "journal": "Expert review of endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33455598",
+        "title": "The neurobiology of bremelanotide for the treatment of hypoactive sexual desire disorder in premenopausal women.",
+        "year": "2022",
+        "journal": "CNS spectrums",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35076581",
+        "title": "Bremelanotide for Treatment of Female Hypoactive Sexual Desire.",
+        "year": "2022",
+        "journal": "Neurology international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35428435",
+        "title": "Medical Treatment of Female Sexual Dysfunction.",
+        "year": "2022",
+        "journal": "The Urologic clinics of North America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35102537",
+        "title": "Pharmacotherapy for Sexual Dysfunction in Women.",
+        "year": "2022",
+        "journal": "Current psychiatry reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33678061",
+        "title": "Re-Analyzing Phase III Bremelanotide Trials for \"Hypoactive Sexual Desire Disorder\" in Women.",
+        "year": "2021",
+        "journal": "Journal of sex research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34642243",
+        "title": "Bremelanotide and flibanserin for low sexual desire in women: the fallacy of regulatory precedent.",
+        "year": "2021",
+        "journal": "Drug and therapeutics bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123471",
+        "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40543759",
+        "title": "Female Sexual Desire, Arousal, and Orgasmic Dysfunctions: A Systematic Review and Meta-Analysis of Treatment Options.",
+        "year": "2026",
+        "journal": "Journal of minimally invasive gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39197897",
+        "title": "Melanocortin Receptor Agonist Bremelanotide Induces Cell Death and Growth Inhibition in Glioblastoma Cells via Suppression of Survivin Expression.",
+        "year": "2024",
+        "journal": "Anticancer research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35170192",
+        "title": "Effect of bremelanotide on body weight of obese women: Data from two phase 1 randomized controlled trials.",
+        "year": "2022",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17584134",
+        "title": "Melanocortins in the treatment of male and female sexual dysfunction.",
+        "year": "2007",
+        "journal": "Current topics in medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31381550",
+        "title": "Bremelanotide (Vyleesi) for hypoactive sexual desire disorder.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17958619",
+        "title": "Bremelanotide: an overview of preclinical CNS effects on female sexual function.",
+        "year": "2007",
+        "journal": "The journal of sexual medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40678415",
+        "title": "FDA-approved drugs as potential covalent inhibitors of key SARS-CoV-2 proteins: an in silico approach.",
+        "year": "2025",
+        "journal": "Turkish journal of biology = Turk biyoloji dergisi",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35230162",
+        "title": "Prespecified and Integrated Subgroup Analyses from the RECONNECT Phase 3 Studies of Bremelanotide.",
+        "year": "2022",
+        "journal": "Journal of women's health (2002)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31599847",
+        "title": "Long-Term Safety and Efficacy of Bremelanotide for Hypoactive Sexual Desire Disorder.",
+        "year": "2019",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39846877",
+        "title": "Novel Pharmacologic Treatments of Female Sexual Dysfunction.",
+        "year": "2025",
+        "journal": "Clinical obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27181790",
+        "title": "Bremelanotide for female sexual dysfunctions in premenopausal women: a randomized, placebo-controlled dose-finding trial.",
+        "year": "2016",
+        "journal": "Women's health (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35630054",
+        "title": "Management of Hypertension with Female Sexual Dysfunction.",
+        "year": "2022",
+        "journal": "Medicina (Kaunas, Lithuania)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36291616",
+        "title": "Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin.",
+        "year": "2022",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32151051",
+        "title": "2019 FDA TIDES (Peptides and Oligonucleotides) Harvest.",
+        "year": "2020",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35772848",
+        "title": "Finding Our Way From the Bench to the Bedside: The Ethos, Logos, and Pathos of Biomedical Research.",
+        "year": "2022",
+        "journal": "Sexual medicine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15672123",
+        "title": "Gateways to clinical trials.",
+        "year": "2004",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14569381",
+        "title": "[Therapy of erectile dysfunction in 2005].",
+        "year": "2003",
+        "journal": "Der Urologe. Ausg. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34433901",
+        "title": "Structural insights into ligand recognition and activation of the melanocortin-4 receptor.",
+        "year": "2021",
+        "journal": "Cell research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16412534",
+        "title": "Melanocortin peptide therapeutics: historical milestones, clinical studies and commercialization.",
+        "year": "2006",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16395422",
+        "title": "Gateways to clinical trials.",
+        "year": "2005",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15349141",
+        "title": "Gateways to clinical trials.",
+        "year": "2004",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16082427",
+        "title": "Gateways to clinical trials.",
+        "year": "2005",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "slug": "hmg",
+  "name": "HMG (Menotropin)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "no application found",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22HUMAN%20MENOPAUSAL%20GONADOTROPIN%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=HMG+OR+Menotropin+OR+%22Human+menopausal+gonadotropin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 80,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07691073",
+        "title": "Embryo QUAlity in Ovarian Stimulation With hMG.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727684",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology in Polycystic Ovary Syndrome Patients During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Infertility",
+          "Intracytoplasmic Sperm Injection",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727671",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes in Polycystic Ovary Syndrome Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724486",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724343",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04385342",
+        "title": "FSH Followed by HMG vs FSH Plus HMG in IVF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04157725",
+        "title": "Mild Stimulation Protocol Using Clomiphene Citrate for Women With PCOS Undergoing in Vitro Fertilization",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "PCO - Polycystic Ovaries",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03687606",
+        "title": "Efficacy and Safety of Long Term Use of hCG or hCG Plus hMG in Males With Isolated Hypogonadotropic Hypogonadism (IHH)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Isolated Hypogonadotropic Hypogonadism",
+          "Kallmann Syndrome",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03209687",
+        "title": "The Value of Addition of Human Menopausal Gonadotropin Drug Following Oocytes Retrieval in IVF Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03177538",
+        "title": "Corifollitropin Alfa Combined With Menotropin Versus Follitropin and Lutropin Alfa in Expected Suboptimal Responders",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02992808",
+        "title": "Androgenic Profile Following Controlled Ovarian Stimulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02896023",
+        "title": "Predictors of Ovarian Reserve in Infertile Women",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Ovarian Reserve"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02880280",
+        "title": "Human Menopausal Gonadotropin Combining With Human Chorionic Gonadotropin Treat Congenital Hypogonadotropic Hypogonadism",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Kallmann Syndrome",
+          "Hypogonadotropic Hypogonadism"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02785822",
+        "title": "Study to Compare hFSH-HP (Fostipur) and hMG-HP(Meriofert) in Patients With Polycystic Ovary Under a IVF/ICSI Cycle.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02741154",
+        "title": "Role of Aromatase Inhibitor to Enhance Ovulation in Poor Responder During Induction With Short Antagonist Protocol in Cases of ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility Indicated for ICSI"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02738580",
+        "title": "Follicular Steroid Genesis in Controlled Ovarian Stimulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility",
+          "Controlled Ovarian Hyperstimulation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02554279",
+        "title": "MENOPUR® in a Gonadotropin-Releasing Hormone (GnRH) Antagonist Cycle With Single-Blastocyst Transfer in a High Responder Subject Population",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02437032",
+        "title": "Gonadotropin Type in Ovarian Stimulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02412904",
+        "title": "Randomized Controlled Trial Comparing Embryonic Quality in rFSH Versus hMG in IVF Protocol With GnRH Antagonist",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02213627",
+        "title": "Use of Corifolitropin Alfa in Oocyte Donors",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Female Reproductive Problem",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01888744",
+        "title": "Preimplantation Genetic Diagnosis (PGD) With Gonadotropin-releasing Hormone (GnRH) Agonist Versus Antagonist",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Reproductive Endocrinology",
+          "Fertility",
+          "Optimal Stimulation Protocol"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01365936",
+        "title": "hMG or Recombinant FSH on OHSS Prevention in PCOS Patients Undergoing IVF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01345812",
+        "title": "Time-lapse Evaluation of Embryo Development After Stimulation With One of Two Different Gonadotrophins.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Patients for In Vitro Fertilization(IVF)Treatment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01291641",
+        "title": "Effect of Probucol and/or Cilostazol on Mean IMT in Patients With Coronary Heart dIsease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hyperlipidemias"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01212900",
+        "title": "Randomized Trial of Imaging Versus Risk Factor-Based Therapy for Plaque Regression",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Atherosclerosis",
+          "Hypercholesterolemia"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22HMG%22%5Btiab%5D+OR+%22Menotropin%22%5Btiab%5D+OR+%22Human+menopausal+gonadotropin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 17659,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "32416978",
+        "title": "Randomized, assessor-blinded trial comparing highly purified human menotropin and recombinant follicle-stimulating hormone in high responders undergoing intracytoplasmic sperm injection.",
+        "year": "2020",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1576983",
+        "title": "Ovulation stimulation and induction.",
+        "year": "1992",
+        "journal": "Endocrinology and metabolism clinics of North America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10734340",
+        "title": "Induction Of ovulation.",
+        "year": "1999",
+        "journal": "Journal of postgraduate medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40193016",
+        "title": "Human menopausal gonadotropin (HMG) combined different doses of letrozole for treating anovulatory infertility in patients with polycystic ovary syndrome: a randomized controlled trial.",
+        "year": "2025",
+        "journal": "Journal of assisted reproduction and genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30090752",
+        "title": "Human menopausal gonadotropin-induced bioprosthetic valve thrombosis.",
+        "year": "2018",
+        "journal": "Avicenna journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29747963",
+        "title": "The possible effect of human menopausal gonadotropin on the audio-vestibular system.",
+        "year": "2018",
+        "journal": "Auris, nasus, larynx",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37480456",
+        "title": "Highly Purified Human Menopausal Gonadotropin (HP-hMG) Versus Recombinant Follicle-Stimulating Hormone (rFSH) for Controlled Ovarian Stimulation in US Predicted High-Responder Patients: A Cost-Comparison Analysis.",
+        "year": "2023",
+        "journal": "PharmacoEconomics - open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35494204",
+        "title": "The İmpact of Gonadotropin Type on Controlled Ovarian Stimulation and İntrauterine İnsemination Cycle Outcomes.",
+        "year": "2022",
+        "journal": "Journal of human reproductive sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34223253",
+        "title": "Economic evaluation of highly purified human menotropin or recombinant follicle-stimulating hormone for controlled ovarian stimulation in high-responder patients: analysis of the Menopur in Gonadotropin-releasing Hormone Antagonist Single Embryo Transfer-High Responder (MEGASET-HR) trial.",
+        "year": "2020",
+        "journal": "F&S reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24520446",
+        "title": "Human Menopausal Gonadotropin versus Recombinant FSH in Polycystic Ovary Syndrome Patients Undergoing In Vitro Fertilization.",
+        "year": "2013",
+        "journal": "International journal of fertility & sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9466187",
+        "title": "Intrauterine insemination for treatment of male infertility.",
+        "year": "1997",
+        "journal": "International journal of andrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37340371",
+        "title": "Introduce an optimal method of ovarian stimulation in the polycystic ovarian syndrome affected: a randomized controlled trial.",
+        "year": "2023",
+        "journal": "BMC women's health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30254912",
+        "title": "A case of bilateral tubal pregnancy.",
+        "year": "2017",
+        "journal": "Gynecology and minimally invasive therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11155320",
+        "title": "Generic human menopausal gonadotropin (hMG) in place of more costly follicle-stimulating hormone (FSH) for routine ovulation induction.",
+        "year": "2000",
+        "journal": "Journal of assisted reproduction and genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31374027",
+        "title": "Optimal treatment for spermatogenesis in male patients with hypogonadotropic hypogonadism.",
+        "year": "2019",
+        "journal": "Medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39634878",
+        "title": "Available Oocytes rate as a predictor of clinical pregnancy outcomes in controlled ovarian stimulation: A retrospective analysis of 7933 Cycles.",
+        "year": "2024",
+        "journal": "Pakistan journal of medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14607554",
+        "title": "Follitropin-alpha versus human menopausal gonadotropin in an in vitro fertilization program.",
+        "year": "2003",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30402024",
+        "title": "The treatment effect of novel hGHRH homodimer to male infertility hamster.",
+        "year": "2018",
+        "journal": "The Korean journal of physiology & pharmacology : official journal of the Korean Physiological Society and the Korean Society of Pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20500109",
+        "title": "Human menopausal gonadotropin versus highly purified-hMG in controlled ovarian hyperstimulation for in-vitro fertilisation: does purity improve outcome?",
+        "year": "2010",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6783446",
+        "title": "Follicular phase treatment of luteal phase dysfunction.",
+        "year": "1981",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37815736",
+        "title": "Letrozole use in vitrified single-blastocyst transfer cycles is associated with lower risk of large for gestational age infants in patients with polycystic ovary syndrome.",
+        "year": "2023",
+        "journal": "Journal of assisted reproduction and genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34085207",
+        "title": "Application of Pulsed Rhythmic Drug Administration to Ovulation Induction Therapy in PCOS Patients with Clomiphene-Resistance: a Retrospective Research.",
+        "year": "2021",
+        "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39358454",
+        "title": "Comparison of highly purified human menopausal gonadotropin and recombinant follicle stimulating hormone use in patients undergoing in vitro fertilization with progestin-primed ovarian stimulation protocol: a single center retrospective analysis.",
+        "year": "2024",
+        "journal": "Archives of gynecology and obstetrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8513939",
+        "title": "Human chorionic gonadotropin in commercial human menopausal gonadotropin preparations.",
+        "year": "1993",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19340668",
+        "title": "Highly purified hMG achieves better pregnancy rates in IVF cycles but not ICSI cycles compared with recombinant FSH: a meta-analysis.",
+        "year": "2009",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36929184",
+        "title": "Potential role for human menopausal gonadotropin in ovine superovulatory regimens during the breeding season.",
+        "year": "2023",
+        "journal": "Reproduction in domestic animals = Zuchthygiene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31252058",
+        "title": "Controlled ovarian hyperstimulation (COH) parameters associated with euploidy rates in donor oocytes.",
+        "year": "2019",
+        "journal": "European journal of medical genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14680547",
+        "title": "Compositional analyses of a human menopausal gonadotrophin preparation extracted from urine (menotropin). Identification of some of its major impurities.",
+        "year": "2003",
+        "journal": "Reproductive biomedicine online",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17636580",
+        "title": "WITHDRAWN: Follicle-stimulating hormone and human menopausal gonadotropin for ovarian stimulation in assisted reproduction cycles.",
+        "year": "1996",
+        "journal": "The Cochrane database of systematic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25020053",
+        "title": "Comparison of follitropin alfa and urinary gonadotropins in IVF cycles.",
+        "year": "2014",
+        "journal": "Minerva ginecologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2507780",
+        "title": "A short course of menotropin after clomiphene failure in infertile women with luteal phase defects.",
+        "year": "1989",
+        "journal": "The Journal of reproductive medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3115834",
+        "title": "Risk factors for spontaneous abortion in menotropin-treated women.",
+        "year": "1987",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9564642",
+        "title": "Clomiphene citrate-resistant polycystic ovary syndrome. Preventing multifollicular development.",
+        "year": "1998",
+        "journal": "The Journal of reproductive medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42945920",
+        "title": "Follitropin delta versus human menopausal gonadotropin in progestin protocol cycles: a retrospective cohort study using inverse probability of treatment weighting.",
+        "year": "2026",
+        "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39800543",
+        "title": "Comparing highly purified human menopausal gonadotropin and recombinant follicle stimulating hormone in poor ovarian reserve patients undergoing intracytoplasmic sperm injection.",
+        "year": "2024",
+        "journal": "Ceska gynekologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9840707",
+        "title": "Cat eye syndrome with hypogonadotropic hypogonadism.",
+        "year": "1998",
+        "journal": "Internal medicine (Tokyo, Japan)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25480425",
+        "title": "Human recombinant follicle stimulating hormone (rFSH) compared to urinary human menopausal gonadotropin (HMG) for ovarian stimulation in assisted reproduction: a literature review and cost evaluation.",
+        "year": "2015",
+        "journal": "Journal of endocrinological investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28630466",
+        "title": "Comparative effectiveness of 9 ovulation-induction therapies in patients with clomiphene citrate-resistant polycystic ovary syndrome: a network meta-analysis.",
+        "year": "2017",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29345163",
+        "title": "Low dose HP-hMG in an antagonist protocol for IVF in ovulatory and anovulatory patients with high AMH.",
+        "year": "2018",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34038202",
+        "title": "Predictors of pregnancy after intrauterine insemination in women with polycystic ovary syndrome.",
+        "year": "2021",
+        "journal": "The Journal of international medical research",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "slug": "hexarelin",
+  "name": "Hexarelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C47H58N12O6",
+    "source": "pubchem:6918297"
+  },
+  "molecularWeight": {
+    "value": 887,
+    "unit": "g/mol",
+    "source": "pubchem:6918297"
+  },
+  "cas": {
+    "value": "140703-51-1",
+    "source": "pubchem:6918297#xrefs-RN",
+    "note": "PubChem also lists 208251-52-9."
+  },
+  "pubchemCid": {
+    "value": 6918297,
+    "source": "pubchem:6918297"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22HEXARELIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Hexarelin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Hexarelin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 291,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "25278975",
+        "title": "The cardiovascular action of hexarelin.",
+        "year": "2014",
+        "journal": "Journal of geriatric cardiology : JGC",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25045704",
+        "title": "We are ageing.",
+        "year": "2014",
+        "journal": "BioMed research international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37710348",
+        "title": "Hexarelin alleviates apoptosis on ischemic acute kidney injury via MDM2/p53 pathway.",
+        "year": "2023",
+        "journal": "European journal of medical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34856183",
+        "title": "Hexarelin attenuates abdominal aortic aneurysm formation by inhibiting SMC phenotype switch and inflammasome activation.",
+        "year": "2022",
+        "journal": "Microvascular research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34871336",
+        "title": "Hexarelin modulates lung mechanics, inflammation, and fibrosis in acute lung injury.",
+        "year": "2021",
+        "journal": "Drug target insights",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9186261",
+        "title": "Growth hormone-releasing peptides.",
+        "year": "1997",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31526442",
+        "title": "Hexarelin protects cardiac H9C2 cells from angiotensin II-induced hypertrophy via the regulation of autophagy.",
+        "year": "2019",
+        "journal": "Die Pharmazie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19931584",
+        "title": "Hexarelin suppresses high lipid diet and vitamin D3-induced atherosclerosis in the rat.",
+        "year": "2010",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31386895",
+        "title": "Hexarelin attenuates atherosclerosis via inhibiting LOX-1-NF-κB signaling pathway-mediated macrophage ox-LDL uptake in ApoE(-/-) mice.",
+        "year": "2019",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24747279",
+        "title": "One dose of oral hexarelin protects chronic cardiac function after myocardial infarction.",
+        "year": "2014",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34066741",
+        "title": "Hexarelin Modulation of MAPK and PI3K/Akt Pathways in Neuro-2A Cells Inhibits Hydrogen Peroxide-Induced Apoptotic Toxicity.",
+        "year": "2021",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10469018",
+        "title": "Hexarelin as a test of pituitary reserve in patients with pituitary disease.",
+        "year": "1999",
+        "journal": "Clinical endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29883404",
+        "title": "The CD36-PPARγ Pathway in Metabolic Disorders.",
+        "year": "2018",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25645463",
+        "title": "Implications of ghrelin and hexarelin in diabetes and diabetes-associated heart diseases.",
+        "year": "2015",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11322493",
+        "title": "Hexarelin protects H9c2 cardiomyocytes from doxorubicin-induced cell death.",
+        "year": "2001",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10990150",
+        "title": "Does desensitization to hexarelin occur?",
+        "year": "1998",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29756411",
+        "title": "Hexarelin treatment preserves myocardial function and reduces cardiac fibrosis in a mouse model of acute myocardial infarction.",
+        "year": "2018",
+        "journal": "Physiological reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10193871",
+        "title": "Growth hormone in obesity.",
+        "year": "1999",
+        "journal": "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10790589",
+        "title": "Growth hormone-releasing peptides and the cardiovascular system.",
+        "year": "2000",
+        "journal": "Annales d'endocrinologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12379504",
+        "title": "Natural (ghrelin) and synthetic (hexarelin) GH secretagogues stimulate H9c2 cardiomyocyte cell proliferation.",
+        "year": "2002",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10341859",
+        "title": "The effect of chronic hexarelin administration on the pituitary-adrenal axis and prolactin.",
+        "year": "1999",
+        "journal": "Clinical endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32403043",
+        "title": "Hexarelin targets neuroinflammatory pathways to preserve cardiac morphology and function in a mouse model of myocardial ischemia-reperfusion.",
+        "year": "2020",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41766237",
+        "title": "Hexarelin promotes the survival of retinal ganglion cells after optic nerve transection.",
+        "year": "2026",
+        "journal": "Indian journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14615277",
+        "title": "Hexarelin protects rat cardiomyocytes from angiotensin II-induced apoptosis in vitro.",
+        "year": "2004",
+        "journal": "American journal of physiology. Heart and circulatory physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9067986",
+        "title": "Hexarelin stimulation of growth hormone release and mRNA levels in an infant and adult rat model of impaired GHRH function.",
+        "year": "1997",
+        "journal": "Neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9465289",
+        "title": "Growth hormone-releasing peptides and their analogs.",
+        "year": "1998",
+        "journal": "Frontiers in neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18787385",
+        "title": "Feeding behavior during long-term hexarelin administration in young and old rats.",
+        "year": "2008",
+        "journal": "Journal of endocrinological investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22842067",
+        "title": "Chronic administration of hexarelin attenuates cardiac fibrosis in the spontaneously hypertensive rat.",
+        "year": "2012",
+        "journal": "American journal of physiology. Heart and circulatory physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8954038",
+        "title": "Hexarelin-induced growth hormone, cortisol, and prolactin release: a dose-response study.",
+        "year": "1996",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11578108",
+        "title": "Hexarelin--evaluation of factors influencing oral bioavailability and ways to improve absorption.",
+        "year": "2001",
+        "journal": "The Journal of pharmacy and pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28977588",
+        "title": "Hexarelin, a Growth Hormone Secretagogue, Improves Lipid Metabolic Aberrations in Nonobese Insulin-Resistant Male MKR Mice.",
+        "year": "2017",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10611139",
+        "title": "Kinetics and disposition of hexarelin, a peptidic growth hormone secretagogue, in rats.",
+        "year": "2000",
+        "journal": "Drug metabolism and disposition: the biological fate of chemicals",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26811125",
+        "title": "Structure-activity relationship for peptídic growth hormone secretagogues.",
+        "year": "2017",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33368660",
+        "title": "Stimulation of endogenous pulsatile growth hormone secretion by activation of growth hormone secretagogue receptor reduces the fat accumulation and improves the insulin sensitivity in obese mice.",
+        "year": "2021",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18288286",
+        "title": "Hexarelin Signaling to PPARgamma in Metabolic Diseases.",
+        "year": "2008",
+        "journal": "PPAR research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7731497",
+        "title": "Mechanism of action of hexarelin and GHRP-6: analysis of the involvement of GHRH and somatostatin in the rat.",
+        "year": "1995",
+        "journal": "Neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15177700",
+        "title": "Hexarelin decreases slow-wave sleep and stimulates the secretion of GH, ACTH, cortisol and prolactin during sleep in healthy volunteers.",
+        "year": "2004",
+        "journal": "Psychoneuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12144941",
+        "title": "Effects of acute hexarelin administration on cardiac performance in patients with coronary artery disease during by-pass surgery.",
+        "year": "2002",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7716078",
+        "title": "Hexarelin, a potent GHRP analogue: interactions with GHRH and clonidine in young and aged dogs.",
+        "year": "1995",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9250581",
+        "title": "Hexarelin, a novel GHRP-6 analog, stimulates growth hormone (GH) release in a GH-secreting rat cell line (GH1) insensitive to GH-releasing hormone.",
+        "year": "1997",
+        "journal": "Regulatory peptides",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

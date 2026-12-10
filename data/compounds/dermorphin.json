@@ -1,0 +1,337 @@
+{
+  "slug": "dermorphin",
+  "name": "Dermorphin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C40H50N8O10",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 803.9,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "802.89",
+      "source": "computed:average-mass(molecularFormula)"
+    },
+    "note": "Average mass of the catalog formula is 802.89."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22DERMORPHIN%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dermorphin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Dermorphin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 537,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "25376170",
+        "title": "Pharmacokinetics and pharmacodynamics of dermorphin in the horse.",
+        "year": "2015",
+        "journal": "Journal of veterinary pharmacology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21126548",
+        "title": "Dermorphin tetrapeptide analogs as potent and long-lasting analgesics with pharmacological profiles distinct from morphine.",
+        "year": "2011",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9949868",
+        "title": "Opioid peptides from frog skin.",
+        "year": "1998",
+        "journal": "EXS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30986300",
+        "title": "Dermorphin: A Missed Palliative Care Opportunity for Intrathecal Therapy in Oncological Patients?",
+        "year": "2019",
+        "journal": "Pain medicine (Malden, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2510789",
+        "title": "Brain-gut-skin peptides: an update overview.",
+        "year": "1989",
+        "journal": "Archives of histology and cytology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31365470",
+        "title": "Dermorphin [D-Arg2, Lys4] (1-4) amide inhibits below-level heat hypersensitivity in mice after contusive thoracic spinal cord injury.",
+        "year": "2019",
+        "journal": "Pain",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7128688",
+        "title": "Behavioural data on dermorphins in mice.",
+        "year": "1982",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35908903",
+        "title": "Intracerebroventricular Administration of Dermorphin-Dynorphin Analogs Producing Antidepressant-Like Effects through Activation of μ(1)- and κ-Opioid Receptors in Mice.",
+        "year": "2022",
+        "journal": "Biological & pharmaceutical bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6522442",
+        "title": "Distribution and metabolism of dermorphin in rats.",
+        "year": "1984",
+        "journal": "Pharmacological research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2646550",
+        "title": "Dermorphin and related peptides in rat tissues.",
+        "year": "1989",
+        "journal": "Neuropeptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33593255",
+        "title": "Evaluation of Dermorphin Metabolism Using Zebrafish Water Tank Model and Human Liver Microsomes.",
+        "year": "2021",
+        "journal": "Current drug metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41802575",
+        "title": "Dermorphin blocks apneic response to intravenous bolus injection of fentanyl.",
+        "year": "2026",
+        "journal": "Toxicology and applied pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37446618",
+        "title": "Evaluation of Antimicrobial Activities against Various E. coli Strains of a Novel Hybrid Peptide-LENART01.",
+        "year": "2023",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15686545",
+        "title": "Synthesis of dermorphin-(1-4) derivatives catalyzed by proteases in organic solvents.",
+        "year": "2005",
+        "journal": "The journal of peptide research : official journal of the American Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3697765",
+        "title": "Dermorphin inhibits spinal nociceptive flexion reflex in humans.",
+        "year": "1986",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38747985",
+        "title": "Biomimetic Dual-Target Theranostic Nanovaccine Enables Magnetic Resonance Imaging and Chemo/Chemodynamic/Immune Therapy of Glioma.",
+        "year": "2024",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31356898",
+        "title": "Lesions of the Patch Compartment of Dorsolateral Striatum Disrupt Stimulus-Response Learning.",
+        "year": "2019",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9521624",
+        "title": "The rat dermorphin-like immunoreactivity is supported by an aminopeptidase resistant peptide.",
+        "year": "1998",
+        "journal": "Journal of neuroimmunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7828641",
+        "title": "Dermorphin-induced hyperexcitability in hippocampal CA3 and CA1 in vitro.",
+        "year": "1994",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31461266",
+        "title": "Tetrabranched Hetero-Conjugated Peptides as Bifunctional Agonists of the NOP and Mu Opioid Receptors.",
+        "year": "2019",
+        "journal": "Bioconjugate chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3831955",
+        "title": "Structure-activity relationships of dermorphin synthetic analogues.",
+        "year": "1985",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31667902",
+        "title": "The analgesic hybrid of dermorphin/substance P and analog of enkephalin improve wound healing in streptozotocin-induced diabetic rats.",
+        "year": "2020",
+        "journal": "Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35247453",
+        "title": "In vitro and in vivo pharmaco-dynamic study of the novel fentanyl derivatives: Acrylfentanyl, Ocfentanyl and Furanylfentanyl.",
+        "year": "2022",
+        "journal": "Neuropharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32928995",
+        "title": "Role of peripheral sensory neuron mu-opioid receptors in nociceptive, inflammatory, and neuropathic pain.",
+        "year": "2020",
+        "journal": "Regional anesthesia and pain medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6527833",
+        "title": "Dermorphin, a new peptide from amphibian skin, inhibits the nociceptive thalamic neurons firing rate evoked by noxious stimuli.",
+        "year": "1984",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23968852",
+        "title": "Brain-targeting delivery for RNAi neuroprotection against cerebral ischemia reperfusion injury.",
+        "year": "2013",
+        "journal": "Biomaterials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15635652",
+        "title": "Cyclic enkephalin and dermorphin analogues containing a carbonyl bridge.",
+        "year": "2005",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6664249",
+        "title": "Dermorphin: cardiovascular and sympathetic modulation in the anteroventral hypothalamus of conscious rats.",
+        "year": "1983",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38241153",
+        "title": "Peripheral mu-opioid receptor activation by dermorphin [D-Arg2, Lys4] (1-4) amide alleviates behavioral and neurobiological aberrations in rat model of chemotherapy-induced neuropathic pain.",
+        "year": "2024",
+        "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6141770",
+        "title": "Dermorphin: an opioid peptide from amphibian skin which affects endocrine pancreatic function.",
+        "year": "1983",
+        "journal": "Archives internationales de pharmacodynamie et de therapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37331575",
+        "title": "Mu opioid receptor expressing neurons in the rostral ventromedial medulla are the source of mechanical hypersensitivity induced by repeated restraint stress.",
+        "year": "2023",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9986710",
+        "title": "Dermorphin and deltorphin glycosylated analogues: synthesis and antinociceptive activity after systemic administration.",
+        "year": "1999",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8681417",
+        "title": "Structure-activity relationships of dermorphin analogues containing chiral piperazin-2-one and piperazine derivatives.",
+        "year": "1996",
+        "journal": "Chemical & pharmaceutical bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6979743",
+        "title": "Radioimmunoassay of dermorphin-like peptides in mammalian and non-mammalian tissues.",
+        "year": "1981",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2684167",
+        "title": "[Dermorphin: synthesis of analogs and structuro-functional relations].",
+        "year": "1989",
+        "journal": "Bioorganicheskaia khimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32338216",
+        "title": "D-Amino Acids in Peptides from Animals, Including Human: Occurrence, Structure, Bioactivity and Pharmacology.",
+        "year": "2020",
+        "journal": "Current protein & peptide science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1980348",
+        "title": "Electrophysiological effects of dermorphin on locus coeruleus neurons of rat.",
+        "year": "1990",
+        "journal": "Neuropharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2902857",
+        "title": "Dermorphin analogs: resistance to in vitro enzymatic degradation is not always increased by additional D-amino acid substitutions.",
+        "year": "1988",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29152051",
+        "title": "χ-Space Screening of Dermorphin-Based Tetrapeptides through Use of Constrained Arylazepinone and Quinolinone Scaffolds.",
+        "year": "2017",
+        "journal": "ACS medicinal chemistry letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24320126",
+        "title": "Detection and quantification of dermorphin and selected analogs in equine urine.",
+        "year": "2013",
+        "journal": "Bioanalysis",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

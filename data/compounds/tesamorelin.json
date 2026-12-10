@@ -1,0 +1,557 @@
+{
+  "slug": "tesamorelin",
+  "name": "Tesamorelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C221H366N72O67S",
+    "source": "pubchem:16137828"
+  },
+  "molecularWeight": {
+    "value": 5135.9,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:16137828)",
+    "note": "Average mass of C221H366N72O67S with IUPAC standard atomic weights; PubChem reports 5136."
+  },
+  "cas": {
+    "value": "218949-48-5",
+    "source": "pubchem:16137828#xrefs-RN",
+    "note": "PubChem also lists 804475-66-9, 901758-09-6."
+  },
+  "pubchemCid": {
+    "value": 16137828,
+    "source": "pubchem:16137828"
+  },
+  "sequence": {
+    "value": "YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: N-hexenoyl; C-terminal amide."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA022505"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22TESAMORELIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "value": "approved-drug",
+    "detail": "Approved as Egrifta in 2010 for HIV-associated lipodystrophy. The compounding question does not arise in the same way for an approved product.",
+    "since": "2010-11-10",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tesamorelin+OR+Egrifta&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 17,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT03226821",
+        "title": "Body Composition and Adipose Tissue in HIV",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "HIV Lipodystrophy Syndrome",
+          "Growth Hormone Deficiency",
+          "Body Composition"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01591902",
+        "title": "Diabetic Retinopathy in HIV Subjects Treated With EGRIFTA®",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Diabetic Retinopathy",
+          "HIV"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00608023",
+        "title": "TH9507 Extension Study in Patients With HIV-Associated Lipodystrophy",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Lipodystrophy",
+          "HIV Infections"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07481734",
+        "title": "Tesamorelin for Reduction of Liver Fat in Adults With Fatty Liver Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Associated Steatotic Liver Disease",
+          "Nonalcoholic Steatohepatitis",
+          "Hepatic Steatosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06554717",
+        "title": "Tesamorelin as an Adjunct to Exercise for Improving Physical Function in HIV",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "HIV-1-infection",
+          "Frailty",
+          "Impaired Physical Function",
+          "Abdominal Obesity",
+          "Aging"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03375788",
+        "title": "Growth Hormone Releasing Hormone Analog to Improve Nonalcoholic Fatty Liver Disease and Associated Cardiovascular Risk",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Non-Alcoholic Fatty Liver Disease",
+          "Obesity",
+          "Obesity, Abdominal",
+          "Liver Fat",
+          "Fatty Liver"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03150511",
+        "title": "Tesamorelin to Improve Functional Outcomes After Peripheral Nerve Injury",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Peripheral Nerve Injuries"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02931474",
+        "title": "Impact of GHRH on Sleep Promotion and Endocrine Regulation in Service Members Who Sustained a Traumatic Brain Injury and Have Current Insomnia",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Sleep Disorder",
+          "Traumatic Brain Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02572323",
+        "title": "Phase II Trial of Tesamorelin for Cognition in Aging HIV-Infected Persons",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Mild Cognitive Impairment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01388920",
+        "title": "Efficacy and Safety Study of Tesamorelin in Chronic Obstructive Pulmonary Disease (COPD) Subjects With Muscle Wasting",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease (COPD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02012556",
+        "title": "Pharmacokinetic and Pharmacodynamic Study of TH9507, a Growth Hormone-Releasing Factor Analog, in HIV Positive Patients",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "HIV"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02196831",
+        "title": "Tesamorelin Effects on Liver Fat and Histology in HIV",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Human Immunodeficiency Virus (HIV)",
+          "Nonalcoholic Fatty Liver Disease (NAFLD)",
+          "Nonalcoholic Steatohepatitis (NASH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01788462",
+        "title": "Egrifta Replacement and Sleep Disordered Breathing",
+        "phases": [
+          "NA"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Lipodystrophy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01632592",
+        "title": "Abdominal Obesity, Cardiovascular Inflammation, and Effects of Growth Hormone Releasing Hormone Analogue",
+        "phases": [
+          "NA"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Abdominal Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01579695",
+        "title": "Long-term Observational Study in HIV Subjects Exposed to EGRIFTA®",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "HIV"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01263717",
+        "title": "Effects of Growth Hormone Releasing Hormone in HIV",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "HIV",
+          "HIV Lipodystrophy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00850564",
+        "title": "Effect of Short Term Growth Hormone Releasing Hormone in Healthy Men",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Tesamorelin%22%5Btiab%5D+OR+%22Egrifta%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 97,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31644039",
+        "title": "Tesamorelin.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41476424",
+        "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21591600",
+        "title": "Tesamorelin update.",
+        "year": "2010",
+        "journal": "BETA : bulletin of experimental treatments for AIDS : a publication of the San Francisco AIDS Foundation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34006921",
+        "title": "Delineating tesamorelin response pathways in HIV-associated NAFLD using a targeted proteomic and transcriptomic approach.",
+        "year": "2021",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32701508",
+        "title": "Effects of tesamorelin on hepatic transcriptomic signatures in HIV-associated NAFLD.",
+        "year": "2020",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25358450",
+        "title": "Population pharmacokinetic analysis of tesamorelin in HIV-infected patients and healthy subjects.",
+        "year": "2015",
+        "journal": "Clinical pharmacokinetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35137140",
+        "title": "Approach to the Patient With Lipodystrophy.",
+        "year": "2022",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36845310",
+        "title": "Effect of tesamorelin in people with HIV with and without dorsocervical fat: Post hoc analysis of phase III double-blind placebo-controlled trial.",
+        "year": "2023",
+        "journal": "Journal of clinical and translational science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33756511",
+        "title": "Tesamorelin improves fat quality independent of changes in fat quantity.",
+        "year": "2021",
+        "journal": "AIDS (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39813152",
+        "title": "Effects of Tesamorelin on Neurocognitive Impairment in Persons With HIV and Abdominal Obesity.",
+        "year": "2025",
+        "journal": "The Journal of infectious diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34665524",
+        "title": "Advances in the detection of growth hormone releasing hormone synthetic analogs.",
+        "year": "2021",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42123471",
+        "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28832410",
+        "title": "Visceral fat reduction with tesamorelin is associated with improved liver enzymes in HIV.",
+        "year": "2017",
+        "journal": "AIDS (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20554713",
+        "title": "Effects of tesamorelin (TH9507), a growth hormone-releasing factor analog, in human immunodeficiency virus-infected patients with excess abdominal fat: a pooled analysis of two multicenter, double-blind placebo-controlled phase 3 trials with safety extension data.",
+        "year": "2010",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22298602",
+        "title": "Tesamorelin: a growth hormone-releasing factor analogue for HIV-associated lipodystrophy.",
+        "year": "2012",
+        "journal": "The Annals of pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21516030",
+        "title": "Effects of tesamorelin on inflammatory markers in HIV patients with excess abdominal fat: relationship with visceral adipose reduction.",
+        "year": "2011",
+        "journal": "AIDS (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20943777",
+        "title": "Effects of a growth hormone-releasing hormone analog on endogenous GH pulsatility and insulin sensitivity in healthy men.",
+        "year": "2011",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19243281",
+        "title": "Tesamorelin, a human growth hormone releasing factor analogue.",
+        "year": "2009",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38905488",
+        "title": "Efficacy and safety of tesamorelin in people with HIV on integrase inhibitors.",
+        "year": "2024",
+        "journal": "AIDS (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24054930",
+        "title": "Growth hormone in the aging male.",
+        "year": "2013",
+        "journal": "Best practice & research. Clinical endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20101189",
+        "title": "Effects of tesamorelin, a growth hormone-releasing factor, in HIV-infected patients with abdominal fat accumulation: a randomized placebo-controlled trial with a safety extension.",
+        "year": "2010",
+        "journal": "Journal of acquired immune deficiency syndromes (1999)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39746672",
+        "title": "CROI 2024: Neuropsychiatric Complications in People With HIV.",
+        "year": "2024",
+        "journal": "Topics in antiviral medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21668043",
+        "title": "Tesamorelin: a review of its use in the management of HIV-associated lipodystrophy.",
+        "year": "2011",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31840988",
+        "title": "Peptide Ligation at High Dilution via Reductive Diselenide-Selenoester Ligation.",
+        "year": "2020",
+        "journal": "Journal of the American Chemical Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42160466",
+        "title": "Injectable Peptides in Sports Medicine: A Structured Narrative Review of Evidence, Safety, and Antidoping Implications.",
+        "year": "2026",
+        "journal": "JBJS reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37806509",
+        "title": "Cationic exchange SPE combined with triple quadrupole UHPLC-MS/MS for detection of GHRHs in urine samples.",
+        "year": "2023",
+        "journal": "Analytical biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31237318",
+        "title": "The Growth Hormone Releasing Hormone Analogue, Tesamorelin, Decreases Muscle Fat and Increases Muscle Area in Adults with HIV.",
+        "year": "2019",
+        "journal": "The Journal of frailty & aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31611037",
+        "title": "Tesamorelin, liver fat, and NAFLD in the setting of HIV.",
+        "year": "2019",
+        "journal": "The lancet. HIV",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36165079",
+        "title": "Causes and outcomes of hepatic fibrosis in persons living with HIV.",
+        "year": "2022",
+        "journal": "Current opinion in HIV and AIDS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25038357",
+        "title": "Effect of tesamorelin on visceral fat and liver fat in HIV-infected patients with abdominal fat accumulation: a randomized clinical trial.",
+        "year": "2014",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22926095",
+        "title": "Neuroendocrinology: Tesamorelin can improve cognitive function.",
+        "year": "2012",
+        "journal": "Nature reviews. Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28477736",
+        "title": "Growth hormone deficiency and human immunodeficiency virus.",
+        "year": "2017",
+        "journal": "Best practice & research. Clinical endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18057338",
+        "title": "Metabolic effects of a growth hormone-releasing factor in patients with HIV.",
+        "year": "2007",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21115997",
+        "title": "FDA approves tesamorelin for HIV-related lipodystrophy.",
+        "year": "2010",
+        "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26457580",
+        "title": "Predictors of Treatment Response to Tesamorelin, a Growth Hormone-Releasing Factor Analog, in HIV-Infected Patients with Excess Abdominal Fat.",
+        "year": "2015",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21687371",
+        "title": "Tesamorelin: A hope for ART-induced lipodystrophy.",
+        "year": "2011",
+        "journal": "Journal of pharmacy & bioallied sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42419889",
+        "title": "Tesamorelin as an Adjunct to Exercise for Improving Physical Function in HIV (TRIUMPH): a clinical trial protocol.",
+        "year": "2026",
+        "journal": "BMJ open",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

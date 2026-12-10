@@ -1,0 +1,683 @@
+{
+  "slug": "liraglutide",
+  "name": "Liraglutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C172H265N43O51",
+    "source": "pubchem:16134956"
+  },
+  "molecularWeight": {
+    "value": 3751.2,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "3751",
+      "source": "pubchem:16134956"
+    },
+    "note": "Average mass of the catalog formula is 3751.26."
+  },
+  "cas": {
+    "value": "204656-20-2",
+    "source": "pubchem:16134956#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 16134956,
+    "source": "pubchem:16134956"
+  },
+  "sequence": {
+    "value": "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: Lys26 palmitoylated, Arg34."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA212552",
+      "ANDA212972",
+      "ANDA213155",
+      "ANDA214568",
+      "ANDA215245",
+      "ANDA215421",
+      "ANDA215503",
+      "ANDA216476",
+      "ANDA217063",
+      "ANDA217234",
+      "ANDA217590",
+      "ANDA218115",
+      "BLA208583",
+      "NDA022341",
+      "NDA206321"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LIRAGLUTIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "value": "copy-of-approved",
+    "detail": "An approved drug covered by the same copy rule. FDA included it in the April 2026 proposal to exclude the GLP-1 drugs from the 503B bulks list.",
+    "since": "2026-04-30",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Liraglutide+OR+Victoza+OR+Saxenda+OR+NN2211&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 433,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07967596",
+        "title": "Study of Octreotide or Liraglutide Administration on Body Composition in Patients With Acromegaly",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07913685",
+        "title": "The Effect of Liraglutide on Body Weight, Body Composition, Ectopic Lipid Accumulation and Insulin Sensitivity in Subjects With Overweight or Obesity Without Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity & Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07590219",
+        "title": "Use of Liraglutide in Children Aged 6 to 12 Years With Severe Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Severe Obesity",
+          "Cardiovascular Function",
+          "Liraglutide",
+          "Childhood Obesity",
+          "Echocardiography",
+          "Speckle Tracking"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07374445",
+        "title": "Research on Timing of Liraglutide Therapy in Patients With Obesity After Metabolic Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Weight Loss",
+          "Bariatric Surgery"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07301437",
+        "title": "RWS of of Liraglutide Alone and in Combination With Orlistat for Weight Loss in Overweight/Obese Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Overweight and Obese Adults"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07244003",
+        "title": "Efficacy and Safety of the Met+SGLT-2i+GLP-1RA in Patients With Type 2 Diabetes With Poor Glycemic Control",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "T2DM (Type 2 Diabetes Mellitus)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06865365",
+        "title": "Preoperative Use of Liraglutide Additionally to Common Dietological Measures as Opposed to Dietological Measures Alone",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obesity, Adolescent"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06742710",
+        "title": "Liraglutide Treatment in Obese Infertile PCOS Women",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "PCOS",
+          "Obesity",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06501326",
+        "title": "Efficacy and Safety of Liraglutide in the Treatment of Obesity Combined With Metabolism Associated Fatty Liver Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Non-alcoholic Fatty Liver Disease",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06438146",
+        "title": "LIROH - Liraglutide for Obesity in HIV",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity",
+          "HIV Infections"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06201819",
+        "title": "Liraglutide Effectiveness in Preoperative Weight-loss for Bariatric-metabolic Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Weight Loss",
+          "Bariatric Surgery Candidate",
+          "Obesity, Morbid"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05681299",
+        "title": "Effects of GH and Lirglutide on AgRP",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Healthy",
+          "Growth Hormone Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05579249",
+        "title": "A Research Study Comparing Wegovy to Other Weight Management Drugs in People Living With Obesity in America",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05360537",
+        "title": "Effects of Degludec/Liraglutide on Time in Range, Inflammation and Endothelial Function vs Insulin Basal Bolus in Diabetic Inpatients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04881110",
+        "title": "Liraglutide and Peripheral Artery Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04781998",
+        "title": "Is Saxenda® a Viable Treatment of Obese Patients in Forensic Psychiatry?",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Mental Disorder",
+          "Metabolic Disturbance",
+          "Feasibility",
+          "Overweight and Obesity",
+          "Liraglutide"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04657939",
+        "title": "Targeting Beta-cell Failure in Lean Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04575844",
+        "title": "Effects of Exercise and GLP-1 Agonism on Muscle Microvascular Perfusion and Insulin Action in Adults With Metabolic Syndrome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04575194",
+        "title": "Study of the Cardiometabolic Effects of Obesity Pharmacotherapy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity",
+          "Blood Pressure"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04531176",
+        "title": "EMI-EHP Weight Management and Type 2 Diabetes Pragmatic Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04146155",
+        "title": "Efficacy and Safety of Liraglutide in Type 2 Diabetes With Lower Extremity Arterial Disease",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Peripheral Vascular Disorder Due to Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04122716",
+        "title": "Combined Effects of GLP-1 Analogue and Exercise on Maintenance of Weight Loss and Health After Very-low Calorie Diet",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04046822",
+        "title": "Effect of Liraglutide on Microbiome in Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity",
+          "Weight Loss",
+          "Microbiome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04008290",
+        "title": "The Effect of Liraglutide on the GIT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03955575",
+        "title": "Treatment of Bile Acid Malabsorption With Liraglutide",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Bile Acid Malabsorption"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Liraglutide%22%5Btiab%5D+OR+%22Victoza%22%5Btiab%5D+OR+%22Saxenda%22%5Btiab%5D+OR+%22NN2211%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 5829,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "39383283",
+        "title": "Liraglutide.",
+        "year": "2024",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20357801",
+        "title": "Liraglutide.",
+        "year": "2010",
+        "journal": "Nature reviews. Drug discovery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39159301",
+        "title": "Liraglutide Promotes Diabetic Wound Healing via Myo1c/Dock5.",
+        "year": "2024",
+        "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33830968",
+        "title": "Semaglutide (Ozempic) for weight loss.",
+        "year": "2021",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30000036",
+        "title": "Liraglutide.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25202980",
+        "title": "The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent weight loss.",
+        "year": "2014",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38241775",
+        "title": "GLP-1 agonists: A review for emergency clinicians.",
+        "year": "2024",
+        "journal": "The American journal of emergency medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25725635",
+        "title": "Liraglutide-related cholelithiasis.",
+        "year": "2015",
+        "journal": "Aging clinical and experimental research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37770820",
+        "title": "Liraglutide attenuates type 2 diabetes mellitus-associated non-alcoholic fatty liver disease by activating AMPK/ACC signaling and inhibiting ferroptosis.",
+        "year": "2023",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38717042",
+        "title": "Real-world persistence and adherence to glucagon-like peptide-1 receptor agonists among obese commercially insured adults without diabetes.",
+        "year": "2024",
+        "journal": "Journal of managed care & specialty pharmacy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40206909",
+        "title": "Comparative Effectiveness of Semaglutide, Liraglutide, Orlistat, and Phentermine for Weight Loss in Obese Individuals: A Systematic Review.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35228970",
+        "title": "Liraglutide Overdose-Induced Acute Pancreatitis.",
+        "year": "2022",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27030669",
+        "title": "GLP-1 and weight loss: unraveling the diverse neural circuitry.",
+        "year": "2016",
+        "journal": "American journal of physiology. Regulatory, integrative and comparative physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25327099",
+        "title": "Liraglutide-induced acute pancreatitis.",
+        "year": "2014",
+        "journal": "The Journal of the Association of Physicians of India",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31643819",
+        "title": "Glucagon-Like Peptide-1 (GLP-1) Analogues.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38691645",
+        "title": "A new indication for semaglutide (Wegovy).",
+        "year": "2024",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38677445",
+        "title": "Glucagon-like peptide-1 class drugs show clear protective effects in Parkinson's and Alzheimer's disease clinical trials: A revolution in the making?",
+        "year": "2024",
+        "journal": "Neuropharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41060673",
+        "title": "Semaglutide (Wegovy) for MASH.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36384763",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2022",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39225090",
+        "title": "GLP-1R-positive neurons in the lateral septum mediate the anorectic and weight-lowering effects of liraglutide in mice.",
+        "year": "2024",
+        "journal": "The Journal of clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26284720",
+        "title": "Efficacy of Liraglutide for Weight Loss Among Patients With Type 2 Diabetes: The SCALE Diabetes Randomized Clinical Trial.",
+        "year": "2015",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21595276",
+        "title": "[Liraglutide].",
+        "year": "2011",
+        "journal": "Nihon rinsho. Japanese journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40718123",
+        "title": "Hypersensitivity to liraglutide: A case report.",
+        "year": "2025",
+        "journal": "Asia Pacific allergy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38133594",
+        "title": "Tirzepatide (Zepbound) for chronic weight management.",
+        "year": "2023",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31770362",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34543259",
+        "title": "Semaglutide (Wegovy) for weight loss.",
+        "year": "2021",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35802842",
+        "title": "Tirzepatide (Mounjaro) for type 2 diabetes.",
+        "year": "2022",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35650672",
+        "title": "Drugs and devices for weight management.",
+        "year": "2022",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41259100",
+        "title": "Noninsulin drugs for type 2 diabetes.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40172827",
+        "title": "Are Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists Central Nervous System (CNS) Penetrant: A Narrative Review.",
+        "year": "2025",
+        "journal": "Neurology and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27506222",
+        "title": "Efficacy and Safety of Liraglutide Added to Insulin Treatment in Type 1 Diabetes: The ADJUNCT ONE Treat-To-Target Randomized Trial.",
+        "year": "2016",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37821008",
+        "title": "Trends in glucagon-like peptide 1 receptor agonist use, 2014 to 2022.",
+        "year": "2024",
+        "journal": "Journal of the American Pharmacists Association : JAPhA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37310057",
+        "title": "Liraglutide ameliorates hepatic steatosis via retinoic acid receptor-related orphan receptor α-mediated autophagy pathway.",
+        "year": "2023",
+        "journal": "IUBMB life",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35584372",
+        "title": "Therapeutic application of GLP-1 and GIP receptor agonists in Parkinson's disease.",
+        "year": "2022",
+        "journal": "Expert opinion on therapeutic targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39946698",
+        "title": "Tirzepatide (Zepbound) for obstructive sleep apnea.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40729437",
+        "title": "Drugs and devices for weight management.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40009989",
+        "title": "A renal indication for semaglutide (Ozempic).",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27419334",
+        "title": "Liraglutide (Saxenda) for Weight Loss.",
+        "year": "2016",
+        "journal": "American family physician",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36774663",
+        "title": "Liraglutide promotes angiogenesis in adipose tissue via suppression of adipocyte-derived IL-6.",
+        "year": "2023",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36277516",
+        "title": "FDA-Approved Pharmacotherapy for Weight Loss Over the Last Decade.",
+        "year": "2022",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

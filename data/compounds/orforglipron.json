@@ -1,0 +1,666 @@
+{
+  "slug": "orforglipron",
+  "name": "Orforglipron",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C48H48F2N10O5",
+    "source": "pubchem:137319706"
+  },
+  "molecularWeight": {
+    "value": 883,
+    "unit": "g/mol",
+    "source": "pubchem:137319706"
+  },
+  "cas": {
+    "value": "2212020-52-3",
+    "source": "pubchem:137319706#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 137319706,
+    "source": "pubchem:137319706"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA220934"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ORFORGLIPRON%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Orforglipron+OR+Foundayo+OR+LY3502970+OR+OWL833&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 53,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07739537",
+        "title": "PATHS-T2D: A Recall-by-Genotype Study of Physiologic and Pharmacologic Responses",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Diabete Type 2",
+          "Pharmacogenomic Drug Interaction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07729332",
+        "title": "Switching to Oral Weight Management Pharmacotherapy to Prevent Weight Regain After GLP-1 Therapy Discontinuation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07794579",
+        "title": "A Study of Orforglipron in Participants With Overweight at Risk of Development of Obesity-Related Complications or Progression to Class 1 Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Prediabetic State",
+          "Prehypertension",
+          "Obesity, Abdominal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07790861",
+        "title": "A Study of Orforglipron (LY3502970) in Chinese Participants With Obesity or Overweight and Weight-Related Health Problems",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07668336",
+        "title": "A Study of Orforglipron (LY3502970) Compared With Dulaglutide in Pediatric Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07613307",
+        "title": "A Study of Orforglipron (LY3502970) in Participants With Type 2 Diabetes Who Observe Ramadan Fasting",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2",
+          "Diabetes Melletus",
+          "Glucose Metabolism Disorders",
+          "Metabolic Disorders",
+          "Nutritional and Metabolic Diseases",
+          "Endocrine System Diseases",
+          "Feeding Behavior",
+          "Behavior",
+          "Fasting",
+          "Glucagon-Like Peptide-1 Receptor",
+          "Glucagon-Like Peptide Receptors",
+          "Receptors, G-Protein-Coupled",
+          "Receptors, Cell Surface",
+          "Membrane Proteins",
+          "Proteins",
+          "Receptors, Peptide"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07241390",
+        "title": "A Study of Orforglipron (LY3502970) on Cardiovascular Outcomes in Adults With Atherosclerotic Cardiovascular Disease and/or Chronic Kidney Disease (ATTAIN-Outcomes)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Atherosclerosis Cardiovascular Disease",
+          "Chronic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07223593",
+        "title": "Efficacy and Safety of Orforglipron in Participants With Peripheral Artery Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07202884",
+        "title": "A Study of Orforglipron in Female Participants With Stress Urinary Incontinence Who Have Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Urinary Incontinence,Stress"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07153471",
+        "title": "A Study of Orforglipron (LY3502970) in Participants With Obesity or Overweight and Osteoarthritis (OA) of the Knee",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Osteoarthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06993792",
+        "title": "A Master Protocol for Orforglipron (LY3502970) in Participants With Obesity or Overweight With and Without Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06972472",
+        "title": "A Study of Orforglipron (LY3502970) in Participants With Obesity or Overweight and Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06972459",
+        "title": "A Study of Orforglipron (LY3502970) in Participants With Obesity or Overweight and at Least One Weight-Related Comorbidity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06952530",
+        "title": "A Master Protocol Study of Orforglipron (LY3502970) in Participants With Hypertension and Obesity or Overweight (ATTAIN-Hypertension) GZL2",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06948435",
+        "title": "A Master Protocol Study of Orforglipron (LY3502970) in Participants With Hypertension and Obesity or Overweight (ATTAIN-Hypertension) GZL1",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypertension",
+          "Overweight or Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06948422",
+        "title": "A Master Protocol for Orforglipron (LY3502970) in Participants With Hypertension and Obesity or Overweight: (ATTAIN-Hypertension Screening)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06672939",
+        "title": "A Study of Orforglipron (LY3502970) in Adolescent Participants With Obesity, or Overweight With Related Comorbidities",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06672549",
+        "title": "A Platform Trial for Pediatric Participants With Obesity or Overweight (LY900040)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06649045",
+        "title": "A Master Protocol for Orforglipron in Participants With Obstructive Sleep Apnea and Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "OSA",
+          "Overweight or Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06584916",
+        "title": "A Study of Orforglipron for the Maintenance of Body Weight Reduction in Participants Who Have Obesity or Overweight With Weight-Related Comorbidities (ATTAIN-MAINTAIN)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06192108",
+        "title": "A Study of Orforglipron (LY3502970) Compared With Dapagliflozin in Adult Participants With Type 2 Diabetes and Inadequate Glycemic Control With Metformin",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06109311",
+        "title": "A Study of Orforglipron (LY3502970) in Participants With Type 2 Diabetes and Inadequate Glycemic Control With Insulin Glargine, With or Without Metformin and/or SGLT-2 Inhibitor",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06045221",
+        "title": "A Study of Orforglipron (LY3502970) Compared With Semaglutide in Participants With Type 2 Diabetes Inadequately Controlled With Metformin",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06010004",
+        "title": "A Long-term Safety Study of Orforglipron (LY3502970) in Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05971940",
+        "title": "A Study of Orforglipron (LY3502970) in Adult Participants With Type 2 Diabetes and Inadequate Glycemic Control With Diet and Exercise Alone",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Orforglipron%22%5Btiab%5D+OR+%22Foundayo%22%5Btiab%5D+OR+%22LY3502970%22%5Btiab%5D+OR+%22OWL833%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 175,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40960239",
+        "title": "Orforglipron, an Oral Small-Molecule GLP-1 Receptor Agonist for Obesity Treatment.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41765029",
+        "title": "Efficacy and safety of once-daily oral orforglipron compared with oral semaglutide in adults with type 2 diabetes (ACHIEVE-3): a multinational, multicentre, non-inferiority, open-label, randomised, phase 3 trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40544435",
+        "title": "Orforglipron, an Oral Small-Molecule GLP-1 Receptor Agonist, in Early Type 2 Diabetes.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42419792",
+        "title": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis.",
+        "year": "2026",
+        "journal": "BMJ (Clinical research ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37351564",
+        "title": "Daily Oral GLP-1 Receptor Agonist Orforglipron for Adults with Obesity.",
+        "year": "2023",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38511400",
+        "title": "Gut hormones and appetite regulation.",
+        "year": "2024",
+        "journal": "Current opinion in endocrinology, diabetes, and obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42479349",
+        "title": "Orforglipron: First Approval.",
+        "year": "2026",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33177239",
+        "title": "Structural basis for GLP-1 receptor activation by LY3502970, an orally active nonpeptide agonist.",
+        "year": "2020",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40804463",
+        "title": "Gastrointestinal adverse events associated with GLP-1 RA in non-diabetic patients with overweight or obesity: a systematic review and network meta-analysis.",
+        "year": "2025",
+        "journal": "International journal of obesity (2005)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39305981",
+        "title": "Seven glucagon-like peptide-1 receptor agonists and polyagonists for weight loss in patients with obesity or overweight: an updated systematic review and network meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39952695",
+        "title": "Emerging pharmacotherapies for obesity: A systematic review.",
+        "year": "2025",
+        "journal": "Pharmacological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39693407",
+        "title": "The pharmacological basis for nonpeptide agonism of the GLP-1 receptor by orforglipron.",
+        "year": "2024",
+        "journal": "Science translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37344954",
+        "title": "Orforglipron (LY3502970), a novel, oral non-peptide glucagon-like peptide-1 receptor agonist: A Phase 1a, blinded, placebo-controlled, randomized, single- and multiple-ascending-dose study in healthy participants.",
+        "year": "2023",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42120723",
+        "title": "Orforglipron for maintenance of body weight reduction: the double-blind, randomized phase 3b ATTAIN-MAINTAIN trial.",
+        "year": "2026",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42138709",
+        "title": "Orforglipron Calcium.",
+        "year": "2026",
+        "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42044252",
+        "title": "Orforglipron.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42391415",
+        "title": "Orforglipron.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37369232",
+        "title": "Efficacy and safety of oral orforglipron in patients with type 2 diabetes: a multicentre, randomised, dose-response, phase 2 study.",
+        "year": "2023",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41053816",
+        "title": "From needles to pills: oral GLP-1 therapy enters the obesity arena.",
+        "year": "2025",
+        "journal": "Cardiovascular diabetology. Endocrinology reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42251769",
+        "title": "Orforglipron Added to Titrated Insulin Glargine in Type 2 Diabetes: The ACHIEVE-5 Randomized Clinical Trial.",
+        "year": "2026",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41398455",
+        "title": "Orforglipron: A Novel Oral GLP-1 Agonist for the Treatment of Obesity and Diabetes.",
+        "year": "2025",
+        "journal": "Cardiology in review",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38414573",
+        "title": "Orforglipron, a novel non-peptide oral daily glucagon-like peptide-1 receptor agonist as an anti-obesity medicine: A systematic review and meta-analysis.",
+        "year": "2024",
+        "journal": "Obesity science & practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41275408",
+        "title": "Orforglipron in type 2 diabetes mellitus and obesity: an overview.",
+        "year": "2025",
+        "journal": "Expert review of clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42138103",
+        "title": "Orforglipron and the emergence of oral GLP-1 therapy for obesity: efficacy, safety, and clinical positioning.",
+        "year": "2026",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40888509",
+        "title": "Disposition and Absolute Bioavailability of Orally Administered Orforglipron in Healthy Participants.",
+        "year": "2026",
+        "journal": "Clinical pharmacology in drug development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37264711",
+        "title": "Orforglipron (LY3502970), a novel, oral non-peptide glucagon-like peptide-1 receptor agonist: A Phase 1b, multicentre, blinded, placebo-controlled, randomized, multiple-ascending-dose study in people with type 2 diabetes.",
+        "year": "2023",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41683830",
+        "title": "Orforglipron: A Comprehensive Review of an Oral Small-Molecule GLP-1 Receptor Agonist for Obesity and Type 2 Diabetes.",
+        "year": "2026",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42729683",
+        "title": "Oral small-molecule GLP-1 receptor agonists: a new Frontier in cardiometabolic medicine.",
+        "year": "2026",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40813122",
+        "title": "Medications for adults with type 2 diabetes: a living systematic review and network meta-analysis.",
+        "year": "2025",
+        "journal": "BMJ (Clinical research ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38402332",
+        "title": "Effect of Food Consumption on the Pharmacokinetics, Safety, and Tolerability of Once-Daily Orally Administered Orforglipron (LY3502970), a Non-peptide GLP-1 Receptor Agonist.",
+        "year": "2024",
+        "journal": "Diabetes therapy : research, treatment and education of diabetes and related disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34145245",
+        "title": "Molecular insights into ago-allosteric modulation of the human glucagon-like peptide-1 receptor.",
+        "year": "2021",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40042613",
+        "title": "[Glucagon-like peptide-1 receptor agonists: a new pharmacological treatment option for psychiatric illnesses?].",
+        "year": "2025",
+        "journal": "Der Nervenarzt",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41275875",
+        "title": "Orforglipron, an oral small-molecule GLP-1 receptor agonist, for the treatment of obesity in people with type 2 diabetes (ATTAIN-2): a phase 3, double-blind, randomised, multicentre, placebo-controlled trial.",
+        "year": "2026",
+        "journal": "Lancet (London, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42225305",
+        "title": "Oral Semaglutide 25 mg Versus Orforglipron 36 mg in Obesity: A Population-Adjusted Indirect Treatment Comparison.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39420937",
+        "title": "Effects of once-daily oral orforglipron on weight and metabolic markers: a systematic review and meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Archives of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41296780",
+        "title": "Efficacy and Safety of Orforglipron in Obese Adults With or Without Diabetes: A Systematic Review and Meta-Analysis.",
+        "year": "2025",
+        "journal": "Endocrinology, diabetes & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40808573",
+        "title": "Orforglipron, an oral non-peptide glucagon-like peptide-1 receptor agonist, improves markers of β-cell function and insulin sensitivity in type 2 diabetes.",
+        "year": "2025",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37997518",
+        "title": "Orforglipron (LY3502970), a novel, oral non-peptide glucagon-like peptide-1 receptor agonist: A Phase 1b, multicentre, blinded, placebo-controlled, randomized, multiple-ascending-dose study in people with type 2 diabetes.",
+        "year": "2024",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39676791",
+        "title": "Approved and Emerging Hormone-Based Anti-Obesity Medications: A Review Article.",
+        "year": "2024",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

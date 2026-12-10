@@ -1,0 +1,324 @@
+{
+  "slug": "apitegromab",
+  "name": "Apitegromab",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 150000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "applications BLA761463",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22APITEGROMAB%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Apitegromab+OR+SRK-015+OR+SRK-439&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 8,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT05626855",
+        "title": "Long-Term Safety & Efficacy of Apitegromab in Patients With SMA Who Completed Previous Trials of Apitegromab",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Spinal Muscular Atrophy",
+          "Spinal Muscular Atrophy Type 3",
+          "Spinal Muscular Atrophy Type 2",
+          "SMA",
+          "Neuromuscular Diseases",
+          "Muscular Atrophy",
+          "Atrophy",
+          "Muscular Atrophy, Spinal",
+          "Neuromuscular Manifestations",
+          "Anti-myostatin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05156320",
+        "title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Spinal Muscular Atrophy",
+          "Spinal Muscular Atrophy Type 3",
+          "Spinal Muscular Atrophy Type 2",
+          "SMA",
+          "Neuromuscular Diseases",
+          "Muscular Atrophy",
+          "Atrophy",
+          "Muscular Atrophy, Spinal",
+          "Neuromuscular Manifestations",
+          "Anti-myostatin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07435129",
+        "title": "Phase 2 Study Evaluating Apitegromab for the Treatment of FSHD",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Facioscapulohumeral Muscular Dystrophy",
+          "FSHD"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07047144",
+        "title": "A Study to Evaluate How Apitegromab Works in Subjects Who Are Less Than 2 Years Old and Have Spinal Muscular Atrophy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Spinal Muscular Atrophy",
+          "SMA",
+          "Spinal Muscular Atrophy Type 2",
+          "Spinal Muscular Atrophy Type 3",
+          "Neuromuscular Manifestations",
+          "Anti-myostatin"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06445075",
+        "title": "Efficacy and Safety of Apitegromab for the Treatment of Adults Who Are Overweight or Obese",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight and Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03921528",
+        "title": "An Active Treatment Study of SRK-015 in Patients With Type 2 or Type 3 Spinal Muscular Atrophy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Spinal Muscular Atrophy",
+          "Spinal Muscular Atrophy Type 3",
+          "Spinal Muscular Atrophy Type 2",
+          "SMA",
+          "Neuromuscular Diseases",
+          "Muscular Atrophy",
+          "Atrophy",
+          "Muscular Atrophy, Spinal",
+          "Neuromuscular Manifestations"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07444294",
+        "title": "A Single- and Multiple-Ascending Dose Study of SRK-439 in Healthy Adults",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06877689",
+        "title": "EAP of Apitegromab for Patients With Spinal Muscular Atrophy",
+        "phases": [
+          "NA"
+        ],
+        "status": "NO_LONGER_AVAILABLE",
+        "conditions": [
+          "SMA"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Apitegromab%22%5Btiab%5D+OR+%22SRK-015%22%5Btiab%5D+OR+%22SRK-439%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 20,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36329412",
+        "title": "Advances and limitations for the treatment of spinal muscular atrophy.",
+        "year": "2022",
+        "journal": "BMC pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33963971",
+        "title": "A Randomized Phase 1 Safety, Pharmacokinetic and Pharmacodynamic Study of the Novel Myostatin Inhibitor Apitegromab (SRK-015): A Potential Treatment for Spinal Muscular Atrophy.",
+        "year": "2021",
+        "journal": "Advances in therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42903786",
+        "title": "Apitegromab.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40818473",
+        "title": "Safety and efficacy of apitegromab in nonambulatory type 2 or type 3 spinal muscular atrophy (SAPPHIRE): a phase 3, double-blind, randomised, placebo-controlled trial.",
+        "year": "2025",
+        "journal": "The Lancet. Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38330285",
+        "title": "Safety and Efficacy of Apitegromab in Patients With Spinal Muscular Atrophy Types 2 and 3: The Phase 2 TOPAZ Study.",
+        "year": "2024",
+        "journal": "Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39105058",
+        "title": "Long-term efficacy, safety, and patient-reported outcomes of apitegromab in patients with spinal muscular atrophy: results from the 36-month TOPAZ study.",
+        "year": "2024",
+        "journal": "Frontiers in neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43104179",
+        "title": "Apitegromab: First Approval.",
+        "year": "2026",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41178728",
+        "title": "Pharmacological intervention: Challenges and promising outcomes for fat loss and preservation of lean body mass in the treatment of overweight and type 2 diabetes.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42260100",
+        "title": "Apitegromab for lean mass preservation during tirzepatide-induced weight loss: a randomized, double-blind, placebo-controlled phase 2 trial.",
+        "year": "2026",
+        "journal": "Nature medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34255983",
+        "title": "Preclinical Safety Assessment and Toxicokinetics of Apitegromab, an Antibody Targeting Proforms of Myostatin for the Treatment of Muscle-Atrophying Disease.",
+        "year": "2021",
+        "journal": "International journal of toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32075906",
+        "title": "Structural basis of specific inhibition of extracellular activation of pro- or latent myostatin by the monoclonal antibody SRK-015.",
+        "year": "2020",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30481286",
+        "title": "Specific inhibition of myostatin activation is beneficial in mouse models of SMA therapy.",
+        "year": "2019",
+        "journal": "Human molecular genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40565321",
+        "title": "Myostatin Modulation in Spinal Muscular Atrophy: A Systematic Review of Preclinical and Clinical Evidence.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38830133",
+        "title": "Safety and Efficacy of Apitegromab in Patients With Spinal Muscular Atrophy Types 2 and 3: The Phase 2 TOPAZ Study.",
+        "year": "2024",
+        "journal": "Neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41566720",
+        "title": "Advancing treatment of spinal muscular atrophy through inhibition of the myostatin signaling pathway.",
+        "year": "2026",
+        "journal": "Expert review of neurotherapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42602535",
+        "title": "Maximizing Metabolic Synergy: A Review of Dual Incretin Therapy as a Step-Up Strategy Following Glucagon-Like Peptide-1 (GLP-1) Monotherapy Failure or Optimization.",
+        "year": "2026",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35727341",
+        "title": "Inhibition of myostatin and related signaling pathways for the treatment of muscle atrophy in motor neuron diseases.",
+        "year": "2022",
+        "journal": "Cellular and molecular life sciences : CMLS",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41233939",
+        "title": "A plain language summary of the SAPPHIRE clinical trial of apitegromab in children and young adults with spinal muscular atrophy.",
+        "year": "2026",
+        "journal": "Expert review of neurotherapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43128555",
+        "title": "Beyond weight loss: selective myostatin inhibition as a muscle-preserving strategy in obesity pharmacotherapy.",
+        "year": "2026",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31347449",
+        "title": "A Sensitive and Selective Immunoassay for the Quantitation of Serum Latent Myostatin after In Vivo Administration of SRK-015, a Selective Inhibitor of Myostatin Activation.",
+        "year": "2020",
+        "journal": "SLAS discovery : advancing life sciences R & D",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

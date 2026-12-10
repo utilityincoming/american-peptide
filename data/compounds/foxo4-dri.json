@@ -1,0 +1,191 @@
+{
+  "slug": "foxo4-dri",
+  "name": "FOXO4-DRI",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C228H388N86O64",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 5358.2,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "5358.15",
+      "source": "computed:average-mass(molecularFormula)"
+    },
+    "note": "Average mass of the catalog formula is 5358.15."
+  },
+  "cas": {
+    "value": "2460055-10-9",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22FOXO4%20D-RETRO-INVERSO%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=FOXO4-DRI+OR+Proxofim+OR+%22FOXO4+D-Retro-Inverso+peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22FOXO4-DRI%22%5Btiab%5D+OR+%22Proxofim%22%5Btiab%5D+OR+%22FOXO4+D-Retro-Inverso+peptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 19,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36515093",
+        "title": "Eliminating Senescent Cells Can Promote Pulmonary Hypertension Development and Progression.",
+        "year": "2023",
+        "journal": "Circulation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28340347",
+        "title": "Rejuvenation by Therapeutic Elimination of Senescent Cells.",
+        "year": "2017",
+        "journal": "Cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39025385",
+        "title": "FOXO4-DRI improves spermatogenesis in aged mice through reducing senescence-associated secretory phenotype secretion from Leydig cells.",
+        "year": "2024",
+        "journal": "Experimental gerontology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29260442",
+        "title": "Cellular senescence in the aging and diseased kidney.",
+        "year": "2018",
+        "journal": "Journal of cell communication and signaling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40593617",
+        "title": "The disordered p53 transactivation domain is the target of FOXO4 and the senolytic compound FOXO4-DRI.",
+        "year": "2025",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36430735",
+        "title": "Targeting Multiple Homeostasis-Maintaining Systems by Ionophore Nigericin Is a Novel Approach for Senolysis.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29471104",
+        "title": "Cellular senescence as a therapeutic target to improve renal transplantation outcome.",
+        "year": "2018",
+        "journal": "Pharmacological research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29171222",
+        "title": "[Molecular regulative mechanisms of aging and interventional effects of Chinese herbal medicine].",
+        "year": "2017",
+        "journal": "Zhongguo Zhong yao za zhi = Zhongguo zhongyao zazhi = China journal of Chinese materia medica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31959736",
+        "title": "FOXO4-DRI alleviates age-related testosterone secretion insufficiency by targeting senescent Leydig cells in aged mice.",
+        "year": "2020",
+        "journal": "Aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42024235",
+        "title": "Targeting the FOXO4-p53 axis by retro-inverso peptide senolytic agents: a pharmacological strategy to mitigate brain aging and cognitive decline.",
+        "year": "2026",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39994346",
+        "title": "FOXO4-DRI induces keloid senescent fibroblast apoptosis by promoting nuclear exclusion of upregulated p53-serine 15 phosphorylation.",
+        "year": "2025",
+        "journal": "Communications biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33996787",
+        "title": "Senolytic Peptide FOXO4-DRI Selectively Removes Senescent Cells From in vitro Expanded Human Chondrocytes.",
+        "year": "2021",
+        "journal": "Frontiers in bioengineering and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35510614",
+        "title": "FOXO4 peptide targets myofibroblast ameliorates bleomycin-induced pulmonary fibrosis in mice through ECM-receptor interaction pathway.",
+        "year": "2022",
+        "journal": "Journal of cellular and molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42510573",
+        "title": "FOXO4 as a Redox-Sensitive Regulator of Antioxidant Defense and Cellular Senescence: Cysteine-Based Signaling, p53 Interaction, and Therapeutic Targeting.",
+        "year": "2026",
+        "journal": "Antioxidants (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42391447",
+        "title": "Acylglycerol Kinase Sensitizes Glioblastoma to Temozolomide via Limiting Mitochondrial Damage Related Cellular Senescence.",
+        "year": "2026",
+        "journal": "Molecular carcinogenesis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37074394",
+        "title": "FOXO4-D-Retro-Inverso targets extracellular matrix production in fibroblasts and ameliorates bleomycin-induced pulmonary fibrosis in mice.",
+        "year": "2023",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41625068",
+        "title": "FOXO4-DRI regulates endothelial cell senescence via the P53 signaling pathway.",
+        "year": "2025",
+        "journal": "Frontiers in bioengineering and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37874230",
+        "title": "Cellular Senescence Contributes to the Progression of Hyperoxic Bronchopulmonary Dysplasia.",
+        "year": "2024",
+        "journal": "American journal of respiratory cell and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34877934",
+        "title": "Targeting senescence-like fibroblasts radiosensitizes non-small cell lung cancer and reduces radiation-induced pulmonary fibrosis.",
+        "year": "2021",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

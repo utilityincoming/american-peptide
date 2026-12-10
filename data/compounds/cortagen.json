@@ -1,0 +1,332 @@
+{
+  "slug": "cortagen",
+  "name": "Cortagen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "AEDP",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AEDP%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cortagen+OR+Ala-Glu-Asp-Pro+OR+AEDP&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Cortagen%22%5Btiab%5D+OR+%22Ala-Glu-Asp-Pro%22%5Btiab%5D+OR+%22AEDP%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 54,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "35653751",
+        "title": "The long-term outcome of accelerated experiential dynamic psychotherapy: 6- and 12-month follow-up results.",
+        "year": "2022",
+        "journal": "Psychotherapy (Chicago, Ill.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33909744",
+        "title": "A sensitive and rapid detection of glutathione based on a fluorescence-enhanced \"turn-on\" strategy.",
+        "year": "2021",
+        "journal": "Journal of materials chemistry. B",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31808038",
+        "title": "Peptide Regulation of Cell Differentiation.",
+        "year": "2020",
+        "journal": "Stem cell reviews and reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9196789",
+        "title": "Techniques to accelerate dynamic psychotherapy.",
+        "year": "1997",
+        "journal": "American journal of psychotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24405056",
+        "title": "Experiments and synthesis of bone-targeting epirubicin with the water-soluble macromolecular drug delivery systems of oxidized-dextran.",
+        "year": "2014",
+        "journal": "Journal of drug targeting",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11713572",
+        "title": "Tissue-specific effects of peptides.",
+        "year": "2001",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37299685",
+        "title": "Tailoring Magnetite-Nanoparticle-Based Nanocarriers for Gene Delivery: Exploiting CRISPRa Potential in Reducing Conditions.",
+        "year": "2023",
+        "journal": "Nanomaterials (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12420072",
+        "title": "Effects of short peptides on thymocyte blast transformation and signal transduction along the sphingomyelin pathway.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22122495",
+        "title": "Contrasting exposure and experiential therapies for complex posttraumatic stress disorder.",
+        "year": "2008",
+        "journal": "Psychotherapy (Chicago, Ill.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35046808",
+        "title": "Adverse Events During Pregnancy Associated With Entecavir and Adefovir: New Insights From a Real-World Analysis of Cases Reported to FDA Adverse Event Reporting System.",
+        "year": "2021",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12447482",
+        "title": "In vitro effect of short peptides on expression of interleukin-2 gene in splenocytes.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26255293",
+        "title": "An immunoassay for the detection of triclosan-O-glucuronide, a primary human urinary metabolite of triclosan.",
+        "year": "2015",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37042594",
+        "title": "EPIGENETIC MODIFICATION UNDER THE INFLUENCE OF PEPTIDE BIOREGULATORS ON THE \"OLD\" CHROMATIN.",
+        "year": "2023",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32915008",
+        "title": "Termination in 16-session accelerated experiential dynamic psychotherapy (AEDP): Together in how we say goodbye.",
+        "year": "2020",
+        "journal": "Psychotherapy (Chicago, Ill.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18239817",
+        "title": "Effects of bioactive tetrapeptides on free-radical processes.",
+        "year": "2007",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28233562",
+        "title": "Recommendations for the use of microarrays in prenatal diagnosis.",
+        "year": "2017",
+        "journal": "Medicina clinica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15085253",
+        "title": "Effects of short peptides on lymphocyte chromatin in senile subjects.",
+        "year": "2004",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40321219",
+        "title": "NIPT of Maternal Plasma-Originated cfDNA: Applications and Guide for the Implementation.",
+        "year": "2025",
+        "journal": "The application of clinical genetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40726109",
+        "title": "The role of positive emotions in accelerated experiential dynamic psychotherapy.",
+        "year": "2026",
+        "journal": "Psychotherapy research : journal of the Society for Psychotherapy Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21893178",
+        "title": "Reducible HPMA-co-oligolysine copolymers for nucleic acid delivery.",
+        "year": "2012",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16523496",
+        "title": "Quantum transformation in trauma and treatment: traversing the crisis of healing change.",
+        "year": "2006",
+        "journal": "Journal of clinical psychology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16224591",
+        "title": "Synthesis of IL-2 mRNA in cells of rat hypothalamic structures after injection of short peptides.",
+        "year": "2005",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17409053",
+        "title": "Building a secure internal attachment: an intra-relational approach to ego strengthening and emotional processing with chronically traumatized clients.",
+        "year": "2007",
+        "journal": "Journal of trauma & dissociation : the official journal of the International Society for the Study of Dissociation (ISSD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37561622",
+        "title": "Protocol-Based Synchronization of Stochastic Jumping Inertial Neural Networks Under Image Encryption Application.",
+        "year": "2024",
+        "journal": "IEEE transactions on neural networks and learning systems",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21476278",
+        "title": "[Cortexin and cortagen as correcting agents in functional and metabolic disorders in the brain in chronic ischemia].",
+        "year": "2011",
+        "journal": "Eksperimental'naia i klinicheskaia farmakologiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6724745",
+        "title": "Automated external defibrillation: laboratory evaluation.",
+        "year": "1984",
+        "journal": "International journal of cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33526740",
+        "title": "EPIGENETIC MODIFICATION UNDER THE INFLUENCE OF PEPTIDE BIOREGULATORS ON \"AGED\" HETEROCHROMATIN.",
+        "year": "2020",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34746581",
+        "title": "Investigation of Biochar Production from Copyrolysis of Rice Husk and Plastic.",
+        "year": "2021",
+        "journal": "ACS omega",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15159690",
+        "title": "Elucidation of the effect of brain cortex tetrapeptide Cortagen on gene expression in mouse heart by microarray.",
+        "year": "2004",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12096446",
+        "title": "[Tissue-specific action of peptides in tissue culture of rats of various ages].",
+        "year": "2002",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19735249",
+        "title": "Positive affects and the transformation of suffering into flourishing.",
+        "year": "2009",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17426849",
+        "title": "Production of lymphocyte-activating factors by mouse macrophages during aging and under the effect of short peptides.",
+        "year": "2006",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3959939",
+        "title": "The automatic external defibrillator-pacemaker: clinical rationale and engineering design.",
+        "year": "1986",
+        "journal": "Medical instrumentation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3196512",
+        "title": "Hemodynamic effects of a counterpulsation device implanted on the ascending aorta in severe cardiogenic shock.",
+        "year": "1988",
+        "journal": "ASAIO transactions",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12134478",
+        "title": "The delayed effect of cortagen on the restoration of injured nerve function.",
+        "year": "2002",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23153336",
+        "title": "Comparison of different amino-functionalization procedures on a selection of metal oxide microparticles: degree of modification and hydrolytic stability.",
+        "year": "2012",
+        "journal": "Langmuir : the ACS journal of surfaces and colloids",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42599886",
+        "title": "Optimization of a bionic end-effector for automated cherry tomato harvesting using Response Surface Methodology and Box-Behnken design.",
+        "year": "2026",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42625846",
+        "title": "Felt sense dynamics: a practice-based framework for tracking the arc of somatic emotional processing.",
+        "year": "2026",
+        "journal": "Frontiers in psychology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40267450",
+        "title": "My Coach Says: The Effects of Accelerated Eccentric and Landing Cues to Elicit Change in Countermovement Jump Propulsive and Landing Performance.",
+        "year": "2025",
+        "journal": "Journal of strength and conditioning research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39623216",
+        "title": "Population-based genetic carrier screening. A consensus statement from the Spanish societies: AEGH, AEDP, ASEBIR, SEAGEN, SEF and SEGCD.",
+        "year": "2025",
+        "journal": "European journal of human genetics : EJHG",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

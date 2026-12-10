@@ -1,0 +1,130 @@
+{
+  "slug": "pancragen",
+  "name": "Pancragen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 576.6,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KEDW",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KEDW%20TETRAPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pancragen+OR+Lys-Glu-Asp-Trp+OR+%22KEDW+tetrapeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Pancragen%22%5Btiab%5D+OR+%22Lys-Glu-Asp-Trp%22%5Btiab%5D+OR+%22KEDW+tetrapeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 11,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "22808515",
+        "title": "Peptides tissue-specifically stimulate cell differentiation during their aging.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28509500",
+        "title": "[Correction of impaired glucose tolerance using tetrapeptide (Pancragen) in old female rhesus monkeys].",
+        "year": "2015",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22448364",
+        "title": "Prospects of using pancragen for correction of metabolic disorders in elderly people.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23486591",
+        "title": "Effects of pancragen on the differentiation of pancreatic cells during their ageing.",
+        "year": "2013",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21246099",
+        "title": "Study of biological activity of Lys-Glu-Asp-Trp-NH2 endogenous tetrapeptide.",
+        "year": "2010",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18642713",
+        "title": "Effect of pancragen on blood glucose level, capillary permeability and adhesion in rats with experimental diabetes mellitus.",
+        "year": "2007",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17152728",
+        "title": "[The tissue-specific effect of synthetic peptides-biologic regulators in organotypic tissues culture in young and old rats].",
+        "year": "2006",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25946840",
+        "title": "[Impact of tetrapeptide pancragen on endocrine function of the pancreas in old monkeys].",
+        "year": "2014",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24770759",
+        "title": "Study of interactions between DNA and tetrapeptides using methods of molecular mechanics.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23734516",
+        "title": "[Tetrapeptide stimulates functional activity of the pancreatic cells in aging].",
+        "year": "2012",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23581987",
+        "title": "Interaction of short peptides with FITC-labeled wheat histones and their complexes with deoxyribooligonucleotides.",
+        "year": "2013",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

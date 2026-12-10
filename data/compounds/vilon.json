@@ -1,0 +1,333 @@
+{
+  "slug": "vilon",
+  "name": "Vilon",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 275.3,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KE",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KE%20DIPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Vilon+OR+Lys-Glu+OR+%22KE+dipeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Vilon%22%5Btiab%5D+OR+%22Lys-Glu%22%5Btiab%5D+OR+%22KE+dipeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 599,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "36805128",
+        "title": "Structure and mechanism of sulfofructose transaldolase, a key enzyme in sulfoquinovose metabolism.",
+        "year": "2023",
+        "journal": "Structure (London, England : 1993)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16705247",
+        "title": "Anti-aging peptide bioregulators induce reactivation of chromatin.",
+        "year": "2006",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39518916",
+        "title": "Short Peptides Protect Fibroblast-Derived Induced Neurons from Age-Related Changes.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36395816",
+        "title": "ViLoN-a multi-layer network approach to data integration demonstrated for patient stratification.",
+        "year": "2023",
+        "journal": "Nucleic acids research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36046743",
+        "title": "The first apicoplast tRNA thiouridylase plays a vital role in the growth of Toxoplasma gondii.",
+        "year": "2022",
+        "journal": "Frontiers in cellular and infection microbiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11713572",
+        "title": "Tissue-specific effects of peptides.",
+        "year": "2001",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37042594",
+        "title": "EPIGENETIC MODIFICATION UNDER THE INFLUENCE OF PEPTIDE BIOREGULATORS ON THE \"OLD\" CHROMATIN.",
+        "year": "2023",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9638477",
+        "title": "Thymopentin and splenopentin as immunomodulators. Current status.",
+        "year": "1998",
+        "journal": "Immunologic research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38537148",
+        "title": "Conformation selection by ATP-competitive inhibitors and allosteric communication in ERK2.",
+        "year": "2024",
+        "journal": "eLife",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41088280",
+        "title": "Integrated profiling of semen microbiota and metabolome reveals dysregulation in primary idiopathic male infertility.",
+        "year": "2025",
+        "journal": "Journal of translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11276315",
+        "title": "Peptide bioregulators inhibit apoptosis.",
+        "year": "2000",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39689741",
+        "title": "Pediatric case of hemoglobin I-high Wycombe variant.",
+        "year": "2025",
+        "journal": "Clinica chimica acta; international journal of clinical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34173097",
+        "title": "Peptide KED: Molecular-Genetic Aspects of Neurogenesis Regulation in Alzheimer's Disease.",
+        "year": "2021",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25541832",
+        "title": "[Genomic instability in atherosclerosis].",
+        "year": "2014",
+        "journal": "Georgian medical news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10944717",
+        "title": "A synthetic dipeptide vilon (L-Lys-L-Glu) inhibits growth of spontaneous tumors and increases life span of mice.",
+        "year": "2000",
+        "journal": "Doklady biological sciences : proceedings of the Academy of Sciences of the USSR, Biological sciences sections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36481270",
+        "title": "Arginine-rich C9ORF72 ALS proteins stall ribosomes in a manner distinct from a canonical ribosome-associated quality control substrate.",
+        "year": "2023",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25826983",
+        "title": "[Peptides and CCL11 and HMGB1 as molecular markers of aging: literature review and own data].",
+        "year": "2014",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36693300",
+        "title": "Insight into the protein oxidation impact on the surface properties of myofibrillar proteins from bighead carp.",
+        "year": "2023",
+        "journal": "Food chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9656367",
+        "title": "Vaccine development against Theileria parasite.",
+        "year": "1997",
+        "journal": "The Southeast Asian journal of tropical medicine and public health",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39419544",
+        "title": "An internal loop region is responsible for inherent target specificity of bacterial cold-shock proteins.",
+        "year": "2024",
+        "journal": "RNA (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27711373",
+        "title": "Mechanisms of peptide hydrolysis by aspartyl and metalloproteases.",
+        "year": "2016",
+        "journal": "Physical chemistry chemical physics : PCCP",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27411893",
+        "title": "Allosteric inhibition of Aurora-A kinase by a synthetic vNAR domain.",
+        "year": "2016",
+        "journal": "Open biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37745518",
+        "title": "Conformation Selection by ATP-competitive Inhibitors and Allosteric Communication in ERK2.",
+        "year": "2023",
+        "journal": "bioRxiv : the preprint server for biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22803057",
+        "title": "Peptidegic stimulation of differentiation of pineal immune cells.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34661367",
+        "title": "Phase-separated foci of EML4-ALK facilitate signalling and depend upon an active kinase conformation.",
+        "year": "2021",
+        "journal": "EMBO reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25680115",
+        "title": "Association between Glu504Lys polymorphism of ALDH2 gene and cancer risk: a meta-analysis.",
+        "year": "2015",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32466897",
+        "title": "Novel hepatoprotective peptides derived from protein hydrolysates of mealworm (Tenebrio molitor).",
+        "year": "2020",
+        "journal": "Food research international (Ottawa, Ont.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31076779",
+        "title": "tRNA Wobble Modification Affects Leaf Cell Development in Arabidopsis thaliana.",
+        "year": "2019",
+        "journal": "Plant & cell physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12420071",
+        "title": "Effect of Vilon and Epithalon on glucose and glycine absorption in various regions of small intestine in aged rats.",
+        "year": "2002",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24909721",
+        "title": "Short peptides stimulate serotonin expression in cells of brain cortex.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27491841",
+        "title": "Identification of survival-promoting OSIP108 peptide variants and their internalization in human cells.",
+        "year": "2017",
+        "journal": "Mechanisms of ageing and development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26490361",
+        "title": "Guanidinium-Induced Denaturation by Breaking of Salt Bridges.",
+        "year": "2015",
+        "journal": "Angewandte Chemie (International ed. in English)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11687853",
+        "title": "Effects of peptides on generation of reactive oxygen species in subcellular fractions of Drosophila melanogaster.",
+        "year": "2001",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2564675",
+        "title": "Amino acid substitutions in albumin variants found in Brazil.",
+        "year": "1989",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31986031",
+        "title": "Egg-White-Derived Antioxidant Peptide as an Efficient Nanocarrier for Zinc Delivery through the Gastrointestinal System.",
+        "year": "2020",
+        "journal": "Journal of agricultural and food chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22808515",
+        "title": "Peptides tissue-specifically stimulate cell differentiation during their aging.",
+        "year": "2012",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32594524",
+        "title": "Lysine in the lariat loop of arrestins does not serve as phosphate sensor.",
+        "year": "2021",
+        "journal": "Journal of neurochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40564377",
+        "title": "Application of a Rational Crystal Contact Engineering Strategy on a Poly(ethylene terephthalate)-Degrading Cutinase.",
+        "year": "2025",
+        "journal": "Bioengineering (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11791720",
+        "title": "Substrate recognition mechanism of carboxypeptidase Y.",
+        "year": "2001",
+        "journal": "Bioscience, biotechnology, and biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16308980",
+        "title": "[The effect of vilon (Lys-Glu) on 1.2-dimethylhydrazine-induced neoplasia].",
+        "year": "2005",
+        "journal": "Voprosy onkologii",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

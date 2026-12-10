@@ -1,0 +1,565 @@
+{
+  "slug": "maritide",
+  "name": "MariTide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 150000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AMG%20133%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=MariTide+OR+%22Maridebart+cafraglutide%22+OR+%22AMG+133%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 32,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07871409",
+        "title": "Home Self-administration of Maridebart Cafraglutide With Autoinjector in Adults Living With Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07866066",
+        "title": "Maridebart Cafraglutide Versus Semaglutide in Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07684235",
+        "title": "Extension Trial to Evaluate the Long-term Efficacy, Safety, and Tolerability of Maridebart Cafraglutide (MARITIME-1-EXTENSION)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07684144",
+        "title": "Extension Trial to Evaluate the Long-term Efficacy, Safety, and Tolerability of Maridebart Cafraglutide (MARITIME-2-EXTENSION)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07575399",
+        "title": "Efficacy, Safety and Tolerability of Switching From Glucagon-like Peptide-1 Receptor Agonists (GLP-1RA) to Maridebart Cafraglutide in Adults With Obesity or Overweight (MARITIME-SWITCH)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07226765",
+        "title": "Maridebart Cafraglutide Versus Placebo in Adult Participants With Obstructive Sleep Apnea Not on Positive Airway Pressure (PAP) Therapy",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obstructive Sleep Apnea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07225686",
+        "title": "Maridebart Cafraglutide Versus Placebo in Adult Participants With Obstructive Sleep Apnea on Positive Airway Pressure Therapy",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Obstructive Sleep Apnea"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07037459",
+        "title": "Maridebart Cafraglutide in Heart Failure With Preserved or Mildly Reduced Ejection Fraction and Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Heart Failure With Preserved Ejection Fraction",
+          "Heart Failure With Mildly Reduced Ejection Fraction",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07037433",
+        "title": "Evaluating the Impact of Maridebart Cafraglutide on Cardiovascular Outcomes in Participants With Atherosclerotic Cardiovascular Disease and Overweight or Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Atherosclerotic Cardiovascular Disease",
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06987695",
+        "title": "Efficacy and Safety of Maridebart Cafraglutide in Adult Participants in Japan Who Have Obesity Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06858878",
+        "title": "Efficacy and Safety of Maridebart Cafraglutide in Adult Participants With Type 2 Diabetes Mellitus Who Have Obesity or Are Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes Mellitus (T2DM), Obesity, Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06858839",
+        "title": "Evaluation of Maridebart Cafraglutide in Adult Participants Without Type 2 Diabetes Mellitus Who Have Obesity or Are Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07441252",
+        "title": "A Trial to Evaluate Efficacy and Safety of Maridebart Cafraglutide in Adults Living With Elevated Liver Fat and Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Overweight or Obesity and Elevated Liver Fat"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06660173",
+        "title": "A Study of Maridebart Cafraglutide in Adult Participants With Type 2 Diabetes Mellitus (T2DM)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus (T2DM)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05669599",
+        "title": "Dose-ranging Study to Evaluate the Efficacy, Safety, and Tolerability of AMG 133 in Adult Subjects With Overweight or Obesity, With or Without Type 2 Diabetes Mellitus",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07921316",
+        "title": "Comparing the Extent to Which Maridebart Cafraglutide (AMG 133) is Made Available in the Body When Administered Using Two Subcutaneous Presentations After Multiple Doses",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07908316",
+        "title": "Comparing the Extent to Which Maridebart Cafraglutide is Made Available in the Body of Participants Living With Overweight or Obesity After Switching From Glucagon-like Peptide-1 Receptor Agonists (GLP-1RA)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07832799",
+        "title": "Comparing the Extent to Which Two Maridebart Cafraglutide Drug Products Are Made Available in the Body After a Single Subcutaneous Dose",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07717814",
+        "title": "A Trial to Assess Bioavailability of AMG 133 in Participants With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight and Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07523711",
+        "title": "Effect of Maridebart Cafraglutide on How Oral Contraceptives Are Absorbed and Processed in the Body in Postmenopausal Female Participants Living With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07429045",
+        "title": "A Trial to Assess the Effect of Kidney Impairment on How AMG 133 is Absorbed, Broken Down, and Eliminated by the Body",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight and Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07429032",
+        "title": "The Effect of AMG 133 on Gastric Emptying",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight or Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07428525",
+        "title": "A Study to Evaluate AMG 133 in Participants With Varying Degrees of Hepatic Impairment or Normal Hepatic Function",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatic Impairment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07313761",
+        "title": "A Trial to Compare the Extent to Which Maridebart Cafraglutide (AMG 133) is Made Available in the Body When Administered Using Two Subcutaneous Presentations",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight and Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07310563",
+        "title": "A Trial to Evaluate Interactions Between Antiemetic Medication and AMG 133 in Participants Living With Overweight or Obesity",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22MariTide%22%5Btiab%5D+OR+%22Maridebart+cafraglutide%22%5Btiab%5D+OR+%22AMG+133%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 28,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "38843460",
+        "title": "Efficacy and Safety of GLP-1 Medicines for Type 2 Diabetes and Obesity.",
+        "year": "2024",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40549887",
+        "title": "Once-Monthly Maridebart Cafraglutide for the Treatment of Obesity - A Phase 2 Trial.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38316982",
+        "title": "A GIPR antagonist conjugated to GLP-1 analogues promotes weight loss with improved metabolic parameters in preclinical and phase 1 settings.",
+        "year": "2024",
+        "journal": "Nature metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36509857",
+        "title": "Beyond the pancreas: contrasting cardiometabolic actions of GIP and GLP1.",
+        "year": "2023",
+        "journal": "Nature reviews. Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39723966",
+        "title": "Glucose-dependent insulinotropic polypeptide receptor signaling alleviates gut inflammation in mice.",
+        "year": "2024",
+        "journal": "JCI insight",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40507574",
+        "title": "The Premise of the Paradox: Examining the Evidence That Motivated GIPR Agonist and Antagonist Drug Development Programs.",
+        "year": "2025",
+        "journal": "Journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38871982",
+        "title": "Characterization of genetic variants of GIPR reveals a contribution of β-arrestin to metabolic phenotypes.",
+        "year": "2024",
+        "journal": "Nature metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41337724",
+        "title": "Once-Monthly Maridebart Cafraglutide in Obesity - A Phase 2 Trial. Reply.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41093047",
+        "title": "Hypothalamic regulation of obesity: Revealing the therapeutic potential of a novel anti-obesity peptide.",
+        "year": "2025",
+        "journal": "Vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38388678",
+        "title": "Phase I results for AMG 133.",
+        "year": "2024",
+        "journal": "Nature reviews. Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38763780",
+        "title": "Antagonizing GIPR adds fire to the GLP-1R flame.",
+        "year": "2024",
+        "journal": "Trends in endocrinology and metabolism: TEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42568490",
+        "title": "Incretin analogues as cardiovascular agents: a state-of-the-art review.",
+        "year": "2026",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42198313",
+        "title": "Diabetes Mellitus and Stroke: Pathophysiological Connections and Therapeutic Potential of GLP-1 and GLP-1/GIP Receptor Agonists.",
+        "year": "2026",
+        "journal": "Pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42833423",
+        "title": "Bidirectional pharmacology of GIP receptor targeting in obesity: Historical foundations, mechanistic divergence, and translational boundaries.",
+        "year": "2026",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42889249",
+        "title": "Modern Obesity Treatment: Efficacy, Safety, and Future Directions of GLP-1 (Glucagon-Like Peptide-1) and GIP (Glucose-Dependent Insulinotropic Polypeptide) Receptor Agonists.",
+        "year": "2026",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41337722",
+        "title": "Once-Monthly Maridebart Cafraglutide in Obesity - A Phase 2 Trial.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41948476",
+        "title": "Obesity pharmacotherapy reimagined: The era of multi-receptor agonists and next-generation metabolic modulators, perspectives and controversies.",
+        "year": "2026",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42492687",
+        "title": "One receptor, two opposite approaches: efficacy and tolerability of GIPR agonism and antagonism in obesity pharmacotherapy.",
+        "year": "2026",
+        "journal": "Appetite",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41941715",
+        "title": "Discovery of AMG 133, a Glucose-Dependent Insulinotropic Polypeptide Receptor Antagonist and Glucagon-Like Peptide 1 Receptor Agonist Antibody-Drug Conjugate for the Treatment of Obesity.",
+        "year": "2026",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40081498",
+        "title": "Multifunctional incretin peptides in therapies for type 2 diabetes, obesity and associated co-morbidities.",
+        "year": "2025",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41287212",
+        "title": "A metabolic comparison of GIPR agonism versus GIPR antagonism in male mice.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42166683",
+        "title": "The Paradox and Future of GLP-1/GIP Combination Therapies: Efficacy and Mechanisms.",
+        "year": "2026",
+        "journal": "Annual review of nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34176426",
+        "title": "Emerging glucagon-like peptide 1 receptor agonists for the treatment of obesity.",
+        "year": "2021",
+        "journal": "Expert opinion on emerging drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36608818",
+        "title": "An update on peptide-based therapies for type 2 diabetes and obesity.",
+        "year": "2023",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41337723",
+        "title": "Once-Monthly Maridebart Cafraglutide in Obesity - A Phase 2 Trial.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42977350",
+        "title": "Future directions in obesity pharmacotherapy: Novel targets and pipeline therapies.",
+        "year": "2026",
+        "journal": "Advances in pharmacology (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42592044",
+        "title": "Design and therapeutic rationale of antibody-peptide conjugates: insights from maridebart cafraglutide (AMG133) and emerging applications.",
+        "year": "2026",
+        "journal": "Antibody therapeutics",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

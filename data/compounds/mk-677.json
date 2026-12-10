@@ -1,0 +1,390 @@
+{
+  "slug": "mk-677",
+  "name": "MK-677",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C27H36N4O5S",
+    "source": "pubchem:178024"
+  },
+  "molecularWeight": {
+    "value": 528.67,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:178024)",
+    "note": "Average mass of C27H36N4O5S with IUPAC standard atomic weights; PubChem reports 528.7."
+  },
+  "cas": {
+    "value": "159634-47-6",
+    "source": "pubchem:178024#xrefs-RN",
+    "note": "PubChem also lists 159633-92-8, 192511-65-2."
+  },
+  "pubchemCid": {
+    "value": 178024,
+    "source": "pubchem:178024"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MK-0677%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "category-2",
+    "detail": "Listed as ibutamoren mesylate, and one of the few substances flagged for both 503A and 503B. It remains on the Category 2 list.",
+    "since": "2026-04-22",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=MK-677+OR+Ibutamoren+OR+%22Ibutamoren+mesylate%22+OR+MK-0677+OR+L-163%2C191&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 4,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01343641",
+        "title": "Growth Hormone Secretagogue MK-0677's Effect on Lean Body Mass in Chronic Kidney Disease Stage 4/5 Subjects",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Chronic Kidney Disease",
+          "Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00474279",
+        "title": "Effects of an Oral GH Secretagogue (MK-677) on Body Composition and Functional Ability of Older Adults",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Aging"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00116129",
+        "title": "Efficacy and Safety of an Oral Growth Hormone Drug in the Treatment of Fibromyalgia",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Fibromyalgia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00395291",
+        "title": "Growth Hormone Secretagogue MK-0677 Effect on IGF-1 Levels in ESRD Patients",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chronic Kidney Disease",
+          "End Stage Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22MK-677%22%5Btiab%5D+OR+%22Ibutamoren%22%5Btiab%5D+OR+%22Ibutamoren+mesylate%22%5Btiab%5D+OR+%22MK-0677%22%5Btiab%5D+OR+%22L-163%2C191%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 119,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "42578445",
+        "title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine.",
+        "year": "2026",
+        "journal": "The American journal of sports medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9467534",
+        "title": "MK-677, an orally active growth hormone secretagogue, reverses diet-induced catabolism.",
+        "year": "1998",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40675653",
+        "title": "Hepatotoxicity induced by MK-677.",
+        "year": "2025",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9186261",
+        "title": "Growth hormone-releasing peptides.",
+        "year": "1997",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19455266",
+        "title": "Gateways to clinical trials.",
+        "year": "2009",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32257855",
+        "title": "Beyond the androgen receptor: the role of growth hormone secretagogues in the modern management of body composition in hypogonadal males.",
+        "year": "2020",
+        "journal": "Translational andrology and urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19357798",
+        "title": "Gateways to clinical trials.",
+        "year": "2009",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35716382",
+        "title": "Characterization of growth hormone secretagogue small molecule ibutamoren (MK-0677) and its possible metabolites in thoroughbred horses for doping control.",
+        "year": "2022",
+        "journal": "Rapid communications in mass spectrometry : RCM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17200730",
+        "title": "Gateways to clinical trials.",
+        "year": "2006",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7624358",
+        "title": "Design and biological activities of L-163,191 (MK-0677): a potent, orally active growth hormone secretagogue.",
+        "year": "1995",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10790589",
+        "title": "Growth hormone-releasing peptides and the cardiovascular system.",
+        "year": "2000",
+        "journal": "Annales d'endocrinologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12379504",
+        "title": "Natural (ghrelin) and synthetic (hexarelin) GH secretagogues stimulate H9c2 cardiomyocyte cell proliferation.",
+        "year": "2002",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21067829",
+        "title": "MK-0677 (ibutamoren mesylate) for the treatment of patients recovering from hip fracture: a multicenter, randomized, placebo-controlled phase IIb study.",
+        "year": "2011",
+        "journal": "Archives of gerontology and geriatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40882886",
+        "title": "Knowing the minimal detectable dose can facilitate the interpretation of a hair test result: II. Case example with ibutamoren (MK-677), a growth hormone secretagogue.",
+        "year": "2026",
+        "journal": "Clinica chimica acta; international journal of clinical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36354265",
+        "title": "Detection of the growth hormone secretagogue MK-0677 in equine hair following oral administration.",
+        "year": "2023",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9465289",
+        "title": "Growth hormone-releasing peptides and their analogs.",
+        "year": "1998",
+        "journal": "Frontiers in neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10592437",
+        "title": "Growth hormone releasing substances: types and their receptors.",
+        "year": "1999",
+        "journal": "Hormone research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36303408",
+        "title": "LGD-4033 and MK-677 use impacts body composition, circulating biomarkers, and skeletal muscle androgenic hormone and receptor content: A case report.",
+        "year": "2022",
+        "journal": "Experimental physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14610293",
+        "title": "Regulation of ghrelin secretion and action.",
+        "year": "2003",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35302297",
+        "title": "Equine metabolism of the growth hormone secretagogue MK-0677 in vitro and in urine and plasma following oral administration.",
+        "year": "2022",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42396509",
+        "title": "Striosomal ghrelin receptor activity controls reward-cost integration.",
+        "year": "2026",
+        "journal": "Research square",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34141995",
+        "title": "Treatment of Pediatric Growth Hormone Deficiency With Oral Secretagogues Revisited.",
+        "year": "2021",
+        "journal": "Journal of the Endocrine Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31964466",
+        "title": "Antiviral activity of sertindole, raloxifene and ibutamoren against transcription and replication-competent Ebola virus-like particles.",
+        "year": "2020",
+        "journal": "BMB reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11322507",
+        "title": "Growth hormone secretagogue receptor family members and ligands.",
+        "year": "2001",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34542924",
+        "title": "Characterization of equine liver microsome-generated metabolites of growth hormone secretagogue small molecule ibutamoren.",
+        "year": "2021",
+        "journal": "Rapid communications in mass spectrometry : RCM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35959447",
+        "title": "Binding Domain Characterization of Growth Hormone Secretagogue Receptor.",
+        "year": "2022",
+        "journal": "Journal of translational internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32814069",
+        "title": "Brain and kidney GHS-R1a underexpression is associated with changes in renal function and hemodynamics during neurogenic hypertension.",
+        "year": "2020",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9071975",
+        "title": "Repeat administration of the GH secretagogue MK-0677 increases and maintains elevated IGF-I levels in beagles.",
+        "year": "1997",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10226793",
+        "title": "Insulin-like growth factor-1 and growth hormone (GH) levels in canine cerebrospinal fluid are unaffected by GH or GH secretagogue (MK-0677) administration.",
+        "year": "1999",
+        "journal": "Hormone and metabolic research = Hormon- und Stoffwechselforschung = Hormones et metabolisme",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40551438",
+        "title": "SARMs, Metabolic Modulators and Growth Hormone Secretagogues in Suspected Illegal Medicines, Bought as Sport Performance Enhancers: A Retro- and Prospective Study Within the GEON.",
+        "year": "2025",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29183075",
+        "title": "Chemical Composition and Labeling of Substances Marketed as Selective Androgen Receptor Modulators and Sold via the Internet.",
+        "year": "2017",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18056963",
+        "title": "Ghrelin receptor (GHS-R1A) agonists show potential as interventive agents during aging.",
+        "year": "2007",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8940347",
+        "title": "MK-0677, a potent, novel, orally active growth hormone (GH) secretagogue: GH, insulin-like growth factor I, and other hormonal responses in beagles.",
+        "year": "1996",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17142001",
+        "title": "Impurity profile tracking for active pharmaceutical ingredients: case reports.",
+        "year": "2007",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11452249",
+        "title": "Effects of oral administration of ibutamoren mesylate, a nonpeptide growth hormone secretagogue, on the growth hormone-insulin-like growth factor I axis in growth hormone-deficient children.",
+        "year": "2001",
+        "journal": "Clinical pharmacology and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10750044",
+        "title": "Specific binding sites for synthetic growth hormone secretagogues in non-tumoral and neoplastic human thyroid tissue.",
+        "year": "2000",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40091212",
+        "title": "Design, Biological Characterization, and Discovery of Capromorelin Derivatives as Oral Growth Hormone Secretagogue Receptor Type 1a Agonist for the Treatment of Growth Hormone Deficiency.",
+        "year": "2025",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30020830",
+        "title": "Differential functional selectivity and downstream signaling bias of ghrelin receptor antagonists and inverse agonists.",
+        "year": "2019",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41260416",
+        "title": "Acute stress suppresses hunger-driven food seeking through PVN activation: Reversal by anxiolytic drug and ghrelin receptor agonist, with anxiolytic-like effects of refeeding.",
+        "year": "2026",
+        "journal": "Neuroscience research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11322493",
+        "title": "Hexarelin protects H9c2 cardiomyocytes from doxorubicin-induced cell death.",
+        "year": "2001",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

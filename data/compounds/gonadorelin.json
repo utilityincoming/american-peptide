@@ -1,0 +1,727 @@
+{
+  "slug": "gonadorelin",
+  "name": "Gonadorelin",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C55H75N17O13",
+    "source": "pubchem:638793"
+  },
+  "molecularWeight": {
+    "value": 1182.29,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "1182.3",
+      "source": "pubchem:638793"
+    },
+    "note": "Average mass of the catalog formula is 1182.31."
+  },
+  "cas": {
+    "value": "33515-09-2",
+    "source": "pubchem:638793#xrefs-RN",
+    "note": "PubChem also lists 103065-82-3, 251-553-1, 34973-08-5, 53634-19-8, 53728-75-9, 71447-49-9, 78308-49-3, 9034-40-6."
+  },
+  "pubchemCid": {
+    "value": 638793,
+    "source": "pubchem:638793"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "applications NDA018123, NDA019687",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GONADORELIN%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gonadorelin+OR+GnRH+OR+LHRH+OR+Gonadoliberin+OR+%22Luteinizing+hormone-releasing+hormone%22+OR+Factrel&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 3580,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07848828",
+        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Androgen Deprivation Therapy",
+          "Prostate Cancer",
+          "Hypertension",
+          "Autonomic Dysfunction",
+          "Renal Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07696351",
+        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Deep Infiltrating Endometriosis (DIE)",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07696351",
+        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Deep Infiltrating Endometriosis (DIE)",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07696351",
+        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Deep Infiltrating Endometriosis (DIE)",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07696351",
+        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Deep Infiltrating Endometriosis (DIE)",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07696351",
+        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Deep Infiltrating Endometriosis (DIE)",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Gonadorelin%22%5Btiab%5D+OR+%22GnRH%22%5Btiab%5D+OR+%22LHRH%22%5Btiab%5D+OR+%22Gonadoliberin%22%5Btiab%5D+OR+%22Luteinizing+hormone-releasing+hormone%22%5Btiab%5D+OR+%22Factrel%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 38887,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "15544487",
+        "title": "Non-peptidic GnRH receptor antagonists.",
+        "year": "2004",
+        "journal": "Current medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2675278",
+        "title": "Neuroendocrinology of the pituitary gland.",
+        "year": "1989",
+        "journal": "Toxicologic pathology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2190793",
+        "title": "Endometriosis 1990. Current treatment approaches.",
+        "year": "1990",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28693207",
+        "title": "(99m)Tc-LHRH in tumor receptor imaging.",
+        "year": "2017",
+        "journal": "Oncology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38002921",
+        "title": "Use of the Subcutaneous Triptorelin Stimulation Test for Diagnosis of Central Precocious Puberty.",
+        "year": "2023",
+        "journal": "Children (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6358816",
+        "title": "Gonadorelin--synthetic LH-RH.",
+        "year": "1983",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34923058",
+        "title": "An Expert Review on the Combination of Relugolix With Definitive Radiation Therapy for Prostate Cancer.",
+        "year": "2022",
+        "journal": "International journal of radiation oncology, biology, physics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12198632",
+        "title": "Hormonal therapy of prostate cancer.",
+        "year": "2002",
+        "journal": "Seminars in urologic oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6353073",
+        "title": "Biological assay of luteinizing hormone-releasing hormone (gonadorelin).",
+        "year": "1983",
+        "journal": "Journal of pharmacological methods",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30941241",
+        "title": "Durable Response of Androgen Receptor-Positive Male Breast Cancer to Goserelin.",
+        "year": "2019",
+        "journal": "Journal of breast cancer",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33535622",
+        "title": "The Role of Gonadotropin-Releasing Hormone (GnRH) in Endometrial Cancer.",
+        "year": "2021",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39119081",
+        "title": "Management of Advanced Prostate Cancer With Relugolix: Illustrative Case Scenarios From an Advanced Practice Provider Perspective.",
+        "year": "2024",
+        "journal": "Journal of the advanced practitioner in oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24771429",
+        "title": "Effects of gonadoliberin analogue triptorelin on the pituitary-testicular complex in neonatal rats.",
+        "year": "2014",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3908673",
+        "title": "Ovulation induction with pulsatile intravenous GnRH.",
+        "year": "1985",
+        "journal": "The Journal of reproductive medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25890780",
+        "title": "Effect of gonadorelin, lecirelin, and buserelin on LH surge, ovulation, and progesterone in cattle.",
+        "year": "2015",
+        "journal": "Theriogenology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37337834",
+        "title": "Effect of the GnRH stimulation test on Canine Prostatic-Specific Esterase (CPSE).",
+        "year": "2023",
+        "journal": "Reproduction in domestic animals = Zuchthygiene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28480768",
+        "title": "Degarelix versus luteinizing hormone-releasing hormone agonists for the treatment of prostate cancer.",
+        "year": "2017",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7650311",
+        "title": "[Use of a gonadoliberin agonist with or without gonadoliberin pulses for ovulation induction in ovarian dystrophies].",
+        "year": "1995",
+        "journal": "Journal de gynecologie, obstetrique et biologie de la reproduction",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41384863",
+        "title": "Diagnostic accuracy of the triptorelin stimulation test for central precocious puberty in girls.",
+        "year": "2025",
+        "journal": "Endocrine connections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15221359",
+        "title": "Hormonal cryptorchidism therapy: systematic review with metanalysis of randomized clinical trials.",
+        "year": "2004",
+        "journal": "Pediatric surgery international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16290037",
+        "title": "Olfactory inputs to hypothalamic neurons controlling reproduction and fertility.",
+        "year": "2005",
+        "journal": "Cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37924738",
+        "title": "Influence of GnRH analog and dose on LH release and ovulatory response in Bos indicus heifers and cows on day seven of the estrous cycle.",
+        "year": "2024",
+        "journal": "Theriogenology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2523610",
+        "title": "Luteinizing hormone-releasing hormone (LHRH) agonists for treatment of advanced prostatic carcinoma.",
+        "year": "1989",
+        "journal": "Urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30739752",
+        "title": "Ovulation and fertility response to commercially available GnRH products in lactating cows synchronized with the Double-Ovsynch protocol.",
+        "year": "2019",
+        "journal": "Animal reproduction science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25187709",
+        "title": "Design of multifunctional magnetic iron oxide nanoparticles/mitoxantrone-loaded liposomes for both magnetic resonance imaging and targeted cancer therapy.",
+        "year": "2014",
+        "journal": "International journal of nanomedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6122375",
+        "title": "Robinow's syndrome. Partial primary hypogonadism in pubertal boys, with persistence of micropenis.",
+        "year": "1982",
+        "journal": "American journal of diseases of children (1960)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2645530",
+        "title": "Origin of luteinizing hormone-releasing hormone neurons.",
+        "year": "1989",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36913895",
+        "title": "GnRH dose at initiation of a 5-day CO-Synch + P4 for fixed time artificial insemination in suckled beef cows.",
+        "year": "2023",
+        "journal": "Animal reproduction science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36336621",
+        "title": "Low-dose every-second-day LHRH treatment following bilateral orchidopexy in children with bilateral cryptorchidism may improve their fertility outcome.",
+        "year": "2023",
+        "journal": "Journal of pediatric urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26197466",
+        "title": "Anaphylaxis to gonadorelin acetate in a girl with central precocious puberty.",
+        "year": "2015",
+        "journal": "Journal of pediatric endocrinology & metabolism : JPEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37796473",
+        "title": "Cardiovascular Risk in Prostate Cancer Patients Using Luteinizing Hormone-Releasing Hormone Agonists or a Gonadotropin-Releasing Hormone Antagonist.",
+        "year": "2024",
+        "journal": "The Journal of urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17504120",
+        "title": "Cancer vaccines for hormone/growth factor immune deprivation: a feasible approach for cancer treatment.",
+        "year": "2007",
+        "journal": "Current cancer drug targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23418666",
+        "title": "Luteinizing hormone-releasing hormone (LHRH) receptor agonists vs antagonists: a matter of the receptors?",
+        "year": "2013",
+        "journal": "BJU international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34847398",
+        "title": "A comparison of the reproductive performance in primiparous sows following two timed artificial insemination protocols.",
+        "year": "2021",
+        "journal": "Animal : an international journal of animal bioscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10627770",
+        "title": "Use of luteinizing hormone releasing hormone agonists in polycystic ovary syndrome.",
+        "year": "1998",
+        "journal": "Bailliere's clinical obstetrics and gynaecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21449823",
+        "title": "Luteinizing hormone-releasing hormone receptor targeted agents for prostate cancer.",
+        "year": "2011",
+        "journal": "Expert opinion on investigational drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "824160",
+        "title": "Therapeutic use of gonadoliberin (follicle-stimulating hormone/luteinizing hormone-releasing hormone) in women.",
+        "year": "1976",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7648606",
+        "title": "Control of luteinizing hormone-releasing hormone pulse generation in nonhuman primates.",
+        "year": "1995",
+        "journal": "Cellular and molecular neurobiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19352414",
+        "title": "The role of immunological system in the regulation of gonadoliberin and gonadotropin secretion.",
+        "year": "2009",
+        "journal": "Reproductive biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18222967",
+        "title": "Luteinizing hormone-releasing hormone I (LHRH-I) and its metabolite in peripheral tissues.",
+        "year": "2008",
+        "journal": "Experimental biology and medicine (Maywood, N.J.)",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -2,13 +2,13 @@ import { describe, it, expect, vi } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { NextRequest } from 'next/server'
-import { getCompoundRecord, ADAPTER_SLUGS } from './compound-source'
-import { adapterRecordFor } from './compound-adapter'
-import { COMPOUND_RECORDS } from './compound-records'
+import { COMPOUND_RECORDS, getCompoundRecord } from './compound-records'
 import { presentCompound, compoundEntityInput, UNAVAILABLE_TEXT, type CompoundView } from './compound-presenter'
 import { molecularEntityJsonLd } from './schema'
 import { isUnavailable } from './compound-record'
-import { ALL_SLUGS, SEEDED_SLUGS } from './compound-fixtures'
+import { getPeptideBySlug } from './peptides'
+import { regulatoryFor } from './regulatory-503a'
+import { ALL_SLUGS } from './compound-fixtures'
 
 // The .md route also appends live "Latest research"; keep the suite offline.
 vi.mock('@/lib/freshness', () => ({
@@ -16,12 +16,9 @@ vi.mock('@/lib/freshness', () => ({
 }))
 const { GET: mdGET } = await import('@/app/md/catalog/[slug]/route')
 
-const viewOf = (slug: string): CompoundView => {
-  const found = getCompoundRecord(slug)!
-  return presentCompound(found.record, found.origin)
-}
+const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord(slug)!)
 
-describe('record routing', () => {
+describe('record coverage', () => {
   it('every data/compounds/*.json file is registered in COMPOUND_RECORDS', () => {
     const dir = join(process.cwd(), 'data/compounds')
     const onDisk = readdirSync(dir)
@@ -30,34 +27,30 @@ describe('record routing', () => {
     expect(onDisk.sort()).toEqual([...COMPOUND_RECORDS.keys()].sort())
   })
 
-  it('a slug with a JSON record goes through the canonical record, never the adapter', () => {
-    for (const slug of SEEDED_SLUGS) {
-      const found = getCompoundRecord(slug)!
-      expect(found.origin).toBe('canonical')
-      expect(found.record).toBe(COMPOUND_RECORDS.get(slug))
-    }
-  })
-
-  it(`${ADAPTER_SLUGS.length} of ${ALL_SLUGS.length} catalog slugs are still on the legacy adapter (TODO(rollout))`, () => {
-    expect(ADAPTER_SLUGS.length).toBe(ALL_SLUGS.length - SEEDED_SLUGS.length)
-    for (const slug of ADAPTER_SLUGS) expect(getCompoundRecord(slug)!.origin).toBe('adapter')
+  it(`every one of the ${ALL_SLUGS.length} catalog slugs has a canonical record (no adapter fallback remains)`, () => {
+    expect(ALL_SLUGS.filter((s) => !COMPOUND_RECORDS.has(s))).toEqual([])
+    expect([...COMPOUND_RECORDS.keys()].filter((s) => !ALL_SLUGS.includes(s))).toEqual([])
   })
 })
 
-describe('adapter ↔ canonical parity (seeded slugs)', () => {
-  // The fields both paths can express, as every surface prints them. Provenance
-  // (sources, notes, dates, termini) exists only on the canonical side.
-  const projection = (v: CompoundView) =>
-    v.spec
-      .filter((r) => ['molecularFormula', 'molecularWeight', 'cas', 'pubchemCid', 'uniprotId', 'sequence', 'approvalStatus', 'compoundingStatus'].includes(r.key))
-      .map((r) => `${r.label}\t${r.key === 'approvalStatus' ? r.display.split(' (')[0] : r.display}`)
-      .join('\n')
-
-  for (const slug of SEEDED_SLUGS) {
-    it(`${slug}: legacy catalog presents byte-equal spec values`, () => {
-      const canonical = presentCompound(COMPOUND_RECORDS.get(slug)!, 'canonical')
-      const legacy = presentCompound(adapterRecordFor(slug)!, 'adapter')
-      expect(projection(legacy)).toBe(projection(canonical))
+// The calculators, the catalog API and the search index still read identity
+// fields from src/lib/peptides.ts. The page, the .md twin and JSON-LD read the
+// record. This holds the two to the same values, so a correction made in one
+// place fails CI until it is made in the other.
+describe('peptides.ts ↔ data/compounds drift guard', () => {
+  const val = (f: unknown) => (isUnavailable(f) ? undefined : (f as { value: unknown } | undefined)?.value)
+  for (const slug of ALL_SLUGS) {
+    it(slug, () => {
+      const p = getPeptideBySlug(slug)!
+      const r = getCompoundRecord(slug)!
+      expect(val(r.molecularFormula), 'molecularFormula').toBe(p.molecularFormula)
+      expect(val(r.molecularWeight), 'molecularWeight').toBe(p.molecularWeight)
+      expect(val(r.cas), 'cas').toBe(p.cas)
+      expect(val(r.pubchemCid), 'pubchemCid').toBe(p.pubchemCid)
+      expect(val(r.uniprotId), 'uniprotId').toBe(p.uniprotId)
+      expect(val(r.sequence), 'sequence').toBe(p.sequence?.trim().match(/^[A-Z]+(?=\s|\(|$)/)?.[0])
+      expect(val(r.approvalStatus), 'approvalStatus').toBe(p.fdaApproved ? 'fda-approved' : 'not-approved')
+      expect(val(r.compoundingStatus), 'compoundingStatus').toBe(regulatoryFor(slug)?.status)
     })
   }
 })
@@ -84,7 +77,7 @@ describe('JSON ↔ .md ↔ JSON-LD byte identity (all slugs, over the .md HTTP h
       expect(res.status).toBe(200)
       expect(res.headers.get('link')).toContain(`<https://americanpeptide.com/catalog/${slug}>; rel="canonical"`)
       const md = await res.text()
-      const { record } = getCompoundRecord(slug)!
+      const record = getCompoundRecord(slug)!
       const ld = molecularEntityJsonLd(compoundEntityInput(viewOf(slug))) as Record<string, unknown>
 
       for (const f of IDS) {
@@ -104,8 +97,8 @@ describe('JSON ↔ .md ↔ JSON-LD byte identity (all slugs, over the .md HTTP h
       if (isUnavailable(seq)) expect(md).not.toContain('## Sequence')
       else expect(md).toContain(['```text', seq.value, '```'].join('\n'))
 
-      for (const t of record.trials?.items ?? []) expect(md).toContain(`[${t.nctId}](https://clinicaltrials.gov/study/${t.nctId})`)
-      for (const a of record.pmids?.items ?? []) expect(md).toContain(`PMID [${a.pmid}](https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/)`)
+      for (const t of record.trials.items) expect(md).toContain(`[${t.nctId}](https://clinicaltrials.gov/study/${t.nctId})`)
+      for (const a of record.pmids.items) expect(md).toContain(`PMID [${a.pmid}](https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/)`)
       expect(md).toContain(`Canonical: https://americanpeptide.com/catalog/${slug}\n`)
       expect(md).toContain('License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)')
       expect(md).toContain('Commercial Status: Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.')

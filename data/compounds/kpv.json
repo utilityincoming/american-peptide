@@ -1,0 +1,343 @@
+{
+  "slug": "kpv",
+  "name": "KPV",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C16H30N4O4",
+    "source": "pubchem:125672"
+  },
+  "molecularWeight": {
+    "value": 342.4,
+    "unit": "g/mol",
+    "source": "pubchem:125672",
+    "note": "PubChem reports 342.43."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 67727-97-3 (pubchem:125672); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 125672,
+    "source": "pubchem:125672"
+  },
+  "sequence": {
+    "value": "KPV",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:125672",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KPV%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-recommended",
+    "detail": "Removed from Category 2 on April 22, 2026 and recommended by PCAC 8–6, with one abstention, on July 23, 2026.",
+    "since": "2026-07-23",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=KPV&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22KPV%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 68,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "39252648",
+        "title": "KPV and RAPA Self-Assembled into Carrier-Free Nanodrugs for Vascular Calcification Therapy.",
+        "year": "2024",
+        "journal": "Advanced healthcare materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37161053",
+        "title": "Vimentin is required for tumor progression and metastasis in a mouse model of non-small cell lung cancer.",
+        "year": "2023",
+        "journal": "Oncogene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35245681",
+        "title": "A KPV-binding double-network hydrogel restores gut mucosal barrier in an inflamed colon.",
+        "year": "2022",
+        "journal": "Acta biomaterialia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28349696",
+        "title": "Peptide Receptor-Targeted Fluorescent Probe: Visualization and Discrimination between Chronic and Acute Ulcerative Colitis.",
+        "year": "2017",
+        "journal": "ACS applied materials & interfaces",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41533788",
+        "title": "Inflammation-triggered self-immolative conjugates enable oral peptide delivery by overcoming gastrointestinal barriers.",
+        "year": "2026",
+        "journal": "Science advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19909746",
+        "title": "Drug-loaded nanoparticles targeted to the colon with polysaccharide hydrogel reduce colitis in a mouse model.",
+        "year": "2010",
+        "journal": "Gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27131731",
+        "title": "Structural and immunological feature of rhamnogalacturonan I-rich polysaccharide from Korean persimmon vinegar.",
+        "year": "2016",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18061177",
+        "title": "PepT1-mediated tripeptide KPV uptake reduces intestinal inflammation.",
+        "year": "2008",
+        "journal": "Gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28143741",
+        "title": "Orally Targeted Delivery of Tripeptide KPV via Hyaluronic Acid-Functionalized Nanoparticles Efficiently Alleviates Ulcerative Colitis.",
+        "year": "2017",
+        "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42064835",
+        "title": "Lysine-proline-valine peptide attenuates hepatic lipid accumulation through ROS-dependent regulation of the PPARγ pathway in HepG2 cells.",
+        "year": "2026",
+        "journal": "Cytotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40073467",
+        "title": "Lysine-Proline-Valine peptide mitigates fine dust-induced keratinocyte apoptosis and inflammation by regulating oxidative stress and modulating the MAPK/NF-κB pathway.",
+        "year": "2025",
+        "journal": "Tissue & cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34662120",
+        "title": "Biomimetic Melanosomes Promote Orientation-Selective Delivery and Melanocyte Pigmentation in the H(2)O(2)-Induced Vitiligo Mouse Model.",
+        "year": "2021",
+        "journal": "ACS nano",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28343991",
+        "title": "Transdermal Iontophoretic Delivery of Lysine-Proline-Valine (KPV) Peptide Across Microporated Human Skin.",
+        "year": "2017",
+        "journal": "Journal of pharmaceutical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11268347",
+        "title": "The neuroimmunomodulatory peptide alpha-MSH.",
+        "year": "2000",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42585803",
+        "title": "KPV attenuates adipogenesis and lipid metabolism through modulation of ROS-mediated AKT/mTORC1/PPARγ signaling.",
+        "year": "2026",
+        "journal": "Tissue & cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18092346",
+        "title": "Melanocortin-derived tripeptide KPV has anti-inflammatory potential in murine models of inflammatory bowel disease.",
+        "year": "2008",
+        "journal": "Inflammatory bowel diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34547895",
+        "title": "Self-Cross-Linked Hydrogel of Cysteamine-Grafted γ-Polyglutamic Acid Stabilized Tripeptide KPV for Alleviating TNBS-Induced Ulcerative Colitis in Rats.",
+        "year": "2021",
+        "journal": "ACS biomaterials science & engineering",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16965771",
+        "title": "Effects of the COOH-terminal tripeptide alpha-MSH(11-13) on corneal epithelial wound healing: role of nitric oxide.",
+        "year": "2006",
+        "journal": "Experimental eye research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36240893",
+        "title": "Skin-adaptive film dressing with smart-release of growth factors accelerated diabetic wound healing.",
+        "year": "2022",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34846053",
+        "title": "In situ mucoadhesive hydrogel capturing tripeptide KPV: the anti-inflammatory, antibacterial and repairing effect on chemotherapy-induced oral mucositis.",
+        "year": "2021",
+        "journal": "Biomaterials science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40935835",
+        "title": "NLRP3 autophagic degradation disruption in melanocytes contributes to vitiligo development.",
+        "year": "2026",
+        "journal": "Cell death and differentiation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37859689",
+        "title": "A nanoparticle platform for combined mucosal healing and immunomodulation in inflammatory bowel disease treatment.",
+        "year": "2024",
+        "journal": "Bioactive materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11268348",
+        "title": "The neuropeptide alpha-MSH in host defense.",
+        "year": "2000",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38041747",
+        "title": "Non-contrast-enhanced magnetic resonance urography for measuring split kidney function in pediatric patients with hydronephrosis: comparison with renal scintigraphy.",
+        "year": "2024",
+        "journal": "Pediatric nephrology (Berlin, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10670585",
+        "title": "Antimicrobial effects of alpha-MSH peptides.",
+        "year": "2000",
+        "journal": "Journal of leukocyte biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39211778",
+        "title": "PepT1-targeted nanodrug based on co-assembly of anti-inflammatory peptide and immunosuppressant for combined treatment of acute and chronic DSS-induced ColitiS.",
+        "year": "2024",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41241376",
+        "title": "Host defense peptides as a new drug lead to a strategy for inflammatory bowel disease.",
+        "year": "2025",
+        "journal": "Drug discovery today",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30589602",
+        "title": "Identification of bla(VIM-1) Gene in ST307 and ST661 Klebsiella pneumoniae Clones in Italy: Old Acquaintances for New Combinations.",
+        "year": "2019",
+        "journal": "Microbial drug resistance (Larchmont, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29953505",
+        "title": "Structural modification of the tripeptide KPV by reductive \"glycoalkylation\" of the lysine residue.",
+        "year": "2018",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12851308",
+        "title": "New insights into the functions of alpha-MSH and related peptides in the immune system.",
+        "year": "2003",
+        "journal": "Annals of the New York Academy of Sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31408067",
+        "title": "A PepT1 mediated medicinal nano-system for targeted delivery of cyclosporine A to alleviate acute severe ulcerative colitis.",
+        "year": "2019",
+        "journal": "Biomaterials science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15102092",
+        "title": "alpha-Melanocyte-stimulating hormone, MSH 11-13 KPV and adrenocorticotropic hormone signalling in human keratinocyte cells.",
+        "year": "2004",
+        "journal": "The Journal of investigative dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41880199",
+        "title": "A new era of doping? Use of peptide and peptide-analog drugs in recreational and professional sport and bodybuilding: a critical review.",
+        "year": "2026",
+        "journal": "The Journal of sports medicine and physical fitness",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16413580",
+        "title": "Inhibitory effects of the peptide (CKPV)2 on endotoxin-induced host reactions.",
+        "year": "2006",
+        "journal": "The Journal of surgical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25298219",
+        "title": "Stability-indicating HPLC assay for lysine-proline-valine (KPV) in aqueous solutions and skin homogenates.",
+        "year": "2015",
+        "journal": "Biomedical chromatography : BMC",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41209547",
+        "title": "Exploring the Role of Tripeptides in Wound Healing and Skin Regeneration: A Comprehensive Review.",
+        "year": "2025",
+        "journal": "International journal of medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21222263",
+        "title": "Terminal signal: anti-inflammatory effects of α-melanocyte-stimulating hormone related peptides beyond the pharmacophore.",
+        "year": "2010",
+        "journal": "Advances in experimental medicine and biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12750433",
+        "title": "Dissection of the anti-inflammatory effect of the core and C-terminal (KPV) alpha-melanocyte-stimulating hormone peptides.",
+        "year": "2003",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30661264",
+        "title": "Are melanocortin peptides future therapeutics for cutaneous wound healing?",
+        "year": "2019",
+        "journal": "Experimental dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29282946",
+        "title": "[Measurements and analyses of full length weight bearing X ray radiographs of bilateral lower extremities in patients with knee osteoarthritis].",
+        "year": "2016",
+        "journal": "Zhongguo gu shang = China journal of orthopaedics and traumatology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

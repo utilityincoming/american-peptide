@@ -1,0 +1,403 @@
+{
+  "slug": "kisspeptin-10",
+  "name": "Kisspeptin-10",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C63H83N17O14",
+    "source": "pubchem:25240297"
+  },
+  "molecularWeight": {
+    "value": 1302.4,
+    "unit": "g/mol",
+    "source": "pubchem:25240297"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 374675-21-5 (pubchem:25240297); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 25240297,
+    "source": "pubchem:25240297"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KISSPEPTIN-10%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "category-2",
+    "detail": "Remains on the Category 2 list for 503A compounding.",
+    "since": "2026-04-22",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Kisspeptin-10&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 5,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT03771326",
+        "title": "KP-10 and Insulin Secretion in Men",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Kisspeptin Action on Insulin in Healthy Normal Men",
+          "Kisspeptin Action on Insulin in Obese Diabetic Men"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03315325",
+        "title": "Age-dependent Changes in the Responsiveness of Hypothalamic Pituitary Gonadal Axis in Men",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Sterility, Reproductive"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03286517",
+        "title": "Link Between the Sensitivity of Kisspeptin Signalling and Pubertal Onset in Boys.",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Reproductive Physiological Phenomena"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05456854",
+        "title": "Evaluation of Kisspeptin Stimulated Insulin Secretion With Hyperglycemic Clamp",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Metabolic Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04532801",
+        "title": "Evaluation of Kisspeptin Glucose-Stimulated Insulin Secretion With Physiologic Mixed Meal Tolerance",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Insulin",
+          "Glucose",
+          "Healthy Volunteers",
+          "Women",
+          "Pregnancy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Kisspeptin-10%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 319,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "38978171",
+        "title": "Investigating the detection of the novel doping‐relevant peptide kisspeptin‐10 in urine using liquid chromatography high‐resolution mass spectrometry.",
+        "year": "2024",
+        "journal": "Biomedical chromatography : BMC",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38346942",
+        "title": "Kisspeptin-10 binding to Gpr54 in osteoclasts prevents bone loss by activating Dusp18-mediated dephosphorylation of Src.",
+        "year": "2024",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39702286",
+        "title": "Author Correction: Kisspeptin-10 binding to Gpr54 in osteoclasts prevents bone loss by activating Dusp18-mediated dephosphorylation of Src.",
+        "year": "2024",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37968564",
+        "title": "Kisspeptin-10 increases collagen content in the myocardium by focal adhesion kinase activity.",
+        "year": "2023",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16731583",
+        "title": "GPR54 and kisspeptin in reproduction.",
+        "year": "2006",
+        "journal": "Human reproduction update",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35205342",
+        "title": "Kisspeptin-10 Promotes Progesterone Synthesis in Bovine Ovarian Granulosa Cells via Downregulation of microRNA-1246.",
+        "year": "2022",
+        "journal": "Genes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36054451",
+        "title": "Kisspeptin-10 in cryodiluent improves the post-thaw quality of Nili-Ravi buffalo (Bubalus bubalis) bull spermatozoa.",
+        "year": "2022",
+        "journal": "Andrologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31705228",
+        "title": "KISS1 in breast cancer progression and autophagy.",
+        "year": "2019",
+        "journal": "Cancer metastasis reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35563582",
+        "title": "Kisspeptin-10 Rescues Cholinergic Differentiated SHSY-5Y Cells from α-Synuclein-Induced Toxicity In Vitro.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36398669",
+        "title": "Kisspeptin-10 and gonadotropin inhibiting hormone during pregnancy in dairy cows.",
+        "year": "2022",
+        "journal": "Veterinaria italiana",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37047030",
+        "title": "Kisspeptin-10 Mitigates α-Synuclein-Mediated Mitochondrial Apoptosis in SH-SY5Y-Derived Neurons via a Kisspeptin Receptor-Independent Manner.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28676533",
+        "title": "Kisspeptin-10 inhibits OHSS by suppressing VEGF secretion.",
+        "year": "2017",
+        "journal": "Reproduction (Cambridge, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41301510",
+        "title": "Kisspeptin-10 Ameliorates Obesity-Diabetes with Diverse Effects on Ileal Enteroendocrine Cells and Pancreatic Islet Morphology in High-Fat Fed Female Mice.",
+        "year": "2025",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35005105",
+        "title": "The KiSS-1/GPR54 system: Essential roles in physiological homeostasis and cancer biology.",
+        "year": "2022",
+        "journal": "Genes & diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40192612",
+        "title": "Kisspeptin 10 Inhibited the Proliferation, Migration, and Stemness of Esophageal Cancer Cells via Regulating the SIX1/Wnt/β-Catetin Signaling.",
+        "year": "2025",
+        "journal": "Journal of biochemical and molecular toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42707558",
+        "title": "Structural basis for Kisspeptin-10 selectivity toward KISS1R: computational insights.",
+        "year": "2026",
+        "journal": "In silico pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41062590",
+        "title": "Exogenous kisspeptin-10 treatment shows pleiotropy via induction of KISS1 expression, metastasis suppression, and promotes apoptosis in triple-negative breast cancer.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34897760",
+        "title": "Intraperitoneal kisspeptin-10 administration ameliorates sodium arsenite-induced reproductive toxicity in adult male mice.",
+        "year": "2022",
+        "journal": "Andrologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38338793",
+        "title": "Kisspeptin-10 Improves Testicular Redox Status but Does Not Alter the Unfolded Protein Response (UPR) That Is Downregulated by Hypothyroidism in a Rat Model.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40384564",
+        "title": "Kisspeptin-10 Prevents the Development of Cerebral Aneurysms by Reducing the Expression of Egr-1.",
+        "year": "2025",
+        "journal": "CNS neuroscience & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29631312",
+        "title": "Kisspeptin and bovine follicular cysts.",
+        "year": "2018",
+        "journal": "Veterinaria italiana",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28393578",
+        "title": "Kisspeptin as a promising oocyte maturation trigger for in vitro fertilisation in humans.",
+        "year": "2017",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24405415",
+        "title": "Kisspeptin-10 induces endothelial cellular senescence and impaired endothelial cell growth.",
+        "year": "2014",
+        "journal": "Clinical science (London, England : 1979)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37798396",
+        "title": "Kisspeptin treatment reverses high prolactin levels and improves gonadal function in hypothyroid male rats.",
+        "year": "2023",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38401763",
+        "title": "Intraperitoneal administration of kisspeptin-10 modulates follicle maturation, gonadal steroids, calcium and metabolites in Sterlet sturgeon, Acipenser ruthenus.",
+        "year": "2024",
+        "journal": "Comparative biochemistry and physiology. Part A, Molecular & integrative physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32409274",
+        "title": "Roles of the kisspeptin/GPR54 system in pathomechanisms of atherosclerosis.",
+        "year": "2020",
+        "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25401335",
+        "title": "Differential stimulation of insulin secretion by GLP-1 and Kisspeptin-10.",
+        "year": "2014",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18765263",
+        "title": "The role of kisspeptin and GPR54 in the hippocampus.",
+        "year": "2009",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25049888",
+        "title": "Kisspeptin-10 enhanced egg production in quails associated with the increase of triglyceride synthesis in liver.",
+        "year": "2013",
+        "journal": "Asian-Australasian journal of animal sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39775975",
+        "title": "Synthesis and characterisation of DOTA-kisspeptin-10 as a potential gallium-68/lutetium-177 pan-tumour radiopharmaceutical.",
+        "year": "2025",
+        "journal": "Journal of neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39605118",
+        "title": "The antidepressant-like effects of kisspeptin-10 are reversed by kisspeptin antagonist peptide 234 in male rats.",
+        "year": "2024",
+        "journal": "Cellular and molecular biology (Noisy-le-Grand, France)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31847024",
+        "title": "Role of Kisspeptin and NKB in Puberty in Nonhuman Primates: Sex Differences.",
+        "year": "2019",
+        "journal": "Seminars in reproductive medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30168873",
+        "title": "Kisspeptin in the early post-partum of the dairy cow.",
+        "year": "2019",
+        "journal": "Reproduction in domestic animals = Zuchthygiene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30477219",
+        "title": "Effects of Kisspeptin-10 on Hypothalamic Neuropeptides and Neurotransmitters Involved in Appetite Control.",
+        "year": "2018",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41022671",
+        "title": "Kisspeptin-10 Preserves the Blood-Brain Barrier's Integrity Post-Stroke by Augmenting Claudin-10 Expression.",
+        "year": "2025",
+        "journal": "Clinical and experimental pharmacology & physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42871171",
+        "title": "Kisspeptin-10 alleviates OGD/R-induced H9c2 cardiomyocyte injury by triggering autophagy via regulating the YY1/TFEB axis.",
+        "year": "2026",
+        "journal": "Cytotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27069552",
+        "title": "Kisspeptin 10 inhibits the Warburg effect in breast cancer through the Smad signaling pathway: both in vitro and in vivo.",
+        "year": "2016",
+        "journal": "American journal of translational research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21276835",
+        "title": "Kisspeptin-10 elicits triphasic cytosolic calcium responses in immortalized GT1-7 GnRH neurones.",
+        "year": "2011",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29206176",
+        "title": "Kisspeptin-10 Induces β-Casein Synthesis via GPR54 and Its Downstream Signaling Pathways in Bovine Mammary Epithelial Cells.",
+        "year": "2017",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28288899",
+        "title": "Kisspeptin-10 treatment generated specific GnRH expression in cells differentiated from rhesus monkey derived Lyon NSCs.",
+        "year": "2017",
+        "journal": "Neuroscience",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

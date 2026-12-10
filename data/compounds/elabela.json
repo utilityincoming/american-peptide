@@ -1,0 +1,633 @@
+{
+  "slug": "elabela",
+  "name": "Elabela",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C170H289N63O39S4",
+    "source": "pubchem:131648248"
+  },
+  "molecularWeight": {
+    "value": 3967.8,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:131648248)",
+    "note": "Average mass of C170H289N63O39S4 with IUPAC standard atomic weights; PubChem reports 3968."
+  },
+  "cas": {
+    "value": "1680205-79-1",
+    "source": "pubchem:131648248#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 131648248,
+    "source": "pubchem:131648248"
+  },
+  "uniprotId": {
+    "value": "P0DMC3",
+    "source": "uniprot:P0DMC3"
+  },
+  "sequence": {
+    "value": "QRPVNLTMRRKLRKHNCLQRRCMPLHSRVPFP",
+    "source": "uniprot:P0DMC3",
+    "note": "Residues 23–54 of the UniProt sequence; terminal state not verified. Catalog annotation: ELA-32; disulfide between the two cysteines."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ELA-32%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Elabela+OR+Toddler+OR+APELA+OR+ELA-32&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 23,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07882043",
+        "title": "Milk Free From A1-Type β-Casein With Human Milk Oligosaccharides on Gut Health, Immunity, Cognitive Development, and Temperament in Toddlers",
+        "phases": [
+          "NA"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07731386",
+        "title": "Screen Time and Language Development in Toddlers Assessed With the Bayley-4",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Language Development",
+          "Screen Time",
+          "Child Development"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07569523",
+        "title": "Development of Preterm Infants Born During the COVID-19 Pandemic",
+        "phases": [
+          "NA"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Preterm Infant Development",
+          "COVID - 19"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07191691",
+        "title": "Observational Study of Psychomotor Development in Children Born in France to Parents Born in Sub-Saharan Africa.",
+        "phases": [
+          "NA"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Psychomotor Performance",
+          "Child Development",
+          "Culture"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07167732",
+        "title": "CTNNB1 Neurodevelopmental Syndrome - Natural History Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "CTNNB1 Neurodevelopmental Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06918821",
+        "title": "Reducing Obesity Through Play Among Toddlers: Tiny Steps to Health (TSHS) Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Childhood Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06889441",
+        "title": "Pacifier Use and Infant Development",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pacifier",
+          "Infant Development",
+          "Sensory Processing Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05901558",
+        "title": "Strategies for Toddler ASD With Remote-therapy (STAR) Model for ASD",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Autism Spectrum Disorder",
+          "Therapy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05823831",
+        "title": "Social-emotional and Behavioural Problems of Healthcare Workers During the Outbreak",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Emotional Disorder of Childhood"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05576870",
+        "title": "Growth Study Using Else Toddler Nutritional Drink vs. a. Dairy Based Toddler Drink (Control) in Healthy Toddlers",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Weight Gain"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05088590",
+        "title": "Growing Up Formula Versus Nutritional Supplements: Effect on Catch up Growth, Micronutrient Status, and Solid Foods Intake in Toddlers With Mild or Moderate Malnutrition",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Toddlers 12-36 Months of Age With Mild or Moderate Malnutrition"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04957992",
+        "title": "BIG Study (Brain, Immune, and Gut Health Evaluation of Infants/Young Children Fed Infant Formula, and Later Supplemental Toddler Nutrition, With 5 Specific HMOs)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Growth"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04875624",
+        "title": "Neurodevelopment of Hypoglycemic Neonates",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Neonatal Hypoglycemia",
+          "Neurodevelopmental Disorders"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04768933",
+        "title": "Parental Notions and Clinical Experiences About Child's Gut Comfort, Overall Satisfaction and Sense of Well-being When Consuming a New Toddler Milk",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Digestion",
+          "Happiness",
+          "Temperament"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04749771",
+        "title": "A Scaleable Video Coaching Intervention for Opioid-using Mothers",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Child Behavior",
+          "Parent-Child Relations",
+          "Substance Use",
+          "Substance Abuse"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04685356",
+        "title": "Effect of the IBAIP in Preterm Infants Neurodevelopment",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Premature Birth"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04556500",
+        "title": "Turkish Version of the Affordance in the Home Environment for Motor Development-Toddler (AHEMD-T)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Musculoskeletal Diseases",
+          "Genetic Disease",
+          "Metabolic Disease",
+          "Delays Developmental"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04495738",
+        "title": "Infant Formula and Toddler Drink Feeding Intervention",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Respiratory Infections in Children"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04107506",
+        "title": "The Supporting Early Learning Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Child Behavior",
+          "Parent-Child Relations"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03698058",
+        "title": "A2 GUM Post-Market Effectiveness Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Protein Intolerance"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03590301",
+        "title": "Third Ward Wellness Study for Families",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Child Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03530137",
+        "title": "Collaboration to Promote Early Childhood Well Being in Families Experiencing Homelessness",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Families Experiencing Homelessness With Children Under 48 Months of Age"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01691066",
+        "title": "Pivotal Response Treatment for Infants At-Risk for Autism Spectrum Disorder",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Autism Spectrum Disorders"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Elabela%22%5Btiab%5D+OR+%22Toddler%22%5Btiab%5D+OR+%22APELA%22%5Btiab%5D+OR+%22ELA-32%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 8247,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "38051812",
+        "title": "Toddler's Fracture.",
+        "year": "2023",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34986580",
+        "title": "The Toddler's Fracture.",
+        "year": "2022",
+        "journal": "Pediatric emergency care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9255990",
+        "title": "Toddler development.",
+        "year": "1997",
+        "journal": "Pediatrics in review",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10085837",
+        "title": "Toddler's diarrhea.",
+        "year": "1999",
+        "journal": "Journal of pediatric health care : official publication of National Association of Pediatric Nurse Associates & Practitioners",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37351176",
+        "title": "Tubular Elabela-APJ axis attenuates ischemia-reperfusion induced acute kidney injury and the following AKI-CKD transition by protecting renal microcirculation.",
+        "year": "2023",
+        "journal": "Theranostics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38237563",
+        "title": "Clinical Significance of Apela in Acute Cardiorenal Insuffiency of Chronic Heart Failure.",
+        "year": "2024",
+        "journal": "Kidney & blood pressure research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35747913",
+        "title": "Apela gene therapy alleviates pulmonary hypertension in rats.",
+        "year": "2022",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32817067",
+        "title": "Fifteen-minute consultation: The toddler's fracture.",
+        "year": "2021",
+        "journal": "Archives of disease in childhood. Education and practice edition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38142387",
+        "title": "Household Food Insecurity and Maternal-Toddler Fruit and Vegetable Dietary Concordance.",
+        "year": "2024",
+        "journal": "Journal of nutrition education and behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35122997",
+        "title": "Elabela alleviates ferroptosis, myocardial remodeling, fibrosis and heart dysfunction in hypertensive mice by modulating the IL-6/STAT3/GPX4 signaling.",
+        "year": "2022",
+        "journal": "Free radical biology & medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39730334",
+        "title": "Structural and functional determination of peptide versus small molecule ligand binding at the apelin receptor.",
+        "year": "2024",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37175743",
+        "title": "The Apelinergic System in Pregnancy.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29357134",
+        "title": "Apelinergic System Structure and Function.",
+        "year": "2017",
+        "journal": "Comprehensive physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38355946",
+        "title": "Apela promotes blood vessel regeneration and remodeling in zebrafish.",
+        "year": "2024",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28075926",
+        "title": "Webwise.",
+        "year": "2009",
+        "journal": "Nursing standard (Royal College of Nursing (Great Britain) : 1987)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26944788",
+        "title": "[Toddler's fracture].",
+        "year": "2016",
+        "journal": "Anales de pediatria (Barcelona, Spain : 2003)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39567863",
+        "title": "Elabela alleviates cuproptosis and vascular calcification in vitaminD3- overloaded mice via regulation of the PPAR-γ /FDX1 signaling.",
+        "year": "2024",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32309390",
+        "title": "Apelin/Elabela-APJ: a novel therapeutic target in the cardiovascular system.",
+        "year": "2020",
+        "journal": "Annals of translational medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31799290",
+        "title": "Apela/Elabela/Toddler: New perspectives in molecular mechanism of heart failure.",
+        "year": "2019",
+        "journal": "Global cardiology science & practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36029072",
+        "title": "Elabela Peptide: An Emerging Target in Therapeutics.",
+        "year": "2022",
+        "journal": "Current drug targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40959492",
+        "title": "ELABELA: a polypeptide with therapeutic potential in cardiovascular diseases.",
+        "year": "2025",
+        "journal": "Frontiers in cardiovascular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8821231",
+        "title": "Toddler's fracture.",
+        "year": "1996",
+        "journal": "Journal of accident & emergency medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29079036",
+        "title": "APELA promotes tumour growth and cell migration in ovarian cancer in a p53-dependent manner.",
+        "year": "2017",
+        "journal": "Gynecologic oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8894877",
+        "title": "Toddler's fracture.",
+        "year": "1996",
+        "journal": "Journal of accident & emergency medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7436468",
+        "title": "Toddler's diarrhoea.",
+        "year": "1980",
+        "journal": "Archives of disease in childhood",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37062502",
+        "title": "Apelin/ELABELA-APJ system in cardiac hypertrophy: Regulatory mechanisms and therapeutic potential.",
+        "year": "2023",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32686917",
+        "title": "Apela improves cardiac and renal function in mice with acute myocardial infarction.",
+        "year": "2020",
+        "journal": "Journal of cellular and molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36669444",
+        "title": "Reduced Apela/APJ system expression in patients with pulmonary artery hypertension secondary to chronic obstructive pulmonary disease.",
+        "year": "2023",
+        "journal": "Heart & lung : the journal of critical care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33683568",
+        "title": "The role of Elabela in kidney disease.",
+        "year": "2021",
+        "journal": "International urology and nephrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35758889",
+        "title": "Circulating levels of Elabela in pregnant women with missed abortion.",
+        "year": "2022",
+        "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36681202",
+        "title": "Elabela-APJ axis attenuates cerebral ischemia/reperfusion injury by inhibiting neuronal ferroptosis.",
+        "year": "2023",
+        "journal": "Free radical biology & medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36813109",
+        "title": "Elabela-APJ axis mediates angiogenesis via YAP/TAZ pathway in cerebral ischemia/reperfusion injury.",
+        "year": "2023",
+        "journal": "Translational research : the journal of laboratory and clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34718064",
+        "title": "Effects and signaling pathways of Elabela in the cardiovascular system.",
+        "year": "2022",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37352928",
+        "title": "Toddler Milk Perceptions and Responses to Front-of-Package Claims and Product Warnings: A Qualitative Study of Caregivers of Toddlers.",
+        "year": "2023",
+        "journal": "Journal of the Academy of Nutrition and Dietetics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32808659",
+        "title": "Fc-Elabela fusion protein attenuates lipopolysaccharide-induced kidney injury in mice.",
+        "year": "2020",
+        "journal": "Bioscience reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15914314",
+        "title": "Beyond resinable doubt?",
+        "year": "2005",
+        "journal": "Journal of clinical forensic medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37433415",
+        "title": "Cardiovascular aspects of ELABELA: A potential diagnostic biomarker and therapeutic target.",
+        "year": "2023",
+        "journal": "Vascular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35665895",
+        "title": "Serum Elabela level is significantly increased in patients with acromegaly.",
+        "year": "2023",
+        "journal": "Irish journal of medical science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29803833",
+        "title": "ELABELA/APELA Levels Are Not Decreased in the Maternal Circulation or Placenta among Women with Preeclampsia.",
+        "year": "2018",
+        "journal": "The American journal of pathology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30910349",
+        "title": "Elabela and Apelin actions in healthy and pathological pregnancies.",
+        "year": "2019",
+        "journal": "Cytokine & growth factor reviews",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

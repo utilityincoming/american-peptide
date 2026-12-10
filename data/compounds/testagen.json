@@ -1,0 +1,138 @@
+{
+  "slug": "testagen",
+  "name": "Testagen",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C17H29N5O9",
+    "source": "computed:residue-sum(sequence)",
+    "note": "Equals the residue sum of the catalog sequence."
+  },
+  "molecularWeight": {
+    "value": 447.4,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C17H29N5O9 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "KEDG",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22KEDG%20TETRAPEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Testagen+OR+Lys-Glu-Asp-Gly+OR+%22KEDG+tetrapeptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT02733133",
+        "title": "Product Transference Study of Testagen™ TDS®-Testosterone",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Hypogonadotropism"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Testagen%22%5Btiab%5D+OR+%22Lys-Glu-Asp-Gly%22%5Btiab%5D+OR+%22KEDG+tetrapeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 10,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "6379109",
+        "title": "Molecular organization of the protein A gene and its expression in recombinant host organisms.",
+        "year": "1984",
+        "journal": "Journal of biological response modifiers",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40807317",
+        "title": "The Inhibitory Effect and Adsorption Properties of Testagen Peptide on Copper Surfaces in Saline Environments: An Experimental and Computational Study.",
+        "year": "2025",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23658898",
+        "title": "Effect of peptides Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly on the morphology of the thymus in hypophysectomized young and old birds.",
+        "year": "2013",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22117547",
+        "title": "Penetration of short fluorescence-labeled peptides into the nucleus in HeLa cells and in vitro specific interaction of the peptides with deoxyribooligonucleotides and DNA.",
+        "year": "2011",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6929554",
+        "title": "Purification and primary structure of two neuroactive peptides that cause bag cell afterdischarge and egg-laying in Aplysia.",
+        "year": "1980",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23581987",
+        "title": "Interaction of short peptides with FITC-labeled wheat histones and their complexes with deoxyribooligonucleotides.",
+        "year": "2013",
+        "journal": "Biochemistry. Biokhimiia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21809626",
+        "title": "[Effects of Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly peptides on hormonal activity and thyroid morphology in hypophysectomized mature and old birds].",
+        "year": "2011",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22268052",
+        "title": "Effects of peptides Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly on hormonal activity and structure of the thyroid gland in hypophysectomized young chickens and old hens.",
+        "year": "2011",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19024016",
+        "title": "Effect of tetrapeptides Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly on the structure and function of the thyroid gland in neonatally hypophysectomized chickens.",
+        "year": "2008",
+        "journal": "Bulletin of experimental biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20731122",
+        "title": "[Effects of hypophyseal Lys-Glu-Asp-Gly and Ala-Glu-Asp-Gly synthetic peptides on immunity, hemostasis, morphology and functions of the thyroid gland in neonatally hypophysectomized chicken and one-year-old birds].",
+        "year": "2010",
+        "journal": "Patologicheskaia fiziologiia i eksperimental'naia terapiia",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

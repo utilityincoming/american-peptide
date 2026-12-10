@@ -1,0 +1,337 @@
+{
+  "slug": "ghrp-2",
+  "name": "GHRP-2",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C45H55N9O6",
+    "source": "pubchem:6918245"
+  },
+  "molecularWeight": {
+    "value": 817.99,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:6918245)",
+    "note": "Average mass of C45H55N9O6 with IUPAC standard atomic weights; PubChem reports 818.0."
+  },
+  "cas": {
+    "value": "158861-67-7",
+    "source": "pubchem:6918245#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 6918245,
+    "source": "pubchem:6918245"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GPA-748%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "category-2",
+    "detail": "Remains in Category 2 for 503B outsourcing facilities on the current list.",
+    "since": "2026-04-22",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=GHRP-2+OR+Pralmorelin+OR+KP-102+OR+GPA-748&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22GHRP-2%22%5Btiab%5D+OR+%22Pralmorelin%22%5Btiab%5D+OR+%22KP-102%22%5Btiab%5D+OR+%22GPA-748%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 229,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "15230633",
+        "title": "Pralmorelin: GHRP 2, GPA 748, growth hormone-releasing peptide 2, KP-102 D, KP-102 LN, KP-102D, KP-102LN.",
+        "year": "2004",
+        "journal": "Drugs in R&D",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9849822",
+        "title": "Ipamorelin, the first selective growth hormone secretagogue.",
+        "year": "1998",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9186261",
+        "title": "Growth hormone-releasing peptides.",
+        "year": "1997",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25070016",
+        "title": "Adult growth hormone deficiency: current concepts.",
+        "year": "2014",
+        "journal": "Neurologia medico-chirurgica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12092009",
+        "title": "Gateways to clinical trials.",
+        "year": "2002",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31758732",
+        "title": "Detection of black market follistatin 344.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32257855",
+        "title": "Beyond the androgen receptor: the role of growth hormone secretagogues in the modern management of body composition in hypogonadal males.",
+        "year": "2020",
+        "journal": "Translational andrology and urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30136411",
+        "title": "Glycine-modified growth hormone secretagogues identified in seized doping material.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8374685",
+        "title": "GH releasing peptides--structure and kinetics.",
+        "year": "1993",
+        "journal": "The Journal of pediatric endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15646370",
+        "title": "Pharmacological characteristics of KP-102 (GHRP-2), a potent growth hormone-releasing peptide.",
+        "year": "2004",
+        "journal": "Arzneimittel-Forschung",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32652605",
+        "title": "Determination of the immunostimulatory drug-glucosoaminyl-muramyl-dipeptide-in human plasma using HPLC-MS/MS and its application to a pharmacokinetic study.",
+        "year": "2020",
+        "journal": "Biomedical chromatography : BMC",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10790589",
+        "title": "Growth hormone-releasing peptides and the cardiovascular system.",
+        "year": "2000",
+        "journal": "Annales d'endocrinologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29864719",
+        "title": "Analysis of new growth promoting black market products.",
+        "year": "2018",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35758863",
+        "title": "Pharmacotherapy in Cachexia: A Review of Endocrine Abnormalities and Steroid Pharmacotherapy.",
+        "year": "2022",
+        "journal": "Journal of pain & palliative care pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9465289",
+        "title": "Growth hormone-releasing peptides and their analogs.",
+        "year": "1998",
+        "journal": "Frontiers in neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35452483",
+        "title": "Association between overweight and growth hormone secretion in patients with non-functioning pituitary tumors.",
+        "year": "2022",
+        "journal": "PloS one",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26811125",
+        "title": "Structure-activity relationship for peptídic growth hormone secretagogues.",
+        "year": "2017",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34090190",
+        "title": "Refractory hypoglycaemia in a localised gastrointestinal stromal tumour: Case report.",
+        "year": "2021",
+        "journal": "International journal of surgery case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14735233",
+        "title": "Gateways to clinical trials.",
+        "year": "2003",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9733495",
+        "title": "A new series of highly potent growth hormone-releasing peptides derived from ipamorelin.",
+        "year": "1998",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32737681",
+        "title": "Identification of potential Mpro inhibitors for the treatment of COVID-19 by using systematic virtual screening approach.",
+        "year": "2021",
+        "journal": "Molecular diversity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27243825",
+        "title": "Genetic and protein biomarkers in blood for the improved detection of GH abuse.",
+        "year": "2016",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40277822",
+        "title": "Benchmark for Setting ACTH Cell Dosage in Clinical Regenerative Medicine for Post-Operative Hypopituitarism.",
+        "year": "2025",
+        "journal": "Diseases (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23101768",
+        "title": "Metabolism of growth hormone releasing peptides.",
+        "year": "2012",
+        "journal": "Analytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20552695",
+        "title": "Determination of growth hormone secretagogue pralmorelin (GHRP-2) and its metabolite in human urine by liquid chromatography/electrospray ionization tandem mass spectrometry.",
+        "year": "2010",
+        "journal": "Rapid communications in mass spectrometry : RCM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25247193",
+        "title": "Intraportal infusion of ghrelin could inhibit glucose-stimulated GLP-1 secretion by enteric neural net in Wistar rat.",
+        "year": "2014",
+        "journal": "BioMed research international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7910650",
+        "title": "GH-releasing activity of Hexarelin, a new growth hormone releasing peptide, in infant and adult rats.",
+        "year": "1994",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26551992",
+        "title": "Ghrelin Receptor Ligands Reaching Clinical Trials: From Peptides to Peptidomimetics; from Agonists to Antagonists.",
+        "year": "2016",
+        "journal": "Hormone and metabolic research = Hormon- und Stoffwechselforschung = Hormones et metabolisme",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8950613",
+        "title": "Growth hormone-releasing peptides: clinical and basic aspects.",
+        "year": "1996",
+        "journal": "Hormone research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25809000",
+        "title": "Detection of GHRP-2 and GHRP-6 in urine samples from athletes.",
+        "year": "2015",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21752560",
+        "title": "Doping control analysis of selected peptide hormones using LC-MS(/MS).",
+        "year": "2011",
+        "journal": "Forensic science international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21204286",
+        "title": "Confiscated black market products and nutritional supplements with non-approved ingredients analyzed in the Cologne Doping Control Laboratory 2009.",
+        "year": "2010",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22083629",
+        "title": "Growth hormone secretagogues: out of competition.",
+        "year": "2012",
+        "journal": "Analytical and bioanalytical chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9667794",
+        "title": "Orally active growth hormone secretagogues: state of the art and clinical perspectives.",
+        "year": "1998",
+        "journal": "Annals of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15645295",
+        "title": "ACTH releasing activity of KP-102 (GHRP-2) in rats is mediated mainly by release of CRF.",
+        "year": "2005",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17114911",
+        "title": "GH response to hypoglycemia and clonidine in the GH-releasing hormone resistance syndrome.",
+        "year": "2006",
+        "journal": "Journal of endocrinological investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25869809",
+        "title": "Determination of growth hormone releasing peptides metabolites in human urine after nasal administration of GHRP-1, GHRP-2, GHRP-6, Hexarelin, and Ipamorelin.",
+        "year": "2015",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19907099",
+        "title": "GH-releasing peptide-2 does not stimulate arginine vasopressin secretion in healthy men.",
+        "year": "2010",
+        "journal": "Endocrine journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10885472",
+        "title": "Chemistry and insulin-like properties of vanadium(IV) and vanadium(V) compounds.",
+        "year": "2000",
+        "journal": "Journal of inorganic biochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16033952",
+        "title": "Physiologically based pharmacokinetic model for pralmorelin hydrochloride in rats.",
+        "year": "2005",
+        "journal": "Drug metabolism and disposition: the biological fate of chemicals",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,661 @@
+{
+  "slug": "hcg",
+  "name": "HCG",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 36700,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "9002-61-3",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA021149"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CHORIOGONADOTROPIN%20ALFA%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=HCG+OR+%22Human+chorionic+gonadotropin%22+OR+%22Choriogonadotropin+alfa%22+OR+Ovidrel+OR+Pregnyl+OR+Novarel&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 243,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07523022",
+        "title": "Comparison of the Effect of Gonadotropin and Clomiphene Citrate Treatment on Sperm Parameters and the Outcome of Assisted Reproductive Procedures in Subfertile Men Based on the APHRODITE Groups",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "conditions": [
+          "Male Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07004192",
+        "title": "The Role of hCG in Thawed Embryo Transfer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Infertility (IVF Patients)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06896617",
+        "title": "Impact of the Presence of the Corpus Luteum on Pregnancies Obtained Through Frozen Embryo Transfer(FET)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Infertilities",
+          "Embryo Transfer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06875752",
+        "title": "Is There a Need for Luteal Support in Modified Natural Cycle Frozen Embryo Transfer Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Luteal Support",
+          "Frozen Embryo Transfer (FET)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06684951",
+        "title": "Effects of Intrauterine Flushing With Human Chorionic Gonadotropin on ICSI Outcome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Female Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05638529",
+        "title": "Dual Trigger\" in IVF Patients at High Risk of Ovarian Hyper Stimulation Syndrome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Ovarian Hyperstimulation Syndrome",
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05321511",
+        "title": "Comparison of Triggers in Double Ovarian Stimulation (DuoStim).",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF",
+          "LOW OVARIAN RESPONSE"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05205837",
+        "title": "A Randomized, Double-blinded, Clinical, Placebo-controlled Trial on the Effects of Therapy With Letrozole and hUman Choriongonadotropin in Male Hypogonadism Induced by Illicit Use of Anabolic Androgenic Steroids- The LUCAS Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hypogonadism",
+          "Hypogonadism, Male",
+          "Hypogonadotropic Hypogonadism"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727684",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology in Polycystic Ovary Syndrome Patients During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Infertility",
+          "Intracytoplasmic Sperm Injection",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727671",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes in Polycystic Ovary Syndrome Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724486",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724343",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04605107",
+        "title": "Biosimilarity Study of IM Injection of Human Chorionic Gonadotrophin After Parenteral Administration of Treatment A TEST Product Epifasi 5000 I.U. Ampoules (EIPICO PHARMA, EGYPT) and Treatment B REFERENCE Product Pregnyl 5000 I.U. Ampoules (Baxter Pharmaceutical Solutions for Organon, USA).",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04008966",
+        "title": "Comparative Study Between Single Versus Dual Trigger for Poor Responders in GnRH-antagonist ICSI Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Assisted Reproduction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03920514",
+        "title": "Timing and Intrauterine Insemination in Unexplained Infertility",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Intrauterine Insemination"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03687606",
+        "title": "Efficacy and Safety of Long Term Use of hCG or hCG Plus hMG in Males With Isolated Hypogonadotropic Hypogonadism (IHH)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Isolated Hypogonadotropic Hypogonadism",
+          "Kallmann Syndrome",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03580031",
+        "title": "Booster Dose of HCG for Unruptured Follicle in Non IVF/ICSI Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "LUF - Luteinised Unruptured Follicle Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03208972",
+        "title": "Elonva in Combination With Hp-FSH Versus Elonva With Low Dose hCG",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03120715",
+        "title": "Pregnancy Outcome of Women Using Low Molecular Weight Heparin Before Frozen-thawed Embryo Transfer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03115320",
+        "title": "Frozen-thawed Embryo Transfer in a Natural Cycle: hCG Triggering Versus LH Home Test",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02880280",
+        "title": "Human Menopausal Gonadotropin Combining With Human Chorionic Gonadotropin Treat Congenital Hypogonadotropic Hypogonadism",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Kallmann Syndrome",
+          "Hypogonadotropic Hypogonadism"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02825290",
+        "title": "Modified Luteal Support for Frozen-Thawed Embryo Transfer - A Prospective Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Embryo Transfer",
+          "Luteal Support"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02741154",
+        "title": "Role of Aromatase Inhibitor to Enhance Ovulation in Poor Responder During Induction With Short Antagonist Protocol in Cases of ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility Indicated for ICSI"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02715336",
+        "title": "Efficacy and Safety of Medication Used to Stimulate Ovulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF Cycle",
+          "Ovarian Stimulation",
+          "Egg Retrieval",
+          "Pregnancy",
+          "Miscarriages",
+          "Ovarian Hyperstimulation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02703584",
+        "title": "Co Administration of GnRH Agonist and hCG for Final Oocyte Maturation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22HCG%22%5Btiab%5D+OR+%22Human+chorionic+gonadotropin%22%5Btiab%5D+OR+%22Choriogonadotropin+alfa%22%5Btiab%5D+OR+%22Ovidrel%22%5Btiab%5D+OR+%22Pregnyl%22%5Btiab%5D+OR+%22Novarel%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 35252,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31644163",
+        "title": "Gonadotropins.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30422545",
+        "title": "Human Chorionic Gonadotropin.",
+        "year": "2025",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39809482",
+        "title": "Human chorionic gonadotropin-secreting osteosarcoma.",
+        "year": "2025",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29772831",
+        "title": "Human Chorionic Gonadotropin (hCG)-An Endocrine, Regulator of Gestation and Cancer.",
+        "year": "2018",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36912344",
+        "title": "Mechanism of human chorionic gonadotropin in endometrial receptivity via the miR-126-3p/PI3K/Akt/eNOS axis.",
+        "year": "2023",
+        "journal": "The Kaohsiung journal of medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19361797",
+        "title": "Effect of gonadotropins on oocyte maturation in vitro: an animal model.",
+        "year": "2010",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28513550",
+        "title": "hCG Triggering in ART: An Evolutionary Concept.",
+        "year": "2017",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24365330",
+        "title": "Luteinizing hormone and human chorionic gonadotropin: origins of difference.",
+        "year": "2014",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24275190",
+        "title": "Determination of human chorionic gonadotropin.",
+        "year": "2013",
+        "journal": "Best practice & research. Clinical endocrinology & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31327799",
+        "title": "New thoughts in exploring the pathogenesis, diagnosis, and treatment of threatened abortion.",
+        "year": "2019",
+        "journal": "Bioscience trends",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29430170",
+        "title": "Analytical characterization of recombinant hCG and comparative studies with reference product.",
+        "year": "2018",
+        "journal": "Biologics : targets & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35777793",
+        "title": "Elevated hCG Concentration in a Patient after an Unsuccessful in vitro Fertilization.",
+        "year": "2022",
+        "journal": "Annals of clinical and laboratory science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34049598",
+        "title": "Low dose hCG supplementation in a Gn-RH-agonist trigger protocol is associated with worse pregnancy outcomes: a retrospective cohort study.",
+        "year": "2021",
+        "journal": "Fertility research and practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28754015",
+        "title": "Human Chorionic Gonadotropin and Breast Cancer.",
+        "year": "2017",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28396962",
+        "title": "Elevated β-hCG associated with aggressive Osteoblastoma.",
+        "year": "2017",
+        "journal": "Skeletal radiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40023768",
+        "title": "False positive hCG testing and upper urinary tract infection.",
+        "year": "2025",
+        "journal": "Hormone molecular biology and clinical investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35163303",
+        "title": "Human Chorionic Gonadotropin and Early Embryogenesis: Review.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28629172",
+        "title": "The Role of HCG in Implantation: A Mini-Review of Molecular and Clinical Evidence.",
+        "year": "2017",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "4382748",
+        "title": "Human chorionic gonadotropin (HCG).",
+        "year": "1967",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21649994",
+        "title": "[Comparison of human chorionic gonadotropin (Pregnyl 10 000 IU i.m.) versus GnRH agonist (triptorelin 0,2 mg s.c.) for final oocytes maturation in the same egg donors--clinical and embryological characteristics].",
+        "year": "2011",
+        "journal": "Ceska gynekologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37149739",
+        "title": "Detection of human chorionic gonadotropin (HCG) in fabric urine stains older than five years.",
+        "year": "2023",
+        "journal": "Journal of forensic sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11438321",
+        "title": "Recombinant human chorionic gonadotropin (rhCG) in assisted reproductive technology: results of a clinical trial comparing two doses of rhCG (Ovidrel) to urinary hCG (Profasi) for induction of final follicular maturation in in vitro fertilization-embryo transfer.",
+        "year": "2001",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6283446",
+        "title": "Clinical utility of human chorionic gonadotropin and alpha-subunit measurements.",
+        "year": "1982",
+        "journal": "Obstetrics and gynecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34118798",
+        "title": "False-positive pregnancy test: beware of familial hCG syndrome.",
+        "year": "2021",
+        "journal": "Clinical chemistry and laboratory medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31245816",
+        "title": "False-Negative Urine Human Chorionic Gonadotropin Testing in the Clinical Laboratory.",
+        "year": "2020",
+        "journal": "Laboratory medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26076157",
+        "title": "Endometrial carcinoma with ectopic human chorionic gonadotropin expression.",
+        "year": "2015",
+        "journal": "Gynecologic oncology reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29056064",
+        "title": "Advances in human chorionic gonadotropin detection technologies: a review.",
+        "year": "2017",
+        "journal": "Bioanalysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33572731",
+        "title": "Human Chorionic Gonadotropin-Mediated Induction of Breast Cancer Cell Proliferation and Differentiation.",
+        "year": "2021",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42950943",
+        "title": "Reference ranges for early pregnancy human chorionic gonadotropin after embryo transfer: a cohort study of 4,807 embryo transfer cycles leading to live birth at term.",
+        "year": "2026",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31921157",
+        "title": "Human Chorionic Gonadotropin-Mediated Immune Responses That Facilitate Embryo Implantation and Placentation.",
+        "year": "2019",
+        "journal": "Frontiers in immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31514875",
+        "title": "Development of Immobilized Enzyme Reactors for the characterization of the glycosylation heterogeneity of a protein.",
+        "year": "2020",
+        "journal": "Talanta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28505106",
+        "title": "Human Chorionic Gonadotropin: The Pregnancy Hormone and More.",
+        "year": "2017",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43011507",
+        "title": "False-Positive Elevation of Serum Levels of Human Chorionic Gonadotropin (hCG) Evoked by Dietary Supplements in a Patient With Testicular Seminoma-A Case Report.",
+        "year": "2026",
+        "journal": "Clinical case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36684490",
+        "title": "A Search for Uniformity in Human Chorionic Gonadotropin (hCG) Reporting.",
+        "year": "2023",
+        "journal": "Indian journal of clinical biochemistry : IJCB",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40559445",
+        "title": "Optimization of Nile Tilapia Artificial Breeding Using Human Chorionic Gonadotropin (hCG) Hormone.",
+        "year": "2025",
+        "journal": "Methods and protocols",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21443274",
+        "title": "Evaluation of process efficiency and bioequivalence of biosimilar recombinant human chorionic gonadotropin (rhCG).",
+        "year": "2011",
+        "journal": "BioDrugs : clinical immunotherapeutics, biopharmaceuticals and gene therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38784771",
+        "title": "A phantom human chorionic gonadotropin in the case of molar pregnancy.",
+        "year": "2024",
+        "journal": "Oxford medical case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26546803",
+        "title": "Therapeutic Potential of Human Chorionic Gonadotropin Against Overactive Bladder.",
+        "year": "2016",
+        "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39216884",
+        "title": "Paraneoplastic production of human chorionic gonadotropin by paratesticular dedifferentiated liposarcoma with rhabdomyosarcomatous differentiation.",
+        "year": "2024",
+        "journal": "BMJ case reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38214358",
+        "title": "Human Chorionic Gonadotropin Regulates the Smad Signaling Pathway by Antagonizing TGF-β in Giant Cell Tumor of Bone.",
+        "year": "2024",
+        "journal": "Recent patents on anti-cancer drug discovery",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

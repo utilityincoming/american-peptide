@@ -1,0 +1,658 @@
+{
+  "slug": "calcitonin",
+  "name": "Calcitonin (salmon)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 3431.9,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "47931-85-1",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "CSNLSTCVLGKLSQELHKLQTYPRTNTGSGTP",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: 1–7 disulfide, C-terminal amide; salmon."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA073690",
+      "ANDA076396",
+      "ANDA076979",
+      "ANDA209358",
+      "ANDA212416",
+      "ANDA212675",
+      "ANDA213766",
+      "ANDA215715",
+      "ANDA215864",
+      "ANDA216294",
+      "ANDA216996",
+      "ANDA219196",
+      "NDA017497",
+      "NDA017769",
+      "NDA017808",
+      "NDA018470",
+      "NDA020313",
+      "NDA021406"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CALCITONIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Calcitonin+OR+salmon+OR+%22Salmon+calcitonin%22+OR+Miacalcin+OR+Fortical&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 68,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT04592952",
+        "title": "Hypersensitivity to CGRP as a Predictive Biomarker of Migraine Prevention With Erenumab",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Migraine"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04445857",
+        "title": "Efficacy of Coadministration of Calcitonin and Hyperbaric Bupivacaine in Spinal Anesthesia in Tramadol-abuse Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Analgesia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03935984",
+        "title": "Calcitonin Pre-treatment to Improve SPECT-CT Sensitivity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Primary Hyperparathyroidism",
+          "Hypercalcemia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03812991",
+        "title": "The Use of Intranasal Calcitonin to Improve Pain and Activity in Elderly Pelvic Ring Injuries",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pelvic Ring Fractures"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03342001",
+        "title": "Hypothyroidism Treated With Calcitonin",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypothyroidism"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00754884",
+        "title": "Calcitonin in the Treatment of Fibromyalgia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Fibromyalgia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00444808",
+        "title": "Analgesic Effect of Intranasal Calcitonin on Patients With Fractured Ribs",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Rib Fractures",
+          "Pain"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00239889",
+        "title": "Efficacy and Safety of Salmon Calcitonin Nasal Spray in Improving Muscle Strength and Reducing Pain After Forearm Fracture in Postmenopausal Women",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Forearm Fracture"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07655804",
+        "title": "Subcutaneous Calcitonin in Acute Herpes Zoster",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Calcitonin",
+          "Subcutaneous",
+          "Acute Herpes Zoster"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00959764",
+        "title": "A Study Comparing Oral Calcitonin to Nasal Spray Calcitonin in Postmenopausal Osteoporotic Women",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis, Postmenopausal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00704847",
+        "title": "Efficacy and Safety of Oral Salmon Calcitonin in Patients With Knee Osteoarthritis (OA 2 Study)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Osteoarthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00543218",
+        "title": "PTH Comparison in Post Menopausal Women",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis, Post-Menopausal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00543023",
+        "title": "A Study of the Treatment of Postmenopausal Women With Osteoporosis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis, Post-Menopausal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00542984",
+        "title": "Comparison Medications in the Treatment of Postmenopausal Women With Osteoporosis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis, Postmenopausal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00525798",
+        "title": "A Study to Evaluate Oral Salmon Calcitonin in the Treatment of Osteoporosis in Postmenopausal Women Taking Calcium and Vitamin D",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00486434",
+        "title": "Efficacy and Safety of Oral Salmon Calcitonin in Patients With Knee Osteoarthritis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoarthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00414973",
+        "title": "A Study for Patients With Osteoporosis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00372099",
+        "title": "Bone Microstructure in Nasal Salmon Calcitonin Treated Postmenopausal Women",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postmenopause"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02358304",
+        "title": "Efficacy of Nasal Spray Calcitonin on Recurrence of Aggressive Central Giant Cell Granuloma",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Central Giant Cell Granuloma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01292187",
+        "title": "A Study of Oral Recombinant Salmon Calcitonin (rsCT) to Prevent Postmenopausal Osteoporosis",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteopenia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00803686",
+        "title": "A Study of Oral Calcitonin Given at Night to Healthy Postmenopausal Women",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Phase 1 Pharmacodynamic Study"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00620854",
+        "title": "A Dose Selection Study of Oral Recombinant Salmon Calcitonin (rsCT) in Normal, Healthy, Postmenopausal Women",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoporosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00376311",
+        "title": "Effects of Oral Salmon Calcitonin in Human Osteoarthritis",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Osteoarthritis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00004358",
+        "title": "Phase II Study of Calcitonin for Tumoral Calcinosis",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Calcinosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03535571",
+        "title": "A Study to Evaluate the Efficacy of Salmon Protein Hydrolysate Powder on Energy Increase and Anti-inflammatory Modulation in Healthy Males and Females",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Calcitonin%22%5Btiab%5D+OR+%22salmon%22%5Btiab%5D+OR+%22Salmon+calcitonin%22%5Btiab%5D+OR+%22Miacalcin%22%5Btiab%5D+OR+%22Fortical%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 48437,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "30725954",
+        "title": "Calcitonin.",
+        "year": "2023",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29999768",
+        "title": "Calcitonin.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32728009",
+        "title": "Drugs for postmenopausal osteoporosis.",
+        "year": "2020",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "170550",
+        "title": "Kidney and calcitonin.",
+        "year": "1975",
+        "journal": "Nephron",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34745472",
+        "title": "Calcitonin (FORTICAL, MIACALCIN) for the treatment of vertebral compression fractures.",
+        "year": "2021",
+        "journal": "Orthopedic reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31054990",
+        "title": "Hexapeptide-conjugated calcitonin for targeted therapy of osteoporosis.",
+        "year": "2019",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15167766",
+        "title": "Hip fracture prevention in postmenopausal women.",
+        "year": "2004",
+        "journal": "Obstetrical & gynecological survey",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11022272",
+        "title": "Anaphylaxis to calcitonin.",
+        "year": "2000",
+        "journal": "Allergologia et immunopathologia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39454962",
+        "title": "Modulation of amylin and calcitonin receptor activation by hybrid peptides.",
+        "year": "2024",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8233579",
+        "title": "Salmon calcitonin.",
+        "year": "1993",
+        "journal": "Orthopedic nursing",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12008162",
+        "title": "Analgesic effects of calcitonin.",
+        "year": "2002",
+        "journal": "Bone",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2399198",
+        "title": "A simple way to manage menopause.",
+        "year": "1990",
+        "journal": "Postgraduate medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35237169",
+        "title": "Salmon Calcitonin Exerts an Antidepressant Effect by Activating Amylin Receptors.",
+        "year": "2022",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28414150",
+        "title": "Supramolecular nanoparticles of calcitonin and dipeptide for long-term controlled release.",
+        "year": "2017",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7953983",
+        "title": "Nasal salmon calcitonin in osteoporosis.",
+        "year": "1994",
+        "journal": "Calcified tissue international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1861574",
+        "title": "Calcitonin and the treatment of osteoporosis.",
+        "year": "1991",
+        "journal": "Maryland medical journal (Baltimore, Md. : 1985)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42919113",
+        "title": "Salmon calcitonin prescribing for acute phantom limb pain after amputation.",
+        "year": "2026",
+        "journal": "Anaesthesia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20932224",
+        "title": "Oral salmon calcitonin--pharmacology in osteoporosis.",
+        "year": "2010",
+        "journal": "Expert opinion on biological therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6935694",
+        "title": "Calcitonin, a major gill hormone.",
+        "year": "1980",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16274829",
+        "title": "Enhancement of nasal absorption of large molecular weight compounds by combination of mucolytic agent and nonionic surfactant.",
+        "year": "2006",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24259626",
+        "title": "Salmon calcitonin use and associated cancer risk.",
+        "year": "2013",
+        "journal": "The Annals of pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37778465",
+        "title": "A novel endomorphin-2/salmon calcitonin hybrid peptide with enhancing anti-allodynic and anti-anxiety effects.",
+        "year": "2023",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3886770",
+        "title": "Synthetic salmon calcitonin is not diabetogenic in patients with normal or impaired glucose metabolism.",
+        "year": "1985",
+        "journal": "Journal of endocrinological investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10332543",
+        "title": "Calcitonin in phantom limb pain.",
+        "year": "1999",
+        "journal": "The Annals of pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8396712",
+        "title": "High affinity amylin binding sites in rat brain.",
+        "year": "1993",
+        "journal": "Molecular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28069111",
+        "title": "Nasal osteoma and inhaled salmon calcitonin: Coincidence or consequence?",
+        "year": "2017",
+        "journal": "Acta otorrinolaringologica espanola",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37186112",
+        "title": "Enhancing the gastrointestinal stability of salmon calcitonin through peptide stapling.",
+        "year": "2023",
+        "journal": "Chemical communications (Cambridge, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39477477",
+        "title": "The Effect of Salmon Calcitonin Adjuvant Treatment for Lumbar Spine Fracture: A Prospective, Randomized, Controlled Trial.",
+        "year": "2024",
+        "journal": "Journal of nutritional science and vitaminology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36969556",
+        "title": "Chronic salmon calcitonin exerts an antidepressant effect via modulating the p38 MAPK signaling pathway.",
+        "year": "2023",
+        "journal": "Frontiers in molecular neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26438308",
+        "title": "Does salmon calcitonin cause cancer? A review and meta-analysis.",
+        "year": "2016",
+        "journal": "Osteoporosis international : a journal established as result of cooperation between the European Foundation for Osteoporosis and the National Osteoporosis Foundation of the USA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1696374",
+        "title": "Activities of calcitonin gene-related peptide (CGRP) and related peptides at the CGRP receptor.",
+        "year": "1990",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2156397",
+        "title": "Internalization of calcitonin receptors in primary rat kidney cell cultures.",
+        "year": "1990",
+        "journal": "Acta endocrinologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27281819",
+        "title": "How Glycosaminoglycans Promote Fibrillation of Salmon Calcitonin.",
+        "year": "2016",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2845727",
+        "title": "Kinetics of calcitonin receptor internalization in lung cancer (BEN) and osteogenic sarcoma (UMR 106-06) cells.",
+        "year": "1986",
+        "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39454837",
+        "title": "A size-switchable microsphere loaded with salmon calcitonin as two-weekly dosing for osteoporosis therapy.",
+        "year": "2024",
+        "journal": "European journal of pharmaceutics and biopharmaceutics : official journal of Arbeitsgemeinschaft fur Pharmazeutische Verfahrenstechnik e.V",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2895159",
+        "title": "Calcitonin inhibition of prolactin secretion in isolated rat pituitary cells.",
+        "year": "1988",
+        "journal": "The Journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33321170",
+        "title": "Supramolecular nanoassemblies of salmon calcitonin and aspartame for fibrillation inhibition and osteogenesis improvement.",
+        "year": "2021",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2463177",
+        "title": "Direct stimulatory effect of calcitonin on [3H]5-hydroxytryptamine release from the rat spinal cord.",
+        "year": "1988",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24823222",
+        "title": "The Analgesic Effect of Calcitonin in Active Paget's Disease of Bone and in Metastatic Bone Disease.",
+        "year": "1984",
+        "journal": "Orthopedics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "4069442",
+        "title": "The effects of calcitonin on central neurons in the rat.",
+        "year": "1985",
+        "journal": "Neuroscience letters",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

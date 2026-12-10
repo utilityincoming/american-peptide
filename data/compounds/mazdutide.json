@@ -1,0 +1,659 @@
+{
+  "slug": "mazdutide",
+  "name": "Mazdutide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C207H317N45O65",
+    "source": "pubchem:167312357"
+  },
+  "molecularWeight": {
+    "value": 4476,
+    "unit": "g/mol",
+    "source": "pubchem:167312357"
+  },
+  "cas": {
+    "value": "2259884-03-0",
+    "source": "pubchem:167312357#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 167312357,
+    "source": "pubchem:167312357"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LY3305677%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mazdutide+OR+IBI362+OR+LY3305677&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 46,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07824895",
+        "title": "Mazdutide for Weight Management and Gout in Adults With Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Gout",
+          "Obesity (BMI>30)",
+          "Hyperuricemia",
+          "Metabolic Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07775846",
+        "title": "QUARTET-DKD: Quadruple Therapy for Type 2 Diabetic Nephropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetic Kidney Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07718126",
+        "title": "Pre-hepatectomy Rehabilitation in Obese MASLD-Complicated Living Liver Donors With Mazdutide (PRIME)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Metabolic Dysfunction-Associated Steatohepatitis",
+          "Hepatic Steatosis",
+          "Living Liver Donors"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07657676",
+        "title": "Effect of Mazdutide on Coronary Plaque in Patients With Coronary Atherosclerosis and Overweight or Obesity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity & Overweight",
+          "Coronary Heart Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07654062",
+        "title": "Mazdutide for Adults With Prediabetes: A Randomized, Double-Blind, Placebo-Controlled Trial (DREAM-PRE)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Prediabetes",
+          "Impaired Fasting Glucose",
+          "Impaired Glucose Tolerance (Prediabetes)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07469800",
+        "title": "Efficacy and Safety of IBI362 in Hypertensive Patients With Overweight/Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Hypertensive"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07417306",
+        "title": "A Study of HDM1005 in Participants With T2DM Not Controlled With Metformin Alone or in Combination With a Sodium-Glucose Cotransporter 2 (SGLT2) Inhibitor",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07255209",
+        "title": "A Study of IBI362 in Chinese Adolescents With Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Adolescents With Obesity or Overweight With Weight-Related Comorbidities"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07083154",
+        "title": "Mazdutide in Type 2 Diabetes With Early-Stage Cognitive Impairment (LIGHT-COG Study)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Dementia, Mild",
+          "Mild Cognitive Impairment",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06931028",
+        "title": "A Study of IBI362 in Chinese Subjects With Obstructive Sleep Apnea and BMI≥28 kg/m2",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Sleep Apnea",
+          "Obstructive",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06884293",
+        "title": "A Study Comparing IBI362 vs Semaglutide in Chinese Overweight or Obese Adults With Metabolic Dysfunction-associated Fatty Liver Disease （MAFLD）",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Metabolic Dysfunction-associated Fatty Liver Disease (MAFLD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06184568",
+        "title": "A Study Comparing IBI362 vs Semaglutide in Chinese Adults With Early Type 2 Diabetes and Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06164873",
+        "title": "A Study of IBI362 9 mg in Chinese Adults With Obesity",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05628311",
+        "title": "A Study of IBI362 in Poorly Controlled Type 2 Diabetes Patients Only Through Diet and Exercise",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05607680",
+        "title": "A Study of IBI362 in Participants With Obesity or Overweight",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity Or Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05606913",
+        "title": "A Study of IBI362 in Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07843862",
+        "title": "A Study of HRS-4729 Injection in Participants With Type 2 Diabetes",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07781150",
+        "title": "Mazdutide Plus LNG-IUS for Fertility-Sparing Treatment of AEH or Early Endometrial Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Atypical Endometrial Hyperplasia",
+          "Endometrial Carcinoma Stage I",
+          "Endometrioid Endometrial Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07000955",
+        "title": "Tolerance and Pharmacokinetic/Pharmacokinetic Study of IBI362 15mg in Patients With Moderate to Severe Obesity",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06937749",
+        "title": "A Study of IBI362 in Participants With Metabolic Dysfunction-Associated Steatohepatitis (MASH)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Metabolic Dysfunction-associated Steatohepatitis (MASH)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06862908",
+        "title": "A Study of IBI362 in Subjects With HFpEF or HFmrEF Combined With Obesity",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Heart Failure With Preserved Ejection Fraction (HFPEF)",
+          "Heart Failure With Mildly Reduced Ejection Fraction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06817356",
+        "title": "A Study to Evaluate Mazdutide Compared With Placebo in Participants With Alcohol Use Disorder",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Alcohol Use Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06519656",
+        "title": "Efficacy of Mazdutide for Treating PCOS",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06143956",
+        "title": "A Master Protocol Study (LY900038) of Multiple Intervention-Specific-Appendices (ISAs) in Adult Participants With Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06124807",
+        "title": "A Study of LY3305677 Compared With Placebo in Adult Participants With Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight and Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Mazdutide%22%5Btiab%5D+OR+%22IBI362%22%5Btiab%5D+OR+%22LY3305677%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 63,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40421736",
+        "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42419792",
+        "title": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis.",
+        "year": "2026",
+        "journal": "BMJ (Clinical research ed.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39305981",
+        "title": "Seven glucagon-like peptide-1 receptor agonists and polyagonists for weight loss in patients with obesity or overweight: an updated systematic review and network meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Metabolism: clinical and experimental",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41028652",
+        "title": "Mazdutide: First Approval.",
+        "year": "2025",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39952695",
+        "title": "Emerging pharmacotherapies for obesity: A systematic review.",
+        "year": "2025",
+        "journal": "Pharmacological reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42208956",
+        "title": "Beyond weight loss: multisystem benefits of obesity medications.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41054801",
+        "title": "Novel GLP-1-based Medications for Type 2 Diabetes and Obesity.",
+        "year": "2026",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34430840",
+        "title": "IBI362 (LY3305677), a weekly-dose GLP-1 and glucagon receptor dual agonist, in Chinese adults with overweight or obesity: A randomised, placebo-controlled, multiple ascending dose phase 1b study.",
+        "year": "2021",
+        "journal": "EClinicalMedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41407859",
+        "title": "Mazdutide versus placebo in Chinese adults with type 2 diabetes.",
+        "year": "2026",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38092790",
+        "title": "A phase 2 randomised controlled trial of mazdutide in Chinese overweight adults or adults with obesity.",
+        "year": "2023",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36247927",
+        "title": "Safety and efficacy of a GLP-1 and glucagon receptor dual agonist mazdutide (IBI362) 9 mg and 10 mg in Chinese adults with overweight or obesity: A randomised, placebo-controlled, multiple-ascending-dose phase 1b trial.",
+        "year": "2022",
+        "journal": "EClinicalMedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40929641",
+        "title": "Once-Weekly Mazdutide in Obesity or Overweight.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37943529",
+        "title": "Efficacy and Safety of Mazdutide in Chinese Patients With Type 2 Diabetes: A Randomized, Double-Blind, Placebo-Controlled Phase 2 Trial.",
+        "year": "2024",
+        "journal": "Diabetes care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41407860",
+        "title": "Mazdutide versus dulaglutide in Chinese adults with type 2 diabetes.",
+        "year": "2026",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39292847",
+        "title": "Mazdutide Versus Dulaglutide for Weight Loss and Diabetes Management: Meta-Analysis of Randomized Clinical Trials.",
+        "year": "2024",
+        "journal": "American journal of therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40929642",
+        "title": "Once-Weekly Mazdutide in Obesity or Overweight. Reply.",
+        "year": "2025",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40832785",
+        "title": "Mazdutide reduces body weight in adults with overweight or obesity: A high-dose Phase 1 trial.",
+        "year": "2025",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40479843",
+        "title": "Mazdutide, a dual agonist targeting GLP-1R and GCGR, mitigates diabetes-associated cognitive dysfunction: mechanistic insights from multi-omics analysis.",
+        "year": "2025",
+        "journal": "EBioMedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39676791",
+        "title": "Approved and Emerging Hormone-Based Anti-Obesity Medications: A Review Article.",
+        "year": "2024",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42251595",
+        "title": "Treatment With 9-mg Mazdutide for Weight Reduction in Chinese Adults With Obesity: The GLORY-2 Randomized Clinical Trial.",
+        "year": "2026",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41389801",
+        "title": "Obesity in China: current progress and future prospects.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40081498",
+        "title": "Multifunctional incretin peptides in therapies for type 2 diabetes, obesity and associated co-morbidities.",
+        "year": "2025",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38440786",
+        "title": "Efficacy and safety of Mazdutide on weight loss among diabetic and non-diabetic patients: a systematic review and meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35750681",
+        "title": "A phase 1b randomised controlled trial of a glucagon-like peptide-1 and glucagon receptor dual agonist IBI362 (LY3305677) in Chinese patients with type 2 diabetes.",
+        "year": "2022",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39968298",
+        "title": "Comparative efficacy of incretin drugs on glycemic control, body weight, and blood pressure in adults with overweight or obesity and with/without type 2 diabetes: a systematic review and network meta-analysis.",
+        "year": "2025",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42251768",
+        "title": "Mazdutide and Orforglipron-New Evidence in Obesity and Diabetes.",
+        "year": "2026",
+        "journal": "JAMA",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41875890",
+        "title": "Mazdutide 9 mg in Chinese adults with a body mass index ≥30 kg/m(2) but without diabetes: A phase 2 randomized controlled trial.",
+        "year": "2026",
+        "journal": "Med (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42628555",
+        "title": "Efficacy and safety of mazdutide in adults with obesity or overweight: a US-based, multicentre, phase 2, randomised, placebo-controlled clinical trial.",
+        "year": "2026",
+        "journal": "The lancet. Diabetes & endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41948476",
+        "title": "Obesity pharmacotherapy reimagined: The era of multi-receptor agonists and next-generation metabolic modulators, perspectives and controversies.",
+        "year": "2026",
+        "journal": "Metabolism open",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38740695",
+        "title": "Safety and efficacy of GLP-1 and glucagon receptor dual agonist for the treatment of type 2 diabetes and obesity: a systematic review and meta-analysis of randomized controlled trials.",
+        "year": "2024",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40828048",
+        "title": "Multiparametric MRI Evaluation of Liver Fat and Iron after Glucagon-like Peptide-1 Receptor and Glucagon Receptor Dual-Agonist Treatment in a High-Fat Diet-induced Mouse Model.",
+        "year": "2025",
+        "journal": "Radiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43057751",
+        "title": "The metabolic paradigm shift in gastroenterology and hepatology: Clinical applications of incretin-based co-agonists.",
+        "year": "2026",
+        "journal": "Best practice & research. Clinical gastroenterology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41710707",
+        "title": "A Clinical Comprehensive Evaluation of Long-Acting GLP-1 Receptor Agonists in Type 2 Diabetes Management.",
+        "year": "2026",
+        "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41025406",
+        "title": "Shared mechanistic pathways of glucagon signalling: Unlocking its potential for treating obesity, metabolic dysfunction-associated steatotic liver disease, and other cardio-kidney-metabolic conditions.",
+        "year": "2025",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41260459",
+        "title": "Mazdutide versus Semaglutide for the treatment of type 2 diabetes and obesity: Rationale, design and baseline data of DREAMS-3 phase 3 trial.",
+        "year": "2026",
+        "journal": "Contemporary clinical trials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41333115",
+        "title": "Harnessing GLP-1 Receptor Agonists for Obesity Treatment: Prospects and Obstacles on the Horizon.",
+        "year": "2025",
+        "journal": "Journal of obesity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41030857",
+        "title": "Case Report: Efficacy and safety of dose-escalated Mazdutide, a GLP-1/GCGR dual agonist, in an adolescent with obesity, type 2 diabetes, and hyperuricemia.",
+        "year": "2025",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41901218",
+        "title": "Mazdutide Ameliorates Metabolic Dysfunction-Associated Steatotic Liver Disease by Modulating Endoplasmic Reticulum Stress, Improving Lipid Metabolism and Alleviating Inflammation.",
+        "year": "2026",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41804840",
+        "title": "Efficacy and Safety of Mazdutide in Managing Overweight and Obesity Among Non-Diabetic Adults: A Meta-Analysis of Randomised Controlled Trials.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42410325",
+        "title": "Efficacy and Safety of the Dual Glucagon-Like Peptide-1 and Glucagon Receptor Agonist Mazdutide in Predominantly Chinese Adults With Obesity and/or Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+        "year": "2026",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

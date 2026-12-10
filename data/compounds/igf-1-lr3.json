@@ -1,0 +1,218 @@
+{
+  "slug": "igf-1-lr3",
+  "name": "IGF-1 LR3",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "unavailable": true,
+    "reason": "No molecular weight on file from a verified source."
+  },
+  "cas": {
+    "value": "946870-92-4",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P05019",
+    "source": "uniprot:P05019"
+  },
+  "sequence": {
+    "value": "MFPAMPLSSLFVNGPRTLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LR3%20IGF-1%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22IGF-1+LR3%22+OR+%22Long+R3+IGF-1%22+OR+%22LR3+IGF-1%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22IGF-1+LR3%22%5Btiab%5D+OR+%22Long+R3+IGF-1%22%5Btiab%5D+OR+%22LR3+IGF-1%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 23,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "37261455",
+        "title": "Recombinant expression of IGF-1 and LR3 IGF-1 fused with xylanase in Pichia pastoris.",
+        "year": "2023",
+        "journal": "Applied microbiology and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39679943",
+        "title": "IGF-1 LR3 does not promote growth in late-gestation growth-restricted fetal sheep.",
+        "year": "2025",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37114757",
+        "title": "Attenuated glucose-stimulated insulin secretion during an acute IGF-1 LR3 infusion into fetal sheep does not persist in isolated islets.",
+        "year": "2023",
+        "journal": "Journal of developmental origins of health and disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36091374",
+        "title": "Sheep recombinant IGF-1 promotes organ-specific growth in fetal sheep.",
+        "year": "2022",
+        "journal": "Frontiers in physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24906928",
+        "title": "Epidermal growth factor receptor is required for estradiol-stimulated bovine satellite cell proliferation.",
+        "year": "2014",
+        "journal": "Domestic animal endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11866696",
+        "title": "Modulatory effects of gonadotrophins and insulin-like growth factor on the secretion of inhibin A and progesterone by granulosa cells from chicken preovulatory (F1-F3) follicles.",
+        "year": "2002",
+        "journal": "Reproduction (Cambridge, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32573852",
+        "title": "Coronary vascular growth matches IGF-1-stimulated cardiac growth in fetal sheep.",
+        "year": "2020",
+        "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39610283",
+        "title": "Intranasal long R3 insulin-like growth factor-1 treatment promotes amyloid plaque remodeling in cerebral cortex but fails to preserve cognitive function in male 5XFAD mice.",
+        "year": "2025",
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12604623",
+        "title": "Oocyte-mediated suppression of follicle-stimulating hormone- and insulin-like growth factor-induced secretion of steroids and inhibin-related proteins by bovine granulosa cells in vitro: possible role of transforming growth factor alpha.",
+        "year": "2003",
+        "journal": "Biology of reproduction",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19446281",
+        "title": "Novel insulin-like growth factor-methotrexate covalent conjugate inhibits tumor growth in vivo at lower dosage than methotrexate alone.",
+        "year": "2009",
+        "journal": "Translational research : the journal of laboratory and clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10370861",
+        "title": "Action of long(R3)-insulin-like growth factor-1 on protein metabolism in beef heifers.",
+        "year": "1999",
+        "journal": "Domestic animal endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12941156",
+        "title": "Paracrine effects of oocyte secreted factors and stem cell factor on porcine granulosa and theca cells in vitro.",
+        "year": "2003",
+        "journal": "Reproductive biology and endocrinology : RB&E",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36499281",
+        "title": "N-Linked Glycosylation in Chinese Hamster Ovary Cells Is Critical for Insulin-like Growth Factor 1 Signaling.",
+        "year": "2022",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33938236",
+        "title": "Reduced glucose-stimulated insulin secretion following a 1-wk IGF-1 infusion in late gestation fetal sheep is due to an intrinsic islet defect.",
+        "year": "2021",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21281823",
+        "title": "IGF-1 has plaque-stabilizing effects in atherosclerosis by altering vascular smooth muscle cell phenotype.",
+        "year": "2011",
+        "journal": "The American journal of pathology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9867252",
+        "title": "Involvement of insulin-like growth factor-1 and its binding proteins in proliferation and differentiation of murine bone marrow-derived macrophage precursors.",
+        "year": "1998",
+        "journal": "Endocrine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9565625",
+        "title": "Insulin-like growth factor-1 (IGF-1) receptor-insulin receptor substrate complexes in the uterus. Altered signaling response to estradiol in the IGF-1(m/m) mouse.",
+        "year": "1998",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22227200",
+        "title": "Na+ transport across rumen epithelium of hay-fed sheep is acutely stimulated by the peptide IGF-1 in vitro.",
+        "year": "2012",
+        "journal": "Experimental physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33427051",
+        "title": "IGF-1 infusion to fetal sheep increases organ growth but not by stimulating nutrient transfer to the fetus.",
+        "year": "2021",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41015370",
+        "title": "Revolutionary decellularized Alstroemeria stem-based nerve conduit integrated with GelMA and controlled IGF-1 LR3 release for enhanced rat sciatic nerve regeneration.",
+        "year": "2025",
+        "journal": "International journal of biological macromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12947030",
+        "title": "Extracellular signal-regulated kinase and phosphoinositol-3 kinase mediate IGF-1 induced proliferation of fetal sheep cardiomyocytes.",
+        "year": "2003",
+        "journal": "American journal of physiology. Regulatory, integrative and comparative physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17154301",
+        "title": "Leptin in the bovine corpus luteum: receptor expression and effects on progesterone production.",
+        "year": "2007",
+        "journal": "Molecular reproduction and development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42395176",
+        "title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis: bridging the gap between clinical evidence and patient self-administration.",
+        "year": "2026",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

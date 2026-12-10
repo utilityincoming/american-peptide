@@ -1,0 +1,609 @@
+{
+  "slug": "melanotan-1",
+  "name": "Afamelanotide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C78H111N21O19",
+    "source": "pubchem:16197727"
+  },
+  "molecularWeight": {
+    "value": 1646.8,
+    "unit": "g/mol",
+    "source": "pubchem:16197727"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 1566590-77-9, 75921-69-6 (pubchem:16197727); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 16197727,
+    "source": "pubchem:16197727"
+  },
+  "sequence": {
+    "value": "SYSMEHFRWGKPV",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: Nle4 as Met; N-acetyl, C-amide."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA210797"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AFAMELANOTIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Afamelanotide+OR+%22Melanotan+I%22+OR+Melanotan-1+OR+MT-I+OR+MT-1+OR+CUV1647&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 23,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT06109649",
+        "title": "A Study to Compare the Efficacy and Safety of SCENESSE and Narrow-Band Ultraviolet (NB-UVB) Light Versus NB-UVB Light Alone in Patients With Vitiligo",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Vitiligo"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04704713",
+        "title": "Afamelanotide in Patients Suffering From Polymorphic Light Eruption (PLE)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polymorphic Light Eruption"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04578496",
+        "title": "A Safety Extension Study in Patients With Erythropoietic Protoporphyria (EPP)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Erythropoietic Protoporphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04053270",
+        "title": "Multicentre Phase III Erythropoietic Protoporphyria Study",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Erythropoietic Protoporphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01605136",
+        "title": "Phase III Confirmatory Study in Erythropoietic Protoporphyria",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Erythropoietic Protoporphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00979745",
+        "title": "Phase III Confirmatory Study in Erythropoietic Protoporphyria (EPP)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Erythropoietic Protoporphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06388642",
+        "title": "Pharmacokinetics of Afamelanotide in Erythropoietic Protoporphyria Patients",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Erythropoietic Protoporphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05854784",
+        "title": "Study to Evaluate the Safety and Efficacy of Afamelanotide in Patients With Variegate Porphyria (VP)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Variegate Porphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05370235",
+        "title": "A Study to Evaluate the Safety and Efficacy of Afamelanotide in Patients With Xeroderma Pigmentosum C and V",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Xeroderma Pigmentosum"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05210582",
+        "title": "A Study to Assess the Changes in Pigmentation and Safety of Afamelanotide in Patients With Vitiligo on the Face",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Vitiligo"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05159752",
+        "title": "A Study to Evaluate the Safety and Efficacy of Afamelanotide in Patients With Xeroderma Pigmentosum (XP)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Xeroderma Pigmentosum"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04962503",
+        "title": "A Proof of Concept Study to Evaluate the Safety of Afamelanotide in Patients With Acute Arterial Ischaemic Stroke (AIS)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Arterial Ischemic Stroke"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04943159",
+        "title": "Afamelanotide in Patients Suffering With Acne Vulgaris",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acne Vulgaris"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04525157",
+        "title": "Afamelanotide and Narrow-Band Ultraviolet B (NB-UVB) Phototherapy in the Treatment of Nonsegmental Vitiligo (NSV)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Vitiligo"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04425746",
+        "title": "Afamelanotide as Adjunctive Therapy in Patients Undergoing Photodynamic Therapy (PDT) Utilising Porfimer Sodium",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Patients Undergoing Photodynamic Therapy Using Porfimer Sodium"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01382589",
+        "title": "Afamelanotide and Narrow-Band Ultraviolet B (NB-UVB) Light in the Treatment of Nonsegmental Vitiligo",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Vitiligo"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01097044",
+        "title": "Phase II Confirmatory Study in Erythropoietic Protoporphyria (EPP)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Erythropoietic Protoporphyria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00859534",
+        "title": "Phase II Solar Urticaria (SU) Pilot Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Solar Urticaria"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00829192",
+        "title": "Phase II AK Study in Organ Transplant Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Actinic Keratoses",
+          "Carcinoma, Squamous Cell",
+          "Organ Transplant Recipients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05368857",
+        "title": "DNA Repair Capacity of Afamelanotide on Ultraviolet Radiation-induced DNA Damage in Healthy Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Afamelanotide Evaluated as Skin DNA Repair Therapy in Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03634137",
+        "title": "Implant Pharmacokinetic and Pharmacodynamic Study",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01430195",
+        "title": "Afamelanotide and Narrow-Band Ultraviolet B (NB-UVB) Light in the Treatment of Nonsegmental Vitiligo (NSV)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Vitiligo"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00472901",
+        "title": "Phase III Trial of CUV1647 in Polymorphic Light Eruption (PLE)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polymorphic Light Eruption (PLE)"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Afamelanotide%22%5Btiab%5D+OR+%22Melanotan+I%22%5Btiab%5D+OR+%22Melanotan-1%22%5Btiab%5D+OR+%22MT-I%22%5Btiab%5D+OR+%22MT-1%22%5Btiab%5D+OR+%22CUV1647%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 2543,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "26315100",
+        "title": "[Undesirable pigmentation].",
+        "year": "2015",
+        "journal": "Der Hautarzt; Zeitschrift fur Dermatologie, Venerologie, und verwandte Gebiete",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38139134",
+        "title": "Vitiligo: Pathogenesis and New and Emerging Treatments.",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31753192",
+        "title": "Phototherapy for Vitiligo.",
+        "year": "2020",
+        "journal": "Dermatologic clinics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38598652",
+        "title": "Afamelanotide.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38784937",
+        "title": "Afamelanotide in protoporphyria and other skin diseases: a review.",
+        "year": "2024",
+        "journal": "Postepy dermatologii i alergologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33683075",
+        "title": "Afamelanotide: An Orphan Drug with Potential for Broad Dermatologic Applications.",
+        "year": "2021",
+        "journal": "Journal of drugs in dermatology : JDD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37365323",
+        "title": "Targeting the central melanocortin system for the treatment of metabolic disorders.",
+        "year": "2023",
+        "journal": "Nature reviews. Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29085556",
+        "title": "Metallothionein in Brain Disorders.",
+        "year": "2017",
+        "journal": "Oxidative medicine and cellular longevity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40817749",
+        "title": "Silica-Assisted Solid-Phase Peptide Synthesis (SiPPS).",
+        "year": "2025",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34225974",
+        "title": "Melatonin receptors, brain functions, and therapies.",
+        "year": "2021",
+        "journal": "Handbook of clinical neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33507118",
+        "title": "Afamelanotide for prevention of phototoxicity in erythropoietic protoporphyria.",
+        "year": "2021",
+        "journal": "Expert review of clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37673364",
+        "title": "A gel-forming α-MSH analog promotes lasting melanogenesis.",
+        "year": "2023",
+        "journal": "European journal of pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39011756",
+        "title": "Erythropoietic protoporphyrias: Pathogenesis, diagnosis and management.",
+        "year": "2025",
+        "journal": "Liver international : official journal of the International Association for the Study of the Liver",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28038886",
+        "title": "Current challenges in photoprotection.",
+        "year": "2017",
+        "journal": "Journal of the American Academy of Dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27745906",
+        "title": "Interventional treatments for Hailey-Hailey disease.",
+        "year": "2017",
+        "journal": "Journal of the American Academy of Dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23407924",
+        "title": "The efficacy of afamelanotide and narrowband UV-B phototherapy for repigmentation of vitiligo.",
+        "year": "2013",
+        "journal": "JAMA dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36180691",
+        "title": "Functional Investigation of Melatonin Receptor Activation by Homogenous cAMP Assay.",
+        "year": "2022",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35034844",
+        "title": "Objective light exposure measurements and circadian rhythm in patients with erythropoietic protoporphyria: A case-control study.",
+        "year": "2022",
+        "journal": "Molecular genetics and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32340753",
+        "title": "Structure-Based Virtual Screening Accelerates GPCR Drug Discovery.",
+        "year": "2020",
+        "journal": "Trends in pharmacological sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28266027",
+        "title": "Risks of unregulated use of alpha-melanocyte-stimulating hormone analogues: a review.",
+        "year": "2017",
+        "journal": "International journal of dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32186677",
+        "title": "Association of Afamelanotide With Improved Outcomes in Patients With Erythropoietic Protoporphyria in Clinical Practice.",
+        "year": "2020",
+        "journal": "JAMA dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29152226",
+        "title": "An overview of the cutaneous porphyrias.",
+        "year": "2017",
+        "journal": "F1000Research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25230094",
+        "title": "Afamelanotide and narrowband UV-B phototherapy for the treatment of vitiligo: a randomized multicenter trial.",
+        "year": "2015",
+        "journal": "JAMA dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36180695",
+        "title": "Measuring Protein-Protein Interactions of Melatonin Receptors by Bioluminescence Resonance Energy Transfer (BRET).",
+        "year": "2022",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22131188",
+        "title": "Neuroprotective and neuroregenerative properties of metallothioneins.",
+        "year": "2012",
+        "journal": "IUBMB life",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37683058",
+        "title": "Into the Light: Afamelanotide and the Treatment of Erythropoietic Protoporphyria in the United States.",
+        "year": "2023",
+        "journal": "Journal of drugs in dermatology : JDD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9084098",
+        "title": "[Metallothionein '96].",
+        "year": "1997",
+        "journal": "Journal of UOEH",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38929673",
+        "title": "Afamelanotide for Treatment of the Protoporphyrias: Impact on Quality of Life and Laboratory Parameters in a US Cohort.",
+        "year": "2024",
+        "journal": "Life (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24556024",
+        "title": "The effects of static magnetic fields on bone.",
+        "year": "2014",
+        "journal": "Progress in biophysics and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10393238",
+        "title": "Cadmium metallothionein gene of Tetrahymena pyriformis.",
+        "year": "1999",
+        "journal": "Gene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24256215",
+        "title": "Efficacy of the melanocortin analogue Nle4-D-Phe7-α-melanocyte-stimulating hormone in the treatment of patients with Hailey-Hailey disease.",
+        "year": "2014",
+        "journal": "Clinical and experimental dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34679493",
+        "title": "Porphyrias in the Age of Targeted Therapies.",
+        "year": "2021",
+        "journal": "Diagnostics (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36579412",
+        "title": "Erythropoietic protoporphyria in the Netherlands: Clinical features, psychosocial impact and the effect of afamelanotide.",
+        "year": "2023",
+        "journal": "The Journal of dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28131094",
+        "title": "New quinolinic derivatives as melatonergic ligands: Synthesis and pharmacological evaluation.",
+        "year": "2017",
+        "journal": "European journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32151051",
+        "title": "2019 FDA TIDES (Peptides and Oligonucleotides) Harvest.",
+        "year": "2020",
+        "journal": "Pharmaceuticals (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29699692",
+        "title": "Melatonin Receptor Signaling: Impact of Receptor Oligomerization on Receptor Function.",
+        "year": "2018",
+        "journal": "International review of cell and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38634774",
+        "title": "The effects of cholecalciferol and afamelanotide on vitamin D levels in erythropoietic protoporphyria: a multicentre cohort study.",
+        "year": "2024",
+        "journal": "The British journal of dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25494545",
+        "title": "Long-term observational study of afamelanotide in 115 patients with erythropoietic protoporphyria.",
+        "year": "2015",
+        "journal": "The British journal of dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15952241",
+        "title": "Recent advances in melatonin receptor ligands.",
+        "year": "2005",
+        "journal": "Archiv der Pharmazie",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

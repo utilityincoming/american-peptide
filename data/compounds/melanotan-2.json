@@ -1,0 +1,348 @@
+{
+  "slug": "melanotan-2",
+  "name": "Melanotan II",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C50H69N15O9",
+    "source": "pubchem:92432"
+  },
+  "molecularWeight": {
+    "value": 1024.2,
+    "unit": "g/mol",
+    "source": "pubchem:92432"
+  },
+  "cas": {
+    "value": "121062-08-6",
+    "source": "pubchem:92432#xrefs-RN",
+    "note": "PubChem also lists 75921-69-6."
+  },
+  "pubchemCid": {
+    "value": 92432,
+    "source": "pubchem:92432"
+  },
+  "sequence": {
+    "value": "LDHFRWK",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: Nle as Leu; lactam Asp–Lys; N-acetyl, C-amide."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MT-II%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22Melanotan+II%22+OR+MT-2+OR+MT-II&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07437560",
+        "title": "Melanotan II (MT-II) as an Adjunct to NB-UVB Phototherapy for Repigmentation in Stable Nonsegmental Vitiligo",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "NonSegmental Vitiligo",
+          "Nonsegmental Vitiligo (Stable)"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Melanotan+II%22%5Btiab%5D+OR+%22MT-2%22%5Btiab%5D+OR+%22MT-II%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 2736,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "29085556",
+        "title": "Metallothionein in Brain Disorders.",
+        "year": "2017",
+        "journal": "Oxidative medicine and cellular longevity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38285527",
+        "title": "5-Hydroxypyrroloindoline Affords Tryptathionine and 2,2'-bis-Indole Peptide Staples: Application to Melanotan-II.",
+        "year": "2024",
+        "journal": "Chemistry (Weinheim an der Bergstrasse, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34225974",
+        "title": "Melatonin receptors, brain functions, and therapies.",
+        "year": "2021",
+        "journal": "Handbook of clinical neurology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36180691",
+        "title": "Functional Investigation of Melatonin Receptor Activation by Homogenous cAMP Assay.",
+        "year": "2022",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9084098",
+        "title": "[Metallothionein '96].",
+        "year": "1997",
+        "journal": "Journal of UOEH",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14600376",
+        "title": "Arylnaphthalide lignans from Cleistanthus collinus.",
+        "year": "2003",
+        "journal": "Chemical & pharmaceutical bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39302005",
+        "title": "Barbie drug identification: Not a child's play.",
+        "year": "2024",
+        "journal": "Journal of forensic sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16137881",
+        "title": "4-Phenylcoumarins as HIV transcription inhibitors.",
+        "year": "2005",
+        "journal": "Bioorganic & medicinal chemistry letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35188390",
+        "title": "CLIPSing Melanotan-II to Discover Multiple Functionally Selective hMCR Agonists.",
+        "year": "2022",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28070874",
+        "title": "Infection of defective human T-lymphotropic virus type 1.",
+        "year": "2017",
+        "journal": "Human cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33460908",
+        "title": "Melanotan Tanning Injection: A Rare Cause of Priapism.",
+        "year": "2021",
+        "journal": "Sexual medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29699692",
+        "title": "Melatonin Receptor Signaling: Impact of Receptor Oligomerization on Receptor Function.",
+        "year": "2018",
+        "journal": "International review of cell and molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34502223",
+        "title": "Zebrafish Bioassay for Screening Therapeutic Candidates Based on Melanotrophic Activity.",
+        "year": "2021",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10393238",
+        "title": "Cadmium metallothionein gene of Tetrahymena pyriformis.",
+        "year": "1999",
+        "journal": "Gene",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28131094",
+        "title": "New quinolinic derivatives as melatonergic ligands: Synthesis and pharmacological evaluation.",
+        "year": "2017",
+        "journal": "European journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11483387",
+        "title": "Anti-HIV activity of medicinal plant extracts.",
+        "year": "2001",
+        "journal": "Journal of ethnopharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37478579",
+        "title": "Melanotan-II reverses memory impairment induced by a short-term HF diet.",
+        "year": "2023",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37956675",
+        "title": "Total removal of the fourth metacarpal bone in an Icelandic horse.",
+        "year": "2023",
+        "journal": "Tierarztliche Praxis. Ausgabe G, Grosstiere/Nutztiere",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30142729",
+        "title": "A glimpse into the underground market of melanotan.",
+        "year": "2018",
+        "journal": "Dermatology online journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36677807",
+        "title": "Synthesis of Multifunctional Eu(III) Complex Doped Fe(3)O(4)/Au Nanocomposite for Dual Photo-Magnetic Hyperthermia and Fluorescence Bioimaging.",
+        "year": "2023",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34797951",
+        "title": "Synthesis and SAR Studies of Isoquinoline and Tetrahydroisoquinoline Derivatives as Melatonin Receptor Ligands.",
+        "year": "2022",
+        "journal": "ChemMedChem",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24760835",
+        "title": "Pain reduces sexual motivation in female but not male mice.",
+        "year": "2014",
+        "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32004937",
+        "title": "Quinazoline and phthalazine derivatives as novel melatonin receptor ligands analogues of agomelatine.",
+        "year": "2020",
+        "journal": "European journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29486218",
+        "title": "Cadmium exposure exacerbates hyperlipidemia in cholesterol-overloaded hepatocytes via autophagy dysregulation.",
+        "year": "2018",
+        "journal": "Toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14569381",
+        "title": "[Therapy of erectile dysfunction in 2005].",
+        "year": "2003",
+        "journal": "Der Urologe. Ausg. A",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16412534",
+        "title": "Melanocortin peptide therapeutics: historical milestones, clinical studies and commercialization.",
+        "year": "2006",
+        "journal": "Peptides",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39381792",
+        "title": "Melatonin Induces Analgesic Effects through MT(2) Receptor-Mediated Neuroimmune Modulation in the Mice Anterior Cingulate Cortex.",
+        "year": "2024",
+        "journal": "Research (Washington, D.C.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33073191",
+        "title": "Development of Ligand-Drug Conjugates Targeting Melanoma through the Overexpressed Melanocortin 1 Receptor.",
+        "year": "2020",
+        "journal": "ACS pharmacology & translational science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30209265",
+        "title": "Glucose-regulated protein 78 binds to and regulates the melanocortin-4 receptor.",
+        "year": "2018",
+        "journal": "Experimental & molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10440231",
+        "title": "Induction of metallothionein by stress and its molecular mechanisms.",
+        "year": "1999",
+        "journal": "Gene expression",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28531318",
+        "title": "AgRP-Expressing Adrenal Chromaffin Cells Are Involved in the Sympathetic Response to Fasting.",
+        "year": "2017",
+        "journal": "Endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30658234",
+        "title": "O-linked melatonin dimers as bivalent ligands targeting dimeric melatonin receptors.",
+        "year": "2019",
+        "journal": "Bioorganic chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42757290",
+        "title": "Dangers of Injectable Peptides and Other Unregulated \"Biohacking\" Drugs.",
+        "year": "2026",
+        "journal": "Missouri medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32398691",
+        "title": "Metallothioneins regulate ATP7A trafficking and control cell viability during copper deficiency and excess.",
+        "year": "2020",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21599891",
+        "title": "A review of metallothionein isoforms and their role in pathophysiology.",
+        "year": "2011",
+        "journal": "World journal of surgical oncology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42340853",
+        "title": "Goldilocks-Inspired Design of Mid-Size Macrocycles for Selective Targeting of Human Melanocortin Receptors.",
+        "year": "2026",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31175580",
+        "title": "Melatonin Receptors Agonistic Activities of Phenols from Gastrodia elata.",
+        "year": "2019",
+        "journal": "Natural products and bioprospecting",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35736369",
+        "title": "[The risks of tanning with the Barbie drug].",
+        "year": "2022",
+        "journal": "Nederlands tijdschrift voor geneeskunde",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34068091",
+        "title": "The Mesencephalic Trigeminal Nucleus Controls Food Intake and Body Weight via Hindbrain POMC Projections.",
+        "year": "2021",
+        "journal": "Nutrients",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32148048",
+        "title": "Application of Dimedone Enamines as Protecting Groups for Amines and Peptides.",
+        "year": "2020",
+        "journal": "Organic letters",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

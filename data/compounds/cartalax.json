@@ -1,0 +1,337 @@
+{
+  "slug": "cartalax",
+  "name": "Cartalax",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C12H19N3O8",
+    "source": "pubchem:87815447"
+  },
+  "molecularWeight": {
+    "value": 333.29,
+    "unit": "g/mol",
+    "source": "pubchem:87815447"
+  },
+  "cas": {
+    "value": "85806-95-7",
+    "source": "pubchem:87815447#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 87815447,
+    "source": "pubchem:87815447"
+  },
+  "sequence": {
+    "value": "AED",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:87815447",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AED%20PEPTIDE%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cartalax+OR+Kartalax+OR+Ala-Glu-Asp+OR+%22AED+peptide%22+OR+T-31+OR+H-Ala-Glu-Asp-OH&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Cartalax%22%5Btiab%5D+OR+%22Kartalax%22%5Btiab%5D+OR+%22Ala-Glu-Asp%22%5Btiab%5D+OR+%22AED+peptide%22%5Btiab%5D+OR+%22T-31%22%5Btiab%5D+OR+%22H-Ala-Glu-Asp-OH%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 467,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "40141333",
+        "title": "Overview of Epitalon-Highly Bioactive Pineal Tetrapeptide with Promising Properties.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35732476",
+        "title": "Clinical and laboratory aspects of condylomata lata lesions of syphilis.",
+        "year": "2023",
+        "journal": "Sexually transmitted infections",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40493162",
+        "title": "The Antioxidant Tetrapeptide Epitalon Enhances Delayed Wound Healing in an in Vitro Model of Diabetic Retinopathy.",
+        "year": "2025",
+        "journal": "Stem cell reviews and reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35478857",
+        "title": "Complete mitochondrial genome sequencing and preliminary phylogenetic analysis of Chromis notata.",
+        "year": "2022",
+        "journal": "Mitochondrial DNA. Part B, Resources",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36946277",
+        "title": "Central sensitization in CRPS patients with widespread pain: a cross-sectional study.",
+        "year": "2023",
+        "journal": "Pain medicine (Malden, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39350246",
+        "title": "Rodents of Bahir Dar Blue Nile River Millennium Park, Ethiopia.",
+        "year": "2024",
+        "journal": "BMC zoology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38482570",
+        "title": "Association between dietary phosphate intake and skeletal muscle energetics in adults without cardiovascular disease.",
+        "year": "2024",
+        "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12374906",
+        "title": "Peptides and Ageing.",
+        "year": "2002",
+        "journal": "Neuro endocrinology letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35032073",
+        "title": "Baseline fat fraction is a strong predictor of disease progression in Becker muscular dystrophy.",
+        "year": "2022",
+        "journal": "NMR in biomedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39518916",
+        "title": "Short Peptides Protect Fibroblast-Derived Induced Neurons from Age-Related Changes.",
+        "year": "2024",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33796776",
+        "title": "The complete mitochondrial genome of Tachycines (Gymnaeta) zorzini (Orthoptera: Rhaphidophoridae).",
+        "year": "2021",
+        "journal": "Mitochondrial DNA. Part B, Resources",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36094442",
+        "title": "Return-to-Work Following Occupational Rehabilitation for Long COVID: Descriptive Cohort Study.",
+        "year": "2022",
+        "journal": "JMIR rehabilitation and assistive technologies",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33458216",
+        "title": "The complete chloroplast genome sequence of Dendrobium wangliangii (Orchidaceae).",
+        "year": "2020",
+        "journal": "Mitochondrial DNA. Part B, Resources",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38262086",
+        "title": "Optimization and biological evaluation of l-DOPA derivatives as potent influenza PA(N) endonuclease inhibitors with multi-site binding characteristics.",
+        "year": "2024",
+        "journal": "Bioorganic chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35030435",
+        "title": "Neuroprotective effect of YIAEDAER peptide against Parkinson's disease like pathology in zebrafish.",
+        "year": "2022",
+        "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30720605",
+        "title": "Can Social Anxiety Impact Facial Emotion Recognition in Schizophrenia?",
+        "year": "2019",
+        "journal": "The Journal of nervous and mental disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39654358",
+        "title": "An Overview of Monkeypox Virus Detection in Different Clinical Samples and Analysis of Temporal Viral Load Dynamics.",
+        "year": "2024",
+        "journal": "Journal of medical virology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38487706",
+        "title": "Influence of dietary supplementation with Lepidium meyenii (Maca) on sperm quality in dogs.",
+        "year": "2024",
+        "journal": "Frontiers in veterinary science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26641536",
+        "title": "The complete mitochondrial genome sequence of White-collared Yuhina (Yuhina diademata).",
+        "year": "2017",
+        "journal": "Mitochondrial DNA. Part A, DNA mapping, sequencing, and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26984883",
+        "title": "A Pilot Study.",
+        "year": "2017",
+        "journal": "Journal of holistic nursing : official journal of the American Holistic Nurses' Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38644826",
+        "title": "Relationship between psychological capital and mental health at higher education: Role of perceived social support as a mediator.",
+        "year": "2024",
+        "journal": "Heliyon",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32019204",
+        "title": "AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis: Possible Epigenetic Mechanism.",
+        "year": "2020",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36353056",
+        "title": "Complete mitochondrial genome of little ringed plover Charadrius dubius (Charadriiformes, Charadriidae).",
+        "year": "2022",
+        "journal": "Mitochondrial DNA. Part B, Resources",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35259254",
+        "title": "A Practical Index to Distinguish Backwash Ileitis From Crohn's Terminal Ileitis in MR Enterography.",
+        "year": "2023",
+        "journal": "Inflammatory bowel diseases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38539312",
+        "title": "Decline in Processing Speed Tells Only Half the Story: Developmental Delay in Children Living with Sickle Cell Disease.",
+        "year": "2024",
+        "journal": "Children (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39966629",
+        "title": "Effects of stimulus polarity on the local evoked potential in auditory brainstem implant users.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37718417",
+        "title": "[Effectiveness of one-stage total knee arthroplasty in treatment of advanced active knee tuberculosis].",
+        "year": "2023",
+        "journal": "Zhongguo xiu fu chong jian wai ke za zhi = Zhongguo xiufu chongjian waike zazhi = Chinese journal of reparative and reconstructive surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34766439",
+        "title": "Comparison of the Barrett Universal II formula to previous generation formulae for paediatric cataract surgery.",
+        "year": "2022",
+        "journal": "Acta ophthalmologica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36738582",
+        "title": "Quantitative evidence from VOCs source apportionment reveals O(3) control strategies in northern and southern China.",
+        "year": "2023",
+        "journal": "Environment international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38708782",
+        "title": "Outcomes of minimal access retroperitoneal para-aortic lymphadenectomy in patients with locally advanced cervical cancer.",
+        "year": "2024",
+        "journal": "Journal of obstetrics and gynaecology : the journal of the Institute of Obstetrics and Gynaecology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25826983",
+        "title": "[Peptides and CCL11 and HMGB1 as molecular markers of aging: literature review and own data].",
+        "year": "2014",
+        "journal": "Advances in gerontology = Uspekhi gerontologii",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35123629",
+        "title": "[Hematological Characteristics of Different Genotypes of Thalassemia among Reproductive Population in Chongqing].",
+        "year": "2022",
+        "journal": "Zhongguo shi yan xue ye xue za zhi",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33457809",
+        "title": "Channa argus BMH from Baima Hu Lake: sequencing and phylogenetic analysis of the mitochondrial genome.",
+        "year": "2020",
+        "journal": "Mitochondrial DNA. Part B, Resources",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40365616",
+        "title": "Efficacy and Safety of Toludesvenlafaxine Hydrochloride Sustained-Release Tablets in Depression With Anhedonia: A Single-Arm, Multicenter Clinical Study.",
+        "year": "2025",
+        "journal": "Depression and anxiety",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37925344",
+        "title": "AI-Supported Autonomous Uterus Reconstructions: First Application in MRI Using 3D SPACE with Iterative Denoising.",
+        "year": "2024",
+        "journal": "Academic radiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36620309",
+        "title": "Complete mitochondrial genome of Macromia manchurica Asahina, 1964 (Odonata: Macromiidae).",
+        "year": "2023",
+        "journal": "Mitochondrial DNA. Part B, Resources",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35919166",
+        "title": "Preparation and research of epoxy modified by carboxyl-terminated polybutylene adipate at room temperature.",
+        "year": "2022",
+        "journal": "RSC advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12791421",
+        "title": "The role of pineal gland in breast cancer development.",
+        "year": "2003",
+        "journal": "Critical reviews in oncology/hematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35892397",
+        "title": "Potential Pharmacokinetic Effect of Chicken Xenobiotic Receptor Activator on Sulfadiazine: Involvement of P-glycoprotein Induction.",
+        "year": "2022",
+        "journal": "Antibiotics (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37662495",
+        "title": "Elevated amyloid beta peptides and total tau in cerebrospinal fluid in individuals with Creatine transporter deficiency.",
+        "year": "2023",
+        "journal": "Molecular genetics and metabolism reports",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

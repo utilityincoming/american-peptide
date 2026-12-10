@@ -1,0 +1,662 @@
+{
+  "slug": "exenatide",
+  "name": "Exenatide",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C184H282N50O60S",
+    "source": "pubchem:45588096"
+  },
+  "molecularWeight": {
+    "value": 4186.6,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:45588096)",
+    "note": "Average mass of C184H282N50O60S with IUPAC standard atomic weights; PubChem reports 4187."
+  },
+  "cas": {
+    "value": "141758-74-9",
+    "source": "pubchem:45588096#xrefs-RN",
+    "note": "PubChem also lists 141732-76-5."
+  },
+  "pubchemCid": {
+    "value": 45588096,
+    "source": "pubchem:45588096"
+  },
+  "sequence": {
+    "value": "HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "amide (-NH2)"
+    },
+    "source": "pubchem:45588096",
+    "note": "Residue composition and termini verified against the PubChem molecular formula."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA206697",
+      "NDA021773",
+      "NDA021919",
+      "NDA022200",
+      "NDA209210"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22EXENATIDE%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Exenatide+OR+Byetta+OR+Bydureon+OR+Exendin-4+OR+AC2993&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 291,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT05482789",
+        "title": "Exenatide Pharmacokinetics and Pharmacodynamics in Gestational Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Gestational Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04969627",
+        "title": "Effects of GLP-1 Analogue Combined With Metformin and Metformin on Gonadal and Metabolic Profiles in Chinese Overweight/Obese PCOS Patients With Hyperandrogenemia.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04897802",
+        "title": "Identification and Clinical Relevance of an Oxytocin Deficient State (GLP1 Study)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypopituitarism",
+          "Central Diabetes Insipidus",
+          "Panhypopituitarism",
+          "Psychological Disorder",
+          "Social Isolation",
+          "Hypothalamic Diseases",
+          "Pituitary Diseases",
+          "Oxytocin Deficiency"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04307797",
+        "title": "Effect of Glucagon and Glucagon-like Peptide-1 Co-agonism on Cardiac Function and Metabolism in Overweight Participants with Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04029272",
+        "title": "Metformin vs Metformin Combined With GLP-1RA (Glucagon-like Peptide 1 Receptor Agonist) on Overweight/Obese PCOS Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03970044",
+        "title": "Effectiveness of Exenatide Plus Dapagliflozin on 24 Hour Glucose Variability Measured by CGM. A Proof of Concept.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03444142",
+        "title": "Effect of Exenatide LAR or Dulaglutide on the Variability of 24-hour Heart Rate and Blood Pressure in Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03383068",
+        "title": "Research of Intensive Metabolic Intervention Before Pregnancy in PCOS",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "PCOS",
+          "Impaired Glucose Tolerance"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03361098",
+        "title": "DECREASE: Dapagliflozin Plus Exenatide on Central REgulation of Appetite in diabeteS typE 2",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus",
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03352869",
+        "title": "Research of Exenatide for Overweight/Obese PCOS Patients With IGR",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome",
+          "Overweight and Obesity",
+          "Disorder of Glucose Regulation"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03331289",
+        "title": "Can Exenatide Prevent Increase in EGP in Response to Dapagliflozin-induced Increase in Glucosuria",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03297879",
+        "title": "Comparison of Exenatide and Metformin Monotherapy in Overweight/Obese Patients With Newly Diagnosed Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03160261",
+        "title": "Effect of Exenatide on Cortisol Secretion",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03029351",
+        "title": "GLP-1 Receptor Agonist Therapy and Albuminuria in Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Type2 Diabetes",
+          "Kidney Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03018665",
+        "title": "A Study of the Effect of Glucagon-like Peptide 1(GLP-1) Receptor Agonist in Combination With Metformin Therapy on Diabetes Remission in Subjects With Newly Diagnosed Type 2 Diabetes Who Are Overweight or Obese",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03007329",
+        "title": "Effects of Combined Dapagliflozin and Exenatide Versus Dapagliflozin and Placebo on Ectopic Lipids in Patients With Uncontrolled Type 2 Diabetes Mellitus.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Steatosis, Liver",
+          "Type2 Diabetes"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03002675",
+        "title": "Exenatide and Brown Adipose Tissue",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02981069",
+        "title": "Effect of Chronic Exenatide Therapy on Beta Cell Function and Insulin Sensitivity in T2DM",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02811484",
+        "title": "Efficacy of Exenatide-LAR and Dapagliflozin in Overweight/Obese, Insulin Treated Patients With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02802514",
+        "title": "A Study Comparing the Effect of Albiglutide With Exenatide on Regional Brain Activity Related to Nausea in Healthy Subjects",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02793154",
+        "title": "An Exploratory Study on the Effects of Repeat Doses of Albiglutide Compared to Exenatide on Gastric Myoelectrical Activity and Gastric Emptying in Type 2 Diabetes Mellitus Subjects",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02690883",
+        "title": "Effect of Exenatide on 24h-UAER in Patients With Diabetic Nephropathy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetic Nephropathies"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02621489",
+        "title": "Effects on Re-endothelialisation With Bydureon Treatment in Type 2 Diabetes Subjects",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Atherosclerosis",
+          "Diabetes",
+          "Restenosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02584075",
+        "title": "Evaluate the Effect of Exenatide Treatment on Coronary Artery Endothelial Function",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Coronary Endothelial Function"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02533453",
+        "title": "A 12/24-weeks, Open, Multi-centre, Phase IV Study on Safety and Efficacy of 2mg Exenatide Once Weekly (Bydureon) in T2DM Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Exenatide%22%5Btiab%5D+OR+%22Byetta%22%5Btiab%5D+OR+%22Bydureon%22%5Btiab%5D+OR+%22Exendin-4%22%5Btiab%5D+OR+%22AC2993%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 4970,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "30000037",
+        "title": "Exenatide.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16060703",
+        "title": "Exenatide.",
+        "year": "2005",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12808888",
+        "title": "Exenatide. Amylin/Eli Lilly.",
+        "year": "2003",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17931093",
+        "title": "Exenatide.",
+        "year": "2007",
+        "journal": "Expert opinion on pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16341288",
+        "title": "Exenatide.",
+        "year": "2005",
+        "journal": "Drugs of today (Barcelona, Spain : 1998)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23638493",
+        "title": "(18)F-Tetrazine-trans-cyclooctene-Cys(40)-exendin-4.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38691645",
+        "title": "A new indication for semaglutide (Wegovy).",
+        "year": "2024",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38677445",
+        "title": "Glucagon-like peptide-1 class drugs show clear protective effects in Parkinson's and Alzheimer's disease clinical trials: A revolution in the making?",
+        "year": "2024",
+        "journal": "Neuropharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34084977",
+        "title": "Exendin-4 for Parkinson's disease.",
+        "year": "2021",
+        "journal": "Brain circulation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36384763",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2022",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31770362",
+        "title": "Drugs for type 2 diabetes.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31643819",
+        "title": "Glucagon-Like Peptide-1 (GLP-1) Analogues.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24039406",
+        "title": "Long-acting preparations of exenatide.",
+        "year": "2013",
+        "journal": "Drug design, development and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40172827",
+        "title": "Are Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists Central Nervous System (CNS) Penetrant: A Narrative Review.",
+        "year": "2025",
+        "journal": "Neurology and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17128544",
+        "title": "Endocrinology update 2006.",
+        "year": "2006",
+        "journal": "Cleveland Clinic journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40938528",
+        "title": "Incretin Hormones GLP-1 and GIP Normalize Energy Utilization and Reduce Inflammation in the Brain in Alzheimer's Disease and Parkinson's Disease: From Repurposed GLP-1 Receptor Agonists to Novel Dual GLP-1/GIP Receptor Agonists as Potential Disease-Modifying Therapies.",
+        "year": "2025",
+        "journal": "CNS drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39430307",
+        "title": "Exenatide-Modified Deferoxamine-Based Nanoparticles Ameliorates Neurological Deficits in Parkinson's Disease Mice.",
+        "year": "2024",
+        "journal": "International journal of nanomedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22789767",
+        "title": "Exenatide for once-weekly administration.",
+        "year": "2012",
+        "journal": "Drug and therapeutics bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23869296",
+        "title": "Glucagon-like peptide-1 analogues: An overview.",
+        "year": "2013",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40203970",
+        "title": "A double-blind, placebo-controlled trial of exenatide for the treatment of olanzapine-related weight gain in obese and overweight adults.",
+        "year": "2025",
+        "journal": "Journal of affective disorders",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39777709",
+        "title": "Prognostic impact of glucagon-like peptide-1 receptor (GLP1R) expression on cancer survival and its implications for GLP-1R agonist therapy: an integrative analysis across multiple tumor types.",
+        "year": "2025",
+        "journal": "GeroScience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20152707",
+        "title": "Exenatide and weight loss.",
+        "year": "2010",
+        "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35584372",
+        "title": "Therapeutic application of GLP-1 and GIP receptor agonists in Parkinson's disease.",
+        "year": "2022",
+        "journal": "Expert opinion on therapeutic targets",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28777758",
+        "title": "Is Exenatide a Treatment for Parkinson's Disease?",
+        "year": "2017",
+        "journal": "Journal of Parkinson's disease",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22553894",
+        "title": "(99m)Tc-Hydrazinonicotinamide-aminohexanoic acid-Lys(40)-exendin-4.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22553890",
+        "title": "(68)Ga-1,4,7,10-Tetraazacyclododecane-N,N',N'',N'''-tetraacetic acid-aminohexanoic acid-Lys(40)-exendin-4.",
+        "year": "2004",
+        "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37192432",
+        "title": "Glycosylation Improves the Proteolytic Stability of Exenatide.",
+        "year": "2023",
+        "journal": "Bioconjugate chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19322980",
+        "title": "Exenatide and acute pancreatitis.",
+        "year": "2008",
+        "journal": "The Journal of the Association of Physicians of India",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24693878",
+        "title": "Exenatide induces aortic vasodilation increasing hydrogen sulphide, carbon monoxide and nitric oxide production.",
+        "year": "2014",
+        "journal": "Cardiovascular diabetology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18479081",
+        "title": "[Exenatide (Byetta)].",
+        "year": "2008",
+        "journal": "Journal de pharmacie de Belgique",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24144329",
+        "title": "Bifunctional PEGylated exenatide-amylinomimetic hybrids to treat metabolic disorders: an example of long-acting dual hormonal therapeutics.",
+        "year": "2013",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23256660",
+        "title": "Evolution of exenatide as a diabetes therapeutic.",
+        "year": "2013",
+        "journal": "Current diabetes reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31770356",
+        "title": "Oral semaglutide (Rybelsus) for type 2 diabetes.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34820702",
+        "title": "New possibilities for neuroprotection in neonatal hypoxic-ischemic encephalopathy.",
+        "year": "2022",
+        "journal": "European journal of pediatrics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30974038",
+        "title": "Exenatide modulates visual cortex responses.",
+        "year": "2019",
+        "journal": "Diabetes/metabolism research and reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38636665",
+        "title": "Exenatide reduces atrial fibrillation susceptibility by inhibiting hKv1.5 and hNav1.5 channels.",
+        "year": "2024",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36757837",
+        "title": "In brief: Semaglutide (Wegovy) for weight loss in children.",
+        "year": "2023",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20151774",
+        "title": "Exenatide versus glibenclamide in patients with diabetes.",
+        "year": "2010",
+        "journal": "Diabetes technology & therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26926319",
+        "title": "Exenatide Once Weekly: A Review of Pharmacology and Treatment Considerations in Type 2 Diabetes.",
+        "year": "2016",
+        "journal": "Clinical therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33953700",
+        "title": "Exenatide Attenuates Non-Alcoholic Steatohepatitis by Inhibiting the Pyroptosis Signaling Pathway.",
+        "year": "2021",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

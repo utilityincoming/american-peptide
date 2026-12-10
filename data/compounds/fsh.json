@@ -1,0 +1,660 @@
+{
+  "slug": "fsh",
+  "name": "FSH (Follitropin)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 30000,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P01225",
+    "source": "uniprot:P01225"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA017646",
+      "BLA020328",
+      "BLA021047",
+      "BLA021663"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22FSH%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=FSH+OR+Follitropin+OR+%22Follicle-stimulating+hormone%22+OR+%22Follitropin+alfa%22+OR+Gonal-f+OR+Follistim&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 212,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07862725",
+        "title": "Comparative Efficacy of Antioxidants Alone Versus Combined Therapy With SERMs or FSH in Normogonadotropic Idiopathic OAT Patients: A Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Oligoasthenoteratozoospermia",
+          "Male Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07691073",
+        "title": "Embryo QUAlity in Ovarian Stimulation With hMG.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07121751",
+        "title": "Optimal Stimulation of Hypo-responders Undergoing in Vitro Fertilization (IVF)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Hypo-responder",
+          "Infertility (IVF Patients)",
+          "OVARIAN STIMULATION"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06921395",
+        "title": "Phase IV Study to Evaluate the Efficacy and Safety of Fang Le Shu Compared to Guo Na Fen for Controlled Ovarian Stimulation in Infertile Women Undergoing in Vitro Fertilization-embryo Transfer (IVF-ET).",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Female Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06571214",
+        "title": "Potential Benefit of r-hLH Addition in Patients Aged 35 to 40 Under Ovarian Stimulation Treatment",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06154083",
+        "title": "INtensity of OVarian Stimualtion and Euploid Embryos",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Fertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05815719",
+        "title": "Continuous Double Ovarian Stimulation.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Fertility Issues"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05405686",
+        "title": "Effect of LH Supplementation on the Endometrial Gene Expression Profile in Poor Ovarian Responders",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Poor Response to Ovulation Induction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04997525",
+        "title": "Estradiol and Progesterone Levels Following Frozen Embryo Transfer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727684",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology in Polycystic Ovary Syndrome Patients During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Infertility",
+          "Intracytoplasmic Sperm Injection",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04727671",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes in Polycystic Ovary Syndrome Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724486",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04724343",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04695483",
+        "title": "Reduction of Progesterone Elevation at Trigger in POR After Long Acting COS Compared With Daily COS: a Prospective Randomized Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04487925",
+        "title": "Controlled Ovarian Stimulation Versus Modified Natural Cycles in Poor Responders",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Ovarian Reserve",
+          "Poor Responders",
+          "IVF"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04385342",
+        "title": "FSH Followed by HMG vs FSH Plus HMG in IVF",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04157725",
+        "title": "Mild Stimulation Protocol Using Clomiphene Citrate for Women With PCOS Undergoing in Vitro Fertilization",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "PCO - Polycystic Ovaries",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04008966",
+        "title": "Comparative Study Between Single Versus Dual Trigger for Poor Responders in GnRH-antagonist ICSI Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Assisted Reproduction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03208972",
+        "title": "Elonva in Combination With Hp-FSH Versus Elonva With Low Dose hCG",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03181685",
+        "title": "Patients' Preference for Subcutaneous or Vaginal Progesterone as Luteal Support in IVF/ICSI Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Infertility",
+          "In Vitro Fertilization"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03177538",
+        "title": "Corifollitropin Alfa Combined With Menotropin Versus Follitropin and Lutropin Alfa in Expected Suboptimal Responders",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility, Female"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03057574",
+        "title": "Gonapure® in Multifollicular Stimulation in Egyptian Women Undergoing IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Female Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02892942",
+        "title": "NATural Ovarian Stimulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02757287",
+        "title": "Desogestrel (DSG) and Corifollitropin(FSH-CTP) Alfa for Ovarian Stimulation in Donors",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02719093",
+        "title": "Role of FSHR Polymorphism p.N680S in the Therapy With FSH in Patients Who Underwent Varicocele Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility, Male",
+          "Varicocele"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22FSH%22%5Btiab%5D+OR+%22Follitropin%22%5Btiab%5D+OR+%22Follicle-stimulating+hormone%22%5Btiab%5D+OR+%22Follitropin+alfa%22%5Btiab%5D+OR+%22Gonal-f%22%5Btiab%5D+OR+%22Follistim%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 51620,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31644163",
+        "title": "Gonadotropins.",
+        "year": "2012",
+        "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18627209",
+        "title": "Lutropin alfa.",
+        "year": "2008",
+        "journal": "Drugs",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23577410",
+        "title": "Gonadotrophins--filled-by-mass versus filled-by-bioassay.",
+        "year": "2005",
+        "journal": "Reproductive biomedicine online",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30571063",
+        "title": "Physiology, Follicle Stimulating Hormone.",
+        "year": "2023",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37643915",
+        "title": "Follitropin delta - experience from clinical practice.",
+        "year": "2023",
+        "journal": "Ceska gynekologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27912901",
+        "title": "Individualized versus conventional ovarian stimulation for in vitro fertilization: a multicenter, randomized, controlled, assessor-blinded, phase 3 noninferiority trial.",
+        "year": "2017",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31551936",
+        "title": "Editorial: Follicle-Stimulating Hormone: Fertility and Beyond.",
+        "year": "2019",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35992096",
+        "title": "Editorial: Follicle-stimulating hormone: Fertility and beyond-volume II.",
+        "year": "2022",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10764606",
+        "title": "Bioassays of gonadotropins.",
+        "year": "2000",
+        "journal": "Methods (San Diego, Calif.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17623531",
+        "title": "Gonadotrophin products: empowering patients to choose the product that meets their needs.",
+        "year": "2007",
+        "journal": "Reproductive biomedicine online",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28137754",
+        "title": "Efficacy and safety of follitropin alfa/lutropin alfa in ART: a randomized controlled trial in poor ovarian responders.",
+        "year": "2017",
+        "journal": "Human reproduction (Oxford, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8145825",
+        "title": "Co-evolution of ligand-receptor pairs.",
+        "year": "1994",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14609434",
+        "title": "Highly purified human-derived follicle-stimulating hormone (Bravelle) has equivalent efficacy to follitropin-beta (Follistim) in infertile women undergoing in vitro fertilization.",
+        "year": "2003",
+        "journal": "Reproductive biology and endocrinology : RB&E",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40633120",
+        "title": "Ovarian stimulation with follitropin delta for in vitro fertilization: a multicentre, randomized, assessor-blind comparison with follitropin alfa using conventional dosing regimens (ADAPT-1 trial).",
+        "year": "2025",
+        "journal": "Human reproduction (Oxford, England)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "43039287",
+        "title": "Preparations of recombinant follicle-stimulating hormone (FSH) alfa and delta induce different intracellular signals in vitro.",
+        "year": "2027",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10763457",
+        "title": "Follitropin-alpha. Follitropin-alpha, Gonal-F, recombinant human follicle-stimulating hormone (Ares-Serono), SJ 0021, rh-FSH, rhFSH (Ares-Serono).",
+        "year": "1999",
+        "journal": "Drugs in R&D",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28140682",
+        "title": "Patient evaluation of the redesigned follitropin alfa pen injector.",
+        "year": "2017",
+        "journal": "Expert opinion on drug delivery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36193626",
+        "title": "Follitropin Alpha for assisted reproduction: an analysis based on a non-interventional study in Greece.",
+        "year": "2022",
+        "journal": "Current medical research and opinion",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32265842",
+        "title": "Commentary: The Development of Gonadotropins for Clinical Use in the Treatment of Infertility.",
+        "year": "2020",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36478528",
+        "title": "Pharmacokinetics and Safety of Follitropin Delta in Gonadotropin Down-Regulated Healthy Chinese Women.",
+        "year": "2023",
+        "journal": "Clinical drug investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37240364",
+        "title": "Follicle-Stimulating Hormone Biological Products: Does Potency Predict Clinical Efficacy?",
+        "year": "2023",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31333582",
+        "title": "The Development of Gonadotropins for Clinical Use in the Treatment of Infertility.",
+        "year": "2019",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34977459",
+        "title": "Comparing a biosimilar follitropin alfa (Cinnal-fⓇ) with Gonal-fⓇ in women undergoing ovarian stimulation: An RCT.",
+        "year": "2021",
+        "journal": "International journal of reproductive biomedicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36621365",
+        "title": "Comparison of recombinant human FSH biosimilar QL1012 with Gonal-f® for ovarian stimulation: a phase-three trial.",
+        "year": "2023",
+        "journal": "Reproductive biomedicine online",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30555414",
+        "title": "Structure-Function Relationships of the Follicle-Stimulating Hormone Receptor.",
+        "year": "2018",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26876104",
+        "title": "Long-acting follicle-stimulating hormone versus daily follicle-stimulating hormone for women undergoing assisted reproduction.",
+        "year": "2016",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37549879",
+        "title": "Letter to the editor in response to 'A real-world study of ART in France (REOLA) comparing a biosimilar rFSH against the originator according to rFSH starting dose' by P. Barrière, S. Hamamah, E. Arbo, C. Avril, B. Salle, J.-L. Pouly, et al. (J Gynecol Obstet Hum Reprod. 2023;52(1):102510).",
+        "year": "2023",
+        "journal": "Journal of gynecology obstetrics and human reproduction",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38261314",
+        "title": "Follicle-stimulating hormone accelerates osteoclast migration by enhancing methyltransferase-like 3-mediated m6A methylation of cathepsin K.",
+        "year": "2024",
+        "journal": "Journal of molecular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27382014",
+        "title": "The Follitropin Receptor: Matching Structure and Function.",
+        "year": "2016",
+        "journal": "Molecular pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9079412",
+        "title": "Genetic engineering of human FSH (Gonal-F).",
+        "year": "1996",
+        "journal": "Human reproduction update",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9758311",
+        "title": "Recombinant follicle-stimulating hormone: new biotechnology for infertility.",
+        "year": "1998",
+        "journal": "Pharmacotherapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15196713",
+        "title": "FSH: urinary and recombinant.",
+        "year": "2004",
+        "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29198148",
+        "title": "US human factors engineering evaluation of an updated follitropin alfa pen injector (GONAL-f® RFF Redi-ject®) and instructions for use.",
+        "year": "2018",
+        "journal": "Expert opinion on drug delivery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23351732",
+        "title": "Trafficking of the follitropin receptor.",
+        "year": "2013",
+        "journal": "Methods in enzymology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28386738",
+        "title": "Manufacturing of Recombinant Human Follicle-Stimulating Hormone Ovaleap(®) (XM17), Comparability with Gonal-f(®), and Performance/Consistency.",
+        "year": "2017",
+        "journal": "Drugs in R&D",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30594482",
+        "title": "Follitropin delta in repeated ovarian stimulation for IVF: a controlled, assessor-blind Phase 3 safety trial.",
+        "year": "2019",
+        "journal": "Reproductive biomedicine online",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41503299",
+        "title": "Efficacy and Safety of Folisurge, a Biosimilar Recombinant Follicle-Stimulating Hormone, Versus Gonal-F in Assisted Reproductive Technology Practice in India: A Real-World Study.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33921032",
+        "title": "Advances in the Regulation of Mammalian Follicle-Stimulating Hormone Secretion.",
+        "year": "2021",
+        "journal": "Animals : an open access journal from MDPI",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36470702",
+        "title": "Follicle-stimulating hormone treatment for male factor infertility.",
+        "year": "2023",
+        "journal": "Fertility and sterility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28462793",
+        "title": "Biosimilars to recombinant human FSH medicines: comparable efficacy and safety to the original biologic.",
+        "year": "2017",
+        "journal": "Reproductive biomedicine online",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

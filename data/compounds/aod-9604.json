@@ -1,0 +1,135 @@
+{
+  "slug": "aod-9604",
+  "name": "AOD-9604",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C78H123N23O23S2",
+    "source": "pubchem:71300630"
+  },
+  "molecularWeight": {
+    "value": 1815.1,
+    "unit": "g/mol",
+    "source": "pubchem:71300630"
+  },
+  "cas": {
+    "unavailable": true,
+    "reason": "No CAS registry number on file from a verified source.",
+    "note": "PubChem deposit field lists 221231-10-3, 386264-39-7 (pubchem:71300630); not adopted until verified against a registry."
+  },
+  "pubchemCid": {
+    "value": 71300630,
+    "source": "pubchem:71300630"
+  },
+  "sequence": {
+    "value": "YLRIVQCRSVEGSCGF",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source. Catalog annotation: disulfide."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AOD-9604%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "pcac-declined",
+    "detail": "Removed from Category 2 in September 2024 after the nomination was withdrawn, then reviewed on December 4, 2024, where PCAC voted against 503A inclusion.",
+    "since": "2024-12-04",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/media/184043/download"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=AOD-9604&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 0,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22AOD-9604%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 11,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "15134286",
+        "title": "AOD-9604 Metabolic.",
+        "year": "2004",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41966639",
+        "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance.",
+        "year": "2026",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41490200",
+        "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+        "year": "2026",
+        "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24124033",
+        "title": "AOD-9604 does not influence the WADA hGH isoform immunoassay.",
+        "year": "2013",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14685303",
+        "title": "Gateways to clinical trials.",
+        "year": "2003",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14571286",
+        "title": "Gateways to clinical trials.",
+        "year": "2003",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15834452",
+        "title": "Gateways to clinical trials.",
+        "year": "2005",
+        "journal": "Methods and findings in experimental and clinical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16625817",
+        "title": "Obesity drugs in clinical development.",
+        "year": "2006",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24906629",
+        "title": "Analytical approaches for the detection of emerging therapeutics and non-approved drugs in human doping controls.",
+        "year": "2014",
+        "journal": "Journal of pharmaceutical and biomedical analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25382550",
+        "title": "Detecting peptidic drugs, drug candidates and analogs in sports doping: current status and future directions.",
+        "year": "2014",
+        "journal": "Expert review of proteomics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26578461",
+        "title": "Simplifying and expanding the screening for peptides <2 kDa by direct urine injection, liquid chromatography, and ion mobility mass spectrometry.",
+        "year": "2016",
+        "journal": "Journal of separation science",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

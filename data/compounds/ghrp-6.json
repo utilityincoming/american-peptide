@@ -1,0 +1,356 @@
+{
+  "slug": "ghrp-6",
+  "name": "GHRP-6",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C46H56N12O6",
+    "source": "pubchem:4345065"
+  },
+  "molecularWeight": {
+    "value": 873.04,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "873.0",
+      "source": "pubchem:4345065"
+    },
+    "note": "Average mass of the catalog formula is 873.03."
+  },
+  "cas": {
+    "value": "87616-84-0",
+    "source": "pubchem:4345065#xrefs-RN"
+  },
+  "pubchemCid": {
+    "value": 4345065,
+    "source": "pubchem:4345065"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GHRP%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "value": "category-2",
+    "detail": "Remains in Category 2 for 503B outsourcing facilities on the current list.",
+    "since": "2026-04-22",
+    "asOf": "2026-09-02",
+    "reviewBy": "2026-11-01",
+    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=GHRP-6+OR+%22Growth+Hormone+Releasing+Peptide-6%22+OR+%22Growth+hormone-releasing+hexapeptide%22+OR+GHRP&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 1,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT00846872",
+        "title": "Effect of Continuous GHRP-3 Infusion at on GH-IGF-I System, Blood Pressure, Glucose, and Insulin Resistance",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Insulin Resistance",
+          "Endothelial Dysfunction"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22GHRP-6%22%5Btiab%5D+OR+%22Growth+Hormone+Releasing+Peptide-6%22%5Btiab%5D+OR+%22Growth+hormone-releasing+hexapeptide%22%5Btiab%5D+OR+%22GHRP%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 1011,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "24697286",
+        "title": "N-aminoimidazolidin-2-one peptidomimetics.",
+        "year": "2014",
+        "journal": "Organic letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41327290",
+        "title": "Growth hormone-releasing peptide 6 (GHRP-6) hydrogel for acute kidney injury therapy via metabolic regulation.",
+        "year": "2025",
+        "journal": "Journal of nanobiotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38958606",
+        "title": "Calorie restriction activates a gastric Notch-FOXO1 pathway to expand ghrelin cells.",
+        "year": "2024",
+        "journal": "The Journal of cell biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9849822",
+        "title": "Ipamorelin, the first selective growth hormone secretagogue.",
+        "year": "1998",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9186261",
+        "title": "Growth hormone-releasing peptides.",
+        "year": "1997",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8887178",
+        "title": "Growth hormone releasing hexapeptide-6 (GHRP-6) test in the diagnosis of GH-deficiency.",
+        "year": "1996",
+        "journal": "Journal of pediatric endocrinology & metabolism : JPEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35144174",
+        "title": "Enteral nutrition alleviated lipopolysaccharides-induced hypercatabolism through ghrelin/GHS-R1α-POMC.",
+        "year": "2022",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32257855",
+        "title": "Beyond the androgen receptor: the role of growth hormone secretagogues in the modern management of body composition in hypogonadal males.",
+        "year": "2020",
+        "journal": "Translational andrology and urology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30136411",
+        "title": "Glycine-modified growth hormone secretagogues identified in seized doping material.",
+        "year": "2019",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38873418",
+        "title": "Growth hormone releasing peptide-6 (GHRP-6) prevents doxorubicin-induced myocardial and extra-myocardial damages by activating prosurvival mechanisms.",
+        "year": "2024",
+        "journal": "Frontiers in pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8374685",
+        "title": "GH releasing peptides--structure and kinetics.",
+        "year": "1993",
+        "journal": "The Journal of pediatric endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10790589",
+        "title": "Growth hormone-releasing peptides and the cardiovascular system.",
+        "year": "2000",
+        "journal": "Annales d'endocrinologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "19289567",
+        "title": "Efficacy of ipamorelin, a novel ghrelin mimetic, in a rodent model of postoperative ileus.",
+        "year": "2009",
+        "journal": "The Journal of pharmacology and experimental therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29864719",
+        "title": "Analysis of new growth promoting black market products.",
+        "year": "2018",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36246070",
+        "title": "Intracerebroventricular injection of ghrelin receptor antagonist alleviated NAFLD via improving hypothalamic insulin resistance.",
+        "year": "2022",
+        "journal": "Iranian journal of basic medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26172570",
+        "title": "Ghrelin receptor in Japanese fire belly newt, Cynops pyrrhogaster.",
+        "year": "2015",
+        "journal": "Comparative biochemistry and physiology. Part B, Biochemistry & molecular biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9465289",
+        "title": "Growth hormone-releasing peptides and their analogs.",
+        "year": "1998",
+        "journal": "Frontiers in neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30738804",
+        "title": "Incretin dysfunction and hyperglycemia in cystic fibrosis: Role of acyl-ghrelin.",
+        "year": "2019",
+        "journal": "Journal of cystic fibrosis : official journal of the European Cystic Fibrosis Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36177976",
+        "title": "Ghrelin Downregulates Lipopolysaccharide/ Leptin-Induced MUC5AC Expression in Human Nasal Epithelial Cells.",
+        "year": "2023",
+        "journal": "Clinical and experimental otorhinolaryngology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28893476",
+        "title": "Growth hormone releasing peptide-6 enhanced antibody titers against subunit antigens in mice (BALB/c), tilapia (Oreochromis niloticus) and African catfish (Clarias gariepinus).",
+        "year": "2017",
+        "journal": "Vaccine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26279396",
+        "title": "Ghrelin regulates GLP-1 production through mTOR signaling in L cells.",
+        "year": "2015",
+        "journal": "Molecular and cellular endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39164871",
+        "title": "Rikkunshito improves anorexia through ghrelin- and orexin-dependent activation of the brain hypothalamus and mesolimbic dopaminergic pathway in rats.",
+        "year": "2024",
+        "journal": "Neurogastroenterology and motility",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26811125",
+        "title": "Structure-activity relationship for peptídic growth hormone secretagogues.",
+        "year": "2017",
+        "journal": "Drug testing and analysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34822799",
+        "title": "Ghrelin receptor antagonist attenuated sickness behavior and activation of HPA-axis induced by immunological challenge in male rats.",
+        "year": "2022",
+        "journal": "Life sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28090719",
+        "title": "Diversity-Oriented Synthesis of Cyclic Azapeptides by A(3) -Macrocyclization Provides High-Affinity CD36-Modulating Peptidomimetics.",
+        "year": "2017",
+        "journal": "Angewandte Chemie (International ed. in English)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31063397",
+        "title": "Ghrelin in rat pancreatic islets decreases islet blood flow.",
+        "year": "2019",
+        "journal": "American journal of physiology. Endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7920995",
+        "title": "Regulation of growth hormone secretion by the growth hormone releasing hexapeptide (GHRP-6).",
+        "year": "1993",
+        "journal": "The Journal of pediatric endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9543138",
+        "title": "Growth hormone (GH)-releasing peptide-6 requires endogenous hypothalamic GH-releasing hormone for maximal GH stimulation.",
+        "year": "1998",
+        "journal": "The Journal of clinical endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38107518",
+        "title": "Ghrelin misbalance affects mice embryo implantation and pregnancy success by uterine immune dysregulation and nitrosative stress.",
+        "year": "2023",
+        "journal": "Frontiers in endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34711885",
+        "title": "Therapeutic effects of acylated ghrelin-specific receptor GHS-R1a antagonist in islet transplantation.",
+        "year": "2021",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7731497",
+        "title": "Mechanism of action of hexarelin and GHRP-6: analysis of the involvement of GHRH and somatostatin in the rat.",
+        "year": "1995",
+        "journal": "Neuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30781678",
+        "title": "New Metabolic Influencer on Oxytocin Release: The Ghrelin.",
+        "year": "2019",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12670294",
+        "title": "Update on the diagnosis of GH deficiency in adults.",
+        "year": "2003",
+        "journal": "European journal of endocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9733495",
+        "title": "A new series of highly potent growth hormone-releasing peptides derived from ipamorelin.",
+        "year": "1998",
+        "journal": "Journal of medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24253616",
+        "title": "Oral 'hydrogen water' induces neuroprotective ghrelin secretion in mice.",
+        "year": "2013",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10990149",
+        "title": "Binding sites for growth hormone-releasing peptide.",
+        "year": "1998",
+        "journal": "Growth hormone & IGF research : official journal of the Growth Hormone Research Society and the International IGF Research Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15177700",
+        "title": "Hexarelin decreases slow-wave sleep and stimulates the secretion of GH, ACTH, cortisol and prolactin during sleep in healthy volunteers.",
+        "year": "2004",
+        "journal": "Psychoneuroendocrinology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33547742",
+        "title": "Acylated ghrelin protects against doxorubicin-induced nephropathy by activating silent information regulator 1.",
+        "year": "2021",
+        "journal": "Basic & clinical pharmacology & toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31020605",
+        "title": "Inhibitor of ghrelin receptor reverses gefitinib resistance in lung cancer.",
+        "year": "2019",
+        "journal": "Human cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34380377",
+        "title": "Ghrelin improves cognition via activation of the cAMP- CREB signalling pathway in depressed male C57BL/6J mice.",
+        "year": "2023",
+        "journal": "The International journal of neuroscience",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

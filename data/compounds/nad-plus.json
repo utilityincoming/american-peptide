@@ -1,0 +1,478 @@
+{
+  "slug": "nad-plus",
+  "name": "NAD+",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C21H27N7O14P2",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "C21H28N7O14P2+",
+      "source": "pubchem:5893"
+    }
+  },
+  "molecularWeight": {
+    "value": 663.4,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C21H27N7O14P2 with IUPAC standard atomic weights; PubChem reports 664.4."
+  },
+  "cas": {
+    "value": "53-84-9",
+    "source": "pubchem:5893#xrefs-RN",
+    "note": "PubChem also lists 121053-11-0, 151411-04-0, 3692-69-1, 64417-72-7, 65085-09-8, 865-05-4."
+  },
+  "pubchemCid": {
+    "value": 5893,
+    "source": "pubchem:5893"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22BUFFERED%20NAD%2B%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22NAD%2B%22+OR+%22Nicotinamide+Adenine+Dinucleotide%22+OR+%22NAD%2B+%28buffered%29%22+OR+%22Buffered+NAD%2B%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 11,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07475546",
+        "title": "Combination Gerotherapeutic Interventions for Healthspan Improvement",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthspan Improvement",
+          "Aging",
+          "Longevity"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07839130",
+        "title": "PEDIatric Cardiac Dysfunction Treated With Injectable Nicotinamide Adenine Dinucleotide",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Cardiac Dysfunction"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04604704",
+        "title": "Pilot Study Into LDN and NAD+ for Treatment of Patients With Post-COVID-19 Syndrome",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Covid19",
+          "Long COVID-19",
+          "Post-COVID-19 Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07336836",
+        "title": "Renewal-NAD+: A Study of Oral NAD+ and Its Multi-omic Impact in a Healthy Cohort",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Health Adult Subjects",
+          "Healthy Participants"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07692633",
+        "title": "A Clinical Trial to Assess the Absorption, Safety, and Efficacy of an Oral Nicotinamide Adenine Dinucleotide (NAD+) Supplement in Healthy Adults",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "NAD+ Bioavailability",
+          "NAD+ Safety",
+          "NAD+ Efficacy"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06919328",
+        "title": "Absorption and Tolerability of Injectable Administration of Niagen®+, as Compared to NAD+",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Healthy Aging"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06812416",
+        "title": "Effectiveness of Qualia NAD+ Supplementation on NAD Levels",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Intracellular NAD+ Levels"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06627868",
+        "title": "Nicotinamide Adenine Dinucleotide (NAD+) Metabolism in Human Brown Adipose Tissue",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity, Abdominal"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06505967",
+        "title": "Effectiveness of Qualia NAD+ Supplementation on Intracellular NAD Levels",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "NAD+ Levels in the Blood"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06382688",
+        "title": "IV Administration of ChromaDex's Niagen® as Compared to NAD+",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Healthy Aging"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05997628",
+        "title": "The Exploratory Study on the Baseline Level of NAD+/NADH in Peripheral Blood Samples of Different Gender and Age Groups of Healthy Adults.",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "NAD+/NADH in Peripheral Blood Monitoring"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22NAD%2B%22%5Btiab%5D+OR+%22Nicotinamide+Adenine+Dinucleotide%22%5Btiab%5D+OR+%22NAD%2B+%28buffered%29%22%5Btiab%5D+OR+%22Buffered+NAD%2B%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 58935,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "26785480",
+        "title": "NAD⁺ in aging, metabolism, and neurodegeneration.",
+        "year": "2015",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37619764",
+        "title": "The Safety and Antiaging Effects of Nicotinamide Mononucleotide in Human Clinical Trials: an Update.",
+        "year": "2023",
+        "journal": "Advances in nutrition (Bethesda, Md.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37424179",
+        "title": "NAD metabolism: Role in senescence regulation and aging.",
+        "year": "2024",
+        "journal": "Aging cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32906142",
+        "title": "SLC25A51 is a mammalian mitochondrial NAD(+) transporter.",
+        "year": "2020",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32049001",
+        "title": "NAD(+) Repletion Rescues Female Fertility during Reproductive Aging.",
+        "year": "2020",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33554222",
+        "title": "Metabolism in Male Reproductive Aging.",
+        "year": "2021",
+        "journal": "Advances in geriatric medicine and research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39513906",
+        "title": "Novel Approach to Skin Anti-Aging: Boosting Pharmacological Effects of Exogenous Nicotinamide Adenine Dinucleotide (NAD(+)) by Synergistic Inhibition of CD38 Expression.",
+        "year": "2024",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42275500",
+        "title": "Placental nicotinamide adenine dinucleotide modulates the timing of labor.",
+        "year": "2026",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40394194",
+        "title": "Age-associated nicotinamide adenine dinucleotide decline drives CAR-T cell failure.",
+        "year": "2025",
+        "journal": "Nature cancer",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36310388",
+        "title": "Nicotinamide adenine dinucleotide metabolism: driving or counterbalancing inflammatory bowel disease?",
+        "year": "2023",
+        "journal": "FEBS letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38636518",
+        "title": "LXR/CD38 activation drives cholesterol-induced macrophage senescence and neurodegeneration via NAD(+) depletion.",
+        "year": "2024",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38805174",
+        "title": "Ultrasmall Polyphenol-NAD(+) Nanoparticle-Mediated Renal Delivery for Mitochondrial Repair and Anti-Inflammatory Treatment of AKI-to-CKD Progression.",
+        "year": "2024",
+        "journal": "Advanced materials (Deerfield Beach, Fla.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37288742",
+        "title": "Nicotinamide Adenine Dinucleotide (NAD(+))-Dependent Signaling in Neurological Disorders.",
+        "year": "2023",
+        "journal": "Antioxidants & redox signaling",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34980922",
+        "title": "Viral infection as an NAD(+) battlefield.",
+        "year": "2022",
+        "journal": "Nature metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39266435",
+        "title": "NAD(+) (nicotinamide adenine dinucleotide, oxidized form).",
+        "year": "2025",
+        "journal": "Trends in endocrinology and metabolism: TEM",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35927255",
+        "title": "Chronic nicotinamide mononucleotide supplementation elevates blood nicotinamide adenine dinucleotide levels and alters muscle function in healthy older men.",
+        "year": "2022",
+        "journal": "npj aging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37086404",
+        "title": "NAD depletion mediates cytotoxicity in human neurons with autophagy deficiency.",
+        "year": "2023",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34912350",
+        "title": "Editorial: The Versatile Role of Nicotinamide Adenine Dinucleotide in Immunity.",
+        "year": "2021",
+        "journal": "Frontiers in immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39055245",
+        "title": "The role of nicotinamide adenine dinucleotide salvage enzymes in cardioprotection.",
+        "year": "2024",
+        "journal": "Kardiochirurgia i torakochirurgia polska = Polish journal of cardio-thoracic surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37972562",
+        "title": "Connexins and blood-brain barrier: Beyond the gap.",
+        "year": "2023",
+        "journal": "Neuron",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31412242",
+        "title": "Nicotinamide Riboside Augments the Aged Human Skeletal Muscle NAD(+) Metabolome and Induces Transcriptomic and Anti-inflammatory Signatures.",
+        "year": "2019",
+        "journal": "Cell reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40713320",
+        "title": "Host-microbe interactions in NAD(+) metabolism.",
+        "year": "2026",
+        "journal": "Trends in molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26942556",
+        "title": "Synthesis of 5'-NAD-Capped RNA.",
+        "year": "2016",
+        "journal": "Bioconjugate chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38430946",
+        "title": "Towards personalized nicotinamide mononucleotide (NMN) supplementation: Nicotinamide adenine dinucleotide (NAD) concentration.",
+        "year": "2024",
+        "journal": "Mechanisms of ageing and development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37787108",
+        "title": "Therapeutic Effect of Nicotinamide Mononucleotide for Hypoxic-Ischemic Brain Injury in Neonatal Mice.",
+        "year": "2023",
+        "journal": "ASN neuro",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37165408",
+        "title": "NAD(+) metabolism-based immunoregulation and therapeutic potential.",
+        "year": "2023",
+        "journal": "Cell & bioscience",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39628615",
+        "title": "A specialized role played by a redox cofactor.",
+        "year": "2022",
+        "journal": "Engineering microbiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24988458",
+        "title": "SnapShot: sirtuins, NAD, and aging.",
+        "year": "2014",
+        "journal": "Cell metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36453269",
+        "title": "Viewing teratogens through the lens of nicotinamide adenine dinucleotide (NAD+).",
+        "year": "2022",
+        "journal": "Birth defects research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34368195",
+        "title": "NAD(+) Homeostasis in Diabetic Kidney Disease.",
+        "year": "2021",
+        "journal": "Frontiers in medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38884181",
+        "title": "A Prebiotic Pathway to Nicotinamide Adenine Dinucleotide.",
+        "year": "2024",
+        "journal": "Chemistry (Weinheim an der Bergstrasse, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36078035",
+        "title": "Nicotinamide Adenine Dinucleotide (NAD) Metabolism as a Relevant Target in Cancer.",
+        "year": "2022",
+        "journal": "Cells",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36819783",
+        "title": "NAD(+)-Consuming Enzymes in Stem Cell Homeostasis.",
+        "year": "2023",
+        "journal": "Oxidative medicine and cellular longevity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40639631",
+        "title": "Modulation of NAD metabolism by oxygen availability.",
+        "year": "2025",
+        "journal": "Free radical biology & medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30329059",
+        "title": "Host NAD+ metabolism and infections: therapeutic implications.",
+        "year": "2019",
+        "journal": "International immunology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34060996",
+        "title": "Small Molecule Regulators Targeting NAD(+) Biosynthetic Enzymes.",
+        "year": "2022",
+        "journal": "Current medicinal chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28591759",
+        "title": "PPARγ-Coactivator-1α, Nicotinamide Adenine Dinucleotide and Renal Stress Resistance.",
+        "year": "2017",
+        "journal": "Nephron",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37434361",
+        "title": "NAD(+) precursor nutritional supplements sensitize the brain to future ischemic events.",
+        "year": "2023",
+        "journal": "Journal of cerebral blood flow and metabolism : official journal of the International Society of Cerebral Blood Flow and Metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39406393",
+        "title": "Nicotinamide enhances Treg differentiation by promoting Foxp3 acetylation in immune thrombocytopenia.",
+        "year": "2024",
+        "journal": "British journal of haematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38463014",
+        "title": "NAMPT/NAD(+)/PARP1 Pathway Regulates CFA-Induced Inflammatory Pain via NF-κB Signaling in Rodents.",
+        "year": "2024",
+        "journal": "Advanced biology",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

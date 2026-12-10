@@ -1,0 +1,680 @@
+{
+  "slug": "glutathione",
+  "name": "Glutathione",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C10H17N3O6S",
+    "source": "pubchem:124886"
+  },
+  "molecularWeight": {
+    "value": 307.32,
+    "unit": "g/mol",
+    "source": "computed:average-mass(pubchem:124886)",
+    "note": "Average mass of C10H17N3O6S with IUPAC standard atomic weights; PubChem reports 307.33."
+  },
+  "cas": {
+    "value": "70-18-8",
+    "source": "pubchem:124886#xrefs-RN",
+    "note": "PubChem also lists 106272-20-2, 1334549-56-2, 200-725-4, 27025-41-8, 274260-05-8, 37250-50-3, 95687-20-0, 98726-08-0."
+  },
+  "pubchemCid": {
+    "value": 124886,
+    "source": "pubchem:124886"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "repo:src/lib/peptides.ts",
+    "conflict": {
+      "value": "applications NDA018469, NDA020079",
+      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GLUTATHIONE%22&limit=100"
+    }
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Glutathione+OR+%CE%B3-Glu-Cys-Gly+OR+%22reduced+glutathione%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 59,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT05954052",
+        "title": "A Study of Glutathione in Children With Autism Spectrum Disorder",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Autism Spectrum Disorder"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07448415",
+        "title": "Evaluation of the Efficacy of Oral Tranexamic Acid and Glutathione-assisted Microneedling in Treatment of Melasma",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melasma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02584283",
+        "title": "Dual Hypothermic Oxygenated Perfusion of DCD Liver Grafts in Preventing Biliary Complications After Transplantation",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Liver Failure",
+          "End Stage Liver Disease",
+          "Biliary Tract Diseases"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02311907",
+        "title": "Glutathione in Preventing Peripheral Neuropathy Caused by Paclitaxel and Carboplatin in Patients With Ovarian Cancer, Fallopian Tube Cancer, and/or Primary Peritoneal Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chemotherapeutic Agent Toxicity",
+          "Neuropathy",
+          "Neurotoxicity Syndrome",
+          "Pain",
+          "Stage IIIA Fallopian Tube Cancer",
+          "Stage IIIA Ovarian Cancer",
+          "Stage IIIA Primary Peritoneal Cancer",
+          "Stage IIIB Fallopian Tube Cancer",
+          "Stage IIIB Ovarian Cancer",
+          "Stage IIIB Primary Peritoneal Cancer",
+          "Stage IIIC Fallopian Tube Cancer",
+          "Stage IIIC Ovarian Cancer",
+          "Stage IIIC Primary Peritoneal Cancer",
+          "Stage IV Fallopian Tube Cancer",
+          "Stage IV Ovarian Cancer",
+          "Stage IV Primary Peritoneal Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01450267",
+        "title": "Inhaled Glutathione (GSH) Versus Placebo in Cystic Fibrosis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Cystic Fibrosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07595705",
+        "title": "Gingival Hyperpigmentation Treatment",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Gingival Pigmentation",
+          "Depigmentation",
+          "Vitamin C",
+          "Glutathione"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06620523",
+        "title": "Prevent Cardiac Surgery Associated AKI Trial",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Renal Failure",
+          "Coronary Artery Disease",
+          "Surgery",
+          "Surgery-Complications"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT03020719",
+        "title": "The Role of Oral Glutathione on Growth Parameters in Children With Cystic Fibrosis",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cystic Fibrosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02848417",
+        "title": "Glutathione vs. Curcumin Clinical Trial",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Gulf War Syndrome"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02424708",
+        "title": "Phase IIb Study of Intranasal Glutathione in Parkinson's Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Parkinson's Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02251041",
+        "title": "Combined Drug Approach to Prevent Ischemia-reperfusion Injury During Transplantation of Livers (CAPITL)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Reperfusion Injury"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01177319",
+        "title": "Glutathione (GSH) In The Treatment of Parkinson's Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Parkinson's Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00910442",
+        "title": "Glutathione and Its Precursors in HIV-Infected Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "HIV Infection"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00506688",
+        "title": "Efficacy and Safety Study of Inhaled Glutathione in Cystic Fibrosis Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cystic Fibrosis"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00323583",
+        "title": "Weekly Dosing of an Integrative Chemotherapy Combination to Treat Advanced Pancreatic Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Adenocarincoma of Pancreas",
+          "Stage III Pancreatic Cancer",
+          "Stage IVA Pancreatic Cancer",
+          "Stage IVB Pancreatic Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT00266331",
+        "title": "RayGel-An Alternative for Skin Care During External Beam Radiation",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07622316",
+        "title": "GAIP ASD Research Study",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Autism Spectrum Disorder",
+          "Autism",
+          "ASD",
+          "Autism Spectrum Disorder (ASD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07572890",
+        "title": "Adia Med of Winter Park LLC Chronic Kidney Disease Research Study",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Chronic Kidney Disease",
+          "Kidney Disease",
+          "Kidney Disease, Chronic",
+          "Chronic Kidney Disease (CKD)",
+          "CKD"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07304440",
+        "title": "Adia Med of Winter Park LLC Autism Spectrum Disorder Research Study",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Autism Spectrum Disorder",
+          "Autism",
+          "ASD",
+          "Autism Spectrum Disorder (ASD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06896422",
+        "title": "Randomized Trial of Glutathione With Anti-PD-1 and Chemotherapy in Advanced NSCLC",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Non-Small Cell Lung Cancer",
+          "Chemotherapy",
+          "PD1 Antibody",
+          "Glutathione"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT04105504",
+        "title": "Oral Glutathione As A Skin Whitening Agent",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Glutathione",
+          "Skin Whitening"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02324426",
+        "title": "CNS Uptake of Intranasal Glutathione",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Parkinson's Disease"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01398748",
+        "title": "Intranasal Glutathione in Parkinson's Disease",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Parkinson's Disease (PD)"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01016080",
+        "title": "Role of Oral Glutathione in Skin Whitening",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Skin Whitening"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT05371288",
+        "title": "The Role of Glutathione Deficiency and MSIDS Variables in Long COVID-19",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "COVID-19"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Glutathione%22%5Btiab%5D+OR+%22%CE%B3-Glu-Cys-Gly%22%5Btiab%5D+OR+%22reduced+glutathione%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 181580,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "23045061",
+        "title": "Measurement of glutathione reductase activity.",
+        "year": "2001",
+        "journal": "Current protocols in toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35453641",
+        "title": "The Selenoprotein Glutathione Peroxidase 4: From Molecular Mechanisms to Novel Therapeutic Opportunities.",
+        "year": "2022",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30753819",
+        "title": "Glutathione Metabolism: An Achilles' Heel of ARID1A-Deficient Tumors.",
+        "year": "2019",
+        "journal": "Cancer cell",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37404670",
+        "title": "Serum levels of reduced glutathione, oxidized glutathione, and glutathione reductase activity in minor recurrent aphthous stomatitis patients.",
+        "year": "2023",
+        "journal": "Journal of dental sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22489146",
+        "title": "Glutathione is a key player in metal-induced oxidative stress defenses.",
+        "year": "2012",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24419382",
+        "title": "Atomic resolution crystal structure of glutaredoxin 1 from Plasmodium falciparum and comparison with other glutaredoxins.",
+        "year": "2014",
+        "journal": "Acta crystallographica. Section D, Biological crystallography",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37238749",
+        "title": "Mechanism of Reduced Glutathione Induced Lysozyme Defolding and Molecular Self-Assembly.",
+        "year": "2023",
+        "journal": "Foods (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "4673007",
+        "title": "Glanzmann's thrombasthenia and reduced glutathione.",
+        "year": "1972",
+        "journal": "The New England journal of medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3012219",
+        "title": "Glutathione metabolism in red cell aging.",
+        "year": "1985",
+        "journal": "Mechanisms of ageing and development",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15730267",
+        "title": "Biological chemistry of naturally occurring thiols of microbial and marine origin.",
+        "year": "2005",
+        "journal": "Journal of natural products",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "9921543",
+        "title": "Reduced glutathione and glutathione disulfide.",
+        "year": "1998",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21992226",
+        "title": "Triggered cargo release by encapsulated enzymatic catalysis in capsosomes.",
+        "year": "2011",
+        "journal": "Nano letters",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24338531",
+        "title": "Simultaneous analysis of reduced glutathione and glutathione disulfide by capillary zone electrophoresis.",
+        "year": "2014",
+        "journal": "Electrophoresis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7820668",
+        "title": "Antibodies to reduced glutathione.",
+        "year": "1994",
+        "journal": "Brain research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25594348",
+        "title": "Possible roles of plant sulfurtransferases in detoxification of cyanide, reactive oxygen species, selected heavy metals and arsenate.",
+        "year": "2015",
+        "journal": "Molecules (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41695800",
+        "title": "Glutathione analysis and quantification in Korean supplements: method development and validation.",
+        "year": "2026",
+        "journal": "Food science and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6548380",
+        "title": "Transport of glutathione by intestinal brush border membrane vesicles.",
+        "year": "1984",
+        "journal": "Biochemical and biophysical research communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8927307",
+        "title": "Intracameral ascorbic acid, glutathione and protein levels in albino and pigmented rabbits.",
+        "year": "1995",
+        "journal": "Ophthalmic research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25261820",
+        "title": "Copper-induced changes in intracellular thiols in two marine diatoms: Phaeodactylum tricornutum and Ceratoneis closterium.",
+        "year": "2014",
+        "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11313333",
+        "title": "A new pathway for heavy metal detoxification in animals. Phytochelatin synthase is required for cadmium tolerance in Caenorhabditis elegans.",
+        "year": "2001",
+        "journal": "The Journal of biological chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39689618",
+        "title": "The ABC transporter Opp imports reduced glutathione, while Gsi imports glutathione disulfide in Escherichia coli.",
+        "year": "2025",
+        "journal": "Redox biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "5320267",
+        "title": "Role of reduced glutathione in human erythrocytes.",
+        "year": "1965",
+        "journal": "Nature",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "467570",
+        "title": "The glutathione status of the rat liver.",
+        "year": "1979",
+        "journal": "Experientia",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21374030",
+        "title": "Measurement of reduced glutathione using high-pressure liquid chromatography.",
+        "year": "1999",
+        "journal": "Methods in molecular medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36027984",
+        "title": "Increases in the pungency of allyl isothiocyanate and piperine by CaSR agonists, glutathione and γ-glutamyl-valyl-glycine.",
+        "year": "2022",
+        "journal": "Physiology & behavior",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14220450",
+        "title": "GLUTATHIONE AS AN INDUCER OF FEEDING IN TICKS.",
+        "year": "1965",
+        "journal": "Science (New York, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18444899",
+        "title": "The role of glutathione in photosynthetic organisms: emerging functions for glutaredoxins and glutathionylation.",
+        "year": "2008",
+        "journal": "Annual review of plant biology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15740133",
+        "title": "Design and synthesis of N-maleimido-functionalized hydrophilic polymers via copper-mediated living radical polymerization: a suitable alternative to PEGylation chemistry.",
+        "year": "2005",
+        "journal": "Journal of the American Chemical Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23105723",
+        "title": "Protective influence of vitamin E on the antioxidant defence system in the whole blood and liver of normal and alloxan-induced diabetic rats.",
+        "year": "2008",
+        "journal": "Indian journal of clinical biochemistry : IJCB",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7342494",
+        "title": "The importance and regulation of hepatic glutathione.",
+        "year": "1981",
+        "journal": "The Yale journal of biology and medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "7842706",
+        "title": "Effects of oxidized glutathione and reduced glutathione on the barrier function of the corneal endothelium.",
+        "year": "1994",
+        "journal": "Cornea",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11389618",
+        "title": "Molecular umbrella-assisted transport of glutathione across a phospholipid membrane.",
+        "year": "2001",
+        "journal": "Journal of the American Chemical Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31325746",
+        "title": "Effect of reduced glutathione on the quality characteristics of apple wine during alcoholic fermentation.",
+        "year": "2019",
+        "journal": "Food chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36995384",
+        "title": "Characterization of GshAB of Tetragenococcus halophilus: a two-domain glutathione synthetase.",
+        "year": "2023",
+        "journal": "Applied microbiology and biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31252992",
+        "title": "Effects of Lead on Glutathione Metabolism.",
+        "year": "1981",
+        "journal": "Nutrition reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18662319",
+        "title": "Pgt1, a glutathione transporter from the fission yeast Schizosaccharomyces pombe.",
+        "year": "2008",
+        "journal": "FEMS yeast research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1942982",
+        "title": "[Status of the glutathione system in gastroduodenal ulcers].",
+        "year": "1991",
+        "journal": "Klinicheskaia meditsina",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14263048",
+        "title": "ERYTHROCYTE-REDUCED GLUTATHIONE IN MEGALOBLASTIC ANEMIA.",
+        "year": "1965",
+        "journal": "The American journal of clinical nutrition",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "20878990",
+        "title": "Reduced glutathione and Parkinson's disease.",
+        "year": "2010",
+        "journal": "Movement disorders : official journal of the Movement Disorder Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1945819",
+        "title": "Decreased reduced glutathione and glutathione reductase activity in subjects with hemoglobin C.",
+        "year": "1991",
+        "journal": "Nouvelle revue francaise d'hematologie",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

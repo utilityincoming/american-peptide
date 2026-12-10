@@ -1,0 +1,691 @@
+{
+  "slug": "epo",
+  "name": "EPO (Erythropoietin)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "unavailable": true,
+    "reason": "No molecular formula on file from a verified source."
+  },
+  "molecularWeight": {
+    "value": 30400,
+    "unit": "g/mol",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "cas": {
+    "value": "113427-24-0",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "uniprotId": {
+    "value": "P01588",
+    "source": "uniprot:P01588"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No residue sequence on file from a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA103234",
+      "BLA125545"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22EPOETIN%20ALFA%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=EPO+OR+Erythropoietin+OR+%22Epoetin+alfa%22+OR+Epogen+OR+Procrit+OR+%22recombinant+human+erythropoietin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 8300,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07162090",
+        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Sarcopenia",
+          "Anemia Associated With Chronic Kidney Disease (CKD)",
+          "Dialysis Patients"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06670963",
+        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Anemia",
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06670963",
+        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Anemia",
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06670963",
+        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Anemia",
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06670963",
+        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Anemia",
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT06670963",
+        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Anemia",
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22EPO%22%5Btiab%5D+OR+%22Erythropoietin%22%5Btiab%5D+OR+%22Epoetin+alfa%22%5Btiab%5D+OR+%22Epogen%22%5Btiab%5D+OR+%22Procrit%22%5Btiab%5D+OR+%22recombinant+human+erythropoietin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 33282,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "30000431",
+        "title": "Epoetin Alfa.",
+        "year": "2006",
+        "journal": "Drugs and Lactation Database (LactMed®)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37604818",
+        "title": "Erythropoietin re-wires cognition-associated transcriptional networks.",
+        "year": "2023",
+        "journal": "Nature communications",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24273483",
+        "title": "Physiology and pharmacology of erythropoietin.",
+        "year": "2013",
+        "journal": "Transfusion medicine and hemotherapy : offizielles Organ der Deutschen Gesellschaft fur Transfusionsmedizin und Immunhamatologie",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32546125",
+        "title": "Erythropoietin as candidate for supportive treatment of severe COVID-19.",
+        "year": "2020",
+        "journal": "Molecular medicine (Cambridge, Mass.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "21052950",
+        "title": "Erythropoiesis-stimulating agents.",
+        "year": "2011",
+        "journal": "Cancer treatment and research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38412265",
+        "title": "Daprodustat (Jesduvroq) for anemia of chronic kidney disease.",
+        "year": "2024",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17032916",
+        "title": "New agents that stimulate erythropoiesis.",
+        "year": "2007",
+        "journal": "Blood",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30196301",
+        "title": "Switching from Epoetin Alfa (Epogen®) to Epoetin Alfa-Epbx (RetacritTM) Using a Specified Dosing Algorithm: A Randomized, Non-Inferiority Study in Adults on Hemodialysis.",
+        "year": "2018",
+        "journal": "American journal of nephrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25058943",
+        "title": "Monitoring recombinant human erythropoietin abuse among athletes.",
+        "year": "2015",
+        "journal": "Biosensors & bioelectronics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16552218",
+        "title": "Transfusion therapy in the intensive care unit.",
+        "year": "2006",
+        "journal": "Current opinion in anaesthesiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11396386",
+        "title": "Erythropoietin, the biology of erythropoiesis and epoetin alfa. An overview.",
+        "year": "2001",
+        "journal": "The Journal of reproductive medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11353925",
+        "title": "Erythropoietin (Procrit; Epogen) revisited.",
+        "year": "2001",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38154543",
+        "title": "Thrombopoietin treats erythropoietin resistance by correcting EPO-induced progenitorcell depletion.",
+        "year": "2024",
+        "journal": "Biochemical pharmacology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23859343",
+        "title": "Erythropoietin in Friedreich ataxia.",
+        "year": "2013",
+        "journal": "Journal of neurochemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39355466",
+        "title": "Chronic Administration of Recombinant Human Erythropoietin Induces Angiogenesis in Healthy Mouse Brain.",
+        "year": "2024",
+        "journal": "Cureus",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11812906",
+        "title": "Neuroprotective properties of epoetin alfa.",
+        "year": "2002",
+        "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12712940",
+        "title": "Warning, counterfeit Procrit (epoetin alfa).",
+        "year": "2003",
+        "journal": "AIDS treatment news",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32909846",
+        "title": "Effect of erythropoietin on mercury-induced nephrotoxicity: Role of membrane transporters.",
+        "year": "2021",
+        "journal": "Human & experimental toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17253966",
+        "title": "Erythropoietin after a century of research: younger than ever.",
+        "year": "2007",
+        "journal": "European journal of haematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34711323",
+        "title": "Glycoform analysis of intact erythropoietin by MALDI FT-ICR mass spectrometry.",
+        "year": "2021",
+        "journal": "Analytica chimica acta",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "14723012",
+        "title": "Hematopoietic management in oncology practice. Part 2. Erythropoietic factors.",
+        "year": "2003",
+        "journal": "Oncology (Williston Park, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33521906",
+        "title": "Systematic Review of Erythropoietin (EPO) for Neuroprotection in Human Studies.",
+        "year": "2021",
+        "journal": "Neurochemical research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8723573",
+        "title": "Erythropoietin, iron metabolism, and red blood cell production.",
+        "year": "1996",
+        "journal": "Seminars in hematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31628923",
+        "title": "The role of recombinant Human erythropoietin in neonatal anemia.",
+        "year": "2020",
+        "journal": "Hematology/oncology and stem cell therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40400735",
+        "title": "Effects of erythropoietin on cardiac morphometry in exercised male and female adolescent rats.",
+        "year": "2025",
+        "journal": "Veterinary research forum : an international quarterly journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15591419",
+        "title": "The erythropoietin receptor and its expression in tumor cells and other tissues.",
+        "year": "2004",
+        "journal": "The oncologist",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "12435170",
+        "title": "Darbepoetin alfa administered every 2 weeks alleviates anemia in cancer patients receiving chemotherapy.",
+        "year": "2002",
+        "journal": "Oncology (Williston Park, N.Y.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24377712",
+        "title": "Erythropoietin and the heart: physiological effects and the therapeutic perspective.",
+        "year": "2014",
+        "journal": "International journal of cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "27903235",
+        "title": "Erythropoietin Enhances the Cytotoxic Effect of Hydrogen Peroxide on Colon Cancer Cells.",
+        "year": "2017",
+        "journal": "Current pharmaceutical biotechnology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "28142147",
+        "title": "History of Erythropoiesis-Stimulating Agents, the Development of Biosimilars, and the Future of Anemia Treatment in Nephrology.",
+        "year": "2017",
+        "journal": "American journal of nephrology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31001539",
+        "title": "The Effect of Recombinant Human Erythropoietin on Bacterial Growth: A Dual-Edged Sword.",
+        "year": "2019",
+        "journal": "Kidney diseases (Basel, Switzerland)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2658101",
+        "title": "The promise of recombinant human erythropoietin.",
+        "year": "1989",
+        "journal": "Seminars in hematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22848149",
+        "title": "The effect of erythropoietin on normal and neoplastic cells.",
+        "year": "2012",
+        "journal": "Biologics : targets & therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34128578",
+        "title": "Roxadustat on anti-erythropoietin antibody-related pure red cell aplasia in the patient with end-stage renal disease.",
+        "year": "2021",
+        "journal": "Seminars in dialysis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17465616",
+        "title": "Blood doping : infusions, erythropoietin and artificial blood.",
+        "year": "2007",
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38808286",
+        "title": "Evaluation of recombinant human erythropoietin as a promoter of bone healing in cats with femoral fractures.",
+        "year": "2024",
+        "journal": "Open veterinary journal",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2351924",
+        "title": "Erythropoietin deficiency in acute tubular necrosis.",
+        "year": "1990",
+        "journal": "Journal of internal medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "11523026",
+        "title": "Beyond erythropoiesis: novel applications for recombinant human erythropoietin.",
+        "year": "2001",
+        "journal": "Seminars in hematology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29098093",
+        "title": "Epoetin Alfa: A Cause of Coronary Artery Thrombosis.",
+        "year": "2017",
+        "journal": "Case reports in cardiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "22470858",
+        "title": "Erythropoietin use and abuse.",
+        "year": "2012",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

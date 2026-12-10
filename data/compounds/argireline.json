@@ -1,0 +1,370 @@
+{
+  "slug": "argireline",
+  "name": "Argireline",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C35H62N14O11S",
+    "source": "pubchem:71587772"
+  },
+  "molecularWeight": {
+    "value": 887,
+    "unit": "g/mol",
+    "source": "pubchem:71587772"
+  },
+  "cas": {
+    "value": "616204-22-9",
+    "source": "pubchem:71587772#xrefs-RN",
+    "note": "PubChem also lists 801-648-4, 926-238-3."
+  },
+  "pubchemCid": {
+    "value": 71587772,
+    "source": "pubchem:71587772"
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22AC-EEMQRR-NH2%22&limit=100",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Argireline+OR+%22Acetyl+Hexapeptide-8%22+OR+%22Acetyl+Hexapeptide-3%22+OR+Ac-EEMQRR-NH2&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 3,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT01381484",
+        "title": "Argireline in Treatment of Periorbital Wrinkles",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Wrinkles"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT01750346",
+        "title": "Acetyl Hexapeptide-8 for Blepharospasm",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Focal Dystonia"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT02597777",
+        "title": "Topical Acetyl Hexapeptide-8 and the Cosmetic Appearance of Oily Skin",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Oily Skin"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Argireline%22%5Btiab%5D+OR+%22Acetyl+Hexapeptide-8%22%5Btiab%5D+OR+%22Acetyl+Hexapeptide-3%22%5Btiab%5D+OR+%22Ac-EEMQRR-NH2%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 48,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "39233460",
+        "title": "Cosmeceuticals in photoaging: A review.",
+        "year": "2024",
+        "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "18498523",
+        "title": "A synthetic hexapeptide (Argireline) with antiwrinkle activity.",
+        "year": "2002",
+        "journal": "International journal of cosmetic science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40565185",
+        "title": "Acetyl Hexapeptide-8 in Cosmeceuticals-A Review of Skin Permeability and Efficacy.",
+        "year": "2025",
+        "journal": "International journal of molecular sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33482052",
+        "title": "Argireline: Needle-Free Botox as Analytical Challenge.",
+        "year": "2021",
+        "journal": "Chemistry & biodiversity",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38376906",
+        "title": "Public Interest in Acetyl Hexapeptide-8: Longitudinal Analysis.",
+        "year": "2024",
+        "journal": "JMIR dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23464592",
+        "title": "The anti-wrinkle efficacy of Argireline.",
+        "year": "2013",
+        "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38314369",
+        "title": "Polydioxanone Bioactive Sutures-Acetyl Hexapeptide-8 (Argireline): An Intelligent System for Controlled Release in Facial Harmonization.",
+        "year": "2023",
+        "journal": "Journal of cutaneous and aesthetic surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38598772",
+        "title": "Developing Plant Exosomes as an Advanced Delivery System for Cosmetic Peptide.",
+        "year": "2024",
+        "journal": "ACS applied bio materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33748252",
+        "title": "Mycobacterium abscessus infection after facial injection of argireline: A case report.",
+        "year": "2021",
+        "journal": "World journal of clinical cases",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25279473",
+        "title": "Facial rejuvenation: combining cosmeceuticals with cosmetic procedures.",
+        "year": "2014",
+        "journal": "Cutis",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41657122",
+        "title": "Cosmetic potential of Ganoderma lucidum (Reishi) extract in a topical cream formulation.",
+        "year": "2026",
+        "journal": "International journal of cosmetic science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37752675",
+        "title": "Influence of the modification of the cosmetic peptide Argireline on the affinity toward copper(II) ions.",
+        "year": "2024",
+        "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29371611",
+        "title": "Enhanced Skin Permeation of Anti-wrinkle Peptides via Molecular Modification.",
+        "year": "2018",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24754410",
+        "title": "In vitro skin penetration of acetyl hexapeptide-8 from a cosmetic formulation.",
+        "year": "2015",
+        "journal": "Cutaneous and ocular toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23607739",
+        "title": "The anti wrinkle efficacy of synthetic hexapeptide (Argireline) in Chinese Subjects.",
+        "year": "2013",
+        "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40176351",
+        "title": "BAK and ARG Have Moisturizing, Anti-Inflammatory, Antioxidant, and Antioxidant Bioactivities, in the Zebrafish Model.",
+        "year": "2025",
+        "journal": "Journal of cosmetic dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40673537",
+        "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics.",
+        "year": "2025",
+        "journal": "International journal of toxicology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "39496132",
+        "title": "INDIVIDUAL ARTICLE: Real-World Clinical Experience With a Neuro-Peptide Serum in Combination With Botulinum Toxin Type-A Injections.",
+        "year": "2024",
+        "journal": "Journal of drugs in dermatology : JDD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34284359",
+        "title": "3D-bioengineered model of human skeletal muscle tissue with phenotypic features of aging for drug testing purposes.",
+        "year": "2021",
+        "journal": "Biofabrication",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33933438",
+        "title": "Complications and adverse effects of periocular aesthetic treatments.",
+        "year": "2022",
+        "journal": "Survey of ophthalmology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40522284",
+        "title": "A Supramolecular System of Bioactive Ionic Liquid, Peony Extract, and Peptide for Enhanced Permeability and Synergistic Skincare Benefits.",
+        "year": "2025",
+        "journal": "Chemistry (Weinheim an der Bergstrasse, Germany)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38024099",
+        "title": "Investigating the effects of Argireline in a skin serum containing hyaluronic acids on skin surface wrinkles using the Visia(®) Complexion Analysis camera system for objective skin analysis.",
+        "year": "2023",
+        "journal": "GMS Interdisciplinary plastic and reconstructive surgery DGPW",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40626902",
+        "title": "Dual-function supramolecular system of α-hydroxy acid-based ionic liquids and peptides for enhanced anti-aging transdermal delivery.",
+        "year": "2025",
+        "journal": "Journal of materials chemistry. B",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24644551",
+        "title": "The study of cellular cytotoxicity of argireline - an anti-aging peptide.",
+        "year": "2014",
+        "journal": "Acta biochimica Polonica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33299102",
+        "title": "Topical application of Zanthoxylum piperitum extract improves lateral canthal rhytides by inhibiting muscle contractions.",
+        "year": "2020",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33151254",
+        "title": "Skin scars and wrinkles temporary camouflage in dermatology and oncoesthetics: focus on acetyl hexapeptide-8.",
+        "year": "2020",
+        "journal": "La Clinica terapeutica",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23417317",
+        "title": "The anti-wrinkle efficacy of argireline, a synthetic hexapeptide, in Chinese subjects: a randomized, placebo-controlled study.",
+        "year": "2013",
+        "journal": "American journal of clinical dermatology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31952064",
+        "title": "Geometrical optimisation of a personalised microneedle eye patch for transdermal delivery of anti-wrinkle small peptide.",
+        "year": "2020",
+        "journal": "Biofabrication",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17520155",
+        "title": "Preparation and stability of cosmetic formulations with an anti-aging peptide.",
+        "year": "2007",
+        "journal": "Journal of cosmetic science",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25786877",
+        "title": "Iontophoretic skin permeation of peptides: an investigation into the influence of molecular properties, iontophoretic conditions and formulation parameters.",
+        "year": "2014",
+        "journal": "Drug delivery and translational research",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42202650",
+        "title": "DES-mediated self-assembled polypeptides: Synergistic neuromuscular signaling inhibition for anti-aging.",
+        "year": "2026",
+        "journal": "Biomaterials advances",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41551769",
+        "title": "Fluorous oligoarginines as supra-enhancers for intracellular and transdermal peptide delivery.",
+        "year": "2026",
+        "journal": "Bioactive materials",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42675285",
+        "title": "Effects of Botulinum Toxin Type A and Argireline on Dermal Collagen Remodeling and Skin Biology in a Flap Model.",
+        "year": "2026",
+        "journal": "Aesthetic plastic surgery",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33068646",
+        "title": "High resolution photopolymer for 3D printing of personalised microneedle for transdermal delivery of anti-wrinkle small peptide.",
+        "year": "2021",
+        "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40196949",
+        "title": "Acetyl Hexapeptide-8 as a Topical Alternative to Botulinum Toxin: A Review of the Literature.",
+        "year": "2025",
+        "journal": "Journal of drugs in dermatology : JDD",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40715158",
+        "title": "Oligomeric hyaluronic acid-modified liposomes effectively improved skin permeability and anti-ageing activity of ellagic acid.",
+        "year": "2025",
+        "journal": "Scientific reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33849044",
+        "title": "Protective and Anti-Aging Effects of 5 Cosmeceutical Peptide Mixtures on Hydrogen Peroxide-Induced Premature Senescence in Human Skin Fibroblasts.",
+        "year": "2021",
+        "journal": "Skin pharmacology and physiology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "40410664",
+        "title": "Development of a Sensory Neuron-Integrated Skin Spheroid Model for the Evaluation of Neuropeptide-Based Topical Delivery Systems.",
+        "year": "2025",
+        "journal": "ACS biomaterials science & engineering",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26579370",
+        "title": "Enhanced delivery of hydrophilic peptides in vitro by transdermal microneedle pretreatment.",
+        "year": "2014",
+        "journal": "Acta pharmaceutica Sinica. B",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25497319",
+        "title": "Topical delivery of acetyl hexapeptide-8 from different emulsions: influence of emulsion composition and internal structure.",
+        "year": "2015",
+        "journal": "European journal of pharmaceutical sciences : official journal of the European Federation for Pharmaceutical Sciences",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}

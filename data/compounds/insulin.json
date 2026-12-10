@@ -1,0 +1,709 @@
+{
+  "slug": "insulin",
+  "name": "Insulin (human)",
+  "lastVerified": "2026-12-10",
+  "molecularFormula": {
+    "value": "C257H383N65O77S6",
+    "source": "repo:src/lib/peptides.ts"
+  },
+  "molecularWeight": {
+    "value": 5808,
+    "unit": "g/mol",
+    "source": "computed:average-mass(molecularFormula)",
+    "note": "Average mass of C257H383N65O77S6 with IUPAC standard atomic weights."
+  },
+  "cas": {
+    "value": "11061-68-0",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "No registry cross-reference available to corroborate it."
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "No PubChem compound record on file."
+  },
+  "sequence": {
+    "value": "A",
+    "source": "repo:src/lib/peptides.ts",
+    "note": "Not yet verified against a primary source."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "BLA018780",
+      "BLA018781",
+      "BLA019717",
+      "BLA019938",
+      "BLA019959",
+      "BLA019991",
+      "BLA020563",
+      "BLA020986",
+      "BLA021017",
+      "BLA021018",
+      "BLA021081",
+      "BLA021172",
+      "BLA021536",
+      "BLA021629",
+      "BLA021810",
+      "BLA021878",
+      "BLA022472",
+      "BLA203313",
+      "BLA203314",
+      "BLA205692",
+      "BLA205747",
+      "BLA206538",
+      "BLA208157",
+      "BLA208583",
+      "BLA208673",
+      "BLA208751",
+      "BLA209196",
+      "BLA210605",
+      "BLA761109",
+      "BLA761188",
+      "BLA761201",
+      "BLA761215",
+      "BLA761325",
+      "BLA761326",
+      "BLA761408",
+      "BLA761412",
+      "BLA761497"
+    ],
+    "asOf": "2026-12-10",
+    "reviewBy": "2027-12-10",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22INSULIN%22&limit=100"
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Insulin+OR+human+OR+%22Recombinant+human+insulin%22+OR+rhInsulin+OR+%22regular+insulin%22+OR+Humulin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-10",
+    "matched": 2920,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07854522",
+        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Melanoma",
+          "Acral Melanoma"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07494084",
+        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Shift Work Schedule",
+          "Circadian Rhythm",
+          "Insulin Resistance",
+          "Circadian Misalignment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07494084",
+        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Shift Work Schedule",
+          "Circadian Rhythm",
+          "Insulin Resistance",
+          "Circadian Misalignment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07494084",
+        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Shift Work Schedule",
+          "Circadian Rhythm",
+          "Insulin Resistance",
+          "Circadian Misalignment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07494084",
+        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Shift Work Schedule",
+          "Circadian Rhythm",
+          "Insulin Resistance",
+          "Circadian Misalignment"
+        ],
+        "retrieved": "2026-12-10"
+      },
+      {
+        "nctId": "NCT07494084",
+        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Shift Work Schedule",
+          "Circadian Rhythm",
+          "Insulin Resistance",
+          "Circadian Misalignment"
+        ],
+        "retrieved": "2026-12-10"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Insulin%22%5Btiab%5D+OR+%22human%22%5Btiab%5D+OR+%22Recombinant+human+insulin%22%5Btiab%5D+OR+%22rhInsulin%22%5Btiab%5D+OR+%22regular+insulin%22%5Btiab%5D+OR+%22Humulin%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2026-12-10",
+    "total": 3790393,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "31971734",
+        "title": "Regular Insulin.",
+        "year": "2023",
+        "journal": "StatPearls",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34336550",
+        "title": "Downstream processing of recombinant human insulin and its analogues production from E. coli inclusion bodies.",
+        "year": "2021",
+        "journal": "Bioresources and bioprocessing",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "33340315",
+        "title": "Making, Cloning, and the Expression of Human Insulin Genes in Bacteria: The Path to Humulin.",
+        "year": "2021",
+        "journal": "Endocrine reviews",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30735706",
+        "title": "Expression and purification of recombinant human insulin from E. coli 20 strain.",
+        "year": "2019",
+        "journal": "Protein expression and purification",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26261911",
+        "title": "Corrigendum.",
+        "year": "2015",
+        "journal": "Pediatric diabetes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29535954",
+        "title": "High Concentration Insulin.",
+        "year": "2018",
+        "journal": "Indian journal of endocrinology and metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "16625824",
+        "title": "Mecasermin Tercica.",
+        "year": "2006",
+        "journal": "Current opinion in investigational drugs (London, England : 2000)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "1369033",
+        "title": "Recombinant human insulin.",
+        "year": "1992",
+        "journal": "Biotechnology progress",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "38568467",
+        "title": "Prandial Insulins: A Person-Centered Choice.",
+        "year": "2024",
+        "journal": "Current diabetes reports",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "31169803",
+        "title": "Insulins for type 2 diabetes.",
+        "year": "2019",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "10199158",
+        "title": "[Rapid-acting insulin analogues].",
+        "year": "1999",
+        "journal": "Nihon rinsho. Japanese journal of clinical medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "41575834",
+        "title": "Insulins for type 2 diabetes.",
+        "year": "2025",
+        "journal": "The Medical letter on drugs and therapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23326108",
+        "title": "Insulin glargine overdose.",
+        "year": "2012",
+        "journal": "Journal of pharmacology & pharmacotherapeutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35589611",
+        "title": "Pharmacokinetic and pharmacodynamic equivalence of Biocon's biosimilar Insulin 70/30 with US-licensed HUMULIN® 70/30 formulation in healthy subjects: Results from the RHINE-3 (Recombinant Human INsulin Equivalence-3) study.",
+        "year": "2022",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25270715",
+        "title": "Cell factories for insulin production.",
+        "year": "2014",
+        "journal": "Microbial cell factories",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34981621",
+        "title": "Pharmacokinetic and pharmacodynamic equivalence of Biocon's biosimilar Insulin-R with the US-licensed Humulin® R formulation in healthy subjects: Results from the RHINE-1 (Recombinant Human INsulin Equivalence-1) study.",
+        "year": "2022",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "15491022",
+        "title": "Update on insulin analogues.",
+        "year": "2004",
+        "journal": "Drug and therapeutics bulletin",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30583034",
+        "title": "Concentrated insulins in current clinical practice.",
+        "year": "2019",
+        "journal": "Diabetes research and clinical practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "25385945",
+        "title": "Are you ready for more insulin concentrations?",
+        "year": "2015",
+        "journal": "Journal of diabetes science and technology",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "23763651",
+        "title": "Insulin injection lipoatrophy recidivus.",
+        "year": "2014",
+        "journal": "Pediatric diabetes",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36708333",
+        "title": "Pharmacokinetic and pharmacodynamic equivalence of Biocon's biosimilar insulin N with US-licensed Humulin® N formulation in healthy subjects: Results from the RHINE-2 (Recombinant Human INsulin Equivalence-2) study.",
+        "year": "2023",
+        "journal": "Diabetes, obesity & metabolism",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34213889",
+        "title": "Engineering Insulin Cold Chain Resilience to Improve Global Access.",
+        "year": "2021",
+        "journal": "Biomacromolecules",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37202099",
+        "title": "Progress on growth promoting therapies other than growth hormone.",
+        "year": "2022",
+        "journal": "Zhejiang da xue xue bao. Yi xue ban = Journal of Zhejiang University. Medical sciences",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "26924668",
+        "title": "A primer on concentrated insulins: what an internist should know.",
+        "year": "2016",
+        "journal": "Postgraduate medicine",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "17482306",
+        "title": "Insulin's 85th anniversary--An enduring medical miracle.",
+        "year": "2007",
+        "journal": "Diabetes research and clinical practice",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "42600992",
+        "title": "Intranasal insulin reduces ADHD-like behaviors and neurodevelopmental deficits following neonatal hypoxia-ischemia in juvenile rats.",
+        "year": "2026",
+        "journal": "Neurochemistry international",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "2183971",
+        "title": "Regular insulin.",
+        "year": "1990",
+        "journal": "Critical care nurse",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36074333",
+        "title": "Advances in insulin therapy from discovery to β-cell replacement.",
+        "year": "2023",
+        "journal": "Journal of diabetes investigation",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36183992",
+        "title": "Glycemic Outcomes of Hospitalized Patients on Ambulatory Humulin-R U-500 Insulin.",
+        "year": "2022",
+        "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "37398942",
+        "title": "Exogenous Insulin Antibody Syndrome in Patients with Type 2 Diabetes.",
+        "year": "2023",
+        "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "30946565",
+        "title": "Site-Selective Synthesis of Insulin Azides and Bioconjugates.",
+        "year": "2019",
+        "journal": "Bioconjugate chemistry",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "32208559",
+        "title": "Eli Lilly and Company Insulins - A Century of Innovation.",
+        "year": "2020",
+        "journal": "Pediatric endocrinology reviews : PER",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "29709318",
+        "title": "Allergic myocardial infarction following recombinant human insulin.",
+        "year": "2018",
+        "journal": "Heart & lung : the journal of critical care",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "6367140",
+        "title": "[Biosynthetic human insulin: Humulin].",
+        "year": "1984",
+        "journal": "Tijdschrift voor ziekenverpleging",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "3640704",
+        "title": "Humulin BR, a new insulin for use in external insulin pumps.",
+        "year": "1986",
+        "journal": "The Diabetes educator",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "8741812",
+        "title": "Pre-meal insulin analogue insulin lispro vs Humulin R insulin treatment in young subjects with type 1 diabetes.",
+        "year": "1996",
+        "journal": "Diabetic medicine : a journal of the British Diabetic Association",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "34089876",
+        "title": "Treatment Patterns and Outcomes, Before and After Humulin R U-500 Initiation, Among High-Dose Type 2 Diabetes Mellitus Patients in the United States.",
+        "year": "2021",
+        "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "24140545",
+        "title": "Further experimentation of inhaled; LANTUS, ACTRAPID and HUMULIN with todays' production systems.",
+        "year": "2013",
+        "journal": "International journal of pharmaceutics",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "36924324",
+        "title": "Glucose-Responsive Charge-Switchable Lipid Nanoparticles for Insulin Delivery.",
+        "year": "2023",
+        "journal": "Angewandte Chemie (International ed. in English)",
+        "retrieved": "2026-12-10"
+      },
+      {
+        "pmid": "35291774",
+        "title": "Insulin aspart dimer dissociation in water.",
+        "year": "2022",
+        "journal": "The Journal of chemical physics",
+        "retrieved": "2026-12-10"
+      }
+    ]
+  }
+}
