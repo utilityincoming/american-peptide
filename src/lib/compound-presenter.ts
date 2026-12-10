@@ -283,7 +283,8 @@ export function compoundEntityInput(view: CompoundView) {
 
 // ── Markdown ────────────────────────────────────────────────────────────────
 
-const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ')
+// Backslashes first, so an escaped pipe can't be un-escaped by data ending in '\'.
+const cell = (s: string) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 /** Header lines for the top of a compound's .md document. */
 export function compoundMarkdownHeader(view: CompoundView): string[] {

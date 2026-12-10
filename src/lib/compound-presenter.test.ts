@@ -81,6 +81,21 @@ describe('presentCompound', () => {
   })
 })
 
+describe('compoundMarkdown table escaping', () => {
+  it('escapes backslashes before pipes so data cannot break out of a cell', () => {
+    const base = COMPOUND_RECORDS.get('bpc-157')!
+    const md = compoundMarkdown(
+      presentCompound({ ...base, cas: { unavailable: true, reason: 'x', note: 'ends in \\| then a pipe' } }, 'canonical'),
+    )
+    // Footnote text is outside the table; the reason text inside it is escaped.
+    const tricky = presentCompound({ ...base, molecularFormula: { value: 'C1\\', source: 'repo:x' } } as never, 'canonical')
+    const row = compoundMarkdown(tricky).split('\n').find((l) => l.startsWith('| Molecular formula | '))!
+    expect(row).toContain('C1\\\\ |')
+    expect(row.split(/(?<!\\)\|/).length).toBe(5)
+    expect(md).toContain('| CAS number | Not publicly disclosed')
+  })
+})
+
 describe('compoundMarkdown golden files', () => {
   for (const slug of PRIORITY_SLUGS) {
     it(`${slug} serializes to its golden file`, async () => {
