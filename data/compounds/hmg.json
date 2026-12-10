@@ -24,13 +24,16 @@
   },
   "approvalStatus": {
     "value": "fda-approved",
+    "applications": [
+      "BLA017646",
+      "BLA020328",
+      "BLA021047",
+      "BLA021663"
+    ],
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "no application found",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22HUMAN%20MENOPAUSAL%20GONADOTROPIN%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MENOTROPINS%22&limit=100",
+    "note": "Drugs@FDA lists hMG as menotropins. Marketed: Menopur (BLA021663). Pergonal, Humegon and Repronex are discontinued."
   },
   "compoundingStatus": {
     "unavailable": true,

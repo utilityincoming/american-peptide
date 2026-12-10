@@ -24,14 +24,15 @@
     "reason": "The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications."
   },
   "approvalStatus": {
-    "value": "not-approved",
+    "value": "fda-approved",
+    "applications": [
+      "NDA215244"
+    ],
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "applications NDA215244",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ELAMIPRETIDE%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ELAMIPRETIDE%22&limit=100",
+    "corroboratedBy": "dailymed:146bf34c-76f2-48db-ac07-fb29cce2cd75",
+    "note": "Forzinity (elamipretide hydrochloride), approved 2025-09-19 under accelerated approval to improve muscle strength in Barth syndrome (patients weighing at least 30 kg); continued approval may depend on a confirmatory trial."
   },
   "compoundingStatus": {
     "unavailable": true,
