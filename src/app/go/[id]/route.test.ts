@@ -95,7 +95,7 @@ describe('/go/<partner>', () => {
 const CODE_IN_LINK: Record<string, boolean> = {
   'amino-club': true,
   'absim-peptides': true,
-  'paramount-peptides': false, // link ?ref=AMERICANPEPTIDE, coupon fv-americanpeptide (dashboard, 2026-11-22)
+  'paramount-peptides': true, // link ?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5 (dashboard, 2026-12-10)
   'biolongevity-labs': true,
 }
 

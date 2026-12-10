@@ -24,14 +24,15 @@
     "reason": "No residue sequence on file from a primary source."
   },
   "approvalStatus": {
-    "value": "not-approved",
+    "value": "fda-approved",
+    "applications": [
+      "BLA761463"
+    ],
     "asOf": "2026-12-10",
     "reviewBy": "2027-12-10",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "applications BLA761463",
-      "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22APITEGROMAB%22&limit=100"
-    }
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22APITEGROMAB-MSTN%22&limit=100",
+    "corroboratedBy": "dailymed:b1cd8ab8-8a10-48ed-9806-75a44f22b963",
+    "note": "Isembyld (apitegromab-mstn, Scholar Rock), approved 2026-09-11 for spinal muscular atrophy in patients 2 years and older who are receiving an SMN2-targeted treatment."
   },
   "compoundingStatus": {
     "unavailable": true,

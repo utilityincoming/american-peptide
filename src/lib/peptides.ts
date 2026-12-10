@@ -2577,15 +2577,15 @@ const SEED_PEPTIDES: Peptide[] = [
       'Binds pro-myostatin and latent myostatin, blocking the proteolytic activation that releases mature, active myostatin. Lowering active myostatin disinhibits muscle growth via the ActRIIB/Smad pathway.',
     researchAreas: ['Spinal muscular atrophy', 'Muscle preservation', 'GLP-1 muscle preservation', 'Body composition'],
     background: [
-      'Apitegromab’s lead program is in spinal muscular atrophy (SMA), where it is added on top of SMN-targeted therapy to build motor-relevant muscle. That application is close to a regulatory answer: after a September 2025 Complete Response Letter tied to a routine inspection at a third-party (Novo Nordisk) manufacturing facility — not to the drug’s efficacy or safety — Scholar Rock resubmitted the application, and the FDA set a decision date of September 30, 2026.',
+      'Apitegromab’s lead program is in spinal muscular atrophy (SMA), where it is added on top of SMN-targeted therapy to build motor-relevant muscle. After a September 2025 Complete Response Letter tied to a routine inspection at a third-party (Novo Nordisk) manufacturing facility — not to the drug’s efficacy or safety — Scholar Rock resubmitted, and the FDA approved it on September 11, 2026 as Isembyld for SMA in patients 2 years and older already receiving an SMN2-targeted treatment.',
       'The same mechanism drives its forward-looking metabolic use. In the Phase 2 EMBRAZE trial (published in Nature Medicine, 2026), tirzepatide alone lost about 30% of its weight as lean mass; adding apitegromab preserved an additional 1.9 kg (~4.2 lb), or 54.9% of the lean mass that would otherwise have been lost, and was generally well tolerated — its precursor-selectivity framed as a potential tolerability advantage over broader myostatin/activin blockers. As a biologic it sits a full step beyond the protein hormones elsewhere in this catalog: an antibody (~150 kDa), produced in mammalian cells, designed to deplete a specific target. It is included here as the antibody arm of the myostatin axis that myostatin and follistatin introduce.',
     ],
     keyResearch: [
       'Precursor-selective — binds pro/latent myostatin rather than mature myostatin or GDF11/activins, the basis of its selectivity claim.',
       'GLP-1 muscle preservation — Phase 2 EMBRAZE (Nature Medicine, 2026): preserved 54.9% (~1.9 kg) of the lean mass otherwise lost when added to tirzepatide.',
-      'SMA — the lead clinical program; after a 2025 facility-related Complete Response Letter, resubmitted with an FDA decision date of Sept 30, 2026.',
+      'SMA — FDA-approved September 2026 (Isembyld) as an add-on to SMN2-targeted treatment, after a 2025 facility-related Complete Response Letter.',
       'Antibody biologic — a ~150 kDa monoclonal antibody, the far end of the biologic spectrum from synthetic peptides.',
-      'Investigational — not yet FDA-approved.',
+      'Approved for SMA only — every obesity and muscle-preservation use remains investigational.',
     ],
     faqs: [
       {
@@ -2602,11 +2602,11 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'Is this medical advice?',
-        a: 'No — this is a research and educational reference. Apitegromab is an investigational antibody; its SMA application is under FDA review (decision date Sept 30, 2026) and it is not approved for any use.',
+        a: 'No — this is a research and educational reference. Apitegromab is FDA-approved only for spinal muscular atrophy (Isembyld, September 2026); its obesity and muscle-preservation uses are investigational.',
       },
     ],
     molecularWeight: 150000,
-    fdaApproved: false,
+    fdaApproved: true,
     storage:
       'Monoclonal antibodies are stored refrigerated (2–8 °C), protected from light and freezing, and never shaken. Investigational handling follows the trial protocol.',
     handling:
@@ -5278,7 +5278,7 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Pramlintide',
     aliases: ['Symlin', 'AC-137', 'Tripro-amylin', 'Amylin analog'],
     categories: ['metabolic', 'peptide-hormone'],
-    fdaApproved: true,
+    fdaApproved: false, // approved 2005; Drugs@FDA: discontinued, NDC marketing end 2027-01-31
     shortDescription:
       'The stabilized amylin analog — three prolines that stop native amylin from aggregating, turning the beta cell’s second satiety hormone into an injectable diabetes drug.',
     description:
@@ -5288,7 +5288,7 @@ const SEED_PEPTIDES: Peptide[] = [
     researchAreas: ['Type 1 diabetes', 'Type 2 diabetes', 'Obesity', 'Satiety signaling', 'Peptide hormones'],
     background: [
       'Amylin is insulin’s co-secreted partner, but native human amylin cannot be bottled: it misfolds into the islet amyloid found in type 2 diabetes, aggregating on the resin and in solution. Pramlintide is the engineering answer — three proline substitutions (Ala25, Ser28, Ser29 → Pro) that break the amyloid-forming β-sheet while preserving amylin’s biology, giving a soluble, shelf-stable analog.',
-      'Approved in 2005 as Symlin, pramlintide is given before meals alongside insulin in type 1 and type 2 diabetes, where it blunts post-meal glucose spikes and modestly aids weight control — the parts of glucose regulation insulin alone handles poorly.',
+      'Approved in 2005 as Symlin, pramlintide is given before meals alongside insulin in type 1 and type 2 diabetes, where it blunts post-meal glucose spikes and modestly aids weight control — the parts of glucose regulation insulin alone handles poorly. It is now being withdrawn: Drugs@FDA lists Symlin as discontinued, and the FDA’s NDC directory sets January 31, 2027 as the marketing end date for SymlinPen.',
       'Pramlintide is the proof of concept for the whole amylin class. Its short duration made it a three-times-daily injection, which limited uptake, but it validated the amylin receptor as a satiety target — the opening that longer-acting analogs such as cagrilintide (profiled separately) now exploit at the front of obesity drug development.',
     ],
     keyResearch: [
@@ -5309,7 +5309,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'How does it relate to cagrilintide?',
-        a: 'Both are amylin-receptor agonists. Pramlintide is the short-acting, approved diabetes drug; cagrilintide is a long-acting analog developed for obesity, often paired with a GLP-1 agonist.',
+        a: 'Both are amylin-receptor agonists. Pramlintide is the short-acting diabetes drug, approved in 2005 and now being discontinued; cagrilintide is a long-acting analog developed for obesity, often paired with a GLP-1 agonist.',
       },
       {
         q: 'Is this medical advice?',

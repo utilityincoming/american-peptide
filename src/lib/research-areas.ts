@@ -281,7 +281,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       },
       {
         q: 'Are any of these approved?',
-        a: 'Not for muscle preservation. Garetosmab (Pasatru) was FDA-approved in August 2026 for the rare bone disease FOP — the first agent of the axis to reach the market — and apitegromab is under FDA review for spinal muscular atrophy. Their obesity and muscle-preservation uses remain investigational. The pathway is also banned in sport.',
+        a: 'Not for muscle preservation. Garetosmab (Pasatru) was FDA-approved in August 2026 for the rare bone disease FOP — the first agent of the axis to reach the market — and apitegromab (Isembyld) followed in September 2026 for spinal muscular atrophy. Their obesity and muscle-preservation uses remain investigational. The pathway is also banned in sport.',
       },
     ],
   },
