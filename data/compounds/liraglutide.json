@@ -4,17 +4,14 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C172H265N43O51",
-    "source": "pubchem:16134956"
+    "source": "pubchem:16134956",
+    "corroboratedBy": "dailymed:3946d389-0926-4f77-a708-0acb8153b143"
   },
   "molecularWeight": {
     "value": 3751.2,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "3751",
-      "source": "pubchem:16134956"
-    },
-    "note": "Average mass of the catalog formula is 3751.26."
+    "source": "dailymed:3946d389-0926-4f77-a708-0acb8153b143",
+    "note": "The Saxenda and generic liraglutide labels state 3751.2 Da. The average mass of C172H265N43O51 with IUPAC standard atomic weights is 3751.26; the label rounds from a different atomic-weight table."
   },
   "cas": {
     "value": "204656-20-2",

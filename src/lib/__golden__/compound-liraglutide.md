@@ -2,13 +2,13 @@
 
 | Field | Value | Source |
 | --- | --- | --- |
-| Molecular formula | C172H265N43O51 | [PubChem CID 16134956](https://pubchem.ncbi.nlm.nih.gov/compound/16134956) |
-| Molecular weight | 3751.2 g/mol [^1] | AmericanPeptide catalog (no primary source on file) |
+| Molecular formula | C172H265N43O51 [^1] | [PubChem CID 16134956](https://pubchem.ncbi.nlm.nih.gov/compound/16134956) |
+| Molecular weight | 3751.2 g/mol [^2] | [FDA label (DailyMed)](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143) |
 | CAS number | 204656-20-2 | [PubChem CID 16134956 (registry cross-references)](https://pubchem.ncbi.nlm.nih.gov/compound/16134956) |
 | PubChem CID | [16134956](https://pubchem.ncbi.nlm.nih.gov/compound/16134956) | [PubChem CID 16134956](https://pubchem.ncbi.nlm.nih.gov/compound/16134956) |
-| Sequence | HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG [^2] | AmericanPeptide catalog (no primary source on file) |
-| N-terminus | Not publicly disclosed [^3] |  |
-| C-terminus | Not publicly disclosed [^3] |  |
+| Sequence | HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG [^3] | AmericanPeptide catalog (no primary source on file) |
+| N-terminus | Not publicly disclosed [^4] |  |
+| C-terminus | Not publicly disclosed [^4] |  |
 | FDA approval | FDA-approved (ANDA212552, ANDA212972, ANDA213155, ANDA214568, ANDA215245, ANDA215421, ANDA215503, ANDA216476, ANDA217063, ANDA217234, ANDA217590, ANDA218115, BLA208583, NDA022341, NDA206321) | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LIRAGLUTIDE%22&limit=100) |
 | 503A compounding | Approved drug — shortage compounding ended | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
 
@@ -97,6 +97,7 @@ Retrieved 2026-12-10; 40 of 5829 results, Best Match order. Not yet attached to 
 - PMID [36774663](https://pubmed.ncbi.nlm.nih.gov/36774663/) — Liraglutide promotes angiogenesis in adipose tissue via suppression of adipocyte-derived IL-6. (Biochemical and biophysical research communications, 2023)
 - PMID [36277516](https://pubmed.ncbi.nlm.nih.gov/36277516/) — FDA-Approved Pharmacotherapy for Weight Loss Over the Last Decade. (Cureus, 2022)
 
-[^1]: Average mass of the catalog formula is 3751.26. Conflict under review: PubChem CID 16134956 gives 3751.
-[^2]: Not yet verified against a primary source. Catalog annotation: Lys26 palmitoylated, Arg34.
-[^3]: Terminal state not verified against a primary source.
+[^1]: Corroborated by FDA label (DailyMed).
+[^2]: The Saxenda and generic liraglutide labels state 3751.2 Da. The average mass of C172H265N43O51 with IUPAC standard atomic weights is 3751.26; the label rounds from a different atomic-weight table.
+[^3]: Not yet verified against a primary source. Catalog annotation: Lys26 palmitoylated, Arg34.
+[^4]: Terminal state not verified against a primary source.

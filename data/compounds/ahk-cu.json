@@ -4,11 +4,8 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C15H24CuN6O4",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "C15H24ClCuN6O4-",
-      "source": "pubchem:168431292"
-    }
+    "source": "computed:cu-complex(Ala-His-Lys)",
+    "note": "Neutral Cu(II) complex: AHK (residue sum C15H26N6O4) + Cu − 2H. PubChem CID 168431292 holds a different species, the chloride-bound anion C15H24ClCuN6O4− (451.39), so its formula and weight are not used."
   },
   "molecularWeight": {
     "value": 415.9,

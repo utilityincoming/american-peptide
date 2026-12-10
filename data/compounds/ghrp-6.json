@@ -7,14 +7,10 @@
     "source": "pubchem:4345065"
   },
   "molecularWeight": {
-    "value": 873.04,
+    "value": 873.03,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts",
-    "conflict": {
-      "value": "873.0",
-      "source": "pubchem:4345065"
-    },
-    "note": "Average mass of the catalog formula is 873.03."
+    "source": "computed:average-mass(pubchem:4345065)",
+    "note": "Average mass of C46H56N12O6 with IUPAC standard atomic weights; PubChem reports 873.0."
   },
   "cas": {
     "value": "87616-84-0",

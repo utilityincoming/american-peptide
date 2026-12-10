@@ -5,22 +5,13 @@
   "molecularFormula": {
     "value": "C14H22CuN6O4",
     "source": "computed:cu-complex(pubchem:73587)",
-    "note": "Neutral Cu(II) complex: GHK (PubChem CID 73587, C14H24N6O4) + Cu − 2H.",
-    "conflict": {
-      "value": "C14H21CuN6O4-",
-      "source": "pubchem:139035031",
-      "note": "PubChem deposits an anionic form under this CID."
-    }
+    "note": "Neutral Cu(II) complex: GHK (PubChem CID 73587, C14H24N6O4) + Cu − 2H. PubChem CID 139035031 holds an anionic form, C14H21CuN6O4− (400.90), so its formula and weight are not used."
   },
   "molecularWeight": {
     "value": 401.91,
     "unit": "g/mol",
     "source": "computed:average-mass(molecularFormula)",
-    "note": "Computed from C14H22CuN6O4 with IUPAC standard atomic weights.",
-    "conflict": {
-      "value": "400.90",
-      "source": "pubchem:139035031"
-    }
+    "note": "Computed from C14H22CuN6O4 with IUPAC standard atomic weights."
   },
   "cas": {
     "value": "49557-75-7",

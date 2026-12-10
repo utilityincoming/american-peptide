@@ -61,7 +61,7 @@ export const PUBCHEM_VERIFIED: Record<string, VerificationRecord> = {
   'melanotan-2': { cid: 92432, molecularFormula: 'C50H69N15O9', molecularWeight: 1024.2, checkedAt: '2026-12-10' },
   'mk-677': { cid: 178024, molecularFormula: 'C27H36N4O5S', molecularWeight: 528.7, checkedAt: '2026-12-10' },
   'mots-c': { cid: 146675088, molecularFormula: 'C101H152N28O22S2', molecularWeight: 2174.6, checkedAt: '2026-12-10' },
-  'nad-plus': { cid: 5893, molecularFormula: 'C21H28N7O14P2+', molecularWeight: 664.4, checkedAt: '2026-12-10' },
+  'nad-plus': { cid: 5892, molecularFormula: 'C21H27N7O14P2', molecularWeight: 663.4, checkedAt: '2026-12-10' },
   'orforglipron': { cid: 137319706, molecularFormula: 'C48H48F2N10O5', molecularWeight: 883, checkedAt: '2026-12-10' },
   'oxytocin': { cid: 439302, molecularFormula: 'C43H66N12O12S2', molecularWeight: 1007.2, checkedAt: '2026-12-10' },
   'petrelintide': { cid: 172915807, molecularFormula: 'C185H305N49O61', molecularWeight: 4192, checkedAt: '2026-12-10' },

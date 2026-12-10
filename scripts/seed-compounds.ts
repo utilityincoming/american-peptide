@@ -126,7 +126,9 @@ function averageMass(formula: string): number | null {
   return m
 }
 const decimals = (n: number) => (String(n).split('.')[1] ?? '').length
-const roundTo = (n: number, d: number) => Number(n.toFixed(d))
+// Round half up at d decimals. Snap to 6 dp first: a sum like 5358.15 is stored
+// as 5358.1499…, and toFixed(1) on it gives 5358.1, a false conflict with 5358.2.
+const roundTo = (n: number, d: number) => Math.round(Number(n.toFixed(6)) * 10 ** d) / 10 ** d
 
 const TERMINI = [
   { nTerm: 'free amine (H-)', cTerm: 'free acid (-OH)', delta: '' },
