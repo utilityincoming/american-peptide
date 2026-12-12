@@ -19,7 +19,12 @@ export interface CompareRow {
   href: string
 }
 
-export default function CompoundDossier({ view, compare }: { view: CompoundView; compare: CompareRow[] }) {
+export default function CompoundDossier({ view, compare, embedded = false }: {
+  view: CompoundView
+  compare: CompareRow[]
+  /** Inside a page's reading column: no full-width band, and a section-sized heading. */
+  embedded?: boolean
+}) {
   const fnId = (n: number) => `${view.slug}-fn-${n}`
   const Ref = ({ n }: { n?: number }) =>
     n ? (
@@ -31,10 +36,10 @@ export default function CompoundDossier({ view, compare }: { view: CompoundView;
     ) : null
 
   return (
-    <section aria-labelledby="dossier-heading" className="border-b border-hairline px-4 py-8 md:px-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="dossier-heading" className="text-lg font-semibold text-ink">
+    <section aria-labelledby="dossier-heading" className={embedded ? '' : 'border-b border-hairline px-4 py-8 md:px-6'}>
+      <div className={embedded ? '' : 'mx-auto max-w-5xl'}>
+        <div className={embedded ? 'mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-2' : 'mb-3 flex flex-wrap items-baseline justify-between gap-2'}>
+          <h2 id="dossier-heading" className={embedded ? 'text-2xl font-semibold leading-tight text-ink sm:text-3xl' : 'text-lg font-semibold text-ink'}>
             Specification
           </h2>
           <LastUpdated date={view.lastVerified} label="Last verified" className="text-xs text-ink-muted" />

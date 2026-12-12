@@ -43,13 +43,13 @@ export default function MonographJumpRail({ sections }: {
 
   return (
     <nav aria-label="On this monograph"
-      className="sticky top-16 z-20 min-w-0 self-start border-b border-hairline bg-surface py-2 lg:top-24 lg:rounded-xl lg:border lg:p-2">
-      <p className="hidden px-2 pb-2 text-xs font-semibold text-ink-muted lg:block">On this page</p>
+      className="sticky top-16 z-20 min-w-0 self-start border-b border-hairline bg-surface py-2 lg:top-24 lg:border-0 lg:py-0">
+      <p className="hidden border-b-2 border-ink pb-2 text-xs font-semibold uppercase tracking-widest text-ink lg:mb-2 lg:block">On this page</p>
       <ul ref={list} className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
         {sections.map(({ id, label }) => (
           <li key={id} className="shrink-0">
             <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}
-              className="block whitespace-nowrap rounded-md px-2.5 py-2 text-xs font-medium text-ink-muted hover:bg-fill-strong aria-[current=location]:bg-fill-strong aria-[current=location]:text-accent aria-[current=location]:underline">
+              className="block whitespace-nowrap px-2.5 py-2 text-sm text-ink-muted hover:text-ink lg:border-l-2 lg:border-hairline lg:py-1.5 lg:pl-3 aria-[current=location]:font-semibold aria-[current=location]:text-accent lg:aria-[current=location]:border-accent">
               {label}
             </a>
           </li>
