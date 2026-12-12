@@ -13,7 +13,7 @@ import Link from 'next/link'
 
 export function BrandGlyph({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="currentColor" className={className} aria-hidden>
+    <svg viewBox="0 0 32 32" fill="currentColor" className={className} aria-hidden focusable="false">
       <polyline
         points="8,21 16,11 24,21"
         fill="none"

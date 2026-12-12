@@ -45,7 +45,12 @@ import {
   type Peptide,
 } from '@/lib/peptides'
 import { getAreasForPeptide } from '@/lib/research-areas'
-import { comparisonsFor } from '@/lib/comparisons'
+import Figure from '@/components/Figure'
+import { VialHero } from '@/components/graphics/ResearchVial'
+import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
+import IncretinOverview from '@/components/IncretinOverview'
+import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks } from '@/lib/incretins'
+import { curatedPairHref, comparisonsFor } from '@/lib/comparisons'
 import GlossaryText from '@/components/GlossaryText'
 import { monographDescription, monographTitle, fitTitle } from '@/lib/page-meta'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
@@ -111,12 +116,14 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   const description = monographDescription(peptide.slug, peptide.shortDescription)
   return {
     title: fitTitle(title),
+    keywords: incretinFor(slug)?.keywords,
     description,
     alternates: {
       canonical: url,
       types: { 'text/markdown': `${url}.md` },
     },
     openGraph: {
+      images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: `${peptide.name} — structure, trials and sourcing evidence` }],
       title,
       description,
       url,
@@ -133,6 +140,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   // One path for identifiers, status, trials and literature: record → presenter.
   // The page, the .md twin and the JSON-LD all print this view.
   const view = viewOf(peptide.slug)
+  const incretin = incretinFor(peptide.slug)
+  const parent = incretin ? { name: 'GLP-1 Peptides', path: '/glp-1' } : { name: 'Catalog', path: '/catalog' }
 
   const components = getComponents(peptide)
   const partOfBlends = getBlendsContaining(peptide.slug)
@@ -166,7 +175,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const entityLd = molecularEntityJsonLd(entityInput)
 
   const breadcrumbLd = breadcrumbJsonLd([
-    { name: 'Catalog', path: '/catalog' },
+    parent,
     { name: peptide.name, path: `/catalog/${peptide.slug}` },
   ])
 
@@ -188,7 +197,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const headToHeads = comparisonsFor([peptide.slug]).slice(0, 2)
 
   // "Compare with": curated head-to-head partners first, then same-category
-  // neighbours; every row links into /catalog/compare via comparisonHref.
+  // neighbours. Preserve interactive comparisons for pairs without a guide.
   const partnerSlugs = [
     ...comparisonsFor([peptide.slug]).map((c) => (c.aSlug === peptide.slug ? c.bSlug : c.aSlug)),
     ...related.map((p) => p.slug),
@@ -202,7 +211,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       formula: shown('molecularFormula'),
       weight: shown('molecularWeight'),
       approval: shown('approvalStatus').split(' (')[0],
-      href: comparisonHref([peptide.slug, s]),
+      href: curatedPairHref([peptide.slug, s]) ?? comparisonHref([peptide.slug, s]),
     }
   })
 
@@ -283,12 +292,28 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       {/* ── Title block ── */}
       <section className="border-b border-hairline px-4 py-10 md:px-6 md:py-12">
         <div className="mx-auto max-w-5xl">
-          <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">
-            {peptide.name}
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-ink md:text-lg">
-            <GlossaryText text={peptide.shortDescription} />
-          </p>
+          {incretin && (
+            <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-sm text-ink-muted">
+              <Link href="/">Home</Link> / <Link href={parent.path}>{parent.name}</Link> /
+              <span aria-current="page">{peptide.name}</span>
+            </nav>
+          )}
+          <div className="grid items-center gap-4 lg:grid-cols-[3fr_2fr]">
+            <div className="min-w-0 wrap-anywhere">
+              <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">
+                {peptide.name}
+              </h1>
+              {incretin && (
+                <p className="mb-3 text-sm font-medium text-ink-muted">
+                  {incretin.receptors} receptor agonist · {incretin.status}
+                </p>
+              )}
+              <p className="max-w-3xl text-base leading-relaxed text-ink md:text-lg">
+                <GlossaryText text={peptide.shortDescription} />
+              </p>
+            </div>
+            <VialHero compound={peptide} />
+          </div>
           {/* Page-level evidence rollup (the Standard §3): the LOWEST tier among
               the monograph's load-bearing figures, so a reader calibrates before
               scrolling. Identity claims are excluded; a page with no empirical
@@ -373,6 +398,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
         </div>
       </section>
 
+      {incretin && <IncretinOverview current={incretin} />}
       <CompoundDossier view={view} compare={compareRows} />
 
       {/* ── Body grid ── */}
@@ -512,7 +538,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </Block>
 
             {peptide.background && peptide.background.length > 0 && (
-              <Block title="Background">
+              <Block id="background" title="Background">
                 <div className="space-y-4">
                   {peptide.background.map((para, i) => (
                     <p key={i} className="text-sm leading-relaxed text-ink/65">
@@ -525,6 +551,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.mechanism && (
               <Block id="mechanism" title="Mechanism">
+                {incretin && <Receptors compound={incretin} />}
                 <PathwayDiagram peptide={peptide} />
                 <p className="text-sm leading-relaxed text-ink/65">
                   {peptide.mechanism}
@@ -547,6 +574,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     </li>
                   ))}
                 </ul>
+                {incretin && <TrialCharts />}
               </Block>
             )}
 
@@ -630,6 +658,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   agents and freeze-drying parameters — not purity. Insist on a
                   batch-specific certificate of analysis.
                 </p>
+                {incretin && <div className="max-w-52"><Figure name={peptide.name} subject="cake" /></div>}
               </div>
 
               <Link
@@ -645,6 +674,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <Block title="Research areas">
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {peptide.researchAreas.map((area) => {
+                    const specific = incretin && researchLinks[area]
                     const guide = RESEARCH_AREAS.find((item) =>
                       item.matchers.some((matcher) => area.toLowerCase().includes(matcher)),
                     )
@@ -654,9 +684,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       className="flex items-center gap-2 rounded-lg border border-hairline bg-fill px-3 py-2 text-sm text-ink/65"
                     >
                       <FlaskConical className="h-3.5 w-3.5 text-accent" />
-                      {guide ? (
+                      {specific ? (
+                        <Link href={specific[0]} className="hover:text-accent">{specific[1]}</Link>
+                      ) : guide ? (
                         <Link href={`/research-areas/${guide.slug}`} className="hover:text-accent">
-                          {area} research guide
+                          {area} research
                         </Link>
                       ) : (
                         area
@@ -760,6 +792,19 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
+            {incretin && (
+              <Block id="reconstitution" title={`${peptide.name} reconstitution`}>
+                <p className="text-sm leading-relaxed text-ink/65">
+                  For laboratory calculations, use the documented peptide mass in milligrams.
+                  Record the diluent volume and confirm the final solution volume in milliliters.
+                  Divide mass by final volume to obtain concentration in mg/mL.
+                </p>
+                <Link href={calcHandoffHref} className="text-sm text-accent underline">
+                  Open the {peptide.name.toLowerCase()} reconstitution calculator
+                </Link>
+              </Block>
+            )}
+
             {peptide.faqs && peptide.faqs.length > 0 && (
               <div>
                 <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
@@ -816,6 +861,17 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       {b.name}
                     </Link>
                   ))}
+                </div>
+              </Block>
+            )}
+
+            {incretin && (
+              <Block title="More GLP-1 peptides">
+                <div className="flex flex-wrap gap-3 text-sm text-accent underline">
+                  <Link href="/glp-1">GLP-1 peptides hub</Link>
+                  {[...incretins.map(item => item.slug), ...relatedMetabolicSlugs]
+                    .filter(slug => slug !== peptide.slug)
+                    .map(slug => <Link key={slug} href={`/catalog/${slug}`}>{getPeptideBySlug(slug)?.name}</Link>)}
                 </div>
               </Block>
             )}
@@ -929,6 +985,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 return (
                   <div className="space-y-2">
                     <SourcesPanel slug={peptide.slug} />
+                    {incretin && <div className="grid grid-cols-2 gap-2">
+                      <Figure name={peptide.name} subject="vial" />
+                      <Figure name={peptide.name} subject="coa" />
+                    </div>}
                     {/* Deep link to the tiered sourcing aggregator — only where it
                         exists, gated by the same rule /sources generates from. */}
                     {reconciliation.hasSourcingPage && (

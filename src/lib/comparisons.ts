@@ -390,17 +390,17 @@ export const COMPARISONS: Comparison[] = [
     trials: [
       { name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk', endpoint: 'Mean body-weight change', result: '~24% vs ~2% (placebo)', note: 'Jastreboff et al., NEJM 2023; highest-dose arm' },
       { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
-      { name: 'TRIUMPH program', arm: 'Retatrutide (multiple)', duration: 'Ongoing', endpoint: 'Phase 3 efficacy/safety', result: 'In progress — not yet reported', note: 'Approval depends on these outcomes' },
+      { name: 'TRIUMPH-4', arm: 'Retatrutide 12 mg', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−28.7% vs −2.1% (placebo)', note: 'Efficacy estimand, NCT05931367. Treatment-policy analysis: −23.7% vs −4.6% (PMID 43001755).' },
     ],
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'Retatrutide’s triple mechanism produced the largest weight reduction reported among incretin agonists in Phase 2 (~24%), exceeding tirzepatide’s pivotal data — but the comparison is across different trials and stages, not a head-to-head, and retatrutide’s Phase 3 (TRIUMPH) results and full safety profile are still pending. Tirzepatide is the established, FDA-approved option with multiple completed Phase 3 trials. These are population means from trial data, not predictions for any individual.',
+        'TRIUMPH-4 compared retatrutide with placebo in adults with painful knee osteoarthritis. Its results cannot establish superiority over tirzepatide in SURMOUNT-1. Tirzepatide has FDA-approved indications. Retatrutide remains investigational. Trial averages cannot predict an individual response.',
       ],
     },
     faqs: [
       { q: 'What is the difference between retatrutide and tirzepatide?', a: 'Tirzepatide is a dual agonist of the GIP and GLP-1 receptors. Retatrutide is a triple agonist that adds glucagon-receptor agonism on top of GIP/GLP-1. The glucagon arm is associated with increased energy expenditure and hepatic lipolysis, and is the proposed basis for retatrutide’s larger weight-loss in Phase 2.' },
-      { q: 'Is retatrutide more effective than tirzepatide for weight loss?', a: 'In Phase 2, retatrutide reported ~24% mean body-weight reduction at the highest dose, exceeding tirzepatide’s pivotal SURMOUNT-1 result (~22.5%). However, these are separate trials at different durations and stages — not a head-to-head comparison — and retatrutide’s Phase 3 results are not yet reported. Individual responses vary.' },
+      { q: 'Is retatrutide more effective than tirzepatide for weight loss?', a: 'In Phase 2, retatrutide reported ~24% mean body-weight reduction at the highest dose, exceeding tirzepatide’s pivotal SURMOUNT-1 result (~22.5%). However, these are separate trials at different durations and stages — not a head-to-head comparison. Individual responses vary.' },
       { q: 'Is retatrutide FDA-approved?', a: 'No. Retatrutide (LY3437943) is investigational and in Phase 3 trials (the TRIUMPH program). Tirzepatide is FDA-approved as Mounjaro (type 2 diabetes, 2022) and Zepbound (chronic weight management, 2023).' },
       { q: 'What does glucagon-receptor agonism add?', a: 'Beyond the appetite suppression and glycemic control of GLP-1/GIP, glucagon-receptor agonism is studied for increased energy expenditure and hepatic lipolysis (liver-fat reduction). The trade-off is that glucagon can raise glucose, so a triple agonist must balance it against the insulinotropic GLP-1/GIP signals.' },
     ],
@@ -657,6 +657,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'melanotan-2-vs-melanotan-1',
     aSlug: 'melanotan-2',
+    bSlug: 'melanotan-1',
     aName: 'Melanotan II',
     bName: 'Melanotan I (Afamelanotide)',
     aPill: 'Non-selective MC1–5R agonist',
@@ -1029,17 +1030,17 @@ export const COMPARISONS: Comparison[] = [
     trials: [
       { name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk', endpoint: 'Mean body-weight change', result: '~24% vs ~2% (placebo)', note: 'Jastreboff et al., NEJM 2023; highest-dose arm' },
       { name: 'STEP-1', arm: 'Semaglutide 2.4 mg', n: '1961', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−14.9% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Wegovy' },
-      { name: 'TRIUMPH program', arm: 'Retatrutide (multiple)', duration: 'Ongoing', endpoint: 'Phase 3 efficacy/safety', result: 'In progress — not yet reported', note: 'Approval and any label depend on these outcomes' },
+      { name: 'TRIUMPH-4', arm: 'Retatrutide 12 mg', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−28.7% vs −2.1% (placebo)', note: 'Efficacy estimand, NCT05931367. Treatment-policy analysis: −23.7% vs −4.6% (PMID 43001755).' },
     ],
     verdict: {
       title: 'What the evidence supports — and what it doesn’t',
       paragraphs: [
-        'Retatrutide’s triple mechanism produced the largest mean weight reduction reported for an incretin agent in Phase 2 (~24%), above semaglutide’s pivotal STEP-1 figure (~15%). But these are separate trials at different doses, durations, and stages — not a head-to-head — so the gap is suggestive, not settled. Semaglutide is FDA-approved with completed Phase 3 and cardiovascular-outcome data; retatrutide is investigational, with its Phase 3 (TRIUMPH) results and full safety profile still pending. Treat the comparison as mechanism plus early data, not a ranking.',
+        'TRIUMPH-4 compared retatrutide with placebo in adults with painful knee osteoarthritis. Its results cannot establish superiority over semaglutide in STEP-1. Semaglutide has FDA-approved indications. Retatrutide remains investigational. Trial averages cannot predict an individual response.',
       ],
     },
     faqs: [
       { q: 'What is the difference between retatrutide and semaglutide?', a: 'Semaglutide activates only the GLP-1 receptor. Retatrutide activates three receptors — GIP, GLP-1, and glucagon. The added GIP and glucagon arms are associated with a complementary insulin signal, increased energy expenditure, and hepatic fat reduction, and are the proposed basis for retatrutide’s larger Phase 2 weight loss.' },
-      { q: 'Is retatrutide better than semaglutide for weight loss?', a: 'In Phase 2, retatrutide reported ~24% mean weight reduction at the highest dose versus semaglutide’s ~15% in STEP-1 — but across different trials, not a direct comparison, and retatrutide’s Phase 3 results are not yet reported. It is premature to call one superior on head-to-head evidence, because none exists yet.' },
+      { q: 'Is retatrutide better than semaglutide for weight loss?', a: 'In Phase 2, retatrutide reported ~24% mean weight reduction at the highest dose versus semaglutide’s ~15% in STEP-1 — but across different trials, not a direct comparison. It is premature to call one superior on head-to-head evidence, because none exists yet.' },
       { q: 'Is retatrutide FDA-approved?', a: 'No. Retatrutide (LY3437943) is investigational and in Phase 3 (the TRIUMPH program). Semaglutide is FDA-approved as Ozempic, Rybelsus, and Wegovy.' },
       { q: 'What does the glucagon receptor add over GLP-1?', a: 'Beyond GLP-1’s appetite and glycemic effects, glucagon-receptor agonism is studied for increased energy expenditure and hepatic lipolysis (liver-fat reduction). The trade-off is that glucagon can raise glucose, so a triple agonist must balance it against the insulinotropic GLP-1/GIP signals.' },
     ],
@@ -1471,7 +1472,7 @@ export const COMPARISONS: Comparison[] = [
     },
     faqs: [
       { q: 'What is the difference between CagriSema and retatrutide?', a: 'CagriSema is a combination of two peptides — cagrilintide (amylin) and semaglutide (GLP-1). Retatrutide is a single molecule that activates three receptors — GIP, GLP-1, and glucagon. CagriSema adds a separate satiety pathway (amylin); retatrutide adds insulinotropic (GIP) and energy-expenditure/liver-fat (glucagon) mechanisms.' },
-      { q: 'Which causes more weight loss?', a: 'Reported figures put retatrutide at ~24% (Phase 2, 48 weeks) and CagriSema at ~20.4% (Phase 3 REDEFINE 1, 68 weeks). These come from separate trials at different stages, not a direct comparison, and retatrutide’s Phase 3 results are still pending — so it is premature to rank them.' },
+      { q: 'Which causes more weight loss?', a: 'Reported figures put retatrutide at ~24% (Phase 2, 48 weeks) and CagriSema at ~20.4% (Phase 3 REDEFINE 1, 68 weeks). These come from separate trials at different stages, not a direct comparison — so it is premature to rank them.' },
       { q: 'Are either approved?', a: 'No. Both are investigational and in Phase 3 — CagriSema in Novo Nordisk’s REDEFINE program, retatrutide in Eli Lilly’s TRIUMPH program. Neither is FDA-approved.' },
       { q: 'What does the glucagon arm give retatrutide that CagriSema lacks?', a: 'Glucagon-receptor agonism is studied for increased energy expenditure and hepatic (liver) fat reduction — effects that neither GLP-1 nor amylin provide directly. CagriSema’s advantage is being buildable from two already well-characterized peptides. This page is a research and educational reference.' },
     ],
@@ -2528,4 +2529,14 @@ export function comparisonsFor(slugs: readonly string[]): Comparison[] {
   return COMPARISONS.filter(
     (c) => (c.aSlug !== undefined && set.has(c.aSlug)) || (c.bSlug !== undefined && set.has(c.bSlug)),
   )
+}
+
+/** Match either order without assuming that editorial slugs sort alphabetically. */
+export function curatedPairHref(ids: readonly string[]): string | undefined {
+  if (ids.length !== 2) return
+  const [a, b] = ids
+  const pair = COMPARISONS.find(c =>
+    (c.aSlug === a && c.bSlug === b) || (c.aSlug === b && c.bSlug === a),
+  )
+  return pair && `/compare/${pair.slug}`
 }

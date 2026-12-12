@@ -1,3 +1,5 @@
+import { incretinFor } from './incretins'
+
 /** SEO titles and descriptions. Descriptions stay near 140–160 characters. */
 
 export const SUBPAGE_TITLE_TEMPLATE = '%s | AmericanPeptide'
@@ -37,11 +39,11 @@ const FEATURED = new Set([
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
   'apelin-13': 'Explore Apelin-13, an endogenous peptide involved in APJ receptor signaling, cardiovascular physiology, metabolic regulation, and skeletal muscle research.',
   semaglutide:
-    'Review the semaglutide sequence, GLP-1 receptor activity, and cited clinical trial findings, with links to the research calculator and COA tools.',
+    'Semaglutide targets GLP-1 receptors. STEP-1 reported 14.9% mean weight loss at 68 weeks. Research sourcing requires a batch-specific COA for each lot.',
   tirzepatide:
-    'Explore the tirzepatide sequence, how it acts on GIP and GLP-1 receptors, and what published clinical trials report. Includes links to research tools.',
+    'Tirzepatide targets GIP and GLP-1. SURMOUNT-1 estimated 22.5% mean weight loss at 15 mg with adherence. Research sourcing requires a batch-specific COA.',
   retatrutide:
-    'Explore the retatrutide sequence, its activity at three receptors, and cited clinical trial evidence in an open peptide research reference with lab tools.',
+    'Retatrutide targets GIP, GLP-1 and glucagon receptors. TRIUMPH-4 reported 28.7% mean weight loss at 12 mg. Research sourcing requires a batch-specific COA.',
   'bpc-157':
     'Review the BPC-157 sequence, proposed tissue repair mechanisms, and the scope of cited preclinical studies in an open peptide research reference.',
   'tb-500':
@@ -59,6 +61,8 @@ export function isFeaturedMonograph(slug: string): boolean {
 }
 
 export function monographTitle(name: string, slug: string): string {
+  const incretin = incretinFor(slug)
+  if (incretin) return incretin.title
   if (slug === 'apelin-13') return 'Apelin-13 Peptide | APJ Receptor & Metabolic Research'
   if (FEATURED.has(slug)) return `${name} — sequence, evidence, tools`
   return `${name} — sequence & mechanism`

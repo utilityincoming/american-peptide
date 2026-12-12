@@ -1,5 +1,6 @@
 'use client'
 
+import { vialColor } from '@/lib/vial-color'
 import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
 import MotifSnippet from '@/components/MotifSnippet'
 import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
@@ -480,7 +481,7 @@ export default function CatalogBrowser({
                         })}
                       </ul>
                     ) : (
-                      <div className="overflow-x-auto">
+                      <div className="relative overflow-x-auto">
                       <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
                         <caption className="sr-only">{group.label}</caption>
                         <thead>
@@ -598,11 +599,20 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
   )
 }
 
+function VialThumbnail({ slug }: { slug: string }) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8 shrink-0" style={{ color: vialColor(slug) }}>
+      <use href="#catalog-vial" />
+    </svg>
+  )
+}
+
 function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   return (
     <li className="relative border-t border-hairline py-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+      <div className="flex items-start gap-2">
+        <VialThumbnail slug={peptide.slug} />
+        <div className="min-w-0 flex-1 wrap-anywhere">
           <h3 className="font-sans text-lg font-semibold tracking-tight">
             <Link
               {...resultLinkProps(peptide.slug, href)}
@@ -637,8 +647,9 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
           {...resultLinkProps(peptide.slug, href)}
           aria-label={`View ${peptide.name}`}
           aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
-          className="inline-flex min-h-6 items-center font-semibold text-ink hover:text-accent hover:underline"
+          className="inline-flex min-h-6 items-center gap-2 font-semibold text-ink hover:text-accent hover:underline"
         >
+          <VialThumbnail slug={peptide.slug} />
           {peptide.name}
         </Link>
         {peptide.aliases?.[0] && <span className="block text-xs text-ink-muted">aka {peptide.aliases[0]}</span>}

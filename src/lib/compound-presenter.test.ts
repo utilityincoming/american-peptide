@@ -4,7 +4,6 @@ import {
   compoundMarkdown,
   compoundEntityInput,
   resolveSource,
-  UNAVAILABLE_TEXT,
   NO_TRIALS_TEXT,
 } from './compound-presenter'
 import { COMPOUND_RECORDS } from './compound-records'
@@ -23,19 +22,15 @@ describe('presentCompound', () => {
     expect(presentCompound(rec('semaglutide'))).toEqual(presentCompound(rec('semaglutide')))
   })
 
-  it('renders an unavailable field as "Not publicly disclosed" with a reason footnote, and leaves it out of JSON-LD', () => {
+  it('shows the WHO retatrutide identifiers, modifications and sourcing caveat', () => {
     const v = view('retatrutide')
-    const seq = v.spec.find((r) => r.key === 'sequence')!
-    expect(seq.display).toBe(UNAVAILABLE_TEXT)
-    expect(seq.unavailable).toBe(true)
-    expect(seq.value).toBeUndefined()
-    expect(seq.source).toBeUndefined()
-    expect(v.footnotes.find((f) => f.n === seq.footnote)?.text).toMatch(/No residue-level sequence/)
-    const cas = v.spec.find((r) => r.key === 'cas')!
-    expect(cas.display).toBe(UNAVAILABLE_TEXT)
-    expect(compoundEntityInput(v)).not.toHaveProperty('cas')
-    // No N-/C-terminus rows invented for an undisclosed sequence.
-    expect(v.spec.some((r) => r.key === 'nTerm' || r.key === 'cTerm')).toBe(false)
+    const seq = v.spec.find(r => r.key === 'sequence')!
+    expect(seq.display).toBe('YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS')
+    expect(seq.source?.href).toContain('cdn.who.int')
+    expect(v.spec.find(r => r.key === 'residueMods')?.display).toContain('Lys17')
+    expect(v.spec.find(r => r.key === 'cTerm')?.display).toContain('serinamide')
+    expect(compoundEntityInput(v).cas).toBe('2381089-83-2')
+    expect(v.footnotes.some(f => f.text.includes('No independent CAS Registry check'))).toBe(true)
   })
 
   it('flags a source conflict in a footnote without overwriting the kept value', () => {

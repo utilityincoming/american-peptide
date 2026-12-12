@@ -52,7 +52,7 @@ export default function CompoundDossier({ view, compare }: { view: CompoundView;
             </thead>
             <tbody>
               {view.spec.map((r) => (
-                <tr key={r.key} className="border-b border-hairline align-top">
+                <tr key={r.key} id={r.key === 'sequence' ? 'sequence' : undefined} className="border-b border-hairline align-top">
                   <th scope="row" className="py-2 pr-4 font-medium text-ink-muted">{r.label}</th>
                   <td className={`py-2 pr-4 ${r.unavailable ? 'italic text-ink-muted' : 'text-ink'} ${r.mono ? 'break-all font-mono' : ''}`}>
                     {r.href ? (

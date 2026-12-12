@@ -17,7 +17,7 @@ export default function TrustSignalMatrix({ vendor, children }: { vendor: Vendor
     <dl className="grid gap-1 text-xs">
       {rows.map(({ label, status, filled }) => <div key={label} className="flex items-baseline justify-between gap-2 border-t border-hairline pt-1">
         <dt>{label}</dt><dd className="flex items-center gap-2 text-right">
-          <svg viewBox="0 0 16 8" className="h-2 w-4 shrink-0 text-accent" aria-hidden="true">
+          <svg viewBox="0 0 16 8" className="h-2 w-4 shrink-0 text-accent" aria-hidden="true" focusable="false">
             <rect x="1" y="1" width="14" height="6" rx="2" stroke="currentColor" fill="none" />
             {filled > 0 && <rect x="1" y="1" width={filled} height="6" rx="2" fill="currentColor" />}
           </svg>{status}

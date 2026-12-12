@@ -19,9 +19,10 @@ export default function SequenceTopologyPlot({ residues, active, hover, select }
       ? 'Basic side chains above baseline, acidic below. Diamonds mark glycine and proline turn sites.'
       : 'Angular model at 100° per residue. The arrow shows the mean hydropathy vector on the Kyte–Doolittle scale; folded structure is undetermined.'}</p>
     <svg role="group" aria-label={title} viewBox={linear ? '0 0 360 88' : '0 0 240 240'} className={linear ? 'w-full max-w-xl' : 'mx-auto block w-full max-w-72'} onPointerLeave={() => hover(null)}>
-      <title>{title}</title>
+      <title>{`${title} · residues ${start + 1}–${start + segment.length}`}</title>
+      <desc>{linear ? 'Charge above and below baseline, with diamonds for turn sites.' : `Mean Kyte–Doolittle hydropathy vector, magnitude ${projection.moment.toFixed(2)}. Each residue advances 100 degrees.`}</desc>
       {linear ? <path d="M10 44H350" stroke="var(--gfx-muted)"/> : <>
-        <circle cx="120" cy="120" r="95" fill="none" stroke="var(--gfx-grid)"/>
+        <circle cx="120" cy="120" r="95" fill="none" stroke="var(--gfx-muted)"/>
         <path d={`M120 120 l${projection.x * 19} ${projection.y * 19}`} stroke="var(--gfx-ink)" strokeWidth="3" markerEnd="url(#gfx-arrow)"/>
       </>}
       {segment.map((r,i) => {
