@@ -1,3 +1,4 @@
+import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import { curatedPairHref } from '@/lib/comparisons'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import CompareBiophysicsPanel from '@/components/CompareBiophysicsPanel'
@@ -116,26 +117,29 @@ export default async function ComparePage({ searchParams }: Props) {
       </header>
 
       <section className="border-b border-hairline px-6 py-10 md:px-10">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            {COMPARE.label}
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            Side-by-side reference for sequence, molecular weight, mechanism,
-            synthesis difficulty, and approval status. Add or remove peptides
-            from the{' '}
-            <Link
-              href="/catalog"
-              className="text-accent underline underline-offset-2"
-            >
-              catalog
-            </Link>
-            .
-          </p>
-          <div className="mt-4 flex flex-wrap gap-4 text-sm text-accent">
-            <Link href="#comparison-guides">Comparison Guides</Link>
-            <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
+        <div className={peptides.length === 2 ? 'mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[3fr_2fr]' : 'mx-auto max-w-6xl'}>
+          <div>
+            <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+              {COMPARE.label}
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
+              Side-by-side reference for sequence, molecular weight, mechanism,
+              synthesis difficulty, and approval status. Add or remove peptides
+              from the{' '}
+              <Link
+                href="/catalog"
+                className="text-accent underline underline-offset-2"
+              >
+                catalog
+              </Link>
+              .
+            </p>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm text-accent">
+              <Link href="#comparison-guides">Comparison Guides</Link>
+              <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
+            </div>
           </div>
+          {peptides.length === 2 && <ComparisonVials compounds={peptides} />}
         </div>
       </section>
 

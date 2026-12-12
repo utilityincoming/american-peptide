@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { incretins } from '@/lib/incretins'
 import StructurePreview from '../StructurePreview'
-import { VialHero, TrialCharts, Receptors } from './IncretinFigures'
+import { VialHero } from './ResearchVial'
+import { TrialCharts, Receptors } from './IncretinFigures'
 
 describe('incretin illustrations', () => {
   it.each(incretins)('renders labelled, compact SVGs and a populated dialog for $slug', compound => {

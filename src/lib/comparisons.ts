@@ -657,6 +657,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'melanotan-2-vs-melanotan-1',
     aSlug: 'melanotan-2',
+    bSlug: 'melanotan-1',
     aName: 'Melanotan II',
     bName: 'Melanotan I (Afamelanotide)',
     aPill: 'Non-selective MC1–5R agonist',

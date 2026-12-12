@@ -1,3 +1,4 @@
+import CatalogVialSymbol from '@/components/graphics/CatalogVialSymbol'
 import PartnerExit from '@/components/PartnerExit'
 import { toCatalogCard } from '@/lib/catalog-card'
 import { referenceUrls } from '@/lib/offline-reference'
@@ -24,12 +25,15 @@ const STATS = {
 
 export default function CatalogPage() {
   return (
-    <CatalogBrowser
-      peptides={CARDS}
-      listedSlugs={LISTED_SLUGS}
-      stats={STATS}
-      referenceUrls={REFERENCE_URLS}
-      partnerExit={<PartnerExit />}
-    />
+    <>
+      <CatalogVialSymbol />
+      <CatalogBrowser
+        peptides={CARDS}
+        listedSlugs={LISTED_SLUGS}
+        stats={STATS}
+        referenceUrls={REFERENCE_URLS}
+        partnerExit={<PartnerExit />}
+      />
+    </>
   )
 }

@@ -46,7 +46,8 @@ import {
 } from '@/lib/peptides'
 import { getAreasForPeptide } from '@/lib/research-areas'
 import Figure from '@/components/Figure'
-import { VialHero, Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
+import { VialHero } from '@/components/graphics/ResearchVial'
+import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
 import IncretinOverview from '@/components/IncretinOverview'
 import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks } from '@/lib/incretins'
 import { curatedPairHref, comparisonsFor } from '@/lib/comparisons'
@@ -297,8 +298,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <span aria-current="page">{peptide.name}</span>
             </nav>
           )}
-          <div className={incretin ? 'grid items-center gap-4 lg:grid-cols-[3fr_2fr]' : undefined}>
-            <div>
+          <div className="grid items-center gap-4 lg:grid-cols-[3fr_2fr]">
+            <div className="min-w-0 wrap-anywhere">
               <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">
                 {peptide.name}
               </h1>
@@ -311,7 +312,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <GlossaryText text={peptide.shortDescription} />
               </p>
             </div>
-            {incretin && <VialHero compound={incretin} />}
+            <VialHero compound={peptide} />
           </div>
           {/* Page-level evidence rollup (the Standard §3): the LOWEST tier among
               the monograph's load-bearing figures, so a reader calibrates before

@@ -1,3 +1,4 @@
+import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -158,11 +159,17 @@ export default async function ComparePage({ params }: RouteParams) {
               {c.bName} · {c.bPill}
             </span>
           </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            {c.aName} vs {c.bName}
-            <br />
-            <span className="text-2xl font-normal text-ink-subtle md:text-3xl">{c.headline}</span>
-          </h1>
+          <div className="mb-4 grid items-center gap-4 md:grid-cols-[3fr_2fr]">
+            <h1 className="min-w-0 wrap-anywhere text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+              {c.aName} vs {c.bName}
+              <br />
+              <span className="text-2xl font-normal text-ink-subtle md:text-3xl">{c.headline}</span>
+            </h1>
+            <ComparisonVials compounds={[
+              { name: c.aName, slug: c.aSlug ?? c.slug + '-a' },
+              { name: c.bName, slug: c.bSlug ?? c.slug + '-b' },
+            ]} />
+          </div>
           <LastUpdated date={c.updated} className="mb-4 text-[11px] text-ink-subtle" />
           {c.intro.map((p, i) => (
             <p key={i} className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
@@ -195,7 +202,7 @@ export default async function ComparePage({ params }: RouteParams) {
       <div className="mx-auto max-w-5xl px-6 py-12 md:px-10">
         <div className="grid gap-16 lg:grid-cols-[1fr_280px]">
           {/* Main column */}
-          <div className="space-y-16">
+          <div className="min-w-0 space-y-16">
             {/* At a glance */}
             <section>
               <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">At a glance</h2>
