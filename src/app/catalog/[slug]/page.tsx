@@ -921,7 +921,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 return (
                   <div className="space-y-4">
                     <SourcesPanel slug={peptide.slug} />
-                    <MindfulPartnerBridge variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
+                    <MindfulPartnerBridge ruled variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
                     {incretin && <div className="grid grid-cols-2 gap-2">
                       <Figure name={peptide.name} subject="vial" />
                       <Figure name={peptide.name} subject="coa" />
