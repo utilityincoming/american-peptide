@@ -285,6 +285,7 @@ export default async function ComparePage({ params }: RouteParams) {
                       <p className="text-sm text-ink/70">{t.result}</p>
                       <p className="mt-1 text-xs text-ink-subtle">
                         {[t.endpoint, t.n ? `n=${t.n}` : null, t.duration].filter(Boolean).join(' · ')}
+                        {t.pmid && <a className="ml-2 text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/`}>PMID {t.pmid}</a>}
                         {t.note ? ` — ${t.note}` : ''}
                       </p>
                     </div>

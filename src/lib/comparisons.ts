@@ -29,6 +29,7 @@ export interface CompareProse {
 }
 
 export interface CompareTrial {
+  pmid?: string
   name: string
   arm: string
   n?: string
@@ -72,6 +73,7 @@ export interface Comparison {
 export const COMPARISONS: Comparison[] = [
   {
     slug: 'semaglutide-vs-tirzepatide',
+    updated: '2026-12-12',
     aSlug: 'semaglutide',
     bSlug: 'tirzepatide',
     aName: 'Semaglutide',
@@ -107,7 +109,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approved: obesity', a: 'Yes (2021, Wegovy)', b: 'Yes (2023, Zepbound)' },
       { dim: 'Peak weight ↓ (pivotal)', a: '~15% (STEP-1, 2.4 mg)', b: '~22% (SURMOUNT-1, 15 mg)' },
       { dim: 'Head-to-head weight ↓', a: '~13% (SURMOUNT-5)', b: '~21% (SURMOUNT-5)' },
-      { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (non-inferior vs sema)' },
+      { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (noninferior to dulaglutide)' },
     ],
     columnSections: [
       {
@@ -141,7 +143,19 @@ export const COMPARISONS: Comparison[] = [
       { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
       { name: 'SURMOUNT-5', arm: 'Tirz 15 mg vs Sema 2.4 mg', n: '~750', duration: '72 wk', endpoint: 'Head-to-head weight change', result: '~21% (tirz) vs ~13% (sema)', note: 'Direct head-to-head; tirzepatide superior on primary endpoint' },
       { name: 'SELECT', arm: 'Semaglutide 2.4 mg', n: '17604', duration: '~5 yr', endpoint: 'MACE (CV outcome)', result: '20% MACE reduction vs placebo', note: 'Established CV benefit in obesity without T2D' },
-      { name: 'SURPASS-CVOT', arm: 'Tirzepatide vs Sema 1 mg', n: '~14000', duration: 'Reported ~2024', endpoint: 'MACE non-inferiority', result: 'Non-inferior; full results pending', note: 'Comparator is diabetes-dose sema, not Wegovy dose' },
+      {
+        name: 'SURPASS-CVOT', arm: 'Tirzepatide vs dulaglutide', n: '13,299 randomized',
+        duration: 'Published 2025', endpoint: 'Cardiovascular death, myocardial infarction or stroke',
+        result: 'The primary outcome occurred in 12.2% of participants on tirzepatide and 13.1% on dulaglutide (HR 0.92, 95.3% CI 0.83–1.01). Tirzepatide met the noninferiority criterion. The trial did not establish superiority.',
+        pmid: '41406444',
+      },
+      {
+        name: 'SURPASS-2', arm: 'Tirzepatide vs semaglutide', duration: '40 weeks',
+        endpoint: 'Change in HbA1c in type 2 diabetes',
+        result: 'Mean HbA1c fell by 2.30 percentage points in the tirzepatide 15 mg group and by 1.86 points in the semaglutide group.',
+        note: 'The comparator was semaglutide 1 mg for diabetes. This trial did not test the Wegovy obesity dose.',
+        pmid: '34170647',
+      },
     ],
     tables: [
       {
