@@ -24,7 +24,8 @@ describe.runIf(!!BASE)(`HTML ↔ .md ↔ JSON over HTTP (${BASE ?? 'PARITY_BASE_
       expect(page.headers.get('link')).toContain(`<https://americanpeptide.com/catalog/${slug}.md>; rel="alternate"; type="text/markdown"`)
       const html = await page.text()
       expect(html).toMatch(new RegExp(`<link rel="alternate" type="text/markdown" href="https://americanpeptide.com/catalog/${slug}.md"`))
-      const entity = jsonLdBlocks(html).find((b) => b['@type'] === 'MolecularEntity')!
+      const blocks = jsonLdBlocks(html)
+      const entity = blocks.find((b) => b['@type'] === 'MolecularEntity')!
       expect(entity, 'MolecularEntity block').toBeTruthy()
 
       const twin = await fetch(`${BASE}/catalog/${slug}.md`)
@@ -33,6 +34,10 @@ describe.runIf(!!BASE)(`HTML ↔ .md ↔ JSON over HTTP (${BASE ?? 'PARITY_BASE_
       const md = await twin.text()
 
       const record = getCompoundRecord(slug)!
+      const webPage = blocks.find(block => block['@type'] === 'WebPage')
+      expect(webPage?.dateModified, slug + ' WebPage').toBe(record.lastVerified)
+      expect(md.match(/^Last verified: (.+)$/m)?.[1], slug + ' Markdown').toBe(record.lastVerified)
+
       const ids = (entity.identifier as { propertyID: string; value: string }[] | undefined) ?? []
       const checks = [
         ['molecularFormula', 'Molecular formula', entity.molecularFormula],

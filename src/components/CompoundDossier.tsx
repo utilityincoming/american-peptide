@@ -144,7 +144,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
                     <th scope="col" className="py-2 pr-4 font-medium">Formula</th>
                     <th scope="col" className="py-2 pr-4 font-medium">Molecular weight</th>
                     <th scope="col" className="py-2 pr-4 font-medium">FDA approval</th>
-                    <th scope="col" className="py-2 font-medium"><span className="sr-only">Comparison link</span></th>
+                    <th scope="col" className="relative py-2 font-medium"><span className="sr-only">Comparison link</span></th>
                   </tr>
                 </thead>
                 <tbody>
