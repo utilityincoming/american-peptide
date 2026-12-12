@@ -12,7 +12,7 @@ export const incretins = [
     slug: 'tirzepatide', name: 'Tirzepatide', receptors: 'GIP and GLP-1', status: 'FDA-approved',
     hue: 'sky', targets: ['GLP-1R', 'GIP-R'], study: 'SURMOUNT-1', weeks: 72, arm: '15 mg', change: -22.5, placebo: -2.4,
     trial: 'SURMOUNT-1 · −22.5% at 72 weeks (15 mg, efficacy estimate)',
-    title: 'Tirzepatide (Mounjaro, Zepbound) — Trials',
+    title: 'Tirzepatide Mounjaro/Zepbound — Trial data',
     keywords: ['tirzepatide structure', 'Mounjaro', 'Zepbound', 'SURMOUNT-5 results', 'tirzepatide vs retatrutide', 'tirzepatide COA'],
   },
   {

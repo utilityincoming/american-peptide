@@ -547,7 +547,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <ul className="border-b border-hairline">
                   {peptide.keyResearch.map((item, i) => (
                     <li key={i} className="border-t border-hairline py-3 text-base leading-relaxed text-ink">
-                      {item}
+                      {item.split(/(PMID \d+)/).map((part, index) => /^PMID \d+$/.test(part)
+                        ? <a key={index} className="text-accent underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + part.slice(5) + '/'}>{part}</a>
+                        : part)}
                     </li>
                   ))}
                 </ul>

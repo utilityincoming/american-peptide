@@ -235,7 +235,7 @@ const SEED_PEPTIDES: Peptide[] = [
     categories: ['metabolic'],
     shortDescription: 'Tirzepatide is the active ingredient in Mounjaro and Zepbound. SURMOUNT-5 compared it directly with semaglutide in adults with obesity.',
     description:
-      'Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-1, researchers estimated a 22.5% mean weight reduction at 72 weeks for the 15 mg group assuming continued treatment. In SURMOUNT-5, mean weight loss at 72 weeks exceeded 20% with tirzepatide and was under 15% with semaglutide.',
+      'Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-1, researchers estimated a 22.5% mean weight reduction at 72 weeks for the 15 mg group assuming continued treatment. In SURMOUNT-5, mean weight loss at 72 weeks was 20.2% with tirzepatide and 13.7% with semaglutide under the modified treatment-regimen estimand (PMID 40353578).',
     mechanism: 'GIP and GLP-1 receptor activation increases glucose-dependent insulin secretion and promotes satiety.',
     researchAreas: ['Type 2 diabetes', 'Obesity', 'Obstructive sleep apnea'],
     background: [
@@ -244,11 +244,21 @@ const SEED_PEPTIDES: Peptide[] = [
       'SURMOUNT-5 asked whether the two drugs differed in the same population. Adults with obesity who did not have diabetes lost more weight on average with tirzepatide than with semaglutide. Because the molecules also differ in structure, the trial cannot isolate the contribution of GIP alone.',
     ],
     keyResearch: [
-      'Weight reduction — SURMOUNT-1 compared tirzepatide with placebo. SURMOUNT-5 used semaglutide as the active comparator.',
-      'Obstructive sleep apnea — Zepbound is FDA-approved for moderate to severe obstructive sleep apnea in adults with obesity.',
-      'Cardiometabolic markers — researchers tracked HbA1c, blood pressure, lipids and liver fat alongside body weight.',
+      'SURMOUNT-1 — mean weight loss at 72 weeks was 20.9% in the 15 mg group and 3.1% with placebo under the treatment-regimen estimand (PMID 35658024).',
+      'SURMOUNT-5 — adults with obesity and without diabetes lost an average of 20.2% with tirzepatide and 13.7% with semaglutide at 72 weeks under the modified treatment-regimen estimand (PMID 40353578).',
+      'SURMOUNT-OSA — in trial 1, the apnea-hypopnea index fell by 25.3 events per hour with tirzepatide and 5.3 with placebo at 52 weeks (PMID 38912654).',
+      'SURPASS-2 — at 40 weeks, mean HbA1c fell by 2.30 percentage points with tirzepatide 15 mg and 1.86 points with semaglutide 1 mg in adults with type 2 diabetes (PMID 34170647).',
+      'SURPASS-CVOT — cardiovascular death, myocardial infarction or stroke occurred in 12.2% on tirzepatide and 13.1% on dulaglutide. The trial demonstrated noninferiority but did not establish superiority (PMID 41406444).',
     ],
     faqs: [
+      {
+        q: 'What did SURMOUNT-OSA measure in obstructive sleep apnea?',
+        a: 'Researchers counted breathing interruptions and reductions per hour of sleep in adults with obesity and moderate to severe obstructive sleep apnea. Both trials found a larger decrease with tirzepatide than with placebo (PMID 38912654). Zepbound is FDA-approved for this indication.',
+      },
+      {
+        q: 'How does GIP receptor activation contribute to the effects of tirzepatide?',
+        a: 'GIP receptor signaling helps pancreatic beta cells release insulin when glucose rises. Tirzepatide activates both GIP and GLP-1 receptors. SURMOUNT-5 compared two drugs, so it cannot isolate how much of the weight difference came from GIP signaling alone (PMID 40353578).',
+      },
       {
         q: 'What is tirzepatide?',
         a: 'Tirzepatide is a dual GIP/GLP-1 receptor agonist approved for type 2 diabetes (Mounjaro) and chronic weight management (Zepbound).',
