@@ -219,9 +219,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     ['Length', residueCount ? `${residueCount} aa` : '—'],
     ['Formula', peptide.molecularFormula ?? '—'],
     ['FDA', peptide.fdaApproved ? 'Approved' : 'Not approved'],
-    ['Recent trials', String(latest.trials.length)],
-    ['Recent papers', String(latest.articles.length)],
   ]
+  if (view.trials.listed) keyFacts.push(['Recent trials', String(view.trials.listed)])
+  if (view.literature.items.length) keyFacts.push(['Recent papers', String(view.literature.items.length)])
 
   const preset = reconPresetFor(peptide.slug)
   const analyticalState = {
