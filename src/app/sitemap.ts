@@ -148,6 +148,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    { url: `${SITE}/tools/merchant-policy-readiness-bench`, lastModified: new Date('2026-12-12') },
+    { url: `${SITE}/tools/vendor-launch-economics-sandbox`, lastModified: new Date('2026-12-12') },
     ...categoryRoutes,
     ...researchAreaRoutes,
     ...glossaryRoutes,
