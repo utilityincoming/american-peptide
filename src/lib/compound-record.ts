@@ -52,13 +52,25 @@ const Weight = z.strictObject({ value: z.number().positive(), unit: z.literal('g
 const Cas = sourced(z.string().regex(/^\d{2,7}-\d{2}-\d$/))
 const Cid = sourced(z.number().int().positive())
 
+const Acylation = z.strictObject({
+  local: z.number().int().positive(),
+  reference: z.string().min(1).nullable(),
+  acylation: z.string().min(1),
+})
+
+export function formatResidue(site: string | z.infer<typeof Acylation>) {
+  if (typeof site === 'string') return site
+  const reference = site.reference ? ' (' + site.reference + ')' : ''
+  return 'Lys' + site.local + reference + ' acylated: ' + site.acylation
+}
+
 const Sequence = z.strictObject({
   value: z.string().regex(/^[A-Z]+$/),
   notation: z.string().min(1).optional(),
   modifications: z.strictObject({
     nTerm: z.string().min(1),
     cTerm: z.string().min(1),
-    residues: z.array(z.string().min(1)).min(1).optional(),
+    residues: z.array(z.union([z.string().min(1), Acylation])).min(1).optional(),
   }).optional(),
   ...provenance,
 })

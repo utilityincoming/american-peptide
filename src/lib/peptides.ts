@@ -49,6 +49,7 @@ export interface Peptide {
   handling?: string
   /** Synthesis context — sequence length, difficult couplings, why purity is hard for this peptide. */
   synthesisNotes?: string
+  story?: { assembly: string; purification: string }
   /**
    * Omit from forward-facing catalog browse (catalog grid, category pages,
    * compounds hub, homepage catalog counts). The entry stays fully present
@@ -170,7 +171,11 @@ const SEED_PEPTIDES: Peptide[] = [
     // Backbone only. Aib8 is written as Ala (same charge). Lys26 carries the
     // C18 diacid and is not a free amine; Arg34 replaces Lys34.
     sequence:
-      'HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Aib8 as Ala; Lys26 acylated, Arg34)',
+      'HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Aib2 as Ala; acylated lysine, Arg28)',
+    story: {
+      assembly: 'Semaglutide has a 31-residue backbone. Two numbering systems describe the same chain, so a sequence check must distinguish positions in the analog from those in native GLP-1. The fatty diacid attaches through a linker.',
+      purification: 'For semaglutide, a batch can contain peptides with the expected backbone but a different side chain. The chromatogram shows how well those components separate, while mass data help check the identity of the main peak.',
+    },
     synthesisNotes:
       'Beyond its 31-residue chain, semaglutide carries a fatty-diacid side chain on a linker — extra synthetic steps that each add cost and another opportunity for impurities to form. Genuine material is purified to a defined spec and documented on a certificate of analysis, never judged by appearance.',
     storage:
@@ -235,7 +240,7 @@ const SEED_PEPTIDES: Peptide[] = [
     categories: ['metabolic'],
     shortDescription: 'Tirzepatide is the active ingredient in Mounjaro and Zepbound. SURMOUNT-5 compared it directly with semaglutide in adults with obesity.',
     description:
-      'Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-1, researchers estimated a 22.5% mean weight reduction at 72 weeks for the 15 mg group assuming continued treatment. In SURMOUNT-5, mean weight loss at 72 weeks exceeded 20% with tirzepatide and was under 15% with semaglutide.',
+      'Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-1, researchers estimated a 22.5% mean weight reduction at 72 weeks for the 15 mg group assuming continued treatment. In SURMOUNT-5, mean weight loss at 72 weeks was 20.2% with tirzepatide and 13.7% with semaglutide under the modified treatment-regimen estimand (PMID 40353578).',
     mechanism: 'GIP and GLP-1 receptor activation increases glucose-dependent insulin secretion and promotes satiety.',
     researchAreas: ['Type 2 diabetes', 'Obesity', 'Obstructive sleep apnea'],
     background: [
@@ -244,11 +249,21 @@ const SEED_PEPTIDES: Peptide[] = [
       'SURMOUNT-5 asked whether the two drugs differed in the same population. Adults with obesity who did not have diabetes lost more weight on average with tirzepatide than with semaglutide. Because the molecules also differ in structure, the trial cannot isolate the contribution of GIP alone.',
     ],
     keyResearch: [
-      'Weight reduction — SURMOUNT-1 compared tirzepatide with placebo. SURMOUNT-5 used semaglutide as the active comparator.',
-      'Obstructive sleep apnea — Zepbound is FDA-approved for moderate to severe obstructive sleep apnea in adults with obesity.',
-      'Cardiometabolic markers — researchers tracked HbA1c, blood pressure, lipids and liver fat alongside body weight.',
+      'SURMOUNT-1 — mean weight loss at 72 weeks was 20.9% in the 15 mg group and 3.1% with placebo under the treatment-regimen estimand (PMID 35658024).',
+      'SURMOUNT-5 — adults with obesity and without diabetes lost an average of 20.2% with tirzepatide and 13.7% with semaglutide at 72 weeks under the modified treatment-regimen estimand (PMID 40353578).',
+      'SURMOUNT-OSA — in trial 1, the apnea-hypopnea index fell by 25.3 events per hour with tirzepatide and 5.3 with placebo at 52 weeks (PMID 38912654).',
+      'SURPASS-2 — at 40 weeks, mean HbA1c fell by 2.30 percentage points with tirzepatide 15 mg and 1.86 points with semaglutide 1 mg in adults with type 2 diabetes (PMID 34170647).',
+      'SURPASS-CVOT — cardiovascular death, myocardial infarction or stroke occurred in 12.2% on tirzepatide and 13.1% on dulaglutide. The trial demonstrated noninferiority but did not establish superiority (PMID 41406444).',
     ],
     faqs: [
+      {
+        q: 'What did SURMOUNT-OSA measure in obstructive sleep apnea?',
+        a: 'Researchers counted breathing interruptions and reductions per hour of sleep in adults with obesity and moderate to severe obstructive sleep apnea. Both trials found a larger decrease with tirzepatide than with placebo (PMID 38912654). Zepbound is FDA-approved for this indication.',
+      },
+      {
+        q: 'How does GIP receptor activation contribute to the effects of tirzepatide?',
+        a: 'GIP receptor signaling helps pancreatic beta cells release insulin when glucose rises. Tirzepatide activates both GIP and GLP-1 receptors. SURMOUNT-5 compared two drugs, so it cannot isolate how much of the weight difference came from GIP signaling alone (PMID 40353578).',
+      },
       {
         q: 'What is tirzepatide?',
         a: 'Tirzepatide is a dual GIP/GLP-1 receptor agonist approved for type 2 diabetes (Mounjaro) and chronic weight management (Zepbound).',
@@ -287,7 +302,11 @@ const SEED_PEPTIDES: Peptide[] = [
     fdaApproved: true,
     // Backbone only. Aib2 is written as Ala. The C20 diacid is on Lys20.
     sequence:
-      'YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; Lys20 acylated; C-terminal amide)',
+      'YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; acylated lysine; C-terminal amide)',
+    story: {
+      assembly: 'Tirzepatide spans 39 residues and includes two Aib residues. The sequence record also specifies a C-terminal amide and a lipid linker. A one-letter backbone alone leaves those features out.',
+      purification: 'A missing residue can leave a chain very similar to intact tirzepatide. A batch report should distinguish the area of the main chromatographic peak from evidence that the peak has the expected molecular mass.',
+    },
     synthesisNotes:
       'At 39 residues with a fatty-acid chain and a dual-receptor design, tirzepatide is a long, demanding synthesis — more coupling cycles mean more deletion and truncation impurities for purification to remove. Its length is exactly why a credible purity figure and an actual chromatogram matter here.',
     storage:
@@ -362,6 +381,10 @@ const SEED_PEPTIDES: Peptide[] = [
         a: RESEARCH_COA_ANSWER,
       },
     ],
+    story: {
+      assembly: 'The 39-residue retatrutide chain includes 2-methylleucine and two Aib residues. Its lipid attachment site differs from the other incretin analogs, so the modification map matters as much as the chain length.',
+      purification: 'Retatrutide has a defined modification pattern. A matching intact mass alone cannot establish where a modification sits. A purity percentage describes the chromatographic separation and does not establish the sequence.',
+    },
     cas: '2381089-83-2',
     sequence: 'YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS (Aib2 and Aib20 as Ala; 2-methyl-Leu13 as Leu; Lys17 acylated; Ser39 amide)',
     molecularWeight: 4731.42,

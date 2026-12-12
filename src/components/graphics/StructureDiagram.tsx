@@ -1,3 +1,4 @@
+import { acylationSite } from '@/lib/compound-records'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 
 const ink = 'var(--gfx-ink)'
@@ -29,6 +30,7 @@ export function ModificationStrip() {
 export function StructureDiagram({ name, formula, mass, sequence }: {
   name: string; formula?: string | null; mass: string | null; sequence?: string | null
 }) {
+  const lysine = name === 'Retatrutide' ? null : acylationSite(name.toLowerCase()).local
   const chain = inspectSequence(sequence, false)
   const symbols = chain?.residues.map(r => r.code).join('') ?? ''
   const rows = symbols.match(/.{1,13}/g) ?? []
@@ -46,14 +48,14 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
             const position = 1+13*i+j
             const modified = name === 'Retatrutide'
               ? [2, 13, 17, 20, 39].includes(position)
-              : position === 20 || position === 2 || (name === 'Tirzepatide' && position === 13)
+              : position === lysine || position === 2 || (name === 'Tirzepatide' && position === 13)
             return <g key={j} transform={`translate(${54+j*25} 0)`}>
               <circle r="10" stroke={modified?accent:muted} fill={modified?accent:'var(--panel)'}/>
               <text y="5" fill={modified?'var(--panel)':undefined}>{code}</text>
             </g>
           })}
         </g>)}
-        <text x="18" y="177" fontSize="14" fill={ink}>{name === 'Retatrutide' ? 'Aib 2, 20 · MeLeu 13 · Lys 17 · Ser 39–NH₂' : name === 'Tirzepatide' ? 'Aib 2, 13 · Lys 20 → C20 · amide' : 'Aib 2 · Lys 20 → C18 · free acid'}</text>
+        <text x="18" y="177" fontSize="14" fill={ink}>{name === 'Retatrutide' ? 'Aib 2, 20 · MeLeu 13 · Lys 17 · Ser 39–NH₂' : name === 'Tirzepatide' ? 'Aib 2, 13 · Lys ' + lysine + ' → C20 · amide' : 'Aib 2 · Lys ' + lysine + ' → C18 · free acid'}</text>
       </> : <>
         <text x="195" y="38" textAnchor="middle" fontSize="18" fill={ink}>{formula}</text>
         {elements.map(([,symbol,count],i)=><g key={symbol} transform={`translate(${63+88*i} 97)`}>

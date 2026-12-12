@@ -1,3 +1,8 @@
+import { Receptors } from '@/components/graphics/IncretinFigures'
+import { StructureDiagram } from '@/components/graphics/StructureDiagram'
+import { incretins } from '@/lib/incretins'
+import { acylationSite } from '@/lib/compound-records'
+import { formatResidue } from '@/lib/compound-record'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -208,13 +213,7 @@ export default async function ComparePage({ params }: RouteParams) {
               <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">At a glance</h2>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[480px] text-sm">
-                  <thead>
-                    <tr className="border-b border-hairline text-left text-xs">
-                      <th className="w-40 pb-3 pr-6 font-medium text-ink-subtle">Dimension</th>
-                      <th className="pb-3 pr-6 font-medium" style={{ color: A }}>{c.aName}</th>
-                      <th className="pb-3 font-medium" style={{ color: B }}>{c.bName}</th>
-                    </tr>
-                  </thead>
+                  <ComparisonHeader a={c.aName} b={c.bName} />
                   <tbody className="divide-y divide-hairline">
                     {c.atAGlance.map((row) => (
                       <tr key={row.dim} className="hover:bg-fill">
@@ -227,6 +226,12 @@ export default async function ComparePage({ params }: RouteParams) {
                 </table>
               </div>
             </section>
+
+            {c.incretinFigures && (
+              <div className="grid items-start gap-3 md:grid-cols-3">
+                {incretins.map(compound => <Receptors key={compound.slug} compound={compound} />)}
+              </div>
+            )}
 
             {/* Column sections (mechanisms) */}
             {c.columnSections?.map((sec) => (
@@ -279,6 +284,7 @@ export default async function ComparePage({ params }: RouteParams) {
                       <p className="text-sm text-ink/70">{t.result}</p>
                       <p className="mt-1 text-xs text-ink-subtle">
                         {[t.endpoint, t.n ? `n=${t.n}` : null, t.duration].filter(Boolean).join(' · ')}
+                        {t.pmid && <a className="ml-2 text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/`}>PMID {t.pmid}</a>}
                         {t.note ? ` — ${t.note}` : ''}
                       </p>
                     </div>
@@ -291,9 +297,32 @@ export default async function ComparePage({ params }: RouteParams) {
             {c.tables?.map((tbl) => (
               <section key={tbl.title}>
                 <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">{tbl.title}</h2>
+                {c.incretinFigures && (
+                  <div className="mb-5 grid min-w-0 items-start gap-4 sm:grid-cols-2">
+                    {[c.aSlug, c.bSlug].map(slug => {
+                      const compound = slug && getPeptideBySlug(slug)
+                      if (!compound) return null
+                      return (
+                        <div key={slug} className="min-w-0">
+                          <h3 className="mb-2 text-sm font-medium">{compound.name}</h3>
+                          <StructureDiagram name={compound.name} formula={compound.molecularFormula}
+                            mass={compound.molecularWeight?.toString() ?? null} sequence={compound.sequence} />
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[480px] text-sm">
+                    <ComparisonHeader a={c.aName} b={c.bName} />
                     <tbody className="divide-y divide-hairline">
+                      {tbl.includeAcylation && (
+                        <tr>
+                          <th scope="row" className="py-3 pr-6 text-left text-xs font-medium text-ink-subtle">Acylation</th>
+                          <td className="py-3 pr-6">{formatResidue(acylationSite(c.aSlug))}</td>
+                          <td className="py-3">{formatResidue(acylationSite(c.bSlug))}</td>
+                        </tr>
+                      )}
                       {tbl.rows.map((row) => (
                         <tr key={row.dim} className="hover:bg-fill">
                           <td className="w-40 py-3 pr-6 text-xs font-medium text-ink-subtle">{row.dim}</td>
@@ -388,5 +417,17 @@ export default async function ComparePage({ params }: RouteParams) {
         </div>
       </div>
     </div>
+  )
+}
+
+function ComparisonHeader({ a, b }: { a: string; b: string }) {
+  return (
+    <thead>
+      <tr className="border-b border-hairline text-left text-xs">
+        <th scope="col" className="w-40 pb-3 pr-6 font-medium text-ink-subtle">Dimension</th>
+        <th scope="col" className="pb-3 pr-6 font-medium" style={{ color: A }}>{a}</th>
+        <th scope="col" className="pb-3 font-medium" style={{ color: B }}>{b}</th>
+      </tr>
+    </thead>
   )
 }

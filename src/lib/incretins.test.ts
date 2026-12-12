@@ -32,3 +32,13 @@ describe('incretin monographs', () => {
     expect(curatedPairHref(['semaglutide', 'secretin'])).toBeUndefined()
   })
 })
+
+it('retains the tirzepatide trial suffix and five individually cited numerical findings', () => {
+  const compound = getPeptideBySlug('tirzepatide')!
+  expect(fitTitle(monographTitle(compound.name, compound.slug))).toMatch(/— Trial data$/)
+  expect(compound.keyResearch).toHaveLength(5)
+  for (const finding of compound.keyResearch!) {
+    expect(finding).toMatch(/\d+\.\d+.*PMID \d+/)
+  }
+  expect(new Set(compound.faqs!.map(f => f.q)).size).toBeGreaterThanOrEqual(10)
+})

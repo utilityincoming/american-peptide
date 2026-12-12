@@ -1,3 +1,4 @@
+import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
@@ -44,7 +45,7 @@ import Figure from '@/components/Figure'
 import { catalogStructure } from '@/lib/peptide-visuals'
 import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
 import IncretinOverview from '@/components/IncretinOverview'
-import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks } from '@/lib/incretins'
+import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks, referenceEndpoints } from '@/lib/incretins'
 import { curatedPairHref, comparisonsFor } from '@/lib/comparisons'
 import GlossaryText from '@/components/GlossaryText'
 import { monographDescription, monographTitle, fitTitle } from '@/lib/page-meta'
@@ -176,13 +177,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { name: peptide.name, path: `/catalog/${peptide.slug}` },
   ])
 
-  // The catalog page's live "Latest research" section is refreshed on each daily
-  // ISR revalidation; fetchedAt is that real timestamp — an honest dateModified.
+  // The live feed can refresh independently of the verified compound record.
   const webPageLd = webPageJsonLd({
     url,
     name: `${peptide.name} — AmericanPeptide.com Catalog`,
     description: peptide.shortDescription,
-    dateModified: latest.fetchedAt,
+    dateModified: view.lastVerified,
     mainEntityId: `${url}#entity`,
   })
 
@@ -219,9 +219,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     ['Length', residueCount ? `${residueCount} aa` : '—'],
     ['Formula', peptide.molecularFormula ?? '—'],
     ['FDA', peptide.fdaApproved ? 'Approved' : 'Not approved'],
-    ['Recent trials', String(latest.trials.length)],
-    ['Recent papers', String(latest.articles.length)],
   ]
+  if (view.trials.listed) keyFacts.push(['Recent trials', String(view.trials.listed)])
+  if (view.literature.items.length) keyFacts.push(['Recent papers', String(view.literature.items.length)])
 
   const preset = reconPresetFor(peptide.slug)
   const analyticalState = {
@@ -368,8 +368,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </nav>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
             <LastUpdated
-              date={latest.fetchedAt}
-              label="Research refreshed"
+              date={view.lastVerified}
+              label="Last verified"
               className="text-xs text-ink-muted"
             />
             <WatchButton slug={peptide.slug} />
@@ -548,11 +548,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <ul className="border-b border-hairline">
                   {peptide.keyResearch.map((item, i) => (
                     <li key={i} className="border-t border-hairline py-3 text-base leading-relaxed text-ink">
-                      {item}
+                      {item.split(/(PMID \d+)/).map((part, index) => /^PMID \d+$/.test(part)
+                        ? <a key={index} className="text-accent underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + part.slice(5) + '/'}>{part}</a>
+                        : part)}
                     </li>
                   ))}
                 </ul>
-                {incretin && <TrialCharts />}
+                {incretin && <><EstimandTable slug={incretin.slug} /><TrialCharts /></>}
               </Block>
             )}
 
@@ -982,6 +984,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </aside>
         </div>
         <CitationExportBar snapshot={{ title: peptide.name, path: `/catalog/${peptide.slug}`, references: [...references, ...latest.trials.map(t => ({ label: t.title, href: t.url })), ...latest.articles.map(a => ({ label: a.title, href: a.url }))], summary: { sequence: peptide.sequence, molecularWeightDa: peptide.molecularWeight, verification } }} />
+        {incretin && (
+          <nav aria-label="Programmatic access" className="my-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {referenceEndpoints.map(({ href, label }) => (
+              <a key={href} className="text-accent underline" href={href}>{label}</a>
+            ))}
+          </nav>
+        )}
         <RecordCompound slug={peptide.slug} />
         <PartnerExit slug={peptide.slug} compoundName={peptide.name} />
       </section>

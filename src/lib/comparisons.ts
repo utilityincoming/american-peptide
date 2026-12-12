@@ -14,6 +14,7 @@ export interface CompareRow {
 export interface CompareTable {
   title: string
   rows: CompareRow[]
+  includeAcylation?: boolean
   note?: string
 }
 
@@ -28,6 +29,7 @@ export interface CompareProse {
 }
 
 export interface CompareTrial {
+  pmid?: string
   name: string
   arm: string
   n?: string
@@ -56,6 +58,7 @@ export interface Comparison {
   headline: string
   intro: string[]
   atAGlance: CompareRow[]
+  incretinFigures?: boolean
   columnSections?: CompareColumns[]
   proseSections?: CompareProse[]
   trials?: CompareTrial[]
@@ -71,6 +74,8 @@ export interface Comparison {
 export const COMPARISONS: Comparison[] = [
   {
     slug: 'semaglutide-vs-tirzepatide',
+    incretinFigures: true,
+    updated: '2026-12-12',
     aSlug: 'semaglutide',
     bSlug: 'tirzepatide',
     aName: 'Semaglutide',
@@ -105,8 +110,8 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approved: T2D', a: 'Yes (2017, Ozempic)', b: 'Yes (2022, Mounjaro)' },
       { dim: 'Approved: obesity', a: 'Yes (2021, Wegovy)', b: 'Yes (2023, Zepbound)' },
       { dim: 'Peak weight ↓ (pivotal)', a: '~15% (STEP-1, 2.4 mg)', b: '~22% (SURMOUNT-1, 15 mg)' },
-      { dim: 'Head-to-head weight ↓', a: '~13% (SURMOUNT-5)', b: '~21% (SURMOUNT-5)' },
-      { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (non-inferior vs sema)' },
+      { dim: 'Head-to-head weight ↓', a: '13.7% (SURMOUNT-5)', b: '20.2% (SURMOUNT-5)' },
+      { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (noninferior to dulaglutide)' },
     ],
     columnSections: [
       {
@@ -138,17 +143,29 @@ export const COMPARISONS: Comparison[] = [
     trials: [
       { name: 'STEP-1', arm: 'Semaglutide 2.4 mg', n: '1961', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−14.9% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Wegovy' },
       { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
-      { name: 'SURMOUNT-5', arm: 'Tirz 15 mg vs Sema 2.4 mg', n: '~750', duration: '72 wk', endpoint: 'Head-to-head weight change', result: '~21% (tirz) vs ~13% (sema)', note: 'Direct head-to-head; tirzepatide superior on primary endpoint' },
+      { name: 'SURMOUNT-5', arm: 'Tirzepatide vs semaglutide', n: '751', duration: '72 wk', endpoint: 'Modified treatment-regimen estimand', result: 'Mean weight change was −20.2% with tirzepatide and −13.7% with semaglutide.', pmid: '40353578' },
       { name: 'SELECT', arm: 'Semaglutide 2.4 mg', n: '17604', duration: '~5 yr', endpoint: 'MACE (CV outcome)', result: '20% MACE reduction vs placebo', note: 'Established CV benefit in obesity without T2D' },
-      { name: 'SURPASS-CVOT', arm: 'Tirzepatide vs Sema 1 mg', n: '~14000', duration: 'Reported ~2024', endpoint: 'MACE non-inferiority', result: 'Non-inferior; full results pending', note: 'Comparator is diabetes-dose sema, not Wegovy dose' },
+      {
+        name: 'SURPASS-CVOT', arm: 'Tirzepatide vs dulaglutide', n: '13,299 randomized',
+        duration: 'Published 2025', endpoint: 'Cardiovascular death, myocardial infarction or stroke',
+        result: 'The primary outcome occurred in 12.2% of participants on tirzepatide and 13.1% on dulaglutide (HR 0.92, 95.3% CI 0.83–1.01). Tirzepatide met the noninferiority criterion. The trial did not establish superiority.',
+        pmid: '41406444',
+      },
+      {
+        name: 'SURPASS-2', arm: 'Tirzepatide vs semaglutide', duration: '40 weeks',
+        endpoint: 'Change in HbA1c in type 2 diabetes',
+        result: 'Mean HbA1c fell by 2.30 percentage points in the tirzepatide 15 mg group and by 1.86 points in the semaglutide group.',
+        note: 'The comparator was semaglutide 1 mg for diabetes. This trial did not test the Wegovy obesity dose.',
+        pmid: '34170647',
+      },
     ],
     tables: [
       {
         title: 'Synthesis & manufacturing',
+        includeAcylation: true,
         note: 'A credible certificate of analysis is the minimum bar for research-grade material of either compound.',
         rows: [
           { dim: 'Chain length', a: '31 AA', b: '39 AA — more coupling cycles, more deletion impurities' },
-          { dim: 'Acylation', a: 'C18 fatty-diacid on Lys34 (γGlu/mini-PEG linker)', b: 'C20 fatty-diacid on Lys26 (modified linker)' },
           { dim: 'Receptor design', a: 'Native GLP-1 backbone with Aib substitutions', b: 'Chimeric GIP/GLP-1 — de novo pharmacophore' },
           { dim: 'Analytical', a: 'RP-HPLC + SEC + MS', b: 'Same, plus more complex impurity profile' },
         ],
@@ -163,7 +180,7 @@ export const COMPARISONS: Comparison[] = [
     },
     faqs: [
       { q: 'What is the main difference between semaglutide and tirzepatide?', a: 'Semaglutide activates only the GLP-1 receptor (mono-agonism). Tirzepatide simultaneously activates both the GIP and GLP-1 receptors (dual agonism). This additional GIP-receptor engagement is associated with larger body-weight reductions in both placebo-controlled and direct head-to-head trials.' },
-      { q: 'Which produces more weight loss — semaglutide or tirzepatide?', a: 'In the SURMOUNT-5 direct head-to-head trial, tirzepatide 15 mg achieved approximately 21% mean body-weight reduction vs approximately 13% for semaglutide 2.4 mg over 72 weeks. The difference was statistically significant on the primary endpoint. Individual responses vary, and these are population means — not predictions for any individual.' },
+      { q: 'Which produces more weight loss — semaglutide or tirzepatide?', a: 'In the SURMOUNT-5 direct head-to-head trial, mean weight loss at 72 weeks was 20.2% with tirzepatide and 13.7% with semaglutide under the modified treatment-regimen estimand (PMID 40353578). The difference was statistically significant on the primary endpoint. Individual responses vary, and these are population means — not predictions for any individual.' },
       { q: 'Are Ozempic and Mounjaro the same as Wegovy and Zepbound?', a: 'Ozempic and Wegovy are both semaglutide at different doses: Ozempic (≤2 mg) for type 2 diabetes; Wegovy (2.4 mg) for chronic weight management. Mounjaro (≤15 mg) is tirzepatide for type 2 diabetes and Zepbound is tirzepatide for weight management. The active compound is the same in each pair; dose, labeling, and FDA indication differ.' },
       { q: 'What does GIP add to GLP-1 agonism?', a: 'GIP provides a complementary insulinotropic signal through pancreatic GIPR and potentially an adipose-tissue signal through peripheral GIPR. In tirzepatide, co-activation of both receptor types is hypothesized to produce synergistic satiety and metabolic effects exceeding GLP-1 agonism alone — supported by the magnitude of weight loss in trials.' },
       { q: 'How does retatrutide compare to both?', a: 'Retatrutide (LY3437943) adds glucagon-receptor agonism to the GIP/GLP-1 dual mechanism — a triple agonist. In Phase 2 trials it reported approximately 24% mean body-weight reduction at the highest dose, exceeding both semaglutide and tirzepatide data. It remains investigational and is not FDA-approved.' },
