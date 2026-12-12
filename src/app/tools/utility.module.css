@@ -1,0 +1,253 @@
+.tool {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(28px, 5vw, 76px) clamp(16px, 4vw, 48px) 96px;
+  font-size: 14px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.tool header {
+  margin-bottom: 30px;
+}
+.tool small,
+.tool th {
+  font:
+    600 11px/1.5 var(--font-geist-mono),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+}
+.tool h1,
+.tool h2,
+.tool strong {
+  font-family: var(--font-space-grotesk), sans-serif;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.tool h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  max-width: 940px;
+  margin: 12px 0;
+}
+.tool h2 {
+  font-size: 22px;
+}
+.tool p {
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin: 14px 0;
+}
+.tool header p {
+  font-size: 17px;
+}
+.tool section,
+.metrics > div {
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.split,
+.dashboard,
+.fields,
+.metrics {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dashboard {
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
+}
+.fields {
+  gap: 0 12px;
+}
+.metrics {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.metrics > div {
+  margin: 0;
+  padding: 16px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+.tool strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 8px;
+  color: var(--ink-primary);
+}
+.bar,
+.score {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bar:has(h2),
+.gauge .bar {
+  justify-content: space-between;
+}
+.score {
+  margin: 16px 0 24px;
+  align-items: baseline;
+}
+.score strong {
+  font-size: 64px;
+  color: var(--accent-primary);
+}
+.score b {
+  margin-left: auto;
+}
+.tool [data-level='blocker'] {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+.tool [data-level='review'] {
+  color: var(--accent-amber);
+}
+.gauge {
+  margin: 14px 0;
+}
+.tool progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent-primary);
+  display: block;
+  margin-top: 6px;
+}
+.tool progress::-webkit-progress-bar {
+  background: var(--surface-subtle);
+  border-radius: 6px;
+}
+.tool progress::-webkit-progress-value {
+  background: var(--accent-primary);
+  border-radius: 6px;
+}
+.tool label {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  margin: 14px 0 0;
+  min-width: 0;
+}
+.fields label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tool input,
+.tool textarea,
+.tool select,
+.tool button,
+.tool .upload {
+  display: block;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--surface-base);
+  color: var(--ink-primary);
+  font-size: 14px;
+}
+.tool input,
+.tool textarea,
+.tool select {
+  width: 100%;
+  margin-top: 5px;
+}
+.tool textarea {
+  font:
+    13px/1.6 var(--font-geist-mono),
+    monospace;
+  margin-bottom: 12px;
+  resize: vertical;
+}
+.tool button,
+.tool .upload,
+.tool summary {
+  cursor: pointer;
+  font-weight: 550;
+  margin: 0;
+}
+.tool button:hover,
+.tool .upload:hover,
+.tool .upload:focus-within {
+  border-color: var(--accent-primary);
+}
+.tool button[aria-pressed='true'] {
+  color: var(--surface-base);
+  background: var(--accent-primary);
+}
+.tool button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.upload {
+  position: relative;
+  overflow: hidden;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tool details {
+  border-top: 1px solid var(--hairline-strong);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 16px;
+}
+.tool table {
+  width: 100%;
+  min-width: 700px;
+  text-align: left;
+  font-size: 13px;
+}
+.tool td,
+.tool th {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--hairline-strong);
+  max-width: 320px;
+}
+.tool tr:hover {
+  background: var(--fill-strong);
+}
+.numeric td,
+.numeric th {
+  white-space: nowrap;
+  text-align: right;
+}
+.numeric td:first-child,
+.numeric th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface-elevated);
+  text-align: left;
+}
+.tool svg {
+  width: 100%;
+  margin-top: 16px;
+}
+@media (max-width: 880px) {
+  .split,
+  .dashboard {
+    display: block;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+}
