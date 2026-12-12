@@ -22,8 +22,6 @@ import {
   BookOpen,
   Building2,
   Check,
-  Droplets,
-  Factory,
   Flag,
   FlaskConical,
   HelpCircle,
@@ -31,7 +29,6 @@ import {
   Layers,
   Newspaper,
   ShieldCheck,
-  Snowflake,
   Sparkles,
   Syringe,
 } from 'lucide-react'
@@ -46,7 +43,7 @@ import {
 } from '@/lib/peptides'
 import { getAreasForPeptide } from '@/lib/research-areas'
 import Figure from '@/components/Figure'
-import { VialHero } from '@/components/graphics/ResearchVial'
+import { catalogStructure } from '@/lib/peptide-visuals'
 import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
 import IncretinOverview from '@/components/IncretinOverview'
 import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks } from '@/lib/incretins'
@@ -86,6 +83,8 @@ import {
 } from '@/lib/vendors'
 
 const SITE = 'https://americanpeptide.com'
+
+const exploreLink = 'inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline'
 
 // ISR: re-render at most once per day so the live "Latest research" section
 // stays current without rebuilding. External fetches in getLatestResearch are
@@ -215,6 +214,17 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     }
   })
 
+  // Key facts beside the title: the figures a reader scans for first.
+  const residueCount = catalogStructure(peptide).count
+  const keyFacts: [string, string][] = [
+    ['Mass', peptide.molecularWeight != null ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 })} Da` : '—'],
+    ['Length', residueCount ? `${residueCount} aa` : '—'],
+    ['Formula', peptide.molecularFormula ?? '—'],
+    ['FDA', peptide.fdaApproved ? 'Approved' : 'Not approved'],
+    ['Recent trials', String(latest.trials.length)],
+    ['Recent papers', String(latest.articles.length)],
+  ]
+
   const preset = reconPresetFor(peptide.slug)
   const analyticalState = {
     compound: peptide.slug, mw: peptide.molecularWeight, seq: catalogSequence(peptide.sequence),
@@ -289,158 +299,113 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
         <MonographCatalogActions slug={peptide.slug} />
       </header>
 
-      {/* ── Title block ── */}
-      <section className="border-b border-hairline px-4 py-10 md:px-6 md:py-12">
-        <div className="mx-auto max-w-5xl">
+      {/* ── Title block: summary left, key facts right ── */}
+      <section className="border-b border-hairline px-4 pb-8 pt-8 md:px-6 md:pt-10">
+        <div className="mx-auto max-w-6xl">
           {incretin && (
             <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-sm text-ink-muted">
               <Link href="/">Home</Link> / <Link href={parent.path}>{parent.name}</Link> /
               <span aria-current="page">{peptide.name}</span>
             </nav>
           )}
-          <div className="grid items-center gap-4 lg:grid-cols-[3fr_2fr]">
+          <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
             <div className="min-w-0 wrap-anywhere">
-              <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">
+              <p className="mb-2 flex flex-wrap gap-x-3 text-xs font-medium uppercase tracking-widest text-ink-muted">
+                {peptide.categories.map((cat) => (
+                  <Link key={cat} href={`/catalog/category/${cat}`} data-science-category={cat} className="hover:text-accent hover:underline">
+                    {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
+                  </Link>
+                ))}
+              </p>
+              <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">
                 {peptide.name}
               </h1>
               {incretin && (
-                <p className="mb-3 text-sm font-medium text-ink-muted">
+                <p className="mt-2 text-sm font-medium text-ink-muted">
                   {incretin.receptors} receptor agonist · {incretin.status}
                 </p>
               )}
-              <p className="max-w-3xl text-base leading-relaxed text-ink md:text-lg">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink md:text-lg">
                 <GlossaryText text={peptide.shortDescription} />
               </p>
+              {peptide.aliases && peptide.aliases.length > 0 && (
+                <p className="mt-3 text-sm text-ink-muted">
+                  Also known as {peptide.aliases.join(' · ')}
+                </p>
+              )}
+              {/* Page-level evidence rollup (the Standard §3): the LOWEST tier among
+                  the monograph's load-bearing figures, so a reader calibrates before
+                  scrolling. Identity claims are excluded; a page with no empirical
+                  figure shows no floor rather than borrowing one from its chemistry. */}
+              <EvidenceFloor
+                claims={catalogClaims(peptide)}
+                loadBearing={isLoadBearing}
+                className="mt-4"
+              />
             </div>
-            <VialHero compound={peptide} />
-          </div>
-          {/* Page-level evidence rollup (the Standard §3): the LOWEST tier among
-              the monograph's load-bearing figures, so a reader calibrates before
-              scrolling. Identity claims are excluded; a page with no empirical
-              figure shows no floor rather than borrowing one from its chemistry. */}
-          <EvidenceFloor
-            claims={catalogClaims(peptide)}
-            loadBearing={isLoadBearing}
-            className="mt-5"
-          />
-          {peptide.aliases && peptide.aliases.length > 0 && (
-            <p className="my-3 text-sm text-ink-muted">
-              Also known as {peptide.aliases.join(' · ')}
-            </p>
-          )}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {peptide.categories.map((cat) => (
-              <Link
-                key={cat}
-                href={`/catalog/category/${cat}`}
-                data-science-category={cat}
-                className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
-              >
-                {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
-              </Link>
-            ))}
-            {peptide.fdaApproved && (
-              <span className="rounded-md border border-accent/25 bg-accent/[0.08] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
-                FDA Approved
-              </span>
-            )}
+            <dl className="grid grid-cols-2 border-b border-hairline sm:grid-cols-3">
+              {keyFacts.map(([label, value]) => (
+                <div key={label} className="border-t border-hairline py-3 pr-3">
+                  <dt className="text-xs font-medium uppercase tracking-widest text-ink-muted">{label}</dt>
+                  <dd className="mt-1 font-scientific text-base font-semibold text-ink wrap-anywhere sm:text-lg">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <nav aria-label="Explore" className="mt-5 flex flex-wrap gap-2 text-xs">
+          <nav aria-label="Explore" className="mt-6 flex flex-wrap gap-x-5 text-sm">
             {/* The Agent prompt sits at the foot of a long page; this brings it
                 into the first screen. */}
-            <a
-              href="#ask-agent"
-              className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-semibold text-accent hover:bg-accent/20"
-            >
-              Ask the Agent about {peptide.name}
-            </a>
+            <a href="#ask-agent" className={exploreLink}>Ask the Agent about {peptide.name}</a>
             {areas.map((area) => (
-              <Link
-                key={area.slug}
-                href={`/research-areas/${area.slug}`}
-                className="rounded-full border border-accent/30 px-3 py-1 text-accent hover:bg-accent/10"
-              >
+              <Link key={area.slug} href={`/research-areas/${area.slug}`} className={exploreLink}>
                 {area.label} research
               </Link>
             ))}
-            <Link href="/synthesis" className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
-              Synthesis guide
-            </Link>
-            <Link href={calcHandoffHref} className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
-              Reconstitution calculator
-            </Link>
-            <Link href={toolHref('coa', analyticalState)} className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
-              COA decoder
-            </Link>
-            <Link href="/methodology" className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
-              Methodology
-            </Link>
-            <Link href="/us-peptides" className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
-              US sourcing standard
-            </Link>
             {headToHeads.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/compare/${item.slug}`}
-                className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent"
-              >
+              <Link key={item.slug} href={`/compare/${item.slug}`} className={exploreLink}>
                 {item.aName} vs {item.bName}
               </Link>
             ))}
           </nav>
-          <LastUpdated
-            date={latest.fetchedAt}
-            label="Research refreshed"
-            className="mt-4 text-[11px] text-ink-subtle"
-          />
-          <WatchButton slug={peptide.slug} />
+          <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <LastUpdated
+              date={latest.fetchedAt}
+              label="Research refreshed"
+              className="text-xs text-ink-muted"
+            />
+            <WatchButton slug={peptide.slug} />
+          </div>
         </div>
       </section>
 
-      {incretin && <IncretinOverview current={incretin} />}
-      <CompoundDossier view={view} compare={compareRows} />
-
-      {/* ── Body grid ── */}
-      <section className="px-4 py-10 md:px-6 md:py-12">
-        <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[125px_minmax(0,1fr)_300px] xl:gap-7">
-          <MonographJumpRail sections={[
-            { id: 'identity', label: 'Identity' },
-            { id: 'overview', label: 'Overview' },
-            ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
-            { id: 'production', label: 'Production' },
-            { id: 'sources', label: 'Sourcing' },
-            { id: 'references', label: 'References' },
-          ]} />
-          {/* Main column */}
-          <div className="min-w-0 space-y-6 md:space-y-8">
-            {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
-              <Block title="How the chain is used">
-                <div className="rounded-2xl border border-hairline bg-fill p-4 text-ink">
-                  <ThymosinBeta4Figure />
-                </div>
-              </Block>
-            )}
-
-            <section id="identity" aria-labelledby="monograph-identity" className="monograph-section bench-panel p-4 sm:p-6">
-              <h2 id="monograph-identity" className="mb-4 text-2xl font-semibold text-ink">Identity</h2>
-              <ResidueInspectionProvider key={peptide.slug}>
-                <div className="mb-4">
-                  <h3 className="mb-2 text-sm font-medium">Primary structure</h3>
-                  <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
-                </div>
-                <CompoundStructureCard inlineOnly
-                  peptide={peptide}
-                  id="monograph-structure"
-                  cid={verification?.cid ?? peptide.pubchemCid}
-                  formula={peptide.molecularFormula}
-                  molecularWeight={peptide.molecularWeight}
-                  name={peptide.name}
-                  formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
-                  weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
-                />
-                <AnalyticalMassLab mw={peptide.molecularWeight} raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
-              </ResidueInspectionProvider>
+      {/* ── Tools strip: sequence, structure and mass, full width ── */}
+      <section id="identity" aria-labelledby="monograph-identity" className="monograph-section border-b border-hairline bg-panel px-4 py-8 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 id="monograph-identity" className="text-2xl font-semibold text-ink">Sequence, structure &amp; mass</h2>
+            <nav aria-label={`${peptide.name} instruments`} className="flex flex-wrap gap-x-5 text-sm">
+              <Link href={calcHandoffHref} className={exploreLink}>Reconstitution calculator</Link>
+              <Link href={toolHref('coa', analyticalState)} className={exploreLink}>COA decoder</Link>
+              <Link href="/synthesis" className={exploreLink}>Synthesis guide</Link>
+            </nav>
+          </div>
+          <ResidueInspectionProvider key={peptide.slug}>
+            <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+              <CompoundStructureCard inlineOnly
+                peptide={peptide}
+                id="monograph-structure"
+                cid={verification?.cid ?? peptide.pubchemCid}
+                formula={peptide.molecularFormula}
+                molecularWeight={peptide.molecularWeight}
+                name={peptide.name}
+                formulaEvidence={mfClaim && <TierBadge claim={mfClaim} showDate />}
+                weightEvidence={mwClaim && <TierBadge claim={mwClaim} showDate />}
+              />
+              <AnalyticalMassLab mw={peptide.molecularWeight} raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
+            </div>
+          </ResidueInspectionProvider>
               {(peptide.cas || peptide.uniprotId) && (
                 <dl className="mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
                   {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}
@@ -529,19 +494,40 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
-            </section>
+        </div>
+      </section>
+
+      {incretin && <IncretinOverview current={incretin} />}
+
+      {/* ── Body grid ── */}
+      <section className="px-4 py-10 md:px-6 md:py-12">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+          {/* Reading column */}
+          <div className="min-w-0 max-w-3xl space-y-12">
+            {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
+              <Block title="How the chain is used">
+                <div className="rounded-2xl border border-hairline bg-fill p-4 text-ink">
+                  <ThymosinBeta4Figure />
+                </div>
+              </Block>
+            )}
+
 
             <Block id="overview" title="Overview">
-              <p className="text-sm leading-relaxed text-ink/65">
+              <p className="text-base leading-relaxed text-ink">
                 {peptide.description}
               </p>
             </Block>
+
+            <div id="specification" className="monograph-section">
+              <CompoundDossier view={view} compare={compareRows} embedded />
+            </div>
 
             {peptide.background && peptide.background.length > 0 && (
               <Block id="background" title="Background">
                 <div className="space-y-4">
                   {peptide.background.map((para, i) => (
-                    <p key={i} className="text-sm leading-relaxed text-ink/65">
+                    <p key={i} className="text-base leading-relaxed text-ink">
                       {para}
                     </p>
                   ))}
@@ -553,7 +539,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <Block id="mechanism" title="Mechanism">
                 {incretin && <Receptors compound={incretin} />}
                 <PathwayDiagram peptide={peptide} />
-                <p className="text-sm leading-relaxed text-ink/65">
+                <p className="text-base leading-relaxed text-ink-muted">
                   {peptide.mechanism}
                 </p>
               </Block>
@@ -562,15 +548,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             <MindfulPartnerBridge variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
-              <Block title="Key research findings">
-                <ul className="space-y-2.5">
+              <Block id="evidence" title="Key research findings">
+                <ul className="border-b border-hairline">
                   {peptide.keyResearch.map((item, i) => (
-                    <li
-                      key={i}
-                      className="flex gap-2.5 text-sm leading-relaxed text-ink/65"
-                    >
-                      <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-                      <span>{item}</span>
+                    <li key={i} className="border-t border-hairline py-3 text-base leading-relaxed text-ink">
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -581,31 +563,17 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {/* Per-peptide "born here" story — ties the synthesis pipeline to this molecule */}
             <PeptideStory peptide={peptide} />
 
-            {/* Handling, storage & why purity is hard — universal consumer-hardening callout */}
-            <div className="rounded-2xl border border-accent/15 bg-gradient-to-br from-[#7EE0B5]/[0.05] to-transparent p-6">
-              <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
-                  <Factory className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <h2 className="text-sm font-semibold tracking-tight">
-                  Handling, storage &amp; why purity is hard
-                </h2>
-              </div>
-
-              <p className="text-sm leading-relaxed text-ink/65">
+            {/* Handling, storage & why purity is hard */}
+            <Block title="Handling, storage &amp; why purity is hard">
+              <p className="text-base leading-relaxed text-ink">
                 {peptide.synthesisNotes ??
                   `Producing ${peptide.name} to a genuine purity spec means solid-phase synthesis, preparative HPLC purification, and batch quality control — none of it cheap, and none of it something you can verify by eye.`}
               </p>
-
               {(peptide.synthesisDifficulty ||
                 (peptide.syntheticFeatures && peptide.syntheticFeatures.length > 0)) && (
-                <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
                   {peptide.synthesisDifficulty && (
-                    <span
-                      className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent"
-                      title="Relative difficulty of synthesizing and purifying to a genuine spec"
-                    >
-                      <FlaskConical className="h-3 w-3" />
+                    <span title="Relative difficulty of synthesizing and purifying to a genuine spec">
                       {SYNTHESIS_DIFFICULTY_LABEL[peptide.synthesisDifficulty]} synthesis
                     </span>
                   )}
@@ -614,80 +582,55 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       key={f}
                       href={`/catalog?synthesis=${encodeURIComponent(f)}`}
                       title={`Browse peptides with: ${f}`}
-                      className="inline-flex items-center rounded-full border border-hairline bg-fill px-2.5 py-1 text-[11px] font-medium text-ink/60 transition-colors hover:border-accent/30 hover:bg-accent/[0.06] hover:text-accent"
+                      className="text-accent underline-offset-4 hover:underline"
                     >
                       {f}
                     </Link>
                   ))}
-                </div>
+                </p>
               )}
-
               {(peptide.storage || peptide.handling) && (
-                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                <dl className="mt-4 border-b border-hairline">
                   {peptide.storage && (
-                    <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-                      <dt className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
-                        <Snowflake className="h-3 w-3" />
-                        Storage
-                      </dt>
-                      <dd className="text-[12.5px] leading-relaxed text-ink/60">
-                        {peptide.storage}
-                      </dd>
+                    <div className="grid gap-1 border-t border-hairline py-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                      <dt className="text-sm font-medium text-ink-muted">Storage</dt>
+                      <dd className="text-sm leading-relaxed text-ink">{peptide.storage}</dd>
                     </div>
                   )}
                   {peptide.handling && (
-                    <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-                      <dt className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
-                        <Droplets className="h-3 w-3" />
-                        Handling
-                      </dt>
-                      <dd className="text-[12.5px] leading-relaxed text-ink/60">
-                        {peptide.handling}
-                      </dd>
+                    <div className="grid gap-1 border-t border-hairline py-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                      <dt className="text-sm font-medium text-ink-muted">Handling</dt>
+                      <dd className="text-sm leading-relaxed text-ink">{peptide.handling}</dd>
                     </div>
                   )}
                 </dl>
               )}
-
-              <div className="mt-4 rounded-xl border border-hairline bg-fill px-4 py-3">
-                <p className="text-[12.5px] leading-relaxed text-ink-subtle">
-                  <span className="font-semibold text-ink/75">
-                    Don&apos;t judge a vial by its cake.
-                  </span>{' '}
-                  A fluffy, good-looking lyophilized powder reflects bulking
-                  agents and freeze-drying parameters — not purity. Insist on a
-                  batch-specific certificate of analysis.
-                </p>
-                {incretin && <div className="max-w-52"><Figure name={peptide.name} subject="cake" /></div>}
-              </div>
-
-              <Link
-                href="/synthesis"
-                className="group mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent"
-              >
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                <span className="font-semibold text-ink">Don&apos;t judge a vial by its cake.</span>{' '}
+                A fluffy, good-looking lyophilized powder reflects bulking agents and freeze-drying
+                parameters — not purity. Insist on a batch-specific certificate of analysis.
+              </p>
+              {incretin && <div className="mt-3 max-w-52"><Figure name={peptide.name} subject="cake" /></div>}
+              <Link href="/synthesis" className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent">
                 How peptides are made — the full pipeline
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-            </div>
+            </Block>
 
             {peptide.researchAreas && peptide.researchAreas.length > 0 && (
               <Block title="Research areas">
-                <ul className="grid gap-2 sm:grid-cols-2">
+                <ul className="grid gap-x-8 border-b border-hairline sm:grid-cols-2">
                   {peptide.researchAreas.map((area) => {
                     const specific = incretin && researchLinks[area]
                     const guide = RESEARCH_AREAS.find((item) =>
                       item.matchers.some((matcher) => area.toLowerCase().includes(matcher)),
                     )
                     return (
-                    <li
-                      key={area}
-                      className="flex items-center gap-2 rounded-lg border border-hairline bg-fill px-3 py-2 text-sm text-ink/65"
-                    >
-                      <FlaskConical className="h-3.5 w-3.5 text-accent" />
+                    <li key={area} className="border-t border-hairline py-2.5 text-sm text-ink">
                       {specific ? (
-                        <Link href={specific[0]} className="hover:text-accent">{specific[1]}</Link>
+                        <Link href={specific[0]} className="text-accent underline-offset-4 hover:underline">{specific[1]}</Link>
                       ) : guide ? (
-                        <Link href={`/research-areas/${guide.slug}`} className="hover:text-accent">
+                        <Link href={`/research-areas/${guide.slug}`} className="text-accent underline-offset-4 hover:underline">
                           {area} research
                         </Link>
                       ) : (
@@ -702,14 +645,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {areas.length > 0 && (
               <Block title="Research-area guides">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-5">
                   {areas.map((a) => (
-                    <Link
-                      key={a.slug}
-                      href={`/research-areas/${a.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink/60 transition-colors hover:border-accent/30 hover:text-accent"
-                    >
-                      <FlaskConical className="h-3 w-3 text-accent" />
+                    <Link key={a.slug} href={`/research-areas/${a.slug}`} className={exploreLink}>
                       {a.label}
                     </Link>
                   ))}
@@ -738,19 +676,19 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                         <FlaskConical className="h-3.5 w-3.5 text-accent" />
                         Recent trials
                       </h3>
-                      <ul className="space-y-2">
+                      <ul className="border-b border-hairline">
                         {latest.trials.map((t) => (
-                          <li key={t.nctId}>
+                          <li key={t.nctId} className="border-t border-hairline">
                             <a
                               href={t.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group block rounded-lg border border-hairline bg-fill px-3 py-2.5 transition-colors hover:border-accent/30"
+                              className="group block py-2.5"
                             >
-                              <span className="block text-sm leading-snug text-ink/75 group-hover:text-ink/90">
+                              <span className="block text-sm leading-snug text-ink group-hover:text-accent group-hover:underline">
                                 {t.title}
                               </span>
-                              <span className="mt-1 block text-[11px] text-ink-subtle">
+                              <span className="mt-1 block text-xs text-ink-muted">
                                 {[t.status, t.phase].filter(Boolean).map((item) => `${item} · `)}
                                 <span className="scientific-badge">{t.nctId}</span>
                               </span>
@@ -766,19 +704,19 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                         <Newspaper className="h-3.5 w-3.5 text-accent" />
                         Recent publications
                       </h3>
-                      <ul className="space-y-2">
+                      <ul className="border-b border-hairline">
                         {latest.articles.map((a) => (
-                          <li key={a.pmid}>
+                          <li key={a.pmid} className="border-t border-hairline">
                             <a
                               href={a.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group block rounded-lg border border-hairline bg-fill px-3 py-2.5 transition-colors hover:border-accent/30"
+                              className="group block py-2.5"
                             >
-                              <span className="block text-sm leading-snug text-ink/75 group-hover:text-ink/90">
+                              <span className="block text-sm leading-snug text-ink group-hover:text-accent group-hover:underline">
                                 {a.title}
                               </span>
-                              <span className="mt-1 block text-[11px] text-ink-subtle">
+                              <span className="mt-1 block text-xs text-ink-muted">
                                 {[a.journal, a.date].filter(Boolean).map((item) => `${item} · `)}
                                 <span className="font-scientific">PMID {a.pmid}</span>
                               </span>
@@ -806,58 +744,49 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {peptide.faqs && peptide.faqs.length > 0 && (
-              <div>
-                <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                  <HelpCircle className="h-3.5 w-3.5" />
-                  Frequently asked questions
-                </h2>
-                <div className="space-y-3">
+              <Block id="questions" title="Frequently asked questions">
+                <div className="border-b border-hairline">
                   {peptide.faqs.map((f) => (
                     <details
                       key={f.q}
-                      className="group rounded-xl border border-hairline bg-fill p-5 [&_summary::-webkit-details-marker]:hidden"
+                      className="group border-t border-hairline [&_summary::-webkit-details-marker]:hidden"
                     >
-                      <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-ink/85">
+                      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-2 text-base font-semibold text-ink">
                         {f.q}
-                        <span className="text-ink-subtle transition-transform group-open:rotate-45">
+                        <span aria-hidden="true" className="text-accent transition-transform group-open:rotate-45">
                           +
                         </span>
                       </summary>
-                      <p className="mt-3 text-sm leading-relaxed text-ink-subtle">
+                      <p className="pb-4 text-base leading-relaxed text-ink-muted">
                         {f.a}
                       </p>
                     </details>
                   ))}
                 </div>
-              </div>
+              </Block>
             )}
 
             {components.length > 0 && (
               <Block title="Components">
-                <p className="mb-3 text-sm leading-relaxed text-ink/60">
+                <p className="mb-3 text-base leading-relaxed text-ink-muted">
                   {peptide.name} is a blend. Each component is a single
                   compound with its own catalog monograph — purity, mechanism,
                   and research are documented per component below.
                 </p>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <ul className="grid gap-x-8 sm:grid-cols-2">
                   {components.map((c) => (
                     <RelatedCard key={c.slug} peptide={c} />
                   ))}
-                </div>
+                </ul>
               </Block>
             )}
 
             {partOfBlends.length > 0 && (
               <Block title="Found in these blends">
-                <div className="flex flex-wrap gap-2">
-                  {partOfBlends.map((b) => <Link key={b.slug + '-simulate'} className="text-sm underline" href={componentBlendHref(b.components ?? [])}>Simulate {b.name}</Link>)}
+                <div className="flex flex-wrap gap-x-5">
+                  {partOfBlends.map((b) => <Link key={b.slug + '-simulate'} className={exploreLink} href={componentBlendHref(b.components ?? [])}>Simulate {b.name}</Link>)}
                   {partOfBlends.map((b) => (
-                    <Link
-                      key={b.slug}
-                      href={`/catalog/${b.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-fill px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent/25 hover:bg-fill-strong"
-                    >
-                      <Layers className="h-3 w-3 text-accent" />
+                    <Link key={b.slug} href={`/catalog/${b.slug}`} className={exploreLink}>
                       {b.name}
                     </Link>
                   ))}
@@ -878,11 +807,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {related.length > 0 && (
               <Block title="Related peptides">
-                <div className="grid gap-3 sm:grid-cols-3">
+                <ul className="grid gap-x-8 sm:grid-cols-3">
                   {related.map((r) => (
                     <RelatedCard key={r.slug} peptide={r} />
                   ))}
-                </div>
+                </ul>
               </Block>
             )}
 
@@ -908,7 +837,18 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </div>
 
           {/* Sidebar */}
-          <aside className="space-y-6">
+          <aside className="space-y-8">
+            <MonographJumpRail sections={[
+              { id: 'identity', label: 'Sequence & mass' },
+              { id: 'overview', label: 'Overview' },
+              { id: 'specification', label: 'Specification' },
+              ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
+              ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),
+              { id: 'production', label: 'Production' },
+              ...(peptide.faqs?.length ? [{ id: 'questions', label: 'Questions' }] : []),
+              { id: 'sources', label: 'Sourcing' },
+              { id: 'references', label: 'References' },
+            ]} />
             {/* Reference figures — the calculator's preset for this compound,
                 each number carrying its claim tier. These are curated conventions
                 (community tier, §9), stamped with the presets' curation date. */}
@@ -918,11 +858,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               const fmtAmount = (mcg: number) =>
                 mcg >= 1000 ? `${(mcg / 1000).toLocaleString()} mg` : `${mcg.toLocaleString()} mcg`
               return (
-                <div className="rounded-2xl border border-hairline bg-fill p-5">
-                  <h3 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                <div>
+                  <h3 className="mb-2 border-b-2 border-ink pb-2 text-xs font-semibold uppercase tracking-widest text-ink">
                     Reference figures
                   </h3>
-                  <p className="mb-4 text-[11px] leading-relaxed text-ink-subtle">
+                  <p className="mb-4 text-xs leading-relaxed text-ink-muted">
                     Calculation reference points, not dosing recommendations. Tiered
                     by provenance under the Validation Tier Schema.
                   </p>
@@ -956,7 +896,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     />
                   </dl>
                   {preset.note && (
-                    <p className="mt-3 text-[11px] leading-relaxed text-ink-subtle">{preset.note}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-ink-muted">{preset.note}</p>
                   )}
                   <Link
                     href={calcHandoffHref}
@@ -1009,19 +949,18 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </div>
 
             {/* Further reading — generated authoritative sources */}
-            <div id="references" className="monograph-section rounded-2xl border border-hairline bg-fill p-5">
-              <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-ink">
-                <BookOpen className="h-3.5 w-3.5" />
+            <div id="references" className="monograph-section">
+              <h2 className="mb-2 border-b-2 border-ink pb-2 font-sans text-xs font-semibold uppercase tracking-widest text-ink">
                 Further reading
               </h2>
-              <ul className="space-y-2.5">
+              <ul className="space-y-1">
                 {references.map((r) => (
                   <li key={r.href}>
                     <a
                       href={r.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[13px] text-ink/65 transition-colors hover:text-accent"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-sm text-ink transition-colors hover:text-accent"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-accent" />
                       {r.label}
@@ -1029,7 +968,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[10px] leading-relaxed text-ink/60">
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
                 Links open external databases. AmericanPeptide does not endorse
                 specific results.
               </p>
@@ -1067,7 +1006,7 @@ function Block({
 }) {
   return (
     <div id={id} className={id ? 'monograph-section' : undefined}>
-      <h2 className="mb-4 border-b border-hairline pb-2 text-2xl font-semibold leading-tight text-ink">
+      <h2 className="mb-4 border-b-2 border-ink pb-2 text-2xl font-semibold leading-tight text-ink sm:text-3xl">
         {title}
       </h2>
       {children}
@@ -1381,18 +1320,12 @@ function VendorCard({
 
 function RelatedCard({ peptide }: { peptide: Peptide }) {
   return (
-    <Link
-      href={`/catalog/${peptide.slug}`}
-      className="group flex flex-col rounded-xl border border-hairline bg-fill p-4 transition-colors hover:border-accent/25 hover:bg-fill-strong"
-    >
-      <h3 className="mb-1.5 text-sm font-semibold">{peptide.name}</h3>
-      <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-subtle">
-        {peptide.shortDescription}
-      </p>
-      <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
-        View
-        <ArrowRight className="h-3 w-3" />
-      </span>
-    </Link>
+    <li className="border-t border-hairline py-4">
+      <Link href={`/catalog/${peptide.slug}`} className="group inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-ink hover:text-accent">
+        {peptide.name}
+        <ArrowRight aria-hidden="true" className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5" />
+      </Link>
+      <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
+    </li>
   )
 }
