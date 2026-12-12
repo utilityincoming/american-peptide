@@ -1,5 +1,5 @@
 import { DESIGN_LAB } from '@/lib/page-meta'
-import Link from 'next/link'
+import Link from '@/components/HoverPrefetchLink'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { BrandMark } from './BrandMark'
 
