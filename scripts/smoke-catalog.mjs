@@ -52,6 +52,27 @@ if (process.env.NEXT_PUBLIC_PLATFORM === 'android') {
   process.exit(0)
 }
 
+// Fails when a page scrolls sideways, naming the widest elements that escape
+// the viewport (children of a horizontal scroller or of fixed bars are fine).
+async function assertNoOverflow(page, label) {
+  const { width, scrollWidth, culprits } = await page.evaluate(() => {
+    const width = window.innerWidth
+    const clipped = (el) => {
+      for (let node = el.parentElement; node; node = node.parentElement) {
+        const style = getComputedStyle(node)
+        if (style.position === 'fixed' || /auto|scroll|hidden|clip/.test(style.overflowX)) return true
+      }
+      return false
+    }
+    const culprits = [...document.body.querySelectorAll('*')]
+      .filter((el) => el.getBoundingClientRect().right > width + 1 && getComputedStyle(el).position !== 'fixed' && !clipped(el))
+      .slice(0, 3)
+      .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).trim().split(/\s+/).slice(0, 4).join('.')} (right ${Math.round(el.getBoundingClientRect().right)}px)`)
+    return { width, scrollWidth: document.documentElement.scrollWidth, culprits }
+  })
+  assert(scrollWidth <= width, `${label} scrolls sideways at ${width}px: page is ${scrollWidth}px wide. ${culprits.join('; ')}`)
+}
+
 try {
   for (const viewport of [{ width: 375, height: 640 }, { width: 1280, height: 900 }]) {
     const context = await browser.newContext({ viewport })
@@ -73,6 +94,7 @@ try {
       await page.getByRole('button', { name: 'I understand', exact: true }).click()
 
       await page.getByRole('heading', { name: 'Research peptide catalog' }).waitFor()
+      await assertNoOverflow(page, '/catalog')
       const search = page.getByRole('searchbox', { name: 'Search name or alias' })
       const searchBox = await search.boundingBox()
       assert(searchBox && searchBox.y >= 0 && searchBox.y + searchBox.height <= viewport.height)
@@ -131,6 +153,7 @@ try {
       await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
       await page.getByText(/See the Certificate of Analysis tab on the ABSIM listing/).waitFor()
+      await assertNoOverflow(page, '/catalog/bpc-157')
       const [listing] = await Promise.all([
         context.waitForEvent('page'),
         page.getByRole('link', { name: 'View listing at ABSIM' }).click(),
@@ -140,6 +163,10 @@ try {
         status: 302,
         location: 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide&campaign=ampep',
       })
+      for (const slug of ['semaglutide', 'ghk-cu']) {
+        await page.goto(origin + '/catalog/' + slug)
+        await assertNoOverflow(page, '/catalog/' + slug)
+      }
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
       await context.close()
