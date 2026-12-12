@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify:sitemap": "node scripts/verify-sitemap.mjs",
     "gen:icons": "node scripts/generate-icons.mjs",
     "gen:splash": "node scripts/generate-ios-splash.mjs",
     "gen:screenshots": "npm run build && node scripts/generate-screenshots.mjs",
