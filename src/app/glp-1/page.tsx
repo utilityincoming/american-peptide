@@ -554,7 +554,7 @@ export default function GLP1Page() {
                               {a.name}
                             </span>
                             <span className="text-xs text-ink-subtle">
-                              {a.brands}
+                              <span aria-hidden="true"> · </span>{a.brands}
                             </span>
                           </Link>
                         </td>

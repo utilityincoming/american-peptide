@@ -62,9 +62,9 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
 
   return (
     <div className="bench-well p-3 tabular-nums sm:p-4">
-      <dl className="mb-3 grid grid-cols-3 gap-2 border-b border-hairline pb-3 text-xs text-ink-muted">
+      <dl className={`mb-3 grid ${chain.charge == null ? 'grid-cols-2' : 'grid-cols-3'} gap-2 border-b border-hairline pb-3 text-xs text-ink-muted`}>
         <div><dt>Residues</dt><dd className="font-scientific text-ink">{residues.length}</dd></div>
-        <div><dt>Est. charge at pH 7.4</dt><dd className="font-scientific text-ink">{chain.charge?.toFixed(2) ?? '—'}</dd></div>
+        {chain.charge != null && <div><dt>Est. charge at pH 7.4</dt><dd className="font-scientific text-ink">{chain.charge.toFixed(2)}</dd></div>}
         <div><dt>Hydrophobic</dt><dd className="font-scientific text-ink">{chain.hydrophobicRatio === null ? '—' : `${(chain.hydrophobicRatio * 100).toFixed(0)}%`}</dd></div>
       </dl>
       <div className="mb-2 flex flex-wrap justify-between gap-1 font-scientific text-[11px] text-ink-muted">

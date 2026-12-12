@@ -45,7 +45,7 @@ import Figure from '@/components/Figure'
 import { catalogStructure } from '@/lib/peptide-visuals'
 import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
 import IncretinOverview from '@/components/IncretinOverview'
-import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks } from '@/lib/incretins'
+import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks, referenceEndpoints } from '@/lib/incretins'
 import { curatedPairHref, comparisonsFor } from '@/lib/comparisons'
 import GlossaryText from '@/components/GlossaryText'
 import { monographDescription, monographTitle, fitTitle } from '@/lib/page-meta'
@@ -984,6 +984,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </aside>
         </div>
         <CitationExportBar snapshot={{ title: peptide.name, path: `/catalog/${peptide.slug}`, references: [...references, ...latest.trials.map(t => ({ label: t.title, href: t.url })), ...latest.articles.map(a => ({ label: a.title, href: a.url }))], summary: { sequence: peptide.sequence, molecularWeightDa: peptide.molecularWeight, verification } }} />
+        {incretin && (
+          <nav aria-label="Programmatic access" className="my-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {referenceEndpoints.map(({ href, label }) => (
+              <a key={href} className="text-accent underline" href={href}>{label}</a>
+            ))}
+          </nav>
+        )}
         <RecordCompound slug={peptide.slug} />
         <PartnerExit slug={peptide.slug} compoundName={peptide.name} />
       </section>

@@ -36,3 +36,9 @@ export const researchLinks: Record<string, [string, string]> = {
   'Obstructive sleep apnea': ['/research-areas/weight-loss', 'Obstructive sleep apnea research'],
   'Knee osteoarthritis': ['/catalog/retatrutide#background', 'Knee osteoarthritis research'],
 }
+
+export const referenceEndpoints = [
+  { label: 'Developer documentation', href: '/developers' },
+  { label: 'llms.txt', href: '/llms.txt' },
+  { label: 'MCP endpoint · /api/mcp', href: '/developers#mcp' },
+]

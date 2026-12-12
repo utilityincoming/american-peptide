@@ -385,7 +385,7 @@ curl https://americanpeptide.com/api/keys \\
           </div>
 
           {/* MCP server */}
-          <div>
+          <div id="mcp">
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Connect via MCP
             </h2>
