@@ -1,5 +1,8 @@
-import { getCompoundRecord } from '@/lib/compound-records'
-import { formatResidue, isUnavailable } from '@/lib/compound-record'
+import { Receptors } from '@/components/graphics/IncretinFigures'
+import { StructureDiagram } from '@/components/graphics/StructureDiagram'
+import { incretins } from '@/lib/incretins'
+import { acylationSite } from '@/lib/compound-records'
+import { formatResidue } from '@/lib/compound-record'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -83,16 +86,6 @@ function VerifiedLine({ slug, name }: { slug?: string; name: string }) {
       </span>
     </div>
   )
-}
-
-function acylation(slug?: string) {
-  const sequence = slug && getCompoundRecord(slug)?.sequence
-  const site = sequence && !isUnavailable(sequence) &&
-    sequence.modifications?.residues?.find(item => typeof item !== 'string')
-  if (!site || !sequence || isUnavailable(sequence) || sequence.value[site.local - 1] !== 'K') {
-    throw new Error('Missing or invalid lysine position for ' + slug)
-  }
-  return formatResidue(site)
 }
 
 export default async function ComparePage({ params }: RouteParams) {
@@ -234,6 +227,12 @@ export default async function ComparePage({ params }: RouteParams) {
               </div>
             </section>
 
+            {c.incretinFigures && (
+              <div className="grid items-start gap-3 md:grid-cols-3">
+                {incretins.map(compound => <Receptors key={compound.slug} compound={compound} />)}
+              </div>
+            )}
+
             {/* Column sections (mechanisms) */}
             {c.columnSections?.map((sec) => (
               <section key={sec.title}>
@@ -298,6 +297,21 @@ export default async function ComparePage({ params }: RouteParams) {
             {c.tables?.map((tbl) => (
               <section key={tbl.title}>
                 <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">{tbl.title}</h2>
+                {c.incretinFigures && (
+                  <div className="mb-5 grid min-w-0 items-start gap-4 sm:grid-cols-2">
+                    {[c.aSlug, c.bSlug].map(slug => {
+                      const compound = slug && getPeptideBySlug(slug)
+                      if (!compound) return null
+                      return (
+                        <div key={slug} className="min-w-0">
+                          <h3 className="mb-2 text-sm font-medium">{compound.name}</h3>
+                          <StructureDiagram name={compound.name} formula={compound.molecularFormula}
+                            mass={compound.molecularWeight?.toString() ?? null} sequence={compound.sequence} />
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[480px] text-sm">
                     <ComparisonHeader a={c.aName} b={c.bName} />
@@ -305,8 +319,8 @@ export default async function ComparePage({ params }: RouteParams) {
                       {tbl.includeAcylation && (
                         <tr>
                           <th scope="row" className="py-3 pr-6 text-left text-xs font-medium text-ink-subtle">Acylation</th>
-                          <td className="py-3 pr-6">{acylation(c.aSlug)}</td>
-                          <td className="py-3">{acylation(c.bSlug)}</td>
+                          <td className="py-3 pr-6">{formatResidue(acylationSite(c.aSlug))}</td>
+                          <td className="py-3">{formatResidue(acylationSite(c.bSlug))}</td>
                         </tr>
                       )}
                       {tbl.rows.map((row) => (

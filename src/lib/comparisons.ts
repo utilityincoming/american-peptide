@@ -58,6 +58,7 @@ export interface Comparison {
   headline: string
   intro: string[]
   atAGlance: CompareRow[]
+  incretinFigures?: boolean
   columnSections?: CompareColumns[]
   proseSections?: CompareProse[]
   trials?: CompareTrial[]
@@ -73,6 +74,7 @@ export interface Comparison {
 export const COMPARISONS: Comparison[] = [
   {
     slug: 'semaglutide-vs-tirzepatide',
+    incretinFigures: true,
     updated: '2026-12-12',
     aSlug: 'semaglutide',
     bSlug: 'tirzepatide',
