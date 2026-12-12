@@ -687,7 +687,7 @@ function CompareBar({
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 md:px-10">
         <div className="flex items-center gap-2 text-xs text-ink-subtle">
           <GitCompareArrows className="h-4 w-4 text-accent" />
-          <span className="font-medium text-ink/80">
+          <span className="font-medium text-ink">
             Compare ({selected.length}/{MAX_COMPARE})
           </span>
         </div>
@@ -696,16 +696,16 @@ function CompareBar({
           {peptides.map((p) => (
             <span
               key={p.slug}
-              className="inline-flex items-center gap-1 rounded-md border border-hairline-strong bg-fill-strong py-0.5 pl-2 pr-1 text-[11px] text-ink/75"
+              className="inline-flex items-center gap-1 rounded-full border border-hairline py-0.5 pl-3 pr-1 text-xs text-ink"
             >
               {p.name}
               <button
                 type="button"
                 onClick={() => onRemove(p.slug)}
                 aria-label={`Remove ${p.name}`}
-                className="rounded p-0.5 text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
+                className="inline-flex size-6 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="h-3 w-3" />
               </button>
             </span>
           ))}
@@ -715,14 +715,14 @@ function CompareBar({
           <button
             type="button"
             onClick={onClear}
-            className="rounded-lg px-3 py-1.5 text-xs text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
+            className="inline-flex min-h-11 items-center px-3 text-sm text-ink-muted transition-colors hover:text-ink"
           >
             Clear
           </button>
           {canCompare ? (
             <Link
               href={comparisonHref(selected)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-4 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
             >
               Compare {selected.length} compounds
               <ArrowRight className="h-3.5 w-3.5" />
@@ -730,7 +730,7 @@ function CompareBar({
           ) : (
             <span
               aria-disabled
-              className="cursor-not-allowed rounded-lg border border-hairline bg-fill px-4 py-1.5 text-xs font-medium text-ink-subtle"
+              className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full border border-hairline px-5 text-sm font-medium text-ink-muted"
               title="Select at least 2 peptides to compare"
             >
               Compare
