@@ -1,3 +1,5 @@
+import { getCompoundRecord } from '@/lib/compound-records'
+import { formatResidue, isUnavailable } from '@/lib/compound-record'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -81,6 +83,16 @@ function VerifiedLine({ slug, name }: { slug?: string; name: string }) {
       </span>
     </div>
   )
+}
+
+function acylation(slug?: string) {
+  const sequence = slug && getCompoundRecord(slug)?.sequence
+  const site = sequence && !isUnavailable(sequence) &&
+    sequence.modifications?.residues?.find(item => typeof item !== 'string')
+  if (!site || !sequence || isUnavailable(sequence) || sequence.value[site.local - 1] !== 'K') {
+    throw new Error('Missing or invalid lysine position for ' + slug)
+  }
+  return formatResidue(site)
 }
 
 export default async function ComparePage({ params }: RouteParams) {
@@ -294,6 +306,13 @@ export default async function ComparePage({ params }: RouteParams) {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[480px] text-sm">
                     <tbody className="divide-y divide-hairline">
+                      {tbl.includeAcylation && (
+                        <tr>
+                          <th scope="row" className="py-3 pr-6 text-left text-xs font-medium text-ink-subtle">Acylation</th>
+                          <td className="py-3 pr-6">{acylation(c.aSlug)}</td>
+                          <td className="py-3">{acylation(c.bSlug)}</td>
+                        </tr>
+                      )}
                       {tbl.rows.map((row) => (
                         <tr key={row.dim} className="hover:bg-fill">
                           <td className="w-40 py-3 pr-6 text-xs font-medium text-ink-subtle">{row.dim}</td>

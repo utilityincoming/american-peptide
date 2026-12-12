@@ -14,6 +14,7 @@ export interface CompareRow {
 export interface CompareTable {
   title: string
   rows: CompareRow[]
+  includeAcylation?: boolean
   note?: string
 }
 
@@ -145,10 +146,10 @@ export const COMPARISONS: Comparison[] = [
     tables: [
       {
         title: 'Synthesis & manufacturing',
+        includeAcylation: true,
         note: 'A credible certificate of analysis is the minimum bar for research-grade material of either compound.',
         rows: [
           { dim: 'Chain length', a: '31 AA', b: '39 AA — more coupling cycles, more deletion impurities' },
-          { dim: 'Acylation', a: 'C18 fatty-diacid on Lys34 (γGlu/mini-PEG linker)', b: 'C20 fatty-diacid on Lys26 (modified linker)' },
           { dim: 'Receptor design', a: 'Native GLP-1 backbone with Aib substitutions', b: 'Chimeric GIP/GLP-1 — de novo pharmacophore' },
           { dim: 'Analytical', a: 'RP-HPLC + SEC + MS', b: 'Same, plus more complex impurity profile' },
         ],

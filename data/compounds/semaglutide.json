@@ -29,7 +29,7 @@
       "cTerm": "free acid (-OH)",
       "residues": [
         "Aib2 (GLP-1 position 8)",
-        "Lys20 (GLP-1 position 26) acylated: C18 fatty diacid via γGlu–2×OEG linker",
+        { "local": 20, "reference": "GLP-1 position 26", "acylation": "C18 fatty diacid via γGlu–2×OEG linker" },
         "Arg28 (GLP-1 position 34)"
       ]
     },

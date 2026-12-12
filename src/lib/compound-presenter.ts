@@ -14,7 +14,7 @@
 
 import { API_SITE, API_LICENSE, API_ATTRIBUTION } from './catalog-api'
 import { STATUS_STYLES } from './regulatory-503a'
-import { isUnavailable, type CompoundRecord, type FieldKey } from './compound-record'
+import { formatResidue, isUnavailable, type CompoundRecord, type FieldKey } from './compound-record'
 
 export const UNAVAILABLE_TEXT = 'Not publicly disclosed'
 export const NO_TRIALS_TEXT = 'No registered trials found'
@@ -188,7 +188,7 @@ export function presentCompound(record: CompoundRecord): CompoundView {
     spec.push({ key: 'nTerm', label: 'N-terminus', display: m.nTerm, value: m.nTerm, unavailable: false, mono: false })
     spec.push({ key: 'cTerm', label: 'C-terminus', display: m.cTerm, value: m.cTerm, unavailable: false, mono: false })
     if (m.residues?.length) {
-      const d = m.residues.join('; ')
+      const d = m.residues.map(formatResidue).join('; ')
       spec.push({ key: 'residueMods', label: 'Modifications', display: d, value: d, unavailable: false, mono: false })
     }
     if (record.sequence.notation) {
