@@ -139,28 +139,22 @@ export default function ResearchUseGate() {
           role="region"
           aria-label={TITLE}
           data-research-banner
-          className="fixed inset-x-0 bottom-0 z-[60] px-3 pb-3 sm:px-4 sm:pb-4"
+          className="fixed inset-x-0 bottom-0 z-[60] border-t-2 border-ink bg-surface"
         >
-          <div className="mx-auto grid w-full max-w-3xl grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:gap-3 rounded-xl border border-hairline bg-panel/95 p-3 shadow-[0_8px_30px_rgba(0,0,0,0.28)] backdrop-blur-sm sm:gap-3.5 sm:p-3.5">
-            <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent sm:inline-flex">
-              <FlaskConical className="h-4 w-4" strokeWidth={1.75} />
-            </div>
-            <p className="col-span-2 min-w-0 flex-1 text-xs leading-relaxed text-ink-muted">
-              <span className="font-semibold text-ink">{TITLE}.</span>{' '}
-              A computational research &amp; educational reference —{' '}
-              <span className="text-ink/80">not a medical device</span>. No medical advice,
-              diagnosis, dosing, or offer to sell; AI output requires independent validation.{' '}
-              <a
-                href="/methodology"
-                className="whitespace-nowrap text-ink/60 underline underline-offset-2 hover:text-ink"
-              >
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_auto] items-center gap-x-3 px-4 py-1.5 sm:flex sm:px-6">
+            <p className="col-span-3 row-start-2 min-w-0 pb-1.5 text-xs leading-snug text-ink-muted sm:row-auto sm:flex-1 sm:pb-0">
+              <span className="sr-only font-semibold text-ink sm:not-sr-only">{TITLE}. </span>
+              A computational research &amp; educational reference — not a medical device. No medical
+              advice, diagnosis, dosing, or offer to sell; AI output requires independent validation.{' '}
+              <a href="/methodology" className="whitespace-nowrap text-ink underline underline-offset-2">
                 Our methodology
               </a>
             </p>
+            <span aria-hidden="true" className="text-xs font-semibold text-ink sm:hidden">{TITLE}</span>
             <button
               type="button"
               onClick={acknowledge}
-              className="shrink-0 justify-self-start rounded-lg bg-[#7EE0B5] px-3.5 py-1.5 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+              className="min-h-11 shrink-0 px-2 text-xs font-semibold text-accent underline underline-offset-4"
             >
               I understand
             </button>
@@ -168,7 +162,7 @@ export default function ResearchUseGate() {
               type="button"
               onClick={acknowledge}
               aria-label="Dismiss notice"
-              className="-m-1 shrink-0 rounded-lg p-1 text-ink-subtle transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+              className="-mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-ink-subtle hover:text-ink"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>

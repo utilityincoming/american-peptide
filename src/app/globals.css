@@ -609,3 +609,9 @@ svg[role="img"] {
 html[data-research-ack] [data-research-banner] {
   display: none;
 }
+
+/* Reserve the banner's measured height (set by ResearchUseGate) at the end of
+   the page, so the last of any page can scroll clear of it. */
+body {
+  padding-bottom: var(--research-banner-height, 0px);
+}
