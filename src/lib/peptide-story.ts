@@ -184,7 +184,7 @@ export function buildPeptideStory(p: Peptide): PeptideStory {
       stage: 'spps',
       icon: 'Cpu',
       title: 'Built residue by residue',
-      body: parts.join(' '),
+      body: p.story?.assembly ?? parts.join(' '),
     })
   }
 
@@ -207,7 +207,7 @@ export function buildPeptideStory(p: Peptide): PeptideStory {
       stage: 'purification',
       icon: 'Filter',
       title: 'Purity is won here',
-      body: parts.join(' '),
+      body: p.story?.purification ?? parts.join(' '),
     })
   }
 

@@ -49,6 +49,7 @@ export interface Peptide {
   handling?: string
   /** Synthesis context — sequence length, difficult couplings, why purity is hard for this peptide. */
   synthesisNotes?: string
+  story?: { assembly: string; purification: string }
   /**
    * Omit from forward-facing catalog browse (catalog grid, category pages,
    * compounds hub, homepage catalog counts). The entry stays fully present
@@ -170,7 +171,11 @@ const SEED_PEPTIDES: Peptide[] = [
     // Backbone only. Aib8 is written as Ala (same charge). Lys26 carries the
     // C18 diacid and is not a free amine; Arg34 replaces Lys34.
     sequence:
-      'HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Aib8 as Ala; Lys26 acylated, Arg34)',
+      'HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Aib2 as Ala; acylated lysine, Arg28)',
+    story: {
+      assembly: 'Semaglutide has a 31-residue backbone. Two numbering systems describe the same chain, so a sequence check must distinguish positions in the analog from those in native GLP-1. The fatty diacid attaches through a linker.',
+      purification: 'For semaglutide, a batch can contain peptides with the expected backbone but a different side chain. The chromatogram shows how well those components separate, while mass data help check the identity of the main peak.',
+    },
     synthesisNotes:
       'Beyond its 31-residue chain, semaglutide carries a fatty-diacid side chain on a linker — extra synthetic steps that each add cost and another opportunity for impurities to form. Genuine material is purified to a defined spec and documented on a certificate of analysis, never judged by appearance.',
     storage:
@@ -297,7 +302,11 @@ const SEED_PEPTIDES: Peptide[] = [
     fdaApproved: true,
     // Backbone only. Aib2 is written as Ala. The C20 diacid is on Lys20.
     sequence:
-      'YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; Lys20 acylated; C-terminal amide)',
+      'YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; acylated lysine; C-terminal amide)',
+    story: {
+      assembly: 'Tirzepatide spans 39 residues and includes two Aib residues. The sequence record also specifies a C-terminal amide and a lipid linker. A one-letter backbone alone leaves those features out.',
+      purification: 'A missing residue can leave a chain very similar to intact tirzepatide. A batch report should distinguish the area of the main chromatographic peak from evidence that the peak has the expected molecular mass.',
+    },
     synthesisNotes:
       'At 39 residues with a fatty-acid chain and a dual-receptor design, tirzepatide is a long, demanding synthesis — more coupling cycles mean more deletion and truncation impurities for purification to remove. Its length is exactly why a credible purity figure and an actual chromatogram matter here.',
     storage:
@@ -372,6 +381,10 @@ const SEED_PEPTIDES: Peptide[] = [
         a: RESEARCH_COA_ANSWER,
       },
     ],
+    story: {
+      assembly: 'The 39-residue retatrutide chain includes 2-methylleucine and two Aib residues. Its lipid attachment site differs from the other incretin analogs, so the modification map matters as much as the chain length.',
+      purification: 'Retatrutide has a defined modification pattern. A matching intact mass alone cannot establish where a modification sits. A purity percentage describes the chromatographic separation and does not establish the sequence.',
+    },
     cas: '2381089-83-2',
     sequence: 'YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS (Aib2 and Aib20 as Ala; 2-methyl-Leu13 as Leu; Lys17 acylated; Ser39 amide)',
     molecularWeight: 4731.42,
