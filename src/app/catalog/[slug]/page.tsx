@@ -1,3 +1,4 @@
+import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
@@ -553,7 +554,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     </li>
                   ))}
                 </ul>
-                {incretin && <TrialCharts />}
+                {incretin && <><EstimandTable slug={incretin.slug} /><TrialCharts /></>}
               </Block>
             )}
 

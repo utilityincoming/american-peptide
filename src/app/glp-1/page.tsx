@@ -1,3 +1,4 @@
+import { ESTIMAND_ROWS } from '@/lib/estimands'
 import { Receptors } from '@/components/graphics/IncretinFigures'
 import { incretinFor } from '@/lib/incretins'
 import type { Metadata } from 'next'
@@ -268,16 +269,6 @@ const AGONISTS = [
     accent: 'var(--hue-orange)',
     highlight: false,
   },
-]
-
-// TRIUMPH-1 (Phase 3, n=2,339, 80 weeks) as reported under both pre-declared
-// estimands. Kept as one table so the two columns can never drift apart — the
-// mistake this section exists to teach readers to spot.
-const ESTIMAND_ROWS = [
-  { arm: 'Retatrutide 12 mg', efficacy: '−28.3%', regimen: '−25.0%' },
-  { arm: 'Retatrutide 9 mg', efficacy: '−25.9%', regimen: '−23.7%' },
-  { arm: 'Retatrutide 4 mg', efficacy: '−19.0%', regimen: '−17.6%' },
-  { arm: 'Placebo', efficacy: '−2.2%', regimen: '−3.9%' },
 ]
 
 const FAQS = [
@@ -601,7 +592,7 @@ export default function GLP1Page() {
             </section>
 
             {/* How to read the headline number */}
-            <section>
+            <section id="estimands">
               <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 How to read a weight-loss number
               </h2>
