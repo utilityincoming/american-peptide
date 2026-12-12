@@ -4,19 +4,19 @@ import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } fr
 import MotifSnippet from '@/components/MotifSnippet'
 import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
-import CatalogTelemetryBar, { MASS_SCALE_LEGEND } from '@/components/CatalogTelemetryBar'
+import { catalogStructure } from '@/lib/peptide-visuals'
+import Link from '@/components/HoverPrefetchLink'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
-import Link from 'next/link'
 import {
   ArrowRight,
   Check,
-  FlaskConical,
   GitCompareArrows,
-  LayoutGrid,
   List,
   Plus,
   Search,
+  SlidersHorizontal,
+  Table2,
   X,
 } from 'lucide-react'
 // Taxonomy only: the catalog records arrive as slim CatalogCard props from the
@@ -35,6 +35,8 @@ import { useComparisonSelection } from '@/lib/use-comparison-selection'
 import { catalogEntryHref } from '@/lib/catalog-return'
 
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
+
+const introLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline'
 
 // Synthetic-feature facet — derived from the catalog so the chip row stays in
 // sync with the data. Ordered by how many peptides carry each feature.
@@ -126,8 +128,11 @@ export default function CatalogBrowser({
   const active = CATEGORIES.find((c) => c.id === category)?.id ?? null
   const feature = FEATURES.find((f) => f === params.get('synthesis')) ?? null
   const difficulty = DIFFICULTIES.find((d) => d === params.get('difficulty')) ?? null
-  const [synthesisOverride, setSynthesisOverride] = useState<boolean | null>(null)
-  const synthesisOpen = synthesisOverride ?? Boolean(feature || difficulty)
+  // Advanced filters stay closed until asked; a deep link that sets one opens them.
+  const advancedCount = [feature, difficulty, params.get('minDa'), params.get('maxDa'), params.get('fda'), params.get('sequence'), params.get('exact')]
+    .filter(Boolean).length
+  const [filtersOverride, setFiltersOverride] = useState<boolean | null>(null)
+  const filtersOpen = filtersOverride ?? advancedCount > 0
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const knownSlugs = useMemo(() => new Set(bySlug.keys()), [bySlug])
   const { selected, setSelected } = useComparisonSelection(knownSlugs)
@@ -228,271 +233,126 @@ export default function CatalogBrowser({
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-8 md:px-10 md:py-16">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent/[0.06] blur-3xl"
-        />
-        <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
-          <div>
-            <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-              Research peptide catalog
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-              Browse a curated reference of {stats.count} research peptides. Each entry
-              captures mechanism, sequence, structure, and the research areas it’s
-              studied for — with manufacturing and quality context from the synthesis guide.
-            </p>
-
-            {/* In-section features, surfaced on the page instead of a sub-nav.
-                Compare also works inline — tick peptides below to stack the bar. */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href="/compounds" className="text-sm font-medium text-accent hover:underline">
-                Compound Search
-              </Link>
-              <Link
-                href="/catalog/compare"
-                className="inline-flex items-center gap-2 rounded-xl border border-hairline-strong px-5 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:border-accent/30 hover:text-ink"
-              >
-                <GitCompareArrows className="h-4 w-4 text-accent" />
-                Compare Catalog Peptides
-              </Link>
-              <Link
-                href="/workspace"
-                className="inline-flex items-center gap-2 rounded-xl border border-hairline-strong px-5 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:border-accent/30 hover:text-ink"
-              >
-                <LayoutGrid className="h-4 w-4 text-accent" />
-                Saved Workspace
-              </Link>
-            </div>
-          </div>
-
-          {/* Decorative molecular-chain graphic + catalog snapshot */}
-          <div className="hidden lg:block">
-            <div className="relative overflow-hidden rounded-2xl border border-hairline bg-fill/80 p-5 backdrop-blur">
-              <svg
-                aria-hidden
-                viewBox="0 0 360 180"
-                className="h-40 w-full"
-                fill="none"
-              >
-                <defs>
-                  <linearGradient id="amp-bond" x1="0" y1="0" x2="360" y2="180" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#7EE0B5" stopOpacity="0.15" />
-                    <stop offset="50%" stopColor="#7EE0B5" stopOpacity="0.65" />
-                    <stop offset="100%" stopColor="#D2FBE6" stopOpacity="0.2" />
-                  </linearGradient>
-                </defs>
-                {/* Backbone wave */}
-                <path
-                  d="M24 120 C 64 40, 110 40, 150 96 C 190 152, 236 152, 276 80 C 300 38, 326 42, 340 64"
-                  stroke="url(#amp-bond)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                {/* Secondary hydrogen-bond / disulfide arcs */}
-                <path
-                  d="M68 68 Q 150 18 232 122"
-                  stroke="#7EE0B5"
-                  strokeOpacity="0.22"
-                  strokeWidth="1.25"
-                  strokeDasharray="4 4"
-                />
-                <path
-                  d="M110 56 Q 180 140 276 80"
-                  stroke="#D2FBE6"
-                  strokeOpacity="0.18"
-                  strokeWidth="1.25"
-                  strokeDasharray="3 4"
-                />
-                {/* Residue nodes */}
-                {[
-                  { cx: 24, cy: 120, r: 5, accent: false },
-                  { cx: 68, cy: 68, r: 7, accent: true },
-                  { cx: 110, cy: 56, r: 5, accent: false },
-                  { cx: 150, cy: 96, r: 8, accent: true },
-                  { cx: 192, cy: 136, r: 5, accent: false },
-                  { cx: 232, cy: 122, r: 7, accent: true },
-                  { cx: 276, cy: 80, r: 8, accent: true },
-                  { cx: 316, cy: 48, r: 5, accent: false },
-                  { cx: 340, cy: 64, r: 4, accent: false },
-                ].map((n, i) => (
-                  <g key={i}>
-                    {n.accent && (
-                      <circle
-                        cx={n.cx}
-                        cy={n.cy}
-                        r={n.r + 6}
-                        fill="#7EE0B5"
-                        fillOpacity="0.10"
-                      />
-                    )}
-                    <circle
-                      cx={n.cx}
-                      cy={n.cy}
-                      r={n.r}
-                      fill={n.accent ? 'var(--hue-green)' : '#0E1512'}
-                      stroke="#7EE0B5"
-                      strokeOpacity={n.accent ? 0.9 : 0.45}
-                      strokeWidth="1.5"
-                    />
-                  </g>
-                ))}
-              </svg>
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-hairline pt-3 text-center">
-                <div>
-                  <div className="text-lg font-semibold tracking-tight text-ink">
-                    {stats.count}
-                  </div>
-                  <div className="text-[11px] text-ink-subtle">Entries</div>
-                </div>
-                <div>
-                  <div className="text-lg font-semibold tracking-tight text-ink">
-                    {stats.categoryCount}
-                  </div>
-                  <div className="text-[11px] text-ink-subtle">Categories</div>
-                </div>
-                <div>
-                  <div className="text-lg font-semibold tracking-tight text-accent">
-                    {stats.fdaApprovedCount}
-                  </div>
-                  <div className="text-[11px] text-ink-subtle">FDA-approved</div>
-                </div>
+      {/* ── Intro ── */}
+      <section className="border-b border-hairline px-6 md:px-10">
+        <div className="mx-auto max-w-6xl pb-8 pt-10 sm:pt-14">
+          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+            Research peptide catalog
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg">
+            {stats.count} research peptides. Each entry records mechanism, sequence, structure, and the
+            research areas it is studied for, linked to its source records.
+          </p>
+          <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-muted">
+            {([
+              [stats.count, 'entries'],
+              [stats.categoryCount, 'categories'],
+              [stats.fdaApprovedCount, 'FDA-approved'],
+            ] as const).map(([value, label]) => (
+              <div key={label} className="flex items-baseline gap-2">
+                <dt className="order-last">{label}</dt>
+                <dd className="font-scientific text-lg font-semibold text-ink">{value}</dd>
               </div>
-            </div>
-          </div>
+            ))}
+          </dl>
+          <nav aria-label="Catalog tools" className="mt-4 flex flex-wrap gap-x-6">
+            <Link href="/catalog/compare" className={introLink}>Compare catalog peptides <ArrowRight aria-hidden="true" className="size-4" /></Link>
+            <Link href="/workspace" className={introLink}>Saved workspace</Link>
+            <Link href="/compounds" className={introLink}>Compound search</Link>
+          </nav>
         </div>
       </section>
 
-      {/* ── Filters ── */}
-      <section className="border-b border-hairline bg-surface px-6 py-4 md:sticky md:top-[var(--app-header-h,61px)] md:z-30 md:px-10">
-        <div className="mx-auto max-w-6xl space-y-3">
-          {/* Search */}
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => updateFilters({ q: e.target.value || null })}
-              aria-label="Search name or alias"
-              placeholder="Search name or alias"
-              className="w-full rounded-xl border border-hairline bg-fill py-3 pl-10 pr-10 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
-            />
-            {query && (
-              <button
-                onClick={() => updateFilters({ q: null })}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-ink/5 hover:text-ink"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-
-          {/* Category chips */}
-          <div className="flex flex-wrap gap-1.5">
-            <Chip active={active === null} onClick={() => updateFilters({ category: null })}>
-              All
-            </Chip>
-            {CATEGORIES.map((c) => (
-              <Chip
-                key={c.id}
-                active={active === c.id}
-                onClick={() => updateFilters({ category: c.id })}
-              >
-                {c.label}
-              </Chip>
-            ))}
-          </div>
-
-          <details className="text-sm text-ink tabular-nums">
-            <summary className="cursor-pointer">Sequence and biochemical filters</summary>
-            <div className="my-3 flex flex-wrap gap-4">
-              {(['minDa', 'maxDa'] as const).map(k => <label key={k}>{k === 'minDa' ? 'Minimum' : 'Maximum'} mass (Da)
-                <input type="number" min="0" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value }, 'replace')} className="ml-2 w-24 border border-hairline bg-panel" /></label>)}
-              {(['fda','sequence'] as const).map(k => <label key={k}>{k === 'fda' ? 'FDA approved' : 'Sequence listed'}
-                <select className="ml-2 bg-panel" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value })}>
-                  <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option>
-                </select></label>)}
-              <label><input type="checkbox" checked={exact} onChange={e => updateFilters({ exact: e.target.checked ? '1' : null })} /> Exact motif only</label>
+      {/* ── Filters: search and the filter toggle, then one line of category tabs ── */}
+      <section className="border-b border-hairline bg-surface px-6 md:sticky md:top-[var(--app-header-h,61px)] md:z-30 md:px-10">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-center gap-3 pt-3">
+            <div className="relative min-w-0 flex-[1_1_18rem]">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-0.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => updateFilters({ q: e.target.value || null })}
+                aria-label="Search name or alias"
+                placeholder="Search name, alias, or sequence"
+                className="min-h-11 w-full border-0 border-b-2 border-ink bg-transparent pl-7 pr-9 text-base text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
+              />
+              {query && (
+                <button
+                  onClick={() => updateFilters({ q: null })}
+                  aria-label="Clear search"
+                  className="absolute right-0 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center text-ink-subtle hover:text-ink"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              )}
             </div>
-          </details>
-          {/* Synthesis facet stays closed until asked. A deep link that
-              already names a grade or feature opens it. */}
-          <div>
             <button
               type="button"
-              aria-expanded={synthesisOpen}
-              onClick={() => setSynthesisOverride(!synthesisOpen)}
+              aria-expanded={filtersOpen}
+              aria-controls="catalog-filters"
+              onClick={() => setFiltersOverride(!filtersOpen)}
               className={
-                'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors ' +
-                (synthesisOpen || difficulty || feature
-                  ? 'border-accent/40 bg-accent/10 text-accent'
-                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink')
+                'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors ' +
+                (filtersOpen ? 'border-accent text-accent' : 'border-hairline text-ink hover:border-accent hover:text-accent')
               }
             >
-              <FlaskConical className="h-3 w-3" />
-              Synthesis
-              {difficulty ? ` · ${SYNTHESIS_DIFFICULTY_LABEL[difficulty]}` : ''}
-              {feature ? ` · ${feature}` : ''}
+              <SlidersHorizontal aria-hidden="true" className="size-4" />
+              Filters{advancedCount > 0 ? ` (${advancedCount})` : ''}
             </button>
-            {synthesisOpen && (
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          </div>
+
+          {filtersOpen && (
+            <div id="catalog-filters" className="mt-3 space-y-3 border-t border-hairline pt-3 text-sm text-ink tabular-nums">
+              <fieldset className="flex flex-wrap gap-x-6 gap-y-3">
+                <legend className="sr-only">Sequence and biochemical filters</legend>
+                {(['minDa', 'maxDa'] as const).map(k => <label key={k} className="flex items-center gap-2">{k === 'minDa' ? 'Minimum' : 'Maximum'} mass (Da)
+                  <input type="number" min="0" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value }, 'replace')} className="min-h-11 w-28 rounded-md border border-hairline bg-panel px-2" /></label>)}
+                {(['fda','sequence'] as const).map(k => <label key={k} className="flex items-center gap-2">{k === 'fda' ? 'FDA approved' : 'Sequence listed'}
+                  <select className="min-h-11 rounded-md border border-hairline bg-panel px-2" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value })}>
+                    <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option>
+                  </select></label>)}
+                <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={exact} onChange={e => updateFilters({ exact: e.target.checked ? '1' : null })} className="size-4" /> Exact motif only</label>
+              </fieldset>
+              <fieldset className="flex flex-wrap items-center gap-1.5 pb-1">
+                <legend className="mb-1.5 text-xs font-medium uppercase tracking-widest text-ink-muted">Synthesis</legend>
                 {DIFFICULTIES.map((d) => (
-                  <Chip
-                    key={d}
-                    active={difficulty === d}
-                    onClick={() => updateFilters({ difficulty: difficulty === d ? null : d })}
-                  >
+                  <Chip key={d} active={difficulty === d} onClick={() => updateFilters({ difficulty: difficulty === d ? null : d })}>
                     {SYNTHESIS_DIFFICULTY_LABEL[d]}
                   </Chip>
                 ))}
-                <span
-                  aria-hidden
-                  className="mx-1 h-4 w-px shrink-0 self-center bg-ink/10"
-                />
-                <Chip active={feature === null} onClick={() => updateFilters({ synthesis: null })}>
-                  Any feature
-                </Chip>
+                <span aria-hidden className="mx-1 h-4 w-px shrink-0 self-center bg-hairline" />
+                <Chip active={feature === null} onClick={() => updateFilters({ synthesis: null })}>Any feature</Chip>
                 {FEATURES.map((f) => (
-                  <Chip
-                    key={f}
-                    active={feature === f}
-                    onClick={() => updateFilters({ synthesis: feature === f ? null : f })}
-                  >
+                  <Chip key={f} active={feature === f} onClick={() => updateFilters({ synthesis: feature === f ? null : f })}>
                     {f}
                   </Chip>
                 ))}
-              </div>
-            )}
+              </fieldset>
+            </div>
+          )}
+
+          <div role="group" aria-label="Category" className="-mx-1 mt-1 flex gap-x-5 overflow-x-auto whitespace-nowrap px-1">
+            <Tab active={active === null} onClick={() => updateFilters({ category: null })}>All</Tab>
+            {CATEGORIES.map((c) => (
+              <Tab key={c.id} active={active === c.id} onClick={() => updateFilters({ category: c.id })}>
+                {c.label}
+              </Tab>
+            ))}
           </div>
         </div>
       </section>
-
-      <p id="catalog-mass-legend" className="mx-auto max-w-6xl px-6 pt-4 text-[11px] leading-snug text-ink/70 md:px-10">
-        {MASS_SCALE_LEGEND}
-      </p>
 
       {/* ── Grid ── */}
       <section
         className={
           selected.length > 0
-            ? 'px-6 pb-28 pt-4 md:px-10'
-            : 'px-6 pb-12 pt-4 md:px-10'
+            ? 'px-6 pt-4 md:px-10'
+            : 'px-6 pt-4 md:px-10'
         }
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-subtle">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-subtle">
             <div className="flex min-w-0 flex-wrap items-center gap-2 tabular-nums">
               <span role="status">{filtered.length} {hasFilters ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'peptide' : 'peptides')}</span>
               {chips.map(([key, label]) => label && <button key={key} type="button"
@@ -519,7 +379,7 @@ export default function CatalogBrowser({
                   type="button"
                   onClick={() => updateViewMode('grid')}
                   aria-pressed={viewMode === 'grid'}
-                  aria-label="Grid view"
+                  aria-label="List view"
                   className={
                     'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ' +
                     (viewMode === 'grid'
@@ -527,14 +387,14 @@ export default function CatalogBrowser({
                       : 'text-ink-subtle hover:text-ink')
                   }
                 >
-                  <LayoutGrid className="h-3 w-3" />
-                  Grid
+                  <List className="h-3 w-3" />
+                  List
                 </button>
                 <button
                   type="button"
                   onClick={() => updateViewMode('list')}
                   aria-pressed={viewMode === 'list'}
-                  aria-label="Compact list view"
+                  aria-label="Table view"
                   className={
                     'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ' +
                     (viewMode === 'list'
@@ -542,8 +402,8 @@ export default function CatalogBrowser({
                       : 'text-ink-subtle hover:text-ink')
                   }
                 >
-                  <List className="h-3 w-3" />
-                  List
+                  <Table2 className="h-3 w-3" />
+                  Table
                 </button>
               </div>
             </div>
@@ -555,13 +415,11 @@ export default function CatalogBrowser({
       <section
         className={
           selected.length > 0
-            ? 'px-6 pb-28 pt-6 md:px-10'
-            : 'px-6 py-6 md:px-10'
+            ? 'px-6 pb-28 pt-4 md:px-10'
+            : 'px-6 pb-12 pt-4 md:px-10'
         }
       >
         <div className="mx-auto max-w-6xl">
-          <OfflineReference urls={referenceUrls} />
-
           {active && (
             <Link
               href={`/catalog/category/${active}`}
@@ -586,14 +444,14 @@ export default function CatalogBrowser({
                 const cat = CATEGORIES.find((c) => c.label === group.label)
                 return (
                   <div key={group.label}>
-                    <div className="mb-4 flex items-center gap-3">
-                      <h2 className="text-base font-semibold tracking-tight text-ink">
+                    <div className="mb-1 flex items-baseline gap-3">
+                      <h2 className="text-2xl font-semibold tracking-tight text-ink">
                         {group.label}
                       </h2>
-                      <span className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10px] font-medium tabular-nums text-ink-subtle">
-                        {group.items.length}
+                      <span className="text-sm tabular-nums text-ink-muted">
+                        {group.items.length} {group.items.length === 1 ? 'entry' : 'entries'}
                       </span>
-                      <div className="h-px flex-1 bg-hairline" />
+                      <span className="flex-1" />
                       {cat && (
                         <Link
                           href={`/catalog/category/${cat.id}`}
@@ -605,11 +463,11 @@ export default function CatalogBrowser({
                       )}
                     </div>
                     {viewMode === 'grid' ? (
-                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
                         {group.items.map((p) => {
                           const isSelected = selected.includes(p.slug)
                           return (
-                            <PeptideCard
+                            <PeptideItem
                               key={p.slug}
                               hit={hits.get(p.slug)}
                               href={catalogEntryHref(p.slug, search)}
@@ -620,13 +478,26 @@ export default function CatalogBrowser({
                             />
                           )
                         })}
-                      </div>
+                      </ul>
                     ) : (
-                      <div className="divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-fill">
+                      <div className="overflow-x-auto">
+                      <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+                        <caption className="sr-only">{group.label}</caption>
+                        <thead>
+                          <tr className="text-xs uppercase tracking-widest text-ink-muted">
+                            <th scope="col" className="py-2 pr-4 font-medium">Peptide</th>
+                            <th scope="col" className="py-2 pr-4 font-medium">Category</th>
+                            <th scope="col" className="py-2 pr-4 text-right font-medium">Mass (Da)</th>
+                            <th scope="col" className="py-2 pr-4 text-right font-medium">Length (aa)</th>
+                            <th scope="col" className="py-2 pr-4 font-medium">Status</th>
+                            <th scope="col" className="py-2 font-medium"><span className="sr-only">Compare</span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
                         {group.items.map((p) => {
                           const isSelected = selected.includes(p.slug)
                           return (
-                            <PeptideListRow
+                            <PeptideTableRow
                               key={p.slug}
                               hit={hits.get(p.slug)}
                               href={catalogEntryHref(p.slug, search)}
@@ -637,6 +508,8 @@ export default function CatalogBrowser({
                             />
                           )
                         })}
+                        </tbody>
+                      </table>
                       </div>
                     )}
                   </div>
@@ -685,209 +558,104 @@ function resultLinkProps(slug: string, href: string) {
   return { id, href, onNavigate: () => history.replaceState({ ...history.state, catalogFocus: id }, '') }
 }
 
-function PeptideCard({
-  href,
-  hit,
-  peptide,
-  selected,
-  disableAdd,
-  onToggle,
-}: {
+function metaLine(peptide: CatalogCard): string {
+  const { count } = catalogStructure(peptide)
+  const category = CATEGORIES.find((c) => c.id === peptide.categories[0])?.label
+  return [
+    peptide.molecularWeight != null ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 })} Da` : null,
+    count ? `${count} aa` : null,
+    category,
+  ].filter(Boolean).join(' · ')
+}
+
+type RowProps = {
   href: string
   hit?: MotifHit
   peptide: CatalogCard
   selected: boolean
   disableAdd: boolean
   onToggle: () => void
-}) {
+}
+
+function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProps, 'href' | 'hit'>) {
   return (
-    <div
+    <button
+      type="button"
+      onClick={onToggle}
+      disabled={disableAdd}
+      aria-pressed={selected}
+      // Starts with the visible word so voice control can target it; aria-pressed
+      // carries whether the peptide is already in the comparison.
+      aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
       className={
-        'relative flex h-full flex-col gap-3 rounded-2xl border bg-fill p-5 transition-colors ' +
-        (selected
-          ? 'border-accent/55 bg-accent/[0.05]'
-          : 'border-hairline hover:border-accent/25 hover:bg-fill-strong')
+        'relative z-20 inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-xs font-medium transition-colors ' +
+        (selected ? 'text-accent' : disableAdd ? 'cursor-not-allowed text-ink-subtle' : 'text-ink-muted hover:text-accent')
       }
     >
+      {selected ? <Check aria-hidden="true" className="size-3.5" /> : <Plus aria-hidden="true" className="size-3.5" />}
+      Compare
+    </button>
+  )
+}
+
+function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
+  return (
+    <li className="relative border-t border-hairline py-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold tracking-tight">
+          <h3 className="font-sans text-lg font-semibold tracking-tight">
             <Link
               {...resultLinkProps(peptide.slug, href)}
               aria-label={`View ${peptide.name}`}
               aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
-              className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-current after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+              className="group inline-flex items-center gap-2 text-ink hover:text-accent after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
             >
               {peptide.name}
+              <ArrowRight aria-hidden="true" className="size-4 text-accent transition-transform group-hover:translate-x-0.5" />
             </Link>
           </h3>
+          {peptide.aliases?.[0] && <p className="text-xs text-ink-muted">aka {peptide.aliases[0]}</p>}
           <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
-          {peptide.aliases?.[0] && (
-            <p className="mt-0.5 text-xs text-ink/70">aka {peptide.aliases[0]}</p>
-          )}
         </div>
-        <button
-          type="button"
-          onClick={onToggle}
-          disabled={disableAdd}
-          aria-pressed={selected}
-          // Starts with the visible word so voice control can target it; aria-pressed
-          // carries whether the peptide is already in the comparison.
-          aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
-          className={
-            'relative z-20 inline-flex h-7 shrink-0 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ' +
-            (selected
-              ? 'border-accent/45 bg-accent/15 text-accent'
-              : disableAdd
-              ? 'cursor-not-allowed border-hairline bg-fill text-ink-subtle'
-              : 'border-hairline-strong bg-fill-strong text-ink-subtle hover:border-accent/40 hover:text-accent')
-          }
-        >
-          {selected ? (
-            <>
-              <Check className="h-3 w-3" />
-              Compare
-            </>
-          ) : (
-            <>
-              <Plus className="h-3 w-3" />
-              Compare
-            </>
-          )}
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {peptide.fdaApproved && <span className="text-xs font-semibold tracking-widest text-accent">FDA</span>}
+          <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
+        </div>
       </div>
-
-      <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink-subtle">
-          {peptide.shortDescription}
-        </p>
-
-        <CatalogTelemetryBar peptide={peptide} />
-
-        <div className="flex flex-wrap gap-1.5">
-          {peptide.categories.slice(0, 3).map((cat) => (
-            <span
-              key={cat}
-              data-science-category={cat}
-              className="rounded-md border border-hairline bg-fill px-2 py-0.5 text-[10px] text-ink-subtle"
-            >
-              {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[11px] text-ink-subtle tabular-nums">
-          <span className="inline-flex min-w-0 items-center gap-2">
-            {peptide.fdaApproved && (
-              <span className="shrink-0 rounded-md border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent">
-                FDA
-              </span>
-            )}
-            {peptide.synthesisDifficulty && (
-              <span className="shrink-0 rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle">
-                {SYNTHESIS_DIFFICULTY_LABEL[peptide.synthesisDifficulty]}
-              </span>
-            )}
-          </span>
-          <span className="flex items-center gap-1 text-accent transition-colors group-hover:text-accent">
-            View
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </div>
-
-    </div>
+      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
+      <p className="mt-2 font-scientific text-xs text-ink-muted tabular-nums">{metaLine(peptide)}</p>
+    </li>
   )
 }
 
-function PeptideListRow({
-  href,
-  hit,
-  peptide,
-  selected,
-  disableAdd,
-  onToggle,
-}: {
-  href: string
-  hit?: MotifHit
-  peptide: CatalogCard
-  selected: boolean
-  disableAdd: boolean
-  onToggle: () => void
-}) {
+function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
+  const { count } = catalogStructure(peptide)
   return (
-    <div
-      className={
-        'group relative flex items-center gap-4 px-4 py-3 transition-colors hover:bg-fill-strong ' +
-        (selected ? 'bg-accent/[0.05]' : '')
-      }
-    >
-      <Link
-        {...resultLinkProps(peptide.slug, href)}
-        aria-label={`View ${peptide.name}`}
-        aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
-        className="absolute inset-0 z-0"
-      />
-      <div className="pointer-events-none relative z-10 flex min-w-0 flex-1 items-center gap-4">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="truncate text-sm font-semibold tracking-tight text-ink">
-              {peptide.name}
-            </span>
-            {peptide.fdaApproved && (
-              <span className="shrink-0 rounded-md border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent">
-                FDA
-              </span>
-            )}
-            {peptide.synthesisDifficulty && (
-              <span className="hidden shrink-0 rounded-md border border-hairline bg-fill px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle sm:inline-block">
-                {SYNTHESIS_DIFFICULTY_LABEL[peptide.synthesisDifficulty]}
-              </span>
-            )}
-          </div>
-          <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
-          {peptide.aliases?.[0] && (
-            <p className="truncate text-[11px] text-ink-subtle">
-              aka {peptide.aliases[0]}
-            </p>
-          )}
-        </div>
-
-        <span className="hidden shrink-0 text-xs tabular-nums text-ink-subtle md:inline-block">
-          {peptide.molecularWeight
-            ? `${peptide.molecularWeight.toLocaleString()} Da`
-            : 'Reference'}
-        </span>
-      </div>
-
-      <button
-        type="button"
-        onClick={onToggle}
-        disabled={disableAdd}
-        aria-pressed={selected}
-        // Starts with the visible word so voice control can target it; aria-pressed
-        // carries whether the peptide is already in the comparison.
-        aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
-        className={
-          'relative z-20 inline-flex h-7 shrink-0 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ' +
-          (selected
-            ? 'border-accent/45 bg-accent/15 text-accent'
-            : disableAdd
-            ? 'cursor-not-allowed border-hairline bg-fill text-ink-subtle'
-            : 'border-hairline-strong bg-fill-strong text-ink-subtle hover:border-accent/40 hover:text-accent')
-        }
-      >
-        {selected ? (
-          <>
-            <Check className="h-3 w-3" />
-            Compare
-          </>
-        ) : (
-          <>
-            <Plus className="h-3 w-3" />
-            Compare
-          </>
-        )}
-      </button>
-    </div>
+    <tr className="border-t border-hairline align-top">
+      <th scope="row" className="py-3 pr-4 text-left font-normal">
+        <Link
+          {...resultLinkProps(peptide.slug, href)}
+          aria-label={`View ${peptide.name}`}
+          aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
+          className="inline-flex min-h-6 items-center font-semibold text-ink hover:text-accent hover:underline"
+        >
+          {peptide.name}
+        </Link>
+        {peptide.aliases?.[0] && <span className="block text-xs text-ink-muted">aka {peptide.aliases[0]}</span>}
+        <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
+      </th>
+      <td className="py-3 pr-4 text-ink-muted">{CATEGORIES.find((c) => c.id === peptide.categories[0])?.label ?? '—'}</td>
+      <td className="py-3 pr-4 text-right font-scientific tabular-nums">
+        {peptide.molecularWeight != null ? peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}
+      </td>
+      <td className="py-3 pr-4 text-right font-scientific tabular-nums">{count || '—'}</td>
+      <td className="py-3 pr-4">
+        {peptide.fdaApproved ? <span className="font-semibold text-accent">FDA</span> : <span className="text-ink-muted">Research</span>}
+      </td>
+      <td className="py-1 text-right">
+        <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
+      </td>
+    </tr>
   )
 }
 
@@ -990,6 +758,22 @@ function Chip({
         active
           ? 'rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-xs font-medium text-accent transition-colors'
           : 'rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink'
+      }
+    >
+      {children}
+    </button>
+  )
+}
+
+function Tab({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={
+        'inline-flex min-h-11 shrink-0 items-center border-b-2 text-sm transition-colors ' +
+        (active ? 'border-accent font-semibold text-accent' : 'border-transparent text-ink-muted hover:text-ink')
       }
     >
       {children}

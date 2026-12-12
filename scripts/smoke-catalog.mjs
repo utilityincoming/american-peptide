@@ -93,7 +93,7 @@ try {
       await search.fill('BPC-157')
       await page.getByRole('link', { name: 'View BPC-157', exact: true }).waitFor()
       await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor({ state: 'hidden' })
-      if (viewport.width === 375) await page.getByRole('button', { name: 'Compact list view' }).click()
+      if (viewport.width === 375) await page.getByRole('button', { name: 'Table view' }).click()
       const resultLink = page.getByRole('link', { name: 'View BPC-157', exact: true })
       await resultLink.press('Enter')
       await page.getByRole('button', { name: 'Add to comparison' }).press('Enter')
