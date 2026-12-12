@@ -1,6 +1,6 @@
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/HoverPrefetchLink'
 import { ArrowRight } from 'lucide-react'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
 import { getPopularQuestions } from '@/lib/agent-faqs'

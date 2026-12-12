@@ -1,5 +1,5 @@
 import { COMPARE, DESIGN_LAB, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
-import Link from 'next/link'
+import Link from '@/components/HoverPrefetchLink'
 import { ArrowRight } from 'lucide-react'
 
 // Prominent, utility-forward promotion of the interactive tools — the theme the
