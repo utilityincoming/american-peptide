@@ -43,7 +43,7 @@ export default function MonographJumpRail({ sections }: {
 
   return (
     <nav aria-label="On this monograph"
-      className="sticky top-16 z-20 min-w-0 self-start border-b border-hairline bg-surface py-2 lg:top-24 lg:border-0 lg:py-0">
+      className="sticky top-16 z-20 min-w-0 self-start border-b border-hairline bg-surface py-2 lg:static lg:border-0 lg:bg-transparent lg:py-0">
       <p className="hidden border-b-2 border-ink pb-2 text-xs font-semibold uppercase tracking-widest text-ink lg:mb-2 lg:block">On this page</p>
       <ul ref={list} className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
         {sections.map(({ id, label }) => (
