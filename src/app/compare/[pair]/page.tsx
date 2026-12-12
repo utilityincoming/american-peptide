@@ -220,13 +220,7 @@ export default async function ComparePage({ params }: RouteParams) {
               <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">At a glance</h2>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[480px] text-sm">
-                  <thead>
-                    <tr className="border-b border-hairline text-left text-xs">
-                      <th className="w-40 pb-3 pr-6 font-medium text-ink-subtle">Dimension</th>
-                      <th className="pb-3 pr-6 font-medium" style={{ color: A }}>{c.aName}</th>
-                      <th className="pb-3 font-medium" style={{ color: B }}>{c.bName}</th>
-                    </tr>
-                  </thead>
+                  <ComparisonHeader a={c.aName} b={c.bName} />
                   <tbody className="divide-y divide-hairline">
                     {c.atAGlance.map((row) => (
                       <tr key={row.dim} className="hover:bg-fill">
@@ -305,6 +299,7 @@ export default async function ComparePage({ params }: RouteParams) {
                 <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">{tbl.title}</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[480px] text-sm">
+                    <ComparisonHeader a={c.aName} b={c.bName} />
                     <tbody className="divide-y divide-hairline">
                       {tbl.includeAcylation && (
                         <tr>
@@ -407,5 +402,17 @@ export default async function ComparePage({ params }: RouteParams) {
         </div>
       </div>
     </div>
+  )
+}
+
+function ComparisonHeader({ a, b }: { a: string; b: string }) {
+  return (
+    <thead>
+      <tr className="border-b border-hairline text-left text-xs">
+        <th scope="col" className="w-40 pb-3 pr-6 font-medium text-ink-subtle">Dimension</th>
+        <th scope="col" className="pb-3 pr-6 font-medium" style={{ color: A }}>{a}</th>
+        <th scope="col" className="pb-3 font-medium" style={{ color: B }}>{b}</th>
+      </tr>
+    </thead>
   )
 }
