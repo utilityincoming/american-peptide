@@ -499,7 +499,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
       {/* ── Body grid ── */}
       <section className="px-4 py-10 md:px-6 md:py-12">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
           {/* Reading column */}
           <div className="min-w-0 max-w-3xl space-y-12">
             {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
