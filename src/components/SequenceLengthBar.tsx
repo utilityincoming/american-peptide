@@ -1,11 +1,9 @@
-import { ModificationStrip } from './graphics/StructureDiagram'
 import type { Peptide } from '@/lib/peptides'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 
 export type Specimen = Pick<Peptide, 'name' | 'sequence' | 'syntheticFeatures' | 'molecularWeight' | 'components'>
 
 export default function SequenceLengthBar({ peptide }: { peptide: Specimen }) {
-  if (peptide.name === 'Retatrutide') return <ModificationStrip />
   const chain = inspectSequence(peptide.sequence, false)
   const count = chain?.residues.length
   const features = peptide.syntheticFeatures ?? []
