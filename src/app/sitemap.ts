@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
+import { getCompoundRecord } from '@/lib/compound-records'
 import { GLOSSARY } from '@/lib/glossary'
 import { COMPARISONS } from '@/lib/comparisons'
 import { hasSourcingPage, vendorsRanked } from '@/lib/vendors'
@@ -108,14 +109,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const glossaryRoutes = GLOSSARY.map((t) => ({
     url: `${SITE}/glossary/${t.slug}`,
     changeFrequency: 'monthly' as const,
-    priority: 0.5,
+    priority: 0.4,
   }))
 
-  const peptideRoutes = PEPTIDES.map((p) => ({
-    url: `${SITE}/catalog/${p.slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }))
+  const weeklyCompounds = new Set(['semaglutide', 'tirzepatide', 'retatrutide'])
+  const peptideRoutes = PEPTIDES.map(({ slug }) => {
+    const url = `${SITE}/catalog/${slug}`
+    if (!weeklyCompounds.has(slug)) return { url, changeFrequency: 'monthly' as const, priority: 0.6 }
+    const record = getCompoundRecord(slug)
+    if (!record) throw new Error(`Missing verification record for ${slug}`)
+    return { url, changeFrequency: 'weekly' as const, priority: 0.9, lastModified: new Date(record.lastVerified) }
+  })
 
   // Sourcing pages exist only for compounds with a real field to rank, so the
   // sitemap derives from the same gate the pages generate from — a compound
@@ -128,8 +132,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const comparisonRoutes = COMPARISONS.map((c) => ({
     url: `${SITE}/compare/${c.slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
     // lastmod mirrors the comparison's editorial-review date (the same `updated`
     // that feeds freshnessProps + the LastUpdated stamp on the page). A reviewed
     // comparison advertises a trustworthy recrawl signal; an unreviewed one

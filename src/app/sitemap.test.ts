@@ -1,3 +1,4 @@
+import { getCompoundRecord } from '@/lib/compound-records'
 import { describe, it, expect } from 'vitest'
 import sitemap from './sitemap'
 import { COMPARISONS } from '@/lib/comparisons'
@@ -79,4 +80,18 @@ describe('sitemap', () => {
   it('lists no .md twins: they are noindex agent surfaces, not search pages', () => {
     expect(urls.filter((u) => u.endsWith('.md') || u.includes('/md/'))).toEqual([])
   })
+})
+
+it('prioritizes the three reviewed monographs and preserves the comparator', () => {
+  const route = (path: string) => routes.find(r => r.url === SITE + path)
+  for (const slug of ['semaglutide', 'tirzepatide', 'retatrutide']) {
+    expect(route('/catalog/' + slug)).toMatchObject({
+      priority: 0.9, changeFrequency: 'weekly', lastModified: new Date(getCompoundRecord(slug)!.lastVerified),
+    })
+  }
+  expect(route('/catalog/compare')?.priority).toBe(0.5)
+  for (const entry of routes) {
+    if (entry.url.startsWith(SITE + '/compare/')) expect(entry).toMatchObject({ priority: 0.7, changeFrequency: 'weekly' })
+    if (entry.url.startsWith(SITE + '/glossary/')) expect(entry).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' })
+  }
 })
