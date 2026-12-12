@@ -86,7 +86,7 @@ async function checkIncretins() {
     assert.equal(response.status(), 200, path)
     assert.equal(new URL(page.url()).pathname, path)
     await page.evaluate(() => document.fonts.ready)
-    for (const width of [375, 1280]) {
+    for (const width of [320, 375, 1280]) {
       await page.setViewportSize({ width, height: 900 })
       await assertNoOverflow(page, path)
     }
@@ -148,7 +148,7 @@ async function checkIncretins() {
     }
   }
   await page.close()
-  console.log('Incretin monographs and comparison passed without JavaScript at 375px and 1280px')
+  console.log('Incretin monographs and comparison passed without JavaScript at 320px, 375px and 1280px')
 }
 
 try {

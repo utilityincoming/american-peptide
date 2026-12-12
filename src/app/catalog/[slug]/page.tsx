@@ -390,7 +390,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </div>
           <ResidueInspectionProvider key={peptide.slug}>
             <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
-            <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
               <CompoundStructureCard inlineOnly
                 peptide={peptide}
                 id="monograph-structure"
