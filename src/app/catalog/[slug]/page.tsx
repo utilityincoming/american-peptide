@@ -20,13 +20,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Building2,
   Check,
   Flag,
   FlaskConical,
   HelpCircle,
   Info,
-  Layers,
   Newspaper,
   ShieldCheck,
   Sparkles,
@@ -545,8 +543,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
-            <MindfulPartnerBridge variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
-
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block id="evidence" title="Key research findings">
                 <ul className="border-b border-hairline">
@@ -923,8 +919,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     <ReferenceCompoundPanel peptide={peptide} />
                   )
                 return (
-                  <div className="space-y-2">
+                  <div className="space-y-4">
                     <SourcesPanel slug={peptide.slug} />
+                    <MindfulPartnerBridge variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
                     {incretin && <div className="grid grid-cols-2 gap-2">
                       <Figure name={peptide.name} subject="vial" />
                       <Figure name={peptide.name} subject="coa" />
@@ -934,13 +931,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     {reconciliation.hasSourcingPage && (
                       <Link
                         href={`/sources/${peptide.slug}`}
-                        className="flex items-center justify-between gap-2 rounded-2xl border border-accent/25 bg-accent/[0.05] px-5 py-3.5 text-sm font-medium text-accent transition-colors hover:bg-accent/[0.09]"
+                        className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent"
                       >
-                        <span className="inline-flex items-center gap-2">
-                          <Layers className="h-4 w-4" strokeWidth={2} />
-                          Sources by evidence tier
-                        </span>
-                        <ArrowRight className="h-4 w-4" />
+                        All sources by evidence tier
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </Link>
                     )}
                   </div>
@@ -1125,32 +1119,27 @@ function SourcesPanel({ slug }: { slug: string }) {
     .filter((g) => g.sources.length > 0)
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-accent/15 bg-accent/[0.04] p-5">
-      <div className="mb-4 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/25 bg-accent/[0.08] text-accent">
-          <Building2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-        </div>
-        <h3 className="text-sm font-semibold">Where to source</h3>
-        <span className="ml-auto text-[10px] uppercase tracking-wider text-ink-subtle">
-          Ranked by trust
-        </span>
+    <div>
+      <div className="mb-3 flex items-baseline gap-2 border-b-2 border-ink pb-2">
+        <h2 className="font-sans text-xs font-semibold uppercase tracking-widest text-ink">Where to source</h2>
+        <span className="ml-auto text-xs text-ink-muted">Ranked by trust</span>
       </div>
 
       {groups.length > 0 && <p className="mb-3 border-b border-hairline pb-3 text-xs text-ink-muted">Solid segments are verified 3P signals. Hatched segments are unverified VEN claims. Outlines indicate undocumented checks.</p>}
-      <div className="space-y-6">
+      <div className="space-y-5">
         {groups.map((group, gi) => (
           <div key={group.band.id}>
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <TierBadge tier={group.claimTier} />
-              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-accent">
+              <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-ink">
                 {group.band.label}
-              </h4>
-              <span className="text-[10px] text-ink-subtle">{group.sources.length}</span>
+              </h3>
+              <span className="text-xs text-ink-muted">{group.sources.length}</span>
             </div>
-            <p className="mb-3 text-[11px] leading-relaxed text-ink-subtle">
+            <p className="mb-2 text-xs leading-relaxed text-ink-muted">
               {group.band.blurb}
             </p>
-            <div className="space-y-4">
+            <div>
               {group.sources.map((src, j) => (
                 <VendorCard
                   key={src.vendor.id}
@@ -1174,7 +1163,7 @@ function SourcesPanel({ slug }: { slug: string }) {
       </div>
 
       {hidden > 0 && (
-        <p className="mt-3 text-[11px] text-ink-subtle">
+        <p className="mt-3 text-xs text-ink-muted">
           +{hidden} more vendor{hidden > 1 ? 's' : ''} not shown.
         </p>
       )}
@@ -1218,10 +1207,10 @@ function VendorCard({
   ]
 
   return (
-    <div className={isFirst ? '' : 'border-t border-hairline pt-4'}>
+    <div className={isFirst ? 'border-t border-hairline pt-3 pb-4' : 'border-t border-hairline pt-3 pb-4'}>
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold">{vendor.name}</span>
+          <span className="text-base font-semibold">{vendor.name}</span>
           {badge === 'best' && (
             <span className="rounded-full border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-accent">
               Best trust
@@ -1240,16 +1229,16 @@ function VendorCard({
           <TierBadge claim={claim} showDate />
         </div>
 
-      <p className="mb-3 text-xs leading-relaxed text-ink-subtle">{vendor.blurb}</p>
+      <p className="mb-2 line-clamp-3 text-xs leading-relaxed text-ink-muted">{vendor.blurb}</p>
 
       {badge === 'featured' && vendor.affiliate?.offer && (
-        <p className="caution-ink mb-3 rounded-lg border border-amber-700/35 bg-amber-400/15 px-3 py-2.5 text-sm font-semibold">
+        <p className="caution-ink mb-2 text-sm font-semibold">
           {vendor.affiliate.offer}
         </p>
       )}
 
       {badge === 'featured' && vendor.spotlightNote && (
-        <p className="mb-3 border-l-2 border-amber-400/30 pl-3 text-[11px] leading-relaxed text-ink/60">
+        <p className="mb-2 text-xs leading-relaxed text-ink-muted">
           {vendor.spotlightNote}
         </p>
       )}
@@ -1263,7 +1252,7 @@ function VendorCard({
               ) : (
                 <HelpCircle className="mt-0.5 h-3 w-3 shrink-0 text-ink-subtle" />
               )}
-              <span className={s.ok ? 'text-ink/70' : 'text-ink-subtle'}>{s.label}</span>
+              <span className={s.ok ? 'text-ink' : 'text-ink-muted'}>{s.label}</span>
             </li>
           ))}
         </ul>
@@ -1274,14 +1263,14 @@ function VendorCard({
         aria-describedby={hasAbsimListing ? 'absim-listing-details' : undefined}
         target="_blank"
         rel="sponsored nofollow noopener"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-accent/30 bg-accent/15 px-3 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent/25"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline"
       >
         {hasAbsimListing ? 'View listing at ABSIM' : `Shop ${vendor.name}`}
         <ArrowUpRight className="h-3.5 w-3.5" />
       </a>
 
       {hasAbsimListing && (
-        <p id="absim-listing-details" className="mt-2 text-xs leading-relaxed text-ink/65">
+        <p id="absim-listing-details" className="text-xs leading-relaxed text-ink-muted">
           See the Certificate of Analysis tab on the ABSIM listing. We may earn a
           commission if you purchase through this link.
         </p>
@@ -1292,24 +1281,24 @@ function VendorCard({
           // Discount case: the offer above is pure benefit; this line carries the
           // redemption mechanics so a reader knows it will actually land — the
           // referral param applies it automatically, the code is the fallback.
-          <p className="mt-2 text-center text-[11px] leading-relaxed text-ink-subtle">
+          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
             Discount applies automatically — or enter{' '}
-            <span className="font-mono font-semibold text-ink/80">
+            <span className="font-mono font-semibold text-ink">
               {vendor.affiliate.code}
             </span>{' '}
             at checkout.
           </p>
         ) : (
-          <p className="mt-2 text-center text-[11px] text-ink-subtle">
+          <p className="mt-1 text-xs text-ink-muted">
             Referral code{' '}
-            <span className="font-mono font-semibold text-ink/70">
+            <span className="font-mono font-semibold text-ink">
               {vendor.affiliate.code}
             </span>
           </p>
         ))}
 
       {vendor.notes && (
-        <p className="caution-ink mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed">
+        <p className="caution-ink mt-2 flex items-start gap-1.5 text-xs leading-relaxed">
           <Info className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
           <span>{vendor.notes}</span>
         </p>
