@@ -34,6 +34,10 @@ const POLICY = JSON.parse(readFileSync(new URL('../src/lib/schema-policy.json', 
 const ORIGIN = (process.env.DISCOVERY_ORIGIN ?? 'http://localhost:3000').replace(/\/$/, '')
 const APEX = 'americanpeptide.com'
 const SITE = `https://${APEX}`
+const UNLISTED = new Set([
+  '/tools/merchant-policy-readiness-bench',
+  '/tools/vendor-launch-economics-sandbox',
+])
 const LOCAL = !ORIGIN.startsWith(SITE)
 const CONCURRENCY = Number(process.env.DISCOVERY_CONCURRENCY ?? 8)
 
@@ -178,6 +182,14 @@ async function apexPages() {
   const sm = await get(APEX, '/sitemap.xml')
   const locs = [...sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
   if (locs.length === 0) return fail('sitemap', `no <loc> entries (HTTP ${sm.status})`)
+  for (const path of UNLISTED) {
+    const entries = sm.body.match(/<url>[\s\S]*?<\/url>/g) ?? []
+    const matches = entries.filter((entry) => entry.includes('<loc>' + SITE + path + '</loc>'))
+    const date = /<lastmod>([^<]+)<\/lastmod>/.exec(matches[0] ?? '')?.[1]
+    if (matches.length !== 1 || !date || Number.isNaN(Date.parse(date))) {
+      fail(path, 'expected one sitemap entry with a valid lastmod')
+    }
+  }
   let pages = 0
   let ld = 0
   const queue = [...locs]
@@ -194,6 +206,13 @@ async function apexPages() {
       if (canon.length !== 1) fail(path, `${canon.length} canonical links`)
       else if (norm(canon[0]) !== norm(loc)) fail(path, `canonical ${canon[0]} is not the sitemap URL ${loc}`)
       if (/<meta name="robots" content="[^"]*noindex/.test(r.body) || /noindex/i.test(String(r.headers['x-robots-tag'] ?? ''))) fail(path, 'sitemap URL is noindex')
+      for (const [, href] of r.body.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)) {
+        if (!href || !URL.canParse(href, loc)) continue
+        const target = new URL(href, loc)
+        if (target.hostname === APEX && UNLISTED.has(norm(target.pathname))) {
+          fail(path, 'links to unlisted utility ' + href)
+        }
+      }
       ld += checkJsonLd(path, r.body)
       pages++
     }
