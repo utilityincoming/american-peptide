@@ -77,10 +77,18 @@ function HalfLifeNote({ rec }: { rec: PkRecord }) {
   )
 }
 
+// Ratios past 1,000× only say the compound clears between doses; the exact
+// figure (2^(τ/t½) for a minutes-long half-life) can run to hundreds of digits.
+function fmtRatio(value: number): string {
+  if (!Number.isFinite(value)) return '—'
+  if (value > 1000) return '>1,000×'
+  return `${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}×`
+}
+
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="rounded-xl border border-hairline bg-fill px-4 py-3">
-      <div className="text-lg font-semibold text-ink/90">{value}</div>
+      <div className="text-lg font-semibold text-ink [overflow-wrap:anywhere]">{value}</div>
       <div className="text-xs text-ink-subtle">{label}</div>
     </div>
   )
@@ -459,8 +467,8 @@ function SteadyStateLab({ initialSlug }: { initialSlug?: string }) {
       {rec && <HalfLifeNote rec={rec} />}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Stat value={fmtDuration(tss)} label="Time to ~97% steady state" />
-        <Stat value={`${accum.toLocaleString(undefined, { maximumFractionDigits: 2 })}×`} label="Accumulation ratio" />
-        <Stat value={`${pt.toLocaleString(undefined, { maximumFractionDigits: 2 })}×`} label="Peak-to-trough swing" />
+        <Stat value={fmtRatio(accum)} label="Accumulation ratio" />
+        <Stat value={fmtRatio(pt)} label="Peak-to-trough swing" />
       </div>
       {curvePoints.length > 1 && (
         <PkCurveSvg

@@ -103,6 +103,9 @@ jobs:
       - name: Smoke test the catalog
         run: node scripts/smoke-catalog.mjs
 
+      - name: Check homepage, tools and research for sideways scrolling
+        run: node scripts/smoke-overflow.mjs
+
       - name: Check keyboard motif search
         run: node scripts/smoke-motif-search.mjs
 
