@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 const origin = process.env.CATALOG_SMOKE_ORIGIN ?? 'http://localhost:3000'
@@ -73,7 +74,85 @@ async function assertNoOverflow(page, label) {
   assert(scrollWidth <= width, `${label} scrolls sideways at ${width}px: page is ${scrollWidth}px wide. ${culprits.join('; ')}`)
 }
 
+// Read the server response without hydration so a client-only fallback cannot
+// mask a missing table, citation or figure. Check layout once fonts settle.
+async function checkIncretins() {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  await page.route('**/*', route =>
+    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+  )
+  async function visit(path) {
+    const response = await page.goto(origin + path)
+    assert.equal(response.status(), 200, path)
+    assert.equal(new URL(page.url()).pathname, path)
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      await assertNoOverflow(page, path)
+    }
+    const emptyHeaders = await page.locator('main th').evaluateAll(cells =>
+      cells.filter(cell => !cell.textContent.trim()).length,
+    )
+    assert.equal(emptyHeaders, 0, path + ' empty table headers')
+    assert.equal(await page.getByText('Photo pending', { exact: true }).count(), 0, path)
+  }
+
+  const modifications = []
+  for (const [slug, study] of [
+    ['semaglutide', 'STEP 1'],
+    ['tirzepatide', 'SURMOUNT-1'],
+    ['retatrutide', 'TRIUMPH-1'],
+  ]) {
+    await visit('/catalog/' + slug)
+    const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
+    const dates = await page.locator('main p').filter({ hasText: /^Last verified/ })
+      .locator('time').evaluateAll(times => times.map(time => time.dateTime))
+    assert.deepEqual(dates, [record.lastVerified, record.lastVerified], slug + ' header and dossier')
+
+    for (const [label, host, items] of [
+      ['Recent papers', 'pubmed.ncbi.nlm.nih.gov', record.pmids.items],
+      ['Recent trials', 'clinicaltrials.gov', record.trials.items],
+    ]) {
+      const links = page.locator('#specification li a[href^="https://' + host + '/"]')
+      const count = await links.count()
+      assert.equal(count, items.length, slug + ' listed ' + label)
+      const stat = page.locator('main dt').filter({ hasText: label }).locator('+ dd')
+      assert.deepEqual(await stat.allTextContents(), count ? [String(count)] : [], slug + ' ' + label)
+    }
+
+    const table = page.locator('#evidence table').filter({ has: page.locator('caption', { hasText: study }) })
+    assert.equal(await table.locator('tbody tr').count(), 2, slug + ' estimand rows')
+    const sourcing = page.locator('p').filter({ has: page.locator('a[href="/tools/coa-decoder"]') })
+    assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 1, slug + ' source link')
+    if (slug !== 'retatrutide') {
+      const cell = page.locator('#specification tr').filter({ hasText: 'Modifications' }).locator('td').first()
+      modifications.push(await cell.textContent())
+    }
+  }
+
+  await visit('/compare/semaglutide-vs-tirzepatide')
+  const synthesis = page.locator('table').filter({ hasText: 'Acylation' })
+  assert.deepEqual(await synthesis.locator('thead th').allTextContents(), ['Dimension', 'Semaglutide', 'Tirzepatide'])
+  const sites = await synthesis.locator('tr').filter({ hasText: 'Acylation' }).locator('td').allTextContents()
+  assert.equal(sites.length, 2)
+  for (const [index, site] of sites.entries()) {
+    assert.match(site, /^Lys20\b/)
+    assert(modifications[index].includes(site), 'Acylation differs from the monograph for column ' + (index + 1))
+  }
+  for (const [kind, count] of [['receptors', 3], ['structure', 2]]) {
+    const figures = page.locator('main [data-figure="' + kind + '"] svg')
+    assert.equal(await figures.count(), count, kind)
+    for (const tag of ['title', 'desc']) {
+      const labels = await figures.locator(tag).allTextContents()
+      assert.equal(labels.filter(label => label.trim()).length, count, kind + ' ' + tag)
+    }
+  }
+  await page.close()
+  console.log('Incretin monographs and comparison passed without JavaScript at 375px and 1280px')
+}
+
 try {
+  await checkIncretins()
   for (const viewport of [{ width: 375, height: 640 }, { width: 1280, height: 900 }]) {
     const context = await browser.newContext({ viewport })
     try {
