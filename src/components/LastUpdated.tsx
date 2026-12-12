@@ -19,6 +19,7 @@ export default function LastUpdated({
 
   const iso = d.toISOString().slice(0, 10)
   const human = d.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     year: 'numeric',
     month: 'short',
     day: 'numeric',

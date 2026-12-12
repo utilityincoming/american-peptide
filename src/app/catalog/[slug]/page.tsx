@@ -176,13 +176,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { name: peptide.name, path: `/catalog/${peptide.slug}` },
   ])
 
-  // The catalog page's live "Latest research" section is refreshed on each daily
-  // ISR revalidation; fetchedAt is that real timestamp — an honest dateModified.
+  // The live feed can refresh independently of the verified compound record.
   const webPageLd = webPageJsonLd({
     url,
     name: `${peptide.name} — AmericanPeptide.com Catalog`,
     description: peptide.shortDescription,
-    dateModified: latest.fetchedAt,
+    dateModified: view.lastVerified,
     mainEntityId: `${url}#entity`,
   })
 
@@ -368,8 +367,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </nav>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
             <LastUpdated
-              date={latest.fetchedAt}
-              label="Research refreshed"
+              date={view.lastVerified}
+              label="Last verified"
               className="text-xs text-ink-muted"
             />
             <WatchButton slug={peptide.slug} />
