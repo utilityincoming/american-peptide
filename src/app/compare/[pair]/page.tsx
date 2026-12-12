@@ -9,7 +9,6 @@ import { getPubchemVerification } from '@/lib/verification'
 import EvidenceContext from '@/components/EvidenceContext'
 import AgentPrompt from '@/components/AgentPrompt'
 import LastUpdated from '@/components/LastUpdated'
-import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
@@ -39,7 +38,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
     keywords: c.keywords,
     alternates: { canonical: url },
     openGraph: {
-      images: [SITE_SHARE_IMAGE],
+      images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: `${c.aName} vs ${c.bName} — research comparison` }],
       title,
       description: c.metaDescription,
       url,

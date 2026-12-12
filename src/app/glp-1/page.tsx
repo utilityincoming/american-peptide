@@ -1,3 +1,5 @@
+import { Receptors } from '@/components/graphics/IncretinFigures'
+import { incretinFor } from '@/lib/incretins'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
@@ -471,21 +473,21 @@ export default function GLP1Page() {
               <div className="grid gap-4 sm:grid-cols-3">
                 {[
                   {
-                    label: 'Mono-agonism',
+                    compound: incretinFor('semaglutide')!, label: 'Mono-agonism',
                     icon: <Zap className="h-4 w-4" />,
                     color: 'var(--hue-green)',
                     drugs: 'Semaglutide, liraglutide',
                     desc: 'GLP-1R only. Benchmark for glucose control, satiety, and weight reduction.',
                   },
                   {
-                    label: 'Dual-agonism',
+                    compound: incretinFor('tirzepatide')!, label: 'Dual-agonism',
                     icon: <Scale className="h-4 w-4" />,
                     color: 'var(--accent-indigo)',
                     drugs: 'Tirzepatide',
                     desc: 'GLP-1R + GIP-R. Complementary insulinotropic and adipose-tissue pathways — superior weight endpoints vs mono in head-to-head data.',
                   },
                   {
-                    label: 'Triple-agonism',
+                    compound: incretinFor('retatrutide')!, label: 'Triple-agonism',
                     icon: <TrendingDown className="h-4 w-4" />,
                     color: 'var(--hue-pink)',
                     drugs: 'Retatrutide',
@@ -512,6 +514,7 @@ export default function GLP1Page() {
                     >
                       {tier.label}
                     </p>
+                    <Receptors compound={tier.compound} />
                     <p className="mb-2 text-xs text-ink-subtle">{tier.drugs}</p>
                     <p className="text-xs leading-relaxed text-ink-subtle">
                       {tier.desc}

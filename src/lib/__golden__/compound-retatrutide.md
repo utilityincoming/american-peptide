@@ -4,11 +4,20 @@
 | --- | --- | --- |
 | Molecular formula | C221H342N46O68 | [PubChem CID 171390338](https://pubchem.ncbi.nlm.nih.gov/compound/171390338) |
 | Molecular weight | 4731.42 g/mol [^1] | Computed: average-mass(PubChem CID 171390338) |
-| CAS number | Not publicly disclosed [^2] |  |
+| CAS number | 2381089-83-2 [^2] | [WHO Proposed INN List 128, p. 1051](https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl128.pdf#page=123) |
 | PubChem CID | [171390338](https://pubchem.ncbi.nlm.nih.gov/compound/171390338) | [PubChem CID 171390338](https://pubchem.ncbi.nlm.nih.gov/compound/171390338) |
-| Sequence | Not publicly disclosed [^3] |  |
+| Sequence | YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS [^3] | [WHO Proposed INN List 128, p. 1051](https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl128.pdf#page=123) |
+| N-terminus | free amine (H-) |  |
+| C-terminus | serinamide (Ser39-NH2) |  |
+| Modifications | Aib2 and Aib20; 2-methyl-L-leucine at 13; Lys17 acylated with a C20 diacid via γGlu and one OEG spacer |  |
 | FDA approval | Not FDA-approved [^4] | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22RETATRUTIDE%22&limit=50) |
 | 503A compounding | Not on the 503A bulks docket | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
+
+## Sequence
+
+```text
+YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS
+```
 
 ## Clinical trials
 
@@ -96,6 +105,6 @@ Retrieved 2026-12-10; 40 of 229 results, Best Match order. Not yet attached to s
 - PMID [40685589](https://pubmed.ncbi.nlm.nih.gov/40685589/) — Efficacy and Safety of GLP-1 Receptor Agonists, Dual Agonists, and Retatrutide for Weight Loss in Adults With Overweight or Obesity: A Bayesian NMA. (Obesity (Silver Spring, Md.), 2025)
 
 [^1]: PubChem reports 4731 (rounded); computed from the PubChem formula with IUPAC standard atomic weights.
-[^2]: No CAS registry number on file from a verified source. PubChem deposit field lists 2381089-83-2 (pubchem:171390338); not adopted until verified against a registry.
-[^3]: No residue-level sequence with modifications from a primary source on file. Investigational; the sponsor has not published a label. PubChem holds a deposited structure (pubchem:171390338).
+[^2]: WHO Proposed INN List 128, p. 1051. Also deposited in PubChem CID 171390338. No independent CAS Registry check.
+[^3]: Notation: WHO one-letter backbone. A represents Aib at 2 and 20. L represents 2-methyl-L-leucine at 13. WHO Proposed INN List 128, p. 1051. FDA GSRS UNII NOP2Y096GV confirms the backbone. The sponsor has not published an FDA-approved label. PubChem holds a deposited structure (pubchem:171390338). Corroborated by FDA substance registry (GSRS).
 [^4]: Drugs@FDA (openFDA) returned no application for this active ingredient.

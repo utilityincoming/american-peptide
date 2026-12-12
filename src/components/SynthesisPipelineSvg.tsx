@@ -23,7 +23,7 @@ export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) 
       <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {steps.map(({ title, detail }, i) => (
           <li key={title} className="grid min-w-0 content-start gap-1 rounded-lg border border-hairline bg-panel p-2.5">
-            <svg viewBox="0 0 36 32" aria-hidden="true" className="h-7 w-9 text-accent">
+            <svg viewBox="0 0 36 32" aria-hidden="true" focusable="false" className="h-7 w-9 text-accent">
               <path d={marks[i]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
             </svg>
             <span className="text-xs font-semibold leading-snug">{i + 1}. {title}</span>

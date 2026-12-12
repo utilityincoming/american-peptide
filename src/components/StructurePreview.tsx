@@ -1,5 +1,6 @@
 'use client'
 
+import { StructureDiagram } from './graphics/StructureDiagram'
 import SequenceLengthBar, { type Specimen } from './SequenceLengthBar'
 import Image from 'next/image'
 import { useId, useRef, useState, type ReactNode } from 'react'
@@ -23,7 +24,8 @@ interface Props {
 
 export default function CompoundStructureCard({ peptide, compact, inlineOnly, cid, formula, molecularWeight, name, id, formulaEvidence, weightEvidence }: Props) {
   const [failedCid, setFailedCid] = useState<typeof cid>()
-  const [zoomOpen, setZoomOpen] = useState(false)
+  const schematic = inlineOnly && ['Semaglutide', 'Tirzepatide', 'Retatrutide'].includes(name)
+  const dialogId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const figure = useRef<HTMLElement>(null)
@@ -31,7 +33,7 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
   const validCid = cid != null && /^[1-9]\d*$/.test(String(cid)) ? cid : null
   const complex = peptide?.components?.length || peptide?.syntheticFeatures?.some(f => /acylation|linker|recombinant|antibody|tissue extract|glycosylated|copper/i.test(f)) || /multi.chain|two.chain|conjugat|chain [AB]:/i.test(peptide?.sequence ?? '')
   const localStructure = Number(validCid) === 25078060
-  const hasImage = (localStructure || !complex) && validCid !== null && failedCid !== validCid
+  const hasImage = !schematic && (localStructure || !complex) && validCid !== null && failedCid !== validCid
   // PubChem's CID SVG route returns 400 for these peptide records. The PNG depiction is the asset that actually renders, with the sequence diagram as fallback.
   const src = localStructure
     ? '/structures/apelin-13.webp'
@@ -42,6 +44,7 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
   const parts = formulaParts(formula?.trim() ?? '')
 
   function specimen(large = false) {
+    if (schematic && large) return <StructureDiagram name={name} formula={formula} mass={mass} sequence={peptide?.sequence} />
     if (hasImage) {
       const size = large ? 600 : 256
       return (
@@ -84,11 +87,12 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
   return (
     <figure id={id} ref={figure} tabIndex={-1} className="bench-well scroll-mt-20 overflow-hidden">
       <div className="relative isolate grid min-h-44 place-items-center px-3 py-2">
-        {specimen()}
-        {hasImage && (
+        {schematic ? <div className="w-full pt-9">{specimen()}</div> : specimen()}
+        {(hasImage || (schematic && validCid)) && (
           <button ref={trigger} type="button" className="scientific-badge absolute right-2 top-2 min-h-8 bg-panel text-accent"
-            aria-label={`Zoom 2D structure of ${name}`} aria-haspopup="dialog" onClick={() => { dialog.current?.showModal(); setZoomOpen(true) }}>
-            <Maximize2 aria-hidden="true" className="h-3.5 w-3.5" /> Zoom
+            aria-label={`Zoom 2D structure of ${name}`} aria-haspopup="dialog" {...{ commandfor: dialogId, command: 'show-modal' }}
+            onClick={event => { event.preventDefault(); dialog.current?.showModal() }}>
+            <Maximize2 aria-hidden="true" focusable="false" className="h-3.5 w-3.5" /> Zoom
           </button>
         )}
       </div>
@@ -112,21 +116,21 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
         {validCid && (
           <a href={`${PUBCHEM}/compound/${validCid}`} target="_blank" rel="noopener noreferrer"
             className="scientific-badge mt-3 min-h-8 text-accent underline underline-offset-2" aria-label={`View NIH PubChem compound CID ${validCid}`}>
-            CID {validCid} <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            CID {validCid} <ArrowUpRight aria-hidden="true" focusable="false" className="h-3.5 w-3.5" />
           </a>
         )}
       </figcaption>
       {validCid && (
-        <dialog ref={dialog} aria-labelledby={heading}
-          onClose={() => { setZoomOpen(false); (trigger.current ?? figure.current)?.focus() }}
+        <dialog id={dialogId} ref={dialog} aria-labelledby={heading}
+          onClose={() => { (trigger.current ?? figure.current)?.focus() }}
           className="fixed inset-0 m-auto max-h-[90dvh] w-[min(92vw,680px)] overflow-auto rounded-xl border border-hairline bg-panel p-4 text-ink backdrop:bg-black/65">
           <div className="mb-3 flex items-start justify-between gap-3">
             <h3 className="text-lg font-semibold" id={heading}>{name} · 2D structure</h3>
-            <button type="button" className="scientific-badge min-h-8 shrink-0" onClick={() => dialog.current?.close()}>
-              <X aria-hidden="true" className="h-4 w-4" /> Close
+            <button type="button" className="scientific-badge min-h-8 shrink-0" {...{ commandfor: dialogId, command: 'close' }} onClick={event => { event.preventDefault(); dialog.current?.close() }}>
+              <X aria-hidden="true" focusable="false" className="h-4 w-4" /> Close
             </button>
           </div>
-          <div className="bench-well isolate p-2">{zoomOpen ? specimen(true) : null}</div>
+          <div className="bench-well isolate p-2">{specimen(true)}</div>
         </dialog>
       )}
     </figure>

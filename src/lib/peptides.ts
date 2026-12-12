@@ -97,6 +97,9 @@ function enrich(seed: Peptide): Peptide {
   }
 }
 
+const RESEARCH_COA_ANSWER =
+  'AmericanPeptide looks for at least 99% HPLC purity. Match the certificate of analysis (COA) to the lot and check the mass spectrum for identity. Purity alone cannot establish sterility or suitability for human use.'
+
 const SEED_PEPTIDES: Peptide[] = [
   {
     slug: 'semaglutide',
@@ -128,12 +131,12 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'Semaglutide is a long-acting GLP-1 receptor agonist FDA-approved for type 2 diabetes (Ozempic, Rybelsus), chronic weight management (Wegovy), cardiovascular risk reduction in obesity with established heart disease, and — since August 2025 — MASH with moderate-to-advanced fibrosis.',
       },
       {
-        q: 'How much weight do people lose on semaglutide?',
+        q: 'How much weight loss did semaglutide produce in STEP-1?',
         a: 'In the pivotal STEP-1 trial (NEJM 2021), adults on semaglutide 2.4 mg lost a mean of 14.9% of body weight at 68 weeks versus 2.4% on placebo; about 70% lost at least 10%, and about half lost at least 15%. These are trial population means, not individual predictions.',
       },
       {
-        q: 'What is the difference between Ozempic, Wegovy, and Rybelsus?',
-        a: 'All three are semaglutide. Ozempic (weekly injection) and Rybelsus (daily oral tablet) are approved for type 2 diabetes; Wegovy (weekly injection, higher 2.4 mg dose) is approved for chronic weight management, cardiovascular risk reduction, and MASH. This page is a research reference, not medical advice.',
+        q: 'Is semaglutide the same as Ozempic and Wegovy?',
+        a: 'Semaglutide is the active ingredient in Ozempic, Wegovy and Rybelsus. Ozempic (weekly injection) and Rybelsus (daily oral tablet) are approved for type 2 diabetes; Wegovy (weekly injection, higher 2.4 mg dose) is approved for chronic weight management, cardiovascular risk reduction, and MASH. This page is a research reference, not medical advice.',
       },
       {
         q: 'Is semaglutide approved for fatty liver (MASH)?',
@@ -154,6 +157,10 @@ const SEED_PEPTIDES: Peptide[] = [
       {
         q: 'Is semaglutide a peptide?',
         a: 'Yes — a 31-residue analog of human GLP-1 (~4,113.6 Da) built by solid-phase synthesis, with a C18 fatty-diacid chain on a linker attached to a lysine. The oral Rybelsus form co-formulates the same peptide with the SNAC absorption enhancer.',
+      },
+      {
+        q: 'What purity should a research-grade COA show?',
+        a: RESEARCH_COA_ANSWER,
       },
     ],
     molecularWeight: 4113.58,
@@ -226,21 +233,20 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Tirzepatide',
     aliases: ['Mounjaro', 'Zepbound'],
     categories: ['metabolic'],
-    shortDescription: 'Dual GIP / GLP-1 receptor agonist with industry-leading weight-loss endpoints.',
+    shortDescription: 'Tirzepatide is the active ingredient in Mounjaro and Zepbound. SURMOUNT-5 compared it directly with semaglutide in adults with obesity.',
     description:
-      'Tirzepatide is a 39-amino-acid synthetic peptide acting as a dual agonist at GIP and GLP-1 receptors. Approved by the FDA for type 2 diabetes (2022) and chronic weight management (2023).',
-    mechanism: 'Co-activation of GIP + GLP-1 receptors; complementary insulinotropic and satiety effects.',
+      'Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-1, researchers estimated a 22.5% mean weight reduction at 72 weeks for the 15 mg group assuming continued treatment. In SURMOUNT-5, mean weight loss at 72 weeks exceeded 20% with tirzepatide and was under 15% with semaglutide.',
+    mechanism: 'GIP and GLP-1 receptor activation increases glucose-dependent insulin secretion and promotes satiety.',
     researchAreas: ['Type 2 diabetes', 'Obesity', 'Obstructive sleep apnea'],
     background: [
-      'Tirzepatide is a synthetic 39-amino-acid peptide that activates two incretin receptors at once — GIP (glucose-dependent insulinotropic polypeptide) and GLP-1. It carries a fatty-acid chain for albumin binding and once-weekly dosing, and is sometimes described as a "twincretin" for its dual mechanism.',
-      'Developed by Eli Lilly, it was approved for type 2 diabetes (Mounjaro, 2022) and chronic weight management (Zepbound, 2023). In placebo-controlled and head-to-head trials it produced some of the largest weight reductions reported for a pharmacologic agent, which has driven intense research interest in multi-receptor incretin design.',
+      'Eli Lilly developed tirzepatide as a single 39-amino-acid peptide. A fatty-acid side chain binds albumin, extending circulation time. The FDA approved Mounjaro for type 2 diabetes in 2022 and Zepbound for chronic weight management in 2023.',
+      'GIP and GLP-1 are gut hormones released after a meal. Both help the pancreas respond to rising blood glucose. Researchers combined their signals in one molecule to study how they influence appetite and glucose control together.',
+      'SURMOUNT-5 asked whether the two drugs differed in the same population. Adults with obesity who did not have diabetes lost more weight on average with tirzepatide than with semaglutide. Because the molecules also differ in structure, the trial cannot isolate the contribution of GIP alone.',
     ],
     keyResearch: [
-      'Glycemic control — dual GIP/GLP-1 activation studied for insulin secretion and HbA1c reduction.',
-      'Weight management — trials reported weight reductions exceeding those of single GLP-1 agonists.',
-      'Obstructive sleep apnea — investigated as an endpoint in people with obesity.',
-      'Cardiometabolic markers — examined for effects on lipids, blood pressure, and hepatic fat.',
-      'Dual-agonism rationale — GIP is studied as complementary to GLP-1 for insulinotropic and satiety effects.',
+      'Weight reduction — SURMOUNT-1 compared tirzepatide with placebo. SURMOUNT-5 used semaglutide as the active comparator.',
+      'Obstructive sleep apnea — Zepbound is FDA-approved for moderate to severe obstructive sleep apnea in adults with obesity.',
+      'Cardiometabolic markers — researchers tracked HbA1c, blood pressure, lipids and liver fat alongside body weight.',
     ],
     faqs: [
       {
@@ -258,6 +264,22 @@ const SEED_PEPTIDES: Peptide[] = [
       {
         q: 'Is tirzepatide FDA approved?',
         a: 'Yes, for type 2 diabetes and chronic weight management under the brand names Mounjaro and Zepbound. This page is a research and educational reference.',
+      },
+      {
+        q: 'How much weight loss did tirzepatide produce in trials?',
+        a: 'SURMOUNT-1 estimated 22.5% mean loss at 72 weeks in the 15 mg group assuming adherence. That estimate describes a study group. Individual results varied.',
+      },
+      {
+        q: 'Is tirzepatide the same as Mounjaro and Zepbound?',
+        a: 'Tirzepatide is the active ingredient in both prescription products. Their approved uses differ. Those approvals apply only to the prescription products.',
+      },
+      {
+        q: 'How does tirzepatide compare to retatrutide?',
+        a: 'Both activate GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor and remains investigational. SURMOUNT-1 and TRIUMPH-4 enrolled different populations.',
+      },
+      {
+        q: 'What purity should a research-grade tirzepatide COA show?',
+        a: RESEARCH_COA_ANSWER,
       },
     ],
     molecularWeight: 4813.53,
@@ -279,20 +301,20 @@ const SEED_PEPTIDES: Peptide[] = [
     aliases: ['LY3437943', 'Triple G', 'GGG agonist', 'GIP/GLP-1/glucagon triple agonist'],
     categories: ['metabolic'],
     shortDescription:
-      'Investigational once-weekly triple agonist (GIP / GLP-1 / glucagon) — the molecule some in the research community nickname "GLP-3" — with the largest weight reductions reported for any incretin-class agent.',
+      'Researchers are studying retatrutide for obesity and related conditions. TRIUMPH-4 measured both weight change and knee pain in adults with osteoarthritis.',
     description:
-      'Retatrutide is an Eli Lilly–developed triple agonist targeting GIP, GLP-1, and glucagon receptors. Phase 2 trials reported ~24% mean weight reduction at 48 weeks at the highest dose (NEJM 2023), and the first Phase 3 readout (TRIUMPH-4, December 2025) reported 28.7% mean weight loss at 68 weeks — approaching the range long associated with bariatric surgery. It remains investigational and is not FDA-approved.',
+      'Retatrutide is an Eli Lilly–developed triple agonist targeting GIP, GLP-1, and glucagon receptors. Phase 2 trials reported ~24% mean weight reduction at 48 weeks at the highest dose (NEJM 2023), and the first Phase 3 readout (TRIUMPH-4, December 2025) reported 28.7% mean weight loss at 68 weeks. It remains investigational and is not FDA-approved.',
     mechanism:
-      'Triple receptor agonism — GIP + GLP-1 (insulinotropic, satiety, slowed gastric emptying) plus glucagon (energy expenditure, lipolysis, hepatic-fat mobilization) — from a single acylated ~39-residue peptide dosed once weekly.',
+      'Triple receptor agonism — GIP + GLP-1 (insulinotropic, satiety, slowed gastric emptying) plus glucagon (energy expenditure, lipolysis, hepatic-fat mobilization) — from a single acylated 39-residue peptide dosed once weekly.',
     researchAreas: ['Obesity', 'Type 2 diabetes', 'MASH', 'Knee osteoarthritis'],
     background: [
       'Retatrutide (development code LY3437943) is an investigational single peptide that activates three receptors — GIP, GLP-1, and glucagon. It is sometimes informally called "GLP-3" or a "Triple G" agonist in research and community discussions, though it has no such official designation; the nickname simply reflects the three incretin/glucagon-family receptors one molecule engages. Adding glucagon-receptor agonism to the incretin pair is studied as a way to increase energy expenditure and lipolysis on top of the insulinotropic and satiety effects of GIP and GLP-1 — the receptor logic that separates it from single agonists (semaglutide) and dual agonists (tirzepatide, survodutide, mazdutide).',
-      'Developed by Eli Lilly, retatrutide has produced the largest weight reductions reported for any incretin-class agent. The Phase 2 obesity trial (Jastreboff et al., NEJM 2023, PMID 37366315) reported dose-dependent mean reductions up to −24.2% at 48 weeks at the 12 mg dose, versus −2.1% on placebo — with weight curves that had not plateaued at study end. The Phase 2 type-2-diabetes trial (Rosenstock et al., Lancet 2023, PMID 37385280) reported deep HbA1c reductions alongside up to ~17% weight loss at 36 weeks. A liver-fat sub-study in participants with MASLD (PMID 38858523) reported relative liver-fat reductions exceeding 80% at the two highest doses — the largest such reduction reported for any drug class candidate at the time.',
-      'The Phase 3 TRIUMPH program began reporting in December 2025: TRIUMPH-4 (obesity with knee osteoarthritis, NCT05931367) reported mean weight loss of 28.7% (about 71 lbs) at 68 weeks at the 12 mg dose, with substantial improvement in osteoarthritis pain scores. Lilly has stated that results across the broader TRIUMPH program — including obesity without osteoarthritis and obstructive sleep apnea — are expected through 2026. Retatrutide remains investigational everywhere: no regulator has approved it, and all data comes from clinical research.',
+      'Developed by Eli Lilly, retatrutide has been studied in separate obesity and diabetes trials. The Phase 2 obesity trial (Jastreboff et al., NEJM 2023, PMID 37366315) reported dose-dependent mean reductions up to −24.2% at 48 weeks at the 12 mg dose, versus −2.1% on placebo — with weight curves that had not plateaued at study end. The Phase 2 type-2-diabetes trial (Rosenstock et al., Lancet 2023, PMID 37385280) reported deep HbA1c reductions alongside up to ~17% weight loss at 36 weeks. A liver-fat sub-study in participants with MASLD (PMID 38858523) reported relative liver-fat reductions exceeding 80% at the two highest doses — the largest such reduction reported for any drug class candidate at the time.',
+      'TRIUMPH-4 (NCT05931367) studied adults with overweight or obesity and knee osteoarthritis. In December 2025, Lilly reported a 28.7% mean weight reduction (about 71 lbs) at 68 weeks in the 12 mg arm versus 2.1% with placebo under the efficacy estimand. The published treatment-policy analysis included outcomes after treatment changes and reported 23.7% versus 4.6% (Schnitzer et al., NEJM 2026, PMID 43001755). Both analyses address the same trial but answer different questions.',
     ],
     keyResearch: [
       'Triple agonism — combines GIP/GLP-1 (insulin, satiety) with glucagon (energy expenditure, lipolysis) in one molecule — the design behind the informal "GLP-3" label.',
-      'Weight reduction — Phase 2 reported −24.2% mean at 48 weeks (12 mg, NEJM 2023); Phase 3 TRIUMPH-4 reported −28.7% mean at 68 weeks (December 2025 topline), the largest figures in the class.',
+      'Weight reduction — Phase 2 reported −24.2% mean at 48 weeks (12 mg, NEJM 2023); Phase 3 TRIUMPH-4 reported −28.7% mean at 68 weeks (December 2025 topline).',
       'Type 2 diabetes — Phase 2 (Lancet 2023) reported substantial HbA1c and weight reductions versus both placebo and dulaglutide comparator arms.',
       'MASH / hepatic fat — Phase 2a MASLD sub-study reported >80% mean relative liver-fat reduction at higher doses, among the largest reported for any investigational agent.',
       'Knee osteoarthritis — TRIUMPH-4 reported large improvements in WOMAC pain and function alongside weight loss, a distinctive endpoint for the class.',
@@ -320,18 +342,28 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'In published trials the most common adverse events were gastrointestinal — nausea, vomiting, diarrhea, and constipation — mostly during dose escalation and mostly mild to moderate, similar in character to the broader incretin class. Glucagon-receptor agonism is also studied for its effects on heart rate. Full Phase 3 safety data is still being characterized; this page is a research reference, not medical advice.',
       },
       {
-        q: 'When will retatrutide be FDA-approved?',
-        a: 'It is not approved anywhere, and no approval date has been announced. The TRIUMPH Phase 3 program began reporting results in December 2025, with further readouts expected through 2026; any regulatory submission would follow completed Phase 3 data. Any retatrutide sold today is outside any approved or regulated channel.',
+        q: 'Is retatrutide available yet?',
+        a: 'Retatrutide remains investigational. There is no FDA-approved retatrutide product. The TRIUMPH Phase 3 program began reporting results in December 2025.',
       },
       {
         q: 'Is retatrutide a peptide?',
-        a: 'Yes — a single ~39-residue synthetic peptide (~4,731.5 Da, C221H342N46O68) built by solid-phase synthesis, with Aib substitutions and a fatty-diacid side chain on a lysine that binds albumin to give a once-weekly half-life.',
+        a: 'Yes — a single 39-residue synthetic peptide (4,731.42 Da, C221H342N46O68) built by solid-phase synthesis, with Aib substitutions and a fatty-diacid side chain on a lysine that binds albumin to give a once-weekly half-life.',
       },
       {
         q: 'Who develops retatrutide?',
         a: 'Eli Lilly, which created it as LY3437943. This page is a research and educational reference, not medical advice or an offer for sale.',
       },
+      {
+        q: 'What did TRIUMPH-4 report?',
+        a: 'At week 68, the estimated mean weight change was −28.7% with 12 mg and −2.1% with placebo under the efficacy analysis. The published treatment-policy estimates were −23.7% and −4.6%, respectively. Participants also reported less knee pain.',
+      },
+      {
+        q: 'What purity should a research-grade COA show?',
+        a: RESEARCH_COA_ANSWER,
+      },
     ],
+    cas: '2381089-83-2',
+    sequence: 'YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS (Aib2 and Aib20 as Ala; 2-methyl-Leu13 as Leu; Lys17 acylated; Ser39 amide)',
     molecularWeight: 4731.42,
     molecularFormula: 'C221H342N46O68',
     storage:

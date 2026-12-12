@@ -1,7 +1,7 @@
 {
   "slug": "retatrutide",
   "name": "Retatrutide",
-  "lastVerified": "2026-12-10",
+  "lastVerified": "2026-12-12",
   "molecularFormula": {
     "value": "C221H342N46O68",
     "source": "pubchem:171390338"
@@ -13,18 +13,29 @@
     "note": "PubChem reports 4731 (rounded); computed from the PubChem formula with IUPAC standard atomic weights."
   },
   "cas": {
-    "unavailable": true,
-    "reason": "No CAS registry number on file from a verified source.",
-    "note": "PubChem deposit field lists 2381089-83-2 (pubchem:171390338); not adopted until verified against a registry."
+    "value": "2381089-83-2",
+    "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl128.pdf#page=123",
+    "note": "WHO Proposed INN List 128, p. 1051. Also deposited in PubChem CID 171390338. No independent CAS Registry check."
   },
   "pubchemCid": {
     "value": 171390338,
     "source": "pubchem:171390338"
   },
   "sequence": {
-    "unavailable": true,
-    "reason": "No residue-level sequence with modifications from a primary source on file.",
-    "note": "Investigational; the sponsor has not published a label. PubChem holds a deposited structure (pubchem:171390338)."
+    "value": "YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS",
+    "notation": "WHO one-letter backbone. A represents Aib at 2 and 20. L represents 2-methyl-L-leucine at 13.",
+    "modifications": {
+      "nTerm": "free amine (H-)",
+      "cTerm": "serinamide (Ser39-NH2)",
+      "residues": [
+        "Aib2 and Aib20",
+        "2-methyl-L-leucine at 13",
+        "Lys17 acylated with a C20 diacid via γGlu and one OEG spacer"
+      ]
+    },
+    "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl128.pdf#page=123",
+    "corroboratedBy": "https://gsrs.ncats.nih.gov/api/v1/substances/52f7c547-14ed-454d-9bc2-c9137d0b5922",
+    "note": "WHO Proposed INN List 128, p. 1051. FDA GSRS UNII NOP2Y096GV confirms the backbone. The sponsor has not published an FDA-approved label. PubChem holds a deposited structure (pubchem:171390338)."
   },
   "approvalStatus": {
     "value": "not-approved",

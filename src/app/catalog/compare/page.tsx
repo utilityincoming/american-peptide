@@ -1,8 +1,9 @@
+import { curatedPairHref } from '@/lib/comparisons'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import CompareBiophysicsPanel from '@/components/CompareBiophysicsPanel'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import type { Metadata } from 'next'
-import { MAX_COMPARE, parseComparisonIds } from '@/lib/comparison-ids'
+import { MAX_COMPARE, parseComparisonIds, comparisonHref } from '@/lib/comparison-ids'
 import ComparisonGuides from '@/components/ComparisonGuides'
 import { COMPARE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import { breadcrumbJsonLd } from '@/lib/schema'
@@ -54,9 +55,8 @@ export async function generateMetadata({
   const names = peptides.map((p) => p.name).join(' vs ')
   const title = `${names} — Catalog Comparison`
   const description = `Side-by-side comparison of ${names}: sequence, molecular weight, mechanism, synthesis difficulty, FDA status, and PubChem identifiers.`
-  const url = `${SITE}${COMPARE.href}?ids=${peptides
-    .map((p) => p.slug)
-    .join(',')}`
+  const selected = peptides.map(p => p.slug)
+  const url = SITE + (curatedPairHref(selected) ?? comparisonHref(selected))
   return {
     title,
     description,

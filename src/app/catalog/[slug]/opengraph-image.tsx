@@ -5,7 +5,6 @@ import { ogImage, loadOgFonts, categoryAccent, OG_SIZE, OG_CONTENT_TYPE } from '
 import { PEPTIDES, getPeptideBySlug } from '@/lib/peptides'
 import { catalogCodes } from '@/lib/peptide-properties'
 
-export const alt = 'AmericanPeptide.com catalog entry'
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 

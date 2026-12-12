@@ -35,7 +35,7 @@ export const SYNTHESIS_PROFILES: Record<string, SynthesisProfile> = {
     difficulty: 'demanding',
     features: ['Fatty-acid acylation', 'Albumin-binding linker', 'Unnatural residue'],
     notes:
-      'A ~39-residue triple (GIP/GLP-1/glucagon) agonist built by solid-phase synthesis with Aib substitutions and a fatty-diacid chain on a side-chain lysine that binds albumin for once-weekly dosing. The acylation step and the sterically hindered Aib couplings are the hard parts, and the long sequence makes deletion-sequence control the dominant purity problem.',
+      'A 39-residue triple (GIP/GLP-1/glucagon) agonist built by solid-phase synthesis with Aib substitutions and a fatty-diacid chain on a side-chain lysine that binds albumin for once-weekly dosing. The acylation step and the sterically hindered Aib couplings are the hard parts, and the long sequence makes deletion-sequence control the dominant purity problem.',
   },
   eloralintide: {
     difficulty: 'demanding',

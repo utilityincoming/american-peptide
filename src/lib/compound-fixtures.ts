@@ -6,7 +6,7 @@ import { PEPTIDES } from './peptides'
 /** Every catalog slug: the byte-identity and JSON-LD suites run over all of them. */
 export const ALL_SLUGS: readonly string[] = PEPTIDES.map((p) => p.slug)
 
-/** The seven priority slugs, hand-verified first, in rollout order. retatrutide exercises the unavailable path. */
+/** The seven priority slugs, hand-verified first, in rollout order. retatrutide exercises WHO provenance. */
 export const PRIORITY_SLUGS = [
   'semaglutide',
   'tirzepatide',
