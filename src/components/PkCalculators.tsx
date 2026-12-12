@@ -27,6 +27,9 @@ import { costPerDose } from '@/lib/tracker'
 type Lab = 'steady' | 'clearance' | 'interaction' | 'cost'
 
 const PK_LIST = pkWithHalfLife()
+// Opening example when no compound is preselected: a once-weekly label
+// half-life, so the weekly default visibly builds up and levels off.
+const DEFAULT_SLUG = PK_LIST.some((r) => r.slug === 'semaglutide') ? 'semaglutide' : (PK_LIST[0]?.slug ?? '')
 
 const INTERVALS = [
   { label: 'Daily', hours: 24 },
@@ -414,7 +417,7 @@ function SteadyStateLab({ initialSlug }: { initialSlug?: string }) {
   const defaultSlug =
     initialSlug && PK_LIST.some((r) => r.slug === initialSlug)
       ? initialSlug
-      : (PK_LIST[0]?.slug ?? '')
+      : DEFAULT_SLUG
   const [slug, setSlug] = useState(defaultSlug)
   const [interval, setInterval] = useState('168')
 
@@ -492,7 +495,7 @@ function ClearanceLab({ initialSlug }: { initialSlug?: string }) {
   const defaultSlug =
     initialSlug && PK_LIST.some((r) => r.slug === initialSlug)
       ? initialSlug
-      : (PK_LIST[0]?.slug ?? '')
+      : DEFAULT_SLUG
   const [slug, setSlug] = useState(defaultSlug)
 
   // A new initialSlug from the parent re-selects that record (adjusted during
