@@ -11,13 +11,15 @@ interface Props {
   slug?: string
   compoundName?: string
   vialSize?: number
+  /** Ruled entry for the compound-page sidebar instead of the boxed well. */
+  ruled?: boolean
 }
 
 export default function MindfulPartnerBridge(props: Props) {
   return IS_APP_BUILD ? null : <PartnerCard {...props} />
 }
 
-function PartnerCard({ variant, slug, compoundName, vialSize }: Props) {
+function PartnerCard({ variant, slug, compoundName, vialSize, ruled }: Props) {
   const card = useRef<HTMLElement>(null)
   const [online, setOnline] = useState(true)
   const [notice, setNotice] = useState('')
@@ -61,9 +63,9 @@ function PartnerCard({ variant, slug, compoundName, vialSize }: Props) {
   const action = archive ? 'Compare public COAs' : compound
     ? `View ${route.coaVerified ? 'verified ' : ''}${compound} supply` : 'Browse the partner catalog'
   return (
-    <aside ref={card} aria-label="Amino Club research partner" className="bench-well my-4 grid gap-3 p-4 text-sm text-ink tabular-nums">
+    <aside ref={card} aria-label="Amino Club research partner" className={ruled ? 'grid gap-3 border-t-2 border-ink pt-3 text-sm text-ink tabular-nums' : 'bench-well my-4 grid gap-3 p-4 text-sm text-ink tabular-nums'}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <strong>Amino Club</strong>
+        {ruled ? <strong className="text-xs font-semibold uppercase tracking-[0.14em]">Partner · Amino Club</strong> : <strong>Amino Club</strong>}
         <details className="text-xs text-ink-muted">
           <summary className="cursor-pointer underline">Partner disclosure</summary>
           <p className="mt-1 max-w-xs">American Peptide may earn a commission when you use this link or code.</p>
@@ -77,7 +79,7 @@ function PartnerCard({ variant, slug, compoundName, vialSize }: Props) {
           target="_blank" rel="sponsored noopener noreferrer" onClick={() => trackHandoff('partner_redirect_clicked', variant, slug)}>
           {action} <span aria-hidden="true">↗</span>
         </a> : <span>Offline. Reconnect to open Amino Club.</span>}
-        <button type="button" onClick={copy} className="rounded-full border border-hairline px-3 py-1.5">
+        <button type="button" onClick={copy} className={ruled ? 'min-h-11 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'rounded-full border border-hairline px-3 py-1.5'}>
           Copy code: <span className="select-all font-scientific">{partnerCode}</span>
         </button>
         <span role="status" className="text-xs">{notice}</span>
