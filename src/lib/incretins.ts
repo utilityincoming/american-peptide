@@ -2,6 +2,7 @@
  * durations alongside the estimates so readers can distinguish populations. */
 export const incretins = [
   {
+    sourceLabel: 'Compare semaglutide sources',
     slug: 'semaglutide', name: 'Semaglutide', receptors: 'GLP-1', status: 'FDA-approved',
     hue: 'green', targets: ['GLP-1R'], study: 'STEP-1', weeks: 68, arm: '2.4 mg', change: -14.9, placebo: -2.4,
     trial: 'STEP-1 · −14.9% at 68 weeks',
@@ -9,6 +10,7 @@ export const incretins = [
     keywords: ['semaglutide structure', 'Ozempic', 'Wegovy', 'STEP-1 results', 'semaglutide vs tirzepatide', 'semaglutide COA'],
   },
   {
+    sourceLabel: 'Review tirzepatide source evidence',
     slug: 'tirzepatide', name: 'Tirzepatide', receptors: 'GIP and GLP-1', status: 'FDA-approved',
     hue: 'sky', targets: ['GLP-1R', 'GIP-R'], study: 'SURMOUNT-1', weeks: 72, arm: '15 mg', change: -22.5, placebo: -2.4,
     trial: 'SURMOUNT-1 · −22.5% at 72 weeks (15 mg, efficacy estimate)',
@@ -16,6 +18,7 @@ export const incretins = [
     keywords: ['tirzepatide structure', 'Mounjaro', 'Zepbound', 'SURMOUNT-5 results', 'tirzepatide vs retatrutide', 'tirzepatide COA'],
   },
   {
+    sourceLabel: 'Check retatrutide sourcing records',
     slug: 'retatrutide', name: 'Retatrutide', receptors: 'GIP, GLP-1 and glucagon', status: 'Investigational · no FDA approval',
     hue: 'pink', targets: ['GLP-1R', 'GIP-R', 'GCGR'], study: 'TRIUMPH-4', weeks: 68, arm: '12 mg', change: -28.7, placebo: -2.1,
     trial: 'TRIUMPH-4 · −28.7% at 68 weeks (12 mg, topline efficacy estimate)',
