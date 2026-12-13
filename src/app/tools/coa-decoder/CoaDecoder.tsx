@@ -1,5 +1,6 @@
 'use client'
 
+import SaveResearch from '@/components/SaveResearch'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -325,7 +326,7 @@ export default function CoaDecoder({
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
             <Lock className="h-3.5 w-3.5 text-accent" />
-            Analyzed on demand and never stored or logged.
+            Analyzed on demand. Only reports you choose to save stay in this browser.
           </p>
         </div>
       </section>
@@ -688,6 +689,7 @@ export default function CoaDecoder({
                     {copied === 'report' ? <Check className="h-3.5 w-3.5 text-accent" /> : <Copy className="h-3.5 w-3.5" />}
                     {copied === 'report' ? 'Copied' : 'Copy full report'}
                   </button>
+                  <SaveResearch key={reportToText(report)} kind="report" title={report.detectedPeptide?.name ?? 'COA report'} value={reportToText(report)} />
                 </div>
               </div>
 
