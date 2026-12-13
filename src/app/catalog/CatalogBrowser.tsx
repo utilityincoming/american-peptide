@@ -275,7 +275,7 @@ export default function CatalogBrowser({
                 value={query}
                 onChange={(e) => updateFilters({ q: e.target.value || null })}
                 aria-label="Search name, alias, or sequence"
-                placeholder="Search name, alias, or sequence"
+                placeholder="Name, alias, or sequence"
                 className="min-h-12 w-full rounded-md border border-ink-muted bg-panel pl-10 pr-10 text-base sm:pl-12 sm:pr-11 text-ink placeholder:text-ink-subtle focus:border-accent focus:ring-1 focus:ring-accent [&::-webkit-search-cancel-button]:hidden"
               />
               {query && (
@@ -641,13 +641,15 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
           {peptide.aliases?.[0] && <p className="text-xs text-ink-muted">aka {peptide.aliases[0]}</p>}
           <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
         </div>
-        {peptide.fdaApproved && <span className="shrink-0 text-xs font-medium text-accent">FDA-approved</span>}
       </div>
       <p className="mt-2 mb-3 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-hairline">
         <div className="py-2 text-xs text-ink-muted">
           <p className="font-scientific font-medium text-ink tabular-nums">{metaLine(peptide)}</p>
-          {CATEGORIES.find((c) => c.id === peptide.categories[0])?.label}
+          <p className="flex flex-wrap gap-x-2">
+            {CATEGORIES.find((c) => c.id === peptide.categories[0])?.label}
+            {peptide.fdaApproved && <span className="font-medium text-accent">FDA-approved</span>}
+          </p>
         </div>
         <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
       </div>
