@@ -18,6 +18,7 @@ on:
     paths:
       - 'src/lib/reconstitution.ts'
       - 'src/lib/blend-screen.ts'
+      - 'src/lib/blend-screen-core.ts'
       - 'src/lib/pharmacokinetics.ts'
       - 'src/lib/amino-acids.ts'
       - 'src/lib/peptide-properties.ts'
