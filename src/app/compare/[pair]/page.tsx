@@ -1,8 +1,6 @@
 import { Receptors } from '@/components/graphics/IncretinFigures'
 import { StructureDiagram } from '@/components/graphics/StructureDiagram'
 import { incretins } from '@/lib/incretins'
-import { acylationSite } from '@/lib/compound-records'
-import { formatResidue } from '@/lib/compound-record'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -228,9 +226,12 @@ export default async function ComparePage({ params }: RouteParams) {
             </section>
 
             {c.incretinFigures && (
-              <div className="grid items-start gap-3 md:grid-cols-3">
-                {incretins.map(compound => <Receptors key={compound.slug} compound={compound} />)}
-              </div>
+              <section>
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">{c.incretinFigures}</h2>
+                <div className="grid items-start gap-3 md:grid-cols-3">
+                  {incretins.map(compound => <Receptors key={compound.slug} compound={compound} />)}
+                </div>
+              </section>
             )}
 
             {/* Column sections (mechanisms) */}
@@ -281,11 +282,12 @@ export default async function ComparePage({ params }: RouteParams) {
                         <span className="text-sm font-semibold text-ink/85">{t.name}</span>
                         <span className="text-xs text-ink-subtle">{t.arm}</span>
                       </div>
-                      <p className="text-sm text-ink/70">{t.result}</p>
+                      {!c.incretinFigures && <p className="text-sm text-ink/70">{t.result}</p>}
                       <p className="mt-1 text-xs text-ink-subtle">
                         {[t.endpoint, t.n ? `n=${t.n}` : null, t.duration].filter(Boolean).join(' · ')}
+                        {c.incretinFigures && <span className="text-sm text-ink/70"> — {t.result}</span>}
                         {t.pmid && <a className="ml-2 text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/`}>PMID {t.pmid}</a>}
-                        {t.note ? ` — ${t.note}` : ''}
+                        {t.note && (c.incretinFigures ? <span className="mt-1 block">{t.note}</span> : ` — ${t.note}`)}
                       </p>
                     </div>
                   ))}
@@ -316,13 +318,6 @@ export default async function ComparePage({ params }: RouteParams) {
                   <table className="w-full min-w-[480px] text-sm">
                     <ComparisonHeader a={c.aName} b={c.bName} />
                     <tbody className="divide-y divide-hairline">
-                      {tbl.includeAcylation && (
-                        <tr>
-                          <th scope="row" className="py-3 pr-6 text-left text-xs font-medium text-ink-subtle">Acylation</th>
-                          <td className="py-3 pr-6">{formatResidue(acylationSite(c.aSlug))}</td>
-                          <td className="py-3">{formatResidue(acylationSite(c.bSlug))}</td>
-                        </tr>
-                      )}
                       {tbl.rows.map((row) => (
                         <tr key={row.dim} className="hover:bg-fill">
                           <td className="w-40 py-3 pr-6 text-xs font-medium text-ink-subtle">{row.dim}</td>

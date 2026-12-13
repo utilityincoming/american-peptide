@@ -13,10 +13,12 @@
 //     claim (or given a validation tier) until its abstract has been read.
 
 import { API_SITE, API_LICENSE, API_ATTRIBUTION } from './catalog-api'
+import { incretinFor } from './incretins'
 import { STATUS_STYLES } from './regulatory-503a'
 import { formatResidue, isUnavailable, type CompoundRecord, type FieldKey } from './compound-record'
 
 export const UNAVAILABLE_TEXT = 'Not publicly disclosed'
+export const TRIAL_COUNT_LABEL = 'Trials listed'
 export const NO_TRIALS_TEXT = 'No registered trials found'
 export const COMMERCIAL_STATUS =
   'Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.'
@@ -206,7 +208,9 @@ export function presentCompound(record: CompoundRecord): CompoundView {
   row('approvalStatus', 'FDA approval', record.approvalStatus, (f: { value: keyof typeof APPROVAL_LABEL; applications?: string[] }) =>
     f.applications?.length ? `${APPROVAL_LABEL[f.value]} (${f.applications.join(', ')})` : APPROVAL_LABEL[f.value],
   )
-  row('compoundingStatus', '503A compounding', record.compoundingStatus, (f: { value: keyof typeof STATUS_STYLES }) => STATUS_STYLES[f.value].label)
+  row('compoundingStatus', '503A compounding', record.compoundingStatus, (f: { value: keyof typeof STATUS_STYLES }) => STATUS_STYLES[f.value].label, {
+    href: () => incretinFor(record.slug) ? '/glp-1#compounding-503a' : undefined,
+  })
 
   const items = record.trials.items
   const groups = new Map<string, TrialItem[]>()
@@ -228,7 +232,7 @@ export function presentCompound(record: CompoundRecord): CompoundView {
     query: record.trials.query,
     retrieved: record.trials.retrieved,
     matched: record.trials.matched,
-    listed: items.length,
+    listed: ordered.reduce((total, phase) => total + groups.get(phase)!.length, 0),
     stage: ordered.length ? (PHASE_LABEL[ordered[0]] ?? ordered[0]) : null,
     groups: ordered.map((phase) => ({ phase, label: PHASE_LABEL[phase] ?? phase, trials: groups.get(phase)! })),
   }

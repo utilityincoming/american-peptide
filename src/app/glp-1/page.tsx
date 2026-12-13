@@ -1,4 +1,4 @@
-import { ESTIMAND_ROWS } from '@/lib/estimands'
+import { ESTIMAND_ROWS, strategyLabels } from '@/lib/estimands'
 import { Receptors } from '@/components/graphics/IncretinFigures'
 import { incretinFor } from '@/lib/incretins'
 import type { Metadata } from 'next'
@@ -418,7 +418,7 @@ export default function GLP1Page() {
       <div className="mx-auto max-w-5xl px-6 py-12 md:px-10">
         <div className="grid gap-16 lg:grid-cols-[1fr_280px]">
           {/* ── Main Column ── */}
-          <div className="space-y-16">
+          <div className="min-w-0 space-y-16">
 
             {/* The Incretin Axis */}
             <section>
@@ -625,8 +625,8 @@ export default function GLP1Page() {
                       <th className="pb-3 pr-4 font-medium">
                         TRIUMPH-1, 80 weeks
                       </th>
-                      <th className="pb-3 pr-4 font-medium">Efficacy estimand</th>
-                      <th className="pb-3 font-medium">Treatment-regimen estimand</th>
+                      <th className="pb-3 pr-4 font-medium">{strategyLabels.efficacy}</th>
+                      <th className="pb-3 font-medium">{strategyLabels['treatment-regimen']}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-hairline">
@@ -678,6 +678,7 @@ export default function GLP1Page() {
             </section>
 
             <CompoundingStatus
+              id="compounding-503a"
               slugs={['semaglutide', 'tirzepatide', 'liraglutide', 'retatrutide']}
               intro="The incretin agonists reached the compounding question by a different road than the research peptides. These are approved drugs, so the bulks list never applied to them. What applied instead is the rule against compounding an essentially-identical copy of a commercially available product — a rule suspended while a drug is in shortage, and reinstated when the shortage ends. That is what closed the compounded-GLP-1 era in 2025, and it is why a compounded version is not simply a cheaper equivalent."
             />

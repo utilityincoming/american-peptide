@@ -133,7 +133,7 @@ export function buildPeptideStory(p: Peptide): PeptideStory {
       stage: 'design',
       icon: 'PencilRuler',
       title: 'On paper first',
-      body: parts.join(' '),
+      body: p.story?.design ?? parts.join(' '),
     })
   }
 
@@ -230,7 +230,7 @@ export function buildPeptideStory(p: Peptide): PeptideStory {
       stage: 'qc',
       icon: 'FileCheck2',
       title: 'Proven, then protected',
-      body: parts.join(' '),
+      body: p.story?.qc ?? parts.join(' '),
     })
   }
 

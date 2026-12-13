@@ -1,3 +1,4 @@
+import { analyses } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
 import CitationExportBar from '@/components/CitationExportBar'
@@ -74,7 +75,7 @@ import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import CompoundDossier, { type CompareRow } from '@/components/CompoundDossier'
 import { getCompoundRecord } from '@/lib/compound-records'
-import { presentCompound, compoundEntityInput, type CompoundView } from '@/lib/compound-presenter'
+import { presentCompound, compoundEntityInput, TRIAL_COUNT_LABEL, type CompoundView } from '@/lib/compound-presenter'
 import { comparisonHref } from '@/lib/comparison-ids'
 import {
   vendorHref,
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   const title = monographTitle(peptide.name, peptide.slug)
   const description = monographDescription(peptide.slug, peptide.shortDescription)
   return {
-    title: fitTitle(title),
+    title: incretinFor(slug) ? { absolute: title } : fitTitle(title),
     keywords: incretinFor(slug)?.keywords,
     description,
     alternates: {
@@ -222,7 +223,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     ['Formula', peptide.molecularFormula ?? '—'],
     ['FDA', peptide.fdaApproved ? 'Approved' : 'Not approved'],
   ]
-  if (view.trials.listed) keyFacts.push(['Recent trials', String(view.trials.listed)])
+  if (view.trials.listed) keyFacts.push([TRIAL_COUNT_LABEL, String(view.trials.listed)])
   if (view.literature.items.length) keyFacts.push(['Recent papers', String(view.literature.items.length)])
 
   const preset = reconPresetFor(peptide.slug)
@@ -559,8 +560,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     </li>
                   ))}
                 </ul>
-                {incretin && <><EstimandTable slug={incretin.slug} /><TrialCharts /></>}
               </Block>
+            )}
+
+            {incretin && (
+              <div>
+                <EstimandTable {...analyses[incretin.slug]} />
+                <TrialCharts />
+              </div>
             )}
 
             {/* Per-peptide "born here" story — ties the synthesis pipeline to this molecule */}

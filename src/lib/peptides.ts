@@ -4,6 +4,7 @@
 // research areas each peptide is studied for. No supplier or price data is
 // fabricated; sourcing lives in the separate trust-ranked vendor directory.
 
+import { incretinSequence } from './incretin-sequence'
 export * from './peptide-taxonomy'
 import {
   BROWSE_SPOTLIGHT,
@@ -49,7 +50,7 @@ export interface Peptide {
   handling?: string
   /** Synthesis context — sequence length, difficult couplings, why purity is hard for this peptide. */
   synthesisNotes?: string
-  story?: { assembly: string; purification: string }
+  story?: { design: string; assembly: string; purification: string; qc: string }
   /**
    * Omit from forward-facing catalog browse (catalog grid, category pages,
    * compounds hub, homepage catalog counts). The entry stays fully present
@@ -170,9 +171,10 @@ const SEED_PEPTIDES: Peptide[] = [
     fdaApproved: true,
     // Backbone only. Aib8 is written as Ala (same charge). Lys26 carries the
     // C18 diacid and is not a free amine; Arg34 replaces Lys34.
-    sequence:
-      'HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Aib2 as Ala; acylated lysine, Arg28)',
+    sequence: incretinSequence('semaglutide', 'Aib2 as Ala; Arg28'),
     story: {
+      design: 'Semaglutide uses two residue numbering systems. The specification maps the 31-residue analog to native GLP-1 so the substitution and lipid attachment sites are unambiguous.',
+      qc: 'The intact mass of semaglutide includes the C18 side chain. Mass alone cannot distinguish attachment at different sites, so site-specific evidence matters when reviewing identity.',
       assembly: 'Semaglutide has a 31-residue backbone. Two numbering systems describe the same chain, so a sequence check must distinguish positions in the analog from those in native GLP-1. The fatty diacid attaches through a linker.',
       purification: 'For semaglutide, a batch can contain peptides with the expected backbone but a different side chain. The chromatogram shows how well those components separate, while mass data help check the identity of the main peak.',
     },
@@ -301,9 +303,10 @@ const SEED_PEPTIDES: Peptide[] = [
     cas: '2023788-19-2',
     fdaApproved: true,
     // Backbone only. Aib2 is written as Ala. The C20 diacid is on Lys20.
-    sequence:
-      'YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; acylated lysine; C-terminal amide)',
+    sequence: incretinSequence('tirzepatide', 'Aib2 and Aib13 as Ala'),
     story: {
+      design: 'Tirzepatide combines a 39-residue chain with two Aib substitutions, an amidated terminus and a C20 side chain. The single-letter sequence omits those distinctions.',
+      qc: 'For tirzepatide, a purity percentage describes the chromatogram. The identity record must also account for the terminal amide and the complete lipid linker.',
       assembly: 'Tirzepatide spans 39 residues and includes two Aib residues. The sequence record also specifies a C-terminal amide and a lipid linker. A one-letter backbone alone leaves those features out.',
       purification: 'A missing residue can leave a chain very similar to intact tirzepatide. A batch report should distinguish the area of the main chromatographic peak from evidence that the peak has the expected molecular mass.',
     },
@@ -332,12 +335,12 @@ const SEED_PEPTIDES: Peptide[] = [
       'TRIUMPH-4 (NCT05931367) studied adults with overweight or obesity and knee osteoarthritis. In December 2025, Lilly reported a 28.7% mean weight reduction (about 71 lbs) at 68 weeks in the 12 mg arm versus 2.1% with placebo under the efficacy estimand. The published treatment-policy analysis included outcomes after treatment changes and reported 23.7% versus 4.6% (Schnitzer et al., NEJM 2026, PMID 43001755). Both analyses address the same trial but answer different questions.',
     ],
     keyResearch: [
-      'Triple agonism — combines GIP/GLP-1 (insulin, satiety) with glucagon (energy expenditure, lipolysis) in one molecule — the design behind the informal "GLP-3" label.',
-      'Weight reduction — Phase 2 reported −24.2% mean at 48 weeks (12 mg, NEJM 2023); Phase 3 TRIUMPH-4 reported −28.7% mean at 68 weeks (December 2025 topline).',
-      'Type 2 diabetes — Phase 2 (Lancet 2023) reported substantial HbA1c and weight reductions versus both placebo and dulaglutide comparator arms.',
-      'MASH / hepatic fat — Phase 2a MASLD sub-study reported >80% mean relative liver-fat reduction at higher doses, among the largest reported for any investigational agent.',
-      'Knee osteoarthritis — TRIUMPH-4 reported large improvements in WOMAC pain and function alongside weight loss, a distinctive endpoint for the class.',
-      'Investigational status — not approved anywhere; under continued Phase 3 evaluation across the TRIUMPH program.',
+      'Triple agonism — retatrutide activates GIP, GLP-1 and glucagon receptors in one molecule (PMID 35985340).',
+      'Weight reduction — the phase 2 obesity trial reported a mean change of −24.2% at 48 weeks in the 12 mg arm (PMID 37366315).',
+      'Type 2 diabetes — a phase 2 trial compared changes in HbA1c and body weight with placebo and dulaglutide (PMID 37385280).',
+      'Liver fat — in a MASLD substudy, mean relative liver fat fell by 81.4% and 82.4% at 24 weeks in the two highest dose groups (PMID 38858523).',
+      'Knee osteoarthritis — TRIUMPH-4 reported greater reductions in WOMAC pain scores with retatrutide than with placebo at 68 weeks (PMID 43001755).',
+      'Investigational status — TRIUMPH-1 evaluated retatrutide for obesity in a phase 3 trial (PMID 42814954).',
     ],
     faqs: [
       {
@@ -382,11 +385,13 @@ const SEED_PEPTIDES: Peptide[] = [
       },
     ],
     story: {
+      design: 'The retatrutide specification distinguishes two adjacent lysines. Only one carries the lipid chain. Its methylated leucine is another feature that a standard sequence string hides.',
+      qc: 'Retatrutide and tirzepatide both have 39 residues and a C20 side chain. A retatrutide identity report must distinguish the single OEG spacer and the modified leucine as well as the attachment site.',
       assembly: 'The 39-residue retatrutide chain includes 2-methylleucine and two Aib residues. Its lipid attachment site differs from the other incretin analogs, so the modification map matters as much as the chain length.',
       purification: 'Retatrutide has a defined modification pattern. A matching intact mass alone cannot establish where a modification sits. A purity percentage describes the chromatographic separation and does not establish the sequence.',
     },
     cas: '2381089-83-2',
-    sequence: 'YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS (Aib2 and Aib20 as Ala; 2-methyl-Leu13 as Leu; Lys17 acylated; Ser39 amide)',
+    sequence: incretinSequence('retatrutide', 'Aib2 and Aib20 as Ala; 2-methyl-Leu13 as Leu'),
     molecularWeight: 4731.42,
     molecularFormula: 'C221H342N46O68',
     storage:

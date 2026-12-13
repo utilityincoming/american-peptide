@@ -75,6 +75,9 @@ jobs:
         run: npx vitest run src/lib/compound-parity.http.test.ts
 
       # Security headers on every kind of response (pages, API, SW, redirects, 404).
+      - name: Verify sitemap responses
+        run: npm run verify:sitemap
+
       - name: Check security headers
         run: node scripts/smoke-headers.mjs
 
@@ -131,6 +134,8 @@ jobs:
         run: >-
           npx --yes linkinator http://localhost:3000/
           --recurse
+          --concurrency 10
+          --retry-errors --retry-errors-count 2
           --skip "^https?://(?!localhost)|^http://localhost:3000/_next/image\?url=https%3A%2F%2Fpubchem\.ncbi\.nlm\.nih\.gov%2Frest%2Fpug%2Fcompound%2Fcid%2F[0-9]+%2FPNG%3Fimage_size%3D600x600&|^http://localhost:3000/catalog/compare\?ids=[^\x2C&]+\x2C[^\x2C&]+\x2C"
           --timeout 20000
 

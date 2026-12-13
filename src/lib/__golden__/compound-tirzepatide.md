@@ -11,7 +11,7 @@
 | C-terminus | amide (-NH2) |  |
 | Modifications | Aib2; Aib13; Lys20 acylated: C20 fatty diacid (1,20-eicosanedioic acid) via γGlu–2×OEG linker |  |
 | FDA approval | FDA-approved (NDA215866, NDA217806) | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22TIRZEPATIDE%22&limit=50) |
-| 503A compounding | Approved drug — shortage compounding ended | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
+| 503A compounding | [Approved drug — shortage compounding ended](/glp-1#compounding-503a) | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
 
 ## Sequence
 

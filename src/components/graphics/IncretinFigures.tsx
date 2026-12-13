@@ -1,3 +1,4 @@
+import { strategyLabels } from '@/lib/estimands'
 import { incretins } from '@/lib/incretins'
 
 type Compound = typeof incretins[number]
@@ -67,10 +68,12 @@ export function TrialCharts() {
     </figcaption>
     <details className="mt-3 text-xs">
       <summary className="cursor-pointer text-accent">View trial data</summary>
-      <table className="mt-2 w-full text-left tabular-nums">
-        <thead><tr>{['Trial','Weeks','Active','Placebo'].map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
-        <tbody>{incretins.map(t=><tr key={t.study}><th scope="row" className="py-1">{t.study}</th><td>{t.weeks}</td><td>{percent(t.change)}</td><td>{percent(t.placebo)}</td></tr>)}</tbody>
+      <div className="overflow-x-auto" role="region" aria-label="Trial data" tabIndex={0}>
+      <table className="mt-2 w-full min-w-96 text-left tabular-nums">
+        <thead><tr>{['Trial','Estimand','Weeks','Active','Placebo'].map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>{incretins.map(t=><tr key={t.study}><th scope="row" className="py-1">{t.study}</th><td>{strategyLabels[t.strategy]}</td><td>{t.weeks}</td><td>{percent(t.change)}</td><td>{percent(t.placebo)}</td></tr>)}</tbody>
       </table>
+      </div>
     </details>
   </figure>
 }
