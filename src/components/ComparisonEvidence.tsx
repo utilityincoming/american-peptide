@@ -12,7 +12,7 @@ export default function ComparisonEvidence({ slugs }: { slugs: string[] }) {
   const columns = slugs.length === 4 ? 'lg:grid-cols-4' : slugs.length === 3 ? 'md:grid-cols-3' : ''
   return (
     <section aria-labelledby="comparison-evidence">
-      <h2 id="comparison-evidence" className="font-serif text-2xl font-semibold text-ink">Evidence and US regulatory status</h2>
+      <h2 id="comparison-evidence" className="scroll-mt-24 font-serif text-2xl font-semibold text-ink">Evidence and US regulatory status</h2>
       <p className="mt-2 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
         The highest listed phase and counts come from saved ClinicalTrials.gov and PubMed records.
         Registration does not establish efficacy. FDA approval applies to specific products and uses.
