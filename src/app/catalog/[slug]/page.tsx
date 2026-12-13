@@ -4,6 +4,7 @@ import { monographArt } from '@/lib/monograph-art'
 import { estimandHeading } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
+import IncretinFindings from '@/components/IncretinFindings'
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import PartnerExit from '@/components/PartnerExit'
@@ -574,15 +575,23 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block id="evidence" title="Key research findings">
-                <ul className="border-t border-hairline">
-                  {peptide.keyResearch.map((item, i) => (
-                    <li key={i} className="relative py-3 pl-5 text-body before:absolute before:left-0 before:top-5 before:h-4 before:w-[3px] before:bg-accent">
-                      {item.split(/(PMID \d+)/).map((part, index) => /^PMID \d+$/.test(part)
-                        ? <a key={index} className="text-accent underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + part.slice(5) + '/'}>{part}</a>
-                        : part)}
-                    </li>
-                  ))}
-                </ul>
+                {incretin ? (
+                  <IncretinFindings
+                    compound={incretin}
+                    findings={peptide.keyResearch}
+                    approval={view.spec.find(row => row.key === 'approvalStatus')?.source}
+                  />
+                ) : (
+                  <ul className="border-t border-hairline">
+                    {peptide.keyResearch.map((item, i) => (
+                      <li key={i} className="relative py-3 pl-5 text-body before:absolute before:left-0 before:top-5 before:h-4 before:w-[3px] before:bg-accent">
+                        {item.split(/(PMID \d+)/).map((part, index) => /^PMID \d+$/.test(part)
+                          ? <a key={index} className="text-accent underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + part.slice(5) + '/'}>{part}</a>
+                          : part)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Block>
             )}
 
@@ -689,8 +698,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {(recentTrials.length > 0 || latest.articles.length > 0) && (
               <Block minor={!incretin} id="latest-research" title="Latest research">
                 <p className="mb-4 text-small text-ink-muted">
-                  Recent clinical trials and publications mentioning {latest.query}. The
-                  listings are refreshed daily and show unfiltered search results.
+                  {incretin && !latest.trials.length ? (
+                    <>Trial records come from the ClinicalTrials.gov snapshot dated {view.trials.retrieved}. {latest.articles.length > 0 && 'Publications are unfiltered PubMed search results. '}</>
+                  ) : (
+                    <>Recent clinical trials and publications mentioning {latest.query}. The listings are refreshed daily and show unfiltered search results. </>
+                  )}
                   AmericanPeptide does not endorse specific results. Search for {peptide.name} on{' '}
                   <a href={trialSearch} className="text-accent underline underline-offset-4">
                     ClinicalTrials.gov
@@ -705,7 +717,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     <div>
                       <h3 className="mb-2.5 flex items-center gap-2 text-micro font-semibold uppercase tracking-wider text-ink-faint">
                         <FlaskConical className="h-3.5 w-3.5 text-accent" />
-                        Recent trials
+                        Recent trials{incretin && ' · ClinicalTrials.gov'}
                       </h3>
                       <ul className="border-b border-hairline">
                         {recentTrials.map((t) => (
@@ -733,7 +745,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     <div>
                       <h3 className="mb-2.5 flex items-center gap-2 text-micro font-semibold uppercase tracking-wider text-ink-faint">
                         <Newspaper className="h-3.5 w-3.5 text-accent" />
-                        Recent publications
+                        Recent publications{incretin && ' · PubMed'}
                       </h3>
                       <ul className="border-b border-hairline">
                         {latest.articles.map((a) => (
