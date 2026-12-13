@@ -672,7 +672,7 @@ export function getVendor(id: string): Vendor | undefined {
 export function vendorHref(v: Vendor, slug?: string): string {
   if (v.affiliate?.active && v.affiliate.trackedPath) {
     const path =
-      slug && v.affiliate.productUrls?.[slug]
+      slug && (v.affiliate.productUrls?.[slug] || (Array.isArray(v.peptides) && v.peptides.includes(slug)))
         ? `${v.affiliate.trackedPath}?p=${encodeURIComponent(slug)}`
         : v.affiliate.trackedPath
     // Render the chokepoint on the outbound-redirect host when one is configured
