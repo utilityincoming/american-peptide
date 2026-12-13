@@ -74,12 +74,12 @@ function PartnerCard({ variant, slug, compoundName, vialSize, ruled }: Props) {
       <p>{archive ? 'Compare the lot identifier, test method, and reported purity with certificates in the partner archive.'
         : variant === 'calculator' && vialSize ? `Working with a ${vialSize} mg vial? Check available sizes and the lot-specific COA at Amino Club.`
         : 'Match the vial lot to its third-party certificate and review the reported purity before sourcing.'}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        {online ? <a className="font-semibold text-accent underline" href={handoffUrl(variant, slug)}
+      <div className={ruled ? 'flex flex-col items-start' : 'flex flex-wrap items-center gap-3'}>
+        {online ? <a className={ruled ? 'inline-flex min-h-8 items-center font-semibold text-accent underline' : 'font-semibold text-accent underline'} href={handoffUrl(variant, slug)}
           target="_blank" rel="sponsored noopener noreferrer" onClick={() => trackHandoff('partner_redirect_clicked', variant, slug)}>
           {action} <span aria-hidden="true">↗</span>
         </a> : <span>Offline. Reconnect to open Amino Club.</span>}
-        <button type="button" onClick={copy} className={ruled ? 'min-h-11 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'rounded-full border border-hairline px-3 py-1.5'}>
+        <button type="button" onClick={copy} className={ruled ? 'min-h-8 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'rounded-full border border-hairline px-3 py-1.5'}>
           Copy code: <span className="select-all font-scientific">{partnerCode}</span>
         </button>
         <span role="status" className="text-xs">{notice}</span>
