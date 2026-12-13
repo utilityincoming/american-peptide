@@ -1,3 +1,4 @@
+import { GlassArt } from '@/components/graphics/GlassArt'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from '@/components/HoverPrefetchLink'
@@ -68,36 +69,39 @@ export default async function HomePage() {
   return (
     <div className="home site-shell bg-surface text-ink">
       <section aria-labelledby="home-title" className="border-b border-hairline">
-        <div className={`${container} py-16 text-center sm:py-20 lg:py-28`}>
-          <h1 id="home-title" className="mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Ask a peptide question. Get the sources.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
-            The Peptide Agent searches PubMed, PubChem, UniProt, and ClinicalTrials.gov, and cites every record it uses.
-          </p>
-          <form action="/research" method="get" role="search" aria-label="Ask the Peptide Agent"
-            className="mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-full border border-hairline bg-panel p-1.5 focus-within:border-accent">
-            <label htmlFor="home-ask" className="sr-only">Your research question</label>
-            <input id="home-ask" name="q" type="text" required maxLength={500} autoComplete="off"
-              placeholder="What does the evidence say about…"
-              className="min-h-11 min-w-0 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-ink-subtle focus:outline-none" />
-            <button type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90">
-              Ask <ArrowRight aria-hidden="true" className="size-4" />
-            </button>
-          </form>
-          <ul aria-label="Example questions" className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2">
-            {examples.map((q) => (
-              <li key={q}>
-                <Link href={`/research?q=${encodeURIComponent(q)}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-sm text-ink hover:border-accent hover:text-accent">
-                  {q}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm text-ink-muted">
-            5 free questions a day · <Link href="/research/pass" className="font-semibold text-accent underline-offset-4 hover:underline">Research Pass</Link> for unlimited
-          </p>
+        <div className={`${container} grid gap-8 py-10 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-16`}>
+          <div className="min-w-0">
+            <h1 id="home-title" className="max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Ask a peptide question. <span className="block text-accent">Get the sources.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
+              The Peptide Agent searches PubMed, PubChem, UniProt, and ClinicalTrials.gov, and cites every record it uses.
+            </p>
+            <form action="/research" method="get" role="search" aria-label="Ask the Peptide Agent"
+              className="mt-8 flex max-w-2xl items-center gap-2 rounded-full border border-hairline bg-panel p-1.5 focus-within:border-accent">
+              <label htmlFor="home-ask" className="sr-only">Your research question</label>
+              <input id="home-ask" name="q" type="text" required maxLength={500} autoComplete="off"
+                placeholder="Ask a question…"
+                className="min-h-11 min-w-0 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-ink-subtle focus:outline-none" />
+              <button type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90">
+                Ask <ArrowRight aria-hidden="true" className="size-4" />
+              </button>
+            </form>
+            <ul aria-label="Example questions" className="mt-5 flex max-w-3xl flex-wrap gap-2">
+              {examples.map((q) => (
+                <li key={q}>
+                  <Link href={`/research?q=${encodeURIComponent(q)}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-sm text-ink hover:border-accent hover:text-accent">
+                    {q}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-ink-muted">
+              5 free questions a day · <Link href="/research/pass" className="font-semibold text-accent underline-offset-4 hover:underline">Research Pass</Link> for unlimited
+            </p>
+          </div>
+          <GlassArt />
         </div>
       </section>
 

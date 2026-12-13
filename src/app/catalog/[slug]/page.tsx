@@ -1,3 +1,5 @@
+import { GlassArt } from '@/components/graphics/GlassArt'
+import { monographArt } from '@/lib/monograph-art'
 import { analyses } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
@@ -139,6 +141,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   // One path for identifiers, status, trials and literature: record → presenter.
   // The page, the .md twin and the JSON-LD all print this view.
   const view = viewOf(peptide.slug)
+  const art = monographArt(peptide)
   const incretin = incretinFor(peptide.slug)
   const parent = incretin ? { name: 'GLP-1 Peptides', path: '/glp-1' } : { name: 'Catalog', path: '/catalog' }
 
@@ -344,14 +347,17 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 className="mt-4"
               />
             </div>
-            <dl className="grid grid-cols-2 border-b border-hairline sm:grid-cols-3">
-              {keyFacts.map(([label, value]) => (
-                <div key={label} className="border-t border-hairline py-3 pr-3">
-                  <dt className="text-xs font-medium uppercase tracking-widest text-ink-muted">{label}</dt>
-                  <dd className="mt-1 font-scientific text-base font-semibold text-ink wrap-anywhere sm:text-lg">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="min-w-0">
+              {art && <GlassArt sequence={art.seed} />}
+              <dl className="grid grid-cols-2 border-b border-hairline sm:grid-cols-3">
+                {keyFacts.map(([label, value]) => (
+                  <div key={label} className="border-t border-hairline py-3 pr-3">
+                    <dt className="text-xs font-medium uppercase tracking-widest text-ink-muted">{label}</dt>
+                    <dd className="mt-1 font-scientific text-base font-semibold text-ink wrap-anywhere sm:text-lg">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
 
           <nav aria-label="Explore" className="mt-6 flex flex-wrap gap-x-5 text-sm">

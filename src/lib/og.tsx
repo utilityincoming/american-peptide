@@ -1,3 +1,4 @@
+import { SequenceWave } from '@/components/graphics/SequenceWave'
 import type { ReactElement } from 'react'
 import { readFile } from 'node:fs/promises'
 
@@ -162,6 +163,11 @@ function Chip({ children, accent }: { children: string; accent: string }) {
   )
 }
 
+export async function glassBackground() {
+  const image = await readFile(new URL('../../public/glass-chain.jpg', import.meta.url))
+  return 'data:image/jpeg;base64,' + image.toString('base64')
+}
+
 export function ogImage({
   eyebrow,
   title,
@@ -170,6 +176,7 @@ export function ogImage({
   sequence,
   residues,
   chips = [],
+  glass,
 }: {
   eyebrow: string
   title: string
@@ -181,9 +188,10 @@ export function ogImage({
   residues?: number
   /** Catalog: short fact chips (residues, weight, FDA). */
   chips?: string[]
+  glass?: string
 }): ReactElement {
   const nodeCount = residues ?? 6
-  const sequencePreview = sequence?.slice(0, 24)
+  const sequencePreview = !glass && sequence?.slice(0, 24)
   const clipped = Boolean(sequence && sequence.length > 24)
 
   return (
@@ -201,10 +209,22 @@ export function ogImage({
         fontFamily: '"Space Grotesk", "Greek Labels", sans-serif',
       }}
     >
-      {/* Molecular signature — faint peptide chain anchored bottom-right. */}
-      <div style={{ position: 'absolute', right: 48, bottom: 106, display: 'flex', opacity: 0.22 }}>
-        <Molecule residues={nodeCount} accent={accent} width={560} height={300} />
-      </div>
+      {glass ? (
+        <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex' }}>
+          <div style={{ position: 'absolute', right: 0, width: 945, height: 630, backgroundImage: `url(${glass})` }} />
+          <div style={{ position: 'absolute', width: 1200, height: 630,
+            backgroundImage: 'linear-gradient(90deg, #0A100E 35%, rgba(10,16,14,0.9) 48%, rgba(10,16,14,0) 74%)' }} />
+          <div style={{ position: 'absolute', bottom: 0, width: 1200, height: 220,
+            backgroundImage: 'linear-gradient(0deg, #0A100E 0%, rgba(10,16,14,0.82) 50%, rgba(10,16,14,0) 100%)' }} />
+          <div style={{ position: 'absolute', right: 50, bottom: 43, display: 'flex' }}>
+            <SequenceWave sequence={sequence} width={470} />
+          </div>
+        </div>
+      ) : (
+        <div style={{ position: 'absolute', right: 48, bottom: 106, display: 'flex', opacity: 0.22 }}>
+          <Molecule residues={nodeCount} accent={accent} width={560} height={300} />
+        </div>
+      )}
 
       {/* Wordmark */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
@@ -233,11 +253,11 @@ export function ogImage({
         <div
           style={{
             display: 'flex',
-            fontSize: title.length > 44 ? 56 : 72,
+            fontSize: glass ? 86 : title.length > 44 ? 56 : 72,
             fontWeight: 700,
             lineHeight: 1.04,
             letterSpacing: '-0.03em',
-            maxWidth: 940,
+            maxWidth: glass ? 640 : 940,
           }}
         >
           {title}
@@ -272,7 +292,7 @@ export function ogImage({
               lineHeight: 1.35,
               color: '#F4F8F6',
               marginTop: 26,
-              maxWidth: 900,
+              maxWidth: glass ? 600 : 900,
             }}
           >
             {subtitle}
@@ -280,7 +300,7 @@ export function ogImage({
         )}
 
         {chips.length > 0 && (
-          <div style={{ display: 'flex', gap: 14, marginTop: 28 }}>
+          <div style={{ display: 'flex', gap: 14, marginTop: 28, ...glass && { flexWrap: 'wrap', maxWidth: 620 } }}>
             {chips.map((c) => (
               <Chip key={c} accent={accent}>
                 {c}
@@ -293,11 +313,11 @@ export function ogImage({
       {/* Footer */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', fontSize: 26, color: '#B0BCB6' }}>
-          AmericanPeptide.com
+          {glass ? 'RESEARCH USE ONLY' : 'AmericanPeptide.com'}
         </div>
-        <div style={{ display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.35)' }}>
+        {!glass && <div style={{ display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.35)' }}>
           Cited · chemistry-grade
-        </div>
+        </div>}
       </div>
     </div>
   )
