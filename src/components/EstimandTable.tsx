@@ -1,26 +1,34 @@
 import Link from 'next/link'
-import { estimandHeading, interpretation, strategyLabels, supplementalResults, type TrialAnalysis } from '@/lib/estimands'
+import { estimandHeading, interpretation, analyses, percent, supplementalResults, trialCaption, trialRows, type TrialCompound } from '@/lib/estimands'
 
-export default function EstimandTable(study: TrialAnalysis) {
+export function TrialTable({ compound }: { compound: TrialCompound }) {
+  const study = analyses[compound.slug]
+  return (
+    <table data-study={compound.slug} className="w-full text-left tabular-nums">
+      <caption className="pb-3 text-left font-semibold">{trialCaption(study)}</caption>
+      <thead><tr>
+        <th scope="col" className="py-2 pr-4">Estimand or arm</th>
+        <th scope="col" className="py-2 text-right">{study.unit}</th>
+      </tr></thead>
+      <tbody>
+        {trialRows(compound).map(({ label, value }) => (
+          <tr className="border-t border-hairline" key={label}>
+            <th scope="row" className="py-2 pr-4 font-normal">{label}</th>
+            <td className="text-right">{percent(value)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+export default function EstimandTable({ compound }: { compound: TrialCompound }) {
+  const study = analyses[compound.slug]
   const supplement = supplementalResults[study.nct]
   return (
     <section id="estimands" className="my-6 space-y-3 text-small">
       <h2 className="text-h2">{estimandHeading}</h2>
-      <table className="w-full text-left tabular-nums">
-        <caption className="pb-3 text-left font-semibold">{study.trial} · {study.dose} · {study.weeks} weeks</caption>
-        <thead><tr>
-          <th scope="col" className="py-2 pr-4">Estimand</th>
-          <th scope="col" className="py-2 text-right">{study.unit}</th>
-        </tr></thead>
-        <tbody>
-          {study.rows.map(({ strategy, value }) => (
-            <tr className="border-t border-hairline" key={strategy}>
-              <th scope="row" className="py-2 pr-4 font-normal">{strategyLabels[strategy]}</th>
-              <td className="text-right">{value > 0 ? '+' : value < 0 ? '−' : ''}{Math.abs(value).toFixed(1)}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <TrialTable compound={compound} />
       <p>{interpretation} <Link href="/glp-1#estimands" className="text-accent underline">How to read these estimates</Link></p>
       <p className="text-small text-ink-muted">
         <a className="underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + study.pmid + '/'}>PMID {study.pmid}</a>

@@ -13,15 +13,16 @@ export function sequenceLabels(slug: string) {
   }
   const reference = residue.reference ? ' (' + residue.reference + ')' : ''
   const { cTerm } = sequence.modifications
-  const amide = /\((Ser)(\d+)-NH2\)/.exec(cTerm)
+  const amide = /\((Ser\d+-NH2)\)/.exec(cTerm)?.[1]
   const end = cTerm.split(' (')[0]
   return {
     backbone: sequence.value,
     lysine: residue.local,
     site: 'Lys' + residue.local + reference + ' acylated',
     linker: residue.acylation.split(' via ')[1],
-    terminal: amide ? amide[1] + ' ' + amide[2] + '–NH₂' : end,
-    note: amide ? amide[1] + amide[2] + ' amide' : 'C-terminal ' + end,
+    cTerm,
+    terminal: amide ?? end,
+    note: amide ?? 'C-terminal ' + end,
   }
 }
 

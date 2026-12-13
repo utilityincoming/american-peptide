@@ -64,6 +64,8 @@ async function checkMonographs() {
   async function visit(path) {
     const response = await page.goto(origin + path)
     assert.equal(response.status(), 200, path)
+    assert.doesNotMatch(await page.locator('main h1').first().textContent(), /  /)
+    assert.doesNotMatch(await page.locator('main').innerText(), /Graphic by AmericanPeptide.com/)
     assert.equal(new URL(page.url()).pathname, path)
     await page.evaluate(() => document.fonts.ready)
     for (const width of [320, 375, 1280]) {
@@ -100,15 +102,34 @@ async function checkMonographs() {
     await visit('/catalog/' + slug)
     await checkArtwork('/catalog/' + slug)
   }
+  async function checkFigure(kind) {
+    const source = page.locator('main [data-download]')
+    assert.equal(await source.count(), 1)
+    assert(await source.isHidden())
+    assert.equal(await source.locator('svg[width="1200"][height="800"]').count(), 1)
+    const figure = page.locator('main figure[data-figure="' + kind + '"]')
+    assert.equal(await figure.count(), 1)
+    assert.equal(await figure.locator('svg[role="img"]:visible').count(), 3)
+    assert.equal(await figure.locator('figcaption').count(), 1)
+    assert.equal(await page.locator('main metadata').count(), 0)
+    assert.equal(await page.locator('main [aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
+  }
+  let outline
   for (const [slug, study, values] of [
-    ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%']],
-    ['tirzepatide', 'SURMOUNT-1', ['−22.5%', '−20.9%']],
-    ['retatrutide', 'TRIUMPH-4', ['−28.7%', '−23.7%']],
+    ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%', '−2.4%']],
+    ['tirzepatide', 'SURMOUNT-1', ['−22.5%', '−20.9%', '−2.4%']],
+    ['retatrutide', 'TRIUMPH-4', ['−28.7%', '−23.7%', '−2.1%']],
   ]) {
     await visit('/catalog/' + slug)
     assert.equal(await page.locator('main img[src="/glass-chain.jpg"]').count(), 0)
     const headings = page.locator('main h2')
-    assert(await headings.count() <= 12)
+    await checkFigure('trials')
+    const titles = (await headings.allTextContents()).map(label => label.replace(new RegExp(slug, 'i'), 'Compound'))
+    outline ??= titles
+    assert.deepEqual(titles, outline)
+    assert.equal(await page.locator('#latest-research h3').filter({ hasText: 'Recent trials' }).count(), 1)
+    assert(await page.locator('#latest-research a[href*="clinicaltrials.gov/study/"]').count() > 0)
+    assert.equal(await page.locator('#trial-comparison h3').textContent(), 'Mean change in body weight')
     assert.equal(await page.locator('main h2:not([class="text-h2"])').count(), 0)
     const retired = await page.locator('main [class]').evaluateAll(nodes =>
       nodes.flatMap(node => [...node.classList]).filter(token =>
@@ -133,15 +154,19 @@ async function checkMonographs() {
     }
 
     const table = page.locator('#estimands table').filter({ has: page.locator('caption', { hasText: study }) })
-    assert.equal(await table.locator('tbody tr').count(), 2, slug + ' estimand rows')
+    const panel = page.locator('#trial-comparison svg[data-study="' + slug + '"]')
+    const chartTable = page.locator('#trial-comparison table[data-study="' + slug + '"]')
+    assert.equal(await table.locator('tbody tr').count(), await panel.locator('[data-row]').count())
+    assert.deepEqual(await chartTable.locator('tbody tr').allTextContents(), await table.locator('tbody tr').allTextContents())
+    assert.deepEqual(await panel.locator('[data-row] text:last-of-type').allTextContents(), values)
     const sourcing = page.locator('p').filter({ has: page.locator('a[href="/tools/coa-decoder"]') })
     assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 1, slug + ' source link')
     assert.match(await page.title(), /^[A-Za-z]+ \(.+\) — Trial data$/)
     assert.equal(await page.locator('#estimands h2').textContent(), 'Two ways to read the same trial')
     assert.equal(await page.locator('#evidence #estimands').count(), 0)
-    assert.equal(await page.locator('#estimands + [data-figure="trials"]').count(), 1)
+    assert.equal(await page.locator('#estimands + section#trial-comparison [data-figure="trials"]').count(), 1)
     assert.equal(await table.locator('thead th').last().textContent(), 'mean change from baseline')
-    assert.deepEqual(await table.locator('tbody th').allTextContents(), ['Efficacy estimand', 'Treatment-regimen estimand'])
+    assert.deepEqual(await table.locator('tbody th').allTextContents(), ['Efficacy estimand', 'Treatment-regimen estimand', slug === 'semaglutide' ? 'Placebo (treatment-regimen)' : 'Placebo (efficacy)'])
     assert.deepEqual(await table.locator('tbody td').allTextContents(), values)
     const site = record.sequence.modifications.residues.find(item => typeof item !== 'string')
     const residue = 'Lys' + site.local
@@ -151,8 +176,18 @@ async function checkMonographs() {
     for (const text of [note, caption, spec]) assert(text.includes(residue), slug + ' ' + text)
     assert.equal(await page.locator('#specification a[href="/glp-1#compounding-503a"]').count(), 1)
     if (slug === 'retatrutide') {
-      assert(note.includes('Ser39 amide'))
-      assert(caption.includes('Ser 39–NH₂'))
+      const canonical = record.sequence.modifications.cTerm
+      assert.equal((await page.locator('main').innerText()).split(canonical).length, 2)
+      assert.equal(await page.locator('#specification tr').filter({ hasText: 'C-terminus' }).locator('td').first().textContent(), canonical)
+      const noteTerm = page.locator('p').filter({ hasText: 'Catalog note:' }).locator('abbr')
+      assert.equal(await noteTerm.getAttribute('title'), canonical)
+      for (const kind of ['modifications', 'structure']) {
+        const figure = page.locator('[data-figure="' + kind + '"]').first()
+        assert.equal(await figure.locator('figcaption abbr').getAttribute('title'), canonical)
+        assert.equal(await figure.locator('svg [aria-label]').getAttribute('aria-label'), canonical)
+        assert.equal(await figure.locator('figcaption abbr').textContent(), await noteTerm.textContent())
+        assert.equal(await figure.locator('svg [aria-label]').textContent(), await noteTerm.textContent())
+      }
       assert.equal(await page.locator('#evidence li a[href*="pubmed"]').count(), 6)
     }
   }
@@ -162,7 +197,9 @@ async function checkMonographs() {
   assert.equal(await page.getByRole('heading', { name: 'Receptor activity across three incretins' }).count(), 1)
   const cards = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Key clinical trials' }) })
     .locator('p').filter({ hasText: / · n=.+ · .+ — / })
+  await checkFigure('receptors')
   assert.equal(await cards.count(), 6)
+  for (const text of await cards.allTextContents()) assert.match(text, /estimand\).* — −?\d/)
   for (const [kind, count] of [['receptors', 3], ['structure', 2]]) {
     const figures = page.locator('main [data-figure="' + kind + '"] svg')
     assert.equal(await figures.count(), count, kind)
@@ -172,7 +209,9 @@ async function checkMonographs() {
     }
   }
   await visit('/glp-1')
-  assert.equal(await page.locator('#compounding-503a').count(), 1)
+  await checkFigure('receptors')
+  await page.goto(origin + '/glp-1#compounding-503a')
+  assert.equal(await page.locator('h2#compounding-503a:target').count(), 1)
   const glossary = await page.goto(origin + '/glossary/gravymode')
   assert.equal(glossary.status(), 200)
   assert.equal(new URL(page.url()).pathname, '/glossary/gravimetric-analysis')

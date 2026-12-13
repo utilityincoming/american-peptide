@@ -1,3 +1,5 @@
+import type { incretins } from './incretins'
+
 // TRIUMPH-1 (Phase 3, n=2,339, 80 weeks) as reported under both pre-declared
 // estimands. Kept as one table so the two columns can never drift apart — the
 // mistake this section exists to teach readers to spot.
@@ -49,3 +51,19 @@ export const analyses: Record<string, TrialAnalysis> = {
 }
 
 export const interpretation = 'An estimand defines the question a trial is trying to answer. The first row estimates what would happen if participants continued their assigned treatment. The second includes the effects of stopping or changing treatment. Both rows describe the same trial population.'
+
+export type TrialCompound = typeof incretins[number]
+
+export function trialCaption(study: TrialAnalysis) {
+  return study.trial + ' · ' + study.dose + ' · ' + study.weeks + ' weeks'
+}
+
+// The registered placebo value belongs to one analysis, not both.
+export function trialRows(compound: TrialCompound) {
+  return [
+    ...analyses[compound.slug].rows.map(({ strategy, value }) => ({ label: strategyLabels[strategy], value })),
+    { label: 'Placebo (' + compound.strategy + ')', value: compound.placebo },
+  ]
+}
+
+export const percent = (value: number) => (value < 0 ? '−' : value > 0 ? '+' : '') + Math.abs(value).toFixed(1) + '%'

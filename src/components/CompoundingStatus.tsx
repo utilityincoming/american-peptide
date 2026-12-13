@@ -55,8 +55,8 @@ export default function CompoundingStatus({
   if (entries.length === 0) return null
 
   return (
-    <section id={id} className={className}>
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+    <section className={className}>
+      <h2 id={id} className="scroll-mt-32 mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
         Compounding status under 503A
       </h2>
       <p className="mb-5 text-xs text-ink-subtle">

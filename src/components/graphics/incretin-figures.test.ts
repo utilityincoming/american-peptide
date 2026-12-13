@@ -29,9 +29,17 @@ describe('incretin illustrations', () => {
     }
   })
 
-  it('keeps cited endpoints in the text table including the registered TRIUMPH-4 placebo', () => {
-    const table = renderToStaticMarkup(createElement(TrialCharts)).split('<tbody>')[1].split('</tbody>')[0]
-    expect(table.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim())
-      .toBe('STEP-1 Treatment-regimen estimand 68 −14.9% −2.4% SURMOUNT-1 Efficacy estimand 72 −22.5% −2.4% TRIUMPH-4 Efficacy estimand 68 −28.7% −2.1%')
+  it('keeps all estimates and the matching placebo in each panel and table', () => {
+    const html = renderToStaticMarkup(createElement(TrialCharts))
+    expect(html).not.toContain('Graphic by AmericanPeptide.com')
+    expect(html.match(/viewBox="0 0 210 180"/g)).toHaveLength(3)
+    expect(html.match(/data-download=/g)).toHaveLength(1)
+    const tables = [...html.matchAll(/<tbody>(.*?)<\/tbody>/g)]
+    expect(tables.map(match => [...match[1].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(cell => cell[1])))
+      .toEqual([
+        ['−16.9%', '−14.9%', '−2.4%'],
+        ['−22.5%', '−20.9%', '−2.4%'],
+        ['−28.7%', '−23.7%', '−2.1%'],
+      ])
   })
 })
