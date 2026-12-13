@@ -13,13 +13,20 @@
 // Venice is NOT on the gateway (it is not one of its providers), so the
 // uncensored primary rung keeps calling Venice directly with VENICE_API_KEY.
 //
-// Credentials, first match wins:
-//   1. AI_GATEWAY_API_KEY   — a gateway API key (Vercel dashboard → AI Gateway → API Keys)
-//   2. VERCEL_OIDC_TOKEN    — the project's OIDC token, e.g. from `vercel env pull`
-//                             for local dev (it expires; deployments should use 1.)
-//   3. neither              — fall back to the direct provider keys
-//                             (XAI_API_KEY, ANTHROPIC_API_KEY) and endpoints.
-// AI_GATEWAY=off forces the direct path even when a gateway credential is set.
+// Credentials. Each provider gets an ordered list of routes:
+//   1. the gateway, when AI_GATEWAY_API_KEY (or VERCEL_OIDC_TOKEN, e.g. from
+//      `vercel env pull` for local dev; it expires) is set and AI_GATEWAY != off;
+//   2. the direct endpoint, when that provider's own key (XAI_API_KEY,
+//      ANTHROPIC_API_KEY) is set.
+//
+// Gateway refusal fallback. When the gateway refuses a request for account
+// reasons — 401 (bad/revoked key), 402 (no credit / budget reached) or 403
+// (e.g. free tier has no access to the model) — routedFetch retries the SAME
+// request on the direct route, and trips a short breaker so the next calls in
+// this instance skip the gateway instead of paying a refused round-trip each
+// time. Model-level failures (404, 429, 5xx) are NOT gateway refusals: they come
+// back to the caller, whose own model chain decides what to do. With no direct
+// key configured, the refusal is returned as-is.
 
 export const GATEWAY_BASE_URL = (process.env.AI_GATEWAY_BASE_URL?.trim() || 'https://ai-gateway.vercel.sh').replace(
   /\/$/,
@@ -27,6 +34,14 @@ export const GATEWAY_BASE_URL = (process.env.AI_GATEWAY_BASE_URL?.trim() || 'htt
 )
 
 const ANTHROPIC_VERSION = '2023-06-01'
+
+/** Statuses that mean "the gateway account can't serve this", not "the model failed". */
+const GATEWAY_REFUSALS = new Set([401, 402, 403])
+
+/** How long to skip the gateway after a refusal (when a direct route exists). */
+export const GATEWAY_COOLDOWN_MS = 5 * 60_000
+
+let gatewayRefusedUntil = 0
 
 /** The gateway credential, or undefined when the gateway is not configured / disabled. */
 export function gatewayToken(): string | undefined {
@@ -39,23 +54,21 @@ export function gatewayModelId(provider: 'anthropic' | 'xai', model: string): st
   return model.includes('/') ? model : `${provider}/${model}`
 }
 
-/** Where one provider's requests go: URL, auth headers, and model-id mapping. */
-export interface ProviderEndpoint {
+/** One place a provider's requests can go: URL, auth headers, model-id mapping. */
+export interface Route {
   via: 'gateway' | 'direct'
   url: string
   headers: Record<string, string>
-  /** Map an app-level model id to what this endpoint expects. */
+  /** Map an app-level model id to what this route expects. */
   model: (id: string) => string
 }
 
-/**
- * Anthropic Messages endpoint: the gateway when a gateway credential is set,
- * else api.anthropic.com with ANTHROPIC_API_KEY, else null (not configured).
- */
-export function anthropicEndpoint(): ProviderEndpoint | null {
+/** Anthropic Messages routes, gateway first. Empty when nothing is configured. */
+export function anthropicRoutes(): Route[] {
+  const routes: Route[] = []
   const token = gatewayToken()
   if (token) {
-    return {
+    routes.push({
       via: 'gateway',
       url: `${GATEWAY_BASE_URL}/v1/messages`,
       headers: {
@@ -64,38 +77,85 @@ export function anthropicEndpoint(): ProviderEndpoint | null {
         'anthropic-version': ANTHROPIC_VERSION,
       },
       model: (id) => gatewayModelId('anthropic', id),
-    }
+    })
   }
   const key = process.env.ANTHROPIC_API_KEY?.trim()
-  if (!key) return null
-  return {
-    via: 'direct',
-    url: 'https://api.anthropic.com/v1/messages',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': ANTHROPIC_VERSION },
-    model: (id) => id,
+  if (key) {
+    routes.push({
+      via: 'direct',
+      url: 'https://api.anthropic.com/v1/messages',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': ANTHROPIC_VERSION },
+      model: (id) => id,
+    })
   }
+  return routes
 }
 
-/** OpenAI-compatible chat-completions target for xAI Grok, or null when unconfigured. */
-export interface OaiTarget {
-  via: 'gateway' | 'direct'
-  url: string
-  apiKey: string
-  model: (id: string) => string
-}
-
-export function grokEndpoint(): OaiTarget | null {
+/** xAI Grok chat-completions routes, gateway first. Empty when nothing is configured. */
+export function grokRoutes(): Route[] {
+  const routes: Route[] = []
   const token = gatewayToken()
   if (token) {
-    return {
+    routes.push({
       via: 'gateway',
       url: `${GATEWAY_BASE_URL}/v1/chat/completions`,
-      apiKey: token,
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       model: (id) => gatewayModelId('xai', id),
-    }
+    })
   }
   const key = process.env.XAI_API_KEY?.trim()
-  if (!key) return null
-  const base = (process.env.GROK_BASE_URL?.trim() || 'https://api.x.ai/v1').replace(/\/$/, '')
-  return { via: 'direct', url: `${base}/chat/completions`, apiKey: key, model: (id) => id }
+  if (key) {
+    const base = (process.env.GROK_BASE_URL?.trim() || 'https://api.x.ai/v1').replace(/\/$/, '')
+    routes.push({
+      via: 'direct',
+      url: `${base}/chat/completions`,
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      model: (id) => id,
+    })
+  }
+  return routes
+}
+
+/**
+ * POST `body` (with `model` mapped per route) to the first usable route. A
+ * gateway refusal (401/402/403) falls through to the next route and trips the
+ * breaker; any other response — success or failure — is returned to the caller.
+ * Network errors throw, as fetch does.
+ */
+export async function routedFetch(
+  routes: Route[],
+  model: string,
+  body: Record<string, unknown>,
+  signal?: AbortSignal,
+): Promise<Response> {
+  if (!routes.length) throw new Error('No provider route configured')
+  // While the breaker is tripped, skip the gateway — but only if something else can serve.
+  const hasDirect = routes.some((r) => r.via !== 'gateway')
+  const usable = hasDirect && Date.now() < gatewayRefusedUntil ? routes.filter((r) => r.via !== 'gateway') : routes
+
+  let res: Response | undefined
+  for (const [i, route] of usable.entries()) {
+    res = await fetch(route.url, {
+      method: 'POST',
+      headers: route.headers,
+      body: JSON.stringify({ ...body, model: route.model(model) }),
+      signal,
+    })
+    const more = i < usable.length - 1
+    if (route.via === 'gateway' && GATEWAY_REFUSALS.has(res.status) && more) {
+      gatewayRefusedUntil = Date.now() + GATEWAY_COOLDOWN_MS
+      const detail = await res.text().catch(() => '')
+      console.warn(
+        `[gateway] refused ${res.status}; using the direct provider for ${GATEWAY_COOLDOWN_MS / 60_000} min: ${detail.slice(0, 200)}`,
+      )
+      continue
+    }
+    return res
+  }
+  return res as Response
+}
+
+/** Test hook: clear the refusal breaker. */
+export function resetGatewayBreaker(): void {
+  gatewayRefusedUntil = 0
 }

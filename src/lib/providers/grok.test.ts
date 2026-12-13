@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { runGrokAgent, grokModels } from './grok'
+import { resetGatewayBreaker } from './gateway'
 
 // Stubs global fetch — no network, no real key.
 
@@ -33,6 +34,7 @@ describe('runGrokAgent', () => {
     // Direct path unless a test opts into the gateway.
     vi.stubEnv('AI_GATEWAY_API_KEY', '')
     vi.stubEnv('VERCEL_OIDC_TOKEN', '')
+    resetGatewayBreaker()
   })
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -98,6 +100,19 @@ describe('runGrokAgent', () => {
       'Bearer gw-test',
     )
     expect(fetchMock.mock.calls.map(modelOf)).toEqual(['xai/grok-4.3', 'xai/grok-4.7'])
+  })
+
+  it('falls back to direct xAI when the gateway refuses for credit', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.stubEnv('AI_GATEWAY_API_KEY', 'gw-test')
+    fetchMock.mockResolvedValueOnce(fail(402)).mockResolvedValueOnce(ok('direct answer'))
+    const r = await runGrokAgent('sys', msgs, { disableTools: true })
+    expect(r).toMatchObject({ ok: true, text: 'direct answer', model: 'grok-4.3' })
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
+      'https://ai-gateway.vercel.sh/v1/chat/completions',
+      'https://api.x.ai/v1/chat/completions',
+    ])
+    expect(fetchMock.mock.calls.map(modelOf)).toEqual(['xai/grok-4.3', 'grok-4.3'])
   })
 
   it('AI_GATEWAY=off keeps the direct xAI endpoint even with a gateway key', async () => {

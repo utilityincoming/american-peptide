@@ -14,7 +14,7 @@ import { PEPTIDES, type Peptide } from '@/lib/peptides'
 import { executeAgentTool } from '@/lib/agent-tools'
 import { pubchemFetch } from '@/lib/pubchem-fetch'
 import { MODELS, shouldFailover } from '@/lib/models'
-import type { ProviderEndpoint } from '@/lib/providers/gateway'
+import { routedFetch, type Route } from '@/lib/providers/gateway'
 
 const WEIGHT_TOLERANCE_FRAC = 0.005 // 0.5% — accommodates salt-form / rounding differences
 
@@ -274,7 +274,7 @@ const ADJUDICATION_SCHEMA = {
 } as const
 
 async function adjudicateProse(
-  anthropic: ProviderEndpoint,
+  anthropic: Route[],
   peptide: Peptide,
   pubchem: PubchemEvidence | null,
 ): Promise<Finding[]> {
@@ -309,18 +309,17 @@ Return findings for claims that are contradicted or unsupported by this evidence
   let res: Response | null = null
   const signal = AbortSignal.timeout(20_000)
   for (const model of MODELS) {
-    res = await fetch(anthropic.url, {
-      method: 'POST',
-      signal,
-      headers: anthropic.headers,
-      body: JSON.stringify({
-        model: anthropic.model(model),
+    res = await routedFetch(
+      anthropic,
+      model,
+      {
         max_tokens: 2000,
         output_config: { format: { type: 'json_schema', schema: ADJUDICATION_SCHEMA } },
         system,
         messages: [{ role: 'user', content: userPrompt }],
-      }),
-    })
+      },
+      signal,
+    )
     if (res.ok || !shouldFailover(res.status)) break
   }
 
@@ -373,8 +372,8 @@ export interface RunFactQaOptions {
   offset?: number
   /** Run the Fable 5 prose-adjudication layer. Requires an Anthropic endpoint. */
   useLlm?: boolean
-  /** Where Claude calls go (Vercel AI Gateway or direct) — anthropicEndpoint(). */
-  anthropic?: ProviderEndpoint | null
+  /** Where Claude calls go (gateway, then direct) — anthropicRoutes(). */
+  anthropic?: Route[]
   /** Politeness delay between peptides (ms) to respect NCBI rate limits. */
   delayMs?: number
 }
@@ -400,7 +399,7 @@ export async function runFactQa(opts: RunFactQaOptions = {}): Promise<FactQaRepo
         })
       }
 
-      if (useLlm && anthropic) {
+      if (useLlm && anthropic?.length) {
         findings.push(...(await adjudicateProse(anthropic, peptide, ev)))
       }
     } catch (err) {
@@ -426,7 +425,7 @@ export async function runFactQa(opts: RunFactQaOptions = {}): Promise<FactQaRepo
     ranAt: new Date().toISOString(),
     model: MODELS[0],
     checked: slice.length,
-    withLlm: useLlm && !!anthropic,
+    withLlm: useLlm && !!anthropic?.length,
     findings,
     summary,
   }

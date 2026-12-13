@@ -13,7 +13,7 @@ import { sanitizeAgentLinks, sanitizeUngroundedIdentifiers } from '@/lib/agent-o
 import { catalogFactsDigest, personalizationDigest } from '@/lib/agent-context'
 import { runVeniceAgent } from '@/lib/providers/venice'
 import { runGrokAgent } from '@/lib/providers/grok'
-import { anthropicEndpoint, grokEndpoint, type ProviderEndpoint } from '@/lib/providers/gateway'
+import { anthropicRoutes, grokRoutes, routedFetch, type Route } from '@/lib/providers/gateway'
 import {
   reserveRun,
   peekQuota,
@@ -182,19 +182,19 @@ interface CallOpts {
 }
 
 async function callModel(
-  endpoint: ProviderEndpoint,
+  routes: Route[],
   model: string,
   messages: Msg[],
   opts: CallOpts = {},
 ): Promise<AnthResult> {
   let res: Response
   try {
-    // Vercel AI Gateway (anthropic/<model>) or api.anthropic.com, per ./gateway.
-    res = await fetch(endpoint.url, {
-      method: 'POST',
-      headers: endpoint.headers,
-      body: JSON.stringify({
-        model: endpoint.model(model),
+    // Vercel AI Gateway (anthropic/<model>), falling back to api.anthropic.com
+    // when the gateway refuses — see @/lib/providers/gateway.
+    res = await routedFetch(
+      routes,
+      model,
+      {
         max_tokens: MAX_TOKENS,
         thinking: { type: 'adaptive' },
         output_config: { effort: EFFORT },
@@ -212,11 +212,11 @@ async function callModel(
         ...(opts.disableTools ? {} : { tools: AGENT_TOOLS }),
         ...(!opts.disableTools && opts.forceText ? { tool_choice: { type: 'none' } } : {}),
         messages,
-      }),
+      },
       // Abort a hung connection so it can fail over / degrade instead of
       // stalling the serverless function to its platform limit.
-      signal: opts.budget ? opts.budget.callSignal(MODEL_TIMEOUT_MS) : AbortSignal.timeout(MODEL_TIMEOUT_MS),
-    })
+      opts.budget ? opts.budget.callSignal(MODEL_TIMEOUT_MS) : AbortSignal.timeout(MODEL_TIMEOUT_MS),
+    )
   } catch (err) {
     // Network error or client-side timeout — no HTTP response. status 0 is
     // treated as retryable so the caller fails over to the next model.
@@ -238,14 +238,14 @@ async function callModel(
 // or a transport-level error) — a non-retryable error (bad request, auth) would
 // fail identically downstream.
 async function callAnthropic(
-  endpoint: ProviderEndpoint,
+  routes: Route[],
   messages: Msg[],
   opts: CallOpts = {},
 ): Promise<AnthResult> {
   let last: AnthResult = { ok: false, status: 502, errorText: 'No model responded' }
   for (const model of MODELS) {
     if (opts.budget?.exceeded()) break
-    const result = await callModel(endpoint, model, messages, opts)
+    const result = await callModel(routes, model, messages, opts)
     if (result.ok) return result
     last = result
     if (!shouldFailover(result.status)) break
@@ -277,7 +277,7 @@ function lastUserText(msgs: Msg[]): string {
 // and whether it failed at the transport/HTTP layer (so the caller can degrade to
 // reference content instead of surfacing an error).
 async function runAnthropicAgent(
-  endpoint: ProviderEndpoint,
+  routes: Route[],
   cleaned: Msg[],
   systemSuffix: SystemBlock[],
   groundingOn: boolean,
@@ -309,7 +309,7 @@ async function runAnthropicAgent(
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     const spent = budget?.exceeded()
     if (spent) return { text: '', stop: lastStop, upstreamError: false, toolText: toolTexts.join('\n'), usage, budget: spent }
-    const result = await callAnthropic(endpoint, messages, { systemSuffix, disableTools: !groundingOn, budget })
+    const result = await callAnthropic(routes, messages, { systemSuffix, disableTools: !groundingOn, budget })
 
     if (!result.ok || !result.data) {
       const spentNow = budget?.exceeded()
@@ -358,7 +358,7 @@ async function runAnthropicAgent(
   // tool-free turn to compose an answer from the data it already gathered.
   if (!finalText && lastStop === 'tool_use' && !budget?.exceeded()) {
     if (DEBUG) console.log('[chat] forcing final tool-free completion')
-    const forced = await callAnthropic(endpoint, messages, {
+    const forced = await callAnthropic(routes, messages, {
       forceText: true,
       systemSuffix,
       disableTools: !groundingOn,
@@ -388,9 +388,9 @@ export async function POST(request: NextRequest) {
   // AI_GATEWAY_API_KEY is set, else their direct keys. At least one rung must be
   // configured for the route to work.
   const veniceKey = process.env.VENICE_API_KEY
-  const grok = grokEndpoint()
-  const anthropic = anthropicEndpoint()
-  if (!veniceKey && !grok && !anthropic) {
+  const grok = grokRoutes()
+  const anthropic = anthropicRoutes()
+  if (!veniceKey && !grok.length && !anthropic.length) {
     return Response.json(
       {
         error:
@@ -584,8 +584,8 @@ interface ComposeCtx {
   /** Idempotent refund of the visitor's free use. */
   refund: () => Promise<void>
   veniceKey?: string
-  grok: ReturnType<typeof grokEndpoint>
-  anthropic: ProviderEndpoint | null
+  grok: Route[]
+  anthropic: Route[]
   veniceSystem: string
   systemSuffix: SystemBlock[]
   cleaned: Msg[]
@@ -693,7 +693,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 
   // Failover: xAI Grok, cheapest Grok model first. Sits ahead of Anthropic
   // because it costs less per search; same system string and tools as Venice.
-  if (modelsAllowed && !finalText && grok && !capReason && !budget.exceeded()) {
+  if (modelsAllowed && !finalText && grok.length > 0 && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to grok')
     const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
     capReason = g.budget ?? capReason
@@ -710,7 +710,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   }
 
   // Backup: the Anthropic failover chain + full agentic loop.
-  if (modelsAllowed && !finalText && anthropic && !capReason && !budget.exceeded()) {
+  if (modelsAllowed && !finalText && anthropic.length > 0 && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to anthropic backup')
     const a = await runAnthropicAgent(anthropic, cleaned, systemSuffix, groundingOn, onTool, budget)
     capReason = a.budget ?? capReason

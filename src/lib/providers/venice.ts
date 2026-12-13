@@ -37,8 +37,14 @@ export async function runVeniceAgent(
   }
   return runOpenAiCompatAgent(
     {
-      url: VENICE_URL,
-      apiKey,
+      routes: [
+        {
+          via: 'direct',
+          url: VENICE_URL,
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+          model: (id) => id,
+        },
+      ],
       model: MODEL,
       tools: TOOLS_ENABLED,
       extraBody: {
