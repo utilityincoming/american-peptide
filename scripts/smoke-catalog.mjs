@@ -96,6 +96,8 @@ async function checkMonographs() {
   }
 
   await visit('/')
+  assert.equal(await page.locator('[aria-labelledby="atlas-title"] li').count(), 10)
+  assert.equal(await page.locator('form[action="/catalog"] input[name="q"]').count(), 1)
   const coast = page.locator('main svg[data-atlantic-coast][aria-hidden="true"]')
   assert(await coast.isVisible())
   assert.equal(await coast.locator('use').count() > 0, true)
@@ -382,6 +384,19 @@ try {
         await page.goto(origin + '/catalog/' + slug)
         await assertNoOverflow(page, '/catalog/' + slug)
       }
+      await page.goto(origin + '/')
+      const gallery = page.getByRole('figure', { name: 'Molecular structures' })
+      await gallery.getByRole('button', { name: 'Next structure' }).click()
+      await gallery.getByRole('link', { name: 'Tesamorelin' }).waitFor()
+      const atlas = page.getByRole('region', { name: 'Explore the evidence' })
+      await atlas.getByRole('button', { name: 'Related only' }).click()
+      await atlas.getByText(/cannot be assigned to the no-DAC form/).waitFor()
+      assert.equal(await atlas.locator('li').count(), 1)
+      await page.locator('#home-search').fill('GEPPP')
+      await page.locator('#home-search').press('Enter')
+      await page.waitForURL(origin + '/catalog?q=GEPPP')
+      await page.locator('#result-bpc-157').waitFor()
+
       await page.goto(origin + '/vendors')
       const row = page.getByRole('row', { name: /Peptide Pro/ })
       assert.equal(await row.getByRole('cell', { name: 'Vendor-stated' }).count(), 2)
