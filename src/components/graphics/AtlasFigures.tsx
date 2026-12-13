@@ -1,3 +1,5 @@
+import { incretinFor } from '@/lib/incretins'
+import { ReceptorPanel } from './IncretinFigures'
 import Image from 'next/image'
 import type { CompoundRecord } from '@/lib/compound-record'
 import { presentCompound } from '@/lib/compound-presenter'
@@ -8,6 +10,16 @@ function mechanism(slug: AtlasSlug) {
   switch (slug) {
     case 'cjc-1295-no-dac':
       return ['Proposed GHRH receptor pathway for the no-DAC analog.', 'The identification study distinguishes the two forms. It did not test receptor activation or growth hormone release.']
+    case 'semaglutide':
+      return ['Semaglutide activates the GLP-1 receptor.', 'The filled symbol marks the target. Outlines show other receptors in this comparison.']
+    case 'tirzepatide':
+      return ['Tirzepatide activates GIP and GLP-1 receptors.', 'Filled symbols indicate targets. They do not imply equal potency.']
+    case 'retatrutide':
+      return ['Retatrutide activates GIP, GLP-1 and glucagon receptors.', 'The three targets describe receptor activity. Retatrutide remains investigational.']
+    case 'cagrilintide':
+      return ['Cagrilintide binds three amylin receptor subtypes and the calcitonin receptor.', 'The structures show receptor binding. They cannot determine the contribution of each target to weight change.']
+    case 'aod-9604':
+      return ['A mouse study reported increased beta-3 adrenergic receptor expression without direct activation by AOD-9604.', 'The dashed line marks a proposed indirect link. The mouse study cannot establish clinical benefit.']
     case 'semax':
       return ['BDNF and TrkB expression in the rat hippocampus.', 'The study measured neurotrophin signaling in rats. The diagram does not show direct receptor binding by Semax.']
     case 'selank':
@@ -37,6 +49,7 @@ function mechanism(slug: AtlasSlug) {
 
 export function AtlasArtwork({ slug, kind, name }: { slug: AtlasSlug; kind: 'map' | 'mechanism'; name: string }) {
   const map = kind === 'map'
+  const incretin = incretinFor(slug)
   const folder = atlasPath(slug)
   const asset = map ? 'map' : folder === '/graphics/gh' ? 'receptor' : 'mechanism'
   const label = map ? 'molecular map' : asset === 'receptor' ? 'receptor pathway' : 'mechanism diagram'
@@ -46,12 +59,18 @@ export function AtlasArtwork({ slug, kind, name }: { slug: AtlasSlug; kind: 'map
       : 'Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.']
     : mechanism(slug)
   return (
-    <figure className="mx-auto mb-5 max-w-[420px]">
-      <FigureDownloads portrait name={`${slug}-${asset}`} label={label}>
-        <Image unoptimized src={`${folder}/${slug}-${asset}.svg`} width={420} height={540} className="h-auto w-full"
-          alt={`${name} · ${description}`} />
+    <figure className="mx-auto mb-5 max-w-[420px]" data-figure={incretin && !map ? 'receptors' : undefined}>
+      <FigureDownloads portrait name={`${slug}-${asset}`} label={label} assetUrl={`${folder}/${slug}-${asset}.svg`}>
+        {incretin && !map ? (
+          <div className="bg-panel p-2"><ReceptorPanel compound={incretin} /></div>
+        ) : (
+          <Image unoptimized src={`${folder}/${slug}-${incretin ? 'thumb' : asset}.svg`}
+            width={420} height={incretin ? 420 : 540}
+            className={incretin ? 'h-52 w-full bg-[#fffcf4] object-contain sm:h-60' : 'h-auto w-full'}
+            alt={`${name} · ${description}`} />
+        )}
       </FigureDownloads>
-      <figcaption className="text-small text-ink-muted">
+      <figcaption className="border-t border-hairline pt-3 text-small leading-relaxed text-ink-muted">
         {caption}
         {!map && diagramSources(slug).map(({ label, href }) => (
           <a key={href} className="ml-1 inline-block text-accent underline" href={href}>{label}</a>
@@ -147,7 +166,7 @@ export function AtlasEvidence({ record }: { record: CompoundRecord }) {
       <FigureDownloads portrait name={`${record.slug}-evidence`} label="evidence profile">
         <AtlasProfile record={record} />
       </FigureDownloads>
-      <figcaption className="text-small text-ink-muted">
+      <figcaption className="border-t border-hairline pt-3 text-small leading-relaxed text-ink-muted">
         Counts reflect the <a className="text-accent underline" href="#specification">saved records</a>.
         A zero count can reflect search coverage. Registration does not establish efficacy.
       </figcaption>

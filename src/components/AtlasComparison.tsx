@@ -13,6 +13,9 @@ export function illustratedPair(slugs: string[]): [HomeEntry, HomeEntry] | null 
 
 function comparisonNote(pair: [HomeEntry, HomeEntry]) {
   const [a, b] = pair
+  if (pair.some(entry => entry.slug === 'semaglutide') && pair.some(entry => entry.slug === 'tirzepatide')) {
+    return 'SURMOUNT-5 compared these compounds directly. The separate appetite study measured different outcomes.'
+  }
   if (pair.some(entry => entry.slug === 'cjc-1295-no-dac')) {
     return 'The proposed GHRH pathway for the no-DAC form remains uncertain. The cited long-acting CJC-1295 study provides no direct evidence for the no-DAC form.'
   }
@@ -42,7 +45,7 @@ export default function AtlasComparison({ pair }: { pair: [HomeEntry, HomeEntry]
       <div className="grid grid-cols-2 gap-px border-y border-hairline bg-hairline">
         {pair.map(entry => (
           <article key={entry.slug} className="row-span-5 grid min-w-0 grid-cols-1 grid-rows-subgrid bg-panel text-sm wrap-anywhere">
-            <h3 className="bg-[#0c2942] px-3 py-3 font-serif text-lg font-medium text-[#fffdf7] sm:px-6 sm:text-2xl">
+            <h3 className="border-t-[3px] border-[#75e2e6] bg-[#0c2942] px-2 py-3 font-serif text-base font-medium text-[#fffdf7] sm:px-6 sm:text-2xl">
               <Link href={`/catalog/${entry.slug}`} className="hover:underline">{entry.name}</Link>
             </h3>
             <a className="grid place-items-center bg-[#fffcf4]" href={`${atlasPath(entry.slug)}/${entry.slug}-map.svg`}>
@@ -50,7 +53,7 @@ export default function AtlasComparison({ pair }: { pair: [HomeEntry, HomeEntry]
                 alt={`Open molecular map for ${entry.name}`} />
             </a>
             <div className="px-3 py-4 sm:px-6">
-              <p className="font-scientific text-lg font-semibold tabular-nums sm:text-2xl">{entry.mass} Da</p>
+              <p className="font-scientific text-base font-semibold tabular-nums sm:text-2xl">{entry.mass} Da</p>
               <a className="text-xs text-accent underline" href={`https://pubchem.ncbi.nlm.nih.gov/compound/${entry.cid}`}>CID {entry.cid}</a>
               {entry.slug === 'ghk-cu' && <p className="mt-1 text-xs text-ink-muted">Anion map · Neutral complex mass</p>}
             </div>
@@ -74,12 +77,12 @@ export default function AtlasComparison({ pair }: { pair: [HomeEntry, HomeEntry]
       </div>
       <details className="mt-4">
         <summary className="cursor-pointer py-3 font-medium text-accent">View mechanism illustrations</summary>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           {pair.map(entry => {
             const folder = atlasPath(entry.slug)
             const src = `${folder}/${entry.slug}-${folder === '/graphics/gh' ? 'receptor' : 'mechanism'}.svg`
             return (
-              <a key={entry.slug} href={src} className="mx-auto text-center text-sm text-accent underline">
+              <a key={entry.slug} href={src} className="mx-auto max-w-[420px] text-center text-sm text-accent underline">
                 <Image unoptimized src={src} width={420} height={540} alt={`${entry.name} · ${entry.mechanism} · ${entry.status}`} className="mb-2 h-auto w-full" />
                 Enlarge {entry.name}
               </a>

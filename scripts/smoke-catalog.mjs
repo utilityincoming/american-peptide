@@ -87,7 +87,7 @@ async function checkMonographs() {
   }
 
   await visit('/')
-  assert.equal(await page.locator('[aria-labelledby="atlas-title"] li').count(), 15)
+  assert.equal(await page.locator('[aria-labelledby="atlas-title"] li').count(), 20)
   assert.equal(await page.locator('form[action="/catalog"] input[name="q"]').count(), 1)
   const coast = page.locator('main svg[data-atlantic-coast][aria-hidden="true"]')
   assert(await coast.isVisible())
@@ -97,7 +97,7 @@ async function checkMonographs() {
   const image = Buffer.from(await share.arrayBuffer())
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
   const gh = ['ipamorelin', 'cjc-1295-with-dac', 'cjc-1295-no-dac', 'tesamorelin', 'sermorelin']
-  for (const slug of [...gh, 'bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'semax', 'selank', 'dsip', 'pt-141', 'kpv']) {
+  for (const slug of [...gh, 'bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'semax', 'selank', 'dsip', 'pt-141', 'kpv', 'cagrilintide', 'aod-9604']) {
     const folder = gh.includes(slug) ? 'gh' : 'atlas'
     await visit('/catalog/' + slug)
     await checkShareCard('/catalog/' + slug)
@@ -109,7 +109,8 @@ async function checkMonographs() {
     assert.equal(await page.locator(`main [data-download="${slug}-evidence"] svg[role="img"]:visible`).count(), 1)
   }
   async function checkFigure(kind) {
-    const source = page.locator('main [data-download]')
+    const source = page.locator('main [data-download="incretin-' + kind + '"]')
+    assert.equal(await page.locator('main [data-download][hidden]').count(), 1)
     assert.equal(await source.count(), 1)
     assert(await source.isHidden())
     assert.equal(await source.locator('svg[width="1200"][height="800"]').count(), 1)
@@ -118,7 +119,7 @@ async function checkMonographs() {
     assert.equal(await figure.locator('svg[role="img"]:visible').count(), 3)
     assert.equal(await figure.locator('figcaption').count(), 1)
     assert.equal(await page.locator('main metadata').count(), 0)
-    assert.equal(await page.locator('main [aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
+    assert.equal(await source.locator('..').locator('[aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
   }
   let outline
   for (const [slug, study, values] of [
@@ -140,6 +141,10 @@ async function checkMonographs() {
     }
     const headings = page.locator('main h2')
     await checkFigure('trials')
+    for (const kind of ['map', 'mechanism', 'evidence']) {
+      assert.equal(await page.locator(`main [data-download="${slug}-${kind}"]:visible`).count(), 1)
+    }
+    assert.equal(await page.locator('#mechanism [data-figure="receptors"] svg').count(), 1)
     const titles = (await headings.allTextContents()).map(label => label.replace(new RegExp(slug, 'i'), 'Compound'))
     outline ??= titles
     assert.deepEqual(titles, outline)
@@ -329,7 +334,7 @@ try {
       await page.getByRole('button', { name: 'Compare Semaglutide', exact: true, pressed: false }).click()
       await page.getByRole('link', { name: 'Compare 2 compounds', exact: true }).click()
       await page.waitForURL(origin + '/catalog/compare?ids=bpc-157,semaglutide')
-      await page.getByRole('heading', { level: 1, name: /compare/i }).waitFor()
+      await page.getByRole('heading', { level: 1, name: 'BPC-157 vs Semaglutide', exact: true }).waitFor()
 
       await page.goto(origin + '/catalog?q=Ozempic&category=metabolic&utm_source=smoke#catalog')
       await page.waitForFunction(() => document.querySelector('input[type=search]')?.value === 'Ozempic')

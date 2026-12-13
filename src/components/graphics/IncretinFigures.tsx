@@ -9,13 +9,6 @@ const muted = 'var(--gfx-muted)'
 const accent = 'var(--gfx-accent)'
 
 
-export function Receptors({ compound }: { compound: Compound }) {
-  return <figure data-figure="receptors" className="my-3 rounded-md bg-panel p-2">
-    <ReceptorPanel compound={compound} />
-    <figcaption className="text-center text-small text-ink-muted">Filled receptors show {compound.name.toLowerCase()} activity.</figcaption>
-  </figure>
-}
-
 export function ReceptorComparison({ children }: { children: React.ReactNode }) {
   return <>
     <figure data-figure="receptors">

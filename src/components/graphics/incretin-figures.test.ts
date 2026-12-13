@@ -6,7 +6,7 @@ import { sequenceGrid } from '@/lib/incretin-sequence'
 import { incretins } from '@/lib/incretins'
 import StructurePreview from '../StructurePreview'
 import { VialHero } from './ResearchVial'
-import { TrialCharts, Receptors } from './IncretinFigures'
+import { TrialCharts, ReceptorPanel } from './IncretinFigures'
 
 describe('incretin illustrations', () => {
   it.each([
@@ -25,7 +25,7 @@ describe('incretin illustrations', () => {
     }))
     expect(card.split('<dialog')[1]).toContain(`<title>${compound.name} 2D structure</title>`)
     const html = card + renderToStaticMarkup(createElement(VialHero, { compound }))
-      + renderToStaticMarkup(createElement(Receptors, { compound }))
+      + renderToStaticMarkup(createElement(ReceptorPanel, { compound }))
       + renderToStaticMarkup(createElement(TrialCharts))
     for (const [svg] of html.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/g)) {
       expect(svg).toContain('viewBox=')

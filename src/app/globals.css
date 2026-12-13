@@ -709,16 +709,11 @@ header.site-shell {
 .atlantic-brand span span { color: inherit; }
 
 [data-compound-identity] dl > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
   padding: .65rem 0;
 }
 [data-compound-identity] dd {
   color: var(--accent);
   font-size: var(--text-small);
-  text-align: right;
 }
 
 .sequence-grid {
