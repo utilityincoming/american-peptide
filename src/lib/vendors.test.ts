@@ -77,6 +77,18 @@ describe('trustScore', () => {
   })
 })
 
+it('limits Peptide Pro to matched listings and identifies vendor-stated testing', () => {
+  const vendor = VENDORS.find((v) => v.id === 'peptide-pro')!
+  expect(vendor.peptides).toHaveLength(18)
+  expect(getVendorsForPeptide('bpc-157')).toContain(vendor)
+  for (const slug of ['5-amino-1mq', 'bpc-157-tb-500', 'pinealon', 'selank', 'tb-500', 'vip']) {
+    expect(getVendorsForPeptide(slug)).not.toContain(vendor)
+  }
+  expect(signalEvidence(vendor, 'thirdPartyTested')).toBe('Vendor-stated')
+  expect(vendor.trust.purityPct).toBeUndefined()
+  expect(trustScore(vendor)).toBe(75)
+})
+
 describe('vendorTier', () => {
   it('classifies documented / claimed / unvetted from the same signals', () => {
     const all = { coaOnFile: true, thirdPartyTested: true, perBatchTesting: true, reshipPolicy: true, refundPolicy: true }

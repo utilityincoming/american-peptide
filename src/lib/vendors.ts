@@ -94,6 +94,7 @@ export interface Vendor {
   /** Peptide slugs this vendor is known to carry; 'all' for broad catalogs. */
   peptides: string[] | 'all'
   shipsTo: ShipRegion[]
+  shippingRestrictions?: string
   trust: VendorTrust
   affiliate?: VendorAffiliate
   /**
@@ -478,6 +479,38 @@ export const VENDORS: Vendor[] = [
     spotlight: ['semaglutide', 'tirzepatide', 'retatrutide'],
     notes:
       'Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
+  },
+  {
+    id: 'peptide-pro',
+    name: 'Peptide Pro',
+    url: 'https://peptidepro.io',
+    blurb:
+      'For researchers 21+ only. Peptide Pro reports independent testing for each lot. Reshipment requires paid package protection.',
+    // /shop/ product pages checked against catalog CAS numbers on 2026-12-13.
+    // Exclude ambiguous forms, blends and coded listings.
+    peptides: [
+      'ara-290', 'bpc-157', 'cagrilintide', 'dsip', 'ghk-cu', 'ghrp-2',
+      'ghrp-6', 'gonadorelin', 'hexarelin', 'ipamorelin', 'kpv', 'mk-677',
+      'mots-c', 'oxytocin', 'pt-141', 'semax', 'tesamorelin', 'thymosin-alpha-1',
+    ],
+    shipsTo: ['us'],
+    shippingRestrictions: 'Contiguous US except MA and CT. No PO boxes, APO/FPO or forwarding.',
+    trust: {
+      // /product-certificates/ lists reports. /testing/ describes the testing
+      // program. No independently checked lot or consistent purity across /faqs/ and /testing/.
+      coaOnFile: true,
+      thirdPartyTested: true,
+      perBatchTesting: true,
+      reshipPolicy: true, // /shipping-policy/ requires paid protection and a claim within seven days
+      refundPolicy: false, // /return-policy/ excludes general refunds
+    },
+    affiliate: {
+      trackedPath: '/go/peptide-pro',
+      url: 'https://peptidepro.io?wlr_ref=REF-052-ISG',
+      active: true,
+    },
+    notes:
+      'Peptide Pro says it emails a lot-specific certificate with each order. Its FAQ and testing page give different purity thresholds. Check the report for your lot. Only protected shipments qualify for replacement, and losses must be reported within seven days.',
   },
   {
     id: 'biolongevity-labs',

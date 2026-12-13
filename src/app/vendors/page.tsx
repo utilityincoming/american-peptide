@@ -3,12 +3,16 @@ import Link from 'next/link'
 import { ShieldCheck, ArrowRight, ArrowUpRight, Star, FlaskConical, Truck } from 'lucide-react'
 import {
   vendorsRanked,
+  getVendorsForPeptide,
+  isAffiliate,
+  signalEvidence,
   trustScore,
   vendorTier,
   canSpotlight,
   shipsToLabel,
   VENDOR_TIERS,
 } from '@/lib/vendors'
+import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
@@ -146,6 +150,48 @@ export default function VendorsIndexPage() {
               vendors on evidence, not marketing; a supplier can never buy a better
               number.
             </p>
+            <section className="mb-8" aria-labelledby="vendor-comparison">
+              <h2 id="vendor-comparison" className="mb-2 text-xl font-semibold">
+                Compare vendors
+              </h2>
+              <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
+                Coverage counts public catalog entries with a source card. A match does
+                not guarantee stock. We may earn a commission through affiliate links.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
+                <table className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
+                  <caption className="sr-only">Vendor testing, coverage and affiliate relationships</caption>
+                  <thead className="bg-fill text-ink-subtle">
+                    <tr>
+                      {['Vendor', 'Score', 'Independent testing', 'Batch COAs', 'Catalog entries', 'Shipping', 'Relationship'].map((label) => (
+                        <th key={label} scope="col" className="p-3 font-medium">{label}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {vendors.map((v) => (
+                      <tr key={v.id} className="border-t border-hairline align-top">
+                        <th scope="row" className="p-3 font-semibold">
+                          <Link href={`/vendors/${v.id}`} className="text-accent hover:underline">
+                            {v.name}
+                          </Link>
+                        </th>
+                        <td className="p-3 tabular-nums">{trustScore(v)}/100</td>
+                        <td className="p-3">{signalEvidence(v, 'thirdPartyTested')}</td>
+                        <td className="p-3">
+                          {v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented'}
+                        </td>
+                        <td className="p-3 tabular-nums">
+                          {LISTED_PEPTIDES.filter((p) => getVendorsForPeptide(p.slug).includes(v)).length}
+                        </td>
+                        <td className="max-w-40 p-3">{v.shippingRestrictions || shipsToLabel(v) || 'Undocumented'}</td>
+                        <td className="p-3">{isAffiliate(v) ? 'Affiliate' : 'Non-affiliate'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <div className="space-y-4">
               {vendors.map((v) => {
                 const score = trustScore(v)
