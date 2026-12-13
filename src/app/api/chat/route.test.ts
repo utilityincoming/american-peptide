@@ -48,6 +48,8 @@ beforeEach(() => {
   vi.stubEnv('VENICE_API_KEY', 'test-venice')
   vi.stubEnv('XAI_API_KEY', 'test-grok')
   vi.stubEnv('ANTHROPIC_API_KEY', 'test-anthropic')
+  vi.stubEnv('AI_GATEWAY_API_KEY', '')
+  vi.stubEnv('VERCEL_OIDC_TOKEN', '')
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Unexpected upstream call')))
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   mocks.reserveRun.mockResolvedValue({ allowed: true, quota, refund: mocks.refund })
@@ -84,6 +86,24 @@ describe('chat provider failover', () => {
     expect(await response.json()).toMatchObject({ provider: 'anthropic' })
     expect(fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).model)).toEqual(MODELS.slice(0, 2))
     expect(mocks.grok).toHaveBeenCalledBefore(fetchMock)
+  })
+
+  it('sends the Anthropic rung through Vercel AI Gateway when a gateway key is set', async () => {
+    vi.stubEnv('AI_GATEWAY_API_KEY', 'test-gateway')
+    vi.stubEnv('ANTHROPIC_API_KEY', '')
+    const fetchMock = vi.mocked(fetch).mockResolvedValueOnce(Response.json({
+      content: [{ type: 'text', text: 'A certificate documents the assay.' }],
+      stop_reason: 'end_turn',
+    }))
+    const response = await ask()
+    expect(await response.json()).toMatchObject({ provider: 'anthropic' })
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(url).toBe('https://ai-gateway.vercel.sh/v1/messages')
+    expect((init?.headers as Record<string, string>).Authorization).toBe('Bearer test-gateway')
+    expect((init?.headers as Record<string, string>)['x-api-key']).toBeUndefined()
+    const body = JSON.parse(String(init?.body))
+    expect(body.model).toBe(`anthropic/${MODELS[0]}`)
+    expect(body.system[0].cache_control).toEqual({ type: 'ephemeral' })
   })
 
   it('serves matching reference content and refunds the reserved search when providers fail', async () => {

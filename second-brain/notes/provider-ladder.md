@@ -1,6 +1,6 @@
 # Provider ladder
 > How /api/chat picks an AI provider, cheapest-capable first.
-Updated: 2026-11-18
+Updated: 2026-12-13
 Source: `src/app/api/chat/route.ts:432-565`
 
 The chat agent tries providers in cost order and falls through on failure:
@@ -11,6 +11,12 @@ The chat agent tries providers in cost order and falls through on failure:
    thinking + cached system blocks.
 4. **Published reference floor** — static content when all providers fail or
    free capacity is exhausted.
+
+Grok and Anthropic are reached through Vercel AI Gateway when
+`AI_GATEWAY_API_KEY` (or `VERCEL_OIDC_TOKEN`) is set, with ids `xai/<id>` and
+`anthropic/<id>`. Otherwise they use `XAI_API_KEY` and `ANTHROPIC_API_KEY`
+directly. `AI_GATEWAY=off` forces the direct path. Venice is not a gateway
+provider and is always direct. Resolution: `src/lib/providers/gateway.ts`.
 
 Shared translation + agent loop: `src/lib/providers/openai-compat.ts` (thin
 wrappers `venice.ts`, `grok.ts`). Grounding tools are provider-neutral

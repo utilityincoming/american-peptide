@@ -13,6 +13,7 @@ import { sanitizeAgentLinks, sanitizeUngroundedIdentifiers } from '@/lib/agent-o
 import { catalogFactsDigest, personalizationDigest } from '@/lib/agent-context'
 import { runVeniceAgent } from '@/lib/providers/venice'
 import { runGrokAgent } from '@/lib/providers/grok'
+import { anthropicEndpoint, grokEndpoint, type ProviderEndpoint } from '@/lib/providers/gateway'
 import {
   reserveRun,
   peekQuota,
@@ -181,22 +182,19 @@ interface CallOpts {
 }
 
 async function callModel(
-  apiKey: string,
+  endpoint: ProviderEndpoint,
   model: string,
   messages: Msg[],
   opts: CallOpts = {},
 ): Promise<AnthResult> {
   let res: Response
   try {
-    res = await fetch('https://api.anthropic.com/v1/messages', {
+    // Vercel AI Gateway (anthropic/<model>) or api.anthropic.com, per ./gateway.
+    res = await fetch(endpoint.url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
+      headers: endpoint.headers,
       body: JSON.stringify({
-        model,
+        model: endpoint.model(model),
         max_tokens: MAX_TOKENS,
         thinking: { type: 'adaptive' },
         output_config: { effort: EFFORT },
@@ -240,14 +238,14 @@ async function callModel(
 // or a transport-level error) — a non-retryable error (bad request, auth) would
 // fail identically downstream.
 async function callAnthropic(
-  apiKey: string,
+  endpoint: ProviderEndpoint,
   messages: Msg[],
   opts: CallOpts = {},
 ): Promise<AnthResult> {
   let last: AnthResult = { ok: false, status: 502, errorText: 'No model responded' }
   for (const model of MODELS) {
     if (opts.budget?.exceeded()) break
-    const result = await callModel(apiKey, model, messages, opts)
+    const result = await callModel(endpoint, model, messages, opts)
     if (result.ok) return result
     last = result
     if (!shouldFailover(result.status)) break
@@ -279,7 +277,7 @@ function lastUserText(msgs: Msg[]): string {
 // and whether it failed at the transport/HTTP layer (so the caller can degrade to
 // reference content instead of surfacing an error).
 async function runAnthropicAgent(
-  apiKey: string,
+  endpoint: ProviderEndpoint,
   cleaned: Msg[],
   systemSuffix: SystemBlock[],
   groundingOn: boolean,
@@ -311,7 +309,7 @@ async function runAnthropicAgent(
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     const spent = budget?.exceeded()
     if (spent) return { text: '', stop: lastStop, upstreamError: false, toolText: toolTexts.join('\n'), usage, budget: spent }
-    const result = await callAnthropic(apiKey, messages, { systemSuffix, disableTools: !groundingOn, budget })
+    const result = await callAnthropic(endpoint, messages, { systemSuffix, disableTools: !groundingOn, budget })
 
     if (!result.ok || !result.data) {
       const spentNow = budget?.exceeded()
@@ -360,7 +358,7 @@ async function runAnthropicAgent(
   // tool-free turn to compose an answer from the data it already gathered.
   if (!finalText && lastStop === 'tool_use' && !budget?.exceeded()) {
     if (DEBUG) console.log('[chat] forcing final tool-free completion')
-    const forced = await callAnthropic(apiKey, messages, {
+    const forced = await callAnthropic(endpoint, messages, {
       forceText: true,
       systemSuffix,
       disableTools: !groundingOn,
@@ -384,17 +382,19 @@ async function runAnthropicAgent(
 }
 
 export async function POST(request: NextRequest) {
-  // Provider keys, in ladder (cost) order: Venice is the primary (uncensored,
+  // Providers, in ladder (cost) order: Venice is the primary (uncensored,
   // cheapest) agent, Grok the mid-priced failover, Anthropic the reasoning
-  // backup. At least one must be configured for the route to work.
+  // backup. Grok and Anthropic go through Vercel AI Gateway when
+  // AI_GATEWAY_API_KEY is set, else their direct keys. At least one rung must be
+  // configured for the route to work.
   const veniceKey = process.env.VENICE_API_KEY
-  const grokKey = process.env.XAI_API_KEY
-  const anthropicKey = process.env.ANTHROPIC_API_KEY
-  if (!veniceKey && !grokKey && !anthropicKey) {
+  const grok = grokEndpoint()
+  const anthropic = anthropicEndpoint()
+  if (!veniceKey && !grok && !anthropic) {
     return Response.json(
       {
         error:
-          'No model provider configured. Set VENICE_API_KEY (primary), XAI_API_KEY (failover) or ANTHROPIC_API_KEY (backup) in .env.local.',
+          'No model provider configured. Set VENICE_API_KEY (primary) and AI_GATEWAY_API_KEY (Grok + Claude via Vercel AI Gateway), or XAI_API_KEY / ANTHROPIC_API_KEY directly, in .env.local.',
       },
       { status: 500 },
     )
@@ -552,8 +552,8 @@ export async function POST(request: NextRequest) {
     budget: new RunBudget(),
     refund,
     veniceKey,
-    grokKey,
-    anthropicKey,
+    grok,
+    anthropic,
     veniceSystem,
     systemSuffix,
     cleaned,
@@ -584,8 +584,8 @@ interface ComposeCtx {
   /** Idempotent refund of the visitor's free use. */
   refund: () => Promise<void>
   veniceKey?: string
-  grokKey?: string
-  anthropicKey?: string
+  grok: ReturnType<typeof grokEndpoint>
+  anthropic: ProviderEndpoint | null
   veniceSystem: string
   systemSuffix: SystemBlock[]
   cleaned: Msg[]
@@ -655,8 +655,8 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     modelsAllowed,
     quota,
     veniceKey,
-    grokKey,
-    anthropicKey,
+    grok,
+    anthropic,
     veniceSystem,
     systemSuffix,
     cleaned,
@@ -693,7 +693,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 
   // Failover: xAI Grok, cheapest Grok model first. Sits ahead of Anthropic
   // because it costs less per search; same system string and tools as Venice.
-  if (modelsAllowed && !finalText && grokKey && !capReason && !budget.exceeded()) {
+  if (modelsAllowed && !finalText && grok && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to grok')
     const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
     capReason = g.budget ?? capReason
@@ -710,9 +710,9 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   }
 
   // Backup: the Anthropic failover chain + full agentic loop.
-  if (modelsAllowed && !finalText && anthropicKey && !capReason && !budget.exceeded()) {
+  if (modelsAllowed && !finalText && anthropic && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to anthropic backup')
-    const a = await runAnthropicAgent(anthropicKey, cleaned, systemSuffix, groundingOn, onTool, budget)
+    const a = await runAnthropicAgent(anthropic, cleaned, systemSuffix, groundingOn, onTool, budget)
     capReason = a.budget ?? capReason
     void meter('chat', { 'tokens_in:anthropic': a.usage.input, 'tokens_out:anthropic': a.usage.output })
     lastStop = a.stop
