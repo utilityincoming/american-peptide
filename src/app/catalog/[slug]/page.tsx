@@ -4,6 +4,7 @@ import { monographArt } from '@/lib/monograph-art'
 import { estimandHeading } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
+import { cognitionQuestions, type MonographQuestion } from '@/lib/incretin-questions'
 import IncretinFindings from '@/components/IncretinFindings'
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
@@ -204,7 +205,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   // FAQPage has had no Google rich result since May 2026. It is emitted for
   // entity extraction (answer engines and knowledge graphs read the Q&A pairs),
   // not for a SERP feature.
-  const faqLd = peptide.faqs?.length ? faqPageJsonLd(peptide.faqs) : null
+  const questions: MonographQuestion[] = incretin
+    ? [...(peptide.faqs ?? []), ...cognitionQuestions(incretin)]
+    : peptide.faqs ?? []
+  const faqLd = questions.length ? faqPageJsonLd(questions) : null
   const datasetLd = datasetJsonLd(entityInput)
   const headToHeads = comparisonsFor([peptide.slug]).slice(0, 2)
 
@@ -786,10 +790,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
-            {peptide.faqs && peptide.faqs.length > 0 && (
+            {questions.length > 0 && (
               <Block id="questions" title="Frequently asked questions">
                 <div className="border-b border-hairline">
-                  {peptide.faqs.map((f) => (
+                  {questions.map((f) => (
                     <details
                       key={f.q}
                       className="group border-t border-hairline [&_summary::-webkit-details-marker]:hidden"
@@ -803,6 +807,15 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       <p className="pb-4 text-body text-ink-muted">
                         {f.a}
                       </p>
+                      {f.sources && (
+                        <div className="flex flex-wrap gap-x-4 gap-y-2 pb-4 text-small">
+                          {f.sources.map(source => (
+                            <a key={source.href} href={source.href} className="text-accent underline underline-offset-4">
+                              {source.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </details>
                   ))}
                 </div>

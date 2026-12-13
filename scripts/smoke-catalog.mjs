@@ -128,6 +128,16 @@ async function checkMonographs() {
   ]) {
     await visit('/catalog/' + slug)
     assert.equal(await page.locator('main img[src="/glass-chain.jpg"]').count(), 0)
+    const cognition = page.locator('#questions details').filter({ hasText: 'brainmaxxing' })
+    assert.equal(await cognition.count(), 1)
+    const answers = page.locator('#questions details').filter({ has: page.locator('a') })
+    assert.equal(await answers.count(), 3)
+    const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+      nodes.map(node => JSON.parse(node.textContent)).find(data => data['@type'] === 'FAQPage'))
+    for (const answer of await answers.all()) {
+      const text = await answer.locator('p').textContent()
+      assert(schema.mainEntity.some(item => item.acceptedAnswer.text === text))
+    }
     const headings = page.locator('main h2')
     await checkFigure('trials')
     const titles = (await headings.allTextContents()).map(label => label.replace(new RegExp(slug, 'i'), 'Compound'))
