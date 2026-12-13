@@ -563,8 +563,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </Block>
 
             <div id="specification" className="monograph-section">
-              <div className="mb-4 border-l-2 border-accent bg-wash p-4">
+              <div className="reference-panel mb-4">
                 <EvidenceLine record={evidenceSnapshot(record)} />
+                {atlasSlug && <Link className="reference-link mt-3" href={'/research-atlas?compound=' + atlasSlug}>Explore {peptide.name} in the atlas</Link>}
                 <p className="mt-2 text-sm text-ink-muted">Counts cover the saved records only. Registration and phase do not establish efficacy.</p>
               </div>
               <CompoundDossier view={view} compare={compareRows} embedded />

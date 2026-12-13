@@ -261,7 +261,7 @@ export default function CatalogBrowser({
       <section className="border-b border-hairline bg-wash px-4 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-y-4 pt-6 pb-3 sm:pt-9 sm:pb-5 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-8">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-h1 xl:text-5xl">
+            <h1 className="reference-heading">
               Research peptide catalog
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-muted sm:text-base">
@@ -282,6 +282,7 @@ export default function CatalogBrowser({
           </dl>
           <nav aria-label="Catalog tools" className="flex flex-wrap justify-between gap-x-2 sm:justify-start sm:gap-x-7 lg:col-span-2">
             <Link href="/catalog/compare" className={introLink}>Compare <ArrowRight aria-hidden="true" className="hidden size-4 sm:block" /></Link>
+            <Link href="/research-atlas" className={introLink}>Research atlas</Link>
             <Link href="/workspace" className={introLink}>Workspace</Link>
             <Link href="/compounds" className={introLink}>Compound search</Link>
           </nav>
@@ -387,7 +388,7 @@ export default function CatalogBrowser({
       {/* ── Results toolbar ── */}
       <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <section aria-labelledby="discovery-title" className="mb-4 border-t-2 border-accent bg-wash p-4 sm:px-5">
+          <section aria-labelledby="discovery-title" className="reference-panel mb-4 sm:px-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 id="discovery-title" className="font-serif text-xl font-medium text-ink">Explore the research</h2>
               {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}

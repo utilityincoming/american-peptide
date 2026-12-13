@@ -286,7 +286,7 @@ export default function PeptideForgePage() {
               <PeptideForgeIcon className="h-3 w-3" />
               PeptideForge · Build & score your own peptide
             </div>
-            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            <h1 className="reference-heading">
               Forge a peptide, residue by residue
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-subtle md:text-base">
@@ -296,7 +296,7 @@ export default function PeptideForgePage() {
           </div>
 
           {/* Level card */}
-          <div className="w-full shrink-0 rounded-2xl border border-hairline bg-fill p-4 md:w-72">
+          <div className="reference-card w-full shrink-0 md:w-72">
             <div className="mb-2 flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
                 <Trophy className="h-4 w-4 text-accent" />

@@ -109,6 +109,14 @@ const PAGES: CommandItem[] = [
     keywords: 'research workspace compare peptides clinical trials hydropathy gravy sequence forge pulse',
   },
   {
+    id: 'page-research-atlas',
+    kind: 'page',
+    label: 'Research Atlas',
+    subtitle: 'Map peptide connections and explore cited studies',
+    href: '/research-atlas',
+    keywords: 'atlas illustrated molecule receptor target mechanism research area',
+  },
+  {
     id: 'page-research-areas',
     kind: 'page',
     label: 'Research Areas',

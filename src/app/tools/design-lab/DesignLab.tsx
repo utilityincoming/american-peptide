@@ -1,5 +1,7 @@
 'use client'
 
+import { ToolHeader } from '@/components/ReferenceHeader'
+
 import { DESIGN_LAB, PEPTIDE_FORGE } from '@/lib/page-meta'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -323,18 +325,11 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Page identity ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-accent/15">
-          <Dna className="h-4 w-4 text-accent" strokeWidth={1.75} />
-        </div>
-        <span className="text-sm font-medium">{DESIGN_LAB.label}</span>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
-          Beta
-        </span>
-      </header>
-
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-6">
+        <ToolHeader title={DESIGN_LAB.label} beta>
+          {DESIGN_LAB.description}
+        </ToolHeader>
+
         {/* ── Beta banner ── */}
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
           <Dna className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.75} />
@@ -353,20 +348,10 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
           </p>
         </div>
 
-        {/* ── Heading ── */}
-        <div className="mb-8">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            {DESIGN_LAB.label}
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            {DESIGN_LAB.description}
-          </p>
-        </div>
-
         {/* ── Sequence input ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 className="reference-label">
               Sequence
             </h2>
             <div className="flex items-center gap-2">
@@ -450,9 +435,9 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── pH slider ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-2 flex items-center justify-between">
-            <h2 id="design-lab-ph" className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 id="design-lab-ph" className="reference-label">
               pH environment
             </h2>
             <span className="font-mono text-sm text-accent">pH {ph.toFixed(1)}</span>
@@ -510,8 +495,8 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── Composition + sequence ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+        <section className="mb-6 reference-card">
+          <h2 className="mb-3 reference-label">
             Composition
           </h2>
           <div className="mb-3 flex h-2.5 w-full overflow-hidden rounded-full bg-fill-strong">
@@ -545,9 +530,9 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── Synthesis difficulty ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 className="reference-label">
               Synthesis difficulty
             </h2>
             <span
@@ -583,9 +568,9 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── AI analysis ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 className="reference-label">
               AI design analysis
             </h2>
             <button
@@ -628,9 +613,9 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── 3D structure ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 className="reference-label">
               3D structure
             </h2>
             <button
@@ -699,7 +684,7 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── Save / share ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -756,8 +741,8 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
         </section>
 
         {/* ── Research pipeline + tools ── */}
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+        <section className="mb-10 reference-card">
+          <h2 className="mb-4 reference-label">
             From design to bench
           </h2>
           <ol className="mb-6 flex flex-wrap items-center gap-2">

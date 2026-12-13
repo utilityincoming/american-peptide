@@ -16,7 +16,7 @@ const NAV_LINKS = [
   {
     href: '/research-areas',
     label: 'Research',
-    match: ['/research-areas', '/synthesis', '/learn', '/glossary', '/trials'],
+    match: ['/research-areas', '/research-atlas', '/synthesis', '/learn', '/glossary', '/trials'],
   },
   { href: '/tools', label: 'Tools', match: ['/tools', '/research-workspace', '/compounds/builder'] },
 ] as const

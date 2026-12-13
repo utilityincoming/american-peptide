@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export default function CopyComparison({ href }: { href: string }) {
+export default function CopyComparison({ href, subject = 'comparison' }: { href: string; subject?: string }) {
   const [copied, setCopied] = useState(false)
   const [manual, setManual] = useState('')
 
@@ -25,7 +25,7 @@ export default function CopyComparison({ href }: { href: string }) {
       </button>
       {manual && (
         <label className="w-full text-ink" role="status">
-          Select and copy this comparison link
+          Select and copy this {subject} link
           <input readOnly value={manual} onFocus={event => event.target.select()}
             className="mt-1 block min-h-11 w-full rounded-sm border border-hairline-strong bg-panel px-3 text-base" />
         </label>

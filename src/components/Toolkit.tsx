@@ -1,3 +1,4 @@
+import ReferenceHeader from './ReferenceHeader'
 import { COMPARE, DESIGN_LAB, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import Link from '@/components/HoverPrefetchLink'
 import { ArrowRight } from 'lucide-react'
@@ -85,20 +86,29 @@ export default function Toolkit({
   const big = Heading === 'h1'
   return (
     <section className={className}>
-      <Heading className={big ? 'text-3xl font-semibold tracking-tight sm:text-4xl' : 'text-2xl font-semibold tracking-tight'}>{title}</Heading>
-      {subtitle && <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted sm:text-base">{subtitle}</p>}
-      <ul className="mt-6 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-        {tools.map((t) => (
-          <li key={t.href} className="border-t border-hairline py-5">
-            <ItemHeading className="font-sans text-lg font-semibold">
-              <Link href={t.href} className="group inline-flex min-h-11 items-center gap-2 text-ink hover:text-accent">
+      {big ? (
+        <ReferenceHeader label={`Research tools / ${tools.length} utilities`} title={title}
+          actions={<Link className="reference-button" href="/research-atlas">Explore atlas <ArrowRight size={16} /></Link>}>
+          {subtitle}
+        </ReferenceHeader>
+      ) : (
+        <>
+          <Heading className="font-serif text-2xl font-semibold">{title}</Heading>
+          {subtitle && <p className="mt-2 max-w-prose text-base leading-relaxed text-ink-muted">{subtitle}</p>}
+        </>
+      )}
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tools.map((t, index) => (
+          <li key={t.href} className="group relative border-t-2 border-accent bg-wash px-5 py-4 hover:bg-fill">
+            <div className="reference-label flex items-center justify-between">
+              <span>{String(index + 1).padStart(2, '0')}{t.badge && ' · ' + t.badge}</span>
+              <ArrowRight aria-hidden className="size-4" />
+            </div>
+            <ItemHeading className="font-serif text-xl font-semibold">
+              <Link href={t.href} className="inline-flex min-h-11 items-center py-1 text-ink after:absolute after:inset-0 group-hover:text-accent focus-visible:after:outline-2 focus-visible:after:outline-accent">
                 {t.name}
-                <ArrowRight aria-hidden="true" className="size-4 text-accent transition-transform group-hover:translate-x-0.5" />
               </Link>
             </ItemHeading>
-            {t.badge && (
-              <p className="font-scientific text-xs uppercase tracking-widest text-ink-muted">{t.badge}</p>
-            )}
             <p className="mt-1 text-sm leading-relaxed text-ink-muted">{t.desc}</p>
           </li>
         ))}

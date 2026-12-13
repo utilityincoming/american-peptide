@@ -1,5 +1,6 @@
 'use client'
 
+import { ToolHeader } from '@/components/ReferenceHeader'
 import { parsePositive } from '@/lib/calculator-input'
 
 import { createContext, useContext, useMemo, useState } from 'react'
@@ -118,40 +119,22 @@ export default function Tracker({ peptides }: { peptides: PeptideRef[] }) {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <header className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <span className="flex items-center gap-1.5 text-sm font-medium">
-          <NotebookPen className="h-4 w-4 text-accent" />
-          Protocol Tracker
-          <span className="ml-1 rounded-full border border-accent/30 bg-accent/[0.10] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
-            Beta
-          </span>
-        </span>
-        {mounted && hasData && (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleExport}
-              className="inline-flex items-center gap-1 rounded-lg border border-hairline-strong px-2.5 py-1.5 text-xs font-medium text-ink/60 hover:border-ink/20 hover:text-ink"
-            >
-              <Download className="h-3.5 w-3.5" /> Export
-            </button>
-            <button
-              onClick={handleClear}
-              className="inline-flex items-center gap-1 rounded-lg border border-hairline-strong px-2.5 py-1.5 text-xs font-medium text-ink/60 hover:border-red-400/40 hover:text-red-400"
-            >
-              <Trash2 className="h-3.5 w-3.5" /> Clear
-            </button>
-          </div>
-        )}
-      </header>
-
-      <section className="border-b border-hairline px-6 py-10 md:px-10">
+      <section className="border-b border-hairline px-4 py-8 md:px-8">
         <div className="mx-auto max-w-4xl">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">Research protocol tracker</h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle">
+          <ToolHeader title="Research protocol tracker" beta actions={mounted && hasData && (
+            <div className="flex items-center gap-2">
+              <button onClick={handleExport} className="reference-link">
+                <Download className="size-4" /> Export
+              </button>
+              <button onClick={handleClear} className="reference-link hover:border-red-400 hover:text-red-400">
+                <Trash2 className="size-4" /> Clear
+              </button>
+            </div>
+          )}>
             A private bench logbook — record what a research protocol consisted of, plan its cadence, and track
             vials from sealed to empty with a live cost-per-dose.
-          </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
+          </ToolHeader>
+          <p className="reference-panel flex items-center gap-2">
             <Lock className="h-3.5 w-3.5 text-accent" />
             Private to this browser — stored locally, never uploaded. No account, no server.
           </p>
@@ -166,10 +149,11 @@ export default function Tracker({ peptides }: { peptides: PeptideRef[] }) {
       </section>
 
       <div className="border-b border-hairline px-6 md:px-10">
-        <div className="mx-auto flex max-w-4xl gap-1">
+        <div className="mx-auto flex max-w-4xl flex-wrap gap-1">
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
+              aria-pressed={tab === id}
               onClick={() => setTab(id)}
               className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
                 tab === id
@@ -284,7 +268,7 @@ function LogTab({ entries, onChange }: { entries: LogEntry[]; onChange: () => vo
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-hairline bg-fill p-5">
+      <div className="reference-card">
         <h2 className="mb-4 text-sm font-semibold text-ink/80">Record an administration</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <CompoundInput id="log" value={label} onChange={setLabel} />
@@ -314,7 +298,7 @@ function LogTab({ entries, onChange }: { entries: LogEntry[]; onChange: () => vo
         <button
           onClick={add}
           disabled={!label.trim() || parsePositive(dose) <= 0}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-4 py-2 text-sm font-semibold text-[#0E1512] hover:bg-[#A6F0CC] disabled:opacity-40"
+          className="reference-button mt-4"
         >
           <Plus className="h-4 w-4" /> Add entry
         </button>
@@ -393,7 +377,7 @@ function ProtocolsTab({ protocols, onChange }: { protocols: Protocol[]; onChange
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-hairline bg-fill p-5">
+      <div className="reference-card">
         <h2 className="mb-4 text-sm font-semibold text-ink/80">Plan a protocol</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <CompoundInput id="proto" value={label} onChange={setLabel} />
@@ -415,7 +399,7 @@ function ProtocolsTab({ protocols, onChange }: { protocols: Protocol[]; onChange
         <button
           onClick={add}
           disabled={!label.trim() || parsePositive(dose) <= 0}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-4 py-2 text-sm font-semibold text-[#0E1512] hover:bg-[#A6F0CC] disabled:opacity-40"
+          className="reference-button mt-4"
         >
           <Plus className="h-4 w-4" /> Add protocol
         </button>
@@ -512,7 +496,7 @@ function StockTab({ vials, onChange }: { vials: Vial[]; onChange: () => void }) 
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-hairline bg-fill p-5">
+      <div className="reference-card">
         <h2 className="mb-4 text-sm font-semibold text-ink/80">Add a vial</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <CompoundInput id="stock" value={label} onChange={setLabel} />
@@ -522,7 +506,7 @@ function StockTab({ vials, onChange }: { vials: Vial[]; onChange: () => void }) 
         <button
           onClick={add}
           disabled={!label.trim() || parsePositive(mg) <= 0}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-4 py-2 text-sm font-semibold text-[#0E1512] hover:bg-[#A6F0CC] disabled:opacity-40"
+          className="reference-button mt-4"
         >
           <Plus className="h-4 w-4" /> Add vial
         </button>

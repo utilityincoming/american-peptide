@@ -1,10 +1,12 @@
 'use client'
 
+import { ToolHeader } from '@/components/ReferenceHeader'
+
 import { fmt, parsePositive } from '@/lib/calculator-input'
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Blend, Plus, Trash2, AlertTriangle } from 'lucide-react'
+import { Plus, Trash2, AlertTriangle } from 'lucide-react'
 import { RECON_PRESET_GROUPS } from '@/lib/reconstitution-presets'
 import { blend, OVER_FRACTION_HIGHLIGHT } from '@/lib/blend'
 import { blendHref, readBlendStateWith, type BlendState, type BlendRow as Row } from '@/lib/blend-state'
@@ -122,31 +124,15 @@ export default function BlendCalculator({
 
   return (
     <div className="min-h-screen bg-surface text-ink tabular-nums">
-      {/* ── Page identity ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-accent/15">
-          <Blend className="h-4 w-4 text-accent" strokeWidth={1.75} />
-        </div>
-        <span className="text-sm font-medium">Blend Calculator</span>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
-          Beta
-        </span>
-      </header>
-
       <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
-        <div className="mb-6">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Peptide blend calculator
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            Combine multiple peptides into a single vial and see how many doses
-            the blend supports, the draw volume per injection, and the actual
-            mass each draw delivers. Pick catalog peptides to also see whether
-            the reconstituted solutions are likely to associate: charge at a
-            buffer pH, isoelectric point, hydrophobicity, cysteines, and the
-            few pairs a product label already forbids.
-          </p>
-        </div>
+        <ToolHeader title="Peptide blend calculator" beta>
+          Combine multiple peptides into a single vial and see how many doses
+          the blend supports, the draw volume per injection, and the actual
+          mass each draw delivers. Pick catalog peptides to also see whether
+          the reconstituted solutions are likely to associate: charge at a
+          buffer pH, isoelectric point, hydrophobicity, cysteines, and the
+          few pairs a product label already forbids.
+        </ToolHeader>
 
         {/* ── Safety / stability cautions (the part stand-alone blend tools omit) ── */}
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
@@ -183,8 +169,8 @@ export default function BlendCalculator({
         </div>
 
         {/* ── Inputs ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+        <section className="mb-6 reference-card">
+          <h2 className="mb-4 reference-label">
             Blend setup
           </h2>
 
@@ -337,8 +323,8 @@ export default function BlendCalculator({
 
         <BlendDrawVisualizer result={calc.result} />
         {/* ── Per-dose verification ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+        <section className="mb-6 reference-card">
+          <h2 className="mb-1 reference-label">
             Per-dose verification
           </h2>
           <p className="mb-4 text-xs text-ink-subtle">
@@ -449,8 +435,8 @@ function CompatibilityScreen({
 }) {
   const linked = screen.peptides.filter((p) => p.slug)
   return (
-    <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-      <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+    <section className="mb-6 reference-card">
+      <h2 className="mb-1 reference-label">
         After reconstitution
       </h2>
       <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
