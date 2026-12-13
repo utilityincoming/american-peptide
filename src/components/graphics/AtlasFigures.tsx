@@ -1,11 +1,13 @@
 import Image from 'next/image'
 import type { CompoundRecord } from '@/lib/compound-record'
 import { presentCompound } from '@/lib/compound-presenter'
-import { atlasPath, type AtlasSlug } from '@/lib/atlas-figures'
+import { atlasPath, diagramSources, type AtlasSlug } from '@/lib/atlas-figures'
 import FigureDownloads from './FigureDownloads'
 
 function mechanism(slug: AtlasSlug) {
   switch (slug) {
+    case 'cjc-1295-no-dac':
+      return ['Proposed GHRH receptor pathway for the no-DAC analog.', 'The identification study distinguishes the two forms. It did not test receptor activation or growth hormone release.']
     case 'semax':
       return ['BDNF and TrkB expression in the rat hippocampus.', 'The study measured neurotrophin signaling in rats. The diagram does not show direct receptor binding by Semax.']
     case 'selank':
@@ -49,7 +51,12 @@ export function AtlasArtwork({ slug, kind, name }: { slug: AtlasSlug; kind: 'map
         <Image unoptimized src={`${folder}/${slug}-${asset}.svg`} width={420} height={540} className="h-auto w-full"
           alt={`${name} · ${description}`} />
       </FigureDownloads>
-      <figcaption className="text-small text-ink-muted">{caption}</figcaption>
+      <figcaption className="text-small text-ink-muted">
+        {caption}
+        {!map && diagramSources(slug).map(({ label, href }) => (
+          <a key={href} className="ml-1 inline-block text-accent underline" href={href}>{label}</a>
+        ))}
+      </figcaption>
     </figure>
   )
 }

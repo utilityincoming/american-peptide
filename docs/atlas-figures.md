@@ -19,3 +19,29 @@ Use saved ClinicalTrials.gov studies and PubMed citations. Assign each study to 
 ## Checks
 
 Run `npm test` and the catalog smoke check against a production build. Review each new SVG and PNG at phone and desktop sizes. Check line breaks, legend spacing, readable source labels, and whether a proposed pathway could be mistaken for a clinical outcome.
+
+## Source review on 2026-12-13
+
+The 15 homepage selections matched 14 distinct MED records in Europe PMC by PMID and title. Both CJC entries cite the same human study, which only studied the long-acting analog. The table separates each selected publication from the source for the illustration. Numbers in the last two columns are PMIDs unless otherwise indicated. The review used bibliographic records, available abstracts and the FDA label. It did not independently reproduce the experiments.
+
+| Compound | PubChem CID | Heavy atoms / bonds | Homepage | Diagram evidence and boundary |
+| --- | ---: | ---: | --- | --- |
+| GHK-Cu | 139035031 | 25 / 24 | 37062921 | 42797253 covers copper coordination. Three additional contacts appear dashed. |
+| Tesamorelin | 16137828 | 361 / 363 | 25038357 | 31644039 identifies the analog. 39934495 describes the receptor pathway. |
+| BPC-157 | 9941957 | 100 / 103 | 20225319 | 27847966 and 21030672 describe different preclinical models. |
+| Epitalon | 219042 | 27 / 26 | 40908429 | 40908429 reports cell-line findings only. |
+| Ipamorelin | 9831659 | 52 / 55 | 10496658 | 9849822 and 32801950 support secretagogue activity and receptor identity. |
+| TB-500 | 62707662 | 62 / 61 | 38382158 | 38382158 distinguishes the acetylated fragment and its metabolites. Actin binding remains proposed for the fragment. |
+| MOTS-c | 146675088 | 153 / 158 | 36687680 | 25738459 describes preclinical AMPK signaling. |
+| CJC-1295 with DAC | 91971820 | 258 / 261 | 16352683 | 15817669 describes albumin conjugation and pituitary activity in rats. |
+| CJC-1295 without DAC | 56841945 | 238 / 240 | 16352683, related only | 34665524 distinguishes the forms analytically. The pathway is proposed. |
+| Sermorelin | 16132413 | 236 / 238 | 18046908, commentary | 34665524 identifies the analog. 39934495 describes the receptor pathway. |
+| Semax | 9811102 | 57 / 60 | 16996037 | 16996037 measures expression in rats. |
+| Selank | 11765600 | 53 / 55 | 28293190 | 28293190 measures transcription in IMR-32 cells. |
+| DSIP | 68816 | 60 / 61 | 16539679 | 16539679 reviews an unresolved hypothesis. |
+| PT-141 | 9941379 | 74 / 78 | 31599840 | [FDA label §12.1](https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf) supports receptor agonism. The clinical pathway remains uncertain. |
+| KPV | 125672 | 24 / 24 | 18061177 | 18061177 reports cellular uptake and mouse findings. |
+
+The GHK-Cu deposit describes C14H21CuN6O4− at 400.90 Da. The catalog describes neutral C14H22CuN6O4 at 401.91 Da. Other formulas matched. The SDF and catalog masses agree to the lower reported precision for tesamorelin (5136 and 5135.9), sermorelin (3357.9 and 3358) and KPV (342.43 and 342.4).
+
+For an independent connectivity check, read the V2000 atom and bond blocks directly from PubChem. Drop hydrogens, numbering the remaining atoms from zero in file order. Encode each pair of indices smaller first as `i-j`. Sort pairs lexicographically, keeping type 6 contacts from `PUBCHEM_NONSTANDARDBOND` separate. Join the three comma-separated lists of element symbols, ordinary edges and contacts with `|` and hash the UTF-8 string with SHA-256. The tests reconstruct this signature from SVG colors and path endpoints for each map and thumbnail. Update the expected signatures only from reviewed deposits.

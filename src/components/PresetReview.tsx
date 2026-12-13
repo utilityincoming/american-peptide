@@ -7,7 +7,7 @@ export default function PresetReview({ slug }: { slug: string }) {
   if (vial.freshness !== 'stale' && volume.freshness !== 'stale') return null
   return (
     <p className="mt-2 w-full text-xs text-ink-muted">
-      Preset review overdue · Last reviewed {vial.provenance.retrieved_at}. Verify the vial strength and volume against your records.
+      Example inputs · Review overdue · Last reviewed {vial.provenance.retrieved_at}. Verify the vial strength and volume against your records.
     </p>
   )
 }

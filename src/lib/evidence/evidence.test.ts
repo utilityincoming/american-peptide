@@ -162,7 +162,7 @@ describe('catalog bridge', () => {
   })
 
   it('floors a monograph on its load-bearing primary research evidence (CLIN/PRE), separating optional community preset conventions (COMM)', () => {
-    // Cagrilintide: REF chemistry (2) + CLIN research/PK (2) + optional COMM presets (3)
+    // Cagrilintide: REF chemistry (2) + CLIN research/PK (2) + optional COMM reference amount (1)
     const cagriClaims = catalogClaims({ slug: 'cagrilintide' })
     const cagriFloor = computeEvidenceFloor(cagriClaims, isLoadBearing)
     expect(cagriFloor?.floor).toBe('clinical')
@@ -175,10 +175,10 @@ describe('catalog bridge', () => {
       clinical: 2,
     })
     expect(cagriSummary.referenceCount).toBe(2)
-    expect(cagriSummary.communityCount).toBe(3)
-    expect(cagriClaims.filter(isCommunityContextClaim)).toHaveLength(3)
+    expect(cagriSummary.communityCount).toBe(1)
+    expect(cagriClaims.filter(isCommunityContextClaim)).toHaveLength(1)
 
-    // BPC-157: REF chemistry (2) + PRE research (1) + optional COMM presets (3)
+    // BPC-157: REF chemistry (2) + PRE research (1) + optional COMM reference amount (1)
     const bpcClaims = catalogClaims({ slug: 'bpc-157' })
     expect(bpcClaims.some((c) => c.estimate_kind === 'identity')).toBe(true)
     const bpcFloor = computeEvidenceFloor(bpcClaims, isLoadBearing)
@@ -188,9 +188,9 @@ describe('catalog bridge', () => {
     })
     const bpcSummary = monographEvidenceSummary({ slug: 'bpc-157' })
     expect(bpcSummary.referenceCount).toBe(2)
-    expect(bpcSummary.communityCount).toBe(3)
+    expect(bpcSummary.communityCount).toBe(1)
 
-    // GHK-Cu & AHK-Cu: REF chemistry (2) + PRE research (1) + optional COMM presets (3)
+    // GHK-Cu & AHK-Cu: REF chemistry (2) + PRE research (1) + optional COMM reference amount (1)
     const ghkFloor = computeEvidenceFloor(catalogClaims({ slug: 'ghk-cu' }), isLoadBearing)
     expect(ghkFloor?.floor).toBe('preclinical')
     const ahkFloor = computeEvidenceFloor(catalogClaims({ slug: 'ahk-cu' }), isLoadBearing)
@@ -453,6 +453,30 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
       Object.values(summary.staleWindowsByField).reduce((sum, count) => sum + count, 0),
     )
     expect(summary.staleWindowSourceCount).toBeLessThan(summary.staleWindowWarnings)
+  })
+
+  it('keeps every withdrawn supply claim auditable without publishing it as evidence', () => {
+    const afterPresetWindow = Date.parse(RECON_PRESETS_CURATED_AT) + 35 * 86_400_000
+    const { reviewQueue } = runEvidenceAudit(afterPresetWindow)
+    for (const { slug } of RECON_PRESETS) {
+      expect(reviewQueue.presets.filter(item => item.slug === slug && item.freshness === 'stale')
+        .map(item => item.field)).toEqual(['common_vial_strength', 'typical_reconstitution_volume'])
+      expect(catalogClaims({ slug }).filter(isCommunityContextClaim).map(c => c.field)).toEqual(['reference_amount'])
+    }
+  })
+
+  it('accounts for vendors without assigning a lot date to a whole catalog', () => {
+    const { reviewQueue } = runEvidenceAudit()
+    expect(reviewQueue.certificates).toEqual([
+      { vendor: 'amino-club', status: 'Lot-specific certificate' },
+      { vendor: 'absim-peptides', status: 'Undated certificate' },
+      { vendor: 'paramount-peptides', status: 'Lot-specific certificate' },
+      { vendor: 'peptide-pro', status: 'Lot-specific certificate' },
+      { vendor: 'biolongevity-labs', status: 'No certificate on file' },
+    ])
+    const vendor = VENDORS.find(v => v.trust.perBatchTesting)!
+    const claim = vendorPurityClaim({ ...vendor, trust: { ...vendor.trust, coaDate: '2026-11-01' } })
+    expect(claim.provenance.retrieved_at).toBe('')
   })
 
   it('produces a deterministic read-only audit report with GHK-Cu reconciliation and compound gaps', () => {

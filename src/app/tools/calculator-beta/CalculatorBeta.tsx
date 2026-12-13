@@ -456,8 +456,7 @@ export default function CalculatorBeta({
                 )
               })()}
               <p className="mt-1.5 text-[10px] leading-relaxed text-ink-subtle">
-                Preset vial sizes and volumes reflect how these compounds are commonly supplied
-                and dissolved for laboratory research. Amounts are calculation reference points
+                Preset vial sizes and volumes are editable examples for laboratory research. Amounts are calculation reference points
                 only — not dosing guidance or medical advice. Adjust any field freely.
               </p>
               {isPen && (

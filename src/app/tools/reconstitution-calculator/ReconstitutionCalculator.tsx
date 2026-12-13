@@ -226,8 +226,7 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
 
           {/* ── Research-use disclaimer ── */}
           <p className="mb-6 text-[10px] leading-relaxed text-ink-subtle">
-            Preset vial sizes and volumes reflect how these compounds are commonly supplied and
-            dissolved for laboratory research. Amounts are calculation reference points only — not
+            Preset vial sizes and volumes are editable examples for laboratory research. Amounts are calculation reference points only — not
             dosing guidance or medical advice. Adjust any field freely.
           </p>
 
