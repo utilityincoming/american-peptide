@@ -192,6 +192,9 @@ async function apexPages() {
   }
   let pages = 0
   let ld = 0
+  const inbound = new Set()
+  const titles = new Map()
+  const descriptions = new Map()
   const queue = [...locs]
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (queue.length) {
@@ -202,6 +205,17 @@ async function apexPages() {
       let r
       try { r = await get(APEX, path) } catch (e) { fail(path, e.message); continue }
       if (r.status !== 200) { fail(path, `sitemap URL answers ${r.status}`); continue }
+      if (/^\/catalog\/[a-z0-9-]+$/.test(path) && path !== '/catalog/compare') {
+        for (const [label, pattern, seen] of [
+          ['title', /<title>(.*?)<\/title>/i, titles],
+          ['description', /<meta name="description" content="([^"]*)"/i, descriptions],
+        ]) {
+          const value = pattern.exec(r.body)?.[1].trim()
+          if (!value) fail(path, 'missing ' + label)
+          else if (seen.has(value)) fail(path, 'duplicate ' + label + ' with ' + seen.get(value))
+          else seen.set(value, path)
+        }
+      }
       const canon = [...r.body.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map((m) => /href="([^"]+)"/.exec(m[0])?.[1])
       if (canon.length !== 1) fail(path, `${canon.length} canonical links`)
       else if (norm(canon[0]) !== norm(loc)) fail(path, `canonical ${canon[0]} is not the sitemap URL ${loc}`)
@@ -209,6 +223,7 @@ async function apexPages() {
       for (const [, href] of r.body.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)) {
         if (!href || !URL.canParse(href, loc)) continue
         const target = new URL(href, loc)
+        if (target.hostname === APEX && target.pathname !== url.pathname) inbound.add(target.pathname)
         if (target.hostname === APEX && UNLISTED.has(norm(target.pathname))) {
           fail(path, 'links to unlisted utility ' + href)
         }
@@ -217,6 +232,11 @@ async function apexPages() {
       pages++
     }
   }))
+  // These reference records are deliberately excluded from public browsing.
+  const hidden = new Set(['insulin', 'glucagon', 'secretin', 'leuprolide', 'endoluten'])
+  for (const path of titles.values()) {
+    if (!inbound.has(path) && !hidden.has(path.split('/').pop())) fail(path, 'no incoming sitemap page links')
+  }
   return { pages, ld }
 }
 
