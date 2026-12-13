@@ -16,7 +16,7 @@ it('preserves both orders of every illustrated pair in shareable catalog links',
 })
 
 it('leaves mixed, incomplete and larger comparisons on the existing layout', () => {
-  expect(illustratedPair(['bpc-157', 'dsip'])).toBeNull()
+  expect(illustratedPair(['bpc-157', 'semaglutide'])).toBeNull()
   expect(illustratedPair(['bpc-157'])).toBeNull()
   expect(illustratedPair(['bpc-157', 'bpc-157'])).toBeNull()
   expect(illustratedPair(['bpc-157', 'tb-500', 'ghk-cu'])).toBeNull()

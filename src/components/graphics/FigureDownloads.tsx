@@ -56,6 +56,7 @@ export default function FigureDownloads({ name, label, children, portrait = fals
         })
         const metadata = document.createElementNS(copy.namespaceURI, 'metadata')
         metadata.textContent = 'Graphic by AmericanPeptide.com · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'
+        if (portrait) metadata.textContent += ' · ClinicalTrials.gov · PubMed · https://americanpeptide.com/catalog/' + name.replace(/-evidence$/, '') + '#specification'
         copy.prepend(metadata)
         svg = new XMLSerializer().serializeToString(copy)
       }

@@ -79,15 +79,6 @@ async function checkMonographs() {
     assert.equal(await page.getByText('Photo pending', { exact: true }).count(), 0, path)
   }
 
-  async function checkArtwork(path) {
-    const art = page.locator('main [aria-hidden="true"]').filter({ has: page.locator('img[src="/glass-chain.jpg"][alt=""]') })
-    assert(await art.locator('img').evaluate(img => img.naturalWidth > 0), path + ' glass image')
-    const svg = art.locator('svg')
-    await page.setViewportSize({ width: 1023, height: 900 })
-    assert(await svg.evaluate(node => node.clientHeight <= node.parentElement.clientHeight), path + ' wave fits')
-    await page.setViewportSize({ width: 1280, height: 900 })
-    assert(await svg.innerHTML(), path + ' decorative pattern')
-  }
   async function checkShareCard(path) {
     const card = await fetch(origin + path + '/opengraph-image')
     assert.equal(card.headers.get('content-type'), 'image/png')
@@ -96,7 +87,7 @@ async function checkMonographs() {
   }
 
   await visit('/')
-  assert.equal(await page.locator('[aria-labelledby="atlas-title"] li').count(), 10)
+  assert.equal(await page.locator('[aria-labelledby="atlas-title"] li').count(), 15)
   assert.equal(await page.locator('form[action="/catalog"] input[name="q"]').count(), 1)
   const coast = page.locator('main svg[data-atlantic-coast][aria-hidden="true"]')
   assert(await coast.isVisible())
@@ -105,11 +96,8 @@ async function checkMonographs() {
   assert.equal(share.headers.get('content-type'), 'image/png')
   const image = Buffer.from(await share.arrayBuffer())
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
-  await visit('/catalog/pt-141')
-  await checkArtwork('/catalog/pt-141')
-  await checkShareCard('/catalog/pt-141')
   const gh = ['ipamorelin', 'cjc-1295-with-dac', 'cjc-1295-no-dac', 'tesamorelin', 'sermorelin']
-  for (const slug of [...gh, 'bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon']) {
+  for (const slug of [...gh, 'bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'semax', 'selank', 'dsip', 'pt-141', 'kpv']) {
     const folder = gh.includes(slug) ? 'gh' : 'atlas'
     await visit('/catalog/' + slug)
     await checkShareCard('/catalog/' + slug)

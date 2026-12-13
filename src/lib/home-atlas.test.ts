@@ -25,3 +25,8 @@ it('distinguishes human cell lines from studies in people', () => {
   expect(entry.paper.title).toMatch(/cell lines/i)
   expect(entry.setting).toBe('Laboratory')
 })
+
+it('keeps DSIP uncertainty separate from established receptor activity', () => {
+  expect(homeAtlas.find(entry => entry.slug === 'dsip')).toMatchObject({ setting: 'Review', status: 'Unresolved' })
+  expect(homeAtlas.find(entry => entry.slug === 'pt-141')).toMatchObject({ setting: 'Human', status: 'Established' })
+})

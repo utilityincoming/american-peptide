@@ -53,12 +53,37 @@ const selections = [
     mechanism: 'GHRH receptor activation', status: 'Established',
     context: 'This article discusses growth hormone insufficiency in adults. It is commentary on the research question and offers no new randomized outcomes.',
   },
+  {
+    slug: 'semax', pmid: '16996037', setting: 'Animal',
+    mechanism: 'Neurotrophin signaling', status: 'Proposed',
+    context: 'Researchers studied BDNF and TrkB expression in the rat hippocampus. These measurements cannot establish a cognitive benefit in people.',
+  },
+  {
+    slug: 'selank', pmid: '28293190', setting: 'Laboratory',
+    mechanism: 'GABAergic modulation', status: 'Proposed',
+    context: 'The study measured gene expression in IMR-32 cells. Changes in these genes do not demonstrate direct binding to GABA receptors.',
+  },
+  {
+    slug: 'dsip', pmid: '16539679', setting: 'Review',
+    mechanism: 'Sleep regulation', status: 'Unresolved',
+    context: 'This review examines the sleep-factor hypothesis. The authors describe unresolved questions about the peptide’s origin and receptor.',
+  },
+  {
+    slug: 'pt-141', pmid: '31599840', setting: 'Human',
+    mechanism: 'Melanocortin receptor activation', status: 'Established',
+    context: 'Two phase 3 trials studied bremelanotide in premenopausal women with hypoactive sexual desire disorder. Clinical endpoints cannot isolate the role of a single receptor.',
+  },
+  {
+    slug: 'kpv', pmid: '18061177', setting: 'Animal + lab',
+    mechanism: 'Inflammatory signaling', status: 'Proposed',
+    context: 'Researchers studied PepT1-mediated uptake in cells and intestinal inflammation in mice. Human efficacy remains uncertain.',
+  },
 ] as const satisfies readonly {
   slug: AtlasSlug
   pmid: string
   setting: string
   mechanism: string
-  status: 'Established' | 'Proposed'
+  status: 'Established' | 'Proposed' | 'Unresolved'
   context: string
 }[]
 

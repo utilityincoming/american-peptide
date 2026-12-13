@@ -6,6 +6,16 @@ import FigureDownloads from './FigureDownloads'
 
 function mechanism(slug: AtlasSlug) {
   switch (slug) {
+    case 'semax':
+      return ['BDNF and TrkB expression in the rat hippocampus.', 'The study measured neurotrophin signaling in rats. The diagram does not show direct receptor binding by Semax.']
+    case 'selank':
+      return ['GABA-related gene expression in cultured IMR-32 cells.', 'Gene expression is an indirect measure. Direct binding to a GABA receptor remains unconfirmed.']
+    case 'dsip':
+      return ['The proposed link between DSIP and sleep regulation remains unresolved.', 'The broken line represents an open research question. No specific DSIP receptor has been established.']
+    case 'pt-141':
+      return ['Bremelanotide activates melanocortin receptors including MC4R.', 'MC4R is one receptor target. The precise pathway connecting receptor activity to clinical outcomes remains uncertain.']
+    case 'kpv':
+      return ['PepT1 transports KPV into cells in intestinal models.', 'Cell and mouse studies examined inflammatory signaling. Human efficacy remains uncertain.']
     case 'bpc-157':
       return ['Cell studies link VEGFR2 signaling to vessel formation and FAK–paxillin signaling to tendon cell migration.', 'These proposed repair pathways come from cell and animal studies.']
     case 'tb-500':
@@ -114,11 +124,11 @@ export function AtlasProfile({ record, compact = false }: { record: CompoundReco
       {Array.from({ length: 40 }, (_, i) => (
         <circle key={i} cx={34 + i % 20 * 18.5} cy={350 + Math.floor(i / 20) * 18} r="5.4" fill={i < citations ? blue : '#adccd1'} />
       ))}
-      <text x="23" y="398" fontSize="14">One dot per saved citation, up to 40.</text>
+      <text x="23" y="398" fontSize="13">Bars show studies · One dot per citation, up to 40.</text>
       <rect x="23" y="419" width="374" height="42" rx="4" fill="#fffcf4" />
       <text x="35" y="445" fontSize="14" fontWeight="700" fill="#bd3443">US</text>
       <text x="71" y="445" fontSize="16" fontWeight="700">{approval}</text>
-      <text x="23" y="502" fontSize="13">Trials {record.trials.retrieved} · PubMed {record.pmids.retrieved}</text>
+      <text x="23" y="502" fontSize="13">ClinicalTrials.gov {record.trials.retrieved} · PubMed {record.pmids.retrieved}</text>
       <text x="23" y="524" fontSize="12" fill={blue}>Research use only · AmericanPeptide.com</text>
     </svg>
   )
