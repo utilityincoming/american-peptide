@@ -12,7 +12,7 @@ export function provenanceFromReconPresets(): Provenance {
     source_name: 'AmericanPeptide reconstitution presets',
     source_url: '/tools/reconstitution-calculator',
     retrieved_at: RECON_PRESETS_CURATED_AT,
-    method: 'curated from common supply formats and cited research amounts',
+    method: 'historical calculator conventions',
     schema_version: SCHEMA_VERSION,
   }
 }
@@ -23,10 +23,9 @@ export function reconPresetFor(slug: string): ReconPreset | undefined {
 }
 
 /**
- * Claims derived from a reconstitution preset. The amount is a
- * `dose_convention`; vial strength and volume describe how the compound is
- * supplied, so they are `commercial` quantities (and therefore revalidate on
- * the 30-day commercial window, §4).
+ * Preserve the original commercial claims and review window for the audit.
+ * The source contains no per-product evidence of typical supply or volume.
+ * Only the reference amount remains a published community convention.
  */
 export function reconPresetClaims(preset: ReconPreset, now = Date.now()): Claim<number>[] {
   const provenance = provenanceFromReconPresets()
@@ -63,4 +62,8 @@ export function reconPresetClaims(preset: ReconPreset, now = Date.now()): Claim<
     },
   ]
   return claims.map(claim => ({ ...claim, freshness: freshnessFor(claim, now) }))
+}
+
+export function publishedPresetClaims(preset: ReconPreset) {
+  return reconPresetClaims(preset).filter(claim => claim.estimate_kind === 'dose_convention')
 }

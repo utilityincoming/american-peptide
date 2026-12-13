@@ -40,6 +40,13 @@ export function vendorClaimTier(v: Vendor): Tier {
   return VENDOR_TIER_TO_CLAIM[vendorTier(v)]
 }
 
+/** A lot-specific certificate cannot supply a date for the entire vendor. */
+export function certificateStatus({ trust }: Vendor) {
+  if (!trust.coaOnFile) return 'No certificate on file'
+  if (trust.perBatchTesting) return 'Lot-specific certificate'
+  return trust.coaDate ? 'Dated certificate' : 'Undated certificate'
+}
+
 /**
  * The purity claim a vendor backs, tiered by its transparency band. `value` is
  * the stated purity percent, or 'not stated' when the vendor publishes none.
@@ -51,6 +58,7 @@ export function vendorPurityClaim(v: Vendor): Claim {
   const tier = vendorClaimTier(v)
   const documented = tier === 'third_party'
   const pct = v.trust.purityPct
+  const date = certificateStatus(v) === 'Dated certificate' ? v.trust.coaDate : undefined
   const scopeNote =
     tier === 'third_party'
       ? SCOPE_NOTES.third_party
@@ -62,7 +70,7 @@ export function vendorPurityClaim(v: Vendor): Claim {
     value: pct ?? 'not stated',
     unit: pct != null ? '%' : undefined,
     tier,
-    freshness: v.trust.coaDate ? 'current' : 'stale',
+    freshness: date ? 'current' : 'stale',
     estimate_kind: 'purity',
     scope_note: scopeNote,
     provenance: {
@@ -71,7 +79,7 @@ export function vendorPurityClaim(v: Vendor): Claim {
       method: documented
         ? 'independent HPLC/MS (vendor-published COA)'
         : 'vendor-stated purity',
-      retrieved_at: v.trust.coaDate ?? '',
+      retrieved_at: date ?? '',
       schema_version: SCHEMA_VERSION,
     },
   }

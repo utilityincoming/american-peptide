@@ -127,7 +127,7 @@ const {
   primaryResearchClaims,
   reconPresetClaims,
 } = await import('../src/lib/evidence/from-catalog')
-const { reconcileCompoundSources, vendorPurityClaim } = await import(
+const { certificateStatus, reconcileCompoundSources, vendorPurityClaim } = await import(
   '../src/lib/evidence/from-vendors'
 )
 
@@ -220,6 +220,10 @@ export interface AuditReport {
     explicit3pCoveredCount: number
     broad3pCoveredCount: number
     no3pCoverageCount: number
+  }
+  reviewQueue: {
+    presets: { slug: string; field: string; reviewed: string; freshness: string }[]
+    certificates: { vendor: string; status: string }[]
   }
   ghkCuReconciliation: {
     slug: string
@@ -545,9 +549,15 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     }
   }
 
-  // 2. Collect all reconstitution preset claims
+  // Retain every historical field in the review queue, separate from published evidence.
+  const reviewQueue: AuditReport['reviewQueue'] = { presets: [], certificates: [] }
   for (const preset of RECON_PRESETS) {
-    for (const c of reconPresetClaims(preset)) {
+    for (const c of reconPresetClaims(preset, now)) {
+      if (c.estimate_kind === 'commercial') {
+        reviewQueue.presets.push({
+          slug: preset.slug, field: c.field, reviewed: c.provenance.retrieved_at, freshness: c.freshness,
+        })
+      }
       auditedClaims.push({
         sourceId: `preset:${preset.slug}`,
         surface: 'recon-preset',
@@ -556,8 +566,12 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     }
   }
 
-  // 3. Collect all vendor purity claims
+  // Include unsupported records in raw schema checks, even when held from display.
   for (const vendor of VENDORS) {
+    const status = certificateStatus(vendor)
+    if (status !== 'Dated certificate') {
+      reviewQueue.certificates.push({ vendor: vendor.id, status })
+    }
     auditedClaims.push({
       sourceId: `vendor:${vendor.id}`,
       surface: 'vendor-purity',
@@ -755,6 +769,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
       broad3pCoveredCount,
       no3pCoverageCount,
     },
+    reviewQueue,
     ghkCuReconciliation: {
       slug: 'ghk-cu',
       identityTier: ghkRec.identityTier,
@@ -776,14 +791,19 @@ function formatTerminalReport(report: AuditReport, topN: number): string {
   lines.push('═══════════════════════════════════════════════════════════════════════════')
   lines.push(`  Schema:             ${report.schemaPath}`)
   lines.push(`  Catalog compounds:  ${s.totalCatalogCompounds} total (${s.listedCatalogCompounds} listed)`)
-  lines.push(`  Claims audited:     ${s.totalClaimsAudited} (${s.schemaValidClaims} schema-valid, ${s.schemaInvalidClaims} schema-invalid)`)
+  lines.push(`  Raw claims audited: ${s.totalClaimsAudited} (${s.schemaValidClaims} schema-valid, ${s.schemaInvalidClaims} schema-invalid)`)
   lines.push(`  Floor invariants:   ${s.floorChecksPassed} passed, ${s.floorChecksFailed} failed`)
   lines.push(`  Normative errors:   ${s.normativeViolations} scope-note / floor violations`)
   lines.push(`  Window findings:    ${s.staleWindowWarnings} overdue claim(s) across ${s.staleWindowSourceCount} source record(s)`)
   for (const [field, count] of Object.entries(s.staleWindowsByField)) {
     lines.push(`    • ${field}: ${count} overdue claim(s)`)
   }
-  lines.push(`  Missing dates:      ${s.missingTimestampCount} vendor COA record(s)`)
+  lines.push(`  Missing dates:      ${s.missingTimestampCount} source records`)
+  const { presets, certificates } = report.reviewQueue
+  const overdue = presets.filter(item => item.freshness === 'stale').length
+  lines.push(`  Example inputs:     ${presets.length} withdrawn supply claims (${overdue} overdue)`)
+  lines.push(`  Certificate gaps:   ${certificates.length} outside dated evidence`)
+  for (const item of certificates) lines.push(`    • ${item.vendor} — ${item.status}`)
   lines.push('')
   lines.push('── Coverage Summary (REF & 3P) ────────────────────────────────────────────')
   lines.push(`  REF (PubChem MW + Formula): ${s.refCompleteCount}/${s.totalCatalogCompounds} complete (${s.refMissingCount} missing REF)`)

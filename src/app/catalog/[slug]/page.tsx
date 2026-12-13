@@ -62,7 +62,7 @@ import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { getPubchemVerification } from '@/lib/verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
-import { catalogClaims, isLoadBearing, reconPresetFor, reconPresetClaims } from '@/lib/evidence/from-catalog'
+import { catalogClaims, isLoadBearing, reconPresetFor, publishedPresetClaims } from '@/lib/evidence/from-catalog'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import { getLatestResearch } from '@/lib/freshness'
@@ -939,12 +939,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               { id: 'sources', label: 'Sourcing' },
               { id: 'references', label: 'References' },
             ]} />
-            {/* Reference figures — the calculator's preset for this compound,
-                each number carrying its claim tier. These are curated conventions
-                (community tier, §9), stamped with the presets' curation date. */}
+            {/* Only the community reference amount has a published claim (§9). */}
             {(() => {
               if (!preset) return null
-              const [amount, vial, water] = reconPresetClaims(preset)
+              const [amount] = publishedPresetClaims(preset)
               const fmtAmount = (mcg: number) =>
                 mcg >= 1000 ? `${(mcg / 1000).toLocaleString()} mg` : `${mcg.toLocaleString()} mcg`
               return (
@@ -966,25 +964,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                         </span>
                       }
                     />
-                    <Row
-                      label="Common vial strength"
-                      value={
-                        <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                          {`${vial.value} mg`}
-                          <TierBadge claim={vial} showDate />
-                        </span>
-                      }
-                    />
-                    <Row
-                      label="Typical reconstitution volume"
-                      value={
-                        <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                          {`${water.value} mL`}
-                          <TierBadge claim={water} showDate />
-                        </span>
-                      }
-                    />
                   </dl>
+                  <p className="mt-3 text-small text-ink-muted">
+                    Calculator vial strengths and volumes are editable examples. Verify both against your laboratory records.
+                  </p>
                   {preset.note && (
                     <p className="mt-3 text-small text-ink-muted">{preset.note}</p>
                   )}

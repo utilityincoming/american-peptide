@@ -13,8 +13,8 @@ export function illustratedPair(slugs: string[]): [HomeEntry, HomeEntry] | null 
 
 function comparisonNote(pair: [HomeEntry, HomeEntry]) {
   const [a, b] = pair
-  if (pair.some(entry => entry.slug === 'cjc-1295-with-dac') && pair.some(entry => entry.slug === 'cjc-1295-no-dac')) {
-    return 'Both forms target the GHRH receptor. The DAC group enables albumin binding and extends exposure. The cited study provides no direct evidence for the no-DAC form.'
+  if (pair.some(entry => entry.slug === 'cjc-1295-no-dac')) {
+    return 'The proposed GHRH pathway for the no-DAC form remains uncertain. The cited long-acting CJC-1295 study provides no direct evidence for the no-DAC form.'
   }
   if (a.mechanism === b.mechanism) {
     return 'The compounds share a receptor pathway. That alone cannot establish the same duration or effects.'
@@ -80,7 +80,7 @@ export default function AtlasComparison({ pair }: { pair: [HomeEntry, HomeEntry]
             const src = `${folder}/${entry.slug}-${folder === '/graphics/gh' ? 'receptor' : 'mechanism'}.svg`
             return (
               <a key={entry.slug} href={src} className="mx-auto text-center text-sm text-accent underline">
-                <Image unoptimized src={src} width={420} height={540} alt={`${entry.name} · ${entry.mechanism}`} className="mb-2 h-auto w-full" />
+                <Image unoptimized src={src} width={420} height={540} alt={`${entry.name} · ${entry.mechanism} · ${entry.status}`} className="mb-2 h-auto w-full" />
                 Enlarge {entry.name}
               </a>
             )

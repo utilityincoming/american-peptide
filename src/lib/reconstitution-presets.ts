@@ -1,13 +1,12 @@
 // Peptide-aware reconstitution presets for the Reconstitution Calculator.
 //
 // Each entry seeds the calculator's three inputs when a peptide is selected:
-//   • vialMg  — a vial strength the lyophilized compound is *commonly supplied in*
-//   • waterMl — a typical reconstitution volume for that vial
+//   • vialMg  — example vial strength
+//   • waterMl — example calculator volume
 //   • doseMcg — a reference amount commonly cited in the research literature
 //
 // IMPORTANT — research-reference framing, not medical guidance:
-// Vial sizes and volumes describe how these compounds are typically supplied and
-// dissolved for laboratory research. The `doseMcg` values are calculation
+// Vial sizes and volumes are editable examples for laboratory research. The `doseMcg` values are calculation
 // reference points only — NOT dosing recommendations, medical advice, or an
 // endorsement of human use. The UI must surface this caveat wherever presets load.
 //
@@ -34,9 +33,9 @@ export interface ReconPreset {
   name: string
   /** Dropdown group label. */
   group: string
-  /** Common supplied vial strength, in mg. */
+  /** Example vial strength, in mg. */
   vialMg: number
-  /** Typical reconstitution volume, in mL. */
+  /** Example reconstitution volume, in mL. */
   waterMl: number
   /** Reference research amount per administration, in mcg (NOT a dose recommendation). */
   doseMcg: number

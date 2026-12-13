@@ -21,22 +21,20 @@ import {
 //          the compound's highest verified empirical research tier (human trial /
 //          PK / FDA evidence vs non-human preclinical literature).
 //   2. OPTIONAL COMMUNITY / PROTOCOL NOTES (`community`, COMM):
-//        • The calculator's reconstitution preset conventions (vial strength,
-//          reconstitution volume, reference amount) from lib/reconstitution-presets.ts.
+//        • The calculator's reconstitution preset reference amount from lib/reconstitution-presets.ts.
 //        • Per §9 an unsourced convention defaults to `community` with its
 //          dose_convention / community scope note.
 //
 // Separating primary load-bearing research claims from optional community preset
 // conventions ensures Phase 3 / clinical compounds (e.g., Cagrilintide) surface
 // `CLIN` as their primary load-bearing evidence floor alongside `REF` chemistry,
-// rather than collapsing to `Evidence floor: Community (COMM 3)` while still
-// displaying the `COMM 3` count cleanly in its own badge/tooltip.
+// with the community convention reported separately.
 
 /** Date of the catalog primary-evidence tier curation pass. */
 export const CATALOG_RESEARCH_CURATED_AT = '2026-11-23'
 
-export { provenanceFromReconPresets, reconPresetFor, reconPresetClaims } from './recon-preset-claims'
-import { reconPresetFor, reconPresetClaims } from './recon-preset-claims'
+export { publishedPresetClaims, provenanceFromReconPresets, reconPresetFor, reconPresetClaims } from './recon-preset-claims'
+import { reconPresetFor, publishedPresetClaims } from './recon-preset-claims'
 
 /** Identity claims (molecular weight, formula) for a verified compound. */
 export function identityClaims(peptide: Pick<Peptide, 'slug'>): Claim[] {
@@ -277,7 +275,7 @@ export function catalogClaims(peptide: Pick<Peptide, 'slug'> | Peptide): Claim[]
   return [
     ...identityClaims(peptide),
     ...primaryResearchClaims(peptide),
-    ...(preset ? reconPresetClaims(preset) : []),
+    ...(preset ? publishedPresetClaims(preset) : []),
   ]
 }
 
@@ -337,7 +335,7 @@ export function monographEvidenceSummary(
   const idClaims = identityClaims(peptide)
   const resClaims = primaryResearchClaims(peptide)
   const preset = reconPresetFor(peptide.slug)
-  const commClaims = preset ? reconPresetClaims(preset) : []
+  const commClaims = preset ? publishedPresetClaims(preset) : []
   const primaryClaims = [...idClaims, ...resClaims]
   const allClaims = [...primaryClaims, ...commClaims]
 
