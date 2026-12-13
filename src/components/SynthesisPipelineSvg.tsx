@@ -19,15 +19,15 @@ export default function SynthesisPipelineSvg({ peptide }: { peptide: Peptide }) 
 
   return (
     <figure className="bench-well mb-6 p-3 tabular-nums">
-      <figcaption className="mb-3 text-xs font-medium text-ink-muted">Production and verification overview</figcaption>
+      <figcaption className="mb-3 text-small font-medium text-ink-muted">Production and verification overview</figcaption>
       <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {steps.map(({ title, detail }, i) => (
-          <li key={title} className="grid min-w-0 content-start gap-1 rounded-lg border border-hairline bg-panel p-2.5">
+          <li key={title} className="grid min-w-0 content-start gap-1 rounded-md border border-hairline bg-panel p-2.5">
             <svg viewBox="0 0 36 32" aria-hidden="true" focusable="false" className="h-7 w-9 text-accent">
               <path d={marks[i]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
             </svg>
-            <span className="text-xs font-semibold leading-snug">{i + 1}. {title}</span>
-            <span className="font-scientific text-[10px] leading-snug text-ink-muted">{detail}</span>
+            <span className="text-small font-semibold leading-snug">{i + 1}. {title}</span>
+            <span className="font-scientific text-micro text-ink-muted">{detail}</span>
           </li>
         ))}
       </ol>

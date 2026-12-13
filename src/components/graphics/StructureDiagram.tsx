@@ -7,7 +7,7 @@ const muted = 'var(--gfx-muted)'
 
 export function ModificationStrip() {
   const { lysine, terminal, linker } = sequenceLabels('retatrutide')
-  return <figure className="w-full rounded-lg bg-panel p-3" data-figure="modifications">
+  return <figure className="w-full rounded-md bg-panel p-3" data-figure="modifications">
     <svg role="img" viewBox="0 0 360 115" className="w-full">
       <title>Retatrutide backbone modifications</title>
       <desc>Aib at positions 2 and 20, 2-methyl-leucine at 13, and acylated lysine at {lysine}. The chain ends in {terminal}.</desc>
@@ -24,7 +24,7 @@ export function ModificationStrip() {
         <text x="267" y="92">{linker}</text>
       </g>
     </svg>
-    <figcaption className="text-xs text-ink-muted">Retatrutide · Lys{lysine} acylated · {terminal}. Positions follow WHO Proposed INN List 128.</figcaption>
+    <figcaption className="text-small text-ink-muted">Retatrutide · Lys{lysine} acylated · {terminal}. Positions follow WHO Proposed INN List 128.</figcaption>
   </figure>
 }
 
@@ -37,7 +37,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
   const rows = symbols.match(/.{1,13}/g) ?? []
   const elements = [...(formula ?? '').matchAll(/([A-Z][a-z]?)(\d*)/g)]
   return <figure className="w-full" data-figure="structure">
-    <svg role="img" viewBox="0 0 390 195" className="w-full rounded-lg bg-panel font-scientific">
+    <svg role="img" viewBox="0 0 390 195" className="w-full rounded-md bg-panel font-scientific">
       <title>{`${name} 2D structure`}</title>
       <desc>{name}, {formula}, {mass} grams per mole. {symbols ? 'Backbone from N to C: '+symbols+'. '+chain?.annotation : 'Element totals from PubChem. Connectivity is unavailable.'}</desc>
       {symbols ? <>
@@ -67,7 +67,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
         <text x="195" y="168" textAnchor="middle" fontSize="15" fill={muted}>{mass} g/mol</text>
       </>}
     </svg>
-    <figcaption className="mt-2 text-xs text-ink-muted">{symbols
+    <figcaption className="mt-2 text-small text-ink-muted">{symbols
       ? site + ' · ' + terminal + '. Filled sites mark modified residues. Positions count from the N-terminus. See the specification for the chemical modifications.'
       : 'PubChem formula schematic. Counts show atoms per molecule, without bond or sequence information.'}</figcaption>
   </figure>

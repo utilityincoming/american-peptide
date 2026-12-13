@@ -13,9 +13,9 @@ export default function Figure({ name, subject, photo }: {
     ? `${name} ${photo.strength} research vial, lyophilized powder, batch COA on request`
     : `${name} ${label.toLowerCase()}`
   return <figure data-figure={subject} className="mt-3 min-w-0">
-    {photo ? <Image src={photo.src} width={800} height={600} alt={alt} className="aspect-[4/3] w-full rounded-lg object-contain"/>
+    {photo ? <Image src={photo.src} width={800} height={600} alt={alt} className="aspect-[4/3] w-full rounded-md object-contain"/>
       : <>
-          <svg role="img" aria-label={illustration} viewBox="0 0 160 120" width="160" height="120" className="h-auto w-full rounded-lg border border-hairline bg-panel"
+          <svg role="img" aria-label={illustration} viewBox="0 0 160 120" width="160" height="120" className="h-auto w-full rounded-md border border-hairline bg-panel"
             stroke="var(--gfx-muted)" strokeWidth="2" fill="none">
             <title>{illustration}</title>
             <desc>{subject === 'coa' ? 'Document outline with a schematic trace.' : 'Sealed glass vial with a layer of dried material at its base.'}</desc>
@@ -29,7 +29,7 @@ export default function Figure({ name, subject, photo }: {
               <path d="M60 57v21M70 33h20"/>
             </>}
           </svg>
-          <figcaption className="mt-1 text-xs text-ink-muted">{label} · Illustration only</figcaption>
+          <figcaption className="mt-1 text-small text-ink-muted">{label} · Illustration only</figcaption>
         </>}
   </figure>
 }

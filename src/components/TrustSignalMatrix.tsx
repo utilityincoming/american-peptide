@@ -8,13 +8,13 @@ export default function TrustSignalMatrix({ vendor, children }: { vendor: Vendor
   })
   const lab = vendor.trust.namedLab
   rows.push({ label: 'Named laboratory', status: lab ?? 'Undocumented', filled: lab ? 14 : 0 })
-  return <details className="group/checks mb-2 tabular-nums rounded-lg border border-hairline px-3 py-2">
-    <summary className="cursor-pointer text-sm font-semibold">
+  return <details className="group/checks mb-2 tabular-nums rounded-md border border-hairline px-3 py-2">
+    <summary className="cursor-pointer text-small font-semibold">
       <span className="group-open/checks:hidden">Show all {rows.length} checks</span>
       <span className="hidden group-open/checks:inline">Compact summary</span>
       <span className="sr-only"> for {vendor.name}</span>
     </summary>
-    <dl className="grid gap-1 text-xs">
+    <dl className="grid gap-1 text-small">
       {rows.map(({ label, status, filled }) => <div key={label} className="flex items-baseline justify-between gap-2 border-t border-hairline pt-1">
         <dt>{label}</dt><dd className="flex items-center gap-2 text-right">
           <svg viewBox="0 0 16 8" className="h-2 w-4 shrink-0 text-accent" aria-hidden="true" focusable="false">
@@ -24,7 +24,7 @@ export default function TrustSignalMatrix({ vendor, children }: { vendor: Vendor
         </dd>
       </div>)}
     </dl>
-    {lab && <p className="mt-2 text-xs text-ink-muted">Verify the report number with the named laboratory for your lot.</p>}
+    {lab && <p className="mt-2 text-small text-ink-muted">Verify the report number with the named laboratory for your lot.</p>}
     {children}
   </details>
 }

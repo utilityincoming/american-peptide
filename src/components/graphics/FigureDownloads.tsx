@@ -1,5 +1,6 @@
 'use client'
 
+import { portablePaint } from './export'
 import { useRef, useState, type ReactNode } from 'react'
 
 async function rasterize(svg: string) {
@@ -17,7 +18,8 @@ async function rasterize(svg: string) {
   })
 }
 
-export default function FigureDownloads({ name, label, children }: {
+export default function FigureDownloads({ visible, name, label, children }: {
+  visible: boolean
   name: string
   label: string
   children: ReactNode
@@ -30,7 +32,22 @@ export default function FigureDownloads({ name, label, children }: {
     try {
       const figure = source.current?.querySelector('svg')
       if (!figure) throw new Error('Missing figure')
-      const svg = new XMLSerializer().serializeToString(figure)
+      const copy = figure.cloneNode(true) as SVGSVGElement
+      const style = getComputedStyle(figure)
+      copy.removeAttribute('class')
+      copy.setAttribute('font-size', style.fontSize)
+      copy.setAttribute('width', '1200')
+      copy.setAttribute('height', '800')
+      const originals = [figure, ...figure.querySelectorAll('[fill], [stroke]')]
+      const copies = [copy, ...copy.querySelectorAll('[fill], [stroke]')]
+      originals.forEach((node, i) => {
+        for (const key of ['fill', 'stroke'] as const) {
+          if (node.getAttribute(key)?.startsWith('var(')) {
+            copies[i].setAttribute(key, portablePaint(getComputedStyle(node)[key]))
+          }
+        }
+      })
+      const svg = new XMLSerializer().serializeToString(copy)
       const file = format === 'png' ? await rasterize(svg) : new Blob([svg], { type: 'image/svg+xml' })
       const link = document.createElement('a')
       link.href = URL.createObjectURL(file)
@@ -43,13 +60,13 @@ export default function FigureDownloads({ name, label, children }: {
   }
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-hairline pt-2 text-sm print:hidden">
-      <div hidden ref={source}>{children}</div>
-      <span className="mr-auto text-ink-muted">Download {label}</span>
+    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-hairline pt-2 text-small">
+      <div hidden={!visible} ref={source} className="w-full overflow-x-auto" role="region" aria-label={label} tabIndex={visible ? 0 : undefined}>{children}</div>
+      <span className="mr-auto text-ink-muted print:hidden">Download {label}</span>
       {(['svg', 'png'] as const).map(format => (
         <button key={format} type="button" onClick={() => save(format)}
           aria-label={`Download ${label} as ${format.toUpperCase()}`}
-          className="min-h-11 rounded-lg border border-hairline px-3 font-semibold text-accent hover:border-accent">
+          className="print:hidden min-h-11 rounded-sm border border-hairline px-3 font-semibold text-accent hover:border-accent">
           {format.toUpperCase()}
         </button>
       ))}

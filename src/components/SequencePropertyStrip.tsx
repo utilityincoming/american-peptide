@@ -33,10 +33,10 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
 
   if (!chain) {
     return (
-      <div className="bench-well p-4 text-sm text-ink-muted">
+      <div className="bench-well p-4 text-small text-ink-muted">
         <p>No linear unmodified sequence available.</p>
         {structureHref && <a className="mt-1 inline-block text-accent underline underline-offset-4" href={structureHref}>View molecular structure &amp; formula</a>}
-        {sequence?.trim() && <code className="mt-2 block break-words font-scientific text-xs">{sequence}</code>}
+        {sequence?.trim() && <code className="mt-2 block break-words font-scientific text-small">{sequence}</code>}
       </div>
     )
   }
@@ -62,12 +62,12 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
 
   return (
     <div className="bench-well p-3 tabular-nums sm:p-4">
-      <dl className={`mb-3 grid ${chain.charge == null ? 'grid-cols-2' : 'grid-cols-3'} gap-2 border-b border-hairline pb-3 text-xs text-ink-muted`}>
+      <dl className={`mb-3 grid ${chain.charge == null ? 'grid-cols-2' : 'grid-cols-3'} gap-2 border-b border-hairline pb-3 text-small text-ink-muted`}>
         <div><dt>Residues</dt><dd className="font-scientific text-ink">{residues.length}</dd></div>
         {chain.charge != null && <div><dt>Est. charge at pH 7.4</dt><dd className="font-scientific text-ink">{chain.charge.toFixed(2)}</dd></div>}
         <div><dt>Hydrophobic</dt><dd className="font-scientific text-ink">{chain.hydrophobicRatio === null ? '—' : `${(chain.hydrophobicRatio * 100).toFixed(0)}%`}</dd></div>
       </dl>
-      <div className="mb-2 flex flex-wrap justify-between gap-1 font-scientific text-[11px] text-ink-muted">
+      <div className="mb-2 flex flex-wrap justify-between gap-1 font-scientific text-micro text-ink-muted">
         <span>{endpoint[0]}{chain.nCap && ` · ${chain.nCap}`}</span>
         <span>{endpoint[1]}{chain.cCap && ` · ${chain.cCap}`}</span>
       </div>
@@ -85,7 +85,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
       <div role="group" aria-label="Residue coloring" className="mb-3 flex flex-wrap gap-1">
         {(['Sequence', 'Chemistry', 'Hydropathy'] as const).map(option =>
           <button type="button" key={option} aria-pressed={mode === option} onClick={() => setMode(option)}
-            className="rounded-md border border-hairline px-2 py-1 text-xs text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
+            className="rounded-md border border-hairline px-2 py-1 text-small text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
       </div>
       <div ref={strip} className="min-w-0 residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
         {residues.map((residue, i) => (
@@ -115,15 +115,15 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
               event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
             }}
           >
-            <span className="text-[9px]" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Sequence' ? '·' : residueClasses[residue.category].mark}</span>
+            <span className="text-micro" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Sequence' ? '·' : residueClasses[residue.category].mark}</span>
             <span className="break-all">{residue.label}</span>{' '}
-            <span className="text-[9px] text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
+            <span className="text-micro text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
           </button>
         ))}
       </div>
       {showProjection && <SequenceTopologyPlot residues={residues} active={index} hover={setHovered}
         select={select} />}
-      <p id={id} className="mt-3 rounded-md border border-hairline bg-panel px-2.5 py-2 font-scientific text-xs leading-relaxed text-ink-muted">
+      <p id={id} className="mt-3 rounded-md border border-hairline bg-panel px-2.5 py-2 font-scientific text-small text-ink-muted">
         <span className="font-semibold text-ink">{active.name} ({active.three})</span>
         {' · '}{residueClasses[active.category].label}
         {active.mass === null ? ' · Reference mass unavailable' : ` · ${active.mass.toFixed(5)} Da monoisotopic residue mass`}
@@ -131,8 +131,8 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
         {localHydropathy !== null && <> · Local mean {localHydropathy.toFixed(1)} ({neighborhood.length} residues)</>}
         {chain.pI !== null && <> · Estimated pI {chain.pI.toFixed(2)}</>}
       </p>
-      {chain.annotation && <p className="mt-2 text-xs text-ink-muted">{chain.nonlinear ? 'Listed backbone: ' : 'Catalog note: '}{chain.annotation}</p>}
-      <details className="mt-3 text-xs text-ink-muted">
+      {chain.annotation && <p className="mt-2 text-small text-ink-muted">{chain.nonlinear ? 'Listed backbone: ' : 'Catalog note: '}{chain.annotation}</p>}
+      <details className="mt-3 text-small text-ink-muted">
         <summary className="w-fit cursor-pointer underline underline-offset-2">Residue class legend</summary>
         <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
           {Object.entries(residueClasses).map(([category, group]) => (
@@ -154,8 +154,8 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
           </button>
         )}
       </div>
-      <p role="status" className="mt-1 min-h-4 text-xs text-ink-muted">{notice}</p>
-      {sequence && <code className="block break-all font-scientific text-xs text-ink-muted">{sequence}</code>}
+      <p role="status" className="mt-1 min-h-4 text-small text-ink-muted">{notice}</p>
+      {sequence && <code className="block break-all font-scientific text-small text-ink-muted">{sequence}</code>}
     </div>
   )
 }

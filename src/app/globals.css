@@ -49,7 +49,8 @@
 
   --ink-secondary: #B0BCB6;
   /* Muted small text (text-ink-subtle): primary ink at 58% over the dark surfaces, enough to clear 4.5:1 on tinted panels too. */
-  --ink-subtle: color-mix(in oklab, var(--ink-primary) 58%, transparent);
+  --ink-subtle: var(--ink-faint);
+  --ink-faint: color-mix(in oklab, var(--ink-primary) 58%, transparent);
   --research-notice: #282216;
   --research-notice-ink: #F4D69A;
   --research-notice-border: #775D31;
@@ -64,7 +65,8 @@ html.light {
   --ink-secondary: #4C5054;
   /* 55% of #111315 composites to ~#797a7a on the #F8F8F6 surface (4.0:1, under
      WCAG AA's 4.5:1). 62% clears 4.5:1 on the surface, white panels and #EFEFEB. */
-  --ink-subtle: color-mix(in oklab, var(--ink-primary) 62%, transparent);
+  --ink-subtle: var(--ink-faint);
+  --ink-faint: color-mix(in oklab, var(--ink-primary) 62%, transparent);
   --surface-base: #F8F8F6;
   --surface-subtle: #EFEFEB;
   --surface-elevated: #FFFFFF;
@@ -152,7 +154,42 @@ html.light {
   --residue-special: #7A4D0D;
 }
 
+@theme {
+  --measure: 68ch;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.75rem;
+  --text-display--letter-spacing: -.02em;
+  --text-display--font-weight: 600;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 2.75rem;
+  --text-h1--letter-spacing: -.02em;
+  --text-h1--font-weight: 600;
+  --text-h2: 1.625rem;
+  --text-h2--line-height: 2rem;
+  --text-h2--letter-spacing: -.01em;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.1875rem;
+  --text-h3--line-height: 1.625rem;
+  --text-h3--letter-spacing: 0em;
+  --text-h3--font-weight: 600;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.75rem;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.375rem;
+  --text-small--letter-spacing: 0em;
+  --text-small--font-weight: 400;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-micro--letter-spacing: .08em;
+  --text-micro--font-weight: 600;
+}
+
 @theme inline {
+  --color-ink-faint: var(--ink-faint);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
@@ -486,14 +523,14 @@ html.theme-ready body * {
 /* Shared instrument surfaces and scientific readouts. */
 @utility bench-panel {
   border: 1px solid var(--hairline);
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   background: var(--panel);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--surface-deep) 24%, transparent);
 }
 
 @utility bench-well {
   border: 1px solid var(--hairline);
-  border-radius: .75rem;
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 
@@ -502,13 +539,14 @@ html.theme-ready body * {
   align-items: center;
   gap: .25rem;
   border: 1px solid var(--hairline);
-  border-radius: .375rem;
+  border-radius: var(--radius-sm);
   padding: .125rem .375rem;
   font-family: var(--font-geist-mono), monospace;
   font-variant-numeric: tabular-nums;
-  font-size: .75rem;
+  @apply text-micro uppercase;
 }
 
+[data-residue="special"] { --residue-ink: var(--residue-special); }
 [data-residue="hydrophobic"] { --residue-ink: var(--residue-hydrophobic); }
 [data-residue="polar"] { --residue-ink: var(--residue-polar); }
 [data-residue="acidic"] { --residue-ink: var(--residue-acidic); }
@@ -520,7 +558,7 @@ html.theme-ready body * {
   min-height: 2.375rem;
   place-content: center;
   border: 1px solid color-mix(in srgb, var(--residue-ink) 35%, var(--hairline));
-  border-radius: .25rem;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--residue-ink) 9%, var(--surface));
   color: var(--residue-ink);
   font-size: .875rem;
@@ -577,7 +615,8 @@ html.light [data-science-category="metabolic"] { --category-ink: #176343; }
 [data-residue="special"] { --residue-ink: var(--residue-special); }
 [data-residue="unknown"] { --residue-ink: var(--ink-muted); }
 .residue-mark { color: var(--residue-ink); }
-.residue-key[data-residue="hydrophobic"] { border-radius: .4rem; }
+.residue-key[data-residue="special"] { --residue-ink: var(--residue-special); }
+[data-residue="hydrophobic"] { border-radius: .4rem; }
 .residue-key[data-residue="polar"] { border-style: dashed; }
 .residue-key[data-residue="basic"] { border-top-width: 3px; }
 .residue-key[data-residue="acidic"] { border-bottom-width: 3px; }
@@ -614,4 +653,30 @@ html[data-research-ack] [data-research-banner] {
    the page, so the last of any page can scroll clear of it. */
 body {
   padding-bottom: var(--research-banner-height, 0px);
+}
+
+/* Monograph reading scale. Keep other routes on their own type hierarchy. */
+.monograph {
+  @apply text-body;
+  --column: 72rem;
+}
+.monograph :is(h1, h2, h3, h4) { color: var(--ink); }
+.monograph h1 { @apply text-h1; }
+@media (min-width: 64rem) {
+  .monograph h1 { @apply text-display; }
+}
+.monograph h2 { @apply text-h2; margin-bottom: 1rem; }
+.monograph :is(h3, h4) { @apply text-h3; }
+.monograph :is(p, .prose, #questions details) { max-width: var(--measure); }
+.text-micro { text-transform: uppercase; }
+.monograph > section { padding-block: 4rem; padding-inline: clamp(1rem, 3vw, 2rem); }
+.monograph > section > div:first-child { max-width: var(--column); margin-inline: auto; }
+.monograph .reading > * + * { margin-top: 4rem; }
+.monograph :is(.bench-panel, figure) { border-radius: var(--radius-md); }
+@media (width < 64rem) {
+  [data-helix] { gap: .75rem; }
+  [data-helix] > div:first-child { display: contents; }
+  [data-helix] > div:first-child > :nth-child(n+4) { order: 2; margin-top: 0; }
+  [data-helix] dd { font-size: var(--text-small); }
+  [data-helix] dl > div { padding-block: .5rem; }
 }

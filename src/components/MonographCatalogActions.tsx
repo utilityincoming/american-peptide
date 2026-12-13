@@ -20,12 +20,12 @@ export default function MonographCatalogActions({ slug }: { slug: string }) {
   const { selected, setSelected } = useComparisonSelection()
   const included = selected.includes(slug)
   const full = !included && selected.length >= MAX_COMPARE
-  return <nav aria-label="Catalog and comparison" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm tabular-nums">
+  return <nav aria-label="Catalog and comparison" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small tabular-nums">
     <Suspense fallback={<CatalogReturnLink href="/catalog" />}>
       <FilteredReturnLink slug={slug} />
     </Suspense>
     <button type="button" aria-pressed={included} disabled={full}
-      className="rounded-lg border border-hairline-strong px-3 py-1.5 text-ink aria-pressed:border-accent disabled:text-ink-muted"
+      className="rounded-md border border-hairline-strong px-3 py-1.5 text-ink aria-pressed:border-accent disabled:text-ink-muted"
       onClick={() => setSelected(included ? selected.filter(id => id !== slug) : [...selected, slug])}>
       {included ? 'Remove from comparison' : full ? 'Comparison full (4)' : 'Add to comparison'}
     </button>

@@ -11,11 +11,11 @@ export default function SequenceTopologyPlot({ residues, active, hover, select }
   const segment = residues.slice(start, start + 18)
   const linear = residues.length <= 18 && residues.filter(r => r.category === 'special').length >= residues.length / 3
   const projection = angularProjection(segment.map(r => r.code ?? ''))
-  if (!projection) return <p className="text-xs text-ink-muted">Projection unavailable for this segment’s non-standard residues.</p>
+  if (!projection) return <p className="text-small text-ink-muted">Projection unavailable for this segment’s non-standard residues.</p>
   const title = linear ? 'Charge and turn propensity' : 'Ideal helical projection'
-  return <figure className="mt-4 rounded-lg border border-hairline bg-panel p-3 tabular-nums">
+  return <figure className="mt-4 rounded-md border border-hairline bg-panel p-3 tabular-nums">
     <figcaption className="font-semibold">{title} · residues {start + 1}–{start + segment.length}</figcaption>
-    <p className="text-xs text-ink-muted">{linear
+    <p className="text-small text-ink-muted">{linear
       ? 'Basic side chains above baseline, acidic below. Diamonds mark glycine and proline turn sites.'
       : 'Angular model at 100° per residue. The arrow shows the mean hydropathy vector on the Kyte–Doolittle scale; folded structure is undetermined.'}</p>
     <svg role="group" aria-label={title} viewBox={linear ? '0 0 360 88' : '0 0 240 240'} className={linear ? 'w-full max-w-xl' : 'mx-auto block w-full max-w-72'} onPointerLeave={() => hover(null)}>
@@ -51,6 +51,6 @@ export default function SequenceTopologyPlot({ residues, active, hover, select }
         </g>
       })}
     </svg>
-    <p className="text-xs text-ink-muted">Selected {active + 1} · {residues[active].name}{!linear && ` · μH ${projection.moment.toFixed(2)}`}. Use the ribbon arrow keys to inspect residues.</p>
+    <p className="text-small text-ink-muted">Selected {active + 1} · {residues[active].name}{!linear && ` · μH ${projection.moment.toFixed(2)}`}. Use the ribbon arrow keys to inspect residues.</p>
   </figure>
 }

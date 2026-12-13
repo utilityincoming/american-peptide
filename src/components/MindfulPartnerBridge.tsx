@@ -63,10 +63,10 @@ function PartnerCard({ variant, slug, compoundName, vialSize, ruled }: Props) {
   const action = archive ? 'Compare public COAs' : compound
     ? `View ${route.coaVerified ? 'verified ' : ''}${compound} supply` : 'Browse the partner catalog'
   return (
-    <aside ref={card} aria-label="Amino Club research partner" className={ruled ? 'grid gap-3 border-t-2 border-ink pt-3 text-sm text-ink tabular-nums' : 'bench-well my-4 grid gap-3 p-4 text-sm text-ink tabular-nums'}>
+    <aside ref={card} aria-label="Amino Club research partner" className={ruled ? 'grid gap-3 border-t-2 border-ink pt-3 text-small text-ink tabular-nums' : 'bench-well my-4 grid gap-3 p-4 text-small text-ink tabular-nums'}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        {ruled ? <strong className="text-xs font-semibold uppercase tracking-[0.14em]">Partner · Amino Club</strong> : <strong>Amino Club</strong>}
-        <details className="text-xs text-ink-muted">
+        {ruled ? <strong className="text-small font-semibold uppercase tracking-[0.14em]">Partner · Amino Club</strong> : <strong>Amino Club</strong>}
+        <details className="text-small text-ink-muted">
           <summary className="cursor-pointer underline">Partner disclosure</summary>
           <p className="mt-1 max-w-xs">American Peptide may earn a commission when you use this link or code.</p>
         </details>
@@ -79,10 +79,10 @@ function PartnerCard({ variant, slug, compoundName, vialSize, ruled }: Props) {
           target="_blank" rel="sponsored noopener noreferrer" onClick={() => trackHandoff('partner_redirect_clicked', variant, slug)}>
           {action} <span aria-hidden="true">↗</span>
         </a> : <span>Offline. Reconnect to open Amino Club.</span>}
-        <button type="button" onClick={copy} className={ruled ? 'min-h-8 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'rounded-full border border-hairline px-3 py-1.5'}>
+        <button type="button" onClick={copy} className={ruled ? 'min-h-8 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'rounded-sm border border-hairline px-3 py-1.5'}>
           Copy code: <span className="select-all font-scientific">{partnerCode}</span>
         </button>
-        <span role="status" className="text-xs">{notice}</span>
+        <span role="status" className="text-small">{notice}</span>
       </div>
       <small className="text-ink-muted">Research &amp; Educational Use Only</small>
     </aside>
