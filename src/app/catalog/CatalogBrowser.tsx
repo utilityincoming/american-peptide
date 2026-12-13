@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Check,
   GitCompareArrows,
-  List,
+  LayoutGrid,
   Plus,
   Search,
   SlidersHorizontal,
@@ -37,7 +37,8 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
-const introLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline'
+const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent underline-offset-4 sm:text-sm hover:underline'
+const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
 
 // Synthetic-feature facet — derived from the catalog so the chip row stays in
 // sync with the data. Ordered by how many peptides carry each feature.
@@ -234,68 +235,76 @@ export default function CatalogBrowser({
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Intro ── */}
-      <section className="border-b border-hairline px-6 md:px-10">
-        <div className="mx-auto max-w-6xl pb-8 pt-10 sm:pt-14">
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            Research peptide catalog
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg">
-            {stats.count} research peptides. Each entry records mechanism, sequence, structure, and the
-            research areas it is studied for, linked to its source records.
-          </p>
-          <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-muted">
+      <section className="border-b border-hairline bg-wash px-4 md:px-10">
+        <div className="mx-auto grid max-w-6xl gap-y-4 pt-6 pb-3 sm:pt-9 sm:pb-5 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-8">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-h1 xl:text-5xl">
+              Research peptide catalog
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-muted sm:text-base">
+              Explore mechanisms, sequences, structures, research areas, and their sources.
+            </p>
+          </div>
+          <dl className="grid grid-cols-[0.8fr_1fr_auto] divide-x divide-hairline-strong sm:flex">
             {([
               [stats.count, 'entries'],
               [stats.categoryCount, 'categories'],
               [stats.fdaApprovedCount, 'FDA-approved'],
             ] as const).map(([value, label]) => (
-              <div key={label} className="flex items-baseline gap-2">
-                <dt className="order-last">{label}</dt>
-                <dd className="font-scientific text-lg font-semibold text-ink">{value}</dd>
+              <div key={label} className="flex flex-col px-3 first:pl-0 last:pr-0 sm:px-6">
+                <dt className="order-last text-xs text-ink-muted sm:text-sm">{label}</dt>
+                <dd className="font-serif text-2xl leading-none font-semibold text-action tabular-nums sm:text-4xl">{value}</dd>
               </div>
             ))}
           </dl>
-          <nav aria-label="Catalog tools" className="mt-4 flex flex-wrap gap-x-6">
-            <Link href="/catalog/compare" className={introLink}>Compare catalog peptides <ArrowRight aria-hidden="true" className="size-4" /></Link>
-            <Link href="/workspace" className={introLink}>Saved workspace</Link>
+          <nav aria-label="Catalog tools" className="flex flex-wrap justify-between gap-x-2 sm:justify-start sm:gap-x-7 lg:col-span-2">
+            <Link href="/catalog/compare" className={introLink}>Compare <ArrowRight aria-hidden="true" className="hidden size-4 sm:block" /></Link>
+            <Link href="/workspace" className={introLink}>Workspace</Link>
             <Link href="/compounds" className={introLink}>Compound search</Link>
           </nav>
         </div>
       </section>
 
-      {/* ── Filters: search and the filter toggle, then one line of category tabs ── */}
-      <section className="border-b border-hairline bg-surface px-6 md:sticky md:top-[var(--app-header-h,61px)] md:z-30 md:px-10">
+      <section className="border-b border-hairline bg-surface px-4 md:sticky md:top-[var(--app-header-h,61px)] md:z-30 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-center gap-3 pt-3">
-            <div className="relative min-w-0 flex-[1_1_18rem]">
-              <Search aria-hidden="true" className="pointer-events-none absolute left-0.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle" />
+          <div className="grid grid-cols-[1fr_auto] items-center gap-2 py-3 sm:gap-3 md:grid-cols-[1fr_auto_auto] xl:grid-cols-[1fr_auto] xl:pb-1">
+            <div className="relative col-span-2 min-w-0 md:col-span-1">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-5 sm:left-4 -translate-y-1/2 text-accent" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => updateFilters({ q: e.target.value || null })}
-                aria-label="Search name or alias"
+                aria-label="Search name, alias, or sequence"
                 placeholder="Search name, alias, or sequence"
-                className="min-h-11 w-full border-0 border-b-2 border-ink bg-transparent pl-7 pr-9 text-base text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
+                className="min-h-12 w-full rounded-md border border-ink-muted bg-panel pl-10 pr-10 text-base sm:pl-12 sm:pr-11 text-ink placeholder:text-ink-subtle focus:border-accent focus:ring-1 focus:ring-accent [&::-webkit-search-cancel-button]:hidden"
               />
               {query && (
                 <button
                   onClick={() => updateFilters({ q: null })}
                   aria-label="Clear search"
-                  className="absolute right-0 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center text-ink-subtle hover:text-ink"
+                  className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center text-ink-subtle hover:text-ink"
                 >
                   <X aria-hidden="true" className="size-4" />
                 </button>
               )}
             </div>
+            <select
+              aria-label="Category"
+              className={filterField + ' md:max-w-52 xl:hidden'}
+              value={active ?? ''}
+              onChange={(e) => updateFilters({ category: e.target.value || null })}
+            >
+              <option value="">All categories</option>
+              {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+            </select>
             <button
               type="button"
               aria-expanded={filtersOpen}
-              aria-controls="catalog-filters"
+              aria-controls={filtersOpen ? 'catalog-filters' : undefined}
               onClick={() => setFiltersOverride(!filtersOpen)}
               className={
-                'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors ' +
-                (filtersOpen ? 'border-accent text-accent' : 'border-hairline text-ink hover:border-accent hover:text-accent')
+                'inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold transition-colors sm:min-h-12 ' +
+                (filtersOpen ? 'border-accent bg-accent text-surface' : 'border-hairline-strong bg-wash text-ink hover:border-accent hover:text-accent')
               }
             >
               <SlidersHorizontal aria-hidden="true" className="size-4" />
@@ -303,37 +312,7 @@ export default function CatalogBrowser({
             </button>
           </div>
 
-          {filtersOpen && (
-            <div id="catalog-filters" className="mt-3 space-y-3 border-t border-hairline pt-3 text-sm text-ink tabular-nums">
-              <fieldset className="flex flex-wrap gap-x-6 gap-y-3">
-                <legend className="sr-only">Sequence and biochemical filters</legend>
-                {(['minDa', 'maxDa'] as const).map(k => <label key={k} className="flex items-center gap-2">{k === 'minDa' ? 'Minimum' : 'Maximum'} mass (Da)
-                  <input type="number" min="0" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value }, 'replace')} className="min-h-11 w-28 rounded-md border border-hairline bg-panel px-2" /></label>)}
-                {(['fda','sequence'] as const).map(k => <label key={k} className="flex items-center gap-2">{k === 'fda' ? 'FDA approved' : 'Sequence listed'}
-                  <select className="min-h-11 rounded-md border border-hairline bg-panel px-2" value={params.get(k) ?? ''} onChange={e => updateFilters({ [k]: e.target.value })}>
-                    <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option>
-                  </select></label>)}
-                <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={exact} onChange={e => updateFilters({ exact: e.target.checked ? '1' : null })} className="size-4" /> Exact motif only</label>
-              </fieldset>
-              <fieldset className="flex flex-wrap items-center gap-1.5 pb-1">
-                <legend className="mb-1.5 text-xs font-medium uppercase tracking-widest text-ink-muted">Synthesis</legend>
-                {DIFFICULTIES.map((d) => (
-                  <Chip key={d} active={difficulty === d} onClick={() => updateFilters({ difficulty: difficulty === d ? null : d })}>
-                    {SYNTHESIS_DIFFICULTY_LABEL[d]}
-                  </Chip>
-                ))}
-                <span aria-hidden className="mx-1 h-4 w-px shrink-0 self-center bg-hairline" />
-                <Chip active={feature === null} onClick={() => updateFilters({ synthesis: null })}>Any feature</Chip>
-                {FEATURES.map((f) => (
-                  <Chip key={f} active={feature === f} onClick={() => updateFilters({ synthesis: feature === f ? null : f })}>
-                    {f}
-                  </Chip>
-                ))}
-              </fieldset>
-            </div>
-          )}
-
-          <div role="group" aria-label="Category" className="-mx-1 mt-1 flex gap-x-5 overflow-x-auto whitespace-nowrap px-1">
+          <div role="group" aria-label="Category" className="hidden justify-between gap-3 overflow-x-auto whitespace-nowrap xl:flex">
             <Tab active={active === null} onClick={() => updateFilters({ category: null })}>All</Tab>
             {CATEGORIES.map((c) => (
               <Tab key={c.id} active={active === c.id} onClick={() => updateFilters({ category: c.id })}>
@@ -341,24 +320,58 @@ export default function CatalogBrowser({
               </Tab>
             ))}
           </div>
+          {filtersOpen && (
+            <fieldset id="catalog-filters" className="grid min-w-0 grid-cols-2 gap-3 border-t border-hairline py-4 text-sm font-medium text-ink-muted sm:grid-cols-3 md:max-h-[35dvh] md:overflow-y-auto md:px-1 lg:grid-cols-4">
+              <legend className="sr-only">Sequence, biochemical and synthesis filters</legend>
+              {(['minDa', 'maxDa'] as const).map((k) => (
+                <label key={k} className="grid grid-cols-1 content-end gap-1">
+                  {k === 'minDa' ? 'Minimum' : 'Maximum'} mass (Da)
+                  <input type="number" min="0" step="any" value={params.get(k) ?? ''}
+                    onChange={(e) => updateFilters({ [k]: e.target.value }, 'replace')} className={filterField} />
+                </label>
+              ))}
+              {(['fda', 'sequence'] as const).map((k) => (
+                <label key={k} className="grid grid-cols-1 content-end gap-1">
+                  {k === 'fda' ? 'FDA approved' : 'Sequence listed'}
+                  <select className={filterField} value={params.get(k) ?? ''} onChange={(e) => updateFilters({ [k]: e.target.value })}>
+                    <option value="">Any</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </label>
+              ))}
+              <label className="grid grid-cols-1 content-end gap-1">
+                Synthesis difficulty
+                <select className={filterField} value={difficulty ?? ''} onChange={(e) => updateFilters({ difficulty: e.target.value })}>
+                  <option value="">Any</option>
+                  {DIFFICULTIES.map((d) => <option key={d} value={d}>{SYNTHESIS_DIFFICULTY_LABEL[d]}</option>)}
+                </select>
+              </label>
+              <label className="grid grid-cols-1 content-end gap-1">
+                Synthetic feature
+                <select className={filterField} value={feature ?? ''} onChange={(e) => updateFilters({ synthesis: e.target.value })}>
+                  <option value="">Any feature</option>
+                  {FEATURES.map((f) => <option key={f}>{f}</option>)}
+                </select>
+              </label>
+              <label className="col-span-2 flex min-h-11 items-center gap-2 self-end sm:col-span-1">
+                <input type="checkbox" checked={exact} onChange={(e) => updateFilters({ exact: e.target.checked ? '1' : null })} className="size-4 accent-accent" />
+                Exact motif only
+              </label>
+            </fieldset>
+          )}
         </div>
       </section>
 
-      {/* ── Grid ── */}
-      <section
-        className={
-          selected.length > 0
-            ? 'px-6 pt-4 md:px-10'
-            : 'px-6 pt-4 md:px-10'
-        }
-      >
+      {/* ── Results toolbar ── */}
+      <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-subtle">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
             <div className="flex min-w-0 flex-wrap items-center gap-2 tabular-nums">
-              <span role="status">{filtered.length} {hasFilters ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'peptide' : 'peptides')}</span>
+              <span role="status" className="font-medium text-ink">{filtered.length} {hasFilters ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'peptide' : 'peptides')}</span>
               {chips.map(([key, label]) => label && <button key={key} type="button"
                 aria-label={`Remove filter: ${label}`} onClick={() => updateFilters({ [key]: null })}
-                className="inline-flex max-w-full items-center gap-1 rounded-full border border-hairline bg-fill px-2 py-1 text-ink">
+                className="inline-flex max-w-full items-center gap-1 min-h-9 rounded-md border border-accent/30 bg-accent/5 px-2 text-sm text-accent">
                 <span className="truncate">{label}</span><X aria-hidden className="h-3 w-3 shrink-0" />
               </button>)}
             </div>
@@ -366,7 +379,7 @@ export default function CatalogBrowser({
               {hasFilters && (
                 <button
                   onClick={clearFilters}
-                  className="text-accent transition-colors hover:text-accent"
+                  className="min-h-10 text-accent hover:underline"
                 >
                   Clear filters
                 </button>
@@ -380,16 +393,16 @@ export default function CatalogBrowser({
                   type="button"
                   onClick={() => updateViewMode('grid')}
                   aria-pressed={viewMode === 'grid'}
-                  aria-label="List view"
+                  aria-label="Grid view"
                   className={
-                    'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ' +
+                    'inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors ' +
                     (viewMode === 'grid'
                       ? 'bg-accent/15 text-accent'
                       : 'text-ink-subtle hover:text-ink')
                   }
                 >
-                  <List className="h-3 w-3" />
-                  List
+                  <LayoutGrid className="size-4" />
+                  Grid
                 </button>
                 <button
                   type="button"
@@ -397,13 +410,13 @@ export default function CatalogBrowser({
                   aria-pressed={viewMode === 'list'}
                   aria-label="Table view"
                   className={
-                    'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ' +
+                    'inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors ' +
                     (viewMode === 'list'
                       ? 'bg-accent/15 text-accent'
                       : 'text-ink-subtle hover:text-ink')
                   }
                 >
-                  <Table2 className="h-3 w-3" />
+                  <Table2 className="size-4" />
                   Table
                 </button>
               </div>
@@ -416,8 +429,8 @@ export default function CatalogBrowser({
       <section
         className={
           selected.length > 0
-            ? 'px-6 pb-28 pt-4 md:px-10'
-            : 'px-6 pb-12 pt-4 md:px-10'
+            ? 'px-4 pb-28 pt-3 md:px-10'
+            : 'px-4 pb-12 pt-3 md:px-10'
         }
       >
         <div className="mx-auto max-w-6xl">
@@ -445,18 +458,18 @@ export default function CatalogBrowser({
                 const cat = CATEGORIES.find((c) => c.label === group.label)
                 return (
                   <div key={group.label}>
-                    <div className="mb-1 flex items-baseline gap-3">
-                      <h2 className="text-2xl font-semibold tracking-tight text-ink">
+                    <div className="mb-3 flex items-baseline gap-2 border-b-2 border-ink pb-2">
+                      <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-h2">
                         {group.label}
                       </h2>
-                      <span className="text-sm tabular-nums text-ink-muted">
+                      <span className="shrink-0 text-xs tabular-nums text-ink-muted sm:text-sm">
                         {group.items.length} {group.items.length === 1 ? 'entry' : 'entries'}
                       </span>
                       <span className="flex-1" />
                       {cat && (
                         <Link
                           href={`/catalog/category/${cat.id}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-accent transition-colors hover:text-accent"
+                          className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
                         >
                           Guide
                           <ArrowRight className="h-3 w-3" />
@@ -464,7 +477,7 @@ export default function CatalogBrowser({
                       )}
                     </div>
                     {viewMode === 'grid' ? (
-                      <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+                      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {group.items.map((p) => {
                           const isSelected = selected.includes(p.slug)
                           return (
@@ -485,8 +498,8 @@ export default function CatalogBrowser({
                       <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
                         <caption className="sr-only">{group.label}</caption>
                         <thead>
-                          <tr className="text-xs uppercase tracking-widest text-ink-muted">
-                            <th scope="col" className="py-2 pr-4 font-medium">Peptide</th>
+                          <tr className="bg-wash text-micro text-ink-muted">
+                            <th scope="col" className="py-2 pr-4 pl-2 font-medium">Peptide</th>
                             <th scope="col" className="py-2 pr-4 font-medium">Category</th>
                             <th scope="col" className="py-2 pr-4 text-right font-medium">Mass (Da)</th>
                             <th scope="col" className="py-2 pr-4 text-right font-medium">Length (aa)</th>
@@ -542,16 +555,16 @@ export default function CatalogBrowser({
 const SPOTLIGHT = new Set<string>(BROWSE_SPOTLIGHT)
 
 function groupBrowse(list: CatalogCard[]): { label: string; items: CatalogCard[] }[] {
-  const groups: { label: string; items: CatalogCard[] }[] = []
+  const groups = new Map<string, CatalogCard[]>()
   for (const peptide of list) {
     const label = SPOTLIGHT.has(peptide.slug)
       ? 'Commonly studied'
       : (CATEGORIES.find((c) => c.id === peptide.categories[0])?.label ?? 'Other')
-    const last = groups[groups.length - 1]
-    if (last && last.label === label) last.items.push(peptide)
-    else groups.push({ label, items: [peptide] })
+    const items = groups.get(label)
+    if (items) items.push(peptide)
+    else groups.set(label, [peptide])
   }
-  return groups
+  return Array.from(groups, ([label, items]) => ({ label, items }))
 }
 
 function resultLinkProps(slug: string, href: string) {
@@ -561,11 +574,9 @@ function resultLinkProps(slug: string, href: string) {
 
 function metaLine(peptide: CatalogCard): string {
   const { count } = catalogStructure(peptide)
-  const category = CATEGORIES.find((c) => c.id === peptide.categories[0])?.label
   return [
     peptide.molecularWeight != null ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 })} Da` : null,
     count ? `${count} aa` : null,
-    category,
   ].filter(Boolean).join(' · ')
 }
 
@@ -589,8 +600,8 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
       // carries whether the peptide is already in the comparison.
       aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
       className={
-        'relative z-20 inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-xs font-medium transition-colors ' +
-        (selected ? 'text-accent' : disableAdd ? 'cursor-not-allowed text-ink-subtle' : 'text-ink-muted hover:text-accent')
+        'relative z-20 inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-sm font-medium transition-colors ' +
+        (disableAdd ? 'cursor-not-allowed text-ink-subtle' : 'text-accent hover:underline')
       }
     >
       {selected ? <Check aria-hidden="true" className="size-3.5" /> : <Plus aria-hidden="true" className="size-3.5" />}
@@ -609,11 +620,14 @@ function VialThumbnail({ slug }: { slug: string }) {
 
 function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   return (
-    <li className="relative border-t border-hairline py-4">
+    <li className={
+      'relative flex min-w-0 flex-col rounded-lg border px-4 pt-4 transition-colors ' +
+      (selected ? 'border-accent bg-accent/5' : 'border-hairline bg-panel hover:border-accent')
+    }>
       <div className="flex items-start gap-2">
         <VialThumbnail slug={peptide.slug} />
         <div className="min-w-0 flex-1 wrap-anywhere">
-          <h3 className="font-sans text-lg font-semibold tracking-tight">
+          <h3 className="text-xl font-semibold tracking-tight">
             <Link
               {...resultLinkProps(peptide.slug, href)}
               aria-label={`View ${peptide.name}`}
@@ -621,19 +635,22 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
               className="group inline-flex items-center gap-2 text-ink hover:text-accent after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
             >
               {peptide.name}
-              <ArrowRight aria-hidden="true" className="size-4 text-accent transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
             </Link>
           </h3>
           {peptide.aliases?.[0] && <p className="text-xs text-ink-muted">aka {peptide.aliases[0]}</p>}
           <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          {peptide.fdaApproved && <span className="text-xs font-semibold tracking-widest text-accent">FDA</span>}
-          <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
-        </div>
+        {peptide.fdaApproved && <span className="shrink-0 text-xs font-medium text-accent">FDA-approved</span>}
       </div>
-      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
-      <p className="mt-2 font-scientific text-xs text-ink-muted tabular-nums">{metaLine(peptide)}</p>
+      <p className="mt-2 mb-3 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-hairline">
+        <div className="py-2 text-xs text-ink-muted">
+          <p className="font-scientific font-medium text-ink tabular-nums">{metaLine(peptide)}</p>
+          {CATEGORIES.find((c) => c.id === peptide.categories[0])?.label}
+        </div>
+        <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
+      </div>
     </li>
   )
 }
@@ -641,15 +658,14 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
 function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   const { count } = catalogStructure(peptide)
   return (
-    <tr className="border-t border-hairline align-top">
-      <th scope="row" className="py-3 pr-4 text-left font-normal">
+    <tr className={selected ? 'border-t border-accent bg-accent/5' : 'border-t border-hairline hover:bg-wash'}>
+      <th scope="row" className="py-2 pr-4 pl-2 text-left font-normal">
         <Link
           {...resultLinkProps(peptide.slug, href)}
           aria-label={`View ${peptide.name}`}
           aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
           className="inline-flex min-h-6 items-center gap-2 font-semibold text-ink hover:text-accent hover:underline"
         >
-          <VialThumbnail slug={peptide.slug} />
           {peptide.name}
         </Link>
         {peptide.aliases?.[0] && <span className="block text-xs text-ink-muted">aka {peptide.aliases[0]}</span>}
@@ -750,29 +766,6 @@ function CompareBar({
         </div>
       </div>
     </section>
-  )
-}
-
-function Chip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={
-        active
-          ? 'rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-xs font-medium text-accent transition-colors'
-          : 'rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-hairline-strong hover:text-ink'
-      }
-    >
-      {children}
-    </button>
   )
 }
 

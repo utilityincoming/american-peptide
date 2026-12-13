@@ -249,10 +249,22 @@ try {
 
       await page.getByRole('heading', { name: 'Research peptide catalog' }).waitFor()
       await assertNoOverflow(page, '/catalog')
-      const search = page.getByRole('searchbox', { name: 'Search name or alias' })
+      const search = page.getByRole('searchbox', { name: 'Search name, alias, or sequence' })
       const searchBox = await search.boundingBox()
       assert(searchBox && searchBox.y >= 0 && searchBox.y + searchBox.height <= viewport.height)
       assert.equal(await page.evaluate(() => window.scrollY), 0)
+
+      const filters = page.getByRole('button', { name: /^Filters/ })
+      await filters.click()
+      await page.getByRole('combobox', { name: 'FDA approved' }).selectOption('yes')
+      await page.getByRole('spinbutton', { name: 'Minimum mass (Da)' }).fill('4000')
+      await assertNoOverflow(page, '/catalog with filters open')
+      await filters.click()
+      await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor()
+      assert.equal(await page.getByRole('link', { name: 'View Retatrutide', exact: true }).count(), 0)
+      await page.getByRole('button', { name: 'Remove filter: FDA approved: yes' }).click()
+      await page.getByRole('link', { name: 'View Retatrutide', exact: true }).waitFor()
+      await page.getByRole('button', { name: 'Clear filters', exact: true }).click()
 
       const searchStart = performance.now()
       await search.fill('no-such-compound')
@@ -293,7 +305,13 @@ try {
       await page.goto(origin + '/catalog?q=Ozempic&category=metabolic&utm_source=smoke#catalog')
       await page.waitForFunction(() => document.querySelector('input[type=search]')?.value === 'Ozempic')
       await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor()
-      await page.getByRole('button', { name: 'All', exact: true }).click()
+      if (viewport.width === 375) {
+        const category = page.getByRole('combobox', { name: 'Category' })
+        assert.equal(await category.inputValue(), 'metabolic')
+        await category.selectOption('')
+      } else {
+        await page.getByRole('button', { name: 'All', exact: true }).click()
+      }
       assert.equal(new URL(page.url()).searchParams.get('category'), null)
       await page.goBack()
       await page.waitForURL('**/catalog?q=Ozempic&category=metabolic&utm_source=smoke#catalog')
