@@ -6,7 +6,7 @@ const accent = 'var(--gfx-accent)'
 const muted = 'var(--gfx-muted)'
 
 export function ModificationStrip() {
-  const { lysine, terminal, linker } = sequenceLabels('retatrutide')
+  const { lysine, cTerm, terminal, linker } = sequenceLabels('retatrutide')
   return <figure className="w-full rounded-md bg-panel p-3" data-figure="modifications">
     <svg role="img" viewBox="0 0 360 115" className="w-full">
       <title>Retatrutide backbone modifications</title>
@@ -20,18 +20,18 @@ export function ModificationStrip() {
       </g>
       <g fill={ink} fontSize="13" textAnchor="middle">
         <text x="30" y="30">Aib 2</text><text x="198" y="30">Aib 20</text><text x="138" y="30">Lys {lysine}</text>
-        <text x="55" y="78">MeLeu 13</text><text x="306" y="30">{terminal}</text>
+        <text x="55" y="78">MeLeu 13</text><text x="306" y="30" aria-label={cTerm}>{terminal}</text>
         <text x="267" y="92">{linker}</text>
       </g>
     </svg>
-    <figcaption className="text-small text-ink-muted">Retatrutide · Lys{lysine} acylated · {terminal}. Positions follow WHO Proposed INN List 128.</figcaption>
+    <figcaption className="text-small text-ink-muted">Retatrutide · Lys{lysine} acylated · <abbr title={cTerm}>{terminal}</abbr>. Positions follow WHO Proposed INN List 128.</figcaption>
   </figure>
 }
 
 export function StructureDiagram({ name, formula, mass, sequence }: {
   name: string; formula?: string | null; mass: string | null; sequence?: string | null
 }) {
-  const { lysine, terminal, site } = sequenceLabels(name.toLowerCase())
+  const { lysine, cTerm, terminal, site } = sequenceLabels(name.toLowerCase())
   const chain = inspectSequence(sequence, false)
   const symbols = chain?.residues.map(r => r.code).join('') ?? ''
   const rows = symbols.match(/.{1,13}/g) ?? []
@@ -56,7 +56,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
             </g>
           })}
         </g>)}
-        <text x="18" y="177" fontSize="14" fill={ink}>{name === 'Retatrutide' ? 'Aib 2, 20 · MeLeu 13' : name === 'Tirzepatide' ? 'Aib 2, 13' : 'Aib 2'} · Lys {lysine} · {terminal}</text>
+        <text x="18" y="177" fontSize="14" fill={ink}>{name === 'Retatrutide' ? 'Aib 2, 20 · MeLeu 13' : name === 'Tirzepatide' ? 'Aib 2, 13' : 'Aib 2'} · Lys {lysine} · <tspan aria-label={cTerm}>{terminal}</tspan></text>
       </> : <>
         <text x="195" y="38" textAnchor="middle" fontSize="18" fill={ink}>{formula}</text>
         {elements.map(([,symbol,count],i)=><g key={symbol} transform={`translate(${63+88*i} 97)`}>
@@ -68,7 +68,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
       </>}
     </svg>
     <figcaption className="mt-2 text-small text-ink-muted">{symbols
-      ? site + ' · ' + terminal + '. Filled sites mark modified residues. Positions count from the N-terminus. See the specification for the chemical modifications.'
+      ? <>{site} · <abbr title={cTerm}>{terminal}</abbr>. Filled sites mark modified residues. Positions count from the N-terminus. See the specification for the chemical modifications.</>
       : 'PubChem formula schematic. Counts show atoms per molecule, without bond or sequence information.'}</figcaption>
   </figure>
 }

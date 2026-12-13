@@ -18,8 +18,7 @@ async function rasterize(svg: string) {
   })
 }
 
-export default function FigureDownloads({ visible, name, label, children }: {
-  visible: boolean
+export default function FigureDownloads({ name, label, children }: {
   name: string
   label: string
   children: ReactNode
@@ -47,6 +46,9 @@ export default function FigureDownloads({ visible, name, label, children }: {
           }
         }
       })
+      const metadata = document.createElementNS(copy.namespaceURI, 'metadata')
+      metadata.textContent = 'Graphic by AmericanPeptide.com · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'
+      copy.prepend(metadata)
       const svg = new XMLSerializer().serializeToString(copy)
       const file = format === 'png' ? await rasterize(svg) : new Blob([svg], { type: 'image/svg+xml' })
       const link = document.createElement('a')
@@ -61,8 +63,8 @@ export default function FigureDownloads({ visible, name, label, children }: {
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-hairline pt-2 text-small">
-      <div hidden={!visible} ref={source} className="w-full overflow-x-auto" role="region" aria-label={label} tabIndex={visible ? 0 : undefined}>{children}</div>
-      <span className="mr-auto text-ink-muted print:hidden">Download {label}</span>
+      <div hidden ref={source} data-download={name}>{children}</div>
+      <span className="mr-auto text-ink-muted print:hidden">Download {label}</span>{' '}
       {(['svg', 'png'] as const).map(format => (
         <button key={format} type="button" onClick={() => save(format)}
           aria-label={`Download ${label} as ${format.toUpperCase()}`}

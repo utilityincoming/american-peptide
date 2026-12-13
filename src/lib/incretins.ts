@@ -34,7 +34,7 @@ export const researchLinks: Record<string, [string, string]> = {
   Obesity: ['/research-areas/weight-loss', 'Obesity and metabolic research'],
   MASH: ['/glossary/mash', 'MASH research'],
   'Obstructive sleep apnea': ['/research-areas/weight-loss', 'Obstructive sleep apnea research'],
-  'Knee osteoarthritis': ['/catalog/retatrutide#background', 'Knee osteoarthritis research'],
+  'Knee osteoarthritis': ['https://clinicaltrials.gov/study/NCT05931367', 'Knee osteoarthritis research'],
 }
 
 export const referenceEndpoints = [

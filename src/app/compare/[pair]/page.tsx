@@ -1,5 +1,4 @@
-import ResearchFigure from '@/components/graphics/ResearchFigure'
-import { Receptors } from '@/components/graphics/IncretinFigures'
+import { ReceptorComparison, ReceptorPanel } from '@/components/graphics/IncretinFigures'
 import { StructureDiagram } from '@/components/graphics/StructureDiagram'
 import { incretins } from '@/lib/incretins'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
@@ -155,7 +154,7 @@ export default async function ComparePage({ params }: RouteParams) {
             >
               {c.aName} · {c.aPill}
             </span>
-            <span className="self-center text-ink-subtle">vs</span>
+            <span className="self-center text-ink-subtle">{' vs '}</span>
             <span
               className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-medium"
               style={{ borderColor: `color-mix(in srgb, ${B} 25%, transparent)`, background: `color-mix(in srgb, ${B} 8%, transparent)`, color: B }}
@@ -165,9 +164,8 @@ export default async function ComparePage({ params }: RouteParams) {
           </div>
           <div className="mb-4 grid items-center gap-4 md:grid-cols-[3fr_2fr]">
             <h1 className="min-w-0 wrap-anywhere text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-              {c.aName} vs {c.bName}
-              <br />
-              <span className="text-2xl font-normal text-ink-subtle md:text-3xl">{c.headline}</span>
+              {c.aName.trim()} vs {c.bName.trim()}{' '}
+              <span className="block text-2xl font-normal text-ink-subtle md:text-3xl">{c.headline.trim()}</span>
             </h1>
             <ComparisonVials compounds={[
               { name: c.aName, slug: c.aSlug ?? c.slug + '-a' },
@@ -229,10 +227,16 @@ export default async function ComparePage({ params }: RouteParams) {
             {c.incretinFigures && (
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">{c.incretinFigures}</h2>
-                <div className="grid items-start gap-3 md:grid-cols-3">
-                  {incretins.map(compound => <Receptors key={compound.slug} compound={compound} />)}
-                </div>
-                <ResearchFigure kind="receptors" />
+                <ReceptorComparison>
+                  <div className="grid items-start gap-3 md:grid-cols-3">
+                    {incretins.map(compound => (
+                      <div key={compound.slug} className="text-center text-small">
+                        {compound.name}
+                        <ReceptorPanel compound={compound} />
+                      </div>
+                    ))}
+                  </div>
+                </ReceptorComparison>
               </section>
             )}
 

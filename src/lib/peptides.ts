@@ -337,10 +337,10 @@ const SEED_PEPTIDES: Peptide[] = [
     keyResearch: [
       'Triple agonism — retatrutide activates GIP, GLP-1 and glucagon receptors in one molecule (PMID 35985340).',
       'Weight reduction — the phase 2 obesity trial reported a mean change of −24.2% at 48 weeks in the 12 mg arm (PMID 37366315).',
-      'Type 2 diabetes — a phase 2 trial compared changes in HbA1c and body weight with placebo and dulaglutide (PMID 37385280).',
+      'Type 2 diabetes — in the phase 2 trial’s 12 mg escalation group, mean HbA1c fell by 2.02 percentage points at 24 weeks and body weight by 16.94% at 36 weeks (PMID 37385280).',
       'Liver fat — in a MASLD substudy, mean relative liver fat fell by 81.4% and 82.4% at 24 weeks in the two highest dose groups (PMID 38858523).',
       'Knee osteoarthritis — TRIUMPH-4 reported greater reductions in WOMAC pain scores with retatrutide than with placebo at 68 weeks (PMID 43001755).',
-      'Investigational status — TRIUMPH-1 evaluated retatrutide for obesity in a phase 3 trial (PMID 42814954).',
+      'Investigational status — phase 3 TRIUMPH-4 evaluated retatrutide in adults with overweight or obesity and knee osteoarthritis (PMID 43001755).',
     ],
     faqs: [
       {

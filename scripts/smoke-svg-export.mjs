@@ -43,6 +43,7 @@ try {
       if (format === 'SVG') {
         const xml = bytes.toString()
         assert(xml.includes(citation) && xml.includes('Research use only') && !xml.includes('#') && !xml.includes('var(--'))
+        assert(xml.includes('<metadata>Graphic by AmericanPeptide.com') && xml.includes('CC BY 4.0'))
         assert(xml.includes('AmericanPeptide') && !xml.includes('var(--'))
         assert(await page.evaluate(source =>
           new DOMParser().parseFromString(source, 'image/svg+xml').documentElement.localName === 'svg', xml))

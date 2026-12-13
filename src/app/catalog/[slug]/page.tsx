@@ -1,7 +1,7 @@
 import HelixHero from '@/components/graphics/HelixHero'
 import { GlassArt } from '@/components/graphics/GlassArt'
 import { monographArt } from '@/lib/monograph-art'
-import { analyses, estimandHeading } from '@/lib/estimands'
+import { estimandHeading } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
 import CitationExportBar from '@/components/CitationExportBar'
@@ -161,6 +161,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
   const areas = getAreasForPeptide(peptide)
   const latest = await getLatestResearch(peptide)
+  // Fall back to listed registry entries when the live feed is empty.
+  const recentTrials = latest.trials.length > 0 || !incretin ? latest.trials : view.trials.groups
+    .flatMap(group => group.trials)
+    .sort((a, b) => b.nctId.localeCompare(a.nctId))
+    .slice(0, 3)
+    .map(t => ({ ...t, phase: t.phases, url: t.href }))
 
   const verification = getPubchemVerification(peptide.slug)
   const mwClaim = molecularWeightClaim(verification)
@@ -372,7 +378,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 {area.label} research
               </Link>
             ))}
-            {(latest.trials.length > 0 || latest.articles.length > 0) && (
+            {(recentTrials.length > 0 || latest.articles.length > 0) && (
               <a href="#latest-research" className={exploreLink}>Latest studies on {peptide.name}</a>
             )}
             {headToHeads.map((item) => (
@@ -404,7 +410,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </nav>
           </div>
           <ResidueInspectionProvider key={peptide.slug}>
-            <SequencePropertyStrip showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+            <SequencePropertyStrip cTerm={peptide.slug === 'retatrutide' ? view.spec.find(row => row.key === 'cTerm')?.display : undefined} showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
             <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
               <CompoundStructureCard inlineOnly
                 peptide={peptide}
@@ -572,10 +578,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {incretin && (
-              <div>
-                <EstimandTable {...analyses[incretin.slug]} />
-                <TrialCharts />
-              </div>
+              <>
+                <EstimandTable compound={incretin} />
+                <section id="trial-comparison" className="monograph-section">
+                  <h2 className="text-h2">Weight change across three trials</h2>
+                  <TrialCharts />
+                </section>
+              </>
             )}
 
             {/* Per-peptide "born here" story — ties the synthesis pipeline to this molecule */}
@@ -668,8 +677,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             ) : null}
 
-            {(latest.trials.length > 0 || latest.articles.length > 0) && (
-              <Block minor id="latest-research" title="Latest research">
+            {(recentTrials.length > 0 || latest.articles.length > 0) && (
+              <Block minor={!incretin} id="latest-research" title="Latest research">
                 <p className="mb-4 text-small text-ink-muted">
                   Recent clinical trials and publications mentioning {latest.query}. The
                   listings are refreshed daily and show unfiltered search results.
@@ -683,14 +692,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   </a>.
                 </p>
                 <div className="grid gap-6 md:grid-cols-2">
-                  {latest.trials.length > 0 && (
+                  {recentTrials.length > 0 && (
                     <div>
                       <h3 className="mb-2.5 flex items-center gap-2 text-micro font-semibold uppercase tracking-wider text-ink-faint">
                         <FlaskConical className="h-3.5 w-3.5 text-accent" />
                         Recent trials
                       </h3>
                       <ul className="border-b border-hairline">
-                        {latest.trials.map((t) => (
+                        {recentTrials.map((t) => (
                           <li key={t.nctId} className="border-t border-hairline">
                             <a
                               href={t.url}
@@ -744,7 +753,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {incretin && (
-              <Block minor id="reconstitution" title={`${peptide.name} reconstitution`}>
+              <Block id="reconstitution" title={`${peptide.name} reconstitution`}>
                 <p className="text-small text-ink-faint">
                   For laboratory calculations, use the documented peptide mass in milligrams.
                   Record the diluent volume and confirm the final solution volume in milliliters.
@@ -811,7 +820,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <Block id="related" title="Related peptides">
                 {incretin && (
                   <div className="flex flex-wrap gap-3 text-small text-accent underline">
-                    <Link href="/glp-1">GLP-1 peptides hub</Link>
+                    <Link href="/glp-1">All GLP-1 compounds</Link>
                     {[...incretins.map(item => item.slug), ...relatedMetabolicSlugs]
                       .filter(slug => slug !== peptide.slug)
                       .map(slug => <Link key={slug} href={`/catalog/${slug}`}>{getPeptideBySlug(slug)?.name}</Link>)}
@@ -855,13 +864,18 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           <aside className="min-w-0 space-y-8">
             <MonographJumpRail sections={incretin ? [
               { id: 'identity', label: 'Sequence, structure & mass' },
+              { id: 'how-it-compares', label: 'How it compares' },
+              { id: 'source-overview', label: 'Where to source · Research use only' },
               { id: 'overview', label: 'Overview' },
               { id: 'specification', label: 'Specification' },
               { id: 'mechanism', label: 'Mechanism' },
               { id: 'evidence', label: 'Key research findings' },
               { id: 'estimands', label: estimandHeading },
+              { id: 'trial-comparison', label: 'Weight change across three trials' },
               { id: 'production', label: 'How ' + peptide.name + ' is made' },
               { id: 'areas', label: 'Research areas' },
+              { id: 'latest-research', label: 'Latest research' },
+              { id: 'reconstitution', label: peptide.name + ' reconstitution' },
               { id: 'questions', label: 'Frequently asked questions' },
               { id: 'related', label: 'Related peptides' },
               ...(!IS_APP_BUILD ? [{ id: 'sources', label: 'Where to source' }] : []),

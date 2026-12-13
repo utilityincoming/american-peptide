@@ -1,4 +1,4 @@
-import { analyses, strategyLabels } from '@/lib/estimands'
+import { analyses, percent, trialRows } from '@/lib/estimands'
 import { incretins } from '@/lib/incretins'
 import FigureDownloads from './FigureDownloads'
 
@@ -6,7 +6,7 @@ const mint = 'var(--gfx-accent)'
 const muted = 'var(--gfx-muted)'
 const targets = ['GLP-1R', 'GIP-R', 'GCGR']
 
-// The displayed trial chart is also the download source.
+// Download-only artwork. The page uses compact panels.
 export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' }) {
   const trials = kind === 'trials'
   const title = trials ? 'Mean change in body weight' : 'Receptor activity across three incretins'
@@ -15,12 +15,11 @@ export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' 
     : 'Filled circles indicate receptor activation. Symbols do not represent potency or clinical efficacy.'
 
   return (
-    <FigureDownloads visible={trials} name={`incretin-${kind}`} label={trials ? 'trial chart' : 'receptor comparison'}>
-      <svg viewBox="0 0 780 520" width="780" height="520" className="text-small" role="img"
+    <FigureDownloads name={`incretin-${kind}`} label={trials ? 'trial chart' : 'receptor comparison'}>
+      <svg viewBox="0 0 780 520" width="1200" height="800" className="text-small" role="img"
         fontFamily="Arial, sans-serif" fill="var(--gfx-ink)">
         <title>{title}</title>
         <desc>{note}</desc>
-        <metadata>Graphic by AmericanPeptide.com · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</metadata>
         <rect width="780" height="520" fill="var(--panel)"/>
         <g transform="translate(16 15)">
           <path d="M0 14L10 2L20 14" fill="none" stroke={mint} strokeWidth="2"/>
@@ -45,13 +44,13 @@ export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' 
             <path d="M16 0H760" stroke="var(--gfx-grid)"/>
             <text x="16" y="28" fontWeight="600">{t.name}</text>
             {trials ? <>
-              <text x="16" y="54">{t.study} · {t.arm} · {t.weeks} weeks</text>
-              <text x="16" y="78" fill={muted}>{strategyLabels[t.strategy]}</text>
-              {[t.placebo, t.change].map((value, j) => (
-                <g key={j} transform={`translate(0 ${32 + j * 36})`} fill={j ? mint : 'var(--gfx-ink)'}>
-                  <text x="265" y="5">{j ? 'Active' : 'Placebo'}</text>
-                  <text x="385" y="5" fontWeight="600" textAnchor="end">{String(value).replace('-', '−')}%</text>
-                  <rect x={745 + value * 11} y="-7" width={Math.abs(value) * 11} height="14" rx="2"/>
+              <text x="16" y="54">{t.study}</text>
+              <text x="16" y="78" fill={muted}>{t.arm} · {t.weeks} weeks</text>
+              {trialRows(t).map(({ label, value }, j) => (
+                <g key={label} transform={`translate(0 ${21 + j * 29})`} fill={j === 2 ? 'var(--gfx-ink)' : mint}>
+                  <text x="148" y="5">{label.replace(' estimand', '')}</text>
+                  <text x="395" y="5" fontWeight="600" textAnchor="end">{percent(value)}</text>
+                  <rect x={745 + value * 11} y="-6" width={Math.abs(value) * 11} height="12" rx="2"/>
                 </g>
               ))}
             </> : <>

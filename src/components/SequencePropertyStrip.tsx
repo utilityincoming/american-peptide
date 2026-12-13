@@ -11,10 +11,11 @@ interface Props {
   showProjection?: boolean
   features?: readonly string[]
   sequence?: string | null
+  cTerm?: string
   structureHref?: string
 }
 
-export default function SequencePropertyStrip({ sequence, structureHref, showProjection = false, features = [] }: Props) {
+export default function SequencePropertyStrip({ sequence, cTerm, structureHref, showProjection = false, features = [] }: Props) {
   const [mode, setMode] = useState<'Sequence' | 'Chemistry' | 'Hydropathy'>('Sequence')
   const strip = useRef<HTMLDivElement>(null)
   const id = useId()
@@ -53,6 +54,7 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
   const localHydropathy = neighborhood.every((residue) => residue.hydropathy !== null)
     ? neighborhood.reduce((sum, residue) => sum + (residue.hydropathy ?? 0), 0) / neighborhood.length
     : null
+  const terminal = cTerm && chain.annotation?.split('; ').at(-1)
   const reportedBridge = chain.annotation?.match(/(\d+\s*[–-]\s*\d+)\s+disulfide/i)?.[1]
   const describe = (i: number) => {
     const residue = residues[i]
@@ -131,7 +133,14 @@ export default function SequencePropertyStrip({ sequence, structureHref, showPro
         {localHydropathy !== null && <> · Local mean {localHydropathy.toFixed(1)} ({neighborhood.length} residues)</>}
         {chain.pI !== null && <> · Estimated pI {chain.pI.toFixed(2)}</>}
       </p>
-      {chain.annotation && <p className="mt-2 text-small text-ink-muted">{chain.nonlinear ? 'Listed backbone: ' : 'Catalog note: '}{chain.annotation}</p>}
+      {chain.annotation && (
+        <p className="mt-2 text-small text-ink-muted">
+          {chain.nonlinear ? 'Listed backbone: ' : 'Catalog note: '}
+          {terminal
+            ? <>{chain.annotation.slice(0, -terminal.length)}<abbr title={cTerm}>{terminal}</abbr></>
+            : chain.annotation}
+        </p>
+      )}
       <details className="mt-3 text-small text-ink-muted">
         <summary className="w-fit cursor-pointer underline underline-offset-2">Residue class legend</summary>
         <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
