@@ -1,3 +1,4 @@
+import { monographArt } from '@/lib/monograph-art'
 import { analyses } from '@/lib/estimands'
 import { catalogClaims, isLoadBearing } from '@/lib/evidence/from-catalog'
 import { TIERS, computeEvidenceFloor } from '@/lib/evidence/types'
@@ -22,23 +23,27 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const category = p?.categories?.[0]
   const fonts = await loadOgFonts()
 
-  const sequence = p?.sequence ? catalogCodes(p.sequence).join('') : undefined
+  const art = p && monographArt(p)
+  const sequence = art?.seed ?? (p?.sequence ? catalogCodes(p.sequence).join('') : undefined)
+  const residues = art?.count ?? sequence?.length
   const analysis = analyses[slug]
   const chips = [p?.fdaApproved ? 'FDA-approved' : 'Research reference']
   const floor = p && computeEvidenceFloor(catalogClaims(p), isLoadBearing)
   if (floor) chips.push(`Evidence floor · ${TIERS[floor.floor].short}`)
   if (p?.molecularWeight) chips.push(`${p.molecularWeight.toLocaleString('en-US')} Da`)
-  if (sequence) chips.push(`${sequence.length} residues`)
+  if (residues) chips.push(`${residues} residues`)
 
   return new ImageResponse(
     ogImage({
       eyebrow: category ? label(category) : 'Research peptide',
       title: p?.name ?? 'Peptide',
-      glass: analysis ? await glassBackground() : undefined,
-      subtitle: analysis ? `${analysis.trial} trial data · ${analysis.weeks} weeks` : p?.shortDescription,
+      glass: art ? await glassBackground() : undefined,
+      subtitle: analysis
+        ? `${analysis.trial} trial data · ${analysis.weeks} weeks`
+        : art ? 'Sequence and research evidence' : p?.shortDescription,
       accent: categoryAccent(category),
       sequence,
-      residues: sequence?.length,
+      residues,
       chips,
     }),
     { ...size, fonts },
