@@ -16,6 +16,8 @@ export function sequenceLabels(slug: string) {
   const amide = /\((Ser\d+-NH2)\)/.exec(cTerm)?.[1]
   const end = cTerm.split(' (')[0]
   return {
+    annotations: sequence.modifications.residues.filter(item => typeof item === 'string'),
+    acylation: residue.acylation,
     backbone: sequence.value,
     lysine: residue.local,
     site: 'Lys' + residue.local + reference + ' acylated',
@@ -24,6 +26,14 @@ export function sequenceLabels(slug: string) {
     terminal: amide ?? end,
     note: amide ?? 'C-terminal ' + end,
   }
+}
+
+export function sequenceGrid(slug: string) {
+  const { lysine, site, terminal, annotations, acylation } = sequenceLabels(slug)
+  // Only local labels count. Parenthesized GLP-1 reference positions are external.
+  const positions = annotations.flatMap(label =>
+    Array.from(label.matchAll(/(?:Aib|Arg|at )(\d+)/g), match => Number(match[1])))
+  return { lysine, site, terminal, annotations, acylation, positions }
 }
 
 export function incretinSequence(slug: string, substitutions: string) {

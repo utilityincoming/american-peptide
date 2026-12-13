@@ -2,12 +2,21 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { getPeptideBySlug } from '@/lib/peptides'
+import { sequenceGrid } from '@/lib/incretin-sequence'
 import { incretins } from '@/lib/incretins'
 import StructurePreview from '../StructurePreview'
 import { VialHero } from './ResearchVial'
 import { TrialCharts, Receptors } from './IncretinFigures'
 
 describe('incretin illustrations', () => {
+  it.each([
+    ['semaglutide', 20, [2, 28]],
+    ['tirzepatide', 20, [2, 13]],
+    ['retatrutide', 17, [2, 20, 13]],
+  ] as const)('uses local backbone positions for %s', (slug, lysine, positions) => {
+    expect(sequenceGrid(slug)).toMatchObject({ lysine, positions })
+  })
+
   it.each(incretins)('renders labelled, compact SVGs and a populated dialog for $slug', compound => {
     const peptide = getPeptideBySlug(compound.slug)!
     const card = renderToStaticMarkup(createElement(StructurePreview, {

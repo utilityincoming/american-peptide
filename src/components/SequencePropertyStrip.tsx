@@ -8,6 +8,7 @@ import { Copy } from 'lucide-react'
 import { inspectSequence, residueClasses } from '@/lib/sequence-visualizer'
 
 interface Props {
+  grid?: ReturnType<typeof import('@/lib/incretin-sequence').sequenceGrid>
   showProjection?: boolean
   features?: readonly string[]
   sequence?: string | null
@@ -15,7 +16,7 @@ interface Props {
   structureHref?: string
 }
 
-export default function SequencePropertyStrip({ sequence, cTerm, structureHref, showProjection = false, features = [] }: Props) {
+export default function SequencePropertyStrip({ grid, sequence, cTerm, structureHref, showProjection = false, features = [] }: Props) {
   const [mode, setMode] = useState<'Sequence' | 'Chemistry' | 'Hydropathy'>('Sequence')
   const strip = useRef<HTMLDivElement>(null)
   const id = useId()
@@ -60,6 +61,7 @@ export default function SequencePropertyStrip({ sequence, cTerm, structureHref, 
     const residue = residues[i]
     return `${i + 1}. ${residue.name} (${residue.three}) · ${residueClasses[residue.category].label}${residue.mass === null ? '' : ` · ${residue.mass.toFixed(5)} Da`}`
   }
+  const map = mode === 'Sequence' ? grid : undefined
   const endpoint = chain.nonlinear ? ['First listed', 'Last listed'] : ['N-terminus', 'C-terminus']
 
   return (
@@ -89,39 +91,49 @@ export default function SequencePropertyStrip({ sequence, cTerm, structureHref, 
           <button type="button" key={option} aria-pressed={mode === option} onClick={() => setMode(option)}
             className="rounded-md border border-hairline px-2 py-1 text-small text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
       </div>
-      <div ref={strip} className="min-w-0 residue-strip flex flex-wrap gap-1.5" role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
-        {residues.map((residue, i) => (
-          <button
-            key={i}
-            type="button"
-            data-active={i === index || undefined}
-            data-residue={mode === 'Sequence' ? 'neutral' : mode === 'Chemistry' ? residue.category
-              : residue.hydropathy === null ? 'unknown' : residue.hydropathy > 0 ? 'hydrophobic' : 'polar'}
-            className="residue-key font-scientific"
-            tabIndex={i === selectedIndex ? 0 : -1}
-            // The accessible name starts with the key's visible text (letter and
-            // position) so voice-control users can say what they see.
-            aria-label={`${residue.label} ${String(i + 1).padStart(2, '0')}: ${describe(i)}${residue.hydropathy === null ? '' : ` · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}`}
-            aria-pressed={i === selectedIndex}
-            title={residue.hydropathy === null ? describe(i) : `${describe(i)} · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}
-            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}
-            onPointerLeave={() => setHovered(null)}
-            onFocus={() => select(i)}
-            onClick={() => select(i)}
-            onKeyDown={(event) => {
-              if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-              event.preventDefault()
-              setHovered(null)
-              const next = event.key === 'Home' ? 0 : event.key === 'End' ? residues.length - 1
-                : (i + (event.key === 'ArrowRight' ? 1 : -1) + residues.length) % residues.length
-              event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
-            }}
-          >
-            <span className="text-micro" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Sequence' ? '·' : residueClasses[residue.category].mark}</span>
-            <span className="break-all">{residue.label}</span>{' '}
-            <span className="text-micro text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
-          </button>
-        ))}
+      <div className={map ? 'grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]' : 'contents'}>
+        <div ref={strip} className={map ? 'residue-strip sequence-grid' : 'min-w-0 residue-strip flex flex-wrap gap-1.5'} role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
+          {residues.map((residue, i) => (
+            <button
+              key={i}
+              type="button"
+              data-site={i + 1 === map?.lysine ? 'acylated' : map?.positions.includes(i + 1) ? 'annotated' : undefined}
+              data-active={i === index || undefined}
+              data-residue={mode === 'Sequence' ? 'neutral' : mode === 'Chemistry' ? residue.category
+                : residue.hydropathy === null ? 'unknown' : residue.hydropathy > 0 ? 'hydrophobic' : 'polar'}
+              className="residue-key font-scientific"
+              tabIndex={i === selectedIndex ? 0 : -1}
+              // The accessible name starts with the key's visible text (letter and
+              // position) so voice-control users can say what they see.
+              aria-label={`${residue.label} ${String(i + 1).padStart(2, '0')}: ${describe(i)}${residue.hydropathy === null ? '' : ` · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}`}
+              aria-pressed={i === selectedIndex}
+              title={residue.hydropathy === null ? describe(i) : `${describe(i)} · Kyte–Doolittle ${residue.hydropathy.toFixed(1)}`}
+              onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(i) }}
+              onPointerLeave={() => setHovered(null)}
+              onFocus={() => select(i)}
+              onClick={() => select(i)}
+              onKeyDown={(event) => {
+                if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+                event.preventDefault()
+                setHovered(null)
+                const next = event.key === 'Home' ? 0 : event.key === 'End' ? residues.length - 1
+                  : (i + (event.key === 'ArrowRight' ? 1 : -1) + residues.length) % residues.length
+                event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+              }}
+            >
+              <span className="text-micro" aria-hidden="true">{mode === 'Hydropathy' ? residue.hydropathy?.toFixed(1) ?? '?' : mode === 'Sequence' ? '·' : residueClasses[residue.category].mark}</span>
+              <span className="break-all">{residue.label}</span>{' '}
+              <span className="text-micro text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </div>
+        {map && (
+          <dl className="space-y-3 border-l border-hairline pl-4 text-small text-ink-muted">
+            <div><dt className="font-semibold text-accent">Annotated residues</dt><dd>{map.annotations.join(' · ')}</dd></div>
+            <div><dt className="font-semibold text-action">{map.site}</dt><dd>{map.acylation}</dd></div>
+            <div><dt className="font-semibold text-ink">C-terminus</dt><dd>{map.terminal}</dd></div>
+          </dl>
+        )}
       </div>
       {showProjection && <SequenceTopologyPlot residues={residues} active={index} hover={setHovered}
         select={select} />}

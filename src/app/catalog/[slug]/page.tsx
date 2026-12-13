@@ -47,6 +47,7 @@ import {
 import { getAreasForPeptide } from '@/lib/research-areas'
 import Figure from '@/components/Figure'
 import { catalogStructure } from '@/lib/peptide-visuals'
+import { sequenceGrid } from '@/lib/incretin-sequence'
 import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
 import IncretinOverview from '@/components/IncretinOverview'
 import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks, referenceEndpoints } from '@/lib/incretins'
@@ -416,7 +417,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </nav>
           </div>
           <ResidueInspectionProvider key={peptide.slug}>
-            <SequencePropertyStrip cTerm={peptide.slug === 'retatrutide' ? view.spec.find(row => row.key === 'cTerm')?.display : undefined} showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
+            <SequencePropertyStrip
+              grid={incretin ? sequenceGrid(incretin.slug) : undefined}
+              cTerm={peptide.slug === 'retatrutide' ? view.spec.find(row => row.key === 'cTerm')?.display : undefined} showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
             <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
               <CompoundStructureCard inlineOnly
                 peptide={peptide}
