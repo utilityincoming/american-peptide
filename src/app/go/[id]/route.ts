@@ -67,8 +67,9 @@ export async function GET(
   // Best-effort, no-PII referral analytics on the single outbound chokepoint
   // (see lib/referrals). Scheduled via after() so a slow or failing store can
   // never delay or break the redirect — the outbound link is the product. The
-  // per-product counter fires only for a real deep link, not a bare ?p= slug.
-  const productSlug = productUrl ? (slug ?? undefined) : undefined
+  // counter accepts only known listings, including homepage-only referrals.
+  const listed = slug && Array.isArray(vendor.peptides) && vendor.peptides.includes(slug)
+  const productSlug = productUrl || listed ? (slug ?? undefined) : undefined
   after(async () => {
     try {
       // A bot's product deep link is not a real intent signal, so bots are

@@ -39,6 +39,11 @@ const revMonthKey = (id: string, ym: string) => `${REV_PREFIX}:v:${id}:${ym}`
 const orderSeenKey = (id: string, orderId: string) => `${CNV_PREFIX}:ord:${id}:${orderId}`
 
 /** Current UTC year-month, e.g. "2026-08". */
+function daily(id: string, metric: string, amount = 1) {
+  const date = new Date().toISOString().slice(0, 10)
+  return kv.hincrby('go:daily:' + date.slice(0, 7), [date, id, metric].join(':'), amount, 100 * 86400)
+}
+
 function utcMonth(d = new Date()): string {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`
 }
@@ -64,6 +69,7 @@ function recentMonths(n: number): string[] {
  */
 export async function recordReferralClick(vendorId: string, slug?: string): Promise<void> {
   const ops: Promise<unknown>[] = [
+    daily(vendorId, 'clicks'),
     kv.incr(vendorAllKey(vendorId)),
     kv.incrWithExpiry(vendorMonthKey(vendorId, utcMonth()), MONTH_TTL_SEC),
   ]
@@ -79,6 +85,7 @@ export async function recordReferralClick(vendorId: string, slug?: string): Prom
  */
 export async function recordBotClick(vendorId: string): Promise<void> {
   await Promise.allSettled([
+    daily(vendorId, 'bots'),
     kv.incr(botAllKey(vendorId)),
     kv.incrWithExpiry(botMonthKey(vendorId, utcMonth()), MONTH_TTL_SEC),
   ])
@@ -119,6 +126,8 @@ export async function recordConversion(input: {
   if (!first) return 'duplicate'
 
   const ops: Promise<unknown>[] = [
+    daily(vendorId, 'sales'),
+    daily(vendorId, 'cents', amountCents),
     kv.incr(cnvAllKey(vendorId)),
     kv.incrWithExpiry(cnvMonthKey(vendorId, utcMonth()), MONTH_TTL_SEC),
     kv.incrBy(revAllKey(vendorId), amountCents), // all-time: no expiry
@@ -162,6 +171,7 @@ export interface CommunityReferralStats {
 }
 
 export interface ReferralStats {
+  trends?: ReturnType<typeof referralTrends>
   generated: string
   persistent: boolean
   months: string[]
@@ -181,11 +191,34 @@ const num = (v: string | null): number => Number(v) || 0
  * one counter per slug the vendor actually published a deep link for. No SCAN,
  * so cost is bounded by the vendor list, not the keyspace.
  */
+export function referralTrends(counts: Record<string, string>, now: Date) {
+  const dates = Array.from({ length: 60 }, (_, i) =>
+    new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10),
+  )
+  return [7, 30].flatMap((days) => VENDORS.filter((v) => v.affiliate?.active).flatMap((v) =>
+    [0, days].map((offset) => {
+      const window = dates.slice(offset, offset + days)
+      const sum = (metric: string) => window.reduce((total, date) =>
+        total + num(counts[[date, v.id, metric].join(':')]), 0)
+      return {
+        vendor: v.id, days, period: offset ? 'previous' : 'current',
+        start: window[days - 1], end: window[0],
+        clicks: sum('clicks'), bots: sum('bots'), sales: sum('sales'), cents: sum('cents'),
+      }
+    }),
+  ))
+}
+
 export async function getReferralStats(monthsBack = 6): Promise<ReferralStats> {
+  const now = new Date()
+  const counts = await Promise.all(recentMonths(3).map((month) => kv.hgetall('go:daily:' + month)))
   const months = recentMonths(monthsBack)
   const vendors = await Promise.all(
     VENDORS.map(async (v): Promise<VendorReferralStats> => {
-      const productSlugs = Object.keys(v.affiliate?.productUrls ?? {})
+      const productSlugs = [...new Set([
+        ...Object.keys(v.affiliate?.productUrls ?? {}),
+        ...(Array.isArray(v.peptides) ? v.peptides : []),
+      ])]
       const [
         allTime,
         monthVals,
@@ -242,6 +275,7 @@ export async function getReferralStats(monthsBack = 6): Promise<ReferralStats> {
   ])
 
   return {
+    trends: referralTrends(Object.assign({}, ...counts), now),
     generated: new Date().toISOString(),
     persistent: kv.persistent,
     months,
