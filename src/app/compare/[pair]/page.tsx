@@ -1,3 +1,4 @@
+import ComparisonEvidence from '@/components/ComparisonEvidence'
 import { ReceptorComparison, ReceptorPanel } from '@/components/graphics/IncretinFigures'
 import { StructureDiagram } from '@/components/graphics/StructureDiagram'
 import { incretins } from '@/lib/incretins'
@@ -223,6 +224,8 @@ export default async function ComparePage({ params }: RouteParams) {
                 </table>
               </div>
             </section>
+
+            {c.aSlug && c.bSlug && <ComparisonEvidence slugs={[c.aSlug, c.bSlug]} />}
 
             {c.incretinFigures && (
               <section>

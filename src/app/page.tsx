@@ -1,3 +1,6 @@
+import { catalogEvidence, matchesEvidence } from '@/lib/catalog-evidence'
+import { getCompoundRecord } from '@/lib/compound-records'
+import { LISTED_PEPTIDES } from '@/lib/peptides'
 import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
@@ -26,6 +29,17 @@ export const metadata: Metadata = {
     ...HOME_META,
   },
 }
+
+const listedEvidence = LISTED_PEPTIDES.map(p => catalogEvidence(getCompoundRecord(p.slug)!))
+const discovery = [
+  { label: 'with PubMed citations', source: 'pubmed', phase: null },
+  { label: 'with registered studies', source: 'trials', phase: null },
+  { label: 'with Phase 3 as the highest listed phase', source: null, phase: '3' },
+].map(({ label, source, phase }) => ({
+  label,
+  href: source ? `/catalog?evidence=${source}` : `/catalog?phase=${phase}`,
+  count: listedEvidence.filter(record => matchesEvidence(record, source, phase)).length,
+}))
 
 const tools = [
   { name: 'Clinical Trials', href: '/trials', description: 'Search ClinicalTrials.gov for peptide studies and open the official records.' },
@@ -106,10 +120,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className={`${container} space-y-16 py-12 sm:space-y-20 sm:py-16`}>
+      <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
+        <nav aria-labelledby="home-evidence">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 id="home-evidence" className="font-serif text-3xl font-medium tracking-tight">Browse by evidence</h2>
+            <Link href="/catalog" className={textLink}>Full catalog <ArrowRight aria-hidden="true" className="size-4" /></Link>
+          </div>
+          <ul className="mt-3 grid divide-y divide-hairline border-t-2 border-ink border-b border-b-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {discovery.map(({ href, label, count }) => (
+              <li key={href}>
+                <Link href={href} className="group flex items-center gap-3 px-2 py-3 hover:bg-wash sm:px-4 sm:py-5">
+                  <span className="min-w-12 font-serif text-3xl font-semibold tabular-nums text-action">{count}</span>
+                  <span className="text-sm font-medium text-ink"><span className="sr-only">catalog entries </span>{label}</span>
+                  <ArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4">
+            <p className="text-sm text-ink-muted">Counts show catalog entries with saved records. Groups overlap.</p>
+            <Link href="/catalog/compare?ids=semaglutide,tirzepatide" className={textLink}>
+              Compare semaglutide and tirzepatide <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+        </nav>
+
         <section aria-labelledby="home-tools">
           <div className="flex flex-wrap items-baseline justify-between gap-x-5">
-            <h2 id="home-tools" className="text-3xl font-medium tracking-tight">Or work directly with the data</h2>
+            <h2 id="home-tools" className="text-3xl font-medium tracking-tight">Research tools</h2>
             <Link href="/tools" className={textLink}>All tools <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </div>
           <ul className="mt-5 border-t-2 border-ink">
