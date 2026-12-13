@@ -3,85 +3,73 @@ import Link from '@/components/HoverPrefetchLink'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { BrandMark } from './BrandMark'
 
-// /sources is deliberately NOT listed here. The sourcing index earns a footer
-// slot only once it shows it helps readers; until then it stays reachable the
-// way it was designed to be found — from the monograph of a compound someone is
-// already reading, plus the sitemap for search. Site-wide navigation is the
-// claim that everyone needs it, and that claim isn't evidenced yet.
-const LINKS = [
-  { href: '/', label: 'Home' },
-  // The sourcing link is web-only: the Play/TWA build ships no affiliate layer.
-  ...(IS_APP_BUILD ? [] : [{ href: '/us-peptides', label: 'Buy Peptides' }]),
-  { href: '/catalog', label: 'Catalog' },
-  { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
-  DESIGN_LAB,
-  { href: '/developers', label: 'Developers / API' },
+const GROUPS = [
+  {
+    title: 'Explore',
+    links: [
+      { href: '/', label: 'Home' },
+      { href: '/catalog', label: 'Catalog' },
+      // The Play/TWA build ships no affiliate layer. /sources stays contextual.
+      ...(IS_APP_BUILD ? [] : [{ href: '/us-peptides', label: 'Buy Peptides' }]),
+    ],
+  },
+  {
+    title: 'Research tools',
+    links: [
+      { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
+      DESIGN_LAB,
+      { href: '/developers', label: 'Developers / API' },
+    ],
+  },
+  {
+    title: 'Company',
+    inlineOnMobile: true,
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/methodology', label: 'Methodology' },
+      { href: '/about/contact', label: 'Contact' },
+    ],
+  },
 ]
 
-// Institutional trust links — who we are, how the data is made, how to reach us,
-// and the privacy policy. Unlike the product/hub links above, these are the
-// pages every reader and crawler expects to find in a footer, so they belong in
-// site-wide navigation on their own merits. Keeping them here gives /privacy its
-// only internal link and lifts /about and /about/contact out of near-orphan
-// depth (contact was reachable only from about, about only from contact) — so
-// search stops indexing the trust pages ahead of the site's own wayfinding.
-// Shown on every build: the Play/TWA wrapper needs the privacy link in
-// particular, and "how the numbers are made" is the whole thesis of the site.
-const COMPANY_LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/methodology', label: 'Methodology' },
-  { href: '/about/contact', label: 'Contact' },
-  { href: '/privacy', label: 'Privacy' },
-]
+const footerLink = 'inline-flex min-h-11 w-fit items-center text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:underline'
 
 export default function Footer() {
   return (
-    <footer className="site-shell border-t border-hairline bg-surface py-10">
-      <div className="site-shell-container space-y-5">
-        <BrandMark />
-
-        <nav aria-label="Site resources" className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-muted">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="transition-colors hover:text-ink"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <section aria-labelledby="footer-resource-heading" className="rounded-xl border border-hairline bg-panel px-4 py-4 sm:px-5">
-          <h2 id="footer-resource-heading" className="mb-2 text-sm font-semibold text-accent">
-            Using this resource
-          </h2>
-          <div className="max-w-[72ch] space-y-2 text-sm leading-relaxed text-ink-muted">
-            <p>
+    <footer className="site-shell border-t-[3px] border-[var(--hue-mint)] bg-surface pt-7 pb-4 lg:pt-11">
+      <div className="site-shell-container">
+        <div className="grid grid-cols-[1fr_1.3fr] gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-[2.75fr_0.85fr_1.3fr_0.8fr] lg:gap-x-10">
+          <div className="col-span-full lg:col-span-1">
+            <BrandMark className="min-h-11 w-fit [&>span]:text-lg" />
+            <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-muted">
               Explore peptide science through cited references, research tools, and AI-assisted
               summaries. Check summaries against the original sources and validate computational
               predictions independently before relying on them in your research.
             </p>
-            <p>
-              AmericanPeptide is for research and education only and does not provide medical advice.
-            </p>
           </div>
-        </section>
-
-        <div className="flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <nav aria-label="About AmericanPeptide" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-muted">
-            {COMPANY_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="transition-colors hover:text-ink"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-
-          <p className="text-xs text-ink-muted">© 2026 AmericanPeptide.com</p>
+          {GROUPS.map(({ title, links, inlineOnMobile }) => (
+            <nav key={title} aria-label={title} className={inlineOnMobile
+              ? 'col-span-full border-t border-hairline-strong pt-3 sm:col-span-1 sm:border-0 sm:pt-0'
+              : 'min-w-0'}>
+              <h2 className={`flex min-h-11 items-center font-serif text-lg font-semibold text-accent ${inlineOnMobile ? 'max-sm:sr-only' : ''}`}>
+                {title}
+              </h2>
+              <ul className={inlineOnMobile ? 'flex flex-wrap gap-x-5 text-sm sm:block' : 'text-sm'}>
+                {links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href} className={footerLink}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-col gap-2 border-t border-hairline-strong pt-4 text-sm text-ink-muted sm:mt-7 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <p>AmericanPeptide is for research and education only and does not provide medical advice.</p>
+          <div className="flex flex-wrap items-center justify-between gap-x-5">
+            <Link href="/privacy" className={footerLink}>Privacy</Link>
+            <p>© 2026 AmericanPeptide.com</p>
+          </div>
         </div>
       </div>
     </footer>
