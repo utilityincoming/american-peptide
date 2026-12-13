@@ -29,7 +29,7 @@ function comparisonNote(pair: [HomeEntry, HomeEntry]) {
   return 'The featured studies address different research questions. They cannot establish relative effectiveness.'
 }
 
-export default function AtlasComparison({ pair }: { pair: [HomeEntry, HomeEntry] }) {
+export default function AtlasComparison({ pair, suffix = '' }: { pair: [HomeEntry, HomeEntry]; suffix?: string }) {
   const [a, b] = pair
   const difference = Number(Math.abs(a.mass - b.mass).toFixed(2))
   return (
@@ -38,7 +38,7 @@ export default function AtlasComparison({ pair }: { pair: [HomeEntry, HomeEntry]
         <h2 id="atlas-comparison" className="font-serif text-2xl font-semibold">Structure and mechanism</h2>
         <div className="flex min-w-0 flex-wrap items-center gap-x-5 text-sm font-medium text-accent">
           <Link href="/#atlas" className="inline-flex min-h-11 items-center hover:underline">Atlas</Link>
-          <Link href={comparisonHref([b.slug, a.slug])} className="inline-flex min-h-11 items-center hover:underline">Swap sides</Link>
+          <Link href={comparisonHref([b.slug, a.slug]) + suffix} className="inline-flex min-h-11 items-center hover:underline">Swap sides</Link>
           <CopyComparison key={a.slug} href={comparisonHref([a.slug, b.slug])} />
         </div>
       </div>

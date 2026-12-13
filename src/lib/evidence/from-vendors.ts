@@ -117,11 +117,11 @@ export interface CompoundSourceReconciliation {
   sources: ReconciledVendorSource[]
   /** Reconciled sources grouped by vendor transparency band (`3P` → `VEN` → `COMM`). */
   groups: ReconciledTierBand[]
-  /** Load-bearing sourcing purity claims (`3P` / `VEN` / `COMM`). Empty when unreconciled. */
+  /** Dated sourcing claims eligible for the evidence floor. */
   purityClaims: Claim[]
   /** Highest sourcing tier available for this compound, or null when unreconciled. */
   topSourceTier: Tier | null
-  /** Weakest load-bearing sourcing floor (`computeEvidenceFloor(purityClaims)`), or null when unreconciled. */
+  /** Weakest load-bearing sourcing floor or null without dated claims. */
   sourcingFloor: EvidenceFloor | null
   /** Count of reconciled sources per claim tier (`third_party`, `vendor_reported`, `community`). */
   tierCounts: Partial<Record<Tier, number>>
@@ -188,7 +188,8 @@ export function reconcileCompoundSources(
     }
   }).filter((g) => g.sources.length > 0)
 
-  const purityClaims = sources.map((s) => s.claim)
+  // Keep vendor statements visible, but only dated evidence can support the floor.
+  const purityClaims = sources.map(s => s.claim).filter(claim => claim.provenance.retrieved_at)
   const sourcingFloor = computeEvidenceFloor(purityClaims)
   const topSourceTier = sources.length > 0 ? sources[0].tier : null
 

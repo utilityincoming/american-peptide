@@ -207,6 +207,8 @@ export interface AuditReport {
     totalClaimsAudited: number
     schemaValidClaims: number
     schemaInvalidClaims: number
+    eligibleClaims: number
+    eligibleFindings: number
     normativeViolations: number
     staleWindowWarnings: number
     staleWindowSourceCount: number
@@ -580,6 +582,8 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   }
 
   // Validate every collected claim against schema-0.1.1.json and normative rules
+  let eligibleClaims = 0
+  let eligibleFindings = 0
   let schemaValidClaims = 0
   let schemaInvalidClaims = 0
   let normativeViolations = 0
@@ -592,6 +596,13 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     const schemaErrs = validateAgainstJsonSchema(item.claim, item.sourceId)
     const normErrs = checkNormativeClaimRules(item.claim, item.sourceId, now)
 
+    // Preserve the full raw audit while checking the subset eligible for publication.
+    const withdrawn = item.surface === 'recon-preset' && item.claim.estimate_kind === 'commercial'
+    const undated = item.surface === 'vendor-purity' && !item.claim.provenance.retrieved_at
+    if (!withdrawn && !undated) {
+      eligibleClaims++
+      if (schemaErrs.length || normErrs.length) eligibleFindings++
+    }
     if (schemaErrs.length === 0) {
       schemaValidClaims++
     } else {
@@ -634,8 +645,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     }
 
     if (hasSourcingPage(peptide.slug)) {
-      const sVendors = getVendorsForPeptide(peptide.slug)
-      const sClaims = sVendors.map(vendorPurityClaim)
+      const sClaims = reconcileCompoundSources(peptide.slug, { now }).purityClaims
       const sCheck = verifyFloorNeverExceedsWeakest(
         `sources:${peptide.slug}`,
         sClaims,
@@ -692,10 +702,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
 
     const mClaims = catalogClaims(p)
     const monographFloor = computeEvidenceFloor(mClaims, isLoadBearing)?.floor ?? null
-    const sourcingFloor =
-      vendors.length > 0
-        ? (computeEvidenceFloor(vendors.map(vendorPurityClaim))?.floor ?? null)
-        : null
+    const sourcingFloor = reconcileCompoundSources(p.slug, { now }).sourcingFloor?.floor ?? null
 
     const listed = listedSet.has(p.slug)
     const missing3p = thirdPartyVendors.length === 0
@@ -755,6 +762,8 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
       totalClaimsAudited: auditedClaims.length,
       schemaValidClaims,
       schemaInvalidClaims,
+      eligibleClaims,
+      eligibleFindings,
       normativeViolations,
       staleWindowWarnings,
       staleWindowSourceCount: staleWindowSources.size,
@@ -792,6 +801,7 @@ function formatTerminalReport(report: AuditReport, topN: number): string {
   lines.push(`  Schema:             ${report.schemaPath}`)
   lines.push(`  Catalog compounds:  ${s.totalCatalogCompounds} total (${s.listedCatalogCompounds} listed)`)
   lines.push(`  Raw claims audited: ${s.totalClaimsAudited} (${s.schemaValidClaims} schema-valid, ${s.schemaInvalidClaims} schema-invalid)`)
+  lines.push(`  Publication check:  ${s.eligibleFindings} claim(s) with findings among ${s.eligibleClaims} eligible claims`)
   lines.push(`  Floor invariants:   ${s.floorChecksPassed} passed, ${s.floorChecksFailed} failed`)
   lines.push(`  Normative errors:   ${s.normativeViolations} scope-note / floor violations`)
   lines.push(`  Window findings:    ${s.staleWindowWarnings} overdue claim(s) across ${s.staleWindowSourceCount} source record(s)`)
@@ -823,7 +833,7 @@ function formatTerminalReport(report: AuditReport, topN: number): string {
     lines.push(`  • ${vc.vendorName.padEnd(20)} [${vc.shortTier.padEnd(4)}] purity=${String(val).padEnd(11)} date=${dt}`)
   }
   lines.push(
-    `  Displayed floor:    ${report.ghkCuReconciliation.computedFloor} (${
+    `  Displayed floor:    ${report.ghkCuReconciliation.computedFloor ?? 'no dated claims'} (${
       report.ghkCuReconciliation.floorMatchesWeakestLoadBearing ? '✓ matches weakest load-bearing claim' : '✗ VIOLATION'
     })`,
   )

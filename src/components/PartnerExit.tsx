@@ -19,7 +19,6 @@ export default function PartnerExit({ slug, compoundName }: { slug?: string; com
       )}
       <nav aria-label="Research next steps" className="flex flex-wrap gap-x-5 gap-y-2">
         <Link className="underline" href="/tools/coa-decoder">Check a certificate of analysis</Link>
-        <Link className="underline" href={slug ? '/buy?compound=' + slug : '/buy'}>Partner resources and recent compounds</Link>
       </nav>
     </footer>
   )

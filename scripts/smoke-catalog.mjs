@@ -348,6 +348,18 @@ try {
       await page.waitForURL(origin + '/catalog/compare?ids=bpc-157,semaglutide')
       await page.getByRole('heading', { level: 1, name: 'BPC-157 vs Semaglutide', exact: true }).waitFor()
 
+      assert.equal(await page.locator('footer a[href^="/buy"]').count(), 0)
+      await page.goto(origin + '/catalog/compare?ids=semaglutide,tirzepatide&area=weight-loss&mechanism=GLP-1&fda=yes')
+      await page.getByText(/GLP-1R across all selections/).waitFor()
+      const picker = page.locator('#find-compounds')
+      await picker.getByRole('combobox', { name: 'Highest listed phase' }).selectOption('4')
+      await picker.getByRole('button', { name: 'Filter matches' }).click()
+      await page.waitForURL(url => url.searchParams.get('phase') === '4')
+      await picker.getByRole('link', { name: '+ Liraglutide' }).click()
+      await page.waitForURL(url => url.searchParams.get('ids') === 'semaglutide,tirzepatide,liraglutide')
+      assert.equal(new URL(page.url()).searchParams.get('mechanism'), 'GLP-1')
+      await assertNoOverflow(page, 'Three-way comparison with discovery filters')
+
       await page.goto(origin + '/catalog?q=Ozempic&category=metabolic&utm_source=smoke#catalog')
       await page.waitForFunction(() => document.querySelector('input[type=search]')?.value === 'Ozempic')
       await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor()
