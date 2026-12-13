@@ -268,6 +268,13 @@ try {
 
       await page.getByRole('heading', { name: 'Research peptide catalog' }).waitFor()
       await assertNoOverflow(page, '/catalog')
+      const footer = page.locator('footer.site-shell')
+      for (const name of ['Explore', 'Research tools', 'Company']) {
+        assert.equal(await footer.getByRole('navigation', { name: 'Footer · ' + name, exact: true }).count(), 1)
+      }
+      assert.equal(await footer.getByRole('link', { name: 'Privacy' }).getAttribute('href'), '/privacy')
+      assert.match(await footer.innerText(), /for research and education only and does not provide medical advice/)
+      assert(await footer.locator('a').evaluateAll(links => links.every(link => link.getBoundingClientRect().height >= 44)))
       const search = page.getByRole('searchbox', { name: 'Search name, alias, or sequence' })
       const searchBox = await search.boundingBox()
       assert(searchBox && searchBox.y >= 0 && searchBox.y + searchBox.height <= viewport.height)
