@@ -1,3 +1,4 @@
+import ResearchFigure from '@/components/graphics/ResearchFigure'
 import { ESTIMAND_ROWS, strategyLabels } from '@/lib/estimands'
 import { Receptors } from '@/components/graphics/IncretinFigures'
 import { incretinFor } from '@/lib/incretins'
@@ -513,6 +514,7 @@ export default function GLP1Page() {
                   </div>
                 ))}
               </div>
+              <ResearchFigure kind="receptors" />
             </section>
 
             {/* Comparison Table */}

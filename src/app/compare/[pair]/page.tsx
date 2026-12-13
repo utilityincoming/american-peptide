@@ -1,3 +1,4 @@
+import ResearchFigure from '@/components/graphics/ResearchFigure'
 import { Receptors } from '@/components/graphics/IncretinFigures'
 import { StructureDiagram } from '@/components/graphics/StructureDiagram'
 import { incretins } from '@/lib/incretins'
@@ -231,6 +232,7 @@ export default async function ComparePage({ params }: RouteParams) {
                 <div className="grid items-start gap-3 md:grid-cols-3">
                   {incretins.map(compound => <Receptors key={compound.slug} compound={compound} />)}
                 </div>
+                <ResearchFigure kind="receptors" />
               </section>
             )}
 

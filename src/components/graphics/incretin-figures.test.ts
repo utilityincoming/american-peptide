@@ -30,7 +30,7 @@ describe('incretin illustrations', () => {
   })
 
   it('keeps cited endpoints in the text table including the registered TRIUMPH-4 placebo', () => {
-    const table = renderToStaticMarkup(createElement(TrialCharts)).split('<tbody>')[1]
+    const table = renderToStaticMarkup(createElement(TrialCharts)).split('<tbody>')[1].split('</tbody>')[0]
     expect(table.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim())
       .toBe('STEP-1 Treatment-regimen estimand 68 −14.9% −2.4% SURMOUNT-1 Efficacy estimand 72 −22.5% −2.4% TRIUMPH-4 Efficacy estimand 68 −28.7% −2.1%')
   })

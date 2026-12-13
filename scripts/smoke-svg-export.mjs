@@ -28,6 +28,30 @@ try {
     assert.equal(summary[1], 210)
     assert.match(summary[2], /CC BY 4\.0/)
   }
+
+  for (const [path, label, kind, citation] of [
+    ['/catalog/semaglutide', 'trial chart', 'trials', 'NCT05931367'],
+    ['/compare/semaglutide-vs-tirzepatide', 'receptor comparison', 'receptors', 'GCGR'],
+  ]) {
+    await page.goto(origin + path)
+    for (const format of ['SVG', 'PNG']) {
+      const exporting = page.waitForEvent('download', { timeout: 15000 })
+      await page.getByRole('button', { name: `Download ${label} as ${format}` }).click()
+      const file = await exporting
+      assert.equal(file.suggestedFilename(), `americanpeptide-incretin-${kind}.${format.toLowerCase()}`)
+      const bytes = await readFile(await file.path())
+      if (format === 'SVG') {
+        const xml = bytes.toString()
+        assert(xml.includes(citation) && xml.includes('RESEARCH USE ONLY'))
+        assert(xml.includes('AmericanPeptide') && !xml.includes('var(--'))
+        assert(await page.evaluate(source =>
+          new DOMParser().parseFromString(source, 'image/svg+xml').documentElement.localName === 'svg', xml))
+      } else {
+        assert.equal(bytes.toString('ascii', 1, 4), 'PNG')
+        assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [2400, 1600])
+      }
+    }
+  }
 } finally {
   await browser.close()
 }
