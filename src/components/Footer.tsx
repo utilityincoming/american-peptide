@@ -48,7 +48,7 @@ export default function Footer() {
             </p>
           </div>
           {GROUPS.map(({ title, links, inlineOnMobile }) => (
-            <nav key={title} aria-label={title} className={inlineOnMobile
+            <nav key={title} aria-label={`Footer · ${title}`} className={inlineOnMobile
               ? 'col-span-full border-t border-hairline-strong pt-3 sm:col-span-1 sm:border-0 sm:pt-0'
               : 'min-w-0'}>
               <h2 className={`flex min-h-11 items-center font-serif text-lg font-semibold text-accent ${inlineOnMobile ? 'max-sm:sr-only' : ''}`}>

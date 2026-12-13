@@ -270,7 +270,7 @@ try {
       await assertNoOverflow(page, '/catalog')
       const footer = page.locator('footer.site-shell')
       for (const name of ['Explore', 'Research tools', 'Company']) {
-        assert.equal(await footer.getByRole('navigation', { name, exact: true }).count(), 1)
+        assert.equal(await footer.getByRole('navigation', { name: 'Footer · ' + name, exact: true }).count(), 1)
       }
       assert.equal(await footer.getByRole('link', { name: 'Privacy' }).getAttribute('href'), '/privacy')
       assert.match(await footer.innerText(), /for research and education only and does not provide medical advice/)
