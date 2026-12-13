@@ -29,7 +29,8 @@ import {
   type SyntheticFeature,
   type SynthesisDifficulty,
 } from '@/lib/peptide-taxonomy'
-import type { CatalogCard } from '@/lib/catalog-card'
+import { matchesEvidence, sources, stages, type CatalogEvidence } from '@/lib/catalog-evidence'
+import type { CatalogCard as BaseCard } from '@/lib/catalog-card'
 import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
@@ -38,6 +39,8 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
 const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent underline-offset-4 sm:text-sm hover:underline'
+type CatalogCard = BaseCard & { evidence: CatalogEvidence }
+
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
 
 // Synthetic-feature facet — derived from the catalog so the chip row stays in
@@ -80,7 +83,7 @@ function getServerFilterSearch() {
 }
 
 function updateFilters(
-  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact', string | null>>,
+  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase', string | null>>,
   history: 'push' | 'replace' = 'push',
 ) {
   const url = new URL(window.location.href)
@@ -125,6 +128,8 @@ export default function CatalogBrowser({
     getServerFilterSearch,
   )
   const params = new URLSearchParams(search)
+  const evidence = sources.find(([key]) => key === params.get('evidence'))
+  const phase = stages.find(([key]) => key === params.get('phase'))
   const query = params.get('q') ?? ''
   const category = normalizeCatalogQuery(params.get('category'))
   const active = CATEGORIES.find((c) => c.id === category)?.id ?? null
@@ -208,6 +213,7 @@ export default function CatalogBrowser({
   // the full catalog so unlisted entries stay findable by name/alias.
   const source = q ? peptides : listed
   const filtered = source.filter((p) => {
+    if (!matchesEvidence(p.evidence, evidence?.[0] ?? null, phase?.[0] ?? null)) return false
     if (active && !p.categories.includes(active)) return false
     if (feature && !(p.syntheticFeatures ?? []).includes(feature)) return false
     if (!matchesFacets(p, params)) return false
@@ -216,7 +222,7 @@ export default function CatalogBrowser({
   })
 
   function clearFilters() {
-    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null })
+    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null })
   }
 
   const chips = [
@@ -228,6 +234,8 @@ export default function CatalogBrowser({
     ['maxDa', params.get('maxDa') && `Max ${params.get('maxDa')} Da`],
     ['sequence', params.get('sequence') && `Sequence listed: ${params.get('sequence')}`],
     ['fda', params.get('fda') && `FDA approved: ${params.get('fda')}`],
+    ['evidence', evidence?.[1]],
+    ['phase', phase?.[1]],
     ['exact', exact && 'Exact motif'],
   ] as const
   const hasFilters = chips.some(([, label]) => label)
@@ -366,6 +374,25 @@ export default function CatalogBrowser({
       {/* ── Results toolbar ── */}
       <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <div className="mb-3 grid gap-2 border-l-2 border-accent bg-wash p-3 min-[360px]:grid-cols-2 lg:grid-cols-[14rem_14rem_1fr] lg:items-end">
+            <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+              Evidence source
+              <select className={filterField} value={evidence?.[0] ?? ''} onChange={e => updateFilters({ evidence: e.target.value })}>
+                <option value="">All sources</option>
+                {sources.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+            </label>
+            <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+              Highest listed phase
+              <select className={filterField} value={phase?.[0] ?? ''} onChange={e => updateFilters({ phase: e.target.value })}>
+                <option value="">All phases</option>
+                {stages.filter(([key]) => peptides.some(p => p.evidence.stage === key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+            </label>
+            <p className="text-sm leading-relaxed text-ink-muted min-[360px]:col-span-2 lg:col-span-1 lg:pb-1">
+              Counts reflect saved PubMed and ClinicalTrials.gov records. A registered phase does not establish efficacy or FDA approval.
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
             <div className="flex min-w-0 flex-wrap items-center gap-2 tabular-nums">
               <span role="status" className="font-medium text-ink">{filtered.length} {hasFilters ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'peptide' : 'peptides')}</span>
@@ -495,7 +522,7 @@ export default function CatalogBrowser({
                       </ul>
                     ) : (
                       <div className="relative overflow-x-auto">
-                      <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+                      <table className="w-full min-w-[50rem] border-collapse text-left text-sm">
                         <caption className="sr-only">{group.label}</caption>
                         <thead>
                           <tr className="bg-wash text-micro text-ink-muted">
@@ -503,6 +530,7 @@ export default function CatalogBrowser({
                             <th scope="col" className="py-2 pr-4 font-medium">Category</th>
                             <th scope="col" className="py-2 pr-4 text-right font-medium">Mass (Da)</th>
                             <th scope="col" className="py-2 pr-4 text-right font-medium">Length (aa)</th>
+                            <th scope="col" className="py-2 pr-4 font-medium">Evidence</th>
                             <th scope="col" className="py-2 pr-4 font-medium">Status</th>
                             <th scope="col" className="py-2 font-medium"><span className="sr-only">Compare</span></th>
                           </tr>
@@ -618,6 +646,27 @@ function VialThumbnail({ slug }: { slug: string }) {
   )
 }
 
+function EvidenceLine({ record }: { record: CatalogEvidence }) {
+  const { citations, studies, stage } = record
+  const label = stages.find(([key]) => key === stage)?.[1]
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums text-ink-muted">
+      <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+        {studies > 0 && stage !== 'unphased' && (
+          <svg aria-hidden="true" viewBox="0 0 40 12" className="h-3 w-10 text-accent">
+            <path d="M4 6H36" stroke="currentColor" opacity=".45" />
+            {[4, 12, 20, 28, 36].map((x, i) => (
+              <circle key={x} cx={x} cy="6" r={stage === stages[i][0] ? 3.5 : 1.5} fill="currentColor" />
+            ))}
+          </svg>
+        )}
+        {label}
+      </span>
+      <span>{studies > 0 && <>{studies} {studies === 1 ? 'study' : 'studies'} · </>}{citations} {citations === 1 ? 'citation' : 'citations'}</span>
+    </div>
+  )
+}
+
 function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   return (
     <li className={
@@ -627,7 +676,7 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
       <div className="flex items-start gap-2">
         <VialThumbnail slug={peptide.slug} />
         <div className="min-w-0 flex-1 wrap-anywhere">
-          <h3 className="text-xl font-semibold tracking-tight">
+          <h3 className="font-serif text-[1.375rem] leading-tight font-semibold">
             <Link
               {...resultLinkProps(peptide.slug, href)}
               aria-label={`View ${peptide.name}`}
@@ -643,7 +692,10 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
         </div>
       </div>
       <p className="mt-2 mb-3 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-hairline">
+      <div className="mt-auto border-y border-hairline bg-wash px-2 py-2.5">
+        <EvidenceLine record={peptide.evidence} />
+      </div>
+      <div className="flex items-center justify-between gap-2">
         <div className="py-2 text-xs text-ink-muted">
           <p className="font-scientific font-medium text-ink tabular-nums">{metaLine(peptide)}</p>
           <p className="flex flex-wrap gap-x-2">
@@ -678,6 +730,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
         {peptide.molecularWeight != null ? peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}
       </td>
       <td className="py-3 pr-4 text-right font-scientific tabular-nums">{count || '—'}</td>
+      <td className="py-3 pr-4"><EvidenceLine record={peptide.evidence} /></td>
       <td className="py-3 pr-4">
         {peptide.fdaApproved ? <span className="font-semibold text-accent">FDA</span> : <span className="text-ink-muted">Research</span>}
       </td>

@@ -1,4 +1,4 @@
-const filterKeys = ['q', 'category', 'synthesis', 'difficulty', 'minDa', 'maxDa', 'fda', 'sequence', 'exact'] as const
+const filterKeys = ['q', 'category', 'synthesis', 'difficulty', 'minDa', 'maxDa', 'fda', 'sequence', 'exact', 'evidence', 'phase'] as const
 
 function catalogFilters(search: string) {
   const source = new URLSearchParams(search)
