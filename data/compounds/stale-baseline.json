@@ -13,17 +13,12 @@
     "cjc-1295-no-dac.compoundingStatus",
     "cjc-1295-with-dac.compoundingStatus",
     "dsip.compoundingStatus",
-    "ghrp-2.compoundingStatus",
-    "ghrp-6.compoundingStatus",
     "ipamorelin.compoundingStatus",
-    "kisspeptin-10.compoundingStatus",
     "kpv.compoundingStatus",
     "liraglutide.compoundingStatus",
-    "mk-677.compoundingStatus",
     "semax.compoundingStatus",
     "sermorelin.compoundingStatus",
-    "tb-500.compoundingStatus",
-    "tesamorelin.compoundingStatus"
+    "tb-500.compoundingStatus"
   ],
   "seedings": [
     {

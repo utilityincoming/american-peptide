@@ -62,7 +62,7 @@ export function vendorPurityClaim(v: Vendor): Claim {
     value: pct ?? 'not stated',
     unit: pct != null ? '%' : undefined,
     tier,
-    freshness: 'current',
+    freshness: v.trust.coaDate ? 'current' : 'stale',
     estimate_kind: 'purity',
     scope_note: scopeNote,
     provenance: {

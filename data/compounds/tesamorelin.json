@@ -39,8 +39,8 @@
     "value": "approved-drug",
     "detail": "Approved as Egrifta in 2010 for HIV-associated lipodystrophy. The compounding question does not arise in the same way for an approved product.",
     "since": "2010-11-10",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
     "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505"
   },
   "trials": {

@@ -15,6 +15,7 @@ import OfflineStatus from '@/components/OfflineStatus'
 import FaqAccordion from '@/components/FaqAccordion'
 import { RECON_FAQS } from './faqs'
 import { mgToMcg, reconstitute } from '@/lib/reconstitution'
+import PresetReview from '@/components/PresetReview'
 import { RECON_PRESETS } from '@/lib/reconstitution-presets'
 import { SCOPE_NOTES } from '@/lib/evidence/types'
 import { refLookup, type PeptideRef } from '@/lib/peptide-ref'
@@ -219,6 +220,7 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
               >
                 Back to monograph →
               </Link>
+              <PresetReview slug={compoundCtx.slug} />
             </div>
           )}
 
