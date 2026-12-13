@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
-/* Shared theme roles. Dark basalt is the default; html.light applies the
-   archival light palette. Category accents keep their existing semantic roles. */
+/* Atlantic surfaces, scientific links and primary actions. */
 :root {
-  --ink-primary: #F4F8F6;          /* soft white — easier on long reads than pure white */
-  --surface-base: #121C18;      /* page background — lifted basalt so green separates */
-  --surface-subtle: #0A100E; /* deepest background (footers, code wells) */
-  --surface-elevated: #1A2822;        /* raised solid panels */
-  --accent-primary: #7EE0B5;       /* leaf green — text, links, and filled controls */
+  --ink-primary: #F4F3EA;
+  --surface-base: #0A1A2B;
+  --surface-subtle: #071423;
+  --surface-elevated: #132B42;
+  --accent-primary: #78D4FF;
+  --action: #FF9296;
+  --wash: #10273D;
+  --mast: #0A1A2B;
   --accent-terra: #C97B4A; /* terracotta / canyon-clay brand accent */
   --accent-ocean: #4A90B8; /* two-oceans map blue, brand accent */
   /* Category accents — bright on dark; darkened in light for text contrast.
@@ -31,8 +33,8 @@
   /* Text set on a solid --hue-* or category-accent fill. */
   --on-hue: #06120E;
   /* Chart series, gridlines and axis labels (recharts components). */
-  --chart-1: #7EE0B5;
-  --chart-2: #7DD3FC;
+  --chart-1: #78D4FF;
+  --chart-2: #7EE0B5;
   --chart-3: #C4B5FD;
   --chart-4: #F9A8D4;
   --chart-5: #FDE68A;
@@ -47,10 +49,10 @@
   --fill: rgba(255, 255, 255, 0.025);           /* subtle panel/control fill */
   --fill-strong: rgba(255, 255, 255, 0.05);     /* hover/active fill */
 
-  --ink-secondary: #B0BCB6;
-  /* Muted small text (text-ink-subtle): primary ink at 58% over the dark surfaces, enough to clear 4.5:1 on tinted panels too. */
+  --ink-secondary: #B0C6D8;
+  /* Muted small text (text-ink-subtle): primary ink at 62% over the dark surfaces, enough to clear 4.5:1 on tinted panels too. */
   --ink-subtle: var(--ink-faint);
-  --ink-faint: color-mix(in oklab, var(--ink-primary) 58%, transparent);
+  --ink-faint: color-mix(in oklab, var(--ink-primary) 62%, transparent);
   --research-notice: #282216;
   --research-notice-ink: #F4D69A;
   --research-notice-border: #775D31;
@@ -61,16 +63,17 @@
 }
 
 html.light {
-  --ink-primary: #111315;
-  --ink-secondary: #4C5054;
-  /* 55% of #111315 composites to ~#797a7a on the #F8F8F6 surface (4.0:1, under
-     WCAG AA's 4.5:1). 62% clears 4.5:1 on the surface, white panels and #EFEFEB. */
+  --ink-primary: #112F50;
+  --ink-secondary: #405C74;
   --ink-subtle: var(--ink-faint);
-  --ink-faint: color-mix(in oklab, var(--ink-primary) 62%, transparent);
-  --surface-base: #F8F8F6;
-  --surface-subtle: #EFEFEB;
+  --ink-faint: #50677C;
+  --surface-base: #FFFDF7;
+  --surface-subtle: #F2F2EB;
   --surface-elevated: #FFFFFF;
-  --accent-primary: #1D4ED8;
+  --accent-primary: #006492;
+  --action: #AA303E;
+  --wash: #F2F2EB;
+  --mast: #112F50;
   --research-notice: #FFF8E9;
   --research-notice-ink: #53370E;
   --research-notice-border: #C7A669;
@@ -91,8 +94,8 @@ html.light {
   --code-bg: var(--surface-subtle);
   --on-hue: #FFFFFF;
   /* Deep enough for 3:1 as lines/bars and 4.5:1 where a series colours text. */
-  --chart-1: #047857;
-  --chart-2: #0369A1;
+  --chart-1: #006492;
+  --chart-2: #047857;
   --chart-3: #7C3AED;
   --chart-4: #BE185D;
   --chart-5: #A16207;
@@ -137,7 +140,7 @@ html.light {
   --measurement-caution: var(--residue-special);
   --measurement-overflow: var(--residue-acidic);
   --residue-neutral: var(--ink);
-  --residue-hydrophobic: var(--accent-primary);
+  --residue-hydrophobic: var(--hue-green);
   --residue-polar: var(--accent-blue);
   --residue-basic: var(--accent-purple);
   --residue-acidic: var(--accent-red);
@@ -189,6 +192,8 @@ html.light {
 }
 
 @theme inline {
+  --color-action: var(--action);
+  --color-wash: var(--wash);
   --color-ink-faint: var(--ink-faint);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -674,9 +679,44 @@ body {
 .monograph .reading > * + * { margin-top: 4rem; }
 .monograph :is(.bench-panel, figure) { border-radius: var(--radius-md); }
 @media (width < 64rem) {
-  [data-helix] { gap: .75rem; }
-  [data-helix] > div:first-child { display: contents; }
-  [data-helix] > div:first-child > :nth-child(n+4) { order: 2; margin-top: 0; }
-  [data-helix] dd { font-size: var(--text-small); }
-  [data-helix] dl > div { padding-block: .5rem; }
+  [data-compound-identity] { gap: .75rem; }
+  [data-compound-identity] > div:first-child { display: contents; }
+  [data-compound-identity] > div:first-child > :nth-child(n+4) { order: 2; margin-top: 0; }
+}
+
+/* Keep legacy muted text legible on ivory and tinted panels. */
+@layer utilities {
+  :where(html.light) :is(.text-ink\/60, .text-ink\/65) { color: var(--ink-subtle); }
+}
+
+/* The masthead stays navy when the reading surface switches to ivory. */
+header.site-shell {
+  --surface: var(--mast);
+  --panel: #132B42;
+  --ink: #FFFDF7;
+  --ink-muted: #DCE6F0;
+  --ink-subtle: #CFDFEC;
+  --accent: #91DCFF;
+  --hairline: #FFFFFF38;
+  --fill: #FFFFFF0A;
+  --fill-strong: #FFFFFF1A;
+  color: var(--ink);
+}
+
+.atlantic-brand > div { background: transparent; }
+.atlantic-brand svg { width: 100%; height: 100%; color: #F9A4A1; }
+.atlantic-brand > span { font: 500 clamp(1rem, 2.1vw, 1.35rem) var(--font-spectral), Georgia, serif; }
+.atlantic-brand span span { color: inherit; }
+
+[data-compound-identity] dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .65rem 0;
+}
+[data-compound-identity] dd {
+  color: var(--accent);
+  font-size: var(--text-small);
+  text-align: right;
 }

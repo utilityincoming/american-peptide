@@ -97,7 +97,13 @@ async function checkMonographs() {
   }
 
   await visit('/')
-  await checkArtwork('')
+  const coast = page.locator('main svg[data-atlantic-coast][aria-hidden="true"]')
+  assert(await coast.isVisible())
+  assert.equal(await coast.locator('use').count() > 0, true)
+  const share = await fetch(origin + '/opengraph-image')
+  assert.equal(share.headers.get('content-type'), 'image/png')
+  const image = Buffer.from(await share.arrayBuffer())
+  assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
   for (const slug of ['bpc-157', 'ghk-cu', 'tb-500', 'tesamorelin', 'ipamorelin', 'mots-c', 'epitalon', 'pt-141']) {
     await visit('/catalog/' + slug)
     await checkArtwork('/catalog/' + slug)
@@ -137,7 +143,7 @@ async function checkMonographs() {
     assert.deepEqual(retired, [], slug + ' monograph styles')
     assert.deepEqual(await page.getByRole('navigation', { name: 'On this monograph' }).locator('a').allTextContents(), await headings.allTextContents())
     const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
-    assert.equal(await page.locator('[data-helix] figure circle[data-residue]').count(), record.sequence.value.length)
+    assert.equal(await page.locator('[data-compound-identity] details figure circle[data-residue]').count(), record.sequence.value.length)
     const dates = await page.locator('main p').filter({ hasText: /^Last verified/ })
       .locator('time').evaluateAll(times => times.map(time => time.dateTime))
     assert.deepEqual(dates, [record.lastVerified, record.lastVerified], slug + ' header and dossier')

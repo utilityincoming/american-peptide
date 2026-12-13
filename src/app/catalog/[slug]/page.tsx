@@ -311,7 +311,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       </header>
 
       {/* ── Title block: summary left, key facts right ── */}
-      <section className="hero-band">
+      <section className={incretin ? 'hero-band bg-wash' : 'hero-band'}>
         <div className="mx-auto max-w-6xl">
           {incretin && (
             <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-small text-ink-muted">
@@ -319,7 +319,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <span aria-current="page">{peptide.name}</span>
             </nav>
           )}
-          <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12" data-helix={incretin ? true : undefined}>
+          <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12" data-compound-identity={incretin ? true : undefined}>
             <div className="min-w-0 wrap-anywhere">
               <p className="mb-2 flex flex-wrap gap-x-3 text-micro text-ink-muted">
                 {peptide.categories.map((cat) => (
@@ -354,11 +354,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 className="mt-4"
               />
             </div>
-            <div className="min-w-0">
-              {art && (incretin
-                ? <HelixHero sequence={art.seed} name={peptide.name} mass={keyFacts[0][1]} length={keyFacts[1][1]} />
-                : <GlassArt sequence={art.seed} />)}
-              <dl className="grid grid-cols-2 border-b border-hairline sm:grid-cols-3">
+            <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-5 shadow-sm sm:p-7' : 'min-w-0'}>
+              {incretin
+                ? <p className="mb-4 text-micro text-accent">Compound identity</p>
+                : art && <GlassArt sequence={art.seed} />}
+              <dl className={incretin ? 'border-b border-hairline' : 'grid grid-cols-2 border-b border-hairline sm:grid-cols-3'}>
                 {keyFacts.map(([label, value]) => (
                   <div key={label} className="border-t border-hairline py-3 pr-3">
                     <dt className="text-micro text-ink-muted">{label}</dt>
@@ -366,6 +366,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   </div>
                 ))}
               </dl>
+              {incretin && art && (
+                <details className="mt-3 text-small">
+                  <summary className="cursor-pointer text-accent">Ideal helical projection</summary>
+                  <HelixHero sequence={art.seed} name={peptide.name} mass={keyFacts[0][1]} length={keyFacts[1][1]} />
+                </details>
+              )}
             </div>
           </div>
 

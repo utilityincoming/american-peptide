@@ -37,4 +37,4 @@ export const THEME_INIT_SCRIPT = `
             `
 
 /** CSP hash source of THEME_INIT_SCRIPT; csp.test.ts recomputes it. */
-export const THEME_INIT_SCRIPT_HASH = "'sha256-U8e1AmVvcyzKb3fhrETi/fNXpG+o26Xnmxj1mvKGBAk='"
+export const THEME_INIT_SCRIPT_HASH = "'sha256-AnetbP1z2ZnxbOb48LdcJlp8qoUS94GJwe+19oxYVyQ='"

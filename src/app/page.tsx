@@ -1,4 +1,4 @@
-import { GlassArt } from '@/components/graphics/GlassArt'
+import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from '@/components/HoverPrefetchLink'
@@ -68,30 +68,31 @@ export default async function HomePage() {
   const examples = await exampleQuestions()
   return (
     <div className="home site-shell bg-surface text-ink">
-      <section aria-labelledby="home-title" className="border-b border-hairline">
-        <div className={`${container} grid gap-8 py-10 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-16`}>
+      <section aria-labelledby="home-title" className="bg-wash border-b border-hairline">
+        <div className={`${container} grid gap-8 py-10 sm:py-14 lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:py-16`}>
           <div className="min-w-0">
-            <h1 id="home-title" className="max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Ask a peptide question. <span className="block text-accent">Get the sources.</span>
+            <p className="mb-4 text-micro text-action">Peptide Agent</p>
+            <h1 id="home-title" className="max-w-3xl text-balance text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl xl:text-[3.5rem]">
+              Ask a peptide question. <span className="block font-serif italic text-action">Get the sources.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
+            <p className="mt-5 max-w-xl font-[family-name:var(--font-spectral)] text-lg leading-relaxed text-ink-muted md:text-xl">
               The Peptide Agent searches PubMed, PubChem, UniProt, and ClinicalTrials.gov, and cites every record it uses.
             </p>
             <form action="/research" method="get" role="search" aria-label="Ask the Peptide Agent"
-              className="mt-8 flex max-w-2xl items-center gap-2 rounded-full border border-hairline bg-panel p-1.5 focus-within:border-accent">
+              className="mt-8 flex max-w-2xl items-center gap-2 rounded-sm border border-hairline-strong bg-panel p-1.5 focus-within:border-accent">
               <label htmlFor="home-ask" className="sr-only">Your research question</label>
               <input id="home-ask" name="q" type="text" required maxLength={500} autoComplete="off"
                 placeholder="Ask a question…"
                 className="min-h-11 min-w-0 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-ink-subtle focus:outline-none" />
-              <button type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90">
+              <button type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm bg-action px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90">
                 Ask <ArrowRight aria-hidden="true" className="size-4" />
               </button>
             </form>
-            <ul aria-label="Example questions" className="mt-5 flex max-w-3xl flex-wrap gap-2">
+            <ul aria-label="Example questions" className="mt-3 grid">
               {examples.map((q) => (
                 <li key={q}>
                   <Link href={`/research?q=${encodeURIComponent(q)}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-sm text-ink hover:border-accent hover:text-accent">
+                    className="inline-flex min-h-9 items-center text-sm text-accent underline-offset-4 hover:underline">
                     {q}
                   </Link>
                 </li>
@@ -101,20 +102,21 @@ export default async function HomePage() {
               5 free questions a day · <Link href="/research/pass" className="font-semibold text-accent underline-offset-4 hover:underline">Research Pass</Link> for unlimited
             </p>
           </div>
-          <GlassArt />
+          <AtlanticCoast />
         </div>
       </section>
 
       <div className={`${container} space-y-16 py-12 sm:space-y-20 sm:py-16`}>
         <section aria-labelledby="home-tools">
           <div className="flex flex-wrap items-baseline justify-between gap-x-5">
-            <h2 id="home-tools" className="text-sm font-scientific uppercase tracking-widest text-ink-muted">Or work directly with the data</h2>
+            <h2 id="home-tools" className="text-3xl font-medium tracking-tight">Or work directly with the data</h2>
             <Link href="/tools" className={textLink}>All tools <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </div>
-          <ul className="mt-2 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-            {tools.map(({ name, href, description }) => (
-              <li key={name} className="border-t border-hairline py-5">
-                <Link href={href} className="group inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-ink hover:text-accent">
+          <ul className="mt-5 border-t-2 border-ink">
+            {tools.map(({ name, href, description }, index) => (
+              <li key={name} className="grid items-center gap-x-5 border-b border-hairline py-4 md:grid-cols-[2rem_15rem_1fr]">
+                <span className="hidden font-scientific text-sm text-action md:block">{String(index + 1).padStart(2, '0')}</span>
+                <Link href={href} className="group inline-flex min-h-11 items-center gap-2 font-[family-name:var(--font-spectral)] text-xl font-medium text-ink hover:text-accent">
                   {name} <ArrowRight aria-hidden="true" className="size-4 text-accent transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <p className="mt-1 text-sm leading-relaxed text-ink-muted">{description}</p>
