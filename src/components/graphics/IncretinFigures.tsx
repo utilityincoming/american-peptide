@@ -1,3 +1,4 @@
+import ResearchFigure from './ResearchFigure'
 import { strategyLabels } from '@/lib/estimands'
 import { incretins } from '@/lib/incretins'
 
@@ -75,5 +76,6 @@ export function TrialCharts() {
       </table>
       </div>
     </details>
+    <ResearchFigure kind="trials" />
   </figure>
 }
