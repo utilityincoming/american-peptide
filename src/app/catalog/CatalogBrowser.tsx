@@ -31,6 +31,7 @@ import {
   type SyntheticFeature,
   type SynthesisDifficulty,
 } from '@/lib/peptide-taxonomy'
+import { approvalFilters, mechanismKey, type DiscoveryFields } from '@/lib/catalog-discovery'
 import EvidenceLine from '@/components/EvidenceLine'
 import { matchesEvidence, sources, stages, type CatalogEvidence } from '@/lib/catalog-evidence'
 import type { CatalogCard as BaseCard } from '@/lib/catalog-card'
@@ -42,7 +43,7 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
 const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent underline-offset-4 sm:text-sm hover:underline'
-type CatalogCard = BaseCard & { evidence: CatalogEvidence }
+type CatalogCard = BaseCard & DiscoveryFields & { evidence: CatalogEvidence }
 
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
 
@@ -86,7 +87,7 @@ function getServerFilterSearch() {
 }
 
 function updateFilters(
-  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase', string | null>>,
+  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase' | 'area' | 'mechanism', string | null>>,
   history: 'push' | 'replace' = 'push',
 ) {
   const url = new URL(window.location.href)
@@ -103,6 +104,7 @@ function updateFilters(
 
 export default function CatalogBrowser({
   peptides,
+  areas,
   listedSlugs,
   stats,
   referenceUrls,
@@ -110,6 +112,7 @@ export default function CatalogBrowser({
 }: {
   /** Every record (text search reaches unlisted entries too). */
   peptides: CatalogCard[]
+  areas: { slug: string; label: string }[]
   /** Forward-facing browse set, already in browse-rank order. */
   listedSlugs: string[]
   stats: CatalogStats
@@ -133,13 +136,20 @@ export default function CatalogBrowser({
   const params = new URLSearchParams(search)
   const evidence = sources.find(([key]) => key === params.get('evidence'))
   const phase = stages.find(([key]) => key === params.get('phase'))
+  const area = areas.find(item => item.slug === params.get('area'))
+  const mechanism = params.get('mechanism') ?? ''
+  const term = mechanismKey(mechanism)
+  const approval = approvalFilters.find(([key]) => key === params.get('fda'))
+  // The discovery panel uses the canonical status, including discontinued approvals.
+  const facets = new URLSearchParams(search)
+  facets.delete('fda')
   const query = params.get('q') ?? ''
   const category = normalizeCatalogQuery(params.get('category'))
   const active = CATEGORIES.find((c) => c.id === category)?.id ?? null
   const feature = FEATURES.find((f) => f === params.get('synthesis')) ?? null
   const difficulty = DIFFICULTIES.find((d) => d === params.get('difficulty')) ?? null
   // Advanced filters stay closed until asked; a deep link that sets one opens them.
-  const advancedCount = [feature, difficulty, params.get('minDa'), params.get('maxDa'), params.get('fda'), params.get('sequence'), params.get('exact')]
+  const advancedCount = [feature, difficulty, params.get('minDa'), params.get('maxDa'), params.get('sequence'), params.get('exact')]
     .filter(Boolean).length
   const [filtersOverride, setFiltersOverride] = useState<boolean | null>(null)
   const filtersOpen = filtersOverride ?? advancedCount > 0
@@ -219,13 +229,16 @@ export default function CatalogBrowser({
     if (!matchesEvidence(p.evidence, evidence?.[0] ?? null, phase?.[0] ?? null)) return false
     if (active && !p.categories.includes(active)) return false
     if (feature && !(p.syntheticFeatures ?? []).includes(feature)) return false
-    if (!matchesFacets(p, params)) return false
+    if (area && !p.areas.includes(area.slug)) return false
+    if (term && !p.mechanism.includes(term)) return false
+    if (approval && p.approval !== approval[0]) return false
+    if (!matchesFacets(p, facets)) return false
     if (!q) return true
     return hits.has(p.slug) || matchesBrowseQuery(p, q)
   })
 
   function clearFilters() {
-    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null })
+    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, area: null, mechanism: null })
   }
 
   const chips = [
@@ -236,12 +249,17 @@ export default function CatalogBrowser({
     ['minDa', params.get('minDa') && `Min ${params.get('minDa')} Da`],
     ['maxDa', params.get('maxDa') && `Max ${params.get('maxDa')} Da`],
     ['sequence', params.get('sequence') && `Sequence listed: ${params.get('sequence')}`],
-    ['fda', params.get('fda') && `FDA approved: ${params.get('fda')}`],
+    ['area', area?.label],
+    ['mechanism', mechanism.trim() && `Mechanism “${mechanism.trim()}”`],
+    ['fda', approval?.[1]],
     ['evidence', evidence?.[1]],
     ['phase', phase?.[1]],
     ['exact', exact && 'Exact motif'],
   ] as const
   const hasFilters = chips.some(([, label]) => label)
+  const groups = area || term || approval || phase || evidence
+    ? [{ label: 'Matching compounds', items: filtered }]
+    : groupBrowse(filtered)
   const atCap = selected.length >= MAX_COMPARE
 
   return (
@@ -341,16 +359,14 @@ export default function CatalogBrowser({
                     onChange={(e) => updateFilters({ [k]: e.target.value }, 'replace')} className={filterField} />
                 </label>
               ))}
-              {(['fda', 'sequence'] as const).map((k) => (
-                <label key={k} className="grid grid-cols-1 content-end gap-1">
-                  {k === 'fda' ? 'FDA approved' : 'Sequence listed'}
-                  <select className={filterField} value={params.get(k) ?? ''} onChange={(e) => updateFilters({ [k]: e.target.value })}>
-                    <option value="">Any</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                  </select>
-                </label>
-              ))}
+              <label className="grid grid-cols-1 content-end gap-1">
+                Sequence listed
+                <select className={filterField} value={params.get('sequence') ?? ''} onChange={e => updateFilters({ sequence: e.target.value })}>
+                  <option value="">Any</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
               <label className="grid grid-cols-1 content-end gap-1">
                 Synthesis difficulty
                 <select className={filterField} value={difficulty ?? ''} onChange={(e) => updateFilters({ difficulty: e.target.value })}>
@@ -377,25 +393,53 @@ export default function CatalogBrowser({
       {/* ── Results toolbar ── */}
       <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-3 grid gap-2 border-l-2 border-accent bg-wash p-3 min-[360px]:grid-cols-2 lg:grid-cols-[14rem_14rem_1fr] lg:items-end">
-            <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
-              Evidence source
-              <select className={filterField} value={evidence?.[0] ?? ''} onChange={e => updateFilters({ evidence: e.target.value })}>
-                <option value="">All sources</option>
-                {sources.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-              </select>
-            </label>
-            <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
-              Highest listed phase
-              <select className={filterField} value={phase?.[0] ?? ''} onChange={e => updateFilters({ phase: e.target.value })}>
-                <option value="">All phases</option>
-                {stages.filter(([key]) => peptides.some(p => p.evidence.stage === key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-              </select>
-            </label>
-            <p className="text-sm leading-relaxed text-ink-muted min-[360px]:col-span-2 lg:col-span-1 lg:pb-1">
-              Counts reflect saved PubMed and ClinicalTrials.gov records. A registered phase does not establish efficacy or FDA approval.
+          <section aria-labelledby="discovery-title" className="mb-4 border-t-2 border-accent bg-wash p-4 sm:px-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 id="discovery-title" className="font-serif text-xl font-medium text-ink">Explore the research</h2>
+              {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}
+            </div>
+            <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr_1fr]">
+              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink min-[375px]:col-span-2 lg:col-span-1">
+                Research area
+                <select className={filterField} value={area?.slug ?? ''} onChange={e => updateFilters({ area: e.target.value })}>
+                  <option value="">All areas</option>
+                  {areas.map(item => <option key={item.slug} value={item.slug}>{item.label}</option>)}
+                </select>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+                Mechanism
+                <input className={filterField} list="mechanism-examples" placeholder="e.g. GLP-1" value={mechanism}
+                  onChange={e => updateFilters({ mechanism: e.target.value }, 'replace')} />
+                <datalist id="mechanism-examples">
+                  {['GLP-1', 'GHRH', 'GHS-R1a', 'Amylin', 'Melanocortin', 'Collagen', 'VEGF', 'AMPK', 'GABA'].map(name => <option key={name} value={name} />)}
+                </datalist>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+                US status
+                <select className={filterField} value={approval?.[0] ?? ''} onChange={e => updateFilters({ fda: e.target.value })}>
+                  <option value="">All statuses</option>
+                  {approvalFilters.filter(([key]) => peptides.some(p => p.approval === key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+                Evidence source
+                <select className={filterField} value={evidence?.[0] ?? ''} onChange={e => updateFilters({ evidence: e.target.value })}>
+                  <option value="">All sources</option>
+                  {sources.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+                Highest listed phase
+                <select className={filterField} value={phase?.[0] ?? ''} onChange={e => updateFilters({ phase: e.target.value })}>
+                  <option value="">All phases</option>
+                  {stages.filter(([key]) => peptides.some(p => p.evidence.stage === key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              Mechanism searches include hypotheses. The highest phase in saved ClinicalTrials.gov records does not establish efficacy or FDA approval.
             </p>
-          </div>
+          </section>
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
             <div className="flex min-w-0 flex-wrap items-center gap-2 tabular-nums">
               <span role="status" className="font-medium text-ink">{filtered.length} {hasFilters ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'peptide' : 'peptides')}</span>
@@ -484,7 +528,7 @@ export default function CatalogBrowser({
             <EmptyState query={query.trim()} onClear={clearFilters} />
           ) : (
             <div className="space-y-10">
-              {groupBrowse(filtered).map((group) => {
+              {groups.map((group) => {
                 const cat = CATEGORIES.find((c) => c.label === group.label)
                 return (
                   <div key={group.label}>
@@ -685,7 +729,8 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
           <p className="font-scientific font-medium text-ink tabular-nums">{metaLine(peptide)}</p>
           <p className="flex flex-wrap gap-x-2">
             {CATEGORIES.find((c) => c.id === peptide.categories[0])?.label}
-            {peptide.fdaApproved && <span className="font-medium text-accent">FDA-approved</span>}
+            {peptide.approval === 'discontinued' && <span>Approved, discontinued</span>}
+            {peptide.approval === 'yes' && <span className="font-medium text-accent">FDA-approved</span>}
           </p>
         </div>
         <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
@@ -718,7 +763,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
       <td className="py-3 pr-4 text-right font-scientific tabular-nums">{count || '—'}</td>
       <td className="py-3 pr-4"><EvidenceLine record={peptide.evidence} /></td>
       <td className="py-3 pr-4">
-        {peptide.fdaApproved ? <span className="font-semibold text-accent">FDA</span> : <span className="text-ink-muted">Research</span>}
+        {peptide.approval === 'yes' ? <span className="font-semibold text-accent">FDA</span> : <span className="text-ink-muted">{approvalFilters.find(([key]) => key === peptide.approval)?.[1]}</span>}
       </td>
       <td className="py-1 text-right">
         <CompareToggle peptide={peptide} selected={selected} disableAdd={disableAdd} onToggle={onToggle} />
