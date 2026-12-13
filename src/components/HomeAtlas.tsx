@@ -55,7 +55,7 @@ export function AtlasGallery({ entries }: Props) {
   )
 }
 
-const filters = ['All', 'Human', 'Animal', 'Laboratory', 'Commentary', 'Related only'] as const
+const filters = ['All', 'Human', 'Animal', 'Laboratory', 'Review', 'Commentary', 'Related only'] as const
 type Filter = typeof filters[number]
 
 function matches(setting: HomeEntry['setting'], filter: Filter) {
@@ -77,9 +77,15 @@ export function AtlasIndex({ entries }: Props) {
       <p className="text-micro text-action">Illustrated atlas</p>
       <h2 id="atlas-title" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
       <p className="mt-3 max-w-3xl text-ink-muted">
-        Filter by the featured paper’s study setting or publication type. An established molecular interaction
-        alone does not establish clinical benefit. Select two compounds to compare them side by side.
+        Filter by study setting or publication type. Select two compounds to compare them side by side.
       </p>
+      <details className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <summary className="cursor-pointer py-2 font-medium text-accent">How to read the atlas</summary>
+        <p>Maps show heavy atoms at independent scales. Established describes a known molecular interaction.
+          Proposed marks a hypothesis. Unresolved means the pathway remains unclear. None establishes clinical benefit.</p>
+        <p className="mt-2">Each label describes one paper. Animal + lab appears in both filters.
+          Related only flags evidence for a different form. Reviews and commentary discuss earlier work.</p>
+      </details>
       <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-2">
         {filters.map(label => (
           <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
