@@ -77,12 +77,28 @@ async function checkIncretins() {
     assert.equal(await page.getByText('Photo pending', { exact: true }).count(), 0, path)
   }
 
+  const waves = new Set()
+  async function checkArtwork(path) {
+    const art = page.locator('main [aria-hidden="true"]').filter({ has: page.locator('img[src="/glass-chain.jpg"][alt=""]') })
+    assert(await art.locator('img').evaluate(img => img.naturalWidth > 0), path + ' glass image')
+    const wave = await art.locator('svg').innerHTML()
+    assert(wave && !waves.has(wave), path + ' distinct decorative pattern')
+    waves.add(wave)
+    const card = await fetch(origin + path + '/opengraph-image')
+    assert.equal(card.headers.get('content-type'), 'image/png')
+    const png = Buffer.from(await card.arrayBuffer())
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path + ' share card')
+  }
+
+  await visit('/')
+  await checkArtwork('')
   for (const [slug, study, values] of [
     ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%']],
     ['tirzepatide', 'SURMOUNT-1', ['−22.5%', '−20.9%']],
     ['retatrutide', 'TRIUMPH-4', ['−28.7%', '−23.7%']],
   ]) {
     await visit('/catalog/' + slug)
+    await checkArtwork('/catalog/' + slug)
     const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
     const dates = await page.locator('main p').filter({ hasText: /^Last verified/ })
       .locator('time').evaluateAll(times => times.map(time => time.dateTime))
