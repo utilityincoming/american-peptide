@@ -156,8 +156,7 @@ async function checkPharmacokinetics() {
 }
 
 // ── 2. Constants parity ──────────────────────────────────────────────────────
-// .com's blend-screen.ts imports catalog/property modules, so it can't be
-// loaded standalone here. Compare the shared numeric thresholds textually.
+// The public blend-screen entry point re-exports thresholds defined in the core.
 const BLEND_CONSTS = [
   'DEFAULT_BUFFER_PH',
   'PI_WINDOW',
@@ -169,7 +168,7 @@ function readConst(src, name) {
   return m ? m[1] : null
 }
 function checkBlendConstants() {
-  const comSrc = readFileSync(path.join(COM_DIR, 'src/lib/blend-screen.ts'), 'utf8')
+  const comSrc = readFileSync(path.join(COM_DIR, 'src/lib/blend-screen-core.ts'), 'utf8')
   const orgSrc = readFileSync(
     path.join(ORG_DIR, 'packages/calculators/blend-screen.ts'),
     'utf8',
@@ -178,7 +177,7 @@ function checkBlendConstants() {
     const c = readConst(comSrc, name)
     const o = readConst(orgSrc, name)
     if (c === null || o === null) {
-      warn(`blend-screen const ${name}: .com=${c ?? 'absent'} .org=${o ?? 'absent'} (could not parse)`)
+      hard(`blend-screen const ${name}: .com=${c ?? 'absent'} .org=${o ?? 'absent'} (could not parse)`)
     } else if (c !== o) {
       hard(`blend-screen const ${name} differs — .com=${c} .org=${o}`)
     }
@@ -195,7 +194,7 @@ function checkPin(orgBlendSrc) {
     return
   }
   const pin = m[1]
-  const files = ['src/lib/blend-screen.ts', 'src/lib/amino-acids.ts', 'src/lib/peptide-properties.ts']
+  const files = ['src/lib/blend-screen.ts', 'src/lib/blend-screen-core.ts', 'src/lib/amino-acids.ts', 'src/lib/peptide-properties.ts']
   let hasCommit = true
   try {
     execFileSync('git', ['cat-file', '-e', `${pin}^{commit}`], { cwd: COM_DIR, stdio: 'ignore' })

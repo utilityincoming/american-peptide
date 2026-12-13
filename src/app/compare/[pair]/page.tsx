@@ -1,3 +1,5 @@
+import { comparisonHref } from '@/lib/comparison-ids'
+import { RESEARCH_AREAS, getAreasForPeptide } from '@/lib/research-areas'
 import ComparisonEvidence from '@/components/ComparisonEvidence'
 import { ReceptorComparison, ReceptorPanel } from '@/components/graphics/IncretinFigures'
 import { StructureDiagram } from '@/components/graphics/StructureDiagram'
@@ -92,6 +94,13 @@ export default async function ComparePage({ params }: RouteParams) {
   const c = getComparison(pair)
   if (!c) notFound()
 
+  const sharedAreas = [c.aSlug, c.bSlug].map(slug => {
+    const peptide = slug && getPeptideBySlug(slug)
+    return peptide ? getAreasForPeptide(peptide) : []
+  })
+  const areas = RESEARCH_AREAS.filter(area =>
+    c.relatedAreas?.includes(area.slug) || sharedAreas.every(group => group.includes(area)),
+  )
   const url = `${SITE}/compare/${c.slug}`
   const articleLd = {
     '@context': 'https://schema.org',
@@ -193,9 +202,12 @@ export default async function ComparePage({ params }: RouteParams) {
                 {c.bName} monograph
               </Link>
             )}
-            {c.relatedAreas?.map((slug) => (
+            {c.aSlug && c.bSlug && (
+              <Link href={comparisonHref([c.aSlug, c.bSlug])} className="reference-link">Compare evidence side by side</Link>
+            )}
+            {areas.map(({ slug, label }) => (
               <Link key={slug} href={`/research-areas/${slug}`} className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent">
-                {slug.replace(/-/g, ' ')} research guide
+                {label} research guide
               </Link>
             ))}
           </nav>

@@ -22,7 +22,8 @@ import {
   X,
 } from 'lucide-react'
 import { CATEGORIES } from '@/lib/peptide-taxonomy'
-import type { CatalogCard } from '@/lib/catalog-card'
+import { matchesResearch, researchTerms } from '@/lib/research-search'
+import type { SearchCard } from '@/lib/search-index-client'
 import { loadSearchIndex } from '@/lib/search-index-client'
 
 import { commandFilters, createSequenceIndex, matchesFacets, searchSequences, type MotifHit, type SequenceIndex } from '@/lib/catalog-search'
@@ -42,6 +43,7 @@ interface CommandItem {
 }
 
 const PAGES: CommandItem[] = [
+  { id: 'page-evidence-dates', kind: 'page', label: 'How evidence dates work', subtitle: 'Record reviews, retrieval dates and certificate limits', href: '/methodology#evidence-dates', keywords: 'verified verification overdue certificate coa dates evidence' },
   { id: 'page-compare', kind: 'page', label: COMPARE.label, subtitle: COMPARE.description, href: COMPARE.href, keywords: 'compare head to head comparison guides' },
   { id: 'page-tools', kind: 'page', label: 'Tools', href: '/tools', keywords: 'tools directory calculators lab' },
   { id: 'page-calculator-beta', kind: 'page', label: 'Peptide Calculator (Beta)', href: '/tools/calculator-beta', keywords: 'calculator beta experimental conversions' },
@@ -223,16 +225,16 @@ const PAGES: CommandItem[] = [
 
 // Built from the fetched search index (see loadSearchIndex).
 interface PeptideSearch {
-  cards: CatalogCard[]
+  cards: SearchCard[]
   items: CommandItem[]
   sequences: SequenceIndex
 }
 
-function peptideSearch(cards: CatalogCard[]): PeptideSearch {
+function peptideSearch(cards: SearchCard[]): PeptideSearch {
   return { cards, items: cards.map(peptideItem), sequences: createSequenceIndex(cards) }
 }
 
-const peptideItem = (p: CatalogCard): CommandItem => ({
+const peptideItem = (p: SearchCard): CommandItem => ({
   id: `peptide-${p.slug}`,
   kind: 'peptide',
   label: p.name,
@@ -244,6 +246,7 @@ const peptideItem = (p: CatalogCard): CommandItem => ({
     ...(p.aliases ?? []),
     p.shortDescription,
     ...p.categories,
+    p.topics,
   ]
     .join(' ')
     .toLowerCase(),
@@ -267,15 +270,26 @@ interface Group {
 function buildGroups(query: string, search: PeptideSearch | null): Group[] {
   const { text, facets } = commandFilters(query)
   const q = text.toLowerCase()
+  const terms = researchTerms(text)
+  const includes = (item: CommandItem) => item.keywords.includes(q) || matchesResearch(item.keywords, terms)
   const filter = (items: CommandItem[]) =>
-    q ? items.filter((i) => i.keywords.includes(q)) : items
+    q ? items.filter(includes) : items
 
   const matches = search ? searchSequences(search.sequences, text, facets.get('exact') === 'yes' ? 0 : 1) : new Map<string, MotifHit>()
   const peptides = (search?.items ?? []).flatMap((item, index) => {
     if (!search || !matchesFacets(search.cards[index], facets)) return []
     const hit = matches.get(item.id.slice('peptide-'.length))
-    return hit || item.keywords.includes(q) ? [{ ...item, hit }] : []
+    if (!hit && !includes(item)) return []
+    const card = search.cards[index]
+    const exact = [card.name, ...(card.aliases ?? [])].some(name =>
+      terms.length && researchTerms(name).join(' ') === terms.join(' '),
+    )
+    const hint = !hit && !exact && card.topics && matchesResearch(card.topics, terms)
+      ? card.topics
+      : item.hint
+    return [{ ...item, hit, exact, hint }]
   })
+  if (terms.length && !matches.size) peptides.sort((a, b) => Number(b.exact) - Number(a.exact))
   const categories = filter(CATEGORY_ITEMS)
   const pages = filter(
     PAGES.map((p) => ({
@@ -419,7 +433,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
-            placeholder="Search names, motifs, or filters like fda:yes…"
+            placeholder="Search names, mechanisms, questions or motifs…"
             className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
             role="combobox"
             aria-expanded="true"

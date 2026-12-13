@@ -1,4 +1,5 @@
 import { ReviewPartnerLink } from '@/components/ReviewPartnerLink'
+import { certificateStatus } from '@/lib/evidence/from-vendors'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -92,6 +93,7 @@ export default async function VendorReviewPage({
   const { id } = await params
   const v = getVendor(id)
   if (!v) notFound()
+  const certificate = certificateStatus(v)
 
   const score = trustScore(v)
   const tier = vendorTier(v)
@@ -353,14 +355,14 @@ export default async function VendorReviewPage({
           </section>
         )}
 
-        {!v.trust.coaDate && (
-          <p className="mb-4 text-sm text-ink-muted">
-            <strong>Certificate date unavailable.</strong>{' '}
-            {v.trust.perBatchTesting
-              ? 'Testing varies by lot. Check the issue date and batch number on the certificate for your lot.'
-              : 'We cannot verify how recent the published testing is.'}
-          </p>
-        )}
+        <p className="reference-panel mb-4">
+          <strong>{certificate}.</strong>{' '}
+          {certificate === 'Lot-specific certificate' && 'A report covers one batch. Match the lot number and issue date before interpreting its results.'}
+          {certificate === 'Undated certificate' && 'The report has no verified issue date. Its recency is unknown.'}
+          {certificate === 'No certificate on file' && 'We have no report on file to substantiate a purity claim.'}
+          {certificate === 'Dated certificate' && <span>Issued <time dateTime={v.trust.coaDate}>{v.trust.coaDate}</time>. Results apply only to the tested sample.</span>}
+          {' '}<Link href="/methodology#evidence-dates" className="text-accent underline">How evidence dates work</Link>
+        </p>
 
         {/* CTA */}
         <section className="rounded-2xl border border-hairline bg-fill p-6 text-center">

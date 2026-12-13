@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'Browse research peptides by what they’re studied for — weight loss, wound healing, cognition, longevity, growth hormone, immune modulation, and more. Mechanism, references, and catalog entries for each indication.',
   alternates: { canonical: `${SITE}/research-areas` },
   openGraph: {
-    images: [SITE_SHARE_IMAGE],
+    images: [{ ...SITE_SHARE_IMAGE, url: '/research-areas/opengraph-image', alt: 'Peptide Research Areas' }],
     title: 'Peptide Research Areas — Indication Guide',
     description:
       'Browse research peptides by indication: weight loss, wound healing, cognition, longevity, growth hormone, immune modulation, and more.',

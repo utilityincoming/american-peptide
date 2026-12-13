@@ -20,6 +20,8 @@ type Entry = {
   status: string
   context: string
   title: string
+  verified: string
+  retrieved: string
   year: string
   pmid: string
 } & Record<Lens, string[]>
@@ -169,6 +171,11 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
             <p className="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">{active.setting} · Publication · {active.year}</p>
             <p className="text-sm leading-relaxed">{active.context}</p>
             <a href={'https://pubmed.ncbi.nlm.nih.gov/' + active.pmid + '/'} aria-label={'PMID ' + active.pmid + ', ' + active.title} title={active.title} className="mt-1 inline-flex min-h-10 items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline">PMID {active.pmid}<ArrowUpRight size={15} /></a>
+          </div>
+          <div className="mb-5 text-xs leading-relaxed text-ink-muted">
+            <p>Record verified <time dateTime={active.verified}>{active.verified}</time></p>
+            <p>PubMed retrieved <time dateTime={active.retrieved}>{active.retrieved}</time></p>
+            <Link href="/methodology#evidence-dates" className="inline-block py-1 text-accent underline">How evidence dates work</Link>
           </div>
           <h3 className="mb-2 text-sm font-semibold">Explore connections</h3>
           <div className="flex flex-wrap gap-2">

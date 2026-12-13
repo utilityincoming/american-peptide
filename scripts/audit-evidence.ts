@@ -22,6 +22,7 @@
 // Usage:
 //   npm run audit:evidence
 //   npm run audit:evidence -- --json
+//   npm run audit:evidence -- --check
 //   npm run audit:evidence -- --top=25
 
 import { readFileSync, existsSync, statSync } from 'node:fs'
@@ -916,6 +917,10 @@ if (isMain) {
   const topN = topArg ? Math.max(1, parseInt(topArg.split('=')[1], 10) || 35) : 35
 
   const report = runEvidenceAudit()
+  if (args.includes('--check')) {
+    const { eligibleFindings, normativeViolations, floorChecksFailed } = report.summary
+    if (eligibleFindings || normativeViolations || floorChecksFailed) process.exitCode = 1
+  }
   if (jsonFlag) {
     console.log(JSON.stringify(report, null, 2))
   } else {

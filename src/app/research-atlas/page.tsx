@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import { homeAtlas } from '@/lib/home-atlas'
 import { receptorTargets } from '@/lib/comparison-insights'
@@ -15,13 +14,13 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website', images: [SITE_SHARE_IMAGE] },
+  openGraph: { title, description, url: path, type: 'website', images: [{ url: path + '/opengraph-image', width: 1200, height: 630, alt: title }] },
 }
 
 export default function ResearchAtlas() {
-  const entries = homeAtlas.map(({ slug, name, setting, mass, context, paper, mechanism, status, pmid }) => ({
+  const entries = homeAtlas.map(({ slug, name, setting, mass, context, paper, mechanism, status, pmid, verified }) => ({
     slug, name, setting, mass, context, mechanism, status, pmid,
-    year: paper.year, title: paper.title,
+    year: paper.year, title: paper.title, verified, retrieved: paper.retrieved,
     Receptors: receptorTargets(slug),
     Mechanisms: [mechanism],
     'Research areas': getAreasForPeptide(getPeptideBySlug(slug)!).map(area => area.label),
