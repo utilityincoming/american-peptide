@@ -87,7 +87,7 @@ export function AtlasProfile({ record, compact = false }: { record: CompoundReco
   return (
     <svg role="img" aria-label={`${record.name}, ${studies} saved studies. ${summary}. ${citations} saved citations. ${approval}.`}
       viewBox="0 0 420 540" width="420" height="540" className="h-auto w-full" fontFamily="Arial, sans-serif" fill={ink}>
-      <title>{record.name} · Evidence profile</title>
+      <title>{`${record.name} · Evidence profile`}</title>
       <rect width="420" height="540" fill="#def1f3" />
       <g fontSize="13" fill={blue} fontWeight="700">
         <text x="23" y="32">AMERICAN PEPTIDE</text>

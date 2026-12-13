@@ -14,7 +14,7 @@ const NONCE_PATHS = [...(/NONCE_PATHS = \[([^\]]+)\]/.exec(cspModule)?.[1] ?? ''
   .map((m) => m[1])
   // Only plain same-origin page paths are requested, whatever the module holds.
   .filter((p) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p))
-const STATIC_SAMPLE = ['/', '/catalog/bpc-157', '/tools/reconstitution-calculator', '/glp-1']
+const STATIC_SAMPLE = ['/', '/catalog/bpc-157', '/catalog/tesamorelin', '/tools/reconstitution-calculator', '/glp-1']
 
 if (!NONCE_PATHS.length) {
   console.error('could not read NONCE_PATHS from src/lib/csp.ts')
