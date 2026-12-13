@@ -53,6 +53,13 @@ describe('/go/<partner>', () => {
     }
   })
 
+  it('preserves the Peptide Pro homepage referral even with a catalog slug', async () => {
+    expect(await go('peptide-pro', '?p=bpc-157')).toEqual({
+      status: 302,
+      location: 'https://peptidepro.io/?wlr_ref=REF-052-ISG',
+    })
+  })
+
   it('redirects every supplied deep link through ?p=<slug>', async () => {
     let n = 0
     for (const v of active()) {
@@ -92,10 +99,11 @@ describe('/go/<partner>', () => {
 // change to a link or a code that breaks the pairing fails here. Whether the
 // code is still live at the partner's checkout can only be confirmed by the
 // partner: see docs/outbound-links.md.
-const CODE_IN_LINK: Record<string, boolean> = {
+const CODE_IN_LINK: Record<string, boolean | null> = {
   'amino-club': true,
   'absim-peptides': true,
   'paramount-peptides': true, // link ?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5 (dashboard, 2026-12-10)
+  'peptide-pro': null, // referral only, no checkout code
   'biolongevity-labs': true,
 }
 
@@ -107,6 +115,10 @@ describe('coupon codes', () => {
   it.each(Object.entries(CODE_IN_LINK))('%s: code in link = %s', (id, inLink) => {
     const v = VENDORS.find((x) => x.id === id)!
     const code = v.affiliate!.code
+    if (inLink === null) {
+      expect(code, id).toBeUndefined()
+      return
+    }
     expect(code, id).toMatch(/^[A-Za-z0-9-]{3,40}$/)
     const links = [v.affiliate!.url!, ...Object.values(v.affiliate!.productUrls ?? {})].map((u) => u.toLowerCase())
     for (const link of links) expect(link.includes(code!.toLowerCase()), link).toBe(inLink)

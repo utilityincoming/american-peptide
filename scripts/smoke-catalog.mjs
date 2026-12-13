@@ -212,6 +212,10 @@ try {
       await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
       await page.getByText(/See the Certificate of Analysis tab on the ABSIM listing/).waitFor()
+      const pro = page.getByRole('link', { name: 'Shop Peptide Pro', exact: true })
+      assert.equal(await pro.getAttribute('href'), '/go/peptide-pro')
+      assert.match(await pro.getAttribute('rel'), /sponsored nofollow/)
+      assert(await page.getByText('Affiliate disclosure.', { exact: true }).first().isVisible())
       await assertNoOverflow(page, '/catalog/bpc-157')
       const [listing] = await Promise.all([
         context.waitForEvent('page'),
@@ -226,6 +230,11 @@ try {
         await page.goto(origin + '/catalog/' + slug)
         await assertNoOverflow(page, '/catalog/' + slug)
       }
+      await page.goto(origin + '/vendors')
+      const row = page.getByRole('row', { name: /Peptide Pro/ })
+      assert.equal(await row.getByRole('cell', { name: 'Vendor-stated' }).count(), 2)
+      assert(await row.getByRole('cell', { name: 'Affiliate', exact: true }).isVisible())
+      await assertNoOverflow(page, '/vendors')
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
       await context.close()

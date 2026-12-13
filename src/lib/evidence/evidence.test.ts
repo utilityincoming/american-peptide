@@ -245,17 +245,17 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     expect(ghk.topSourceTier).toBe('third_party')
     expect(ghk.sourcingFloor?.floor).toBe('vendor_reported')
     expect(ghk.tierCounts).toEqual({
-      third_party: 2,
+      third_party: 3,
       vendor_reported: 1,
     })
   })
 
   it('lets any compound opt into 3P / VEN / COMM badges via verified vendor records while keeping unreconciled compounds cleanly unpopulated', () => {
-    // Cagrilintide has 2 documented (3P) vendors and 0 VEN vendors → floor is third_party (3P)
+    // Cagrilintide has 3 documented (3P) vendors and 0 VEN vendors → floor is third_party (3P)
     const cagri = reconcileCompoundSources('cagrilintide')
     expect(cagri.isReconciled).toBe(true)
     expect(cagri.sourcingFloor?.floor).toBe('third_party')
-    expect(cagri.tierCounts).toEqual({ third_party: 2 })
+    expect(cagri.tierCounts).toEqual({ third_party: 3 })
 
     // Unreconciled reference-only compound (e.g. insulin / secretin) stays cleanly unpopulated
     const secretin = reconcileCompoundSources('secretin')
