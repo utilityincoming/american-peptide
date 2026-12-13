@@ -10,6 +10,7 @@ describe('incretin evidence', () => {
     const findings = getPeptideBySlug(compound.slug)!.keyResearch!
     const html = renderToStaticMarkup(createElement(ResearchFindings, { compound, findings }))
     expect(html.split('<ul')[0]).toContain(compound.status)
+    expect(html).not.toContain('503A compounding')
     const rows = [...html.matchAll(/<li[^>]*>(.*?)<\/li>/g)]
     expect(rows).toHaveLength(findings.length)
     rows.forEach(([, row], i) => {
@@ -40,7 +41,7 @@ describe('research compound evidence', () => {
   it.each([
     ['bpc-157', ['Cells + animals', 'Preclinical review', 'Animals + cells', 'Catalog comparison', 'Systematic review']],
     ['epitalon', ['Cell study', 'Cell study', 'Animal study', 'Animal study · extract', 'Evidence summary']],
-    ['dsip', ['Animal study', 'Clinical trial', 'Review', 'Review', 'Regulatory record']],
+    ['dsip', ['Animal study', 'Clinical trial', 'Review', 'Review', 'Reported vote']],
   ] as const)('keeps citations with their findings for %s', (slug, types) => {
     const findings = getPeptideBySlug(slug)!.keyResearch!
     const html = renderToStaticMarkup(createElement(ResearchFindings, {
@@ -65,6 +66,19 @@ describe('research compound evidence', () => {
       expect(rows[2][1]).toMatch(/Staresinic et al\..*00110-4.*Chang et al\..*00945.2010/)
       expect(rows[3][1]).toContain('/catalog/tb-500')
     }
-    if (slug === 'dsip') expect(rows[4][1]).toContain('https://www.fda.gov/meeting')
+    expect(html.split('<ul')[0]).toContain('https://www.fda.gov/meeting')
+    expect(html).toContain('FDA safety concerns')
+    expect(html).not.toContain('Review overdue')
+  })
+
+  it('flags the overdue compounding record separately from approval', () => {
+    const html = renderToStaticMarkup(createElement(ResearchFindings, {
+      compound: { slug: 'dsip', status: 'Not FDA-approved' },
+      findings: [],
+      compounding: { label: 'PCAC', href: 'https://www.fda.gov/meeting' },
+      overdue: { key: 'dsip.compoundingStatus', field: 'compoundingStatus', asOf: '2026-09-02', reviewBy: '2026-11-01' },
+    }))
+    expect(html).toMatch(/Not FDA-approved.*503A compounding.*2026-09-02.*Review overdue/)
+    expect(html).toContain('does not authorize compounding')
   })
 })

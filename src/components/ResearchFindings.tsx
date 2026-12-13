@@ -1,11 +1,13 @@
 import Link from 'next/link'
+import type { DatedField } from '@/lib/compound-record'
+import { FDA_CAT2 } from '@/lib/regulatory-503a'
 import type { SourceRef } from '@/lib/compound-presenter'
 import { analyses } from '@/lib/estimands'
 
 const evidenceNotes: Record<string, string> = {
   'bpc-157': 'The human reports lacked control groups. They cannot establish whether BPC-157 caused the reported changes.',
   epitalon: 'Telomere changes in cultured cells do not establish a lifespan benefit in people. The parent extract is a different preparation.',
-  dsip: 'A study of 14 adults leaves the effect on sleep uncertain. A compounding committee vote is separate from FDA drug approval.',
+  dsip: 'A study of 14 adults leaves the effect on sleep uncertain.',
 }
 
 export function hasEvidenceNotes(slug: string) {
@@ -69,11 +71,12 @@ function StudyLinks({ name, pmid, inline }: { name: string; pmid: string; inline
   )
 }
 
-export default function ResearchFindings({ compound, findings, approval, compounding }: {
+export default function ResearchFindings({ compound, findings, approval, compounding, overdue }: {
   compound: { slug: string; status: string }
   findings: string[]
   approval?: SourceRef
   compounding?: SourceRef
+  overdue?: DatedField
 }) {
   return (
     <>
@@ -82,6 +85,19 @@ export default function ResearchFindings({ compound, findings, approval, compoun
         <strong>{compound.status}</strong>
         {approval?.href && <a className={link} href={approval.href}>{approval.label}</a>}
       </div>
+      {compounding?.href && (
+        <div className="border-b border-hairline px-4 py-3 text-small">
+          <strong>503A compounding</strong>
+          {overdue && (
+            <span className="text-ink-muted"> · Record dated <time dateTime={overdue.asOf}>{overdue.asOf}</time> · Review overdue</span>
+          )}
+          <p className="mt-1">An advisory vote does not authorize compounding. The meeting materials describe the proposal.</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <a className={link} href={compounding.href}>FDA meeting materials</a>
+            <a className={link} href={FDA_CAT2.url}>FDA safety concerns</a>
+          </div>
+        </div>
+      )}
       <ul className="divide-y divide-hairline border-b border-hairline">
         {findings.map(item => {
           const [heading, ...rest] = item.split(' — ')
@@ -96,7 +112,7 @@ export default function ResearchFindings({ compound, findings, approval, compoun
           const regulatory = compound.slug === 'dsip' && heading === 'Regulatory'
           const type = labeling ? 'Pharmacology'
             : comparison ? 'Catalog comparison'
-            : regulatory ? 'Regulatory record'
+            : regulatory ? 'Reported vote'
             : studies?.length ? publications[studies[0][1]]?.type
             : 'Evidence summary'
           return (
@@ -112,9 +128,6 @@ export default function ResearchFindings({ compound, findings, approval, compoun
               </p>
               {studies?.map(([name, id]) => <StudyLinks key={id} name={name} pmid={id} inline={description.includes(`PMID ${id}`)} />)}
               {comparison && <p className="mt-2 text-small"><Link className={link} href="/catalog/tb-500">TB-500 monograph</Link></p>}
-              {regulatory && compounding?.href && (
-                <p className="mt-2 text-small"><a className={link} href={compounding.href}>FDA advisory committee · July 2026</a></p>
-              )}
               {labeling && (
                 <p className="mt-2 flex flex-wrap gap-x-4 text-small">
                   <a className={link} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637">Ozempic · FDA labeling</a>
