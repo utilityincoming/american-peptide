@@ -1,11 +1,13 @@
 import { catalogEvidence, matchesEvidence } from '@/lib/catalog-evidence'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
+import { homeAtlas } from '@/lib/home-atlas'
+import { AtlasGallery, AtlasIndex } from '@/components/HomeAtlas'
 import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from '@/components/HoverPrefetchLink'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Search } from 'lucide-react'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
 import { getPopularQuestions } from '@/lib/agent-faqs'
 import FaqAccordion from '@/components/FaqAccordion'
@@ -82,13 +84,41 @@ export default async function HomePage() {
   const examples = await exampleQuestions()
   return (
     <div className="home site-shell bg-surface text-ink">
-      <section aria-labelledby="home-title" className="bg-wash border-b border-hairline">
-        <div className={`${container} grid gap-8 py-10 sm:py-14 lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:py-16`}>
+      <section aria-labelledby="home-title" className="isolate border-b-4 border-[#72cbd2] bg-[radial-gradient(ellipse_at_78%_37%,#154964,transparent_52%)] bg-[#09243d] text-[#fffaf1]">
+        <div className={`${container} grid items-center gap-7 py-9 md:grid-cols-[1.1fr_1fr] md:gap-10 lg:py-12`}>
           <div className="min-w-0">
-            <p className="mb-4 text-micro text-action">Peptide Agent</p>
-            <h1 id="home-title" className="max-w-3xl text-balance text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl xl:text-[3.5rem]">
-              Ask a peptide question. <span className="block font-serif italic text-action">Get the sources.</span>
+            <p className="flex items-center gap-3 text-micro text-[#95e3e7]">
+              <span className="h-0.5 w-6 bg-[#ff967e]" />Research reference
+            </p>
+            <h1 id="home-title" className="mt-5 text-[clamp(2.35rem,5vw,4.3rem)] leading-[1.04] tracking-tight">
+              Peptide research, <em className="block text-[#95e3e7]">in context.</em>
             </h1>
+            <p className="mt-5 max-w-md text-lg text-[#d2e1e9]">
+              Explore molecular structures, see what researchers measured and follow the evidence to the original papers.
+            </p>
+            <form action="/catalog" method="get" role="search" aria-label="Search the peptide catalog"
+              className="mt-7 flex items-center gap-2 rounded-sm bg-[#fffdf7] p-1.5 text-[#112f50]">
+              <Search className="ml-2 hidden size-5 shrink-0 sm:block" aria-hidden="true" />
+              <label htmlFor="home-search" className="sr-only">Name, alias, or sequence</label>
+              <input id="home-search" name="q" type="search" required placeholder="Name, alias, or sequence"
+                className="min-h-11 min-w-0 flex-1 px-2 text-base placeholder:text-[#50677c]" />
+              <button className="min-h-11 rounded-sm bg-[#006492] px-4 text-sm font-semibold text-white hover:underline">Search</button>
+            </form>
+            <div className="mt-2 flex flex-wrap gap-x-5 text-sm text-[#d2e1e9]">
+              <Link className="inline-flex min-h-11 items-center hover:underline" href="/catalog">Full catalog</Link>
+              <a className="inline-flex min-h-11 items-center hover:underline" href="#agent">Ask the Peptide Agent ↓</a>
+            </div>
+          </div>
+          <AtlasGallery entries={homeAtlas} />
+        </div>
+      </section>
+
+      <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
+        <AtlasIndex entries={homeAtlas} />
+
+        <section id="agent" aria-labelledby="agent-title" className="grid scroll-mt-24 gap-8 border-y border-hairline bg-wash p-5 sm:p-8 lg:grid-cols-[1.35fr_1fr]">
+          <div className="min-w-0">
+            <h2 id="agent-title" className="text-3xl font-medium tracking-tight">Ask the Peptide Agent</h2>
             <p className="mt-5 max-w-xl font-[family-name:var(--font-spectral)] text-lg leading-relaxed text-ink-muted md:text-xl">
               The Peptide Agent searches PubMed, PubChem, UniProt, and ClinicalTrials.gov, and cites every record it uses.
             </p>
@@ -117,10 +147,8 @@ export default async function HomePage() {
             </p>
           </div>
           <AtlanticCoast />
-        </div>
-      </section>
+        </section>
 
-      <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
         <nav aria-labelledby="home-evidence">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <h2 id="home-evidence" className="font-serif text-3xl font-medium tracking-tight">Browse by evidence</h2>

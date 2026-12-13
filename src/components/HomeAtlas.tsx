@@ -1,0 +1,118 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { atlasPath } from '@/lib/atlas-figures'
+import type { HomeEntry } from '@/lib/home-atlas'
+import Link from './HoverPrefetchLink'
+
+type Props = { entries: HomeEntry[] }
+
+function thumbnail(slug: HomeEntry['slug']) {
+  return `${atlasPath(slug)}/${slug}-thumb.svg`
+}
+
+const control = 'inline-flex size-11 items-center justify-center rounded-full border border-[#78a5b8] hover:bg-white/10'
+
+export function AtlasGallery({ entries }: Props) {
+  const [index, setIndex] = useState(0)
+  const entry = entries[index]
+  return (
+    <figure aria-label="Molecular structures" className="min-w-0">
+      <div className="relative grid h-56 place-items-center overflow-hidden bg-[radial-gradient(#8ad2df38_1px,transparent_1.2px)] bg-size-[21px_21px] sm:h-72 lg:h-80">
+        <span aria-hidden="true" className="absolute inset-x-[5%] inset-y-[12%] -rotate-[23deg] rounded-[50%] border border-[#8bd6df33]" />
+        <span aria-hidden="true" className="absolute inset-x-[19%] inset-y-0 rotate-[38deg] rounded-[50%] border border-[#8bd6df33]" />
+        <span className="absolute top-0 left-0 font-scientific text-xs text-[#b5cdd8]">
+          FIG. {String(index + 1).padStart(2, '0')} / {entries.length}
+        </span>
+        <Image unoptimized loading="eager" src={thumbnail(entry.slug)} width={340} height={340}
+          alt={`${entry.name} heavy atom connectivity`}
+          className="absolute h-full w-full object-contain mix-blend-screen hue-rotate-180 invert" />
+      </div>
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#507186] pt-3">
+        <div aria-live="polite" className="min-w-0 flex-1">
+          <Link href={`/catalog/${entry.slug}`} className="font-serif text-xl hover:underline lg:text-2xl">{entry.name}</Link>
+          <p className="text-sm text-[#c7dee8]">
+            {entry.slug === 'ghk-cu' ? 'Anion map · Neutral mass' : 'Heavy atoms · Catalog mass'} {entry.mass} Da
+          </p>
+          <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${entry.cid}`} className="text-xs text-[#95e3e7] hover:underline">
+            PubChem CID {entry.cid}
+          </a>
+        </div>
+        <div className="flex gap-2">
+          <button aria-label="Previous structure" className={control} onClick={() => setIndex((index + entries.length - 1) % entries.length)}>
+            <ArrowLeft className="size-5" />
+          </button>
+          <button aria-label="Next structure" className={control} onClick={() => setIndex((index + 1) % entries.length)}>
+            <ArrowRight className="size-5" />
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  )
+}
+
+const filters = ['All', 'Human', 'Animal', 'Laboratory', 'Commentary', 'Related only'] as const
+type Filter = typeof filters[number]
+
+function matches(setting: HomeEntry['setting'], filter: Filter) {
+  return filter === 'All' || setting === filter ||
+    (setting === 'Animal + lab' && (filter === 'Animal' || filter === 'Laboratory'))
+}
+
+export function AtlasIndex({ entries }: Props) {
+  const [filter, setFilter] = useState<Filter>('All')
+  const visible = entries.filter(entry => matches(entry.setting, filter))
+  return (
+    <section aria-labelledby="atlas-title">
+      <p className="text-micro text-action">Illustrated atlas</p>
+      <h2 id="atlas-title" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
+      <p className="mt-3 max-w-3xl text-ink-muted">
+        Filter by the featured paper’s study setting or publication type. An established molecular interaction
+        alone does not establish clinical benefit.
+      </p>
+      <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-2">
+        {filters.map(label => (
+          <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
+            className="min-h-11 rounded-full border border-hairline-strong px-4 text-sm font-medium hover:underline aria-pressed:bg-ink aria-pressed:text-surface">
+            {label}
+          </button>
+        ))}
+        <span className="ml-auto text-sm tabular-nums text-ink-muted" role="status">{visible.length} of {entries.length} compounds</span>
+      </div>
+      <ul className="divide-y divide-hairline border-t-2 border-ink border-b border-b-hairline">
+        {visible.map(({ slug, name, setting, paper, context, status, mechanism, verified }) => (
+          <li key={slug} className="grid items-start gap-x-5 gap-y-2 py-5 md:grid-cols-[1.2fr_1fr_1fr] lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
+            <Link href={`/catalog/${slug}`} className="flex items-center gap-3 font-serif text-xl font-medium hover:underline">
+              <Image unoptimized src={thumbnail(slug)} alt="" width={56} height={56} className="shrink-0 rounded-sm border border-hairline" />
+              {name}
+            </Link>
+            <div className="text-sm">
+              <p className="font-semibold text-accent">{setting} · {paper.year}</p>
+              <a className="inline-block py-1 text-ink-muted underline underline-offset-4" href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>PMID {paper.pmid}</a>
+            </div>
+            <Link href={`/catalog/${slug}#mechanism`} className="text-sm hover:underline">
+              <span className="font-medium">{mechanism}</span>
+              <span className="block text-ink-muted">{status} mechanism</span>
+            </Link>
+            <p className="text-sm text-ink-muted md:col-start-1 lg:col-start-auto">Record verified <time className="whitespace-nowrap lg:block" dateTime={verified}>{verified}</time></p>
+            <div className="text-sm md:col-span-2 md:col-start-2 lg:col-span-3 lg:col-start-2">
+              {setting === 'Related only' && <p className="font-medium text-action">{context}</p>}
+              <details>
+                <summary className="cursor-pointer py-1 font-medium text-accent hover:underline">
+                  Study context<span className="sr-only"> for {name}</span>
+                </summary>
+                <div className="mt-2 max-w-2xl space-y-2 border-l-2 border-accent pl-4">
+                  {setting !== 'Related only' && <p>{context}</p>}
+                  <a className="block text-accent underline underline-offset-4" href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>{paper.title}</a>
+                  <p className="text-ink-muted">{paper.journal} · Retrieved <time className="whitespace-nowrap" dateTime={paper.retrieved}>{paper.retrieved}</time></p>
+                </div>
+              </details>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
