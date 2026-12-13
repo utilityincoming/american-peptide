@@ -208,7 +208,10 @@ export function presentCompound(record: CompoundRecord): CompoundView {
   row('approvalStatus', 'FDA approval', record.approvalStatus, (f: { value: keyof typeof APPROVAL_LABEL; applications?: string[] }) =>
     f.applications?.length ? `${APPROVAL_LABEL[f.value]} (${f.applications.join(', ')})` : APPROVAL_LABEL[f.value],
   )
-  row('compoundingStatus', '503A compounding', record.compoundingStatus, (f: { value: keyof typeof STATUS_STYLES }) => STATUS_STYLES[f.value].label, {
+  const compoundingLabel = ['ghrp-2', 'ghrp-6'].includes(record.slug) ? '503B compounding'
+    : record.slug === 'mk-677' ? '503A and 503B compounding'
+    : '503A compounding'
+  row('compoundingStatus', compoundingLabel, record.compoundingStatus, (f: { value: keyof typeof STATUS_STYLES }) => STATUS_STYLES[f.value].label, {
     href: () => incretinFor(record.slug) ? '/glp-1#compounding-503a' : undefined,
   })
 

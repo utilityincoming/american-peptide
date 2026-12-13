@@ -1,5 +1,5 @@
 import { RECON_PRESETS, RECON_PRESETS_CURATED_AT, type ReconPreset } from '@/lib/reconstitution-presets'
-import { SCHEMA_VERSION, SCOPE_NOTES, type Claim, type Provenance } from './types'
+import { freshnessFor, SCHEMA_VERSION, SCOPE_NOTES, type Claim, type Provenance } from './types'
 
 // Reconstitution-preset claims. Kept apart from ./from-catalog so client tools
 // (the beta calculator) can badge a preset without pulling in the catalog.
@@ -28,9 +28,9 @@ export function reconPresetFor(slug: string): ReconPreset | undefined {
  * supplied, so they are `commercial` quantities (and therefore revalidate on
  * the 30-day commercial window, §4).
  */
-export function reconPresetClaims(preset: ReconPreset): Claim<number>[] {
+export function reconPresetClaims(preset: ReconPreset, now = Date.now()): Claim<number>[] {
   const provenance = provenanceFromReconPresets()
-  return [
+  const claims: Claim<number>[] = [
     {
       field: 'reference_amount',
       value: preset.doseMcg,
@@ -62,4 +62,5 @@ export function reconPresetClaims(preset: ReconPreset): Claim<number>[] {
       provenance,
     },
   ]
+  return claims.map(claim => ({ ...claim, freshness: freshnessFor(claim, now) }))
 }

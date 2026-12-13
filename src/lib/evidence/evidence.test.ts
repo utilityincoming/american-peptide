@@ -18,14 +18,14 @@ import {
   reconPresetClaims,
   reconPresetFor,
 } from '@/lib/evidence/from-catalog'
-import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
+import { reconcileCompoundSources, vendorPurityClaim } from '@/lib/evidence/from-vendors'
 import {
   RESEARCH_AREAS,
   computeAreaRelevanceScore,
   getPeptidesForArea,
   getResearchAreaBySlug,
 } from '@/lib/research-areas'
-import type { Vendor } from '@/lib/vendors'
+import { VENDORS, type Vendor } from '@/lib/vendors'
 import { RECON_PRESETS, RECON_PRESETS_CURATED_AT } from '@/lib/reconstitution-presets'
 import {
   checkNormativeClaimRules,
@@ -468,5 +468,23 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
     // Top gap compound must be missing REF and 3P coverage
     expect(report.compoundGaps[0].refComplete).toBe(false)
     expect(report.compoundGaps[0].missing3p).toBe(true)
+  })
+})
+
+describe('source review dates', () => {
+  it('applies the commercial window only to vial strength and volume', () => {
+    const reviewed = Date.parse(RECON_PRESETS_CURATED_AT)
+    for (const preset of RECON_PRESETS) {
+      expect(reconPresetClaims(preset, reviewed).every(c => c.freshness === 'current')).toBe(true)
+      expect(reconPresetClaims(preset, reviewed + 31 * 86_400_000).map(c => c.freshness))
+        .toEqual(['current', 'stale', 'stale'])
+    }
+  })
+
+  it('does not treat a missing certificate date as current', () => {
+    const vendor = VENDORS[0]
+    const claim = vendorPurityClaim({ ...vendor, trust: { ...vendor.trust, coaDate: undefined } })
+    expect(claim.freshness).toBe('stale')
+    expect(claim.provenance.retrieved_at).toBe('')
   })
 })

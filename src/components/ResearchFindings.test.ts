@@ -121,3 +121,35 @@ describe('finding-specific sources', () => {
     if (slug === 'mots-c') expect(rows[2][1]).toContain('Human observations + mice')
   })
 })
+
+describe('cognition research', () => {
+  it.each([
+    ['semax', ['16996037', '16362768', '29798983']],
+    ['selank', ['26356395', '26924987', '11550013']],
+    ['cerebrolysin', ['11145001', '28458521', '36979317', '31710397']],
+  ] as const)('keeps evidence and regulatory scope distinct for %s', (slug, ids) => {
+    const view = presentCompound(getCompoundRecord(slug)!)
+    const html = renderToStaticMarkup(createElement(ResearchFindings, {
+      compound: { slug, status: view.spec.find(row => row.key === 'approvalStatus')!.display },
+      findings: getPeptideBySlug(slug)!.keyResearch!,
+      compounding: view.spec.find(row => row.key === 'compoundingStatus')?.source,
+    }))
+    expect(Array.from(html.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\//g), match => match[1])).toEqual(ids)
+    expect(html.match(/https:\/\/doi\.org\//g)).toHaveLength(ids.length)
+    expect(html).toContain('healthy adults')
+    if (slug === 'semax') expect(html).toContain('FDA meeting materials')
+    else expect(html).toContain('No compounding review on file')
+    if (slug === 'selank') expect(html).toContain('did not test Selank alone')
+    if (slug === 'cerebrolysin') expect(html).not.toContain('FDA safety concerns')
+  })
+})
+
+it.each([
+  ['ghrp-2', '503B compounding'],
+  ['ghrp-6', '503B compounding'],
+  ['mk-677', '503A and 503B compounding'],
+  ['kisspeptin-10', '503A compounding'],
+])('identifies the FDA program for %s', (slug, label) => {
+  const view = presentCompound(getCompoundRecord(slug)!)
+  expect(view.spec.find(row => row.key === 'compoundingStatus')?.label).toBe(label)
+})

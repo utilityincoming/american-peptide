@@ -233,8 +233,8 @@ export const REGULATORY: RegulatoryEntry[] = [
     name: 'MK-677',
     status: 'category-2',
     detail:
-      'Listed as ibutamoren mesylate, and one of the few substances flagged for both 503A and 503B. It remains on the Category 2 list.',
-    since: '2026-04-22',
+      'FDA listed ibutamoren mesylate in Category 2 for 503B on December 29, 2022 and for 503A on September 29, 2023.',
+    since: '2022-12-29',
     source: FDA_CAT2,
   },
   {
@@ -242,8 +242,8 @@ export const REGULATORY: RegulatoryEntry[] = [
     name: 'GHRP-2',
     status: 'category-2',
     detail:
-      'Remains in Category 2 for 503B outsourcing facilities on the current list.',
-    since: '2026-04-22',
+      'FDA lists injectable and nasal GHRP-2 in Category 2 for 503B outsourcing facilities.',
+    since: '2023-09-29',
     source: FDA_CAT2,
   },
   {
@@ -252,7 +252,7 @@ export const REGULATORY: RegulatoryEntry[] = [
     status: 'category-2',
     detail:
       'Remains in Category 2 for 503B outsourcing facilities on the current list.',
-    since: '2026-04-22',
+    since: '2023-09-29',
     source: FDA_CAT2,
   },
   {
@@ -332,7 +332,7 @@ export const REGULATORY: RegulatoryEntry[] = [
     name: 'Kisspeptin-10',
     status: 'category-2',
     detail: 'Remains on the Category 2 list for 503A compounding.',
-    since: '2026-04-22',
+    since: '2023-09-29',
     source: FDA_CAT2,
   },
 ]

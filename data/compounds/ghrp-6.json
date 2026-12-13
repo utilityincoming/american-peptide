@@ -34,9 +34,9 @@
   "compoundingStatus": {
     "value": "category-2",
     "detail": "Remains in Category 2 for 503B outsourcing facilities on the current list.",
-    "since": "2026-04-22",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
+    "since": "2023-09-29",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
     "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
   },
   "trials": {

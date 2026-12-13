@@ -5,6 +5,9 @@ import type { SourceRef } from '@/lib/compound-presenter'
 import { analyses } from '@/lib/estimands'
 
 const evidenceNotes: Record<string, string> = {
+  semax: 'Motor recovery after stroke and changes in rat brain tissue do not establish better attention or memory in healthy adults.',
+  selank: 'The anxiety study cannot isolate the effects of Selank alone. These findings do not establish improved focus in healthy adults.',
+  cerebrolysin: 'Cerebrolysin contains a mixture of peptides and amino acids. Research in patients with brain injury or dementia does not establish cognitive benefits in healthy adults.',
   'tb-500': 'The fragment identified in TB-500 differs from full-length thymosin β4. Studies of the full protein cannot establish the effects of the fragment.',
   'ghk-cu': 'Changes in cells or gene expression do not establish visible skin or hair benefits in people. Studies of GHK and its copper complex address different preparations.',
   'mots-c': 'The exercise study measured naturally occurring MOTS-c in people. Researchers tested the effects of giving MOTS-c on physical performance in mice.',
@@ -29,6 +32,16 @@ const publications: Record<string, { type: string; name?: string; doi?: string; 
   '33473109': { type: 'Human observations + mice', doi: '10.1038/s41467-020-20790-0' },
   '36233287': { type: 'Review', doi: '10.3390/ijms231911991' },
   '10469335': { type: 'Animal study', doi: '10.1046/j.1523-1747.1999.00708.x' },
+  '16996037': { type: 'Animal study', doi: '10.1016/j.brainres.2006.07.108' },
+  '16362768': { type: 'Animal study', doi: '10.1007/s11064-005-8826-8' },
+  '29798983': { type: 'Clinical study', doi: '10.17116/jnevro20181183261-68' },
+  '26356395': { type: 'Clinical study', doi: '10.17116/jnevro20151156133-40' },
+  '26924987': { type: 'Animal study', doi: '10.3389/fphar.2016.00031' },
+  '11550013': { type: 'Mechanism study', doi: '10.1023/a:1017979514274' },
+  '11145001': { type: 'Cell study', doi: '10.1007/s007020070015' },
+  '28458521': { type: 'Meta-analysis', doi: '10.2147/dddt.s124273' },
+  '36979317': { type: 'Systematic review', doi: '10.3390/brainsci13030507' },
+  '31710397': { type: 'Cochrane review', doi: '10.1002/14651858.cd008900.pub3' },
   '27847966': { type: 'Cells + animals', doi: '10.1007/s00109-016-1488-y' },
   '29998800': { type: 'Preclinical review', doi: '10.2174/1381612824666180712110447' },
   '14554208': { type: 'Animals + cells', name: 'Staresinic et al.', doi: '10.1016/s0736-0266(03)00110-4' },
@@ -87,6 +100,8 @@ const findingStudies: Record<string, Record<string, [string, string][]>> = {
 }
 
 const comparisons: Record<string, [string, string][]> = {
+  'Compared to Selank': [['selank', 'Selank']],
+  'Compared to Semax': [['semax', 'Semax']],
   'Mechanistic contrast with TB-500': [['tb-500', 'TB-500']],
   'Mechanistic contrast with BPC-157': [['bpc-157', 'BPC-157']],
   'Compared to other copper / collagen peptides': [['ahk-cu', 'AHK-Cu'], ['matrixyl', 'Matrixyl']],
@@ -124,6 +139,14 @@ export default function ResearchFindings({ compound, findings, approval, compoun
         <strong>{compound.status}</strong>
         {approval?.href && <a className={link} href={approval.href}>{approval.label}</a>}
       </div>
+      {!compounding?.href && (compound.slug === 'selank' || compound.slug === 'cerebrolysin') && (
+        <p className="border-b border-hairline px-4 py-3 text-small">
+          <strong>503A compounding</strong> · No compounding review on file.
+          {compound.slug === 'selank' && (
+            <> <a className={link} href={FDA_CAT2.url}>FDA safety concerns for Selank acetate</a></>
+          )}
+        </p>
+      )}
       {compounding?.href && (
         <div className="border-b border-hairline px-4 py-3 text-small">
           <strong>503A compounding</strong>

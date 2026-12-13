@@ -353,6 +353,15 @@ export default async function VendorReviewPage({
           </section>
         )}
 
+        {!v.trust.coaDate && (
+          <p className="mb-4 text-sm text-ink-muted">
+            <strong>Certificate date unavailable.</strong>{' '}
+            {v.trust.perBatchTesting
+              ? 'Testing varies by lot. Check the issue date and batch number on the certificate for your lot.'
+              : 'We cannot verify how recent the published testing is.'}
+          </p>
+        )}
+
         {/* CTA */}
         <section className="rounded-2xl border border-hairline bg-fill p-6 text-center">
           <p className="mb-1 text-sm font-semibold text-ink/85">Shop {v.name}</p>

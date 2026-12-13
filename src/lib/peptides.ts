@@ -4048,11 +4048,10 @@ const SEED_PEPTIDES: Peptide[] = [
       'Unlike full ACTH, Semax does not activate the stress (HPA) axis; instead, preclinical research focuses on its reported induction of neurotrophic factors such as BDNF and NGF. Outside Russia it is not FDA-approved and the controlled-trial base is limited.',
     ],
     keyResearch: [
-      'Neurotrophic induction — reported to increase BDNF protein and trkB phosphorylation in the rat hippocampus and basal forebrain (Dolotov et al., 2006).',
-      'Monoaminergic modulation — studied for enhancing dopaminergic and serotonergic signaling, alongside melanocortin activity, without activating the HPA stress axis.',
-      'Ischemic stroke & cognition — approved in Russia for stroke, cognitive impairment, and optic-nerve disease; studied for attention and memory.',
-      'Compared to Selank — both Russian neuropeptides, but Semax is oriented toward focus / cognition / neuroprotection where Selank targets anxiety; the two are often paired.',
-      'Evidence quality — most controlled data are Russian-language; Western peer-reviewed replication is limited.',
+      'Neurotrophic signaling — researchers measured changes in BDNF and TrkB expression in the rat hippocampus (PMID 16996037).',
+      'Monoamine signaling — a rodent study examined changes in dopamine and serotonin systems after exposure to Semax (PMID 16362768).',
+      'Stroke rehabilitation — researchers tracked motor performance, daily activities and plasma BDNF during recovery after ischemic stroke (PMID 29798983).',
+      'Compared to Selank — the studies cited here address stroke rehabilitation for Semax and anxiety symptoms for Selank. They did not compare the two peptides directly.',
     ],
     faqs: [
       {
@@ -4089,11 +4088,10 @@ const SEED_PEPTIDES: Peptide[] = [
       'Research interest centers on achieving anxiolytic and mild cognitive effects without the sedation, dependence, or withdrawal associated with benzodiazepines. Proposed mechanisms include modulation of GABAergic and serotonergic signaling and inhibition of enkephalin breakdown. It is not FDA-approved.',
     ],
     keyResearch: [
-      'Anxiolytic activity — clinical studies report an anxiolytic effect comparable to benzodiazepines but without sedation or dependence.',
-      'GABAergic modulation — alters expression of genes in GABAergic neurotransmission and modulates GABA-A complexes allosterically, without binding the benzodiazepine site directly (Front Pharmacol, 2017).',
-      'Serotonergic & enkephalin effects — also modulates serotonin metabolism and inhibits enkephalin breakdown — a multi-system rather than single-receptor profile.',
-      'Compared to Semax — the same Russian neuropeptide lineage, but Selank soothes (anxiety) where Semax sharpens (cognition).',
-      'Evidence quality — approved and used in Russia; not FDA-approved, and Western replication is limited.',
+      'Anxiety symptoms — a clinical study compared phenazepam alone with phenazepam plus Selank. It did not test Selank alone or establish freedom from dependence (PMID 26356395).',
+      'GABA signaling — researchers measured changes in the expression of genes involved in GABA signaling in rats. The proposed receptor mechanism remains uncertain (PMID 26924987).',
+      'Enkephalin metabolism — researchers investigated inhibition of enzymes that break down enkephalins as a possible mechanism for effects on anxiety (PMID 11550013).',
+      'Compared to Semax — research on anxiety symptoms addresses a different question from the Semax studies of recovery after stroke.',
     ],
     faqs: [
       {
@@ -4176,11 +4174,10 @@ const SEED_PEPTIDES: Peptide[] = [
       'The rationale is neurotrophic mimicry: the low-molecular-weight peptide fraction is small enough to cross the blood–brain barrier and is proposed to reproduce, in part, the actions of the brain’s own growth factors — BDNF, NGF, GDNF and others — that support neuron survival and synapse formation. It has one of the largest clinical literatures of any nootropic, spanning ischemic stroke, traumatic brain injury, vascular dementia, and Alzheimer’s disease, and is approved in roughly 44 countries across Europe and Asia. It is not FDA-approved in the United States, where it is imported and used off-label.',
     ],
     keyResearch: [
-      'Neurotrophic mimicry — the peptide fraction is proposed to mimic endogenous neurotrophic factors (BDNF, NGF, GDNF), supporting neuronal survival and plasticity.',
-      'Stroke & TBI — the most-studied indications; used internationally in acute stroke and traumatic brain injury rehabilitation.',
-      'Dementia — studied and approved in several countries for vascular dementia and Alzheimer’s disease.',
-      'A defined mixture — not a single peptide but a standardized porcine-brain hydrolysate (≈15% peptides, ≈85% free amino acids); no single molecular formula.',
-      'Approved abroad, not by FDA — marketed in ~44 countries; not FDA-approved in the US.',
+      'Neuronal survival — researchers studied the effects of this porcine brain-derived mixture on cultured neurons from chicken embryos (PMID 11145001).',
+      'Ischemic stroke — a meta-analysis of randomized trials found insufficient evidence to support routine use for functional recovery after acute ischemic stroke (PMID 28458521).',
+      'Traumatic brain injury — a systematic review examined outcomes in patients recovering from traumatic brain injury (PMID 36979317).',
+      'Vascular dementia — a Cochrane review found the evidence too weak to draw firm conclusions about cognitive benefits (PMID 31710397).',
     ],
     faqs: [
       {

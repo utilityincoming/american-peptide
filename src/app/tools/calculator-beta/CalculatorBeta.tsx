@@ -30,6 +30,7 @@ import { refLookup, type PeptideRef } from '@/lib/peptide-ref'
 import type { BlendPeptide } from '@/lib/blend-screen-core'
 import { getPubchemVerification } from '@/lib/verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
+import PresetReview from '@/components/PresetReview'
 import { reconPresetClaims } from '@/lib/evidence/recon-preset-claims'
 import { TierBadge } from '@/components/evidence'
 
@@ -433,6 +434,7 @@ export default function CalculatorBeta({
                         View profile <ExternalLink className="h-3 w-3" />
                       </Link>
                     </div>
+                    {loaded && <PresetReview slug={loaded.slug} />}
                     {(displayMw || displayFormula || loaded?.note) && (
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hairline pt-1.5 text-[11px] text-ink/60">
                         {displayMw && (
