@@ -50,9 +50,9 @@
   --fill-strong: rgba(255, 255, 255, 0.05);     /* hover/active fill */
 
   --ink-secondary: #B0C6D8;
-  /* Muted small text (text-ink-subtle): primary ink at 58% over the dark surfaces, enough to clear 4.5:1 on tinted panels too. */
+  /* Muted small text (text-ink-subtle): primary ink at 62% over the dark surfaces, enough to clear 4.5:1 on tinted panels too. */
   --ink-subtle: var(--ink-faint);
-  --ink-faint: color-mix(in oklab, var(--ink-primary) 58%, transparent);
+  --ink-faint: color-mix(in oklab, var(--ink-primary) 62%, transparent);
   --research-notice: #282216;
   --research-notice-ink: #F4D69A;
   --research-notice-border: #775D31;
@@ -682,6 +682,11 @@ body {
   [data-compound-identity] { gap: .75rem; }
   [data-compound-identity] > div:first-child { display: contents; }
   [data-compound-identity] > div:first-child > :nth-child(n+4) { order: 2; margin-top: 0; }
+}
+
+/* Keep legacy muted text legible on ivory and tinted panels. */
+@layer utilities {
+  :where(html.light) :is(.text-ink\/60, .text-ink\/65) { color: var(--ink-subtle); }
 }
 
 /* The masthead stays navy when the reading surface switches to ivory. */
