@@ -1,3 +1,5 @@
+import { GlassArt } from '@/components/graphics/GlassArt'
+import { sequenceLabels } from '@/lib/incretin-sequence'
 import { analyses } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
@@ -344,14 +346,17 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 className="mt-4"
               />
             </div>
-            <dl className="grid grid-cols-2 border-b border-hairline sm:grid-cols-3">
-              {keyFacts.map(([label, value]) => (
-                <div key={label} className="border-t border-hairline py-3 pr-3">
-                  <dt className="text-xs font-medium uppercase tracking-widest text-ink-muted">{label}</dt>
-                  <dd className="mt-1 font-scientific text-base font-semibold text-ink wrap-anywhere sm:text-lg">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="min-w-0">
+              {incretin && <GlassArt sequence={sequenceLabels(peptide.slug).backbone} />}
+              <dl className="grid grid-cols-2 border-b border-hairline sm:grid-cols-3">
+                {keyFacts.map(([label, value]) => (
+                  <div key={label} className="border-t border-hairline py-3 pr-3">
+                    <dt className="text-xs font-medium uppercase tracking-widest text-ink-muted">{label}</dt>
+                    <dd className="mt-1 font-scientific text-base font-semibold text-ink wrap-anywhere sm:text-lg">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
 
           <nav aria-label="Explore" className="mt-6 flex flex-wrap gap-x-5 text-sm">
