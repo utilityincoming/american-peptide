@@ -434,6 +434,7 @@ export const VENDORS: Vendor[] = [
     //   bioregulators:   epitalon, cardiogen, thymogen, thymalin, thymosin-alpha-1
     //   hormone/sexual:  pt-141, melanotan-2, kisspeptin-10, gonadorelin
     shipsTo: ['us'],
+    shippingRestrictions: 'US and Puerto Rico only.',
     trust: {
       // Set only from Paramount's own published claims (homepage + searchable
       // test-results / guarantee copy). Not independently confirmed.

@@ -150,7 +150,7 @@ export default function VendorsIndexPage() {
               vendors on evidence, not marketing; a supplier can never buy a better
               number.
             </p>
-            <section className="mb-8" aria-labelledby="vendor-comparison">
+            <section className="mb-8">
               <h2 id="vendor-comparison" className="mb-2 text-xl font-semibold">
                 Compare vendors
               </h2>
