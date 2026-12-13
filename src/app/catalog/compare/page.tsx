@@ -1,3 +1,7 @@
+import DiscoveryControls from '@/components/DiscoveryControls'
+import { discoveryKeys, discoveryQuery, discoveryValues, matchesDiscovery } from '@/lib/catalog-discovery'
+import { discoveryRecord } from '@/lib/discovery-record'
+import { RESEARCH_AREAS } from '@/lib/research-areas'
 import AtlasComparison, { illustratedPair } from '@/components/AtlasComparison'
 import ComparisonEvidence from '@/components/ComparisonEvidence'
 import SaveResearch from '@/components/SaveResearch'
@@ -15,6 +19,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Minus } from 'lucide-react'
 import {
   PEPTIDES,
+  LISTED_PEPTIDES,
   CATEGORIES,
   getPeptideBySlug,
   SYNTHESIS_DIFFICULTY_LABEL,
@@ -24,7 +29,7 @@ import { CATALOG_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 interface Props {
-  searchParams: Promise<{ ids?: string | string[] }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 const catalogSlugs = new Set(PEPTIDES.map(p => p.slug))
@@ -70,9 +75,15 @@ export async function generateMetadata({
 }
 
 export default async function ComparePage({ searchParams }: Props) {
-  const { ids } = await searchParams
-  const peptides = resolvePeptides(ids)
-
+  const params = await searchParams
+  const peptides = resolvePeptides(params.ids)
+  const filters = new URLSearchParams()
+  for (const key of discoveryKeys) {
+    const value = params[key]
+    if (typeof value === 'string') filters.set(key, value)
+  }
+  const discovery = discoveryQuery(filters)
+  const catalog = discovery ? '/catalog?' + discovery : '/catalog'
   const pair = illustratedPair(peptides.map(p => p.slug))
   const itemListLd =
     peptides.length >= 2
@@ -111,7 +122,7 @@ export default async function ComparePage({ searchParams }: Props) {
 
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
         <Link
-          href="/catalog"
+          href={catalog}
           className="text-sm text-ink-subtle transition-colors hover:text-ink"
         >
           Catalog
@@ -131,7 +142,7 @@ export default async function ComparePage({ searchParams }: Props) {
               synthesis difficulty, and approval status. Add or remove peptides
               from the{' '}
               <Link
-                href="/catalog"
+                href={catalog}
                 className="text-accent underline underline-offset-2"
               >
                 catalog
@@ -146,7 +157,12 @@ export default async function ComparePage({ searchParams }: Props) {
                   value={peptides.map((p) => p.slug).join(',')}
                 />
               )}
-              {pair && <Link href="#comparison-evidence">Evidence and US status</Link>}
+              {peptides.length >= 2 && (
+                <>
+                  <Link href="#comparison-evidence">Evidence and US status</Link>
+                  <Link href="#find-compounds">Find another compound</Link>
+                </>
+              )}
               <Link href="#comparison-guides">Comparison Guides</Link>
               <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
             </div>
@@ -158,7 +174,7 @@ export default async function ComparePage({ searchParams }: Props) {
       {peptides.length < 2 ? (
         <EmptyState count={peptides.length} />
       ) : (
-        <ComparisonGrid peptides={peptides} pair={pair} />
+        <ComparisonGrid discovery={discovery} peptides={peptides} pair={pair} />
       )}
       <ComparisonGuides />
     </div>
@@ -365,16 +381,23 @@ function Dash() {
   )
 }
 
-function ComparisonGrid({ peptides, pair }: { peptides: Peptide[]; pair: ReturnType<typeof illustratedPair> }) {
-  const otherSlugs = PEPTIDES.filter(
-    (p) => !peptides.some((pp) => pp.slug === p.slug),
-  ).slice(0, 6)
+function ComparisonGrid({ peptides, pair, discovery }: {
+  peptides: Peptide[]
+  pair: ReturnType<typeof illustratedPair>
+  discovery: string
+}) {
+  const selected = peptides.map(p => p.slug)
+  const filters = discoveryValues(new URLSearchParams(discovery), RESEARCH_AREAS)
+  const candidates = LISTED_PEPTIDES.map(p => ({ ...discoveryRecord(p), slug: p.slug, name: p.name }))
+  const matches = candidates.filter(p => !selected.includes(p.slug) && matchesDiscovery(p, filters))
+  const suffix = discovery ? '&' + discovery : ''
+  const replacing = selected.length === MAX_COMPARE
 
   return (
     <>
       <section className="px-6 py-10 md:px-10">
         <div className="mx-auto max-w-6xl">
-          {pair && <AtlasComparison pair={pair} />}
+          {pair && <AtlasComparison pair={pair} suffix={suffix} />}
           <ComparisonEvidence slugs={peptides.map(p => p.slug)} />
           <h2 className="mt-10 mb-2 font-serif text-2xl font-semibold">Molecular profiles</h2>
           <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>
@@ -415,7 +438,7 @@ function ComparisonGrid({ peptides, pair }: { peptides: Peptide[]; pair: ReturnT
                           <span className="text-base font-semibold text-ink">
                             {p.name}
                           </span>
-                          {p.fdaApproved && (
+                          {discoveryRecord(p).approval === 'yes' && (
                             <span className="shrink-0 rounded border border-accent/25 bg-accent/[0.08] px-1 py-px text-[8px] font-semibold uppercase tracking-wider text-accent">
                               FDA
                             </span>
@@ -471,29 +494,35 @@ function ComparisonGrid({ peptides, pair }: { peptides: Peptide[]; pair: ReturnT
         </div>
       </section>
 
-      {otherSlugs.length > 0 && (
-        <section className="border-t border-hairline px-6 py-10 md:px-10">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-              Swap in another peptide
-            </h2>
-            <div className="flex flex-wrap gap-1.5">
-              {otherSlugs.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/catalog/compare?ids=${[
-                    ...peptides.slice(0, MAX_COMPARE - 1).map((pp) => pp.slug),
-                    p.slug,
-                  ].join(',')}`}
-                  className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
-                >
-                  + {p.name}
-                </Link>
-              ))}
+      <section id="find-compounds" className="scroll-mt-24 border-t border-hairline bg-wash px-6 py-10 md:px-10">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-3 font-serif text-2xl font-semibold">
+            {replacing ? 'Replace ' + peptides.at(-1)?.name : 'Add a compound'}
+          </h2>
+          <form key={discovery} action="/catalog/compare#find-compounds" method="get">
+            <input type="hidden" name="ids" value={selected.join(',')} />
+            <DiscoveryControls areas={RESEARCH_AREAS} peptides={candidates} filters={filters} />
+            <div className="my-4 flex flex-wrap items-center gap-4 text-sm font-medium">
+              <button className="min-h-11 rounded-full bg-accent px-5 text-surface">Filter matches</button>
+              {discovery && <Link className="text-accent underline" href={comparisonHref(selected) + '#find-compounds'}>Clear filters</Link>}
             </div>
+          </form>
+          <p className="mb-2 text-sm text-ink-muted">
+            {matches.length === 0 && 'No other listed compounds match these filters.'}
+            {matches.length === 1 && 'One additional match'}
+            {matches.length > 1 && `Showing ${Math.min(matches.length, 6)} of ${matches.length} additional matches`}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {matches.slice(0, 6).map(p => (
+              <Link key={p.slug} href={comparisonHref([...selected.slice(0, MAX_COMPARE - 1), p.slug]) + suffix}
+                className="inline-flex min-h-11 items-center rounded-full border border-hairline-strong bg-panel px-4 text-sm hover:border-accent">
+                {replacing ? 'Replace with ' : '+ '}{p.name}
+              </Link>
+            ))}
+            <Link className="inline-flex min-h-11 items-center text-sm text-accent underline" href={discovery ? '/catalog?' + discovery : '/catalog'}>Browse catalog</Link>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   )
 }

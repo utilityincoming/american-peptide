@@ -153,6 +153,10 @@ export default async function SourcesPage({
             </Link>
             .
           </p>
+          <p className="mt-3 text-sm text-ink-muted">
+            {floor ? 'Only dated vendor claims contribute to the evidence floor.' : 'No dated vendor-wide purity evidence is on file.'}
+            {' '}Check each lot against its own dated certificate.
+          </p>
           {floor && (
             <div className="mt-6">
               <EvidenceFloor floor={floor} />

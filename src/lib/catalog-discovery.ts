@@ -1,3 +1,4 @@
+import { matchesEvidence, sources, stages, type CatalogEvidence } from './catalog-evidence'
 import type { CompoundRecord } from './compound-record'
 
 export const approvalFilters = [
@@ -22,4 +23,33 @@ export type DiscoveryFields = {
   areas: string[]
   mechanism: string
   approval: ReturnType<typeof approvalFilter>
+}
+
+export const discoveryKeys = ['area', 'mechanism', 'fda', 'evidence', 'phase'] as const
+export type DiscoveryKey = typeof discoveryKeys[number]
+
+export function discoveryQuery(params: URLSearchParams) {
+  const filters = new URLSearchParams()
+  for (const key of discoveryKeys) {
+    const value = params.get(key)?.trim()
+    if (value) filters.set(key, value)
+  }
+  return filters.toString()
+}
+
+export function discoveryValues(params: URLSearchParams, areas: { slug: string; label: string }[]) {
+  const area = areas.find(item => item.slug === params.get('area'))
+  const mechanism = params.get('mechanism') ?? ''
+  const term = mechanismKey(mechanism)
+  const approval = approvalFilters.find(([key]) => key === params.get('fda'))
+  const evidence = sources.find(([key]) => key === params.get('evidence'))
+  const phase = stages.find(([key]) => key === params.get('phase'))
+  return { area, mechanism, term, approval, evidence, phase }
+}
+
+export function matchesDiscovery(p: DiscoveryFields & { evidence: CatalogEvidence }, filters: ReturnType<typeof discoveryValues>) {
+  const { area, term, approval, evidence, phase } = filters
+  return (!area || p.areas.includes(area.slug)) && (!term || p.mechanism.includes(term))
+    && (!approval || p.approval === approval[0])
+    && matchesEvidence(p.evidence, evidence?.[0] ?? null, phase?.[0] ?? null)
 }

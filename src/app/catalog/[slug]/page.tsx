@@ -63,7 +63,7 @@ import { IS_APP_BUILD } from '@/lib/platform'
 import { getPubchemVerification } from '@/lib/verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import { catalogClaims, isLoadBearing, reconPresetFor, publishedPresetClaims } from '@/lib/evidence/from-catalog'
-import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
+import { certificateStatus, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import { getLatestResearch } from '@/lib/freshness'
 import AgentPrompt from '@/components/AgentPrompt'
@@ -82,6 +82,8 @@ import CompoundStructureCard from '@/components/StructurePreview'
 import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import CompoundDossier, { type CompareRow } from '@/components/CompoundDossier'
+import EvidenceLine from '@/components/EvidenceLine'
+import { evidenceSnapshot } from '@/lib/evidence-snapshot'
 import { staleFields } from '@/lib/compound-record'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { presentCompound, compoundEntityInput, TRIAL_COUNT_LABEL } from '@/lib/compound-presenter'
@@ -561,6 +563,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </Block>
 
             <div id="specification" className="monograph-section">
+              <div className="mb-4 border-l-2 border-accent bg-wash p-4">
+                <EvidenceLine record={evidenceSnapshot(record)} />
+                <p className="mt-2 text-sm text-ink-muted">Counts cover the saved records only. Registration and phase do not establish efficacy.</p>
+              </div>
               <CompoundDossier view={view} compare={compareRows} embedded />
             </div>
 
@@ -1295,7 +1301,9 @@ function VendorCard({
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span className="text-body font-semibold">{vendor.name}</span>
-          <TierBadge claim={claim} showDate />
+          {claim.provenance.retrieved_at ? <TierBadge claim={claim} showDate /> : (
+            <span className="text-small text-ink-muted">{certificateStatus(vendor)} · Vendor statement only</span>
+          )}
           {badge === 'best' && (
             <span className="rounded-sm border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-micro font-semibold uppercase tracking-wide text-accent">
               Best trust

@@ -236,14 +236,14 @@ describe('catalog bridge', () => {
 })
 
 describe('generalized GHK-Cu compound source reconciliation', () => {
-  it('reconciles GHK-Cu across 3P and VEN vendor tiers with REF chemistry and VEN sourcing floor', () => {
+  it('reconciles GHK-Cu across 3P and VEN vendor tiers without treating vendor statements as dated evidence', () => {
     const ghk = reconcileCompoundSources('ghk-cu')
     expect(ghk.isReconciled).toBe(true)
     expect(ghk.hasSourcingPage).toBe(true)
     expect(ghk.identityTier).toBe('reference')
     expect(ghk.identityClaims.length).toBeGreaterThanOrEqual(2)
     expect(ghk.topSourceTier).toBe('third_party')
-    expect(ghk.sourcingFloor?.floor).toBe('vendor_reported')
+    expect(ghk.sourcingFloor).toBeNull()
     expect(ghk.tierCounts).toEqual({
       third_party: 3,
       vendor_reported: 1,
@@ -251,10 +251,10 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
   })
 
   it('lets any compound opt into 3P / VEN / COMM badges via verified vendor records while keeping unreconciled compounds cleanly unpopulated', () => {
-    // Cagrilintide has 3 documented (3P) vendors and 0 VEN vendors → floor is third_party (3P)
+    // Per-lot certificates cannot certify a whole vendor.
     const cagri = reconcileCompoundSources('cagrilintide')
     expect(cagri.isReconciled).toBe(true)
-    expect(cagri.sourcingFloor?.floor).toBe('third_party')
+    expect(cagri.sourcingFloor).toBeNull()
     expect(cagri.tierCounts).toEqual({ third_party: 3 })
 
     // Unreconciled reference-only compound (e.g. insulin / secretin) stays cleanly unpopulated
@@ -323,15 +323,18 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
       'vendor_reported',
       'community',
     ])
-    expect(custom.sourcingFloor?.floor).toBe('community')
+    expect(custom.sourcingFloor).toBeNull()
     expect(custom.tierCounts).toEqual({
       third_party: 1,
       vendor_reported: 1,
       community: 1,
     })
-    for (const c of custom.purityClaims) {
-      expect(validateClaim({ ...c, provenance: { ...c.provenance, retrieved_at: '2026-11-01' } })).toEqual([])
-    }
+    expect(custom.purityClaims).toEqual([])
+    mockVendors[1].trust.coaDate = '2026-11-01'
+    const dated = reconcileCompoundSources('ghk-cu', { vendors: mockVendors })
+    expect(dated.sourcingFloor?.floor).toBe('vendor_reported')
+    expect(dated.purityClaims).toHaveLength(1)
+    expect(validateClaim(dated.purityClaims[0])).toEqual([])
   })
 })
 
@@ -486,7 +489,10 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
     expect(report.summary.normativeViolations).toBe(0)
     expect(report.ghkCuReconciliation.slug).toBe('ghk-cu')
     expect(report.ghkCuReconciliation.identityTier).toBe('reference')
-    expect(report.ghkCuReconciliation.computedFloor).toBe('vendor_reported')
+    expect(report.ghkCuReconciliation.computedFloor).toBeNull()
+    expect(report.summary.eligibleClaims).toBe(report.summary.totalClaimsAudited
+      - report.reviewQueue.presets.length - report.reviewQueue.certificates.length)
+    expect(report.summary.eligibleFindings).toBe(0)
     expect(report.ghkCuReconciliation.floorMatchesWeakestLoadBearing).toBe(true)
     expect(report.compoundGaps.length).toBe(report.summary.totalCatalogCompounds)
     // Top gap compound must be missing REF and 3P coverage

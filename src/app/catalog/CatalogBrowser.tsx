@@ -31,9 +31,10 @@ import {
   type SyntheticFeature,
   type SynthesisDifficulty,
 } from '@/lib/peptide-taxonomy'
-import { approvalFilters, mechanismKey, type DiscoveryFields } from '@/lib/catalog-discovery'
+import DiscoveryControls from '@/components/DiscoveryControls'
+import { approvalFilters, discoveryQuery, discoveryValues, matchesDiscovery, type DiscoveryFields } from '@/lib/catalog-discovery'
 import EvidenceLine from '@/components/EvidenceLine'
-import { matchesEvidence, sources, stages, type CatalogEvidence } from '@/lib/catalog-evidence'
+import type { EvidenceSnapshot } from '@/lib/evidence-snapshot'
 import type { CatalogCard as BaseCard } from '@/lib/catalog-card'
 import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
@@ -43,7 +44,7 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
 const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent underline-offset-4 sm:text-sm hover:underline'
-type CatalogCard = BaseCard & DiscoveryFields & { evidence: CatalogEvidence }
+type CatalogCard = BaseCard & DiscoveryFields & { evidence: EvidenceSnapshot }
 
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
 
@@ -134,12 +135,8 @@ export default function CatalogBrowser({
     getServerFilterSearch,
   )
   const params = new URLSearchParams(search)
-  const evidence = sources.find(([key]) => key === params.get('evidence'))
-  const phase = stages.find(([key]) => key === params.get('phase'))
-  const area = areas.find(item => item.slug === params.get('area'))
-  const mechanism = params.get('mechanism') ?? ''
-  const term = mechanismKey(mechanism)
-  const approval = approvalFilters.find(([key]) => key === params.get('fda'))
+  const filters = discoveryValues(params, areas)
+  const { evidence, phase, area, mechanism, term, approval } = filters
   // The discovery panel uses the canonical status, including discontinued approvals.
   const facets = new URLSearchParams(search)
   facets.delete('fda')
@@ -226,12 +223,9 @@ export default function CatalogBrowser({
   // the full catalog so unlisted entries stay findable by name/alias.
   const source = q ? peptides : listed
   const filtered = source.filter((p) => {
-    if (!matchesEvidence(p.evidence, evidence?.[0] ?? null, phase?.[0] ?? null)) return false
+    if (!matchesDiscovery(p, filters)) return false
     if (active && !p.categories.includes(active)) return false
     if (feature && !(p.syntheticFeatures ?? []).includes(feature)) return false
-    if (area && !p.areas.includes(area.slug)) return false
-    if (term && !p.mechanism.includes(term)) return false
-    if (approval && p.approval !== approval[0]) return false
     if (!matchesFacets(p, facets)) return false
     if (!q) return true
     return hits.has(p.slug) || matchesBrowseQuery(p, q)
@@ -398,47 +392,8 @@ export default function CatalogBrowser({
               <h2 id="discovery-title" className="font-serif text-xl font-medium text-ink">Explore the research</h2>
               {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}
             </div>
-            <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr_1fr]">
-              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink min-[375px]:col-span-2 lg:col-span-1">
-                Research area
-                <select className={filterField} value={area?.slug ?? ''} onChange={e => updateFilters({ area: e.target.value })}>
-                  <option value="">All areas</option>
-                  {areas.map(item => <option key={item.slug} value={item.slug}>{item.label}</option>)}
-                </select>
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
-                Mechanism
-                <input className={filterField} list="mechanism-examples" placeholder="e.g. GLP-1" value={mechanism}
-                  onChange={e => updateFilters({ mechanism: e.target.value }, 'replace')} />
-                <datalist id="mechanism-examples">
-                  {['GLP-1', 'GHRH', 'GHS-R1a', 'Amylin', 'Melanocortin', 'Collagen', 'VEGF', 'AMPK', 'GABA'].map(name => <option key={name} value={name} />)}
-                </datalist>
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
-                US status
-                <select className={filterField} value={approval?.[0] ?? ''} onChange={e => updateFilters({ fda: e.target.value })}>
-                  <option value="">All statuses</option>
-                  {approvalFilters.filter(([key]) => peptides.some(p => p.approval === key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-                </select>
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
-                Evidence source
-                <select className={filterField} value={evidence?.[0] ?? ''} onChange={e => updateFilters({ evidence: e.target.value })}>
-                  <option value="">All sources</option>
-                  {sources.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-                </select>
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
-                Highest listed phase
-                <select className={filterField} value={phase?.[0] ?? ''} onChange={e => updateFilters({ phase: e.target.value })}>
-                  <option value="">All phases</option>
-                  {stages.filter(([key]) => peptides.some(p => p.evidence.stage === key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-                </select>
-              </label>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Mechanism searches include hypotheses. The highest phase in saved ClinicalTrials.gov records does not establish efficacy or FDA approval.
-            </p>
+            <DiscoveryControls areas={areas} peptides={peptides} filters={filters}
+              onFilter={(key, value) => updateFilters({ [key]: value }, key === 'mechanism' ? 'replace' : 'push')} />
           </section>
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
             <div className="flex min-w-0 flex-wrap items-center gap-2 tabular-nums">
@@ -618,6 +573,7 @@ export default function CatalogBrowser({
         {compareNote}
       </p>
       <CompareBar
+        discovery={discoveryQuery(params)}
         selected={selected}
         bySlug={bySlug}
         onRemove={toggleSelected}
@@ -773,11 +729,13 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
 }
 
 function CompareBar({
+  discovery,
   selected,
   bySlug,
   onRemove,
   onClear,
 }: {
+  discovery: string
   selected: string[]
   bySlug: Map<string, CatalogCard>
   onRemove: (slug: string) => void
@@ -834,7 +792,7 @@ function CompareBar({
           </button>
           {canCompare ? (
             <Link
-              href={comparisonHref(selected)}
+              href={comparisonHref(selected) + (discovery ? '&' + discovery : '')}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
             >
               Compare {selected.length} compounds
