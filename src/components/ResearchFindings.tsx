@@ -1,11 +1,33 @@
+import Link from 'next/link'
 import type { SourceRef } from '@/lib/compound-presenter'
 import { analyses } from '@/lib/estimands'
-import type { incretins } from '@/lib/incretins'
 
-type Compound = typeof incretins[number]
+const evidenceNotes: Record<string, string> = {
+  'bpc-157': 'The human reports lacked control groups. They cannot establish whether BPC-157 caused the reported changes.',
+  epitalon: 'Telomere changes in cultured cells do not establish a lifespan benefit in people. The parent extract is a different preparation.',
+  dsip: 'A study of 14 adults leaves the effect on sleep uncertain. A compounding committee vote is separate from FDA drug approval.',
+}
+
+export function hasEvidenceNotes(slug: string) {
+  return Object.hasOwn(evidenceNotes, slug)
+}
 
 // Study identifiers are paired by publication, never by the order of PubMed search results.
-const publications: Record<string, { type: 'Clinical trial' | 'Preclinical + clinical'; doi?: string; nct?: string }> = {
+const publications: Record<string, { type: string; name?: string; doi?: string; nct?: string }> = {
+  '27847966': { type: 'Cells + animals', doi: '10.1007/s00109-016-1488-y' },
+  '29998800': { type: 'Preclinical review', doi: '10.2174/1381612824666180712110447' },
+  '14554208': { type: 'Animals + cells', name: 'Staresinic et al.', doi: '10.1016/s0736-0266(03)00110-4' },
+  '21030672': { type: 'Cell study', name: 'Chang et al.', doi: '10.1152/japplphysiol.00945.2010' },
+  '42885452': { type: 'Systematic review', doi: '10.52628/92.3.15837' },
+  '12937682': { type: 'Cell study', doi: '10.1023/a:1025493705728' },
+  '40908429': { type: 'Cell study', name: 'Original article', doi: '10.1007/s10522-025-10315-x' },
+  '41240216': { type: 'Correction', name: 'Correction', doi: '10.1007/s10522-025-10326-8' },
+  '14501183': { type: 'Animal study', doi: '10.1023/a:1025114230714' },
+  '9701766': { type: 'Animal study · extract', doi: '10.1016/s0047-6374(98)00034-7' },
+  '265572': { type: 'Animal study', doi: '10.1073/pnas.74.3.1282' },
+  '3622582': { type: 'Clinical trial', doi: '10.1159/000116143' },
+  '16539679': { type: 'Review', doi: '10.1111/j.1471-4159.2006.03693.x' },
+  '3550726': { type: 'Review', doi: '10.1016/0196-9781(86)90148-8' },
   '35985340': { type: 'Preclinical + clinical' },
   '37366315': { type: 'Clinical trial' },
   '38912654': { type: 'Clinical trial' },
@@ -31,22 +53,27 @@ const semaglutideStudies: Record<string, [string, string][]> = {
 
 const link = 'text-accent underline underline-offset-4 wrap-anywhere'
 
-function StudyLinks({ name, pmid }: { name: string; pmid: string }) {
+function PubMedLink({ pmid }: { pmid: string }) {
+  return <a className={link} href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>
+}
+
+function StudyLinks({ name, pmid, inline }: { name: string; pmid: string; inline: boolean }) {
   const { doi, nct } = publications[pmid] ?? {}
   return (
     <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-small">
       {name && <span className="font-medium text-ink-muted">{name}</span>}
-      <a className={link} href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>
+      {!inline && <PubMedLink pmid={pmid} />}
       {doi && <a className={link} href={`https://doi.org/${doi}`}>DOI {doi}</a>}
       {nct && <a className={link} href={`https://clinicaltrials.gov/study/${nct}`}>{nct}</a>}
     </p>
   )
 }
 
-export default function IncretinFindings({ compound, findings, approval }: {
-  compound: Compound
+export default function ResearchFindings({ compound, findings, approval, compounding }: {
+  compound: { slug: string; status: string }
   findings: string[]
   approval?: SourceRef
+  compounding?: SourceRef
 }) {
   return (
     <>
@@ -61,18 +88,33 @@ export default function IncretinFindings({ compound, findings, approval }: {
           const description = (rest.length ? rest.join(' — ') : item)
             .replace(/ \(PMID \d+\)\.$/, '.')
             .replace(/^[a-z]/, letter => letter.toUpperCase())
-          const pmid = item.match(/ \(PMID (\d+)\)\.$/)?.[1]
-          const studies = pmid ? [['', pmid]] : compound.slug === 'semaglutide' ? semaglutideStudies[heading] : undefined
+          const studies = compound.slug === 'semaglutide'
+            ? semaglutideStudies[heading]
+            : Array.from(item.matchAll(/PMID (\d+)/g), ([, id]) => [publications[id]?.name ?? '', id])
           const labeling = compound.slug === 'semaglutide' && ['Glycemic control', 'Half-life engineering'].includes(heading)
-          const type = labeling ? 'Pharmacology' : studies && publications[studies[0][1]]?.type
+          const comparison = compound.slug === 'bpc-157' && heading === 'Mechanistic contrast with TB-500'
+          const regulatory = compound.slug === 'dsip' && heading === 'Regulatory'
+          const type = labeling ? 'Pharmacology'
+            : comparison ? 'Catalog comparison'
+            : regulatory ? 'Regulatory record'
+            : studies?.length ? publications[studies[0][1]]?.type
+            : 'Evidence summary'
           return (
             <li key={heading} className="py-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-h3">{heading}</h3>
                 {type && <span className={type === 'Clinical trial' ? 'text-micro text-accent' : 'text-micro text-ink-muted'}>{type}</span>}
               </div>
-              <p className="mt-1 text-body">{description}</p>
-              {studies?.map(([name, id]) => <StudyLinks key={id} name={name} pmid={id} />)}
+              <p className="mt-1 text-body">
+                {description.split(/(PMID \d+)/).map((part, index) => /^PMID \d+$/.test(part)
+                  ? <PubMedLink key={index} pmid={part.slice(5)} />
+                  : part)}
+              </p>
+              {studies?.map(([name, id]) => <StudyLinks key={id} name={name} pmid={id} inline={description.includes(`PMID ${id}`)} />)}
+              {comparison && <p className="mt-2 text-small"><Link className={link} href="/catalog/tb-500">TB-500 monograph</Link></p>}
+              {regulatory && compounding?.href && (
+                <p className="mt-2 text-small"><a className={link} href={compounding.href}>FDA advisory committee · July 2026</a></p>
+              )}
               {labeling && (
                 <p className="mt-2 flex flex-wrap gap-x-4 text-small">
                   <a className={link} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637">Ozempic · FDA labeling</a>
@@ -84,8 +126,10 @@ export default function IncretinFindings({ compound, findings, approval }: {
         })}
       </ul>
       <p className="mt-3 text-small text-ink-muted">
-        Clinical trials study people. Preclinical studies use laboratory or animal models.
-        A registry entry describes a study and may include results. FDA approval applies to specific products and uses.
+        {evidenceNotes[compound.slug] ?? (<>
+          Clinical trials study people. Preclinical studies use laboratory or animal models.
+          A registry entry describes a study and may include results. FDA approval applies to specific products and uses.
+        </>)}
       </p>
     </>
   )

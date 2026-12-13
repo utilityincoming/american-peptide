@@ -5,7 +5,7 @@ import { estimandHeading } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
 import { cognitionQuestions, type MonographQuestion } from '@/lib/incretin-questions'
-import IncretinFindings from '@/components/IncretinFindings'
+import ResearchFindings, { hasEvidenceNotes } from '@/components/ResearchFindings'
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import PartnerExit from '@/components/PartnerExit'
@@ -147,6 +147,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const view = viewOf(peptide.slug)
   const art = monographArt(peptide)
   const incretin = incretinFor(peptide.slug)
+  const approval = view.spec.find(row => row.key === 'approvalStatus')
+  const evidenceCompound = incretin ?? (hasEvidenceNotes(peptide.slug) && approval
+    ? { slug: peptide.slug, status: approval.display }
+    : null)
   const parent = incretin ? { name: 'GLP-1 Peptides', path: '/glp-1' } : { name: 'Catalog', path: '/catalog' }
 
   const components = getComponents(peptide)
@@ -579,11 +583,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block id="evidence" title="Key research findings">
-                {incretin ? (
-                  <IncretinFindings
-                    compound={incretin}
+                {evidenceCompound ? (
+                  <ResearchFindings
+                    compound={evidenceCompound}
                     findings={peptide.keyResearch}
-                    approval={view.spec.find(row => row.key === 'approvalStatus')?.source}
+                    approval={approval?.source}
+                    compounding={view.spec.find(row => row.key === 'compoundingStatus')?.source}
                   />
                 ) : (
                   <ul className="border-t border-hairline">
