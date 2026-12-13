@@ -1,5 +1,7 @@
 'use client'
 
+import { ToolHeader } from '@/components/ReferenceHeader'
+
 import { track } from '@vercel/analytics'
 import { parseToolState, toolHref, type ToolState } from '@/lib/tool-handoff'
 import CitationExportBar from '@/components/CitationExportBar'
@@ -10,7 +12,7 @@ import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
-import { Syringe, AlertTriangle, ArrowRight, Link2, ClipboardCopy, Sparkles } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Link2, ClipboardCopy, Sparkles } from 'lucide-react'
 import OfflineStatus from '@/components/OfflineStatus'
 import FaqAccordion from '@/components/FaqAccordion'
 import { RECON_FAQS } from './faqs'
@@ -146,15 +148,13 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Page identity ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-accent/15">
-          <Syringe className="h-4 w-4 text-accent" strokeWidth={1.75} />
-        </div>
-        <span className="text-sm font-medium">Reconstitution Calculator</span>
-      </header>
-
       <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
+        <ToolHeader title="Peptide Reconstitution Calculator">
+          Calculate bacteriostatic water volume, peptide concentration, and dose volume on
+          a U-100 insulin syringe. Inputs and results update in real time — installable as
+          an app for offline bench use.
+        </ToolHeader>
+
         {/* ── Offline status / install ── */}
         <OfflineStatus />
 
@@ -170,22 +170,10 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
           <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" />
         </Link>
 
-        {/* ── Page heading (SEO) ── */}
-        <div className="mb-8">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Peptide Reconstitution Calculator
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            Calculate bacteriostatic water volume, peptide concentration, and dose volume on
-            a U-100 insulin syringe. Inputs and results update in real time — installable as
-            an app for offline bench use.
-          </p>
-        </div>
-
         {/* ── Inputs ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6 [&_:is(button,input):focus-visible]:outline-2 [&_:is(button,input):focus-visible]:outline-offset-2 [&_:is(button,input):focus-visible]:outline-accent">
+        <section className="mb-6 reference-card [&_:is(button,input):focus-visible]:outline-2 [&_:is(button,input):focus-visible]:outline-offset-2 [&_:is(button,input):focus-visible]:outline-accent">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 className="reference-label">
               Inputs
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -306,7 +294,7 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         </Link>
 
         <section className="bench-panel mb-6 p-4 sm:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <h2 className="mb-4 reference-label">
             U-100 syringe units to mL
           </h2>
           <p className="mb-3 text-sm text-ink-muted">On a U-100 scale, divide units by 100 to get milliliters. For example, a 25-unit research sample occupies 0.25 mL. Its peptide mass depends on the solution concentration.</p>
@@ -316,8 +304,8 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         <MindfulPartnerBridge variant="calculator" slug={compoundCtx?.slug} compoundName={compoundCtx?.name} vialSize={parseBenchNumber(vialMg)} />
 
         {/* ── Reference table ── */}
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 id="quick-reference" className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+        <section className="mb-10 reference-card">
+          <h2 id="quick-reference" className="mb-1 reference-label">
             Quick Reference
           </h2>
           <p className="mb-4 text-xs text-ink-subtle">
@@ -330,7 +318,7 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         {/* ── Literacy: choosing water volume ── explains the one judgement call
             the calculator can't make for the reader. Pure prose, no new math. */}
         <section className="mb-10 rounded-2xl border border-accent/20 bg-accent/[0.03] p-5 md:p-6">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <h2 className="mb-3 reference-label">
             Choosing your water volume
           </h2>
           <p className="mb-3 text-sm leading-relaxed text-ink/65">
@@ -374,8 +362,8 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         </section>
 
         {/* ── Educational content ── */}
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-xl font-semibold tracking-tight">
+        <section className="mb-10 reference-card">
+          <h2 className="mb-4 font-serif text-xl font-semibold">
             How to Reconstitute Peptides
           </h2>
           <ol className="space-y-3 text-sm leading-relaxed text-ink/65">
@@ -416,8 +404,8 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
           </ol>
         </section>
 
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-xl font-semibold tracking-tight">Storage Guidelines</h2>
+        <section className="mb-10 reference-card">
+          <h2 className="mb-4 font-serif text-xl font-semibold">Storage Guidelines</h2>
           <ul className="space-y-2.5 text-sm leading-relaxed text-ink/65">
             <li className="flex gap-2">
               <span className="mt-0.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent/60" />
@@ -471,7 +459,7 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         {/* ── FAQ ── long-tail question capture; FAQPage JSON-LD ships from
             layout.tsx off the same RECON_FAQS, so the two never drift. */}
         <section className="mb-10">
-          <h2 className="mb-4 text-xl font-semibold tracking-tight">
+          <h2 className="mb-4 font-serif text-xl font-semibold">
             Reconstitution FAQ
           </h2>
           <FaqAccordion items={RECON_FAQS} />

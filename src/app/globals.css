@@ -750,3 +750,26 @@ header.site-shell {
   color: var(--surface);
 }
 .sequence-grid .residue-key[data-active] { border-color: var(--ink); }
+
+/* Shared reference pages */
+@utility reference-heading {
+  @apply font-serif text-3xl leading-tight font-semibold tracking-tight text-balance text-ink min-[375px]:text-4xl sm:text-5xl;
+}
+@utility reference-label {
+  @apply font-scientific text-xs font-semibold tracking-[0.13em] text-accent uppercase;
+}
+@utility reference-button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-medium text-surface hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility reference-link {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-hairline-strong bg-panel px-3 py-2 text-sm font-medium text-ink hover:border-accent hover:text-accent;
+}
+@utility reference-card {
+  @apply border-t-2 border-accent bg-wash p-4 sm:p-6;
+}
+@utility reference-tab {
+  @apply min-h-11 rounded-md border border-hairline-strong px-3 text-sm font-medium text-ink hover:border-accent aria-selected:border-ink aria-selected:bg-ink aria-selected:text-surface;
+}
+@utility reference-panel {
+  @apply border-l-2 border-accent bg-wash px-4 py-3 text-sm leading-relaxed text-ink;
+}

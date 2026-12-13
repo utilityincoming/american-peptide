@@ -1,5 +1,6 @@
 'use client'
 
+import ReferenceHeader from '@/components/ReferenceHeader'
 import SaveResearch from '@/components/SaveResearch'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -297,42 +298,19 @@ export default function CoaDecoder({
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* Breadcrumb */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/tools/reconstitution-calculator" className="text-sm text-ink-subtle hover:text-ink/70">
-          Tools
-        </Link>
-        <span className="text-ink-subtle">/</span>
-        <span className="flex items-center gap-1.5 text-sm font-medium">
-          <FileSearch className="h-4 w-4 text-accent" />
-          COA Decoder
-        </span>
-      </header>
+      <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-8 sm:pt-10">
+        <ReferenceHeader label={<><Link href="/tools" className="hover:underline">Research tools</Link> / COA Decoder</>}
+          title="Decode & grade a COA">
+          Paste a certificate of analysis to review each field, score transparency and cross-check recognized peptides against verified chemistry.
+        </ReferenceHeader>
+        <p className="reference-panel flex items-center gap-3">
+          <Lock aria-hidden className="size-4 shrink-0 text-accent" />
+          Analyzed on demand. Only reports you choose to save stay in this browser.
+        </p>
+      </div>
 
-      {/* Hero */}
-      <section className="border-b border-hairline px-6 py-12 md:px-10">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Decode &{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--hue-mint)] bg-clip-text text-transparent">
-              grade a COA
-            </span>
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle">
-            A Certificate of Analysis is what should let you trust a powder you
-            cannot see into. Paste one below — every field gets explained in
-            plain English, scored against a transparency checklist, and, when we
-            recognize the peptide, cross-checked against verified chemistry.
-          </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-subtle">
-            <Lock className="h-3.5 w-3.5 text-accent" />
-            Analyzed on demand. Only reports you choose to save stay in this browser.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-6 py-10 md:px-10">
-        <div className="mx-auto max-w-4xl space-y-8">
+      <section className="mx-auto max-w-5xl px-4 py-6 sm:px-8">
+        <div className="space-y-8">
           {/* Input */}
           <div>
             <div
@@ -349,7 +327,7 @@ export default function CoaDecoder({
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Paste your Certificate of Analysis text here — or drop a PDF / click Upload."
                 rows={10}
-                className="w-full resize-y rounded-2xl border border-hairline bg-fill p-4 font-scientific text-sm text-ink/85 placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
+                className="w-full resize-y rounded-md border border-hairline-strong bg-panel p-4 font-scientific text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
               />
               {fileBusy && (
                 <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/70 text-sm text-ink/70">
@@ -386,14 +364,14 @@ export default function CoaDecoder({
               <button
                 onClick={analyze}
                 disabled={loading || text.trim().length < 20}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] disabled:cursor-not-allowed disabled:opacity-40"
+                className="reference-button"
               >
                 <FileSearch className="h-4 w-4" />
                 {loading ? 'Analyzing…' : 'Analyze COA'}
               </button>
               <button
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-hairline-strong px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
+                className="reference-link"
               >
                 <Upload className="h-4 w-4" />
                 Upload PDF
@@ -401,19 +379,19 @@ export default function CoaDecoder({
               <span className="text-xs text-ink-subtle">PDF or .txt, up to {MAX_COA_FILE_BYTES / (1024 * 1024)} MB / 20 pages. Read in your browser.</span>
               <button
                 onClick={() => setQuickDrawerOpen((v) => !v)}
-                className="rounded-xl border border-hairline-strong px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
+                className="reference-link"
               >
                 {quickDrawerOpen ? 'Hide quick-entry drawer' : 'Scanned COA quick-entry'}
               </button>
               <button
                 onClick={() => setText(SAMPLE_COA)}
-                className="rounded-xl border border-hairline-strong px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
+                className="reference-link"
               >
                 Load sample
               </button>
               <button
                 onClick={() => setText(SAMPLE_COA_DISULFIDE)}
-                className="rounded-xl border border-hairline-strong px-4 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
+                className="reference-link"
               >
                 Disulfide sample
               </button>

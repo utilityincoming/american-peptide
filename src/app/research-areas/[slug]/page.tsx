@@ -1,9 +1,14 @@
+import ReferenceHeader from '@/components/ReferenceHeader'
+import EvidenceLine from '@/components/EvidenceLine'
+import { discoveryRecord } from '@/lib/discovery-record'
+import { hasAtlasFigures } from '@/lib/atlas-figures'
+import { atlasHref } from '@/lib/atlas-view'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { breadcrumbJsonLd, faqPageJsonLd, freshnessProps, WEBSITE_ID } from '@/lib/schema'
 import { comparisonsFor } from '@/lib/comparisons'
-import { ArrowRight, ArrowLeft, HelpCircle, Layers } from 'lucide-react'
+import { ArrowRight, ArrowLeft, HelpCircle } from 'lucide-react'
 import { CATEGORIES, type Peptide } from '@/lib/peptides'
 import {
   RESEARCH_AREAS,
@@ -101,41 +106,20 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
       )}
 
       {/* ── Breadcrumb ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link
-          href="/research-areas"
-          className="text-sm text-ink-subtle transition-colors hover:text-ink"
-        >
-          Research areas
-        </Link>
-        <span className="text-ink-subtle">/</span>
-        <span className="truncate text-sm font-medium">{area.label}</span>
-      </header>
-
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-            <Layers className="h-3 w-3" />
-            Research area · {peptides.length} peptide
-            {peptides.length === 1 ? '' : 's'}
-          </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            {area.label}
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            {area.tagline}
-          </p>
-          <nav aria-label="Catalog for this area" className="mt-5 flex flex-wrap gap-2 text-xs">
+      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-8 sm:pt-10">
+        <ReferenceHeader label={<><Link href="/research-areas" className="hover:underline">Research areas</Link> / {peptides.length} compounds</>}
+          title={area.label}
+          actions={<div className="flex flex-wrap gap-2">
+            <Link href={'/catalog?area=' + slug} className="reference-link">Filter catalog</Link>
+            {peptides.some(p => hasAtlasFigures(p.slug)) && (
+              <Link href={atlasHref('Research areas', area.label)} className="reference-button">Map connections <ArrowRight size={16} /></Link>
+            )}
+          </div>}>
+          {area.tagline}
+          <LastUpdated date={area.updated} className="mt-3 text-xs text-ink-muted" />
+        </ReferenceHeader>
+        <div>
+          <nav aria-label="Catalog for this area" className="flex flex-wrap gap-2 text-sm">
             {(area.featuredSlugs ?? []).slice(0, 4).map((slug) => {
               const peptide = peptides.find((item) => item.slug === slug)
               if (!peptide) return null
@@ -143,7 +127,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                 <Link
                   key={slug}
                   href={`/catalog/${slug}`}
-                  className="rounded-full border border-accent/30 px-3 py-1 text-accent hover:bg-accent/10"
+                  className="reference-link"
                 >
                   {peptide.name} monograph
                 </Link>
@@ -153,28 +137,27 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
               <Link
                 key={cat}
                 href={`/catalog/category/${cat}`}
-                className="rounded-full border border-hairline px-3 py-1 text-ink/70 hover:text-accent"
+                className="reference-link"
               >
                 {CATEGORIES.find((item) => item.id === cat)?.label ?? cat} catalog
               </Link>
             ))}
           </nav>
-          <LastUpdated date={area.updated} className="mt-4 text-[11px] text-ink-subtle" />
         </div>
       </section>
 
-      <section className="px-6 py-12 md:px-10">
-        <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_300px]">
+      <section className="px-4 py-8 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
           {/* Main column */}
           <div className="space-y-12">
             {/* Overview */}
             <div>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+              <h2 className="mb-4 font-serif text-2xl font-semibold">
                 Overview
               </h2>
               <div className="space-y-4">
                 {area.intro.map((para, i) => (
-                  <p key={i} className="text-sm leading-relaxed text-ink/65">
+                  <p key={i} className="text-base leading-relaxed text-ink-muted">
                     {i === 0 ? <GlossaryText text={para} /> : para}
                   </p>
                 ))}
@@ -183,7 +166,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
 
             {/* Peptides */}
             <div>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+              <h2 className="mb-4 font-serif text-2xl font-semibold">
                 Peptides studied in {area.label.toLowerCase()}
               </h2>
               {peptides.length > 0 ? (
@@ -256,7 +239,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
             {/* Related categories */}
             {area.relatedCategories.length > 0 && (
               <div className="rounded-2xl border border-hairline bg-fill p-5">
-                <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                <h3 className="mb-4 font-serif text-2xl font-semibold">
                   Related catalog categories
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -275,7 +258,7 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
 
             {/* Other research areas */}
             <div className="rounded-2xl border border-hairline bg-fill p-5">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+              <h3 className="mb-4 font-serif text-2xl font-semibold">
                 Other research areas
               </h3>
               <div className="flex flex-wrap gap-1.5">
@@ -313,11 +296,11 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
         </div>
       </section>
 
-      <section className="border-t border-hairline px-6 py-12 md:px-10">
+      <section className="border-t border-hairline px-4 py-8 sm:px-8">
         <Toolkit className="mx-auto max-w-5xl" />
       </section>
 
-      <section className="border-t border-hairline px-6 py-12 md:px-10">
+      <section className="border-t border-hairline px-4 py-8 sm:px-8">
         <AgentPrompt
           className="mx-auto max-w-5xl"
           context={{ kind: 'research-area', slug: area.slug }}
@@ -335,23 +318,25 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
 }
 
 function AreaPeptideCard({ peptide }: { peptide: Peptide }) {
+  const { evidence, approval } = discoveryRecord(peptide)
   return (
     <Link
       href={`/catalog/${peptide.slug}`}
-      className="group flex flex-col rounded-xl border border-hairline bg-fill p-4 transition-all hover:border-accent/25 hover:bg-fill-strong"
+      className="group flex min-w-0 flex-col border-t-2 border-accent bg-wash p-4 hover:bg-fill"
     >
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <h3 className="truncate text-sm font-semibold">{peptide.name}</h3>
-        {peptide.fdaApproved && (
-          <span className="shrink-0 rounded border border-accent/25 bg-accent/[0.08] px-1 py-px text-[8px] font-semibold uppercase tracking-wider text-accent">
+        <h3 className="font-serif text-xl font-semibold wrap-anywhere">{peptide.name}</h3>
+        {approval === 'yes' && (
+          <span className="shrink-0 rounded border border-accent/25 bg-accent/[0.08] px-1 py-px text-xs font-semibold uppercase tracking-wider text-accent">
             FDA
           </span>
         )}
       </div>
-      <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-subtle">
+      <p className="mb-3 flex-1 text-sm leading-relaxed text-ink-muted">
         {peptide.shortDescription}
       </p>
-      <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
+      <EvidenceLine record={evidence} />
+      <span className="mt-4 flex items-center gap-2 text-sm text-accent group-hover:underline">
         View profile
         <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
       </span>

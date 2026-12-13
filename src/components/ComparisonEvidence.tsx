@@ -15,7 +15,7 @@ export default function ComparisonEvidence({ slugs }: { slugs: string[] }) {
         The highest listed phase and counts come from saved ClinicalTrials.gov and PubMed records.
         Registration does not establish efficacy. FDA approval applies to specific products and uses.
       </p>
-      <dl className="mb-4 grid gap-4 border-l-2 border-accent bg-wash p-4 text-sm sm:grid-cols-2">
+      <dl className="reference-panel mb-4 grid gap-4 sm:grid-cols-2">
         <div>
           <dt className="mb-1 font-semibold text-ink">Shared receptor targets</dt>
           <dd className="text-ink-muted">{shared.length
@@ -42,6 +42,7 @@ export default function ComparisonEvidence({ slugs }: { slugs: string[] }) {
               <h3 className="bg-wash p-3 font-serif text-lg font-semibold text-ink sm:px-5 sm:text-xl">{record.name}</h3>
               <div className="p-3 sm:px-5">
                 <EvidenceLine record={evidence} />
+                {hasAtlasFigures(slug) && <Link className="inline-flex min-h-11 items-center font-medium text-accent hover:underline" href={'/research-atlas?compound=' + slug}>View in atlas<span className="sr-only"> · {record.name}</span></Link>}
                 {targets.length > 0 && <p className="mt-2 text-xs font-medium text-ink">{targets.join(' · ')}</p>}
                 {hasAtlasFigures(slug) && <AtlasProfile record={record} compact />}
               </div>

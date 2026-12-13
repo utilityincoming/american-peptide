@@ -1,8 +1,8 @@
 'use client'
 
+import { ToolHeader } from '@/components/ReferenceHeader'
 import { useEffect, useMemo, useReducer, useState } from 'react'
 import { Search, ExternalLink, Users } from 'lucide-react'
-import { ClinicalPulseIcon } from '@/components/ResearchToolIcons'
 import { Skeleton } from '@/components/Skeleton'
 import { lastData, pendingQuery, searchReducer, type SearchState } from '@/lib/search-flow'
 import { searchTrials, type Trial, type TrialResults } from '@/lib/search-client'
@@ -64,37 +64,28 @@ export default function TrialsPage() {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Page identity ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-accent/15">
-          <ClinicalPulseIcon className="h-4 w-4 text-accent" />
-        </div>
-        <div>
-          <h1 className="inline text-sm font-medium">Clinical Trials</h1>
-          <span className="ml-2 hidden text-xs text-ink-subtle sm:inline">
-            ClinicalTrials.gov
-          </span>
-        </div>
-      </header>
-
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-6">
+        <ToolHeader title="Clinical Trials">
+          Search ClinicalTrials.gov by peptide or condition, then filter the results by phase or recruitment status.
+        </ToolHeader>
         {/* ── Search bar ── */}
         <form onSubmit={handleSubmit} className="mb-5">
-          <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-fill px-4 py-3 transition-colors focus-within:border-accent/25">
+          <div className="flex items-center gap-2 rounded-md border border-hairline-strong bg-panel py-1 pr-1 pl-3 focus-within:border-accent">
             <Search className="h-4 w-4 flex-shrink-0 text-ink-subtle" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search clinical trials"
               placeholder="Search clinical trials…"
-              className="flex-1 bg-transparent text-sm text-ink placeholder-ink/20 outline-none"
+              className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-muted outline-none"
             />
             {status === 'loading' && (
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent/30 border-t-[#7EE0B5]" />
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
             )}
             <button
               type="submit"
-              className="rounded-lg bg-[#7EE0B5] px-3 py-1 text-xs font-medium text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
+              className="reference-button"
             >
               Search
             </button>
@@ -107,11 +98,8 @@ export default function TrialsPage() {
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
-              className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                filter === f.id
-                  ? 'border-accent/30 bg-accent/[0.08] text-accent'
-                  : 'border-hairline bg-fill text-ink-subtle hover:border-hairline-strong hover:text-ink/80'
-              }`}
+              aria-pressed={filter === f.id}
+              className="reference-link aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface"
             >
               {f.label}
             </button>
@@ -222,7 +210,7 @@ function TrialCard({ trial }: { trial: Trial }) {
         ))}
       </div>
 
-      <h2 className="mb-3 text-sm leading-snug text-ink/85">{trial.title}</h2>
+      <h2 className="mb-3 font-serif text-lg leading-snug text-ink">{trial.title}</h2>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink-subtle">
         {trial.sponsor && (

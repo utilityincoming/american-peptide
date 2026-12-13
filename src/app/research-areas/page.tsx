@@ -1,3 +1,4 @@
+import ReferenceHeader from '@/components/ReferenceHeader'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Activity, BookOpenCheck, Compass, FlaskConical, Layers, Route } from 'lucide-react'
@@ -75,77 +76,30 @@ export default function ResearchAreasPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      {/* ── Breadcrumb ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <span className="flex items-center gap-1.5 text-sm font-medium">
-          <Compass className="h-4 w-4 text-accent" />
-          Research areas
-        </span>
-      </header>
-
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-5xl">
-          <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            Browse peptides by{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
-              research area
-            </span>
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            Where the catalog organizes peptides by mechanism, these guides
-            organize them by what they’re studied for — the indication or
-            use case. Each area covers the underlying biology, the peptide
-            classes involved, and links to every matching catalog entry.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-ink-subtle">
-            <span className="inline-flex items-center gap-1.5">
-              <Compass className="h-3.5 w-3.5 text-accent" />
-              {areas.length} research areas
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <FlaskConical className="h-3.5 w-3.5 text-accent" />
-              {totalEntries} catalog entries mapped
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <BookOpenCheck className="h-3.5 w-3.5 text-accent" />
-              Indication-level FAQs on every guide
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Grid ── */}
-      <section className="px-6 py-12 md:px-10">
-        <h2 className="mx-auto mb-5 max-w-5xl text-lg font-semibold tracking-tight md:text-xl">
-          Browse by indication
-        </h2>
-        <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
+        <ReferenceHeader title="Browse peptides by research area"
+          label={`Research guides / ${areas.length} areas · ${totalEntries} catalog entries`}
+          actions={<Link href="/research-atlas" className="reference-button"><Compass size={17} /> Explore atlas</Link>}>
+          Each guide covers the underlying biology, the peptide classes involved and links to matching catalog entries.
+        </ReferenceHeader>
+        <h2 className="mb-5 font-serif text-2xl font-semibold">Browse by indication</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map(({ area, count, preview }) => (
             <Link
               key={area.slug}
               href={`/research-areas/${area.slug}`}
-              className="group flex flex-col rounded-2xl border border-hairline bg-fill p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/25 hover:bg-fill-strong hover:shadow-[0_18px_50px_-12px_rgba(126,224,181,0.12)]"
+              className="group flex min-w-0 flex-col border-t-2 border-accent bg-wash p-5 hover:bg-fill"
             >
               <div className="mb-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-subtle">
+                <span className="reference-label inline-flex items-center gap-1.5">
                   <FlaskConical className="h-3.5 w-3.5 text-accent" />
                   {count} peptide{count === 1 ? '' : 's'}
                 </span>
               </div>
-              <h3 className="mb-1.5 text-base font-semibold tracking-tight">
+              <h3 className="mb-2 font-serif text-xl font-semibold">
                 {area.label}
               </h3>
-              <p className="mb-3 line-clamp-2 flex-1 text-[13px] leading-relaxed text-ink-subtle">
+              <p className="mb-3 flex-1 text-sm leading-relaxed text-ink-muted">
                 {area.tagline}
               </p>
               {preview.length > 0 && (
@@ -153,19 +107,19 @@ export default function ResearchAreasPage() {
                   {preview.map((p) => (
                     <span
                       key={p.slug}
-                      className="rounded-full border border-hairline bg-fill px-2 py-0.5 text-[10.5px] text-ink-subtle"
+                      className="rounded-sm border border-hairline-strong bg-panel px-2 py-1 text-xs text-ink-muted"
                     >
                       {p.name}
                     </span>
                   ))}
                   {count > preview.length && (
-                    <span className="rounded-full px-1 py-0.5 text-[10.5px] text-ink-subtle">
+                    <span className="px-1 py-1 text-xs text-ink-muted">
                       +{count - preview.length} more
                     </span>
                   )}
                 </div>
               )}
-              <span className="flex items-center gap-1 text-[11px] text-accent transition-colors group-hover:text-accent">
+              <span className="flex items-center gap-2 text-sm font-medium text-accent group-hover:underline">
                 Read guide
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -174,7 +128,7 @@ export default function ResearchAreasPage() {
         </div>
 
         {/* ── How the index works — editorial substance ── */}
-        <div className="mx-auto mt-16 max-w-5xl">
+        <div className="mt-12 border-t border-hairline-strong pt-8">
           <h2 className="mb-2 text-lg font-semibold tracking-tight md:text-xl">
             How this index works
           </h2>

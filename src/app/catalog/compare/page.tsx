@@ -134,7 +134,7 @@ export default async function ComparePage({ searchParams }: Props) {
       <section className="border-b border-hairline px-6 py-10 md:px-10">
         <div className={!pair && peptides.length === 2 ? 'mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[3fr_2fr]' : 'mx-auto max-w-6xl'}>
           <div>
-            <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+            <h1 className="reference-heading mb-3">
               {pair ? pair.map(entry => entry.name).join(' vs ') : COMPARE.label}
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
@@ -503,7 +503,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
             <input type="hidden" name="ids" value={selected.join(',')} />
             <DiscoveryControls areas={RESEARCH_AREAS} peptides={candidates} filters={filters} />
             <div className="my-4 flex flex-wrap items-center gap-4 text-sm font-medium">
-              <button className="min-h-11 rounded-full bg-accent px-5 text-surface">Filter matches</button>
+              <button className="reference-button">Filter matches</button>
               {discovery && <Link className="text-accent underline" href={comparisonHref(selected) + '#find-compounds'}>Clear filters</Link>}
             </div>
           </form>

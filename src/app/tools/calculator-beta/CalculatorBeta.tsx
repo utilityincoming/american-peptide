@@ -1,12 +1,13 @@
 'use client'
 
+import { ToolHeader } from '@/components/ReferenceHeader'
+
 import { fmt, parsePositive } from '@/lib/calculator-input'
 
 import { useId, useMemo, useRef, useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import Link from 'next/link'
 import {
-  Syringe,
   AlertTriangle,
   FlaskConical,
   Share2,
@@ -268,18 +269,15 @@ export default function CalculatorBeta({
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Page identity ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-accent/15">
-          <Syringe className="h-4 w-4 text-accent" strokeWidth={1.75} />
-        </div>
-        <span className="text-sm font-medium">Peptide Calculator</span>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-400">
-          Beta
-        </span>
-      </header>
-
       <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
+        <ToolHeader title="Peptide Calculator Beta">
+          The reconstitution calculator plus experimental modes — a{' '}
+          <span className="text-ink/80">pen mode for GLP-1s</span> (pre-filled
+          pens and 10–50 mg vials), a reverse solver (water for a target draw),
+          an IU mode for HGH &amp; GH, quick unit converters, and shareable
+          links. Inputs and results update in real time.
+        </ToolHeader>
+
         {/* ── Offline status / install ── */}
         <OfflineStatus />
 
@@ -308,39 +306,26 @@ export default function CalculatorBeta({
           </div>
         </div>
 
-        {/* ── Page heading ── */}
-        <div className="mb-8">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Peptide Calculator <span className="text-amber-400">Beta</span>
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            The reconstitution calculator plus experimental modes — a{' '}
-            <span className="text-ink/80">pen mode for GLP-1s</span> (pre-filled
-            pens and 10–50 mg vials), a reverse solver (water for a target draw),
-            an IU mode for HGH &amp; GH, quick unit converters, and shareable
-            links. Inputs and results update in real time.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3 text-xs">
-            <Link
-              href="/tools/blend-calculator"
-              className="rounded-lg border border-hairline px-3 py-2 text-ink/60 transition-colors hover:border-accent/25 hover:text-accent"
-            >
-              Blend calculator (beta) →
-            </Link>
-            <Link
-              href="/learn/compatibility"
-              className="rounded-lg border border-hairline px-3 py-2 text-ink/60 transition-colors hover:border-accent/25 hover:text-accent"
-            >
-              Compatibility &amp; stability guide →
-            </Link>
-          </div>
+        <div className="mb-6 flex flex-wrap gap-3">
+          <Link
+            href="/tools/blend-calculator"
+            className="reference-link"
+          >
+            Blend calculator (beta) →
+          </Link>
+          <Link
+            href="/learn/compatibility"
+            className="reference-link"
+          >
+            Compatibility &amp; stability guide →
+          </Link>
         </div>
 
         {/* ── Inputs ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+              <h2 className="reference-label">
                 Inputs
               </h2>
               {/* Mode toggle — a pen's fill volume is fixed, so there's no reverse solve. */}
@@ -590,9 +575,9 @@ export default function CalculatorBeta({
         </section>
 
         {/* ── Syringe diagram ── */}
-        <section className="mb-6 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
+        <section className="mb-6 reference-card">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+            <h2 className="reference-label">
               U-100 Insulin Syringe
             </h2>
           </div>
@@ -609,8 +594,8 @@ export default function CalculatorBeta({
         </section>
 
         {/* ── Quick converters ── */}
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+        <section className="mb-10 reference-card">
+          <h2 className="mb-4 reference-label">
             Quick Converters
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -627,8 +612,8 @@ export default function CalculatorBeta({
 
         {/* ── Reference table (mcg vial mode only) ── */}
         {!isIu && !isPen && (
-          <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-            <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <section className="mb-10 reference-card">
+            <h2 className="mb-1 reference-label">
               Quick Reference
             </h2>
             <p className="mb-4 text-xs text-ink-subtle">
@@ -644,8 +629,8 @@ export default function CalculatorBeta({
 
         {/* ── Pen usage note (pen mode) ── */}
         {isPen && (
-          <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-            <h2 className="mb-4 text-xl font-semibold tracking-tight">
+          <section className="mb-10 reference-card">
+            <h2 className="mb-4 font-serif text-xl font-semibold">
               Using a Pre-Filled Pen
             </h2>
             <ul className="space-y-2.5 text-sm leading-relaxed text-ink/65">
@@ -679,8 +664,8 @@ export default function CalculatorBeta({
 
         {/* ── Educational content ── */}
         {!isPen && (
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-xl font-semibold tracking-tight">
+        <section className="mb-10 reference-card">
+          <h2 className="mb-4 font-serif text-xl font-semibold">
             How to Reconstitute Peptides
           </h2>
           <ol className="space-y-3 text-sm leading-relaxed text-ink/65">
@@ -722,8 +707,8 @@ export default function CalculatorBeta({
         </section>
         )}
 
-        <section className="mb-10 rounded-2xl border border-hairline bg-fill p-5 md:p-6">
-          <h2 className="mb-4 text-xl font-semibold tracking-tight">Storage Guidelines</h2>
+        <section className="mb-10 reference-card">
+          <h2 className="mb-4 font-serif text-xl font-semibold">Storage Guidelines</h2>
           <ul className="space-y-2.5 text-sm leading-relaxed text-ink/65">
             <li className="flex gap-2">
               <span className="mt-0.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent/60" />

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { ToolHeader } from '@/components/ReferenceHeader'
 import { Suspense } from 'react'
 import LabTools from '@/components/lab-tools/LabTools'
 import { breadcrumbJsonLd, webApplicationJsonLd } from '@/lib/schema'
@@ -34,11 +34,11 @@ export default function LabToolsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
-        <Link href="/" className="text-sm text-ink-subtle hover:text-ink">Home</Link>
-        <span className="text-ink-subtle">/</span>
-        <h1 className="text-sm font-medium">Lab tools</h1>
-      </header>
+      <div className="mx-auto max-w-6xl px-4 pt-8 md:px-8">
+        <ToolHeader title="Lab tools">
+          Read a COA, query the catalog, preview a sourcing submission.
+        </ToolHeader>
+      </div>
       <Suspense fallback={<p className="px-8 py-16 text-sm text-ink-subtle">Loading lab tools…</p>}>
         <LabTools coaCatalog={COA_CATALOG} areas={AREAS} />
       </Suspense>

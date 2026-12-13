@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { parseComparisonIds } from '@/lib/comparison-ids'
-import { COMPARE, DESIGN_LAB, RESEARCH_WORKSPACE } from '@/lib/page-meta'
+import { COMPARE, DESIGN_LAB } from '@/lib/page-meta'
 import { useCallback } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import WorkspaceErrorBoundary from './WorkspaceErrorBoundary'
@@ -68,45 +68,39 @@ export default function ResearchWorkspace({ areas }: { areas: PulseArea[] }) {
   }
 
   return (
-    <div className="min-h-screen bg-surface text-ink">
-      <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{RESEARCH_WORKSPACE.label}</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/60">
-          {RESEARCH_WORKSPACE.description}
-        </p>
-        <nav aria-label="Standalone research tools" className="mt-4 flex flex-wrap gap-4 text-sm text-accent">
-          <Link href={COMPARE.href}>{COMPARE.label}</Link>
-          <Link href="/trials">Clinical Trials</Link>
-          <Link href={DESIGN_LAB.href}>{DESIGN_LAB.label}</Link>
-        </nav>
-        <div className="mt-5">
-          <ResearchDisclaimer />
-        </div>
-        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Workspace tools">
-          {TOOLS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-selected={tool === t.id}
-              aria-controls={`panel-${t.id}`}
-              onClick={() => setTool(t.id)}
-              className={`rounded-full px-4 py-2 text-sm ${tool === t.id ? 'bg-[#7EE0B5] font-semibold text-[#0E1512]' : 'border border-hairline text-ink/70'}`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-3 text-sm text-ink-subtle">{TOOLS.find((t) => t.id === tool)?.blurb}</p>
-        <div className="mt-6" role="tabpanel" id={`panel-${tool}`} aria-labelledby={`tab-${tool}`}>
-          <WorkspaceErrorBoundary key={tool}>
-            {tool === 'compare' && <CompareDashboard ids={ids} onIds={setIds} areas={areas} />}
-            {tool === 'pulse' && <ClinicalPulse filters={filtersFromSearchParams(params)} onChange={setFilters} areas={areas} />}
-            {tool === 'forge' && <PeptideForge initial={(params.get('seq') ?? '').toUpperCase()} onSequence={setSequence} />}
-          </WorkspaceErrorBoundary>
-        </div>
+    <>
+      <nav aria-label="Standalone research tools" className="flex flex-wrap gap-2">
+        <Link className="reference-link" href={COMPARE.href}>{COMPARE.label}</Link>
+        <Link className="reference-link" href="/trials">Clinical Trials</Link>
+        <Link className="reference-link" href={DESIGN_LAB.href}>{DESIGN_LAB.label}</Link>
+      </nav>
+      <div className="mt-5">
+        <ResearchDisclaimer />
       </div>
-    </div>
+      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Workspace tools">
+        {TOOLS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-selected={tool === t.id}
+            aria-controls={`panel-${t.id}`}
+            onClick={() => setTool(t.id)}
+            className="reference-tab"
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-ink-subtle">{TOOLS.find((t) => t.id === tool)?.blurb}</p>
+      <div className="mt-6" role="tabpanel" id={`panel-${tool}`} aria-labelledby={`tab-${tool}`}>
+        <WorkspaceErrorBoundary key={tool}>
+          {tool === 'compare' && <CompareDashboard ids={ids} onIds={setIds} areas={areas} />}
+          {tool === 'pulse' && <ClinicalPulse filters={filtersFromSearchParams(params)} onChange={setFilters} areas={areas} />}
+          {tool === 'forge' && <PeptideForge initial={(params.get('seq') ?? '').toUpperCase()} onSequence={setSequence} />}
+        </WorkspaceErrorBoundary>
+      </div>
+    </>
   )
 }

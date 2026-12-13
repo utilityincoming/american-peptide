@@ -22,9 +22,10 @@ const SECTIONS: Section[] = [
   // Catalog section removed — Compare and Workspace are surfaced on the catalog
   // page itself, so the whole catalog/compare/workspace area has no sub-nav.
   {
-    match: ['/research', '/research-areas', '/synthesis', '/learn', '/glossary', '/trials', '/research-workspace'],
+    match: ['/research', '/research-areas', '/research-atlas', '/synthesis', '/learn', '/glossary', '/trials', '/research-workspace'],
     tabs: [
       { href: '/research', label: 'Peptide Agent' },
+      { href: '/research-atlas', label: 'Research Atlas' },
       RESEARCH_WORKSPACE,
       { href: '/research-areas', label: 'Research Areas' },
       { href: '/synthesis', label: 'Synthesis' },
