@@ -3,13 +3,13 @@
 import { portablePaint } from './export'
 import { useRef, useState, type ReactNode } from 'react'
 
-async function rasterize(svg: string) {
+async function rasterize(svg: string, scale = 2) {
   const image = new Image()
   image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
   await image.decode()
   const canvas = document.createElement('canvas')
-  canvas.width = image.naturalWidth * 2
-  canvas.height = image.naturalHeight * 2
+  canvas.width = image.naturalWidth * scale
+  canvas.height = image.naturalHeight * scale
   const context = canvas.getContext('2d')
   if (!context) throw new Error('Canvas unavailable')
   context.drawImage(image, 0, 0, canvas.width, canvas.height)
@@ -18,10 +18,11 @@ async function rasterize(svg: string) {
   })
 }
 
-export default function FigureDownloads({ name, label, children }: {
+export default function FigureDownloads({ name, label, children, portrait = false }: {
   name: string
   label: string
   children: ReactNode
+  portrait?: boolean
 }) {
   const source = useRef<HTMLDivElement>(null)
   const [error, setError] = useState(false)
@@ -29,28 +30,36 @@ export default function FigureDownloads({ name, label, children }: {
   async function save(format: 'svg' | 'png') {
     setError(false)
     try {
-      const figure = source.current?.querySelector('svg')
-      if (!figure) throw new Error('Missing figure')
-      const copy = figure.cloneNode(true) as SVGSVGElement
-      const style = getComputedStyle(figure)
-      copy.removeAttribute('class')
-      copy.setAttribute('font-size', style.fontSize)
-      copy.setAttribute('width', '1200')
-      copy.setAttribute('height', '800')
-      const originals = [figure, ...figure.querySelectorAll('[fill], [stroke]')]
-      const copies = [copy, ...copy.querySelectorAll('[fill], [stroke]')]
-      originals.forEach((node, i) => {
-        for (const key of ['fill', 'stroke'] as const) {
-          if (node.getAttribute(key)?.startsWith('var(')) {
-            copies[i].setAttribute(key, portablePaint(getComputedStyle(node)[key]))
+      const image = source.current?.querySelector('img')
+      let svg: string
+      if (portrait && image) {
+        const response = await fetch(image.src)
+        if (!response.ok || !response.headers.get('content-type')?.includes('image/svg+xml')) throw new Error('Missing SVG')
+        svg = await response.text()
+      } else {
+        const figure = source.current?.querySelector('svg')
+        if (!figure) throw new Error('Missing figure')
+        const copy = figure.cloneNode(true) as SVGSVGElement
+        const style = getComputedStyle(figure)
+        copy.removeAttribute('class')
+        copy.setAttribute('font-size', style.fontSize)
+        copy.setAttribute('width', portrait ? '420' : '1200')
+        copy.setAttribute('height', portrait ? '540' : '800')
+        const originals = [figure, ...figure.querySelectorAll('[fill], [stroke]')]
+        const copies = [copy, ...copy.querySelectorAll('[fill], [stroke]')]
+        originals.forEach((node, i) => {
+          for (const key of ['fill', 'stroke'] as const) {
+            if (node.getAttribute(key)?.startsWith('var(')) {
+              copies[i].setAttribute(key, portablePaint(getComputedStyle(node)[key]))
+            }
           }
-        }
-      })
-      const metadata = document.createElementNS(copy.namespaceURI, 'metadata')
-      metadata.textContent = 'Graphic by AmericanPeptide.com · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'
-      copy.prepend(metadata)
-      const svg = new XMLSerializer().serializeToString(copy)
-      const file = format === 'png' ? await rasterize(svg) : new Blob([svg], { type: 'image/svg+xml' })
+        })
+        const metadata = document.createElementNS(copy.namespaceURI, 'metadata')
+        metadata.textContent = 'Graphic by AmericanPeptide.com · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'
+        copy.prepend(metadata)
+        svg = new XMLSerializer().serializeToString(copy)
+      }
+      const file = format === 'png' ? await rasterize(svg, portrait ? 3 : 2) : new Blob([svg], { type: 'image/svg+xml' })
       const link = document.createElement('a')
       link.href = URL.createObjectURL(file)
       link.download = `americanpeptide-${name}.${format}`
@@ -63,7 +72,7 @@ export default function FigureDownloads({ name, label, children }: {
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-hairline pt-2 text-small">
-      <div hidden ref={source} data-download={name}>{children}</div>
+      <div hidden={!portrait} className={portrait ? 'w-full' : undefined} ref={source} data-download={name}>{children}</div>
       <span className="mr-auto text-ink-muted print:hidden">Download {label}</span>{' '}
       {(['svg', 'png'] as const).map(format => (
         <button key={format} type="button" onClick={() => save(format)}

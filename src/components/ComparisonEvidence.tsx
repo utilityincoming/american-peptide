@@ -1,3 +1,5 @@
+import { hasGhFigures } from '@/lib/gh-figures'
+import { GhProfile } from './graphics/GhFigures'
 import Link from 'next/link'
 import { catalogEvidence } from '@/lib/catalog-evidence'
 import { getCompoundRecord } from '@/lib/compound-records'
@@ -26,6 +28,7 @@ export default function ComparisonEvidence({ slugs }: { slugs: string[] }) {
               <h3 className="bg-wash p-3 font-serif text-lg font-semibold text-ink sm:px-5 sm:text-xl">{record.name}</h3>
               <div className="p-3 sm:px-5">
                 <EvidenceLine record={catalogEvidence(record)} />
+                {hasGhFigures(slug) && <GhProfile record={record} compact />}
               </div>
               <dl className="space-y-3 border-t border-hairline p-3 sm:px-5">
                 {spec.filter(row => row.key === 'approvalStatus' || row.key === 'compoundingStatus').map(row => (
