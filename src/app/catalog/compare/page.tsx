@@ -1,3 +1,4 @@
+import SaveResearch from '@/components/SaveResearch'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import { curatedPairHref } from '@/lib/comparisons'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
@@ -135,6 +136,13 @@ export default async function ComparePage({ searchParams }: Props) {
               .
             </p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm text-accent">
+              {peptides.length >= 2 && (
+                <SaveResearch
+                  kind="comparison"
+                  title={peptides.map((p) => p.name).join(' vs ')}
+                  value={peptides.map((p) => p.slug).join(',')}
+                />
+              )}
               <Link href="#comparison-guides">Comparison Guides</Link>
               <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
             </div>

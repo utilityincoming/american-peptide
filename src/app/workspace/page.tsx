@@ -1,5 +1,7 @@
 'use client'
 
+import ResearchLibrary from './ResearchLibrary'
+import SaveResearch from '@/components/SaveResearch'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -129,10 +131,11 @@ export default function WorkspacePage() {
 
       <section className="px-6 py-10 md:px-10">
         <div className="mx-auto max-w-4xl space-y-10">
+          <ResearchLibrary />
           {hasNothing && (
             <div className="rounded-2xl border border-hairline bg-fill p-10 text-center">
               <Star className="mx-auto mb-3 h-8 w-8 text-ink-subtle" />
-              <p className="mb-1 text-sm font-medium text-ink/70">Your workspace is empty</p>
+              <p className="mb-1 text-sm font-medium text-ink/70">No watched peptides or saved designs</p>
               <p className="mx-auto mb-5 max-w-md text-sm text-ink-subtle">
                 Add peptides from the catalog to track their latest research, and save sequences in the Design
                 Lab to collect them here.
@@ -226,6 +229,7 @@ export default function WorkspacePage() {
                                       <span className="block text-[11px] text-ink-subtle">{i.meta}</span>
                                     </span>
                                   </a>
+                                  <SaveResearch kind={i.kind} value={i.id} title={i.title} />
                                 </li>
                               )
                             })}
