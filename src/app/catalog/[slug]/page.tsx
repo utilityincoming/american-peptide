@@ -1,5 +1,5 @@
-import { hasGhFigures } from '@/lib/gh-figures'
-import { GhArtwork, GhEvidence } from '@/components/graphics/GhFigures'
+import { hasAtlasFigures } from '@/lib/atlas-figures'
+import { AtlasArtwork, AtlasEvidence } from '@/components/graphics/AtlasFigures'
 import HelixHero from '@/components/graphics/HelixHero'
 import { GlassArt } from '@/components/graphics/GlassArt'
 import { monographArt } from '@/lib/monograph-art'
@@ -150,7 +150,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const record = recordOf(peptide.slug)
   const view = presentCompound(record)
   const art = monographArt(peptide)
-  const ghSlug = hasGhFigures(peptide.slug) ? peptide.slug : null
+  const atlasSlug = hasAtlasFigures(peptide.slug) ? peptide.slug : null
   const incretin = incretinFor(peptide.slug)
   const approval = view.spec.find(row => row.key === 'approvalStatus')
   const evidenceCompound = incretin ?? (hasEvidenceNotes(peptide.slug) && approval
@@ -372,7 +372,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-5 shadow-sm sm:p-7' : 'min-w-0'}>
               {incretin
                 ? <p className="mb-4 text-micro text-accent">Compound identity</p>
-                : ghSlug ? <GhArtwork slug={ghSlug} kind="map" name={peptide.name} />
+                : atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="map" name={peptide.name} />
                 : art && <GlassArt sequence={art.seed} />}
               <dl className={incretin ? 'border-b border-hairline' : 'grid grid-cols-2 border-b border-hairline sm:grid-cols-3'}>
                 {keyFacts.map(([label, value]) => (
@@ -580,7 +580,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {peptide.mechanism && (
               <Block id="mechanism" title="Mechanism">
                 {incretin && <Receptors compound={incretin} />}
-                {ghSlug ? <GhArtwork slug={ghSlug} kind="receptor" name={peptide.name} /> : <PathwayDiagram peptide={peptide} />}
+                {atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="mechanism" name={peptide.name} /> : <PathwayDiagram peptide={peptide} />}
                 <p className="text-body text-ink-muted">
                   {peptide.mechanism}
                 </p>
@@ -589,7 +589,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block id="evidence" title="Key research findings">
-                {ghSlug && <GhEvidence record={record} />}
+                {atlasSlug && <AtlasEvidence record={record} />}
                 {evidenceCompound ? (
                   <ResearchFindings
                     compound={evidenceCompound}

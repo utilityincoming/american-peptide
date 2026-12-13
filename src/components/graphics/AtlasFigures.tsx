@@ -1,23 +1,45 @@
 import Image from 'next/image'
 import type { CompoundRecord } from '@/lib/compound-record'
 import { presentCompound } from '@/lib/compound-presenter'
-import type { GhSlug } from '@/lib/gh-figures'
+import { atlasPath, type AtlasSlug } from '@/lib/atlas-figures'
 import FigureDownloads from './FigureDownloads'
 
-export function GhArtwork({ slug, kind, name }: { slug: GhSlug; kind: 'map' | 'receptor'; name: string }) {
+function mechanism(slug: AtlasSlug) {
+  switch (slug) {
+    case 'bpc-157':
+      return ['Cell studies link VEGFR2 signaling to vessel formation and FAK–paxillin signaling to tendon cell migration.', 'These proposed repair pathways come from cell and animal studies.']
+    case 'tb-500':
+      return ['LKKTETQ spans residues 17–23 of the 43-residue thymosin β4 protein.', 'The catalog describes the acetylated fragment. Studies of full-length thymosin β4 address a different molecule.']
+    case 'ghk-cu':
+      return ['The glycine–histidine–lysine tripeptide binds copper(II).', 'The arc represents binding to the peptide as a whole. Individual coordination bonds are omitted.']
+    case 'mots-c':
+      return ['The mitochondrial 12S rRNA region encodes MOTS-c. Preclinical studies report AMPK activation.', 'The arrow indicates genetic origin. The site of peptide synthesis is unspecified.']
+    case 'epitalon':
+      return ['Researchers studied the AEDG tetrapeptide in cultured cells for effects on telomerase and telomere length.', 'Results vary by cell type. Cell studies cannot establish an effect on human lifespan.']
+    default: {
+      const receptor = slug === 'ipamorelin' ? 'ghrelin receptor (GHS-R1a)' : 'GHRH receptor'
+      return [`Activates the ${receptor} on pituitary cells, stimulating growth hormone release.`, 'Schematic pituitary cell membrane. The coral symbol represents the ligand, regardless of chain length.']
+    }
+  }
+}
+
+export function AtlasArtwork({ slug, kind, name }: { slug: AtlasSlug; kind: 'map' | 'mechanism'; name: string }) {
   const map = kind === 'map'
-  const label = map ? 'molecular map' : 'receptor pathway'
-  const receptor = slug === 'ipamorelin' ? 'ghrelin receptor (GHS-R1a)' : 'GHRH receptor'
+  const folder = atlasPath(slug)
+  const asset = map ? 'map' : folder === '/graphics/gh' ? 'receptor' : 'mechanism'
+  const label = map ? 'molecular map' : asset === 'receptor' ? 'receptor pathway' : 'mechanism diagram'
+  const [description, caption] = map
+    ? ['Heavy atom connectivity from PubChem.', slug === 'ghk-cu'
+      ? 'PubChem depicts an anion. The formula and mass describe the neutral copper complex. Hydrogen atoms and coordination geometry are omitted.'
+      : 'Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.']
+    : mechanism(slug)
   return (
     <figure className="mx-auto mb-5 max-w-[420px]">
-      <FigureDownloads portrait name={`${slug}-${kind}`} label={label}>
-        <Image unoptimized src={`/graphics/gh/${slug}-${kind}.svg`} width={420} height={540} className="h-auto w-full"
-          alt={map ? `${name} heavy atom connectivity from PubChem` : `${name} activates the ${receptor} on pituitary cells, stimulating growth hormone release.`} />
+      <FigureDownloads portrait name={`${slug}-${asset}`} label={label}>
+        <Image unoptimized src={`${folder}/${slug}-${asset}.svg`} width={420} height={540} className="h-auto w-full"
+          alt={`${name} · ${description}`} />
       </FigureDownloads>
-      <figcaption className="text-small text-ink-muted">
-        {map ? 'Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.'
-          : 'Schematic pituitary cell membrane. The coral symbol represents the ligand, regardless of chain length.'}
-      </figcaption>
+      <figcaption className="text-small text-ink-muted">{caption}</figcaption>
     </figure>
   )
 }
@@ -32,7 +54,7 @@ export function phaseRows(record: CompoundRecord) {
   }))
 }
 
-export function GhProfile({ record, compact = false }: { record: CompoundRecord; compact?: boolean }) {
+export function AtlasProfile({ record, compact = false }: { record: CompoundRecord; compact?: boolean }) {
   const rows = phaseRows(record)
   const studies = record.trials.items.length
   const citations = record.pmids.items.length
@@ -102,11 +124,11 @@ export function GhProfile({ record, compact = false }: { record: CompoundRecord;
   )
 }
 
-export function GhEvidence({ record }: { record: CompoundRecord }) {
+export function AtlasEvidence({ record }: { record: CompoundRecord }) {
   return (
     <figure className="mx-auto mb-5 max-w-[420px]">
       <FigureDownloads portrait name={`${record.slug}-evidence`} label="evidence profile">
-        <GhProfile record={record} />
+        <AtlasProfile record={record} />
       </FigureDownloads>
       <figcaption className="text-small text-ink-muted">
         Counts reflect the <a className="text-accent underline" href="#specification">saved records</a>.

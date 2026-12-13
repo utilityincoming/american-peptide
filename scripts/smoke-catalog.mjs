@@ -79,7 +79,6 @@ async function checkMonographs() {
     assert.equal(await page.getByText('Photo pending', { exact: true }).count(), 0, path)
   }
 
-  const waves = new Set()
   async function checkArtwork(path) {
     const art = page.locator('main [aria-hidden="true"]').filter({ has: page.locator('img[src="/glass-chain.jpg"][alt=""]') })
     assert(await art.locator('img').evaluate(img => img.naturalWidth > 0), path + ' glass image')
@@ -87,9 +86,7 @@ async function checkMonographs() {
     await page.setViewportSize({ width: 1023, height: 900 })
     assert(await svg.evaluate(node => node.clientHeight <= node.parentElement.clientHeight), path + ' wave fits')
     await page.setViewportSize({ width: 1280, height: 900 })
-    const wave = await svg.innerHTML()
-    assert(wave && !waves.has(wave), path + ' distinct decorative pattern')
-    waves.add(wave)
+    assert(await svg.innerHTML(), path + ' decorative pattern')
   }
   async function checkShareCard(path) {
     const card = await fetch(origin + path + '/opengraph-image')
@@ -106,17 +103,17 @@ async function checkMonographs() {
   assert.equal(share.headers.get('content-type'), 'image/png')
   const image = Buffer.from(await share.arrayBuffer())
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
-  for (const slug of ['bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'pt-141']) {
-    await visit('/catalog/' + slug)
-    await checkArtwork('/catalog/' + slug)
-    await checkShareCard('/catalog/' + slug)
-  }
-  for (const slug of ['ipamorelin', 'cjc-1295-with-dac', 'cjc-1295-no-dac', 'tesamorelin', 'sermorelin']) {
+  await visit('/catalog/pt-141')
+  await checkArtwork('/catalog/pt-141')
+  await checkShareCard('/catalog/pt-141')
+  const gh = ['ipamorelin', 'cjc-1295-with-dac', 'cjc-1295-no-dac', 'tesamorelin', 'sermorelin']
+  for (const slug of [...gh, 'bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon']) {
+    const folder = gh.includes(slug) ? 'gh' : 'atlas'
     await visit('/catalog/' + slug)
     await checkShareCard('/catalog/' + slug)
     assert.equal(await page.locator('main img[src="/glass-chain.jpg"]').count(), 0)
-    for (const kind of ['map', 'receptor']) {
-      const art = page.locator(`main figure img[src="/graphics/gh/${slug}-${kind}.svg"]`)
+    for (const kind of ['map', gh.includes(slug) ? 'receptor' : 'mechanism']) {
+      const art = page.locator(`main figure img[src="/graphics/${folder}/${slug}-${kind}.svg"]`)
       assert(await art.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0), slug + ' ' + kind)
     }
     assert.equal(await page.locator(`main [data-download="${slug}-evidence"] svg[role="img"]:visible`).count(), 1)
