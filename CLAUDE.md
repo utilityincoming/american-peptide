@@ -17,7 +17,11 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
 - AI: provider ladder on /api/chat, ordered by cost per search — Venice AI
   (uncensored, primary) → xAI Grok (GROK_MODELS, cheapest model first) →
   Anthropic Claude (claude-opus-4-8, reasoning backup) → published reference
-  floor. All raw fetch (no SDK). Venice and Grok speak OpenAI's wire format; the
+  floor. All raw fetch (no SDK). Grok and Claude go through Vercel AI Gateway
+  (src/lib/providers/gateway.ts: AI_GATEWAY_API_KEY, model ids become xai/… and
+  anthropic/…), falling back to XAI_API_KEY / ANTHROPIC_API_KEY when no gateway
+  credential is set; Venice is not on the gateway and stays direct. Venice and
+  Grok speak OpenAI's wire format; the
   shared translation + agent loop is src/lib/providers/openai-compat.ts, with thin
   wrappers in venice.ts and grok.ts. Grounding tools (PubChem/ClinicalTrials/
   PubMed/UniProt, src/lib/agent-tools.ts) are provider-neutral and shared by all.

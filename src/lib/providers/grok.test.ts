@@ -30,6 +30,9 @@ describe('runGrokAgent', () => {
     fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)
     vi.stubEnv('XAI_API_KEY', 'xai-test')
+    // Direct path unless a test opts into the gateway.
+    vi.stubEnv('AI_GATEWAY_API_KEY', '')
+    vi.stubEnv('VERCEL_OIDC_TOKEN', '')
   })
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -82,5 +85,27 @@ describe('runGrokAgent', () => {
     const r = await runGrokAgent('sys', msgs)
     expect(r.ok).toBe(false)
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('routes through Vercel AI Gateway with xai/ model ids when a gateway key is set', async () => {
+    vi.stubEnv('AI_GATEWAY_API_KEY', 'gw-test')
+    vi.stubEnv('XAI_API_KEY', '')
+    fetchMock.mockResolvedValueOnce(fail(503)).mockResolvedValueOnce(ok('via gateway'))
+    const r = await runGrokAgent('sys', msgs, { disableTools: true })
+    expect(r).toMatchObject({ ok: true, text: 'via gateway', model: 'grok-4.7' })
+    expect(fetchMock.mock.calls[0][0]).toBe('https://ai-gateway.vercel.sh/v1/chat/completions')
+    expect((fetchMock.mock.calls[0][1] as { headers: Record<string, string> }).headers.Authorization).toBe(
+      'Bearer gw-test',
+    )
+    expect(fetchMock.mock.calls.map(modelOf)).toEqual(['xai/grok-4.3', 'xai/grok-4.7'])
+  })
+
+  it('AI_GATEWAY=off keeps the direct xAI endpoint even with a gateway key', async () => {
+    vi.stubEnv('AI_GATEWAY_API_KEY', 'gw-test')
+    vi.stubEnv('AI_GATEWAY', 'off')
+    fetchMock.mockResolvedValueOnce(ok('direct'))
+    await runGrokAgent('sys', msgs, { disableTools: true })
+    expect(fetchMock.mock.calls[0][0]).toBe('https://api.x.ai/v1/chat/completions')
+    expect(modelOf(fetchMock.mock.calls[0])).toBe('grok-4.3')
   })
 })

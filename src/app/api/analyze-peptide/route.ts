@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
 import { MODELS, shouldFailover } from '@/lib/models'
+import { anthropicEndpoint } from '@/lib/providers/gateway'
 import { reserveRun, meter, isOwnerBypass, isSameOriginBrowser, isLikelyBot } from '@/lib/agent-quota'
 
 // Research-use AI analysis of a designed peptide sequence. Mirrors the fetch
@@ -18,9 +19,11 @@ const analyzeBody = z.object({
 })
 
 export async function POST(request: NextRequest) {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  // Vercel AI Gateway when AI_GATEWAY_API_KEY is set, else api.anthropic.com.
+  const anthropic = anthropicEndpoint()
+  if (!anthropic) {
     return Response.json(
-      { error: 'AI analysis is not configured (missing ANTHROPIC_API_KEY).' },
+      { error: 'AI analysis is not configured (missing AI_GATEWAY_API_KEY or ANTHROPIC_API_KEY).', code: 'unavailable' },
       { status: 500 },
     )
   }
@@ -104,16 +107,12 @@ Rules:
     // Try each model in the failover chain; advance only on a retryable
     // upstream failure (model unavailable, overload, 5xx).
     for (const model of MODELS) {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const response = await fetch(anthropic.url, {
         method: 'POST',
         signal,
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': process.env.ANTHROPIC_API_KEY,
-          'anthropic-version': '2023-06-01',
-        },
+        headers: anthropic.headers,
         body: JSON.stringify({
-          model,
+          model: anthropic.model(model),
           max_tokens: 1500,
           // Cache the static rules block: reused on every analysis at ~0.1x.
           system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],

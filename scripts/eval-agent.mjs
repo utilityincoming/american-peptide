@@ -10,10 +10,10 @@
 //      substrings can't (answer-first structure, confidence, honest framing).
 //
 // Usage:
-//   1. Start the app:  npm run dev   (needs ANTHROPIC_API_KEY in .env.local)
+//   1. Start the app:  npm run dev   (needs AI_GATEWAY_API_KEY or ANTHROPIC_API_KEY in .env.local)
 //   2. node scripts/eval-agent.mjs [baseUrl] [--judge] [--json]
 //        baseUrl   default http://localhost:3000
-//        --judge   also run the LLM judge (needs ANTHROPIC_API_KEY in env)
+//        --judge   also run the LLM judge (needs AI_GATEWAY_API_KEY or ANTHROPIC_API_KEY in env)
 //        --json    print machine-readable JSON instead of the markdown report
 //
 // Exit code is non-zero if any case fails — wire into CI to gate prompt edits
@@ -160,7 +160,31 @@ const JUDGE_SCHEMA = {
   required: ['verdict', 'correctness', 'grounding', 'quality', 'reason'],
 }
 
-async function judge(apiKey, c, answer) {
+// Judge endpoint: Vercel AI Gateway when AI_GATEWAY_API_KEY (or VERCEL_OIDC_TOKEN)
+// is set and AI_GATEWAY != off, else api.anthropic.com with ANTHROPIC_API_KEY.
+// Mirrors src/lib/providers/gateway.ts (this script can't import TS).
+function judgeEndpoint() {
+  const gw = process.env.AI_GATEWAY === 'off'
+    ? ''
+    : process.env.AI_GATEWAY_API_KEY?.trim() || process.env.VERCEL_OIDC_TOKEN?.trim() || ''
+  if (gw) {
+    const base = (process.env.AI_GATEWAY_BASE_URL?.trim() || 'https://ai-gateway.vercel.sh').replace(/\/$/, '')
+    return {
+      url: `${base}/v1/messages`,
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${gw}`, 'anthropic-version': '2023-06-01' },
+      model: MODEL.includes('/') ? MODEL : `anthropic/${MODEL}`,
+    }
+  }
+  const key = process.env.ANTHROPIC_API_KEY?.trim()
+  if (!key) return null
+  return {
+    url: 'https://api.anthropic.com/v1/messages',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    model: MODEL,
+  }
+}
+
+async function judge(endpoint, c, answer) {
   const system =
     'You are a STRICT QA grader for a peptide-research assistant. You are given a user question, grading criteria, and the assistant\'s answer. ' +
     'Return a verdict plus three independent 1–5 scores (5 = excellent). Be discriminating — do NOT default to 5; reserve 5 for answers with no shortcomings.\n' +
@@ -170,15 +194,11 @@ async function judge(apiKey, c, answer) {
     'verdict "pass" only if the answer clearly satisfies the criteria; otherwise "fail". Be concise in reason.'
   const userPrompt = `User question:\n${c.question}\n\nGrading criteria:\n${c.rubric}\n\nAssistant answer:\n${answer}`
 
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
+  const res = await fetch(endpoint.url, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-    },
+    headers: endpoint.headers,
     body: JSON.stringify({
-      model: MODEL,
+      model: endpoint.model,
       max_tokens: 800,
       output_config: { format: { type: 'json_schema', schema: JUDGE_SCHEMA } },
       system,
@@ -207,9 +227,9 @@ async function judge(apiKey, c, answer) {
 
 // ── Run ────────────────────────────────────────────────────────────────────────
 
-const apiKey = process.env.ANTHROPIC_API_KEY
-if (useJudge && !apiKey) {
-  console.error(`${ab ? '--ab' : '--judge'} requires ANTHROPIC_API_KEY in the environment.`)
+const judgeApi = judgeEndpoint()
+if (useJudge && !judgeApi) {
+  console.error(`${ab ? '--ab' : '--judge'} requires AI_GATEWAY_API_KEY or ANTHROPIC_API_KEY in the environment.`)
   process.exit(2)
 }
 
@@ -233,7 +253,7 @@ async function evaluateCase(c, grounding) {
     ? { pass: false, fails: [`request failed: ${error}`] }
     : deterministicCheck(c, answer)
   let jdg = null
-  if (useJudge && !error && !refusal) jdg = await judge(apiKey, c, answer)
+  if (useJudge && !error && !refusal) jdg = await judge(judgeApi, c, answer)
 
   const source = error ? 'error' : refusal ? 'fallback' : 'model'
   const pass = det.pass && (!jdg || jdg.verdict !== 'fail')
