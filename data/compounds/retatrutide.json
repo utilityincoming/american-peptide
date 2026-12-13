@@ -30,7 +30,7 @@
       "residues": [
         "Aib2 and Aib20",
         "2-methyl-L-leucine at 13",
-        "Lys17 acylated with a C20 diacid via γGlu and one OEG spacer"
+        { "local": 17, "reference": null, "acylation": "C20 fatty diacid via γGlu–1×OEG linker" }
       ]
     },
     "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl128.pdf#page=123",

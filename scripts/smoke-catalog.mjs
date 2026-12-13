@@ -77,11 +77,10 @@ async function checkIncretins() {
     assert.equal(await page.getByText('Photo pending', { exact: true }).count(), 0, path)
   }
 
-  const modifications = []
-  for (const [slug, study] of [
-    ['semaglutide', 'STEP 1'],
-    ['tirzepatide', 'SURMOUNT-1'],
-    ['retatrutide', 'TRIUMPH-1'],
+  for (const [slug, study, values] of [
+    ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%']],
+    ['tirzepatide', 'SURMOUNT-1', ['−22.5%', '−20.9%']],
+    ['retatrutide', 'TRIUMPH-4', ['−28.7%', '−23.7%']],
   ]) {
     await visit('/catalog/' + slug)
     const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
@@ -91,7 +90,7 @@ async function checkIncretins() {
 
     for (const [label, host, items] of [
       ['Recent papers', 'pubmed.ncbi.nlm.nih.gov', record.pmids.items],
-      ['Recent trials', 'clinicaltrials.gov', record.trials.items],
+      ['Trials listed', 'clinicaltrials.gov', record.trials.items],
     ]) {
       const links = page.locator('#specification li a[href^="https://' + host + '/"]')
       const count = await links.count()
@@ -100,25 +99,37 @@ async function checkIncretins() {
       assert.deepEqual(await stat.allTextContents(), count ? [String(count)] : [], slug + ' ' + label)
     }
 
-    const table = page.locator('#evidence table').filter({ has: page.locator('caption', { hasText: study }) })
+    const table = page.locator('#estimands table').filter({ has: page.locator('caption', { hasText: study }) })
     assert.equal(await table.locator('tbody tr').count(), 2, slug + ' estimand rows')
     const sourcing = page.locator('p').filter({ has: page.locator('a[href="/tools/coa-decoder"]') })
     assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 1, slug + ' source link')
-    if (slug !== 'retatrutide') {
-      const cell = page.locator('#specification tr').filter({ hasText: 'Modifications' }).locator('td').first()
-      modifications.push(await cell.textContent())
+    assert.match(await page.title(), /^[A-Za-z]+ \(.+\) — Trial data$/)
+    assert.equal(await page.locator('#estimands h3').textContent(), 'Two ways to read the same trial')
+    assert.equal(await page.locator('#evidence #estimands').count(), 0)
+    assert.equal(await page.locator('#estimands + [data-figure="trials"]').count(), 1)
+    assert.equal(await table.locator('thead th').last().textContent(), 'mean change from baseline')
+    assert.deepEqual(await table.locator('tbody th').allTextContents(), ['Efficacy estimand', 'Treatment-regimen estimand'])
+    assert.deepEqual(await table.locator('tbody td').allTextContents(), values)
+    const site = record.sequence.modifications.residues.find(item => typeof item !== 'string')
+    const residue = 'Lys' + site.local
+    const note = await page.locator('p').filter({ hasText: 'Catalog note:' }).first().textContent()
+    const caption = await page.locator('[data-figure="structure"] figcaption').first().textContent()
+    const spec = await page.locator('#specification tr').filter({ hasText: 'Modifications' }).textContent()
+    for (const text of [note, caption, spec]) assert(text.includes(residue), slug + ' ' + text)
+    assert.equal(await page.locator('#specification a[href="/glp-1#compounding-503a"]').count(), 1)
+    if (slug === 'retatrutide') {
+      assert(note.includes('Ser39 amide'))
+      assert(caption.includes('Ser 39–NH₂'))
+      assert.equal(await page.locator('#evidence li a[href*="pubmed"]').count(), 6)
     }
   }
 
   await visit('/compare/semaglutide-vs-tirzepatide')
-  const synthesis = page.locator('table').filter({ hasText: 'Acylation' })
-  assert.deepEqual(await synthesis.locator('thead th').allTextContents(), ['Dimension', 'Semaglutide', 'Tirzepatide'])
-  const sites = await synthesis.locator('tr').filter({ hasText: 'Acylation' }).locator('td').allTextContents()
-  assert.equal(sites.length, 2)
-  for (const [index, site] of sites.entries()) {
-    assert.match(site, /^Lys20\b/)
-    assert(modifications[index].includes(site), 'Acylation differs from the monograph for column ' + (index + 1))
-  }
+  assert.equal(await page.getByRole('rowheader', { name: 'Acylation' }).count(), 0)
+  assert.equal(await page.getByRole('heading', { name: 'Receptor activity across three incretins' }).count(), 1)
+  const cards = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Key clinical trials' }) })
+    .locator('p').filter({ hasText: / · n=.+ · .+ — / })
+  assert.equal(await cards.count(), 6)
   for (const [kind, count] of [['receptors', 3], ['structure', 2]]) {
     const figures = page.locator('main [data-figure="' + kind + '"] svg')
     assert.equal(await figures.count(), count, kind)
@@ -127,6 +138,12 @@ async function checkIncretins() {
       assert.equal(labels.filter(label => label.trim()).length, count, kind + ' ' + tag)
     }
   }
+  await visit('/glp-1')
+  assert.equal(await page.locator('#compounding-503a').count(), 1)
+  const glossary = await page.goto(origin + '/glossary/gravymode')
+  assert.equal(glossary.status(), 200)
+  assert.equal(new URL(page.url()).pathname, '/glossary/gravimetric-analysis')
+  assert.equal(await page.locator('a[href="/tools/coa-decoder#mass-lab"]').count(), 1)
   await page.close()
   console.log('Incretin monographs and comparison passed without JavaScript at 320px, 375px and 1280px')
 }

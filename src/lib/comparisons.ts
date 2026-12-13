@@ -14,7 +14,6 @@ export interface CompareRow {
 export interface CompareTable {
   title: string
   rows: CompareRow[]
-  includeAcylation?: boolean
   note?: string
 }
 
@@ -58,7 +57,7 @@ export interface Comparison {
   headline: string
   intro: string[]
   atAGlance: CompareRow[]
-  incretinFigures?: boolean
+  incretinFigures?: string
   columnSections?: CompareColumns[]
   proseSections?: CompareProse[]
   trials?: CompareTrial[]
@@ -74,7 +73,7 @@ export interface Comparison {
 export const COMPARISONS: Comparison[] = [
   {
     slug: 'semaglutide-vs-tirzepatide',
-    incretinFigures: true,
+    incretinFigures: 'Receptor activity across three incretins',
     updated: '2026-12-12',
     aSlug: 'semaglutide',
     bSlug: 'tirzepatide',
@@ -111,7 +110,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approved: obesity', a: 'Yes (2021, Wegovy)', b: 'Yes (2023, Zepbound)' },
       { dim: 'Peak weight ↓ (pivotal)', a: '~15% (STEP-1, 2.4 mg)', b: '~22% (SURMOUNT-1, 15 mg)' },
       { dim: 'Head-to-head weight ↓', a: '13.7% (SURMOUNT-5)', b: '20.2% (SURMOUNT-5)' },
-      { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (noninferior to dulaglutide)' },
+      { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (noninferior; not superior)' },
     ],
     columnSections: [
       {
@@ -143,16 +142,16 @@ export const COMPARISONS: Comparison[] = [
     trials: [
       { name: 'STEP-1', arm: 'Semaglutide 2.4 mg', n: '1961', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−14.9% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Wegovy' },
       { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
-      { name: 'SURMOUNT-5', arm: 'Tirzepatide vs semaglutide', n: '751', duration: '72 wk', endpoint: 'Modified treatment-regimen estimand', result: 'Mean weight change was −20.2% with tirzepatide and −13.7% with semaglutide.', pmid: '40353578' },
-      { name: 'SELECT', arm: 'Semaglutide 2.4 mg', n: '17604', duration: '~5 yr', endpoint: 'MACE (CV outcome)', result: '20% MACE reduction vs placebo', note: 'Established CV benefit in obesity without T2D' },
+      { name: 'SURMOUNT-5', arm: 'Tirzepatide vs semaglutide', n: '751', duration: '72 wk', endpoint: 'Mean body-weight change (modified treatment-regimen estimand)', result: 'Mean weight change was −20.2% with tirzepatide and −13.7% with semaglutide.', pmid: '40353578' },
+      { name: 'SELECT', arm: 'Semaglutide 2.4 mg', n: '17604', duration: '39.8 months mean follow-up', endpoint: 'MACE (CV outcome)', result: '20% MACE reduction vs placebo', note: 'Established CV benefit in obesity without T2D' },
       {
         name: 'SURPASS-CVOT', arm: 'Tirzepatide vs dulaglutide', n: '13,299 randomized',
-        duration: 'Published 2025', endpoint: 'Cardiovascular death, myocardial infarction or stroke',
+        duration: 'up to 259 weeks', endpoint: 'Cardiovascular death, myocardial infarction or stroke',
         result: 'The primary outcome occurred in 12.2% of participants on tirzepatide and 13.1% on dulaglutide (HR 0.92, 95.3% CI 0.83–1.01). Tirzepatide met the noninferiority criterion. The trial did not establish superiority.',
         pmid: '41406444',
       },
       {
-        name: 'SURPASS-2', arm: 'Tirzepatide vs semaglutide', duration: '40 weeks',
+        name: 'SURPASS-2', arm: 'Tirzepatide vs semaglutide', n: '1879', duration: '40 weeks',
         endpoint: 'Change in HbA1c in type 2 diabetes',
         result: 'Mean HbA1c fell by 2.30 percentage points in the tirzepatide 15 mg group and by 1.86 points in the semaglutide group.',
         note: 'The comparator was semaglutide 1 mg for diabetes. This trial did not test the Wegovy obesity dose.',
@@ -162,7 +161,6 @@ export const COMPARISONS: Comparison[] = [
     tables: [
       {
         title: 'Synthesis & manufacturing',
-        includeAcylation: true,
         note: 'A credible certificate of analysis is the minimum bar for research-grade material of either compound.',
         rows: [
           { dim: 'Chain length', a: '31 AA', b: '39 AA — more coupling cycles, more deletion impurities' },

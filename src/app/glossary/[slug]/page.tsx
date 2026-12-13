@@ -137,6 +137,10 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
             {term.definition}
           </p>
 
+          {term.tool && (
+            <Link className="mt-4 inline-block text-accent underline" href={term.tool.href}>{term.tool.label}</Link>
+          )}
+
           {/* Related glossary terms */}
           {relatedTerms.length > 0 && (
             <div className="mt-10">

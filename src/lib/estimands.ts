@@ -8,34 +8,43 @@ export const ESTIMAND_ROWS = [
   { arm: 'Placebo', efficacy: '−2.2%', regimen: '−3.9%' },
 ]
 
-interface TrialAnalysis {
+export const strategyLabels = {
+  efficacy: 'Efficacy estimand',
+  'treatment-regimen': 'Treatment-regimen estimand',
+} as const
+
+export interface TrialAnalysis {
   trial: string
-  outcome: string
-  rows: [string, string][]
+  dose: string
+  weeks: number
   pmid: string
-  registry: string
+  nct: string
+  unit: 'mean change from baseline'
+  rows: { strategy: keyof typeof strategyLabels; value: number }[]
 }
 
-// STEP 1 reports both modeled treatment differences in the registry. Its
-// descriptive in-trial/on-treatment means are not the estimand estimates.
+export const supplementalResults: Record<string, { label: string; href: string }> = {
+  NCT03548935: { label: 'Both STEP 1 estimates', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8089593/' },
+}
+
+export const estimandHeading = 'Two ways to read the same trial'
+
 export const analyses: Record<string, TrialAnalysis> = {
   semaglutide: {
-    trial: 'STEP 1 · Semaglutide 2.4 mg at 68 weeks',
-    outcome: 'Weight change versus placebo (percentage points)',
-    rows: [['Hypothetical (trial product)', '−14.42'], ['Treatment policy', '−12.44']],
-    pmid: '33567185', registry: 'NCT03548935',
+    trial: 'STEP 1', dose: '2.4 mg', weeks: 68, pmid: '33567185', nct: 'NCT03548935',
+    unit: 'mean change from baseline',
+    // Trial product and treatment policy arm means, reported together in PMC8089593.
+    rows: [{ strategy: 'efficacy', value: -16.9 }, { strategy: 'treatment-regimen', value: -14.9 }],
   },
   tirzepatide: {
-    trial: 'SURMOUNT-1 · Tirzepatide 15 mg at 72 weeks',
-    outcome: 'Mean weight change from baseline',
-    rows: [['Efficacy', '−22.5%'], ['Treatment regimen', '−20.9%']],
-    pmid: '35658024', registry: 'NCT04184622',
+    trial: 'SURMOUNT-1', dose: '15 mg', weeks: 72, pmid: '35658024', nct: 'NCT04184622',
+    unit: 'mean change from baseline',
+    rows: [{ strategy: 'efficacy', value: -22.5 }, { strategy: 'treatment-regimen', value: -20.9 }],
   },
   retatrutide: {
-    trial: 'TRIUMPH-1 · Retatrutide 12 mg at 80 weeks',
-    outcome: 'Mean weight change from baseline',
-    rows: [['Efficacy', ESTIMAND_ROWS[0].efficacy], ['Treatment regimen', ESTIMAND_ROWS[0].regimen]],
-    pmid: '42814954', registry: 'NCT05929066',
+    trial: 'TRIUMPH-4', dose: '12 mg', weeks: 68, pmid: '43001755', nct: 'NCT05931367',
+    unit: 'mean change from baseline',
+    rows: [{ strategy: 'efficacy', value: -28.7 }, { strategy: 'treatment-regimen', value: -23.7 }],
   },
 }
 

@@ -11,7 +11,7 @@
 | C-terminus | free acid (-OH) |  |
 | Modifications | Aib2 (GLP-1 position 8); Lys20 (GLP-1 position 26) acylated: C18 fatty diacid via γGlu–2×OEG linker; Arg28 (GLP-1 position 34) |  |
 | FDA approval | FDA-approved (ANDA220314, NDA209637, NDA213051, NDA213182, NDA215256, NDA218316) | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SEMAGLUTIDE%22&limit=50) |
-| 503A compounding | Approved drug — shortage compounding ended | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
+| 503A compounding | [Approved drug — shortage compounding ended](/glp-1#compounding-503a) | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
 
 ## Sequence
 

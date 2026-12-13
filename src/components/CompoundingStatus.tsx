@@ -40,10 +40,12 @@ const TONE: Record<string, { dot: string; pill: string }> = {
  * the claim rather than take it.
  */
 export default function CompoundingStatus({
+  id,
   slugs,
   intro,
   className = '',
 }: {
+  id?: string
   slugs: readonly string[]
   /** One or two sentences framing what this class's status actually is. */
   intro: string
@@ -53,7 +55,7 @@ export default function CompoundingStatus({
   if (entries.length === 0) return null
 
   return (
-    <section className={className}>
+    <section id={id} className={className}>
       <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
         Compounding status under 503A
       </h2>

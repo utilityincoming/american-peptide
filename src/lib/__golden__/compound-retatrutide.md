@@ -9,9 +9,9 @@
 | Sequence | YAQGTFTSDYSILLDKKAQAAFIEYLLEGGPSSGAPPPS [^3] | [WHO Proposed INN List 128, p. 1051](https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl128.pdf#page=123) |
 | N-terminus | free amine (H-) |  |
 | C-terminus | serinamide (Ser39-NH2) |  |
-| Modifications | Aib2 and Aib20; 2-methyl-L-leucine at 13; Lys17 acylated with a C20 diacid via γGlu and one OEG spacer |  |
+| Modifications | Aib2 and Aib20; 2-methyl-L-leucine at 13; Lys17 acylated: C20 fatty diacid via γGlu–1×OEG linker |  |
 | FDA approval | Not FDA-approved [^4] | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22RETATRUTIDE%22&limit=50) |
-| 503A compounding | Not on the 503A bulks docket | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
+| 503A compounding | [Not on the 503A bulks docket](/glp-1#compounding-503a) | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
 
 ## Sequence
 

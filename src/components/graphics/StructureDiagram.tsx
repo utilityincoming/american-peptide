@@ -1,4 +1,4 @@
-import { acylationSite } from '@/lib/compound-records'
+import { sequenceLabels } from '@/lib/incretin-sequence'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 
 const ink = 'var(--gfx-ink)'
@@ -6,10 +6,11 @@ const accent = 'var(--gfx-accent)'
 const muted = 'var(--gfx-muted)'
 
 export function ModificationStrip() {
+  const { lysine, terminal, linker } = sequenceLabels('retatrutide')
   return <figure className="w-full rounded-lg bg-panel p-3" data-figure="modifications">
     <svg role="img" viewBox="0 0 360 115" className="w-full">
       <title>Retatrutide backbone modifications</title>
-      <desc>Aib at positions 2 and 20, 2-methyl-leucine at 13, and acylated lysine at 17. The chain ends in serinamide.</desc>
+      <desc>Aib at positions 2 and 20, 2-methyl-leucine at 13, and acylated lysine at {lysine}. The chain ends in {terminal}.</desc>
       <path d="M18 50H342M154 50V88H192M120 50V74H95" fill="none" stroke={muted} strokeWidth="2"/>
       <g fill={accent}>
         <circle cx="18" cy="50" r="4"/><circle cx="342" cy="50" r="4"/>
@@ -18,19 +19,19 @@ export function ModificationStrip() {
         <circle cx="120" cy="50" r="6"/>
       </g>
       <g fill={ink} fontSize="13" textAnchor="middle">
-        <text x="30" y="30">Aib 2</text><text x="198" y="30">Aib 20</text><text x="138" y="30">Lys 17</text>
-        <text x="55" y="78">MeLeu 13</text><text x="306" y="30">Ser 39–NH₂</text>
-        <text x="267" y="92">OEG · γGlu · C20 diacid</text>
+        <text x="30" y="30">Aib 2</text><text x="198" y="30">Aib 20</text><text x="138" y="30">Lys {lysine}</text>
+        <text x="55" y="78">MeLeu 13</text><text x="306" y="30">{terminal}</text>
+        <text x="267" y="92">{linker}</text>
       </g>
     </svg>
-    <figcaption className="text-xs text-ink-muted">Retatrutide backbone from the N-terminus to the C-terminal amide. Positions follow WHO Proposed INN List 128.</figcaption>
+    <figcaption className="text-xs text-ink-muted">Retatrutide · Lys{lysine} acylated · {terminal}. Positions follow WHO Proposed INN List 128.</figcaption>
   </figure>
 }
 
 export function StructureDiagram({ name, formula, mass, sequence }: {
   name: string; formula?: string | null; mass: string | null; sequence?: string | null
 }) {
-  const lysine = name === 'Retatrutide' ? null : acylationSite(name.toLowerCase()).local
+  const { lysine, terminal, site } = sequenceLabels(name.toLowerCase())
   const chain = inspectSequence(sequence, false)
   const symbols = chain?.residues.map(r => r.code).join('') ?? ''
   const rows = symbols.match(/.{1,13}/g) ?? []
@@ -47,7 +48,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
           {[...row].map((code,j)=>{
             const position = 1+13*i+j
             const modified = name === 'Retatrutide'
-              ? [2, 13, 17, 20, 39].includes(position)
+              ? [2, 13, lysine, 20, symbols.length].includes(position)
               : position === lysine || position === 2 || (name === 'Tirzepatide' && position === 13)
             return <g key={j} transform={`translate(${54+j*25} 0)`}>
               <circle r="10" stroke={modified?accent:muted} fill={modified?accent:'var(--panel)'}/>
@@ -55,7 +56,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
             </g>
           })}
         </g>)}
-        <text x="18" y="177" fontSize="14" fill={ink}>{name === 'Retatrutide' ? 'Aib 2, 20 · MeLeu 13 · Lys 17 · Ser 39–NH₂' : name === 'Tirzepatide' ? 'Aib 2, 13 · Lys ' + lysine + ' → C20 · amide' : 'Aib 2 · Lys ' + lysine + ' → C18 · free acid'}</text>
+        <text x="18" y="177" fontSize="14" fill={ink}>{name === 'Retatrutide' ? 'Aib 2, 20 · MeLeu 13' : name === 'Tirzepatide' ? 'Aib 2, 13' : 'Aib 2'} · Lys {lysine} · {terminal}</text>
       </> : <>
         <text x="195" y="38" textAnchor="middle" fontSize="18" fill={ink}>{formula}</text>
         {elements.map(([,symbol,count],i)=><g key={symbol} transform={`translate(${63+88*i} 97)`}>
@@ -67,7 +68,7 @@ export function StructureDiagram({ name, formula, mass, sequence }: {
       </>}
     </svg>
     <figcaption className="mt-2 text-xs text-ink-muted">{symbols
-      ? 'Sequence schematic. Filled sites mark modified residues. Positions count from the N-terminus. See the specification for the chemical modifications.'
+      ? site + ' · ' + terminal + '. Filled sites mark modified residues. Positions count from the N-terminus. See the specification for the chemical modifications.'
       : 'PubChem formula schematic. Counts show atoms per molecule, without bond or sequence information.'}</figcaption>
   </figure>
 }

@@ -35,8 +35,9 @@ export function inspectSequence(raw?: string | null, estimateCharge = true) {
   const source = raw?.trim()
   if (!source) return null
   const text = source.split(/\r?\n/).filter((line) => !line.trimStart().startsWith('>')).join('\n').trim()
-  const annotation = text.match(/\s+\(([^()]*)\)$/)?.[1]
-  const body = annotation ? text.slice(0, text.lastIndexOf('(')).trim() : text
+  const suffix = text.match(/\s+\(([^()]*(?:\([^()]*\)[^()]*)*)\)$/)
+  const annotation = suffix?.[1]
+  const body = annotation ? text.slice(0, suffix?.index).trim() : text
   const nCap = body.match(/^Ac\s*-/i) ? 'Ac' : null
   const cCap = body.match(/-\s*(NH2|NHEt)$/i)?.[1]
   const chain = body.replace(/^Ac\s*-/i, '').replace(/-\s*(?:NH2|NHEt)$/i, '').trim()

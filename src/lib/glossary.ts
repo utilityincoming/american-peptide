@@ -48,6 +48,7 @@ export interface GlossaryTerm {
   aliases?: string[]
   /** Related glossary slugs. */
   relatedTerms?: string[]
+  tool?: { href: string; label: string }
   /** Related research-area slugs. */
   relatedAreas?: string[]
   /** Related catalog peptide slugs. */
@@ -192,6 +193,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     short: 'The unit of molecular mass.',
     definition:
       'A dalton (Da) is the unified atomic mass unit, a measure of molecular mass approximately equal to the mass of a single hydrogen atom. Peptide masses are commonly reported in daltons or kilodaltons (kDa).',
+    relatedTerms: ['molecular-weight'],
+  },
+  {
+    slug: 'gravimetric-analysis',
+    term: 'Gravimetric analysis',
+    category: 'chemistry',
+    short: 'Quantifying a substance by weighing it.',
+    definition: 'Gravimetric analysis determines the amount of a substance from the measured mass of the substance or a compound of known composition.',
+    tool: { href: '/tools/coa-decoder#mass-lab', label: 'Explore molecular mass in the analytical mass lab' },
     relatedTerms: ['molecular-weight'],
   },
   {

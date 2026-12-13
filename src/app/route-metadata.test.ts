@@ -32,10 +32,10 @@ describe('route metadata and schema', () => {
     })
 
     expect(catalog.title).toMatchObject({ template: SUBPAGE_TITLE_TEMPLATE })
-    expect(meta.title).toMatch(/^Semaglutide/)
-    expect(meta.title).not.toMatch(/American\s*Peptide/i)
+    const title = 'Semaglutide (Ozempic, Wegovy) — Trial data'
+    expect(meta.title).toEqual({ absolute: title })
     expect(meta.alternates?.canonical).toBe(canonical)
-    expect(meta.openGraph).toMatchObject({ url: canonical, title: meta.title })
+    expect(meta.openGraph).toMatchObject({ url: canonical, title })
     expect(sitemap().some(({ url }) => url === canonical)).toBe(true)
     expect(entity).toMatchObject({ '@id': `${canonical}#entity`, url: canonical })
     expect(page).toMatchObject({
