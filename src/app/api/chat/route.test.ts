@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MODELS } from '@/lib/models'
+import { resetGatewayBreaker } from '@/lib/providers/gateway'
 import { POST } from './route'
 
 const mocks = vi.hoisted(() => ({
@@ -50,6 +51,7 @@ beforeEach(() => {
   vi.stubEnv('ANTHROPIC_API_KEY', 'test-anthropic')
   vi.stubEnv('AI_GATEWAY_API_KEY', '')
   vi.stubEnv('VERCEL_OIDC_TOKEN', '')
+  resetGatewayBreaker()
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Unexpected upstream call')))
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   mocks.reserveRun.mockResolvedValue({ allowed: true, quota, refund: mocks.refund })
@@ -104,6 +106,23 @@ describe('chat provider failover', () => {
     const body = JSON.parse(String(init?.body))
     expect(body.model).toBe(`anthropic/${MODELS[0]}`)
     expect(body.system[0].cache_control).toEqual({ type: 'ephemeral' })
+  })
+
+  it('falls back to the direct Anthropic key when the gateway refuses', async () => {
+    vi.stubEnv('AI_GATEWAY_API_KEY', 'test-gateway')
+    const fetchMock = vi.mocked(fetch)
+      .mockResolvedValueOnce(new Response('{"error":"no credit"}', { status: 402 }))
+      .mockResolvedValueOnce(Response.json({
+        content: [{ type: 'text', text: 'A certificate documents the assay.' }],
+        stop_reason: 'end_turn',
+      }))
+    const response = await ask()
+    expect(await response.json()).toMatchObject({ provider: 'anthropic' })
+    expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
+      'https://ai-gateway.vercel.sh/v1/messages',
+      'https://api.anthropic.com/v1/messages',
+    ])
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body)).model).toBe(MODELS[0])
   })
 
   it('serves matching reference content and refunds the reserved search when providers fail', async () => {

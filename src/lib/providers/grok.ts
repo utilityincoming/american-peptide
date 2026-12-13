@@ -11,10 +11,12 @@
 // returns an answer wins.
 //
 // Requests go through Vercel AI Gateway when a gateway credential is set (model
-// ids become xai/<id>), else straight to api.x.ai with XAI_API_KEY. See ./gateway.
+// ids become xai/<id>), else straight to api.x.ai with XAI_API_KEY. If the
+// gateway refuses (no credit, bad key) and XAI_API_KEY is set, the same request
+// goes direct instead. See ./gateway.
 
 import { runOpenAiCompatAgent, type OaiAgentResult, type OaiAgentOpts } from './openai-compat'
-import { grokEndpoint } from './gateway'
+import { grokRoutes } from './gateway'
 
 const TOOLS_ENABLED = process.env.GROK_TOOLS !== 'off'
 
@@ -47,13 +49,13 @@ export async function runGrokAgent(
   opts: OaiAgentOpts = {},
 ): Promise<GrokResult> {
   const usage = { input: 0, output: 0 }
-  const endpoint = grokEndpoint()
-  if (!endpoint) return { ok: false, status: 500, errorText: 'AI_GATEWAY_API_KEY or XAI_API_KEY not configured', usage }
+  const routes = grokRoutes()
+  if (!routes.length) return { ok: false, status: 500, errorText: 'AI_GATEWAY_API_KEY or XAI_API_KEY not configured', usage }
 
   let last: GrokResult = { ok: false, status: 502, errorText: 'No Grok model responded', usage }
   for (const model of grokModels()) {
     const r = await runOpenAiCompatAgent(
-      { url: endpoint.url, apiKey: endpoint.apiKey, model: endpoint.model(model), tools: TOOLS_ENABLED },
+      { routes, model, tools: TOOLS_ENABLED },
       systemText,
       userMessages,
       opts,

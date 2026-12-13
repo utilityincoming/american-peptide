@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { runFactQa, reportToMarkdown, buildVerificationManifest } from '@/lib/fact-qa'
 import { requireCron } from '@/lib/admin-auth'
-import { anthropicEndpoint } from '@/lib/providers/gateway'
+import { anthropicRoutes } from '@/lib/providers/gateway'
 
 // Overnight fact-QA job: verifies catalog chemistry/claims against PubChem +
 // ClinicalTrials.gov and returns a findings report. Read-only — never edits.
@@ -42,8 +42,8 @@ export async function GET(request: NextRequest) {
   }
 
   // Vercel AI Gateway when AI_GATEWAY_API_KEY is set, else api.anthropic.com.
-  const anthropic = anthropicEndpoint()
-  if (useLlm && !anthropic) {
+  const anthropic = anthropicRoutes()
+  if (useLlm && !anthropic.length) {
     return Response.json(
       { error: 'llm=1 requested but neither AI_GATEWAY_API_KEY nor ANTHROPIC_API_KEY is configured.', code: 'unavailable' },
       { status: 500 },

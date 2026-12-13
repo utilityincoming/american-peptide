@@ -30,7 +30,18 @@ const finalResponse = (content: string) =>
   )
 
 const PROVIDER_URL = 'https://example.test/v1/chat/completions'
-const provider = { url: PROVIDER_URL, apiKey: 'k', model: 'm', tools: true }
+const provider = {
+  routes: [
+    {
+      via: 'direct' as const,
+      url: PROVIDER_URL,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer k' },
+      model: (id: string) => id,
+    },
+  ],
+  model: 'm',
+  tools: true,
+}
 const msgs = [{ role: 'user' as const, content: 'Does NCT12345678 exist?' }]
 
 // Route model-provider calls to a scripted queue of model responses; any other

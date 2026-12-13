@@ -15,6 +15,7 @@
 import { AGENT_TOOLS } from '@/lib/agent-tools'
 import { runGroundedTool } from '@/lib/agent-untrusted'
 import type { BudgetReason, RunBudget } from '@/lib/agent-budget'
+import { routedFetch, type Route } from './gateway'
 
 const MAX_TOKENS = 8000 // parity with the Anthropic path
 const MAX_TOOL_ROUNDS = 5 // cap the agentic loop
@@ -55,9 +56,10 @@ export interface OaiAgentResult {
 }
 
 export interface OaiProvider {
-  /** Full chat-completions URL. */
-  url: string
-  apiKey: string
+  /** Where requests go, in order (gateway first, then direct). A gateway
+   *  refusal (401/402/403) falls through to the next route — see ./gateway. */
+  routes: Route[]
+  /** App-level model id; each route maps it (e.g. xai/<id> on the gateway). */
   model: string
   /** Send the grounding tools (false for a model without function calling). */
   tools: boolean
@@ -111,18 +113,17 @@ export async function runOpenAiCompatAgent(
 
     let res: Response
     try {
-      res = await fetch(provider.url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${provider.apiKey}` },
-        body: JSON.stringify({
-          model: provider.model,
+      res = await routedFetch(
+        provider.routes,
+        provider.model,
+        {
           max_tokens: MAX_TOKENS,
           messages,
           ...(useTools ? { tools: OAI_TOOLS, tool_choice: forceText ? 'none' : 'auto' } : {}),
           ...(provider.extraBody ?? {}),
-        }),
-        signal: opts.budget ? opts.budget.callSignal(TIMEOUT_MS) : AbortSignal.timeout(TIMEOUT_MS),
-      })
+        },
+        opts.budget ? opts.budget.callSignal(TIMEOUT_MS) : AbortSignal.timeout(TIMEOUT_MS),
+      )
     } catch (err) {
       // Network error / client-side timeout — no HTTP response. status 0 tells
       // the caller this was a transport failure so it can fail over.
