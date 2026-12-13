@@ -6,7 +6,7 @@ import { incretins } from '@/lib/incretins'
 type Compound = typeof incretins[number]
 const ink = 'var(--gfx-ink)'
 const muted = 'var(--gfx-muted)'
-const panel = 'var(--panel)'
+const accent = 'var(--gfx-accent)'
 
 
 export function Receptors({ compound }: { compound: Compound }) {
@@ -20,26 +20,36 @@ export function ReceptorComparison({ children }: { children: React.ReactNode }) 
   return <>
     <figure data-figure="receptors">
       {children}
-      <figcaption className="text-center text-small text-ink-muted">Filled circles indicate receptor activation. Symbols do not represent potency or clinical efficacy.</figcaption>
+      <figcaption className="text-center text-small text-ink-muted">Filled receptors indicate receptor activation. Symbols do not represent potency or clinical efficacy.</figcaption>
     </figure>
     <ResearchFigure kind="receptors" />
   </>
 }
 
 export function ReceptorPanel({ compound }: { compound: Compound }) {
-  const { name, targets, receptors, hue } = compound
-  const color = `var(--hue-${hue})`
+  const { name, targets, receptors } = compound
   return (
     <svg viewBox="0 0 300 112" role="img" className="mx-auto w-full max-w-md">
       <title>{`${name} receptor activity`}</title>
       <desc>{name} activates {receptors} receptors. Filled symbols show activation. Outlined symbols show other receptors in this comparison.</desc>
-      <path d="M6 47H294M6 59H294" stroke={muted} strokeWidth="1.5"/>
-      {['GLP-1R','GIP-R','GCGR'].map((label,i)=>{
+      <rect y="32" width="300" height="25" fill="var(--wash)" />
+      <path d="M0 32H300M0 57H300" stroke="var(--gfx-grid)" />
+      {['GLP-1R', 'GIP-R', 'GCGR'].map((label, i) => {
         const active = targets.includes(label)
-        return <g key={label} transform={`translate(${50+i*100} 0)`}>
-          <path d="M-21 23Q-9 22 0 35Q9 22 21 23L12 42V69L0 78L-12 69V42Z" stroke={active?color:muted} fill={active?color:panel} strokeWidth="2.5"/>
-          {active && <circle cy="15" r="7" fill={color}/>}
-          <text y="100" textAnchor="middle" fontSize="15" fill={ink}>{label}</text>
+        const color = active ? accent : muted
+        return <g key={label} transform={`translate(${12 + i * 100} 3)`} fill={color}>
+          <g stroke={color} strokeWidth="1.8" strokeLinecap="round">
+            <path d="M9 16q8 -3 8 9v29q3.5 8 7 0V25q3.5 -8 7 0v29q3.5 8 7 0V25q3.5 -8 7 0v29q3.5 8 7 0V25q3.5 -8 7 0v31q0 8 8 6" fill="none" />
+            {Array.from({ length: 7 }, (_, n) => (
+              <rect key={n} x={14.5 + n * 7} y={25 + n % 2 * 2} width="5" height="28"
+                rx="2.5" strokeWidth="1.25" fill={active ? color : 'var(--panel)'} />
+            ))}
+            {active && <>
+              <path d="M28 10l9 4 9-6" fill="none" strokeWidth="2.75" />
+              <circle cx="28" cy="10" r="3" /><circle cx="37" cy="14" r="3" /><circle cx="46" cy="8" r="3" />
+            </>}
+          </g>
+          <text x="38" y="94" textAnchor="middle" fontSize="16" fontWeight="600">{label}</text>
         </g>
       })}
     </svg>
@@ -48,31 +58,43 @@ export function ReceptorPanel({ compound }: { compound: Compound }) {
 
 export function TrialCharts() {
   return <>
-    <figure data-figure="trials" className="mt-4 rounded-md border border-hairline bg-panel p-3">
-      <h3 className="text-h3">Mean change in body weight</h3>
-      <div className="grid gap-2 md:grid-cols-3">
+    <figure data-figure="trials" className="mt-4">
+      <h3 className="text-h3 pb-3">Mean change in body weight</h3>
+      <div className="grid divide-y divide-hairline border-t-2 border-ink bg-panel md:grid-cols-3 md:divide-x md:divide-y-0">
         {incretins.map(compound => {
           const { name, slug } = compound
           const rows = trialRows(compound)
           const study = analyses[slug]
-          return <div key={slug} className="mx-auto flex w-full max-w-[210px] flex-col">
-            <p className="mt-3 text-small font-semibold">{name}</p>
-            <p className="text-xs text-ink-muted">{trialCaption(study)}</p>
-            <svg data-study={slug} viewBox="0 0 210 180" role="img" className="mt-auto w-full">
+          return <div key={slug} className="flex min-w-0 flex-col px-2 py-4">
+            <p className="font-serif text-xl font-semibold">{name}</p>
+            <p className="mb-3 text-xs text-ink-muted">{trialCaption(study)}</p>
+            <svg data-study={slug} viewBox="0 0 210 180" role="img" className="mx-auto mt-auto w-full max-w-64">
               <title>{`${name} mean weight change at ${study.weeks} weeks`}</title>
               <desc>{rows.map(row => row.label + ' ' + percent(row.value)).join('. ')}</desc>
+              <defs>
+                <pattern id={`regimen-${slug}`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <rect width="2" height="5" fill={accent} />
+                </pattern>
+              </defs>
               {rows.map(({ label, value }, i) => (
                 <g key={label} data-row={label} transform={`translate(0 ${i * 48})`} fill={ink}>
-                  <text x="2" y="16" fontSize="12">{label.replace(' estimand', '').replace('treatment-regimen', 'regimen')}</text>
-                  <text x="207" y="16" fontSize="13" textAnchor="end">{percent(value)}</text>
-                  <rect x={204 + value * 6.5} y="23" width={Math.abs(value) * 6.5} height="10"
-                    fill={i === 2 ? muted : 'var(--gfx-accent)'}/>
-                  <path d="M204 21V36" stroke={muted}/>
+                  <text x="2" y="16" fontSize="12">{label.replace(' estimand', '')}</text>
+                  <text x="207" y="16" fontSize="13" className="font-scientific font-semibold" textAnchor="end">{percent(value)}</text>
+                  <rect x="6" y="23" width="198" height="11" fill="var(--wash)" />
+                  <path d="M6 23v11M72 23v11M138 23v11" stroke="var(--gfx-grid)" />
+                  <rect x={204 + value * 6.6} y="23" width={Math.abs(value) * 6.6} height="11"
+                    fill={i === 2 ? muted : i === 1 ? `url(#regimen-${slug})` : accent}
+                    stroke={i === 1 ? accent : 'none'} />
+                  <path d="M204 22V35" stroke={muted} />
                 </g>
               ))}
-              {[30,20,10,0].map(n => <text key={n} x={n === 30 ? 1 : 204 - n * 6.5} y="163" fontSize="12"
+              {[30,20,10,0].map(n => <text key={n} x={n === 30 ? 1 : 204 - n * 6.6} y="163" fontSize="12"
                 textAnchor={n === 30 ? 'start' : n ? 'middle' : 'end'} fill={muted}>{n ? '−' + n : 0}%</text>)}
             </svg>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-hairline pt-3 text-xs text-accent underline underline-offset-2">
+              <a href={`https://pubmed.ncbi.nlm.nih.gov/${study.pmid}/`}>PMID {study.pmid}</a>
+              <a href={`https://clinicaltrials.gov/study/${study.nct}?tab=results`}>{study.nct}</a>
+            </div>
           </div>
         })}
       </div>

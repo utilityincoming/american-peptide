@@ -228,10 +228,10 @@ export default async function ComparePage({ params }: RouteParams) {
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">{c.incretinFigures}</h2>
                 <ReceptorComparison>
-                  <div className="grid items-start gap-3 md:grid-cols-3">
+                  <div className="mt-3 grid divide-y divide-hairline border-t-2 border-ink bg-panel md:grid-cols-3 md:divide-x md:divide-y-0">
                     {incretins.map(compound => (
-                      <div key={compound.slug} className="text-center text-small">
-                        {compound.name}
+                      <div key={compound.slug} className="px-2 py-4">
+                        <p className="font-serif text-xl font-semibold">{compound.name}</p>
                         <ReceptorPanel compound={compound} />
                       </div>
                     ))}

@@ -175,6 +175,9 @@ async function checkMonographs() {
     assert.deepEqual(await table.locator('tbody th').allTextContents(), ['Efficacy estimand', 'Treatment-regimen estimand', slug === 'semaglutide' ? 'Placebo (treatment-regimen)' : 'Placebo (efficacy)'])
     assert.deepEqual(await table.locator('tbody td').allTextContents(), values)
     const site = record.sequence.modifications.residues.find(item => typeof item !== 'string')
+    const grid = page.locator('.sequence-grid')
+    assert.equal((await grid.locator('button span:nth-child(2)').allTextContents()).join(''), record.sequence.value)
+    assert.equal(await grid.locator('[data-site="acylated"] span:last-child').textContent(), String(site.local))
     const residue = 'Lys' + site.local
     const note = await page.locator('p').filter({ hasText: 'Catalog note:' }).first().textContent()
     const caption = await page.locator('[data-figure="structure"] figcaption').first().textContent()

@@ -25,6 +25,10 @@ export function downloadSequence(strip: HTMLElement, description: string) {
     const style = getComputedStyle(tile)
     element('rect', { x: c * width + 2, y: r * 76 + 2, width: width - 4, height: 72, rx: 4, fill: style.backgroundColor, stroke: style.borderTopColor })
     Array.from(tile.children).forEach((span, line) => {
+      // The sequence grid paints the highlighted letter independently of its position.
+      if (line === 1 && tile.dataset.site) {
+        element('rect', { x: c * width + 3, y: r * 76 + 24, width: width - 6, height: 22, fill: getComputedStyle(span).backgroundColor })
+      }
       element('text', { x: (c + 0.5) * width, y: r * 76 + 19 + line * 21, 'text-anchor': 'middle', fill: getComputedStyle(span).color, 'font-size': line === 1 ? 15 : 11 }, span.textContent ?? '')
     })
   }))
