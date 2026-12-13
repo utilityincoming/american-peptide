@@ -1,3 +1,4 @@
+import ComparisonEvidence from '@/components/ComparisonEvidence'
 import SaveResearch from '@/components/SaveResearch'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
 import { curatedPairHref } from '@/lib/comparisons'
@@ -10,7 +11,7 @@ import ComparisonGuides from '@/components/ComparisonGuides'
 import { COMPARE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Check, Minus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Minus } from 'lucide-react'
 import {
   PEPTIDES,
   CATEGORIES,
@@ -219,20 +220,6 @@ const ROWS: Row[] = [
     ),
   },
   {
-    label: 'FDA approved',
-    render: (p) =>
-      p.fdaApproved ? (
-        <span className="inline-flex items-center gap-1 rounded-md border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
-          <Check className="h-3 w-3" />
-          Approved
-        </span>
-      ) : (
-        <span className="text-[11px] uppercase tracking-wider text-ink-subtle">
-          Investigational
-        </span>
-      ),
-  },
-  {
     label: 'Molecular weight',
     render: (p) =>
       p.molecularWeight ? (
@@ -384,7 +371,8 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
     <>
       <section className="px-6 py-10 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-2 text-xl font-semibold">Molecular profiles</h2>
+          <ComparisonEvidence slugs={peptides.map(p => p.slug)} />
+          <h2 className="mt-10 mb-2 font-serif text-2xl font-semibold">Molecular profiles</h2>
           <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>
           <ComparisonProfiles peptides={peptides} />
           <div className="grid gap-3 sm:grid-cols-2">
