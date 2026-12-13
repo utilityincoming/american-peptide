@@ -1,3 +1,4 @@
+import { incretins } from '@/lib/incretins'
 import { homeAtlas } from '@/lib/home-atlas'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -36,11 +37,16 @@ it('assigns a combined trial to its highest phase and leaves other catalog art a
   const trial = { ...record.trials.items[0], phases: ['PHASE1', 'PHASE2'] }
   const rows = phaseRows({ ...record, trials: { ...record.trials, items: [trial] } })
   expect(rows.map(row => row.count)).toEqual([0, 1, 0, 0, 0])
-  expect(hasAtlasFigures('semaglutide')).toBe(false)
+  expect(hasAtlasFigures('glutathione')).toBe(false)
 })
 
 // Independent PubChem V2000 snapshots, 2026-12-13. See docs/atlas-figures.md.
 const connectivity = {
+  semaglutide: '9f16891fdae40a6f9e211e0a28b365cd95a2b05c544e7b6f194a013b16b68cfa',
+  tirzepatide: '49184940b09bf487d24fc809e8899a98538d116cf1bc1459887d2577764b51bd',
+  retatrutide: '427204c457e7c0561dbbf7260054ff075f3271e37b3e77a24257e10193401e85',
+  cagrilintide: '34f50e599a0da8890ff1e9be7cde36af1beb254b851ec51ce18f896672a92853',
+  'aod-9604': '32a23b155ba26d73fd9806bb268a5949caf21cfa41712fb7dd1d0fb19769a0c3',
   'ghk-cu': '2fef8d1e244802deab56f93767439e197392053e681ffe54c615a1149bc616d1',
   tesamorelin: '9f1b09e647c8d39156538df09143dcecf1806dfc19005518cd4bd0074e23d4ec',
   'bpc-157': '4e267e87603283527542f6ea57b322a74247d1caf65301148560f3af2037e778',
@@ -100,4 +106,11 @@ it.each(atlasSlugs)('keeps the structure, legend and diagram sources consistent 
     expect(svg).toContain('viewBox="0 0 420 540"')
     expect(svg).not.toMatch(/NaN|undefined|Infinity/)
   }
+})
+
+it.each(incretins)('matches the $slug download to the monograph receptor panel', ({ slug, targets }) => {
+  const svg = readFileSync(`public/graphics/atlas/${slug}-mechanism.svg`, 'utf8')
+  const receptors = [...svg.matchAll(/<g transform="translate\([^"]+\)" fill="([^"]+)"[\s\S]*?<\/g>\s*<text[^>]*>([^<]+)<\/text>/g)]
+  expect(receptors.map(match => match[2])).toEqual(['GLP-1R', 'GIP-R', 'GCGR'])
+  expect(receptors.filter(match => match[1] === '#75e2e6').map(match => match[2])).toEqual(targets)
 })

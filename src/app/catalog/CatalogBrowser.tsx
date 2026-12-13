@@ -643,7 +643,7 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
 
 function CatalogThumbnail({ slug }: { slug: string }) {
   if (hasAtlasFigures(slug)) {
-    return <Image unoptimized src={`${atlasPath(slug)}/${slug}-thumb.svg`} width={44} height={44} alt="" className="size-11 shrink-0 rounded-md border border-hairline" />
+    return <Image unoptimized src={`${atlasPath(slug)}/${slug}-thumb.svg`} width={52} height={52} alt="" className="size-12 shrink-0 rounded-sm border border-hairline sm:size-[52px]" />
   }
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8 shrink-0" style={{ color: vialColor(slug) }}>
@@ -655,10 +655,10 @@ function CatalogThumbnail({ slug }: { slug: string }) {
 function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   return (
     <li className={
-      'relative flex min-w-0 flex-col rounded-lg border px-4 pt-4 transition-colors ' +
+      'relative flex min-w-0 flex-col rounded-sm border px-4 pt-4 transition-colors ' +
       (selected ? 'border-accent bg-accent/5' : 'border-hairline bg-panel hover:border-accent')
     }>
-      <div className="flex items-start gap-2">
+      <div className="flex items-start gap-3">
         <CatalogThumbnail slug={peptide.slug} />
         <div className="min-w-0 flex-1 wrap-anywhere">
           <h3 className="font-serif text-[1.375rem] leading-tight font-semibold">

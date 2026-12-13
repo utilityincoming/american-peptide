@@ -22,7 +22,7 @@ Run `npm test` and the catalog smoke check against a production build. Review ea
 
 ## Source review on 2026-12-13
 
-The 15 homepage selections matched 14 distinct MED records in Europe PMC by PMID and title. Both CJC entries cite the same human study, which only studied the long-acting analog. The table separates each selected publication from the source for the illustration. Numbers in the last two columns are PMIDs unless otherwise indicated. The review used bibliographic records, available abstracts and the FDA label. It did not independently reproduce the experiments.
+The 20 homepage selections matched 19 distinct MED records in Europe PMC by PMID and title. Both CJC entries cite the same human study, which only studied the long-acting analog. The table separates each selected publication from the source for the illustration. Numbers in the last two columns are PMIDs unless otherwise indicated. The review used bibliographic records, available abstracts and the FDA label. It did not independently reproduce the experiments.
 
 | Compound | PubChem CID | Heavy atoms / bonds | Homepage | Diagram evidence and boundary |
 | --- | ---: | ---: | --- | --- |
@@ -41,7 +41,14 @@ The 15 homepage selections matched 14 distinct MED records in Europe PMC by PMID
 | DSIP | 68816 | 60 / 61 | 16539679 | 16539679 reviews an unresolved hypothesis. |
 | PT-141 | 9941379 | 74 / 78 | 31599840 | [FDA label §12.1](https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf) supports receptor agonism. The clinical pathway remains uncertain. |
 | KPV | 125672 | 24 / 24 | 18061177 | 18061177 reports cellular uptake and mouse findings. |
+| Semaglutide | 56843331 | 291 / 296 | 28266779 | 26308095 describes GLP-1 receptor agonism. |
+| Tirzepatide | 166567236 | 341 / 350 | 40353578 | 30473097 describes dual agonism. Matching symbols do not imply equal potency. |
+| Retatrutide | 171390338 | 335 / 343 | 37366315 | 35985340 describes triple agonism. The compound remains investigational. |
+| Cagrilintide | 171397054 | 309 / 316 | 34798060 | 40204768 describes binding to amylin and calcitonin receptors. |
+| AOD-9604 | 71300630 | 126 / 128 | 41966639 | 11713213 reports changes in receptor expression in mice and argues against direct β3 activation. |
 
 The GHK-Cu deposit describes C14H21CuN6O4− at 400.90 Da. The catalog describes neutral C14H22CuN6O4 at 401.91 Da. Other formulas matched. The SDF and catalog masses agree to the lower reported precision for tesamorelin (5136 and 5135.9), sermorelin (3357.9 and 3358) and KPV (342.43 and 342.4).
+
+The incretin pages keep their interactive sequence views, compact receptor panels and separate trial downloads. The atlas uses the same target sets for its portrait downloads. Maps use catalog masses, including the label values for semaglutide (4113.58 Da) and tirzepatide (4813.53 Da). The PubChem SDFs report 4114 and 4813 respectively.
 
 For an independent connectivity check, read the V2000 atom and bond blocks directly from PubChem. Drop hydrogens, numbering the remaining atoms from zero in file order. Encode each pair of indices smaller first as `i-j`. Sort pairs lexicographically, keeping type 6 contacts from `PUBCHEM_NONSTANDARDBOND` separate. Join the three comma-separated lists of element symbols, ordinary edges and contacts with `|` and hash the UTF-8 string with SHA-256. The tests reconstruct this signature from SVG colors and path endpoints for each map and thumbnail. Update the expected signatures only from reviewed deposits.

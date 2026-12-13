@@ -1,5 +1,5 @@
 const ghSlugs = ['ipamorelin', 'cjc-1295-with-dac', 'cjc-1295-no-dac', 'tesamorelin', 'sermorelin'] as const
-export const atlasSlugs = [...ghSlugs, 'bpc-157', 'tb-500', 'ghk-cu', 'mots-c', 'epitalon', 'semax', 'selank', 'dsip', 'pt-141', 'kpv'] as const
+export const atlasSlugs = [...ghSlugs, 'bpc-157', 'tb-500', 'ghk-cu', 'mots-c', 'epitalon', 'semax', 'selank', 'dsip', 'pt-141', 'kpv', 'semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide', 'aod-9604'] as const
 export type AtlasSlug = typeof atlasSlugs[number]
 
 export function hasAtlasFigures(slug: string): slug is AtlasSlug {
@@ -26,6 +26,11 @@ const sources: Record<AtlasSlug, string[]> = {
   semax: ['16996037'],
   selank: ['28293190'],
   kpv: ['18061177'],
+  semaglutide: ['26308095'],
+  tirzepatide: ['30473097'],
+  retatrutide: ['35985340'],
+  cagrilintide: ['40204768'],
+  'aod-9604': ['11713213'],
   dsip: ['16539679'],
   'pt-141': [vyleesiLabel],
 }

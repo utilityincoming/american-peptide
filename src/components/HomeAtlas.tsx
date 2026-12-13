@@ -74,8 +74,8 @@ export function AtlasIndex({ entries }: Props) {
   const visible = entries.filter(entry => matches(entry.setting, filter))
   return (
     <section id="atlas" aria-labelledby="atlas-title" className="scroll-mt-24">
-      <p className="text-micro text-action">Illustrated atlas</p>
-      <h2 id="atlas-title" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
+      <p className="text-micro text-action">Illustrated atlas · {entries.length} compounds</p>
+      <h2 id="atlas-title" className="mt-2 font-serif text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
       <p className="mt-3 max-w-3xl text-ink-muted">
         Filter by study setting or publication type. Select two compounds to compare them side by side.
       </p>
@@ -86,29 +86,32 @@ export function AtlasIndex({ entries }: Props) {
         <p className="mt-2">Each label describes one paper. Animal + lab appears in both filters.
           Related only flags evidence for a different form. Reviews and commentary discuss earlier work.</p>
       </details>
-      <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-2">
+      <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-1.5 sm:gap-2">
         {filters.map(label => (
           <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
-            className="min-h-11 rounded-full border border-hairline-strong px-4 text-sm font-medium hover:underline aria-pressed:bg-ink aria-pressed:text-surface">
+            className="min-h-11 rounded-sm border border-hairline-strong px-3 sm:px-4 text-sm font-medium hover:underline aria-pressed:bg-ink aria-pressed:text-surface">
             {label}
           </button>
         ))}
         <span className="ml-auto text-sm tabular-nums text-ink-muted" role="status">{visible.length} of {entries.length} compounds</span>
       </div>
-      <ul className="divide-y divide-hairline border-t-2 border-ink border-b border-b-hairline">
+      <div aria-hidden="true" className="hidden grid-cols-[1.35fr_1fr_1fr_0.8fr] gap-x-5 border-t-2 border-accent bg-wash px-4 py-3 text-micro text-ink-muted lg:grid">
+        <span>Compound</span><span>Selected paper</span><span>Mechanism</span><span>Record verified</span>
+      </div>
+      <ul className="divide-y divide-hairline border-y border-hairline">
         {visible.map(({ slug, name, setting, paper, context, status, mechanism, verified }) => (
-          <li key={slug} className="relative grid scroll-mb-44 items-start gap-x-5 gap-y-2 py-5 md:grid-cols-[1.2fr_1fr_1fr] lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
-            <Link href={`/catalog/${slug}`} className="flex items-center gap-3 pr-12 font-serif text-xl font-medium hover:underline">
+          <li key={slug} className="relative grid scroll-mb-44 items-start gap-x-5 gap-y-2 py-4 hover:bg-wash md:grid-cols-[1.2fr_1fr_1fr] lg:px-4 lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
+            <Link href={`/catalog/${slug}`} className="flex items-center gap-3 pr-12 font-serif text-xl font-medium hover:underline md:pr-0">
               <Image unoptimized src={thumbnail(slug)} alt="" width={56} height={56} className="shrink-0 rounded-sm border border-hairline" />
               {name}
             </Link>
             <button type="button" aria-label={`Compare ${name}`} aria-pressed={selected.includes(slug)}
               disabled={full && !selected.includes(slug)}
               onClick={() => selected.includes(slug) ? remove(slug) : setSelected([...selected, slug])}
-              className="absolute top-6 right-0 inline-flex size-11 items-center justify-center rounded-full border border-hairline-strong text-accent hover:bg-wash disabled:opacity-40 aria-pressed:bg-ink aria-pressed:text-surface">
+              className="absolute top-4 right-0 lg:right-3 inline-flex size-11 items-center justify-center rounded-full border border-hairline-strong text-accent hover:bg-wash disabled:opacity-40 aria-pressed:bg-ink aria-pressed:text-surface">
               {selected.includes(slug) ? <Check className="size-5" /> : <Plus className="size-5" />}
             </button>
-            <div className="text-sm md:pr-10 lg:pr-0">
+            <div className="flex flex-wrap items-center gap-x-3 text-sm md:block md:pr-10 lg:pr-0">
               <p className="font-semibold text-accent">{setting} · {paper.year}</p>
               <a className="inline-block py-1 text-ink-muted underline underline-offset-4" href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>PMID {paper.pmid}</a>
             </div>
@@ -116,7 +119,7 @@ export function AtlasIndex({ entries }: Props) {
               <span className="font-medium">{mechanism}</span>
               <span className="block text-ink-muted">{status} mechanism</span>
             </Link>
-            <p className="pr-12 text-sm text-ink-muted md:col-start-1 lg:col-start-auto">Record verified <time className="whitespace-nowrap lg:block" dateTime={verified}>{verified}</time></p>
+            <p className="text-xs text-ink-muted md:col-start-1 md:text-sm lg:pr-12 lg:col-start-auto"><span className="lg:sr-only">Record verified </span><time className="whitespace-nowrap lg:block" dateTime={verified}>{verified}</time></p>
             <div className="text-sm md:col-span-2 md:col-start-2 lg:col-span-3 lg:col-start-2">
               {setting === 'Related only' && <p className="font-medium text-action">{context}</p>}
               <details>

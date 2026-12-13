@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img" font-family="Arial, sans-serif">
+<title>Retatrutide · Three receptor targets</title>
+<desc>Retatrutide activates GLP-1R, the GIP receptor and the glucagon receptor. It remains investigational.</desc>
+<metadata>AmericanPeptide.com · Research use only · Established mechanism · https://americanpeptide.com/catalog/retatrutide#mechanism · https://pubmed.ncbi.nlm.nih.gov/35985340/</metadata>
+<rect width="420" height="540" fill="#0c2942"/>
+<path d="M23 47H397M23 349H397M23 479H397" stroke="#518092"/>
+<text x="23" y="32" fill="#75e2e6" text-anchor="start" font-size="13" font-weight="700" font-family="Arial, sans-serif">AMERICAN PEPTIDE</text>
+<text x="397" y="32" fill="#75e2e6" text-anchor="end" font-size="13" font-weight="700" font-family="Arial, sans-serif">02 / MECHANISM</text>
+<text x="23" y="87" fill="#fffcf4" text-anchor="start" font-size="36" font-weight="400" font-family="Georgia, serif">Retatrutide</text>
+<text x="210" y="131" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">Receptor activation</text>
+<path stroke="#234861" stroke-width="44" d="M23 229H397"/><path d="M23 207H397M23 251H397" stroke="#518092"/>
+<g transform="translate(90.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
+<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
+<rect x="-30" y="-29" width="6" height="54" rx="3"/>
+<path d="M-27 25q4.5 15 9 0" fill="none"/>
+<rect x="-21" y="-25" width="6" height="54" rx="3"/>
+<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
+<rect x="-12" y="-29" width="6" height="54" rx="3"/>
+<path d="M-9 25q4.5 15 9 0" fill="none"/>
+<rect x="-3" y="-25" width="6" height="54" rx="3"/>
+<path d="M0 -25q4.5 -15 9 0" fill="none"/>
+<rect x="6" y="-29" width="6" height="54" rx="3"/>
+<path d="M9 25q4.5 15 9 0" fill="none"/>
+<rect x="15" y="-25" width="6" height="54" rx="3"/>
+<path d="M18 -25q4.5 -15 9 0" fill="none"/>
+<rect x="24" y="-29" width="6" height="54" rx="3"/>
+</g>
+<text x="90.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">GLP-1R</text>
+<g transform="translate(210.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
+<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
+<rect x="-30" y="-29" width="6" height="54" rx="3"/>
+<path d="M-27 25q4.5 15 9 0" fill="none"/>
+<rect x="-21" y="-25" width="6" height="54" rx="3"/>
+<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
+<rect x="-12" y="-29" width="6" height="54" rx="3"/>
+<path d="M-9 25q4.5 15 9 0" fill="none"/>
+<rect x="-3" y="-25" width="6" height="54" rx="3"/>
+<path d="M0 -25q4.5 -15 9 0" fill="none"/>
+<rect x="6" y="-29" width="6" height="54" rx="3"/>
+<path d="M9 25q4.5 15 9 0" fill="none"/>
+<rect x="15" y="-25" width="6" height="54" rx="3"/>
+<path d="M18 -25q4.5 -15 9 0" fill="none"/>
+<rect x="24" y="-29" width="6" height="54" rx="3"/>
+</g>
+<text x="210.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">GIP-R</text>
+<g transform="translate(330.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
+<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
+<rect x="-30" y="-29" width="6" height="54" rx="3"/>
+<path d="M-27 25q4.5 15 9 0" fill="none"/>
+<rect x="-21" y="-25" width="6" height="54" rx="3"/>
+<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
+<rect x="-12" y="-29" width="6" height="54" rx="3"/>
+<path d="M-9 25q4.5 15 9 0" fill="none"/>
+<rect x="-3" y="-25" width="6" height="54" rx="3"/>
+<path d="M0 -25q4.5 -15 9 0" fill="none"/>
+<rect x="6" y="-29" width="6" height="54" rx="3"/>
+<path d="M9 25q4.5 15 9 0" fill="none"/>
+<rect x="15" y="-25" width="6" height="54" rx="3"/>
+<path d="M18 -25q4.5 -15 9 0" fill="none"/>
+<rect x="24" y="-29" width="6" height="54" rx="3"/>
+</g>
+<text x="330.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">GCGR</text>
+<text x="210" y="328" fill="#a3bdce" text-anchor="middle" font-size="14" font-weight="400" font-family="Arial, sans-serif">Filled symbols indicate activation</text>
+<text x="210" y="382" fill="#fffcf4" text-anchor="middle" font-size="23" font-weight="700" font-family="Arial, sans-serif">Three receptor targets</text>
+<text x="210" y="410" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="400" font-family="Arial, sans-serif">Retatrutide activates GLP-1R, the GIP</text>
+<text x="210" y="432" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="400" font-family="Arial, sans-serif">receptor and the glucagon receptor.</text>
+<text x="210" y="454" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="400" font-family="Arial, sans-serif">It remains investigational.</text>
+<text x="23" y="502" fill="#fffcf4" text-anchor="start" font-size="14" font-weight="700" font-family="Arial, sans-serif">PMID 35985340</text>
+<text x="23" y="524" fill="#75e2e6" text-anchor="start" font-size="12" font-weight="400" font-family="Arial, sans-serif">Research use only · AmericanPeptide.com</text>
+<text x="397" y="524" fill="#ff967e" text-anchor="end" font-size="12" font-weight="700" font-family="Arial, sans-serif">ESTABLISHED</text>
+</svg>

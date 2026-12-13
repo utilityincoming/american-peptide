@@ -52,7 +52,7 @@ import { getAreasForPeptide } from '@/lib/research-areas'
 import Figure from '@/components/Figure'
 import { catalogStructure } from '@/lib/peptide-visuals'
 import { sequenceGrid } from '@/lib/incretin-sequence'
-import { Receptors, TrialCharts } from '@/components/graphics/IncretinFigures'
+import { TrialCharts } from '@/components/graphics/IncretinFigures'
 import IncretinOverview from '@/components/IncretinOverview'
 import { incretinFor, incretins, relatedMetabolicSlugs, researchLinks, referenceEndpoints } from '@/lib/incretins'
 import { curatedPairHref, comparisonsFor } from '@/lib/comparisons'
@@ -334,7 +334,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <span aria-current="page">{peptide.name}</span>
             </nav>
           )}
-          <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12" data-compound-identity={incretin ? true : undefined}>
+          <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-12" data-compound-identity={incretin ? true : undefined}>
             <div className="min-w-0 wrap-anywhere">
               <p className="mb-2 flex flex-wrap gap-x-3 text-micro text-ink-muted">
                 {peptide.categories.map((cat) => (
@@ -370,13 +370,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               />
             </div>
             <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-5 shadow-sm sm:p-7' : 'min-w-0'}>
-              {incretin
-                ? <p className="mb-4 text-micro text-accent">Compound identity</p>
-                : atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="map" name={peptide.name} />
+              {incretin && <p className="mb-3 text-micro text-accent">Compound identity</p>}
+              {atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="map" name={peptide.name} />
                 : art && <GlassArt sequence={art.seed} />}
-              <dl className={incretin ? 'border-b border-hairline' : 'grid grid-cols-2 border-b border-hairline sm:grid-cols-3'}>
+              <dl className={incretin ? 'grid grid-cols-[1.2fr_1fr] gap-x-3 border-b border-hairline' : 'grid grid-cols-2 border-b border-hairline sm:grid-cols-3'}>
                 {keyFacts.map(([label, value]) => (
-                  <div key={label} className="border-t border-hairline py-3 pr-3">
+                  <div key={label} className="border-t border-hairline py-3">
                     <dt className="text-micro text-ink-muted">{label}</dt>
                     <dd className="mt-1 font-scientific text-body font-semibold text-ink wrap-anywhere">{value}</dd>
                   </div>
@@ -579,7 +578,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.mechanism && (
               <Block id="mechanism" title="Mechanism">
-                {incretin && <Receptors compound={incretin} />}
                 {atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="mechanism" name={peptide.name} /> : <PathwayDiagram peptide={peptide} />}
                 <p className="text-body text-ink-muted">
                   {peptide.mechanism}

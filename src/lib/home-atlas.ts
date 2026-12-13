@@ -78,6 +78,31 @@ const selections = [
     mechanism: 'Inflammatory signaling', status: 'Proposed',
     context: 'Researchers studied PepT1-mediated uptake in cells and intestinal inflammation in mice. Human efficacy remains uncertain.',
   },
+  {
+    slug: 'semaglutide', pmid: '28266779', setting: 'Human',
+    mechanism: 'GLP-1 receptor activation', status: 'Established',
+    context: 'The study measured appetite and energy intake in adults with obesity. These short-term findings cannot establish long-term weight maintenance.',
+  },
+  {
+    slug: 'tirzepatide', pmid: '40353578', setting: 'Human',
+    mechanism: 'GIP and GLP-1 receptor activation', status: 'Established',
+    context: 'SURMOUNT-5 compared tirzepatide and semaglutide in adults with obesity without diabetes. The findings apply to the doses and population studied.',
+  },
+  {
+    slug: 'retatrutide', pmid: '37366315', setting: 'Human',
+    mechanism: 'GIP, GLP-1 and glucagon receptor activation', status: 'Established',
+    context: 'This phase 2 trial studied weight change in adults with obesity. Retatrutide remains investigational.',
+  },
+  {
+    slug: 'cagrilintide', pmid: '34798060', setting: 'Human',
+    mechanism: 'Amylin and calcitonin receptor activation', status: 'Established',
+    context: 'This phase 2 study evaluated cagrilintide alone. Results from trials combining it with semaglutide address a separate question.',
+  },
+  {
+    slug: 'aod-9604', pmid: '41966639', setting: 'Review',
+    mechanism: 'Lipid metabolism', status: 'Proposed',
+    context: 'This review examines evidence for peptides marketed for sports injuries, including AOD-9604. It provides no new clinical trial results.',
+  },
 ] as const satisfies readonly {
   slug: AtlasSlug
   pmid: string
