@@ -5,7 +5,7 @@ import { estimandHeading } from '@/lib/estimands'
 import EstimandTable from '@/components/EstimandTable'
 import { componentBlendHref } from '@/lib/blend-math'
 import { cognitionQuestions, type MonographQuestion } from '@/lib/incretin-questions'
-import IncretinFindings from '@/components/IncretinFindings'
+import ResearchFindings, { hasEvidenceNotes } from '@/components/ResearchFindings'
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import PartnerExit from '@/components/PartnerExit'
@@ -80,8 +80,9 @@ import CompoundStructureCard from '@/components/StructurePreview'
 import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import CompoundDossier, { type CompareRow } from '@/components/CompoundDossier'
+import { staleFields } from '@/lib/compound-record'
 import { getCompoundRecord } from '@/lib/compound-records'
-import { presentCompound, compoundEntityInput, TRIAL_COUNT_LABEL, type CompoundView } from '@/lib/compound-presenter'
+import { presentCompound, compoundEntityInput, TRIAL_COUNT_LABEL } from '@/lib/compound-presenter'
 import { comparisonHref } from '@/lib/comparison-ids'
 import {
   vendorHref,
@@ -97,10 +98,10 @@ const exploreLink = 'inline-flex min-h-11 items-center text-accent underline-off
 // themselves day-cached and fail soft, so this never blocks or breaks a render.
 export const revalidate = 86400
 
-function viewOf(slug: string): CompoundView {
+function recordOf(slug: string) {
   const record = getCompoundRecord(slug)
   if (!record) throw new Error(`no compound record for catalog slug '${slug}'`)
-  return presentCompound(record)
+  return record
 }
 
 interface RouteParams {
@@ -144,9 +145,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
   // One path for identifiers, status, trials and literature: record → presenter.
   // The page, the .md twin and the JSON-LD all print this view.
-  const view = viewOf(peptide.slug)
+  const record = recordOf(peptide.slug)
+  const view = presentCompound(record)
   const art = monographArt(peptide)
   const incretin = incretinFor(peptide.slug)
+  const approval = view.spec.find(row => row.key === 'approvalStatus')
+  const evidenceCompound = incretin ?? (hasEvidenceNotes(peptide.slug) && approval
+    ? { slug: peptide.slug, status: approval.display }
+    : null)
   const parent = incretin ? { name: 'GLP-1 Peptides', path: '/glp-1' } : { name: 'Catalog', path: '/catalog' }
 
   const components = getComponents(peptide)
@@ -219,7 +225,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     ...related.map((p) => p.slug),
   ].filter((s, i, all): s is string => !!s && s !== peptide.slug && all.indexOf(s) === i && !!getPeptideBySlug(s))
   const compareRows: CompareRow[] = partnerSlugs.slice(0, 3).map((s) => {
-    const other = viewOf(s)
+    const other = presentCompound(recordOf(s))
     const shown = (k: string) => other.spec.find((r) => r.key === k)?.display ?? ''
     return {
       slug: s,
@@ -579,11 +585,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block id="evidence" title="Key research findings">
-                {incretin ? (
-                  <IncretinFindings
-                    compound={incretin}
+                {evidenceCompound ? (
+                  <ResearchFindings
+                    compound={evidenceCompound}
                     findings={peptide.keyResearch}
-                    approval={view.spec.find(row => row.key === 'approvalStatus')?.source}
+                    approval={approval?.source}
+                    compounding={incretin ? undefined : view.spec.find(row => row.key === 'compoundingStatus')?.source}
+                    overdue={incretin ? undefined : staleFields(record, new Date().toISOString().slice(0, 10))
+                      .find(field => field.field === 'compoundingStatus')}
                   />
                 ) : (
                   <ul className="border-t border-hairline">

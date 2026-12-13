@@ -105,7 +105,7 @@ export interface RegulatoryEntry {
   source: { label: string; url: string }
 }
 
-const FDA_CAT2 = {
+export const FDA_CAT2 = {
   label: 'FDA — Certain Bulk Drug Substances That May Present Significant Safety Risks',
   url: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks',
 }
