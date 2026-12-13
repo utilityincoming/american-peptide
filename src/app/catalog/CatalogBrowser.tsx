@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+import { hasGhFigures } from '@/lib/gh-figures'
 import { vialColor } from '@/lib/vial-color'
 import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
 import MotifSnippet from '@/components/MotifSnippet'
@@ -639,7 +641,10 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
   )
 }
 
-function VialThumbnail({ slug }: { slug: string }) {
+function CatalogThumbnail({ slug }: { slug: string }) {
+  if (hasGhFigures(slug)) {
+    return <Image unoptimized src={`/graphics/gh/${slug}-thumb.svg`} width={44} height={44} alt="" className="size-11 shrink-0 rounded-md border border-hairline" />
+  }
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8 shrink-0" style={{ color: vialColor(slug) }}>
       <use href="#catalog-vial" />
@@ -654,7 +659,7 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
       (selected ? 'border-accent bg-accent/5' : 'border-hairline bg-panel hover:border-accent')
     }>
       <div className="flex items-start gap-2">
-        <VialThumbnail slug={peptide.slug} />
+        <CatalogThumbnail slug={peptide.slug} />
         <div className="min-w-0 flex-1 wrap-anywhere">
           <h3 className="font-serif text-[1.375rem] leading-tight font-semibold">
             <Link
@@ -700,6 +705,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
           aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
           className="inline-flex min-h-6 items-center gap-2 font-semibold text-ink hover:text-accent hover:underline"
         >
+          {hasGhFigures(peptide.slug) && <CatalogThumbnail slug={peptide.slug} />}
           {peptide.name}
         </Link>
         {peptide.aliases?.[0] && <span className="block text-xs text-ink-muted">aka {peptide.aliases[0]}</span>}
