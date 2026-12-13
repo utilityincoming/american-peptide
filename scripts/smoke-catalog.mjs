@@ -112,7 +112,7 @@ async function checkMonographs() {
     assert.equal(await page.locator('main h2:not([class="text-h2"])').count(), 0)
     const retired = await page.locator('main [class]').evaluateAll(nodes =>
       nodes.flatMap(node => [...node.classList]).filter(token =>
-        /(?:^|:)(?:text-\[\d+px\]|text-ink\/|text-ink-subtle|rounded-[23]?xl|border-b-2$)/.test(token)))
+        /(?:^|:)(?:text-\[\d+px\]|text-ink\/|text-ink-subtle|rounded-(?:lg|[23]?xl)|border-b-2$)/.test(token)))
     assert.deepEqual(retired, [], slug + ' monograph styles')
     assert.deepEqual(await page.getByRole('navigation', { name: 'On this monograph' }).locator('a').allTextContents(), await headings.allTextContents())
     const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))

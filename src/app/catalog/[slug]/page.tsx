@@ -1001,16 +1001,16 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </div>
 
             {!incretin && (
-            <div className="border border-research-notice-border bg-research-notice px-4 py-3">
-              <p className="text-small text-research-notice-ink">
-                <span className="font-semibold">
-                  Research use only.
-                </span>{' '}
-                Catalog entries are educational references — not offers for sale or
-                medical guidance. Independent validation required for any
-                experimental use.
-              </p>
-            </div>
+              <div className="border border-research-notice-border bg-research-notice px-4 py-3">
+                <p className="text-small text-research-notice-ink">
+                  <span className="font-semibold">
+                    Research use only.
+                  </span>{' '}
+                  Catalog entries are educational references — not offers for sale or
+                  medical guidance. Independent validation required for any
+                  experimental use.
+                </p>
+              </div>
             )}
           </aside>
         </div>
