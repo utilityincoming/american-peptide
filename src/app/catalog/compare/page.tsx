@@ -1,3 +1,4 @@
+import AtlasComparison, { illustratedPair } from '@/components/AtlasComparison'
 import ComparisonEvidence from '@/components/ComparisonEvidence'
 import SaveResearch from '@/components/SaveResearch'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
@@ -72,6 +73,7 @@ export default async function ComparePage({ searchParams }: Props) {
   const { ids } = await searchParams
   const peptides = resolvePeptides(ids)
 
+  const pair = illustratedPair(peptides.map(p => p.slug))
   const itemListLd =
     peptides.length >= 2
       ? {
@@ -119,10 +121,10 @@ export default async function ComparePage({ searchParams }: Props) {
       </header>
 
       <section className="border-b border-hairline px-6 py-10 md:px-10">
-        <div className={peptides.length === 2 ? 'mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[3fr_2fr]' : 'mx-auto max-w-6xl'}>
+        <div className={!pair && peptides.length === 2 ? 'mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[3fr_2fr]' : 'mx-auto max-w-6xl'}>
           <div>
             <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-              {COMPARE.label}
+              {pair ? pair.map(entry => entry.name).join(' vs ') : COMPARE.label}
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
               Side-by-side reference for sequence, molecular weight, mechanism,
@@ -144,18 +146,19 @@ export default async function ComparePage({ searchParams }: Props) {
                   value={peptides.map((p) => p.slug).join(',')}
                 />
               )}
+              {pair && <Link href="#comparison-evidence">Evidence and US status</Link>}
               <Link href="#comparison-guides">Comparison Guides</Link>
               <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
             </div>
           </div>
-          {peptides.length === 2 && <ComparisonVials compounds={peptides} />}
+          {!pair && peptides.length === 2 && <ComparisonVials compounds={peptides} />}
         </div>
       </section>
 
       {peptides.length < 2 ? (
         <EmptyState count={peptides.length} />
       ) : (
-        <ComparisonGrid peptides={peptides} />
+        <ComparisonGrid peptides={peptides} pair={pair} />
       )}
       <ComparisonGuides />
     </div>
@@ -362,7 +365,7 @@ function Dash() {
   )
 }
 
-function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
+function ComparisonGrid({ peptides, pair }: { peptides: Peptide[]; pair: ReturnType<typeof illustratedPair> }) {
   const otherSlugs = PEPTIDES.filter(
     (p) => !peptides.some((pp) => pp.slug === p.slug),
   ).slice(0, 6)
@@ -371,6 +374,7 @@ function ComparisonGrid({ peptides }: { peptides: Peptide[] }) {
     <>
       <section className="px-6 py-10 md:px-10">
         <div className="mx-auto max-w-6xl">
+          {pair && <AtlasComparison pair={pair} />}
           <ComparisonEvidence slugs={peptides.map(p => p.slug)} />
           <h2 className="mt-10 mb-2 font-serif text-2xl font-semibold">Molecular profiles</h2>
           <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>

@@ -2,7 +2,9 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowLeftRight, Check, Plus, X } from 'lucide-react'
+import { useComparisonSelection } from '@/lib/use-comparison-selection'
+import { comparisonHref } from '@/lib/comparison-ids'
 import { atlasPath } from '@/lib/atlas-figures'
 import type { HomeEntry } from '@/lib/home-atlas'
 import Link from './HoverPrefetchLink'
@@ -63,14 +65,20 @@ function matches(setting: HomeEntry['setting'], filter: Filter) {
 
 export function AtlasIndex({ entries }: Props) {
   const [filter, setFilter] = useState<Filter>('All')
+  const { selected, setSelected } = useComparisonSelection(new Set(entries.map(entry => entry.slug)), 'atlas')
+  const pair = selected.map(slug => entries.find(entry => entry.slug === slug)!)
+  const full = pair.length === 2
+  function remove(slug: string) {
+    setSelected(selected.filter(id => id !== slug))
+  }
   const visible = entries.filter(entry => matches(entry.setting, filter))
   return (
-    <section aria-labelledby="atlas-title">
+    <section id="atlas" aria-labelledby="atlas-title" className="scroll-mt-24">
       <p className="text-micro text-action">Illustrated atlas</p>
       <h2 id="atlas-title" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
       <p className="mt-3 max-w-3xl text-ink-muted">
         Filter by the featured paper’s study setting or publication type. An established molecular interaction
-        alone does not establish clinical benefit.
+        alone does not establish clinical benefit. Select two compounds to compare them side by side.
       </p>
       <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-2">
         {filters.map(label => (
@@ -83,20 +91,26 @@ export function AtlasIndex({ entries }: Props) {
       </div>
       <ul className="divide-y divide-hairline border-t-2 border-ink border-b border-b-hairline">
         {visible.map(({ slug, name, setting, paper, context, status, mechanism, verified }) => (
-          <li key={slug} className="grid items-start gap-x-5 gap-y-2 py-5 md:grid-cols-[1.2fr_1fr_1fr] lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
-            <Link href={`/catalog/${slug}`} className="flex items-center gap-3 font-serif text-xl font-medium hover:underline">
+          <li key={slug} className="relative grid scroll-mb-44 items-start gap-x-5 gap-y-2 py-5 md:grid-cols-[1.2fr_1fr_1fr] lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
+            <Link href={`/catalog/${slug}`} className="flex items-center gap-3 pr-12 font-serif text-xl font-medium hover:underline">
               <Image unoptimized src={thumbnail(slug)} alt="" width={56} height={56} className="shrink-0 rounded-sm border border-hairline" />
               {name}
             </Link>
-            <div className="text-sm">
+            <button type="button" aria-label={`Compare ${name}`} aria-pressed={selected.includes(slug)}
+              disabled={full && !selected.includes(slug)}
+              onClick={() => selected.includes(slug) ? remove(slug) : setSelected([...selected, slug])}
+              className="absolute top-6 right-0 inline-flex size-11 items-center justify-center rounded-full border border-hairline-strong text-accent hover:bg-wash disabled:opacity-40 aria-pressed:bg-ink aria-pressed:text-surface">
+              {selected.includes(slug) ? <Check className="size-5" /> : <Plus className="size-5" />}
+            </button>
+            <div className="text-sm md:pr-10 lg:pr-0">
               <p className="font-semibold text-accent">{setting} · {paper.year}</p>
               <a className="inline-block py-1 text-ink-muted underline underline-offset-4" href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>PMID {paper.pmid}</a>
             </div>
-            <Link href={`/catalog/${slug}#mechanism`} className="text-sm hover:underline">
+            <Link href={`/catalog/${slug}#mechanism`} className="text-sm hover:underline md:pr-12 lg:pr-0">
               <span className="font-medium">{mechanism}</span>
               <span className="block text-ink-muted">{status} mechanism</span>
             </Link>
-            <p className="text-sm text-ink-muted md:col-start-1 lg:col-start-auto">Record verified <time className="whitespace-nowrap lg:block" dateTime={verified}>{verified}</time></p>
+            <p className="pr-12 text-sm text-ink-muted md:col-start-1 lg:col-start-auto">Record verified <time className="whitespace-nowrap lg:block" dateTime={verified}>{verified}</time></p>
             <div className="text-sm md:col-span-2 md:col-start-2 lg:col-span-3 lg:col-start-2">
               {setting === 'Related only' && <p className="font-medium text-action">{context}</p>}
               <details>
@@ -113,6 +127,33 @@ export function AtlasIndex({ entries }: Props) {
           </li>
         ))}
       </ul>
+      <p role="status" className="sr-only">{pair.map(entry => entry.name).join(' and ')} · {pair.length} of 2 selected</p>
+      {pair.length > 0 && (
+        <aside aria-label="Atlas comparison" className="sticky bottom-[var(--research-banner-height,0px)] z-30 flex max-h-[45dvh] flex-wrap items-center gap-x-4 overflow-auto border-t-2 border-accent bg-panel px-3 py-2 shadow-lg sm:px-5">
+          <div className="grid w-full grid-cols-2 items-center gap-2 sm:w-auto sm:flex-1">
+            {pair.map(entry => (
+              <button key={entry.slug} onClick={() => remove(entry.slug)} aria-label={`Remove ${entry.name}`}
+                className="flex min-h-11 items-center justify-between gap-1 rounded-sm bg-wash px-2 text-left text-sm font-semibold">
+                {entry.name}<X className="size-4 shrink-0" />
+              </button>
+            ))}
+            {!full && <span className="text-sm text-ink-muted">Choose one more</span>}
+          </div>
+          <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
+            <button className="min-h-11 text-sm hover:underline" onClick={() => setSelected([])}>Clear</button>
+            {full && (
+              <>
+                <button className="inline-flex min-h-11 items-center gap-2 text-sm hover:underline" onClick={() => setSelected([...selected].reverse())}>
+                  <ArrowLeftRight className="size-4" /> Swap
+                </button>
+                <Link className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 text-sm font-semibold text-surface" href={comparisonHref(selected)}>
+                  Compare <ArrowRight className="size-4" />
+                </Link>
+              </>
+            )}
+          </div>
+        </aside>
+      )}
     </section>
   )
 }
