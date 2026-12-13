@@ -215,6 +215,61 @@ export default function AdminReferralsPage() {
             counted as referrals. Generated {new Date(view.generated).toLocaleString()}.
           </p>
 
+          {state.status === 'loaded' && state.stats.trends && (
+            <section className="mt-8 space-y-3">
+              <h2 className="font-semibold">Vendor trends</h2>
+              <p className="text-xs text-ink-subtle">
+                UTC windows include today so far. Daily tracking starts at rollout. Earlier days
+                count as zero. Sales and revenue use the date recorded. Impressions are unavailable.
+              </p>
+              <button
+                type="button"
+                className="text-sm text-accent underline"
+                onClick={() => {
+                  const csv = ['vendor,days,period,start,end,clicks,bots,sales,revenue_cents',
+                    ...(state.stats.trends ?? []).map((row) => Object.values(row).join(','))]
+                  const link = document.createElement('a')
+                  link.href = URL.createObjectURL(new Blob([csv.join('\r\n')], { type: 'text/csv' }))
+                  link.download = 'vendor-trends.csv'
+                  link.click()
+                  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+                }}
+              >
+                Download trends CSV
+              </button>
+              <div className="overflow-x-auto" role="region" aria-label="Referral periods" tabIndex={0}>
+                <table className="w-full whitespace-nowrap text-left text-xs tabular-nums">
+                  <thead><tr>
+                    {['Vendor', 'Period', 'Human', 'Bot', 'Sales', 'Revenue'].map((label) => (
+                      <th key={label} scope="col" className="p-2">{label}</th>
+                    ))}
+                  </tr></thead>
+                  <tbody>
+                    {state.stats.trends.map((row) => (
+                      <tr key={row.vendor + row.start + row.days} className="border-t border-hairline">
+                        <th scope="row" className="p-2">{row.vendor}</th>
+                        <td className="p-2">{row.period} {row.days}d · {row.start} – {row.end}</td>
+                        <td className="p-2">{row.clicks}</td>
+                        <td className="p-2">{row.bots}</td>
+                        <td className="p-2">{row.sales}</td>
+                        <td className="p-2">{formatCents(row.cents)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <h2 className="font-semibold">All-time clicks by compound</h2>
+              {state.stats.vendors.map((v) => (
+                <details key={v.id}>
+                  <summary className="cursor-pointer text-sm">{v.name} · {v.byProduct.length} compounds</summary>
+                  {v.byProduct.map((p) => (
+                    <p key={p.slug} className="text-sm">{p.slug} · {p.clicks}</p>
+                  ))}
+                </details>
+              ))}
+            </section>
+          )}
+
           <div className="mt-10 rounded border border-ink/15 p-4">
             <h2 className="text-sm font-semibold text-ink">Record a sale</h2>
             <p className="mt-1 text-xs text-ink-subtle">

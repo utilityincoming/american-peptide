@@ -213,7 +213,7 @@ try {
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
       await page.getByText(/See the Certificate of Analysis tab on the ABSIM listing/).waitFor()
       const pro = page.getByRole('link', { name: 'Shop Peptide Pro', exact: true })
-      assert.equal(await pro.getAttribute('href'), '/go/peptide-pro')
+      assert.equal(await pro.getAttribute('href'), '/go/peptide-pro?p=bpc-157')
       assert.match(await pro.getAttribute('rel'), /sponsored nofollow/)
       assert(await page.getByText('Affiliate disclosure.', { exact: true }).first().isVisible())
       await assertNoOverflow(page, '/catalog/bpc-157')

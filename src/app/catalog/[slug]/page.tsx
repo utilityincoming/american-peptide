@@ -144,7 +144,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const components = getComponents(peptide)
   const partOfBlends = getBlendsContaining(peptide.slug)
 
-  const related = PEPTIDES.filter(
+  // Rotate through category neighbours instead of linking every record to the first three.
+  const position = PEPTIDES.findIndex((p) => p.slug === peptide.slug)
+  const related = [...PEPTIDES.slice(position + 1), ...PEPTIDES.slice(0, position)].filter(
     (p) =>
       p.slug !== peptide.slug &&
       !p.unlisted &&
@@ -360,6 +362,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 {area.label} research
               </Link>
             ))}
+            {(latest.trials.length > 0 || latest.articles.length > 0) && (
+              <a href="#latest-research" className={exploreLink}>Latest studies on {peptide.name}</a>
+            )}
             {headToHeads.map((item) => (
               <Link key={item.slug} href={`/compare/${item.slug}`} className={exploreLink}>
                 {item.aName} vs {item.bName}
@@ -654,7 +659,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             {(latest.trials.length > 0 || latest.articles.length > 0) && (
-              <Block title="Latest research">
+              <Block id="latest-research" title="Latest research">
                 <p className="mb-4 text-sm leading-relaxed text-ink-muted">
                   Recent clinical trials and publications mentioning {latest.query}. The
                   listings are refreshed daily and show unfiltered search results.
@@ -810,6 +815,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     <RelatedCard key={r.slug} peptide={r} />
                   ))}
                 </ul>
+                <Link href={`/catalog/compare?ids=${peptide.slug},${related[0].slug}`} className={exploreLink}>
+                  Compare {peptide.name} and {related[0].name} side by side
+                </Link>
               </Block>
             )}
 
