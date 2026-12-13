@@ -15,7 +15,12 @@ describe('incretin evidence', () => {
     rows.forEach(([, row], i) => {
       expect(row).toContain(findings[i].split(' — ')[0])
       expect(row).toMatch(/Clinical trial|Preclinical \+ clinical|Pharmacology/)
-      expect(row).toMatch(/https:\/\/(pubmed.ncbi.nlm.nih.gov|www.accessdata.fda.gov)\//)
+      const urls = row.match(/https:\/\/[^\s"'<)]+/g) ?? []
+      expect(
+        urls.some(url =>
+          /^https:\/\/(?:pubmed\.ncbi\.nlm\.nih\.gov|www\.accessdata\.fda\.gov)\//.test(url)
+        )
+      ).toBe(true)
       const pmid = findings[i].match(/PMID (\d+)/)?.[1]
       if (pmid) expect(row).toContain(`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`)
     })
