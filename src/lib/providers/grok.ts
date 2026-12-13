@@ -9,11 +9,13 @@
 // shared with Venice (./openai-compat). Within Grok there is a model chain too,
 // also cheapest-first: GROK_MODELS is tried in order and the first model that
 // returns an answer wins.
+//
+// Requests go through Vercel AI Gateway when a gateway credential is set (model
+// ids become xai/<id>), else straight to api.x.ai with XAI_API_KEY. See ./gateway.
 
 import { runOpenAiCompatAgent, type OaiAgentResult, type OaiAgentOpts } from './openai-compat'
+import { grokEndpoint } from './gateway'
 
-const BASE_URL = (process.env.GROK_BASE_URL?.trim() || 'https://api.x.ai/v1').replace(/\/$/, '')
-const GROK_URL = `${BASE_URL}/chat/completions`
 const TOOLS_ENABLED = process.env.GROK_TOOLS !== 'off'
 
 // Cheapest first. Override with GROK_MODELS (comma-separated) — model ids and
@@ -45,13 +47,13 @@ export async function runGrokAgent(
   opts: OaiAgentOpts = {},
 ): Promise<GrokResult> {
   const usage = { input: 0, output: 0 }
-  const apiKey = process.env.XAI_API_KEY
-  if (!apiKey) return { ok: false, status: 500, errorText: 'XAI_API_KEY not configured', usage }
+  const endpoint = grokEndpoint()
+  if (!endpoint) return { ok: false, status: 500, errorText: 'AI_GATEWAY_API_KEY or XAI_API_KEY not configured', usage }
 
   let last: GrokResult = { ok: false, status: 502, errorText: 'No Grok model responded', usage }
   for (const model of grokModels()) {
     const r = await runOpenAiCompatAgent(
-      { url: GROK_URL, apiKey, model, tools: TOOLS_ENABLED },
+      { url: endpoint.url, apiKey: endpoint.apiKey, model: endpoint.model(model), tools: TOOLS_ENABLED },
       systemText,
       userMessages,
       opts,

@@ -103,10 +103,11 @@ Copy [`.env.example`](.env.example) to `.env.local` for Next.js. Standalone scri
 
 | Variables | Use |
 |---|---|
-| `VENICE_API_KEY`, `XAI_API_KEY`, `ANTHROPIC_API_KEY` | Chat tries Venice, then xAI Grok, then Anthropic. It skips unconfigured providers and falls back to published references if configured providers fail. Anthropic also powers structured analysis, optional LLM fact QA, and the eval judge. |
+| `VENICE_API_KEY`, `AI_GATEWAY_API_KEY` | Chat tries Venice, then xAI Grok, then Anthropic. It skips unconfigured providers and falls back to published references if configured providers fail. Anthropic also powers structured analysis, optional LLM fact QA, and the eval judge. Venice is called directly. Grok and Anthropic go through [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) when `AI_GATEWAY_API_KEY` is set. `VERCEL_OIDC_TOKEN` (from `vercel env pull`) also works for local dev. |
+| `XAI_API_KEY`, `ANTHROPIC_API_KEY`, `AI_GATEWAY`, `AI_GATEWAY_BASE_URL` | Direct provider keys, used only when no gateway credential is set or `AI_GATEWAY=off`. The gateway base URL defaults to `https://ai-gateway.vercel.sh`. |
 | `VENICE_BASE_URL`, `VENICE_MODEL`, `VENICE_TOOLS`, `VENICE_DISABLE_THINKING` | Optional Venice settings. Default model is `qwen-3-6-plus`, with grounding tools enabled. |
-| `GROK_BASE_URL`, `GROK_MODELS`, `GROK_TOOLS` | Optional xAI settings. Defaults try `grok-4.3` then `grok-4.7`, with grounding tools enabled. |
-| `AGENT_MODEL`, `AGENT_EFFORT`, `AGENT_DEBUG` | Anthropic defaults to `claude-opus-4-8` then `claude-sonnet-4-6`. Chat effort defaults to `medium`. Debug logging is off. |
+| `GROK_BASE_URL`, `GROK_MODELS`, `GROK_TOOLS` | Optional xAI settings. Defaults try `grok-4.3` then `grok-4.7`, with grounding tools enabled. Through the gateway, bare ids are sent as `xai/<id>`. `GROK_BASE_URL` applies only to the direct path. |
+| `AGENT_MODEL`, `AGENT_EFFORT`, `AGENT_DEBUG` | Anthropic defaults to `claude-opus-4-8` then `claude-sonnet-4-6`. Through the gateway, bare ids are sent as `anthropic/<id>`. Chat effort defaults to `medium`. Debug logging is off. |
 | `AGENT_FREE_DAILY`, `AGENT_IP_DAILY_MAX`, `AGENT_DAILY_CEILING`, `AGENT_QUOTA`, `AGENT_BYPASS_KEY` | Optional quota and eval settings. Defaults are 5 requests per visitor, 3× the visitor allowance per IP, and 400 free model runs across both routes per UTC day. The bypass key falls back to `ADMIN_SECRET`. |
 | `AGENT_PASS_CODE_SECRET` | Optional stable secret for new Research Pass codes. Keep the same value across deploys and Stripe key rotations. |
 | `STRIPE_SECRET_KEY`, `STRIPE_API_BASE`, `AGENT_PASS_PRICE_CENTS`, `AGENT_PASS_DAYS`, `AGENT_PASS_DAILY_MAX` | Production checkout also requires Upstash Redis. Defaults are 1,500 cents ($15), 30 days, and 200 runs per pass per UTC day. The Stripe base URL defaults to `https://api.stripe.com`. |
