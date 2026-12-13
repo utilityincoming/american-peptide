@@ -90,6 +90,8 @@ async function checkMonographs() {
     const wave = await svg.innerHTML()
     assert(wave && !waves.has(wave), path + ' distinct decorative pattern')
     waves.add(wave)
+  }
+  async function checkShareCard(path) {
     const card = await fetch(origin + path + '/opengraph-image')
     assert.equal(card.headers.get('content-type'), 'image/png')
     const png = Buffer.from(await card.arrayBuffer())
@@ -104,9 +106,20 @@ async function checkMonographs() {
   assert.equal(share.headers.get('content-type'), 'image/png')
   const image = Buffer.from(await share.arrayBuffer())
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
-  for (const slug of ['bpc-157', 'ghk-cu', 'tb-500', 'tesamorelin', 'ipamorelin', 'mots-c', 'epitalon', 'pt-141']) {
+  for (const slug of ['bpc-157', 'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'pt-141']) {
     await visit('/catalog/' + slug)
     await checkArtwork('/catalog/' + slug)
+    await checkShareCard('/catalog/' + slug)
+  }
+  for (const slug of ['ipamorelin', 'cjc-1295-with-dac', 'cjc-1295-no-dac', 'tesamorelin', 'sermorelin']) {
+    await visit('/catalog/' + slug)
+    await checkShareCard('/catalog/' + slug)
+    assert.equal(await page.locator('main img[src="/glass-chain.jpg"]').count(), 0)
+    for (const kind of ['map', 'receptor']) {
+      const art = page.locator(`main figure img[src="/graphics/gh/${slug}-${kind}.svg"]`)
+      assert(await art.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0), slug + ' ' + kind)
+    }
+    assert.equal(await page.locator(`main [data-download="${slug}-evidence"] svg[role="img"]:visible`).count(), 1)
   }
   async function checkFigure(kind) {
     const source = page.locator('main [data-download]')
@@ -211,6 +224,7 @@ async function checkMonographs() {
     }
   }
 
+  await visit('/compare/cjc-1295-vs-ipamorelin')
   await visit('/compare/semaglutide-vs-tirzepatide')
   assert.equal(await page.getByRole('rowheader', { name: 'Acylation' }).count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Receptor activity across three incretins' }).count(), 1)
