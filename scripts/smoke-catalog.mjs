@@ -56,7 +56,7 @@ if (process.env.NEXT_PUBLIC_PLATFORM === 'android') {
 
 // Read the server response without hydration so a client-only fallback cannot
 // mask a missing table, citation or figure. Check layout once fonts settle.
-async function checkIncretins() {
+async function checkMonographs() {
   const page = await browser.newPage({ javaScriptEnabled: false })
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
@@ -81,7 +81,11 @@ async function checkIncretins() {
   async function checkArtwork(path) {
     const art = page.locator('main [aria-hidden="true"]').filter({ has: page.locator('img[src="/glass-chain.jpg"][alt=""]') })
     assert(await art.locator('img').evaluate(img => img.naturalWidth > 0), path + ' glass image')
-    const wave = await art.locator('svg').innerHTML()
+    const svg = art.locator('svg')
+    await page.setViewportSize({ width: 1023, height: 900 })
+    assert(await svg.evaluate(node => node.clientHeight <= node.parentElement.clientHeight), path + ' wave fits')
+    await page.setViewportSize({ width: 1280, height: 900 })
+    const wave = await svg.innerHTML()
     assert(wave && !waves.has(wave), path + ' distinct decorative pattern')
     waves.add(wave)
     const card = await fetch(origin + path + '/opengraph-image')
@@ -92,6 +96,10 @@ async function checkIncretins() {
 
   await visit('/')
   await checkArtwork('')
+  for (const slug of ['bpc-157', 'ghk-cu', 'tb-500', 'tesamorelin', 'ipamorelin', 'mots-c', 'epitalon', 'pt-141']) {
+    await visit('/catalog/' + slug)
+    await checkArtwork('/catalog/' + slug)
+  }
   for (const [slug, study, values] of [
     ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%']],
     ['tirzepatide', 'SURMOUNT-1', ['−22.5%', '−20.9%']],
@@ -161,11 +169,11 @@ async function checkIncretins() {
   assert.equal(new URL(page.url()).pathname, '/glossary/gravimetric-analysis')
   assert.equal(await page.locator('a[href="/tools/coa-decoder#mass-lab"]').count(), 1)
   await page.close()
-  console.log('Incretin monographs and comparison passed without JavaScript at 320px, 375px and 1280px')
+  console.log('Featured monographs and comparison passed without JavaScript at 320px, 375px and 1280px')
 }
 
 try {
-  await checkIncretins()
+  await checkMonographs()
   for (const viewport of [{ width: 375, height: 640 }, { width: 1280, height: 900 }]) {
     const context = await browser.newContext({ viewport })
     try {

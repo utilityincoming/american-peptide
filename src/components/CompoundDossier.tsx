@@ -29,7 +29,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
   const Ref = ({ n }: { n?: number }) =>
     n ? (
       <sup className="ml-0.5">
-        <a href={`#${fnId(n)}`} id={`${fnId(n)}-ref`} className="text-accent underline underline-offset-2" aria-label={`Footnote ${n}`}>
+        <a href={`#${fnId(n)}`} id={`${fnId(n)}-ref`} className="inline-flex min-h-6 min-w-6 items-center justify-center text-accent underline underline-offset-2" aria-label={`Footnote ${n}`}>
           {n}
         </a>
       </sup>

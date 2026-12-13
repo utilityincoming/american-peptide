@@ -1,17 +1,17 @@
-// Decorative halftone, never a structure or a plot. One column per residue.
+// Decorative halftone, never a structure or a plot. Repeat short motifs to keep the wave wide.
 // The sequence sets the phase and highlights so equal lengths still vary.
 export function SequenceWave({ sequence, width, className }: {
   sequence?: string
   width?: number
   className?: string
 }) {
-  const columns = sequence?.length || 35
+  const columns = sequence ? Math.max(30, sequence.length) : 35
   const phase = Array.from(sequence ?? '').reduce((sum, code, i) => sum + code.charCodeAt(0) * (i + 1), 0) % 360
   // Group round strokes by diameter to avoid hundreds of DOM nodes per hero.
   const dots = new Map<number, string>()
   for (let i = 0; i < columns; i++) {
     const crest = 4 + 2.6 * Math.sin(i * 7 / columns + phase * Math.PI / 180)
-    const highlight = (sequence?.charCodeAt(i) ?? i) % 5 === 0
+    const highlight = (sequence ? sequence.charCodeAt(i % sequence.length) : i) % 5 === 0
     for (let row = 0; row < 9; row++) {
       const distance = Math.abs(row - crest)
       const diameter = highlight && distance < 0.6 ? 9 : Math.round(1.5 + 6.5 * Math.exp(-distance * distance / 3))

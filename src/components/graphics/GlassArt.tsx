@@ -12,7 +12,7 @@ export function GlassArt({ sequence }: { sequence?: string }) {
         ? 'absolute inset-0 bg-linear-to-r from-black/90 via-black/60 to-transparent'
         : 'absolute inset-0 bg-linear-to-r from-black/90 via-black/60 to-transparent lg:bg-linear-to-t lg:via-transparent'} />
       <SequenceWave sequence={sequence} className={sequence
-        ? 'absolute left-[4%] top-1/2 w-[52%] -translate-y-1/2'
+        ? 'absolute left-[4%] top-1/2 max-h-[85%] w-[52%] -translate-y-1/2'
         : 'absolute left-[4%] top-1/2 w-[52%] -translate-y-1/2 lg:bottom-[6%] lg:left-[6%] lg:top-auto lg:w-[88%] lg:translate-y-0'} />
     </div>
   )
