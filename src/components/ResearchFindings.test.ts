@@ -1,6 +1,8 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { getCompoundRecord } from '@/lib/compound-records'
+import { presentCompound } from '@/lib/compound-presenter'
 import { incretins } from '@/lib/incretins'
 import { getPeptideBySlug } from '@/lib/peptides'
 import ResearchFindings from './ResearchFindings'
@@ -80,5 +82,42 @@ describe('research compound evidence', () => {
     }))
     expect(html).toMatch(/Not FDA-approved.*503A compounding.*2026-09-02.*Review overdue/)
     expect(html).toContain('does not authorize compounding')
+  })
+})
+
+describe('finding-specific sources', () => {
+  it.each([
+    ['tb-500', [['22962027', '34348450'], ['10469335'], ['25015963', '10469335'], [], []]],
+    ['ghk-cu', [['37062921', '29986520'], ['29986520'], ['31809714'], ['29986520'], ['29986520'], []]],
+    ['mots-c', [['25738459'], ['25738459'], ['33473109'], ['36233287'], []]],
+  ] as const)('distinguishes the study material and regulatory source for %s', (slug, citations) => {
+    const view = presentCompound(getCompoundRecord(slug)!)
+    const approval = view.spec.find(row => row.key === 'approvalStatus')!
+    const html = renderToStaticMarkup(createElement(ResearchFindings, {
+      compound: { slug, status: approval.display },
+      findings: getPeptideBySlug(slug)!.keyResearch!,
+      approval: approval.source,
+      compounding: view.spec.find(row => row.key === 'compoundingStatus')?.source,
+    }))
+    const rows = [...html.matchAll(/<li[^>]*>(.*?)<\/li>/g)]
+    expect(rows).toHaveLength(citations.length)
+    rows.forEach(([, row], i) => {
+      expect(Array.from(row.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\//g), match => match[1])).toEqual(citations[i])
+      expect(row.match(/https:\/\/doi\.org\//g) ?? []).toHaveLength(citations[i].length)
+    })
+    expect(html).not.toContain('Clinical trial')
+    expect(html.match(/FDA safety concerns/g)).toHaveLength(1)
+    if (slug === 'ghk-cu') {
+      expect(html).toContain('injectable GHK-Cu')
+      expect(html).not.toContain('FDA meeting materials')
+      expect(rows[5][1]).toMatch(/catalog\/ahk-cu.*catalog\/matrixyl/)
+    } else {
+      expect(html).toContain('FDA meeting materials')
+    }
+    if (slug === 'tb-500') {
+      expect(rows[0][1]).toMatch(/TB-500 fragment.*Thymosin β4 · platelet actin/)
+      expect(rows[3][1]).toContain('/catalog/bpc-157')
+    }
+    if (slug === 'mots-c') expect(rows[2][1]).toContain('Human observations + mice')
   })
 })

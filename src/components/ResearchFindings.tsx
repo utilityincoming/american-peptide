@@ -5,6 +5,9 @@ import type { SourceRef } from '@/lib/compound-presenter'
 import { analyses } from '@/lib/estimands'
 
 const evidenceNotes: Record<string, string> = {
+  'tb-500': 'The fragment identified in TB-500 differs from full-length thymosin β4. Studies of the full protein cannot establish the effects of the fragment.',
+  'ghk-cu': 'Changes in cells or gene expression do not establish visible skin or hair benefits in people. Studies of GHK and its copper complex address different preparations.',
+  'mots-c': 'The exercise study measured naturally occurring MOTS-c in people. Researchers tested the effects of giving MOTS-c on physical performance in mice.',
   'bpc-157': 'The human reports lacked control groups. They cannot establish whether BPC-157 caused the reported changes.',
   epitalon: 'Telomere changes in cultured cells do not establish a lifespan benefit in people. The parent extract is a different preparation.',
   dsip: 'A study of 14 adults leaves the effect on sleep uncertain.',
@@ -16,6 +19,16 @@ export function hasEvidenceNotes(slug: string) {
 
 // Study identifiers are paired by publication, never by the order of PubMed search results.
 const publications: Record<string, { type: string; name?: string; doi?: string; nct?: string }> = {
+  '22962027': { type: 'Fragment identification', doi: '10.1002/dta.1402' },
+  '34348450': { type: 'Full-length protein', doi: '10.3324/haematol.2021.278537' },
+  '25015963': { type: 'Animal study', doi: '10.1152/ajpheart.00129.2014' },
+  '29986520': { type: 'Review', doi: '10.3390/ijms19071987' },
+  '37062921': { type: 'Cells + skin tissue', doi: '10.1111/jocd.15763' },
+  '31809714': { type: 'Preclinical', doi: '10.1016/j.lfs.2019.117139' },
+  '25738459': { type: 'Cells + animals', doi: '10.1016/j.cmet.2015.02.009' },
+  '33473109': { type: 'Human observations + mice', doi: '10.1038/s41467-020-20790-0' },
+  '36233287': { type: 'Review', doi: '10.3390/ijms231911991' },
+  '10469335': { type: 'Animal study', doi: '10.1046/j.1523-1747.1999.00708.x' },
   '27847966': { type: 'Cells + animals', doi: '10.1007/s00109-016-1488-y' },
   '29998800': { type: 'Preclinical review', doi: '10.2174/1381612824666180712110447' },
   '14554208': { type: 'Animals + cells', name: 'Staresinic et al.', doi: '10.1016/s0736-0266(03)00110-4' },
@@ -46,11 +59,37 @@ const publications: Record<string, { type: string; name?: string; doi?: string; 
   '43001755': { type: 'Clinical trial', doi: '10.1056/NEJMoa2610676', nct: analyses.retatrutide.nct },
 }
 
-// Semaglutide's catalog summary names the studies without inline identifiers.
-const semaglutideStudies: Record<string, [string, string][]> = {
-  'Weight management': [['STEP 1', analyses.semaglutide.pmid]],
-  'Cardiovascular outcomes': [['SELECT', '37952131'], ['SOUL', '40162642']],
-  MASH: [['ESSENCE', '40305708']],
+// Catalog findings without inline identifiers. Labels identify the material actually studied.
+const findingStudies: Record<string, Record<string, [string, string][]>> = {
+  'tb-500': {
+    'Actin regulation': [['TB-500 fragment', '22962027'], ['Thymosin β4 · platelet actin', '34348450']],
+    'Angiogenesis & re-epithelialization': [['Thymosin β4 · wound healing', '10469335']],
+    'Cardiac & dermal repair': [['Thymosin β4 · mouse heart', '25015963'], ['Thymosin β4 · wound healing', '10469335']],
+  },
+  'ghk-cu': {
+    'Extracellular-matrix remodeling': [['GHK-Cu and hyaluronic acid', '37062921'], ['GHK review', '29986520']],
+    'Wound healing & angiogenesis': [['GHK and tissue repair', '29986520']],
+    'Antioxidant & anti-inflammatory signaling': [['Pulmonary fibrosis model', '31809714']],
+    'Hair-follicle biology': [['Follicle size · review', '29986520']],
+    'Gene expression': [['GHK · review', '29986520']],
+  },
+  'mots-c': {
+    'AMPK activation': [['Metabolic regulation', '25738459']],
+    'Insulin sensitivity': [['Insulin resistance in mice', '25738459']],
+    'Exercise physiology': [['Exercise and physical performance', '33473109']],
+    'Aging biology': [['Aging research', '36233287']],
+  },
+  semaglutide: {
+    'Weight management': [['STEP 1', analyses.semaglutide.pmid]],
+    'Cardiovascular outcomes': [['SELECT', '37952131'], ['SOUL', '40162642']],
+    MASH: [['ESSENCE', '40305708']],
+  },
+}
+
+const comparisons: Record<string, [string, string][]> = {
+  'Mechanistic contrast with TB-500': [['tb-500', 'TB-500']],
+  'Mechanistic contrast with BPC-157': [['bpc-157', 'BPC-157']],
+  'Compared to other copper / collagen peptides': [['ahk-cu', 'AHK-Cu'], ['matrixyl', 'Matrixyl']],
 }
 
 const link = 'text-accent underline underline-offset-4 wrap-anywhere'
@@ -91,9 +130,13 @@ export default function ResearchFindings({ compound, findings, approval, compoun
           {overdue && (
             <span className="text-ink-muted"> · Record dated <time dateTime={overdue.asOf}>{overdue.asOf}</time> · Review overdue</span>
           )}
-          <p className="mt-1">An advisory vote does not authorize compounding. The meeting materials describe the proposal.</p>
+          <p className="mt-1">
+            {compound.slug === 'ghk-cu'
+              ? 'The FDA safety notice concerns injectable GHK-Cu. Topical cosmetics are outside its scope.'
+              : 'An advisory vote does not authorize compounding. The meeting materials describe the proposal.'}
+          </p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            <a className={link} href={compounding.href}>FDA meeting materials</a>
+            {compounding.href !== FDA_CAT2.url && <a className={link} href={compounding.href}>FDA meeting materials</a>}
             <a className={link} href={FDA_CAT2.url}>FDA safety concerns</a>
           </div>
         </div>
@@ -104,15 +147,15 @@ export default function ResearchFindings({ compound, findings, approval, compoun
           const description = (rest.length ? rest.join(' — ') : item)
             .replace(/ \(PMID \d+\)\.$/, '.')
             .replace(/^[a-z]/, letter => letter.toUpperCase())
-          const studies = compound.slug === 'semaglutide'
-            ? semaglutideStudies[heading]
-            : Array.from(item.matchAll(/PMID (\d+)/g), ([, id]) => [publications[id]?.name ?? '', id])
+          const studies = findingStudies[compound.slug]?.[heading]
+            ?? Array.from(item.matchAll(/PMID (\d+)/g), ([, id]) => [publications[id]?.name ?? '', id])
           const labeling = compound.slug === 'semaglutide' && ['Glycemic control', 'Half-life engineering'].includes(heading)
-          const comparison = compound.slug === 'bpc-157' && heading === 'Mechanistic contrast with TB-500'
+          const comparison = comparisons[heading]
           const regulatory = compound.slug === 'dsip' && heading === 'Regulatory'
           const type = labeling ? 'Pharmacology'
             : comparison ? 'Catalog comparison'
             : regulatory ? 'Reported vote'
+            : compound.slug === 'mots-c' && heading === 'Preclinical' ? 'Regulatory status'
             : studies?.length ? publications[studies[0][1]]?.type
             : 'Evidence summary'
           return (
@@ -127,7 +170,11 @@ export default function ResearchFindings({ compound, findings, approval, compoun
                   : part)}
               </p>
               {studies?.map(([name, id]) => <StudyLinks key={id} name={name} pmid={id} inline={description.includes(`PMID ${id}`)} />)}
-              {comparison && <p className="mt-2 text-small"><Link className={link} href="/catalog/tb-500">TB-500 monograph</Link></p>}
+              {comparison && (
+                <p className="mt-2 flex flex-wrap gap-x-4 text-small">
+                  {comparison.map(([slug, name]) => <Link key={slug} className={link} href={`/catalog/${slug}`}>{name} monograph</Link>)}
+                </p>
+              )}
               {labeling && (
                 <p className="mt-2 flex flex-wrap gap-x-4 text-small">
                   <a className={link} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637">Ozempic · FDA labeling</a>
