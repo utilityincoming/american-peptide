@@ -17,7 +17,7 @@ function DisclaimerBody() {
     <>
       <p>
         AmericanPeptide.com is a computational research and educational
-        reference. It is <span className="text-ink/80">not a medical device</span>{' '}
+        reference. It is <span className="text-ink-muted">not a medical device</span>{' '}
         and does not provide medical advice, diagnosis, treatment, dosing
         protocols, or an offer to sell any compound.
       </p>
@@ -139,22 +139,22 @@ export default function ResearchUseGate() {
           role="region"
           aria-label={TITLE}
           data-research-banner
-          className="fixed inset-x-0 bottom-0 z-[60] border-t-2 border-ink bg-surface"
+          className="fixed inset-x-0 bottom-0 z-[60] bg-surface shadow-sm sm:border-t sm:border-hairline"
         >
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_auto] items-center gap-x-3 px-4 py-1.5 sm:flex sm:px-6">
-            <p className="col-span-3 row-start-2 min-w-0 pb-1.5 text-xs leading-snug text-ink-muted sm:row-auto sm:flex-1 sm:pb-0">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_auto] items-center h-11 gap-x-1 px-2 sm:h-auto sm:gap-x-3 sm:py-1.5 sm:flex sm:px-6">
+            <p className="sr-only sm:not-sr-only min-w-0 text-small text-ink-muted sm:row-auto sm:flex-1 sm:pb-0">
               <span className="sr-only font-semibold text-ink sm:not-sr-only">{TITLE}. </span>
               A computational research &amp; educational reference — not a medical device. No medical
               advice, diagnosis, dosing, or offer to sell; AI output requires independent validation.{' '}
-              <a href="/methodology" className="whitespace-nowrap text-ink underline underline-offset-2">
+              <a href="/methodology" className="hidden whitespace-nowrap text-ink underline sm:inline underline-offset-2">
                 Our methodology
               </a>
             </p>
-            <span aria-hidden="true" className="text-xs font-semibold text-ink sm:hidden">{TITLE}</span>
+            <span aria-hidden="true" className="text-micro font-semibold text-ink sm:hidden">{TITLE}</span>
             <button
               type="button"
               onClick={acknowledge}
-              className="min-h-11 shrink-0 px-2 text-xs font-semibold text-accent underline underline-offset-4"
+              className="min-h-11 shrink-0 px-2 text-small font-semibold text-accent underline underline-offset-4"
             >
               I understand
             </button>
@@ -162,7 +162,7 @@ export default function ResearchUseGate() {
               type="button"
               onClick={acknowledge}
               aria-label="Dismiss notice"
-              className="-mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-ink-subtle hover:text-ink"
+              className="-mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-ink-faint hover:text-ink"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -185,24 +185,24 @@ export default function ResearchUseGate() {
             className="absolute inset-0 cursor-default bg-surface-deep/80 backdrop-blur-sm"
           />
 
-          <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-hairline bg-panel p-6 shadow-[0_30px_80px_rgba(0,0,0,0.5)] md:p-7">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
+          <div className="relative w-full max-w-md overflow-hidden rounded-md border border-hairline bg-panel p-6 shadow-[0_30px_80px_rgba(0,0,0,0.5)] md:p-7">
+            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md border border-accent/20 bg-accent/10 text-accent">
               <FlaskConical className="h-5 w-5" strokeWidth={1.75} />
             </div>
 
             <h2
               id="research-ack-title"
-              className="mb-3 text-xl font-bold tracking-tight text-ink"
+              className="mb-3 text-h2 text-ink"
             >
               {TITLE}
             </h2>
 
             <div
               id="research-ack-body"
-              className="space-y-3 text-sm leading-relaxed text-ink/60"
+              className="space-y-3 text-small text-ink-faint"
             >
               <DisclaimerBody />
-              <p className="text-ink-subtle">
+              <p className="text-ink-faint">
                 Acknowledge to continue with this research tool.
               </p>
             </div>
@@ -212,14 +212,14 @@ export default function ResearchUseGate() {
                 ref={confirmRef}
                 type="button"
                 onClick={confirmModal}
-                className="w-full rounded-xl bg-[#7EE0B5] px-5 py-3 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+                className="w-full rounded-md bg-[#7EE0B5] px-5 py-3 text-small font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
               >
                 I understand — continue
               </button>
               <button
                 type="button"
                 onClick={cancelModal}
-                className="w-full rounded-xl px-5 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+                className="w-full rounded-md px-5 py-2.5 text-small font-medium text-ink-faint transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
               >
                 Not now
               </button>

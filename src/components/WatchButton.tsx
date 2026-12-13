@@ -21,10 +21,10 @@ export default function WatchButton({ slug }: { slug: string }) {
         onClick={() => setToggled({ slug, watched: toggleWatch(slug) })}
         aria-pressed={watched}
         className={
-          'inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-medium transition-colors ' +
+          'inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-small font-medium transition-colors ' +
           (watched
             ? 'border-accent/40 bg-accent/[0.10] text-accent'
-            : 'border-hairline-strong text-ink/70 hover:border-ink/25 hover:text-ink')
+            : 'border-hairline-strong text-ink-muted hover:border-ink/25 hover:text-ink')
         }
         // Saved state lives in localStorage, so the button waits for hydration.
         disabled={!ready}
@@ -33,7 +33,7 @@ export default function WatchButton({ slug }: { slug: string }) {
         {watched ? 'In Saved Workspace' : 'Add to Saved Workspace'}
       </button>
       {watched && ready && (
-        <Link href="/workspace" className="text-xs text-ink-subtle underline-offset-2 hover:text-accent hover:underline">
+        <Link href="/workspace" className="text-small text-ink-faint underline-offset-2 hover:text-accent hover:underline">
           View Saved Workspace →
         </Link>
       )}

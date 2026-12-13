@@ -10,8 +10,8 @@ export default function AffiliateDisclosure({
   className?: string
 }) {
   return (
-    <p className={`text-[10px] leading-relaxed text-ink-subtle ${className}`}>
-      <span className="font-semibold text-ink-subtle">Affiliate disclosure.</span>{' '}
+    <p className={`text-micro leading-relaxed text-ink-faint ${className}`}>
+      <span className="font-semibold text-ink-faint">Affiliate disclosure.</span>{' '}
       AmericanPeptide does not sell peptides. This is an independent third-party
       vendor, and we may earn a commission if you register or buy through this
       link — at no extra cost to you. Listing and ranking are based on published

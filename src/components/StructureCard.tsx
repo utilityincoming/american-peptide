@@ -50,7 +50,7 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
     if (hasImage) {
       const size = large ? 600 : 256
       return (
-        <span className={`inline-flex rounded-lg bg-white p-2 ring-1 ring-black/15 ${compact ? 'w-full' : large ? 'max-w-[min(65vh,600px)]' : 'max-w-56'}`}>
+        <span className={`inline-flex rounded-md bg-white p-2 ring-1 ring-black/15 ${compact ? 'w-full' : large ? 'max-w-[min(65vh,600px)]' : 'max-w-56'}`}>
           {/* Same-origin optimizer URL. A direct PubChem img is blocked by img-src. */}
           <Image
             src={src}
@@ -99,8 +99,8 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
         )}
       </div>
       <figcaption className="border-t border-hairline px-3 py-3">
-        <p className="mb-2 text-xs font-medium text-ink-muted">{hasImage ? 'PubChem 2D structure' : inlineOnly ? 'Catalog structure summary' : '2D structure unavailable'}</p>
-        <dl className="grid gap-2 text-xs sm:grid-cols-2">
+        <p className="mb-2 text-small font-medium text-ink-muted">{hasImage ? 'PubChem 2D structure' : inlineOnly ? 'Catalog structure summary' : '2D structure unavailable'}</p>
+        <dl className="grid gap-2 text-small sm:grid-cols-2">
           <div className="min-w-0">
             <dt className="text-ink-muted">Molecular formula</dt>
             <dd className="flex flex-wrap items-center gap-2">
@@ -125,9 +125,9 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
       {validCid && (
         <dialog id={dialogId} ref={dialog} aria-labelledby={heading}
           onClose={() => { (trigger.current ?? figure.current)?.focus() }}
-          className="fixed inset-0 m-auto max-h-[90dvh] w-[min(92vw,680px)] overflow-auto rounded-xl border border-hairline bg-panel p-4 text-ink backdrop:bg-black/65">
+          className="fixed inset-0 m-auto max-h-[90dvh] w-[min(92vw,680px)] overflow-auto rounded-md border border-hairline bg-panel p-4 text-ink backdrop:bg-black/65">
           <div className="mb-3 flex items-start justify-between gap-3">
-            <h3 className="text-lg font-semibold" id={heading}>{name} · 2D structure</h3>
+            <h3 className="text-h3 font-semibold" id={heading}>{name} · 2D structure</h3>
             <button type="button" className="scientific-badge min-h-8 shrink-0" {...{ commandfor: dialogId, command: 'close' }} onClick={event => { event.preventDefault(); dialog.current?.close() }}>
               <X aria-hidden="true" focusable="false" className="h-4 w-4" /> Close
             </button>

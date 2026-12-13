@@ -9,9 +9,9 @@ export default function IncretinOverview({ current }: { current: typeof incretin
   const peers = incretins.filter(item => item.slug !== current.slug)
   const link = 'text-accent underline underline-offset-2'
   return (
-    <section aria-labelledby="how-it-compares" className="border-b border-hairline px-4 py-6 md:px-6">
-      <div className="mx-auto max-w-5xl space-y-3 text-sm">
-        <h2 id="how-it-compares" className="text-lg font-semibold text-ink">How it compares</h2>
+    <section aria-labelledby="how-it-compares" className="bg-surface">
+      <div className="mx-auto max-w-6xl space-y-3 text-small">
+        <h3 id="how-it-compares">How it compares</h3>
         <p>The trials below used different populations and analyses. For a direct comparison, see <Link className={link} href="/compare/semaglutide-vs-tirzepatide">semaglutide vs tirzepatide in SURMOUNT-5</Link>.</p>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
@@ -39,7 +39,7 @@ export default function IncretinOverview({ current }: { current: typeof incretin
           </table>
         </div>
         {top && (
-          <div className="rounded-lg border border-hairline bg-fill p-3">
+          <div className="rounded-md border border-hairline bg-fill p-3">
             <h3 className="font-semibold">Where to source · Research use only</h3>
             <p>Match the batch-specific COA to the lot, check HPLC purity and confirm identity by mass spectrometry. <Link className={link} href="/tools/coa-decoder">How to check a COA</Link>
               {hasSourcingPage(current.slug) && <> · <Link className={link} href={'/sources/' + current.slug}>{current.sourceLabel}</Link></>}

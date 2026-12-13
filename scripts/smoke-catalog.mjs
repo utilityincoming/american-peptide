@@ -106,8 +106,17 @@ async function checkMonographs() {
     ['retatrutide', 'TRIUMPH-4', ['−28.7%', '−23.7%']],
   ]) {
     await visit('/catalog/' + slug)
-    await checkArtwork('/catalog/' + slug)
+    assert.equal(await page.locator('main img[src="/glass-chain.jpg"]').count(), 0)
+    const headings = page.locator('main h2')
+    assert(await headings.count() <= 12)
+    assert.equal(await page.locator('main h2:not([class="text-h2"])').count(), 0)
+    const retired = await page.locator('main [class]').evaluateAll(nodes =>
+      nodes.flatMap(node => [...node.classList]).filter(token =>
+        /(?:^|:)(?:text-\[\d+px\]|text-ink\/|text-ink-subtle|rounded-[23]?xl|border-b-2$)/.test(token)))
+    assert.deepEqual(retired, [], slug + ' monograph styles')
+    assert.deepEqual(await page.getByRole('navigation', { name: 'On this monograph' }).locator('a').allTextContents(), await headings.allTextContents())
     const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
+    assert.equal(await page.locator('[data-helix] figure circle[data-residue]').count(), record.sequence.value.length)
     const dates = await page.locator('main p').filter({ hasText: /^Last verified/ })
       .locator('time').evaluateAll(times => times.map(time => time.dateTime))
     assert.deepEqual(dates, [record.lastVerified, record.lastVerified], slug + ' header and dossier')
@@ -128,7 +137,7 @@ async function checkMonographs() {
     const sourcing = page.locator('p').filter({ has: page.locator('a[href="/tools/coa-decoder"]') })
     assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 1, slug + ' source link')
     assert.match(await page.title(), /^[A-Za-z]+ \(.+\) — Trial data$/)
-    assert.equal(await page.locator('#estimands h3').textContent(), 'Two ways to read the same trial')
+    assert.equal(await page.locator('#estimands h2').textContent(), 'Two ways to read the same trial')
     assert.equal(await page.locator('#evidence #estimands').count(), 0)
     assert.equal(await page.locator('#estimands + [data-figure="trials"]').count(), 1)
     assert.equal(await table.locator('thead th').last().textContent(), 'mean change from baseline')

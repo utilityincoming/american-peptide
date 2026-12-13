@@ -60,8 +60,8 @@ export default function TierBadge({
       <span
         title={tooltip}
         className={[
-          'inline-flex items-center rounded-full border px-1.5 py-0.5',
-          'text-[10px] font-semibold uppercase tracking-wide',
+          'inline-flex items-center rounded-sm border px-1.5 py-0.5',
+          'text-micro font-semibold uppercase tracking-wide',
           hue.text,
           hue.fill,
           hue.border,
@@ -75,20 +75,20 @@ export default function TierBadge({
       {dateVisible && retrievedAt && (
         <time
           dateTime={retrievedAt}
-          className={`text-[10px] tabular-nums ${stale ? 'text-accent-amber' : 'text-ink-subtle'}`}
+          className={`text-micro tabular-nums ${stale ? 'text-accent-amber' : 'text-ink-faint'}`}
         >
           {formatRetrieved(retrievedAt)}
         </time>
       )}
 
       {superseded && supersededHref && (
-        <a href={supersededHref} className="text-[10px] text-accent hover:underline">
+        <a href={supersededHref} className="text-micro text-accent hover:underline">
           → current
         </a>
       )}
 
       {expandOnMobile && (
-        <span className="basis-full text-[11px] leading-4 text-ink-subtle sm:hidden">
+        <span className="basis-full text-micro leading-4 text-ink-faint sm:hidden">
           {scopeNote}
         </span>
       )}

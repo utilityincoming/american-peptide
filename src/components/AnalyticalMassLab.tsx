@@ -63,10 +63,10 @@ export default function AnalyticalMassLab({
   return (
     <section
       id="mass-lab"
-      className="bench-well my-4 space-y-3 p-4 sm:p-5 text-sm text-ink tabular-nums"
+      className="bench-well my-4 space-y-3 p-4 sm:p-5 text-small text-ink tabular-nums"
       aria-label="Analytical mass lab"
     >
-      <Heading className="text-lg font-semibold">Analytical mass lab</Heading>
+      <Heading className="text-h3 font-semibold">Analytical mass lab</Heading>
       <nav aria-label="Analytical tools" className="flex flex-wrap gap-4 text-accent underline">
         {!editable && <a href={toolHref('coa', state)}>Verify in COA Decoder</a>}
         {model && <a href={toolHref('forge', state)}>Open in PeptideForge</a>}
@@ -98,11 +98,11 @@ export default function AnalyticalMassLab({
         {label} · Linear backbone model with free termini unless Ac- or -NH2 is explicit. Conjugates, disulfides and
         annotated substitutions are excluded. A mass match alone cannot establish identity or purity.
       </p>
-      {editable && (q.handoff.mw || q.handoff.vial) && <p className="text-sm text-ink">
+      {editable && (q.handoff.mw || q.handoff.vial) && <p className="text-small text-ink">
         {[q.handoff.mw && `Reference molecular weight ${q.handoff.mw} Da`, q.handoff.vial && `Transferred vial mass ${q.handoff.vial} mg`].filter(Boolean).join(' · ')}
       </p>}
       {raw && !custom && raw !== sequence && (
-        <p className="break-words text-xs text-ink-muted">Catalog notation: {raw}</p>
+        <p className="break-words text-small text-ink-muted">Catalog notation: {raw}</p>
       )}
       {model && ion ? (
         <>
@@ -126,7 +126,7 @@ export default function AnalyticalMassLab({
             One-equivalent formula mass {(model.mass + saltShift[salt]).toFixed(5)} Da (shift +
             {saltShift[salt].toFixed(5)} Da). ESI predictions use the desalted backbone.
           </p>
-          <figure className="rounded-xl border border-hairline bg-panel p-3 sm:p-4">
+          <figure className="rounded-md border border-hairline bg-panel p-3 sm:p-4">
             <figcaption className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-semibold">Predicted ESI spectrum</span>
               <span className="font-scientific text-accent">
@@ -135,23 +135,23 @@ export default function AnalyticalMassLab({
             </figcaption>
             <MassSpecVerificationSvg model={model} ion={ion} peaks={deletions ? peaks : []} inspection={inspection} observedX={observedX} />
             {deletions && activePeak && (
-              <p className="my-2 font-scientific text-xs text-ink" aria-live="polite">
+              <p className="my-2 font-scientific text-small text-ink" aria-live="polite">
                 Deletion at {activePeak.sites.map(site => site.code + site.position).join(' / ')} · {activePeak.mz.toFixed(5)} m/z
                 {' · '}Neutral loss {activePeak.loss.toFixed(5)} Da · Shift {activePeak.shift.toFixed(5)} m/z ({ion.z}+)
               </p>
             )}
             {q.peak > 0 && !q.neutral && (
-              <p className="text-xs text-ink-muted">
+              <p className="text-small text-ink-muted">
                 {observedX === null ? 'Observed peak above plotted range' : '◆ Observed peak'} · {q.peak} m/z
               </p>
             )}
           {error && expected && (
-            <div role="status" className="rounded-lg border border-hairline bg-panel p-3">
+            <div role="status" className="rounded-md border border-hairline bg-panel p-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <strong>{q.neutral ? 'Neutral mass comparison' : `Peak comparison · ${q.z}+`}</strong>
                 <button
                   type="button"
-                  className="text-xs text-accent underline"
+                  className="text-small text-accent underline"
                   onClick={() => {
                     q.update({ peak: '' })
                     requestAnimationFrame(() => document.getElementById('mass-lab-observed')?.focus())
@@ -160,7 +160,7 @@ export default function AnalyticalMassLab({
                   Clear peak
                 </button>
               </div>
-              <dl className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+              <dl className="mt-3 grid grid-cols-2 gap-3 text-small sm:grid-cols-4">
                 {[
                   ['Observed', `${q.peak} ${unit}`],
                   ['Predicted', `${expected.toFixed(5)} ${unit}`],
@@ -174,7 +174,7 @@ export default function AnalyticalMassLab({
                 ))}
               </dl>
               {!q.neutral && (
-                <p className="mt-2 text-xs text-ink-muted">
+                <p className="mt-2 text-small text-ink-muted">
                   {(error.delta * q.z).toFixed(5)} Da neutral equivalent
                 </p>
               )}

@@ -4,8 +4,8 @@ import { estimandHeading, interpretation, strategyLabels, supplementalResults, t
 export default function EstimandTable(study: TrialAnalysis) {
   const supplement = supplementalResults[study.nct]
   return (
-    <section id="estimands" className="my-6 space-y-3 text-sm">
-      <h3 className="text-lg font-semibold">{estimandHeading}</h3>
+    <section id="estimands" className="my-6 space-y-3 text-small">
+      <h2 className="text-h2">{estimandHeading}</h2>
       <table className="w-full text-left tabular-nums">
         <caption className="pb-3 text-left font-semibold">{study.trial} · {study.dose} · {study.weeks} weeks</caption>
         <thead><tr>
@@ -22,7 +22,7 @@ export default function EstimandTable(study: TrialAnalysis) {
         </tbody>
       </table>
       <p>{interpretation} <Link href="/glp-1#estimands" className="text-accent underline">How to read these estimates</Link></p>
-      <p className="text-xs text-ink-muted">
+      <p className="text-small text-ink-muted">
         <a className="underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + study.pmid + '/'}>PMID {study.pmid}</a>
         {' · '}
         <a className="underline" href={'https://clinicaltrials.gov/study/' + study.nct + '?tab=results'}>{study.nct}</a>

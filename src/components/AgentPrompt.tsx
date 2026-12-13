@@ -68,22 +68,23 @@ export default function AgentPrompt({
     router.push(`/research?q=${encodeURIComponent(scopedText)}${ctx}`)
   }
 
+  const Heading = context?.kind === 'compound' ? 'h3' : 'h2'
   return (
     <section
       id={id}
       className={
-        'overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#7EE0B5]/[0.10] via-[#7EE0B5]/[0.04] to-transparent p-6 md:p-8 ' +
+        'overflow-hidden rounded-md border border-hairline bg-panel p-6 md:p-8 ' +
         className
       }
     >
-      <div className="mb-1 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent">
+      <div className="mb-1 inline-flex items-center gap-2 rounded-sm bg-fill px-3 py-1 text-micro font-semibold uppercase tracking-wider text-ink-muted">
         <Sparkles className="h-3.5 w-3.5" />
         Peptide Agent
       </div>
-      <h2 className="mt-3 max-w-2xl text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+      <Heading className={Heading === 'h3' ? 'mt-3 text-h3' : 'mt-3 text-h2'}>
         {heading}
-      </h2>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-subtle">{subhead}</p>
+      </Heading>
+      <p className="mt-2 max-w-2xl text-small text-ink-faint">{subhead}</p>
 
       <form
         onSubmit={(e) => {
@@ -96,12 +97,12 @@ export default function AgentPrompt({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Ask about a peptide, mechanism, or indication…"
-          className="flex-1 rounded-xl border border-hairline-strong bg-surface/60 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none"
+          className="flex-1 rounded-sm border border-hairline-strong bg-surface/60 px-4 py-3 text-small text-ink placeholder:text-ink-faint focus:border-ink"
         />
         <button
           type="submit"
           disabled={!q.trim()}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#7EE0B5] px-5 py-3 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-accent px-5 py-3 text-small font-semibold text-surface transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Ask Peptide Agent
           <ArrowRight className="h-4 w-4" />
@@ -114,7 +115,7 @@ export default function AgentPrompt({
             key={ex}
             type="button"
             onClick={() => ask(ex)}
-            className="rounded-full border border-hairline bg-fill px-3 py-1.5 text-left text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-ink/80"
+            className="rounded-sm border border-hairline bg-fill px-3 py-1.5 text-left text-small text-ink-faint transition-colors hover:border-ink hover:text-ink-muted"
           >
             {ex}
           </button>
