@@ -3,7 +3,9 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Check, Maximize2, Plus, Search, X } from 'lucide-react'
+import { Check, Maximize2, Plus, Search, X } from 'lucide-react'
+import AtlasHeader, { FloorOptions } from '../AtlasHeader'
+import CatalogFloor from '@/components/CatalogFloor'
 import CopyComparison from '@/components/CopyComparison'
 import { galleryHref, galleryMatches, galleryView, masses, orders } from '@/lib/map-gallery'
 import { collections } from '@/lib/map-guides'
@@ -20,6 +22,9 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
   const href = galleryHref(view)
   const collection = collections.find(group => group.key === view.collection)
   const matches = galleryMatches(entries, view)
+  const [expanded, setExpanded] = useState<boolean | null>(null)
+  const showMore = expanded ?? Boolean(view.mass || view.collection || view.sort)
+  const secondary = showMore ? control : control + ' hidden sm:block'
   const [detail, setDetail] = useState<Molecule | null>(null)
   const selected = view.ids.map(id => entries.find(m => m.slug === id)!)
 
@@ -33,64 +38,65 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-9">
-      <Link href="/research-atlas" className="reference-label inline-flex min-h-10 items-center gap-2 hover:underline">
-        <ArrowLeft size={15} /> Research atlas
-      </Link>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="reference-heading">Molecular gallery</h1>
-          <p className="mt-3 text-ink-muted">Open a map to zoom in, or select two compounds to compare.</p>
-        </div>
-        <div className="flex flex-wrap gap-3 text-xs text-ink-muted">
+    <div className="mx-auto max-w-7xl px-4 py-3 sm:px-8 sm:py-9">
+      <AtlasHeader title="Molecular gallery" count={entries.length}>
+        <p className="text-sm text-[#d1e4e8] sm:text-base">Open a map to zoom in, or select two compounds to compare.</p>
+        <div className="flex flex-wrap gap-3 rounded-md bg-[#fffcf4] px-3 py-2 text-xs text-[#103848]">
           {atoms.map(([symbol, label, color]) => (
             <span key={symbol} className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full ring-1 ring-hairline-strong" style={{ backgroundColor: color }} />{label}</span>
           ))}
         </div>
-      </div>
-      <nav aria-label="Atlas collections" className="mt-4 flex flex-wrap gap-2">
+      </AtlasHeader>
+      <nav aria-label="Atlas collections" className="flex gap-2 overflow-auto whitespace-nowrap sm:mt-4 sm:flex-wrap">
         <Link className="reference-link" href="/research-atlas/collections">All collections →</Link>
         <Link className="reference-link" href="/research-atlas/collections/incretins">Incretin analogues →</Link>
         <Link className="reference-link" href="/research-atlas/collections/amylin">Amylin and analogues →</Link>
       </nav>
-      <div className="my-5 grid grid-cols-2 gap-2 border-y border-hairline py-4 sm:grid-cols-4 lg:grid-cols-[1fr_minmax(0,14rem)_auto_auto_auto_auto]">
-        <label className={control + ' col-span-2 flex items-center gap-2 lg:col-span-1'}>
+      <div className="my-2 grid grid-cols-2 gap-2 border-y border-hairline py-2 sm:my-5 sm:grid-cols-4 sm:py-4 xl:grid-cols-[1fr_minmax(0,13rem)_auto_auto_auto_auto_auto]">
+        <label className={control + ' col-span-2 flex items-center gap-2 xl:col-span-1'}>
           <Search size={17} />
           <input type="search" maxLength={100} className="min-h-11 min-w-0 flex-1 text-base" aria-label="Search structures" placeholder="Name, formula or PubChem CID" value={view.q} onChange={e => change({ q: e.target.value }, true)} />
         </label>
-        <select className={control + ' col-span-2 lg:col-span-1'} aria-label="Curated collection" value={view.collection} onChange={e => change({ collection: e.target.value })}>
+        <button type="button" className="reference-link sm:hidden" aria-expanded={showMore} onClick={() => setExpanded(!showMore)}>
+          {showMore ? 'Fewer filters' : 'More filters'}
+          {!showMore && (view.mass || view.collection || view.sort) && ' (active)'}
+        </button>
+        <select className={secondary + ' col-span-2 xl:col-span-1'} aria-label="Curated collection" value={view.collection} onChange={e => change({ collection: e.target.value })}>
           <option value="">All collections</option>
           {collections.map(({ key, label, members }) => <option key={key} value={key}>{label} ({members.length})</option>)}
         </select>
-        <select className={control} aria-label="Filter by mass" value={view.mass} onChange={e => change({ mass: e.target.value })}>
+        <select className={control} aria-label="Evidence floor" value={view.floor} onChange={e => change({ floor: e.target.value })}>
+          <FloorOptions />
+        </select>
+        <select className={secondary} aria-label="Filter by mass" value={view.mass} onChange={e => change({ mass: e.target.value })}>
           <option value="">All masses</option>
           {masses.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
-        <select className={control} aria-label="Sort structures" value={view.sort} onChange={e => change({ sort: e.target.value })}>
+        <select className={secondary} aria-label="Sort structures" value={view.sort} onChange={e => change({ sort: e.target.value })}>
           <option value="">Featured</option>
           {orders.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
-        <button className="reference-link" onClick={() => change({ q: '', collection: '', mass: '', sort: '' })}>Reset filters</button>
+        <button className="reference-link" onClick={() => change({ q: '', collection: '', floor: '', mass: '', sort: '' })}>Reset filters</button>
         <div key={href} className="rounded-md border border-hairline-strong bg-panel px-3 text-center text-sm font-semibold text-accent">
           <CopyComparison href={href} subject="gallery" />
         </div>
       </div>
-      <div className="mb-4 flex flex-wrap justify-between gap-2 text-sm">
+      <div className="mb-3 flex flex-wrap justify-between gap-1 text-sm">
         <strong role="status">{collection && collection.label + ' · '}{matches.length} of {collection?.members.length ?? entries.length} maps</strong>
         <span className="text-ink-muted">Independent scales · Research use only</span>
-        <p className="w-full text-xs leading-relaxed text-ink-muted">Heavy atoms only. Bond order and stereochemistry omitted. Counts reflect saved records only.</p>
+        <p className="w-full text-xs leading-relaxed text-ink-muted">Heavy atoms only. Bond order and stereochemistry omitted. Counts reflect saved records only. The evidence floor is the lowest tier among the monograph’s core claims.</p>
       </div>
       {!matches.length && <p>No matching structures. Try another search or reset the filters.</p>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map((m, index) => {
           const picked = view.ids.includes(m.slug)
           return (
-            <article key={m.slug} className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-panel hover:border-accent">
+            <article key={m.slug} className={`min-w-0 overflow-hidden rounded-xl border bg-panel shadow-xs hover:border-accent ${picked ? 'border-accent ring-1 ring-accent' : 'border-hairline'}`}>
               <div className="relative border-b border-hairline bg-[#fffcf4] text-[#31546a]">
                 <span className="pointer-events-none absolute top-3 left-4 font-mono text-xs">CID {m.cid}</span>
                 <button aria-label={'Enlarge ' + m.name + ' map'} className="flex w-full justify-center pt-9 pb-5 focus-visible:-outline-offset-4" onClick={() => setDetail(m)}>
                   <Maximize2 className="absolute top-3 right-4" size={16} />
-                  <span className="relative block aspect-[420/280] w-full max-w-[300px] overflow-hidden">
+                  <span className="relative block aspect-[420/280] w-full max-w-[390px] overflow-hidden">
                     <Image unoptimized loading={index < 3 ? 'eager' : 'lazy'} src={m.path + '-map.svg'} width={420} height={540} alt="" className="absolute -top-[35.714%] w-full" />
                   </span>
                 </button>
@@ -101,6 +107,7 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
                   <h2 className="font-serif text-2xl font-semibold wrap-anywhere"><Link href={'/catalog/' + m.slug} className="hover:underline">{m.name}</Link></h2>
                   <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
                 </div>
+                <CatalogFloor floor={m.floor} />
                 <p className="mt-2 font-scientific text-sm break-all text-ink-muted">{m.formula}</p>
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3">
                   <span className="text-xs leading-relaxed text-ink-muted">{m.evidence.studies} {m.evidence.studies === 1 ? 'study' : 'studies'} · {m.evidence.citations} citations</span>
