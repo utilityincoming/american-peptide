@@ -255,6 +255,13 @@ export default function MethodologyPage() {
               </p>
             </div>
 
+            <div id="evidence-dates" className="reference-panel mt-6 scroll-mt-24 space-y-3">
+              <h3 className="font-serif text-xl font-semibold">How evidence dates work</h3>
+              <p><strong>Record verified</strong> marks the catalog review. PubMed and ClinicalTrials.gov dates show when we retrieved those records. An overdue field needs a separate review, even when the catalog review is recent.</p>
+              <p><strong>Certificate issued</strong> applies to the tested sample. We exclude lot-specific, undated and missing certificates from vendor-wide dated purity evidence. A vendor profile update cannot establish a certificate date.</p>
+              <p><strong>Calculator examples</strong> illustrate the arithmetic. We withdrew claims about typical vial strengths and mixing volumes because the examples lack product-specific documentation.</p>
+            </div>
+
             {/* Weight table */}
             <div className="mt-6 overflow-hidden rounded-xl border border-hairline">
               <table className="w-full text-sm">

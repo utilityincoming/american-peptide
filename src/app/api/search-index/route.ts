@@ -1,3 +1,6 @@
+import { receptorTargets } from '@/lib/comparison-insights'
+import { homeAtlas } from '@/lib/home-atlas'
+import { getAreasForPeptide } from '@/lib/research-areas'
 import { PEPTIDES } from '@/lib/peptides'
 import { toCatalogCard } from '@/lib/catalog-card'
 
@@ -7,7 +10,16 @@ import { toCatalogCard } from '@/lib/catalog-card'
 export const dynamic = 'force-static'
 
 export function GET() {
-  return Response.json(PEPTIDES.map(toCatalogCard), {
+  const cards = PEPTIDES.map(p => {
+    const atlas = homeAtlas.find(entry => entry.slug === p.slug)
+    const topics = [
+      ...getAreasForPeptide(p).map(area => area.label),
+      ...receptorTargets(p.slug),
+      atlas?.mechanism,
+    ].filter(Boolean).join(' · ')
+    return { ...toCatalogCard(p), topics }
+  })
+  return Response.json(cards, {
     headers: { 'cache-control': 'public, max-age=300, stale-while-revalidate=86400' },
   })
 }

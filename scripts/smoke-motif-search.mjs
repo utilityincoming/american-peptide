@@ -23,6 +23,14 @@ try {
       await option.waitFor()
       assert.equal(await search.getAttribute('aria-activedescendant'), await option.getAttribute('id'))
     }
+    for (const [query, slug] of [
+      ['What is BPC‑157 studied for?', 'bpc-157'],
+      ['How does Ozempic work?', 'semaglutide'],
+      ['GLP1R', 'tirzepatide'],
+    ]) {
+      await search.fill(query)
+      await results.locator('#cmd-peptide-' + slug).waitFor()
+    }
     await search.fill('LKKTETQ')
     const options = results.getByRole('option')
     await options.nth(1).waitFor()

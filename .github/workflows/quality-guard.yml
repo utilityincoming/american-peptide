@@ -49,6 +49,9 @@ jobs:
       - name: Test
         run: npm run test
 
+      - name: Check publication evidence and tier floors
+        run: npm run audit:evidence -- --check
+
       # Next 16 dropped lint-during-build. Keep the gate explicit.
       - name: Lint
         run: npm run lint
