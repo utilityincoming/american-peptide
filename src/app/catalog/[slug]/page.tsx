@@ -1,3 +1,4 @@
+import { MonographTitle, introductions } from './AtlanticHero'
 import { MapCollections, MonographMap, RelatedStructures } from '@/components/graphics/MonographMap'
 import { formulaParts } from '@/lib/chemical-formula'
 import { mapSlugs } from '@/lib/map-comparison'
@@ -301,6 +302,48 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { label: 'ClinicalTrials.gov search', href: trialSearch },
   )
 
+  const intro = introductions.get(slug)
+  const sections = incretin ? [
+    { id: 'identity', label: 'Sequence, structure & mass' },
+    { id: 'how-it-compares', label: 'How it compares' },
+    { id: 'source-overview', label: 'Where to source · Research use only' },
+    { id: 'overview', label: 'Overview' },
+    { id: 'specification', label: 'Specification' },
+    { id: 'mechanism', label: 'Mechanism' },
+    { id: 'evidence', label: 'Key research findings' },
+    { id: 'estimands', label: estimandHeading },
+    { id: 'trial-comparison', label: 'Weight change across three trials' },
+    { id: 'production', label: 'How ' + peptide.name + ' is made' },
+    { id: 'areas', label: 'Research areas' },
+    { id: 'latest-research', label: 'Latest research' },
+    { id: 'reconstitution', label: peptide.name + ' reconstitution' },
+    { id: 'questions', label: 'Frequently asked questions' },
+    { id: 'related', label: 'Related peptides' },
+    ...(!IS_APP_BUILD ? [{ id: 'sources', label: 'Where to source' }] : []),
+    { id: 'references', label: 'Further reading' },
+  ] : [
+    { id: 'identity', label: 'Sequence & mass' },
+    { id: 'overview', label: 'Overview' },
+    { id: 'specification', label: 'Specification' },
+    ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
+    ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),
+    { id: 'production', label: 'Production' },
+    ...(peptide.faqs?.length ? [{ id: 'questions', label: 'Questions' }] : []),
+    { id: 'sources', label: peptide.researchReference ? 'Product records' : 'Sourcing' },
+    { id: 'references', label: 'References' },
+  ]
+
+  const verifiedStamp = (
+    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <LastUpdated
+        date={view.lastVerified}
+        label="Last verified"
+        className="text-small text-ink-muted"
+      />
+      <WatchButton slug={peptide.slug} />
+    </div>
+  )
+
   return (
     <div className="monograph min-h-screen bg-surface text-ink">
       <script
@@ -327,13 +370,24 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       )}
 
       {/* ── Breadcrumb ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
+      <header className={intro ? 'atlantic-actions' : 'flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6'}>
         <MonographCatalogActions slug={peptide.slug} />
+        {intro && (
+          <>
+            <nav aria-label="Monograph shortcuts" className="ml-auto hidden gap-6 text-sm xl:flex">
+              <a href="#identity">Structure</a>
+              <a href="#mechanism">Mechanism</a>
+              <a href="#evidence">Evidence</a>
+              <a href="#references">References</a>
+            </nav>
+            <MonographJumpRail sections={sections} compact />
+          </>
+        )}
       </header>
 
       {/* ── Title block: summary left, key facts right ── */}
-      <section className={incretin ? 'hero-band bg-wash' : 'hero-band'}>
-        <div className="mx-auto max-w-6xl">
+      <section className={intro ? 'hero-band atlantic-hero' : incretin ? 'hero-band bg-wash' : 'hero-band'}>
+        <MonographTitle intro={intro} record={record} view={view} facts={keyFacts} verification={verifiedStamp}>
           {incretin && (
             <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-small text-ink-muted">
               <Link href="/">Home</Link> / <Link href={parent.path}>{parent.name}</Link> /
@@ -349,9 +403,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   </Link>
                 ))}
               </p>
-              <h1 className="text-h1 lg:text-display">
-                {peptide.name}
-              </h1>
+              {!intro && <h1 className="text-h1 lg:text-display">{peptide.name}</h1>}
               {incretin && (
                 <p className="mt-2 text-small font-medium text-ink-muted">
                   {incretin.receptors} receptor agonist · {incretin.status}
@@ -378,10 +430,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             </div>
             <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-3 shadow-sm sm:p-6' : 'min-w-0'}>
               {incretin && <p className="mb-3 text-micro text-accent">Compound identity</p>}
-              {hasMap ? <MonographMap slug={peptide.slug} />
-                : art && <GlassArt sequence={art.seed} />}
+              {!intro && (hasMap ? <MonographMap slug={peptide.slug} />
+                : art && <GlassArt sequence={art.seed} />)}
               <dl className={incretin ? 'grid grid-cols-[1.2fr_1fr] gap-x-3 border-b border-hairline' : 'grid grid-cols-2 border-b border-hairline sm:grid-cols-3'}>
-                {keyFacts.map(([label, value]) => (
+                {keyFacts.slice(intro ? 3 : 0).map(([label, value]) => (
                   <div key={label} className="border-t border-hairline py-3">
                     <dt className="text-micro text-ink-muted">{label}</dt>
                     <dd className="mt-1 font-scientific text-body font-semibold text-ink tabular-nums wrap-anywhere">
@@ -419,15 +471,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Link>
             ))}
           </nav>
-          <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <LastUpdated
-              date={view.lastVerified}
-              label="Last verified"
-              className="text-small text-ink-muted"
-            />
-            <WatchButton slug={peptide.slug} />
-          </div>
-        </div>
+        </MonographTitle>
       </section>
 
       {/* ── Tools strip: sequence, structure and mass, full width ── */}
@@ -927,35 +971,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
           {/* Sidebar */}
           <aside className="min-w-0 space-y-8">
-            <MonographJumpRail sections={incretin ? [
-              { id: 'identity', label: 'Sequence, structure & mass' },
-              { id: 'how-it-compares', label: 'How it compares' },
-              { id: 'source-overview', label: 'Where to source · Research use only' },
-              { id: 'overview', label: 'Overview' },
-              { id: 'specification', label: 'Specification' },
-              { id: 'mechanism', label: 'Mechanism' },
-              { id: 'evidence', label: 'Key research findings' },
-              { id: 'estimands', label: estimandHeading },
-              { id: 'trial-comparison', label: 'Weight change across three trials' },
-              { id: 'production', label: 'How ' + peptide.name + ' is made' },
-              { id: 'areas', label: 'Research areas' },
-              { id: 'latest-research', label: 'Latest research' },
-              { id: 'reconstitution', label: peptide.name + ' reconstitution' },
-              { id: 'questions', label: 'Frequently asked questions' },
-              { id: 'related', label: 'Related peptides' },
-              ...(!IS_APP_BUILD ? [{ id: 'sources', label: 'Where to source' }] : []),
-              { id: 'references', label: 'Further reading' },
-            ] : [
-              { id: 'identity', label: 'Sequence & mass' },
-              { id: 'overview', label: 'Overview' },
-              { id: 'specification', label: 'Specification' },
-              ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
-              ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),
-              { id: 'production', label: 'Production' },
-              ...(peptide.faqs?.length ? [{ id: 'questions', label: 'Questions' }] : []),
-              { id: 'sources', label: peptide.researchReference ? 'Product records' : 'Sourcing' },
-              { id: 'references', label: 'References' },
-            ]} />
+            {!intro && <MonographJumpRail sections={sections} />}
             {/* Only the community reference amount has a published claim (§9). */}
             {(() => {
               if (!preset) return null
