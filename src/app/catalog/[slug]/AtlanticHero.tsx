@@ -15,6 +15,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['sermorelin', {
+    family: 'Growth hormone–releasing hormone analogue',
+    summary: 'Sermorelin mirrors the first 29 amino acids of growth hormone–releasing hormone. It signals the pituitary gland to release growth hormone.',
+    study: 'Laboratory study',
+    evidence: 'Researchers studied how sermorelin breaks down in the lab and tested whether they could detect it in urine samples. The study did not assess clinical outcomes.',
+    pmid: '34665524',
+  }],
+  ['thymosin-alpha-1', {
+    family: 'Thymic peptide',
+    summary: 'Thymosin Alpha-1 is a 28-amino-acid peptide involved in immune signaling. Researchers study its synthetic form, thymalfasin, in people with low lymphocyte counts.',
+    study: 'Randomized pilot trial',
+    evidence: 'Among 49 people hospitalized with COVID-19, researchers found no statistically significant difference in clinical recovery between groups at either level of oxygen support.',
+    pmid: '36056913',
+  }],
+  ['glutathione', {
+    family: 'Antioxidant tripeptide',
+    summary: 'Glutathione helps cells manage oxidative stress. Researchers measure both its reduced form (GSH) and its oxidized form (GSSG) to study this balance.',
+    study: 'Case-control study',
+    evidence: 'Researchers found lower serum GSH in 87 people with recurrent mouth ulcers than in 90 matched controls. The comparison cannot establish what caused the difference.',
+    pmid: '37404670',
+  }],
+  ['oxytocin', {
+    family: 'Peptide hormone',
+    summary: 'The hypothalamus produces oxytocin, and the posterior pituitary releases it. The hormone helps coordinate uterine contractions during labor and milk release during lactation.',
+    study: 'Clinical review',
+    evidence: 'The authors reviewed how oxytocin affects uterine contractions during labor and why clinicians monitor both contractions and fetal heart rate.',
+    pmid: '37460365',
+  }],
+  ['ss-31', {
+    family: 'Mitochondria-targeting tetrapeptide',
+    summary: 'SS-31, also called elamipretide, binds to cardiolipin in the inner mitochondrial membrane. Researchers study how that interaction affects mitochondrial function.',
+    study: 'Open-label extension',
+    evidence: 'Ten people with Barth syndrome entered the TAZPOWER extension. Eight reached week 168. Without a placebo group, the extension cannot isolate the effect of elamipretide.',
+    pmid: '38602181',
+  }],
   ['tesamorelin', {
     family: 'Growth hormone–releasing hormone analogue',
     summary: 'Tesamorelin stimulates growth hormone release. Researchers have studied changes in the distribution of body fat in people living with HIV.',
@@ -164,17 +199,17 @@ export function MonographTitle({ intro, record, view, facts, verification, child
         <div className="min-w-0">
           <p className="atlantic-family">{intro.family}</p>
           <h1>{view.name}</h1>
-          <p className="text-base leading-relaxed text-[#dbe9f4] lg:text-xl">{intro.summary}</p>
+          <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
-            <a href="#specification" className="rounded-sm border border-[#7b9faa] px-2 py-1 hover:underline">
+            <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
               {approval?.display.split(' (')[0] ?? 'FDA status unresolved'}
             </a>
           </div>
-          <dl className="mt-5 flex flex-wrap justify-between gap-3 border-t border-white/25 pt-4 lg:mt-8 lg:pt-6">
+          <dl className="mt-5 flex flex-wrap justify-between gap-3 border-t border-hairline pt-4 lg:mt-8 lg:pt-6">
             {facts.slice(0, 3).map(([label, value]) => (
               <div key={label}>
-                <dt className="text-micro text-[#b4cfdd]">{label}</dt>
+                <dt className="text-micro text-ink-muted">{label}</dt>
                 <dd className="mt-1 font-scientific text-sm font-medium tabular-nums sm:text-lg">
                   {label === 'Formula' ? formulaParts(value).map((part, i) =>
                     part.subscript ? <sub key={i}>{part.text}</sub> : part.text
@@ -214,7 +249,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
       <div className="atlantic-footer">
         {verification}
         <details>
-          <summary className="cursor-pointer text-sm text-[#baf4e6]">Aliases, evidence breakdown &amp; related research</summary>
+          <summary className="cursor-pointer text-sm text-accent">Aliases, evidence breakdown &amp; related research</summary>
           <div className="mt-4 rounded-md bg-surface p-4 text-ink sm:p-6">
             <p className="mb-4 text-sm">The evidence floor shows the lowest level of evidence supporting the main research findings. It excludes chemical identity and community presets.</p>
             {children}
