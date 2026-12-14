@@ -47,6 +47,10 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
           ))}
         </div>
       </div>
+      <nav aria-label="Atlas collections" className="mt-4 flex flex-wrap gap-2">
+        <Link className="reference-link" href="/research-atlas/collections/incretins">Incretin analogues →</Link>
+        <Link className="reference-link" href="/research-atlas/collections/amylin">Amylin and analogues →</Link>
+      </nav>
       <div className="my-5 grid grid-cols-2 gap-2 border-y border-hairline py-4 sm:grid-cols-4 lg:grid-cols-[1fr_minmax(0,14rem)_auto_auto_auto_auto]">
         <label className={control + ' col-span-2 flex items-center gap-2 lg:col-span-1'}>
           <Search size={17} />
