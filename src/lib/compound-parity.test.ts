@@ -25,14 +25,20 @@ const { GET: mdGET } = await import('@/app/md/catalog/[slug]/route')
 const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord(slug)!)
 
 describe('monograph sources', () => {
-  it.each([
-    'tesamorelin', 'cjc-1295-with-dac', 'pt-141', 'kpv', 'aod-9604',
-    'sermorelin', 'thymosin-alpha-1', 'glutathione', 'oxytocin', 'ss-31',
-  ])(
+  it.each([...introductions.keys()])(
     'links the %s introduction to a study saved for that compound',
     slug => {
       const { items } = getCompoundRecord(slug)!.pmids
-      expect(items.map(item => item.pmid)).toContain(introductions.get(slug)?.pmid)
+      const { pmid } = introductions.get(slug)!
+      const paper = items.find(item => item.pmid === pmid)
+      // Pivotal incretin trials are cited directly in the monograph text.
+      if (!paper && ['semaglutide', 'tirzepatide', 'retatrutide'].includes(slug)) {
+        const { background = [], keyResearch = [] } = getPeptideBySlug(slug)!
+        expect([...background, ...keyResearch].join(' ')).toMatch(new RegExp('PMID ' + pmid + '\\b'))
+        return
+      }
+      expect(paper?.title).toBeTruthy()
+      expect(paper?.year).toMatch(/^\d{4}$/)
     },
   )
 
