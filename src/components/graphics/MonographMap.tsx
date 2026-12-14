@@ -10,7 +10,7 @@ import FigureDownloads from './FigureDownloads'
 import MapZoom from './MapZoom'
 
 function collectionHref(slug: string, collection: string) {
-  return galleryHref({ collection, ids: [slug], q: '', floor: '', mass: '', sort: '' })
+  return galleryHref({ collection, area: '', ids: [slug], q: '', floor: '', mass: '', sort: '' })
 }
 
 export function MonographMap({ slug, captionId }: { slug: string; captionId?: string }) {

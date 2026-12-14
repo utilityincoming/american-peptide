@@ -17,8 +17,8 @@ export default function AtlasHeader({ title, count, children }: {
   children: React.ReactNode
 }) {
   return (
-    <header className="mb-3 rounded-xl sm:mb-6 border-b-4 border-[#74cfb6] bg-linear-to-r from-[#0b2339] to-[#103c49] px-4 py-3 text-white sm:p-8">
-      <div className="mb-2 flex flex-wrap items-center gap-x-3 text-xs font-semibold tracking-wider text-[#93e4ce] uppercase">
+    <header className="mb-3 rounded-xl sm:mb-6 atlantic-band border border-hairline px-4 py-3 sm:p-8">
+      <div className="mb-2 flex flex-wrap items-center gap-x-3 text-xs font-semibold tracking-wider text-[var(--hue-mint)] uppercase">
         {title !== 'Research atlas' && (
           <Link href="/research-atlas" className="inline-flex min-h-11 items-center gap-2 hover:underline">
             <ArrowLeft size={15} /> Research atlas

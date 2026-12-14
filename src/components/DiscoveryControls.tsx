@@ -1,4 +1,4 @@
-import { approvalFilters, floorFilters, type DiscoveryKey, type discoveryValues } from '@/lib/catalog-discovery'
+import { approvalFilters, floorFilters, floorGuide, masses, type DiscoveryKey, type discoveryValues } from '@/lib/catalog-discovery'
 import { sources, stages } from '@/lib/catalog-evidence'
 
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
@@ -17,12 +17,19 @@ export default function DiscoveryControls({ areas, peptides, filters, onFilter }
   }
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
           Research area
           <select className={filterField} {...bind('area', area?.slug ?? '')}>
             <option value="">All areas</option>
             {areas.map(item => <option key={item.slug} value={item.slug}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+          Molecular mass
+          <select className={filterField} {...bind('mass', filters.mass?.[0] ?? '')}>
+            <option value="">All masses</option>
+            {masses.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </label>
         <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
@@ -62,7 +69,7 @@ export default function DiscoveryControls({ areas, peptides, filters, onFilter }
         </label>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-        The evidence floor is the lowest tier among the monograph’s core claims. Mechanism searches include hypotheses. Counts cover saved records only. Trial phase does not establish efficacy or FDA approval.
+        {floorGuide} Mechanism searches include hypotheses. Counts cover saved records only. Trial phase does not establish efficacy or FDA approval.
       </p>
     </>
   )

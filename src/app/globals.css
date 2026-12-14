@@ -690,6 +690,15 @@ body {
   :where(html.light) :is(.text-ink\/60, .text-ink\/65) { color: var(--ink-subtle); }
 }
 
+/* Atlantic reading surfaces share the monograph palette. */
+.atlantic-band {
+  color: var(--ink);
+  background: linear-gradient(115deg, #163754, #1b465a);
+}
+html.light .atlantic-band {
+  background: linear-gradient(115deg, #f6f9fb, #deeff0);
+}
+
 /* The masthead stays navy when the reading surface switches to ivory. */
 header.site-shell {
   --surface: var(--mast);

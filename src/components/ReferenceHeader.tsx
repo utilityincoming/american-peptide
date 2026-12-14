@@ -12,20 +12,22 @@ export function ToolHeader({ title, children, beta, actions }: {
       label={<><Link href="/tools" className="hover:underline">Research tools</Link>{beta && ' / Beta'}</>}
       title={title}
       actions={actions}
+      band
     >
       {children}
     </ReferenceHeader>
   )
 }
 
-export default function ReferenceHeader({ label, title, children, actions }: {
+export default function ReferenceHeader({ label, title, children, actions, band }: {
+  band?: boolean
   label: ReactNode
   title: string
   children: ReactNode
   actions?: ReactNode
 }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-5 border-b border-hairline-strong pb-6">
+    <header className={`mb-6 flex flex-wrap items-end justify-between gap-5 ${band ? 'atlantic-band rounded-xl border border-hairline p-4 sm:p-7' : 'border-b border-hairline-strong pb-6'}`}>
       <div className="min-w-0 max-w-2xl">
         <p className="reference-label mb-2">{label}</p>
         <h1 className="reference-heading wrap-anywhere">{title}</h1>

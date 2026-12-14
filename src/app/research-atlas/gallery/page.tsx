@@ -3,6 +3,8 @@ import { breadcrumbJsonLd } from '@/lib/schema'
 import { galleryPath } from '@/lib/map-gallery'
 import { mapSlugs } from '@/lib/map-comparison'
 import { mapEntries } from '@/lib/map-entries'
+import { getPeptideBySlug } from '@/lib/peptides'
+import { getAreasForPeptide, RESEARCH_AREAS } from '@/lib/research-areas'
 import Gallery from './Gallery'
 
 const title = 'Molecular gallery'
@@ -18,6 +20,10 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
+  const entries = mapEntries().map(m => ({
+    ...m, areas: getAreasForPeptide(getPeptideBySlug(m.slug)!).map(area => area.slug),
+  }))
+  const areas = RESEARCH_AREAS.map(({ slug, label }) => ({ slug, label }))
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Research atlas', path: '/research-atlas' },
     { name: title, path: galleryPath },
@@ -25,7 +31,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <Gallery entries={mapEntries()} />
+      <Gallery entries={entries} areas={areas} />
     </>
   )
 }

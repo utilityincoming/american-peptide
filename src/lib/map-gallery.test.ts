@@ -1,5 +1,9 @@
 import { expect, it } from 'vitest'
 import { collectionMatches, collections, relatedMaps } from './map-guides'
+import { discoveryValues, matchesDiscovery, matchesMass, structureQuery } from './catalog-discovery'
+import { discoveryRecord } from './discovery-record'
+import { getPeptideBySlug } from './peptides'
+import { RESEARCH_AREAS } from './research-areas'
 import { mapEntries } from './map-entries'
 import { galleryHref, galleryMatches, galleryPath, galleryView } from './map-gallery'
 
@@ -77,4 +81,27 @@ it('finds all shared collections by compound or family with flexible punctuation
   expect(collectionMatches(names, 'unknown compound')).toEqual([])
   expect(collectionMatches(names, '')).toEqual(collections)
   expect(relatedMaps('ghk-cu')[0]).toEqual({ id: 'ghk', label: 'Three-residue structures · Below 650 Da' })
+})
+
+it('carries area, floor and mass between catalog and gallery without resetting map selections', () => {
+  const query = structureQuery('weight-loss', 'clinical', 'large')
+  const filters = discoveryValues(new URLSearchParams(query), RESEARCH_AREAS)
+  const view = galleryView(query + '&ids=vip,ss-31', RESEARCH_AREAS)
+  const maps = entries.map(m => ({ ...m, areas: discoveryRecord(getPeptideBySlug(m.slug)!).areas }))
+  const matches = galleryMatches(maps, view)
+  expect(matches.map(m => m.slug)).toContain('semaglutide')
+  const expected = maps.filter(m => {
+    const peptide = getPeptideBySlug(m.slug)!
+    return matchesDiscovery({ ...discoveryRecord(peptide), molecularWeight: peptide.molecularWeight }, filters)
+  })
+  expect(matches.map(m => m.slug).sort()).toEqual(expected.map(m => m.slug).sort())
+  expect(galleryView(galleryHref(view).slice(galleryPath.length), RESEARCH_AREAS)).toEqual(view)
+  expect(galleryView('?area=unknown', RESEARCH_AREAS).area).toBe('')
+})
+
+it('handles exact mass boundaries and missing measurements', () => {
+  expect(matchesMass(1000, 'medium')).toBe(true)
+  expect(matchesMass(3000, 'large')).toBe(true)
+  expect(matchesMass(undefined, 'small')).toBe(false)
+  expect(matchesMass(undefined, '')).toBe(true)
 })
