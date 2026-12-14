@@ -16,6 +16,8 @@ const GROUPS = [
     title: 'Research tools',
     links: [
       { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
+      { href: '/data', label: 'Download data' },
+      { href: 'https://github.com/utilityincoming/american-peptide', label: 'Source on GitHub' },
       { href: '/developers', label: 'Developers / API' },
     ],
   },

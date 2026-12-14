@@ -363,6 +363,11 @@ export default function MethodologyPage() {
               </p>
             </div>
             <ClaimTierScale />
+            <p className="mt-6 text-sm leading-relaxed text-ink-muted">
+              We publish dated catalog snapshots in YYYY.MM.DD format. Each release preserves the API records
+              and field definitions used that day. The <Link className="text-accent underline" href="/data">dataset archive</Link> lists
+              changes and permanent links to JSON, CSV and NDJSON files so readers can check the version you cited.
+            </p>
           </section>
 
           {/* ── 3. What we don't do ── */}
