@@ -97,6 +97,7 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
         Select a molecule to explore its connections and read the study behind it.
       </ReferenceHeader>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <Link className="reference-link" href="/research-atlas/compare">Compare 40 molecular maps <ArrowRight size={16} /></Link>
         <div role="group" aria-label="Group compounds by" className="flex w-full justify-between gap-1 sm:w-auto sm:gap-3">
           {lenses.map((key, i) => {
             const Icon = icons[i]

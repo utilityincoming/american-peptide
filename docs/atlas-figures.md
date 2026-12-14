@@ -52,3 +52,9 @@ The GHK-Cu deposit describes C14H21CuN6O4− at 400.90 Da. The catalog describes
 The incretin pages keep their interactive sequence views, compact receptor panels and separate trial downloads. The atlas uses the same target sets for its portrait downloads. Maps use catalog masses, including the label values for semaglutide (4113.58 Da) and tirzepatide (4813.53 Da). The PubChem SDFs report 4114 and 4813 respectively.
 
 For an independent connectivity check, read the V2000 atom and bond blocks directly from PubChem. Drop hydrogens, numbering the remaining atoms from zero in file order. Encode each pair of indices smaller first as `i-j`. Sort pairs lexicographically, keeping type 6 contacts from `PUBCHEM_NONSTANDARDBOND` separate. Join the three comma-separated lists of element symbols, ordinary edges and contacts with `|` and hash the UTF-8 string with SHA-256. The tests reconstruct this signature from SVG colors and path endpoints for each map and thumbnail. Update the expected signatures only from reviewed deposits.
+
+## Local comparison prototype
+
+The comparison view at `/research-atlas/compare` combines 20 existing illustrated records with the 20 structure-only entries in `src/lib/atlas-expansion.ts`. For the latter, use the same PubChem input format and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --expanded`. The thumbnails and downloadable SVGs use the existing map generator. No new receptor or pathway assignments are implied.
+
+The highest registered phase filter uses the saved ClinicalTrials.gov records. It describes the available study records, not evidence quality, efficacy or approval. Mass bars share one linear scale. The molecular maps are independently fitted to their frames.
