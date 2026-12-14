@@ -27,6 +27,17 @@ function geometry(sdf, cid, formula) {
   }
   assert(atoms.every(atom => counts[atom.element]))
   const bonds = lines.slice(4 + n, 4 + n + m).map(line => [Number(line.slice(0, 3)), Number(line.slice(3, 6))])
+  // Only these two reviewed PubChem records get an N-methyl callout.
+  if (cid === 112072 || cid === 10198648) {
+    const methyl = atoms.filter(atom => {
+      if (atom.element !== 'C') return false
+      const adjacent = bonds.filter(edge => edge.includes(atom.id))
+        .map(([a, b]) => lines[3 + (a === atom.id ? b : a)].slice(31, 34).trim())
+      return adjacent.sort().join('') === 'HHHN'
+    })
+    assert.equal(methyl.length, 1)
+    methyl[0].methyl = true
+  }
   const coordination = []
   const start = lines.indexOf('> <PUBCHEM_NONSTANDARDBOND>')
   if (start >= 0) {
@@ -47,8 +58,8 @@ function geometry(sdf, cid, formula) {
     diff += (x - cx) ** 2 - (y - cy) ** 2
   }
   const angle = Math.atan2(cross, diff) / 2
-  const points = atoms.map(({ id, x, y, element }) => ({
-    id, element,
+  const points = atoms.map(({ id, x, y, element, methyl }) => ({
+    id, element, methyl,
     x: (x - cx) * Math.cos(angle) + (y - cy) * Math.sin(angle),
     y: (y - cy) * Math.cos(angle) - (x - cx) * Math.sin(angle),
   }))
@@ -68,16 +79,25 @@ function draw({ points, bonds, coordination }, thumb) {
   const rotation = points[0].x > 0 ? -scale : scale
   const radius = Math.min(thumb ? 4 : 8, Math.max(thumb ? 0.43 : 1.15, scale * 0.22))
   const positions = new Map()
+  let annotation = ''
   const circles = points.map(atom => {
     const u = ((atom.x - x.center) * rotation + (thumb ? 50 : 210)).toFixed(2)
     const v = ((atom.y - y.center) * rotation + (thumb ? 50 : 240)).toFixed(2)
     positions.set(atom.id, u + ' ' + v)
-    return `<circle cx="${u}" cy="${v}" r="${(radius * (atom.element === 'Cu' ? 1.4 : 1)).toFixed(2)}" fill="${colors[atom.element][1]}"/>`
+    const copper = atom.element === 'Cu'
+    const r = copper ? (thumb ? radius * 1.4 : 16) : radius
+    const methyl = !thumb && atom.methyl
+    if (!thumb && copper) {
+      annotation = `<text x="${u}" y="${v}" dy="5" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="15" font-weight="700">Cu</text>`
+    } else if (methyl) {
+      annotation = `<g transform="translate(${u} ${v})"><path d="M-11 7L-76 52" stroke="#006964" stroke-dasharray="4 3" stroke-width="2"/><circle r="13" fill="none" stroke="#006964" stroke-width="2"/><rect x="-110" y="37" width="60" height="30" rx="8" fill="#d5f3ea"/><text x="-80" y="58" text-anchor="middle" fill="#005a55" font-size="18" font-weight="700" font-family="Arial, sans-serif">CH₃</text></g>`
+    }
+    return `<circle cx="${u}" cy="${v}" r="${r.toFixed(2)}" fill="${colors[atom.element][1]}"${methyl ? ' data-methyl="true"' : ''}/>`
   })
   const path = links => links.filter(([i, j]) => positions.has(i) && positions.has(j))
     .map(([i, j]) => 'M' + positions.get(i) + 'L' + positions.get(j)).join('')
   const dashed = coordination.length ? `<path d="${path(coordination)}" stroke="#b36319" stroke-dasharray="3 3" stroke-width="2"/>` : ''
-  return `<g data-atoms="${points.length}"><path d="${path(bonds)}" stroke="#486c82" stroke-width="${Math.max(thumb ? 0.3 : 0.85, radius * 0.5).toFixed(2)}"/>${dashed}${circles.join('')}</g>`
+  return `<g data-atoms="${points.length}"><path d="${path(bonds)}" stroke="#486c82" stroke-width="${Math.max(thumb ? 0.3 : 0.85, radius * 0.5).toFixed(2)}"/>${dashed}${circles.join('')}</g>${annotation}`
 }
 
 for (const slug of process.argv.includes('--expanded') ? expandedMaps : atlasSlugs) {

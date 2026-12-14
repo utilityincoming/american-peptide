@@ -51,17 +51,21 @@ export function ReceptorPanel({ compound }: { compound: Compound }) {
 
 export function TrialCharts() {
   return <>
-    <figure data-figure="trials" className="mt-4">
-      <h3 className="text-h3 pb-3">Mean change in body weight</h3>
-      <div className="grid divide-y divide-hairline border-t-2 border-ink bg-panel md:grid-cols-3 md:divide-x md:divide-y-0">
+    <figure data-figure="trials" className="mt-4 overflow-hidden rounded-md border border-hairline-strong bg-panel">
+      <h3 className="px-4 py-4 font-serif text-balance sm:px-5">Mean change in body weight</h3>
+      <div className="reference-panel text-sm leading-relaxed">
+        <p className="reference-label mb-1">Reading the bars</p>
+        Longer bars to the left show larger decreases from baseline. Compare the solid efficacy bar with the striped treatment-regimen bar within each trial. The gray bar shows placebo for the analysis named in its label.
+      </div>
+      <div className="grid divide-y divide-hairline lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {incretins.map(compound => {
           const { name, slug } = compound
           const rows = trialRows(compound)
           const study = analyses[slug]
-          return <div key={slug} className="flex min-w-0 flex-col px-2 py-4">
+          return <div key={slug} className="flex min-w-0 flex-col px-3 py-4 sm:px-4 lg:px-3">
             <p className="font-serif text-xl font-semibold">{name}</p>
-            <p className="mb-3 text-xs text-ink-muted">{trialCaption(study)}</p>
-            <svg data-study={slug} viewBox="0 0 210 180" role="img" className="mx-auto mt-auto w-full max-w-64">
+            <p className="mt-1 mb-4 text-sm leading-relaxed text-ink-muted">{trialCaption(study)}</p>
+            <svg data-study={slug} viewBox="0 0 210 180" role="img" className="mx-auto mt-auto w-full max-w-80">
               <title>{`${name} mean weight change at ${study.weeks} weeks`}</title>
               <desc>{rows.map(row => row.label + ' ' + percent(row.value)).join('. ')}</desc>
               <defs>
@@ -72,10 +76,10 @@ export function TrialCharts() {
               {rows.map(({ label, value }, i) => (
                 <g key={label} data-row={label} transform={`translate(0 ${i * 48})`} fill={ink}>
                   <text x="2" y="16" fontSize="12">{label.replace(' estimand', '')}</text>
-                  <text x="207" y="16" fontSize="13" className="font-scientific font-semibold" textAnchor="end">{percent(value)}</text>
-                  <rect x="6" y="23" width="198" height="11" fill="var(--wash)" />
+                  <text x="207" y="16" fontSize="14" className="font-scientific font-semibold" textAnchor="end">{percent(value)}</text>
+                  <rect x="6" y="23" width="198" height="11" rx="2" fill="var(--wash)" />
                   <path d="M6 23v11M72 23v11M138 23v11" stroke="var(--gfx-grid)" />
-                  <rect x={204 + value * 6.6} y="23" width={Math.abs(value) * 6.6} height="11"
+                  <rect x={204 + value * 6.6} y="23" width={Math.abs(value) * 6.6} height="11" rx="1.5"
                     fill={i === 2 ? muted : i === 1 ? `url(#regimen-${slug})` : accent}
                     stroke={i === 1 ? accent : 'none'} />
                   <path d="M204 22V35" stroke={muted} />
@@ -84,19 +88,19 @@ export function TrialCharts() {
               {[30,20,10,0].map(n => <text key={n} x={n === 30 ? 1 : 204 - n * 6.6} y="163" fontSize="12"
                 textAnchor={n === 30 ? 'start' : n ? 'middle' : 'end'} fill={muted}>{n ? '−' + n : 0}%</text>)}
             </svg>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-hairline pt-3 text-xs text-accent underline underline-offset-2">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-hairline pt-3 text-sm font-medium text-accent underline underline-offset-2">
               <a href={`https://pubmed.ncbi.nlm.nih.gov/${study.pmid}/`}>PMID {study.pmid}</a>
               <a href={`https://clinicaltrials.gov/study/${study.nct}?tab=results`}>{study.nct}</a>
             </div>
           </div>
         })}
       </div>
-      <details className="mt-3 text-small">
-        <summary className="cursor-pointer text-accent">View trial data</summary>
+      <details className="border-t border-hairline px-4 text-sm">
+        <summary className="cursor-pointer py-3 font-medium text-accent">View trial data</summary>
         {incretins.map(compound => <TrialTable key={compound.slug} compound={compound} />)}
       </details>
-      <figcaption className="text-small text-ink-muted">
-        Population means from separate trials, not head-to-head results. Intermediate visits are unavailable here. For TRIUMPH-4, the{' '}
+      <figcaption className="border-t border-hairline bg-wash p-4 text-sm leading-relaxed text-ink-muted">
+        <strong className="text-ink">These trials studied different populations. The bars cannot establish which treatment works better.</strong> Intermediate visits are unavailable here. For TRIUMPH-4, the{' '}
         <a className="underline" href="https://clinicaltrials.gov/study/NCT05931367?tab=results">registered results</a> and the{' '}
         <a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/43001755/">published treatment-policy analysis</a> use different assumptions about treatment changes.
       </figcaption>

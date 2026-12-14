@@ -21,7 +21,7 @@ const presets = [
   ['Neurokinins', 'neurokinin-a', 'neurokinin-b', 'Look for sulfur in gold. Neurokinin B has two sulfur atoms and neurokinin A has one.'],
   ['Tachykinins', 'kassinin', 'neurokinin-a', 'Both contain a single sulfur atom. Kassinin has four more oxygen atoms.'],
   ['Neuronal signals', 'neurotensin', 'substance-p', 'Substance P contains sulfur. Neurotensin has no sulfur in its formula.'],
-  ['Histidine isomers', 'anserine', 'balenine', 'The methyl group attaches to a different nitrogen in the histidine ring. Formula and mass alone cannot distinguish this pair.'],
+  ['Histidine isomers', 'anserine', 'balenine', 'The methyl group attaches to a different nitrogen in the histidine ring. Follow the CH₃ labels to compare the two positions.'],
   ['Chain length', 'carnosine', 'homocarnosine', 'Homocarnosine has an extra methylene group in the chain preceding histidine.'],
   ['Ring methylation', 'carnosine', 'anserine', 'A methyl group replaces a hydrogen on the histidine ring in anserine.'],
   ['Angiotensin I → II', 'angiotensin-i', 'angiotensin-ii', 'The precursor loses His–Leu at the C-terminus.'],
@@ -40,11 +40,26 @@ const Graph = memo(function Graph({ layout, marks }: { layout: Layout; marks?: S
       ))}
       {marks && Array.from(marks, i => (
         <circle key={i} cx={layout.points[i].x} cy={layout.points[i].y} r={layout.unit * 0.39}
-          fill="none" stroke="currentColor" strokeWidth={layout.unit * 0.08} />
+          fill="var(--accent)" fillOpacity="0.13" stroke="var(--accent)" strokeOpacity="0.62" strokeWidth={layout.unit * 0.075} />
       ))}
       {layout.points.map(({ x, y, symbol }, i) => (
-        <circle key={i} cx={x} cy={y} r={layout.unit * (symbol === 'Cu' ? 0.3 : 0.22)} fill={'var(--' + symbol + ')'} />
+        <circle key={i} cx={x} cy={y} r={layout.unit * (symbol === 'Cu' ? 0.43 : 0.22)} fill={'var(--' + symbol + ')'} />
       ))}
+      {layout.points.map(({ x, y, methyl, symbol }, i) => {
+        if (!methyl && symbol !== 'Cu') return null
+        // Counter-rotate labels so they stay upright in both scale modes.
+        return (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${-layout.rotation}) scale(${layout.unit})`}
+            textAnchor="middle" fontSize="0.44" fontWeight="700">
+            {methyl ? <>
+              <circle r="0.32" stroke="var(--accent)" strokeWidth="0.06" fill="none" />
+              <path d="M-0.32 0.08L-3 0.7" stroke="var(--accent)" strokeWidth="0.05" strokeDasharray="0.11 0.08" />
+              <rect x="-3.9" y="0.3" width="1.8" height="0.8" rx="0.2" fill="var(--ink)" />
+              <text x="-3" y="0.85" fill="var(--surface)">CH₃</text>
+            </> : <text y="0.15" fill="var(--surface)">Cu</text>}
+          </g>
+        )
+      })}
     </g>
   )
 })
@@ -107,7 +122,7 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
               {options.map(([label]) => <option key={label}>{label}</option>)}
             </select>
           </label>
-          <p className="min-w-0 flex-1 basis-64 text-ink-muted">{active?.[3]}</p>
+          <p className="min-w-0 flex-1 basis-64 text-sm leading-relaxed text-ink-muted">{active?.[3]}</p>
         </div>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline p-2 sm:px-5">
@@ -201,15 +216,15 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
           </div>
         </div>
       </div>
-      <p className="px-3 py-3 text-xs leading-relaxed text-ink-muted sm:px-5" role="status">
+      <p className="px-3 py-3 text-sm leading-relaxed text-ink-muted sm:px-5" role="status">
         {marks && <span className="mb-1 block font-medium text-ink">
-          Rings (A {marks[0].size} · B {marks[1].size}) mark atoms whose element and neighbor pattern within three bonds is absent from the other map. Repeated patterns count as a match regardless of frequency.
+          Rings (A {marks[0].size} · B {marks[1].size}) mark local atom patterns found in only one map within three bonds. A pattern can match even if it occurs more often in one map.
         </span>}
         {!maps ? (result?.key === key ? 'Linked view unavailable. Original maps use independent scales.' : 'Loading linked maps…')
           : matched ? 'Median bond lengths match across drawings.' : 'Each map fits its own frame.'}
         {zoom > 1 && ' Drag or use the arrow keys on either map to pan both.'}
         {' '}Drawings do not represent physical dimensions. Hydrogen atoms, bond order and stereochemistry are omitted.
-        {elements.has('Cu') && ' GHK-Cu shows the anion with dashed copper contacts. The mass refers to the neutral form.'}
+        {elements.has('Cu') && ' Dashed lines show copper–nitrogen contacts in the GHK-Cu anion. The mass refers to the neutral form.'}
       </p>
       {detail && <MapViewer entry={detail} onClose={() => setDetail(undefined)} />}
     </div>

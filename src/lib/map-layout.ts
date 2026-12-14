@@ -4,8 +4,8 @@ import { atoms } from './map-summary'
 export function mapLayout(svg: string) {
   const layer = svg.match(/<g data-atoms="(\d+)">([\s\S]*?)<\/g>/)
   if (!layer) throw new Error('Missing atom layer')
-  const points = Array.from(layer[2].matchAll(/<circle cx="([.\d]+)" cy="([.\d]+)" r="[.\d]+" fill="(#[a-f0-9]+)"/g),
-    ([, x, y, color]) => ({ x: Number(x), y: Number(y), symbol: atoms.find(a => a[2] === color)?.[0] }))
+  const points = Array.from(layer[2].matchAll(/<circle cx="([.\d]+)" cy="([.\d]+)" r="[.\d]+" fill="(#[a-f0-9]+)"( data-methyl="true")?/g),
+    ([, x, y, color, methyl]) => ({ methyl: Boolean(methyl), x: Number(x), y: Number(y), symbol: atoms.find(a => a[2] === color)?.[0] }))
   const paths = Array.from(layer[2].matchAll(/<path d="([ML.\d ]+)"([^>]*)>/g),
     ([, d, style]) => ({ d, contact: style.includes('stroke-dasharray') }))
   const lengths = paths.filter(path => !path.contact).flatMap(({ d }) =>
@@ -30,7 +30,7 @@ export function mapLayout(svg: string) {
     const fit = Math.min(414 / width, 224 / height)
     const sulfur = points.reduce((sum, p, i) => sum + (p.symbol === 'S' ? xs[i] - x : 0), 0)
     const transform = sulfur > 0 ? `translate(${x} ${y}) rotate(${angle + 180})` : `translate(${-x} ${-y}) rotate(${angle})`
-    return { fit, transform }
+    return { fit, transform, rotation: sulfur > 0 ? angle + 180 : angle }
   }
 
   let best = frame(0)
@@ -38,6 +38,8 @@ export function mapLayout(svg: string) {
     const next = frame(angle)
     if (next.fit > best.fit) best = next
   }
+  // Reserve space below the atom layer for the upright methyl callout.
+  if (points.some(point => point.methyl)) best.fit *= 0.92
   return { ...best, unit, paths, points }
 }
 
