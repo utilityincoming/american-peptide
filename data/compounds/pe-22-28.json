@@ -3,20 +3,21 @@
   "name": "PE 22-28",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C35H55N11O9",
+    "source": "pubchem:165437303"
   },
   "molecularWeight": {
-    "unavailable": true,
-    "reason": "No molecular weight on file from a verified source."
+    "value": 773.9,
+    "unit": "g/mol",
+    "source": "pubchem:165437303"
   },
   "cas": {
     "unavailable": true,
     "reason": "No CAS registry number on file from a verified source."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 165437303,
+    "source": "pubchem:165437303"
   },
   "sequence": {
     "unavailable": true,

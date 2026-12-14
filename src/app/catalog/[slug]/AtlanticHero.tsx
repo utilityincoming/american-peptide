@@ -15,6 +15,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['tesamorelin', {
+    family: 'Growth hormone–releasing hormone analogue',
+    summary: 'Tesamorelin stimulates growth hormone release. Researchers have studied changes in the distribution of body fat in people living with HIV.',
+    study: 'Randomized trial',
+    evidence: 'Investigators measured visceral and liver fat in people with HIV and abdominal fat accumulation. The findings apply to that study population.',
+    pmid: '25038357',
+  }],
+  ['cjc-1295-with-dac', {
+    family: 'Long-acting GHRH analogue',
+    summary: 'The drug affinity complex (DAC) enables this form of CJC-1295 to bind to albumin, extending its time in circulation.',
+    study: 'Human study',
+    evidence: 'Researchers measured growth hormone and IGF-1 responses in healthy adults. The findings cannot be assigned to the form without DAC.',
+    pmid: '16352683',
+  }],
+  ['pt-141', {
+    family: 'Melanocortin receptor agonist',
+    summary: 'PT-141, also called bremelanotide, is a cyclic peptide that activates several melanocortin receptors.',
+    study: 'Phase 3 trials',
+    evidence: 'Two randomized trials studied premenopausal women with hypoactive sexual desire disorder. The clinical results cannot isolate the contribution of individual receptors.',
+    pmid: '31599840',
+  }],
+  ['kpv', {
+    family: 'α-MSH fragment',
+    summary: 'KPV is the three-residue sequence at the end of α-melanocyte-stimulating hormone. Researchers study how intestinal cells take it up.',
+    study: 'Cell and animal models',
+    evidence: 'Experiments examined transport through PepT1 in cells and intestinal inflammation in mice. Human efficacy remains uncertain.',
+    pmid: '18061177',
+  }],
+  ['aod-9604', {
+    family: 'Growth hormone fragment analogue',
+    summary: 'AOD-9604 is a modified fragment of human growth hormone. Researchers have studied its effects on fat metabolism in experimental models.',
+    study: 'Review',
+    evidence: 'A review of peptides marketed for sports injuries discusses AOD-9604. It reports no new clinical trial outcomes for this compound.',
+    pmid: '41966639',
+  }],
   ['semax', {
     family: 'ACTH analogue',
     summary: 'Researchers study this synthetic seven-residue peptide in models of nerve signaling and in stroke rehabilitation.',

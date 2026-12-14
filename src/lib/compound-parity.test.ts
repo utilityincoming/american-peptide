@@ -12,6 +12,8 @@ import { mapEntries } from './map-entries'
 import { monographEvidenceSummary } from './evidence/from-catalog'
 import { serializePeptide } from './catalog-api'
 import { regulatoryFor } from './regulatory-503a'
+import { getPubchemVerification } from './verification'
+import { introductions } from '@/app/catalog/[slug]/AtlanticHero'
 import { ALL_SLUGS } from './compound-fixtures'
 
 // The .md route also appends live "Latest research"; keep the suite offline.
@@ -21,6 +23,29 @@ vi.mock('@/lib/freshness', () => ({
 const { GET: mdGET } = await import('@/app/md/catalog/[slug]/route')
 
 const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord(slug)!)
+
+describe('monograph sources', () => {
+  it.each(['tesamorelin', 'cjc-1295-with-dac', 'pt-141', 'kpv', 'aod-9604'])(
+    'links the %s introduction to a study saved for that compound',
+    slug => {
+      const { items } = getCompoundRecord(slug)!.pmids
+      expect(items.map(item => item.pmid)).toContain(introductions.get(slug)?.pmid)
+    },
+  )
+
+  it.each(['b7-33', 'cortagen', 'pe-22-28', 'pnc-27'])(
+    'traces %s formula and mass to the same verified CID',
+    slug => {
+      const { cid, molecularFormula, molecularWeight } = getPubchemVerification(slug)!
+      const source = `pubchem:${cid}`
+      expect(getCompoundRecord(slug)).toMatchObject({
+        pubchemCid: { value: cid, source },
+        molecularFormula: { value: molecularFormula, source },
+        molecularWeight: { value: molecularWeight, source },
+      })
+    },
+  )
+})
 
 describe('record coverage', () => {
   it('every data/compounds/*.json file is registered in COMPOUND_RECORDS', () => {

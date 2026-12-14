@@ -89,6 +89,8 @@ export interface Vendor {
   name: string
   /** Public homepage (NOT the affiliate link). */
   url: string
+  /** Public page review only. Never used as the date of a batch assay. */
+  sourceReview?: { checkedAt: string; finding: string }
   /** One-line positioning. */
   blurb: string
   /** Peptide slugs this vendor is known to carry; 'all' for broad catalogs. */
@@ -264,6 +266,10 @@ export const VENDORS: Vendor[] = [
     id: 'amino-club',
     name: 'Amino Club',
     url: 'https://aminoclub.com',
+    sourceReview: {
+      checkedAt: '2026-12-14',
+      finding: 'The public page required researcher verification. We could not confirm the stated purity.',
+    },
     blurb:
       'Our lead sourcing partner: a US research-peptide distributor where every batch ships a lot-matched third-party COA (MZ Biolabs / Janoshik) at ≥99% HPLC purity, backed by free reshipment for packages lost in transit.',
     peptides: 'all',
@@ -308,6 +314,10 @@ export const VENDORS: Vendor[] = [
     id: 'absim-peptides',
     name: 'ABSIM Peptides',
     url: 'https://absimpeptides.com',
+    sourceReview: {
+      checkedAt: '2026-12-14',
+      finding: 'The storefront and 19 product links returned HTTP 403 during our check. Their availability remains unconfirmed.',
+    },
     blurb:
       'US research-peptide supplier publishing a certificate of analysis on every product listing; cGMP-compliant manufacturing, free US shipping over $200.',
     // Scoped to the single compounds on ABSIM's live /shop that exist in our
@@ -390,6 +400,10 @@ export const VENDORS: Vendor[] = [
     id: 'paramount-peptides',
     name: 'Paramount Peptides',
     url: 'https://paramountpeptides.com',
+    sourceReview: {
+      checkedAt: '2026-12-14',
+      finding: 'The homepage states at least 99% purity by HPLC. This statement does not establish the purity of a particular lot.',
+    },
     blurb:
       'US research-peptide supplier — "Real Science. Real Standards." — stocking a broad catalog across the recovery, GH-axis, nootropic, and longevity classes, with independent third-party HPLC testing on every batch, ≥99% purity, and COAs searchable by product or batch number.',
     // Re-listed on a LIMITED, ALIGNED basis (2026-11-20). The earlier de-listing
@@ -485,6 +499,10 @@ export const VENDORS: Vendor[] = [
     id: 'peptide-pro',
     name: 'Peptide Pro',
     url: 'https://peptidepro.io',
+    sourceReview: {
+      checkedAt: '2026-12-14',
+      finding: 'The homepage describes HPLC testing. A testing method alone cannot establish the purity of a particular lot.',
+    },
     blurb:
       'For researchers 21+ only. Peptide Pro reports independent testing for each lot. Reshipment requires paid package protection.',
     // /shop/ product pages checked against catalog CAS numbers on 2026-12-13.
@@ -517,6 +535,10 @@ export const VENDORS: Vendor[] = [
     id: 'biolongevity-labs',
     name: 'BioLongevity Labs',
     url: 'https://biolongevitylabs.com',
+    sourceReview: {
+      checkedAt: '2026-12-14',
+      finding: 'The homepage describes third-party testing. We have no lot report on file.',
+    },
     blurb: 'American Peptide referral partner.',
     peptides: [],
     shipsTo: [],
