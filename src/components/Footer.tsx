@@ -1,4 +1,3 @@
-import { DESIGN_LAB } from '@/lib/page-meta'
 import Link from '@/components/HoverPrefetchLink'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { BrandMark } from './BrandMark'
@@ -17,7 +16,6 @@ const GROUPS = [
     title: 'Research tools',
     links: [
       { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
-      DESIGN_LAB,
       { href: '/developers', label: 'Developers / API' },
     ],
   },
@@ -68,7 +66,7 @@ export default function Footer() {
           <p>AmericanPeptide is for research and education only and does not provide medical advice.</p>
           <div className="flex flex-wrap items-center justify-between gap-x-5">
             <Link href="/privacy" className={footerLink}>Privacy</Link>
-            <p>© 2026 AmericanPeptide.com</p>
+            <p>© 2026 American Peptide</p>
           </div>
         </div>
       </div>
