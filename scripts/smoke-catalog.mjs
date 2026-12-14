@@ -79,6 +79,10 @@ async function checkMonographs() {
       dsip: ['265572', 'Preclinical'],
       ipamorelin: ['9849822', 'Preclinical'],
       cagrilintide: ['34798060', 'Clinical'],
+      liraglutide: ['26284720', 'Clinical'],
+      survodutide: ['38330987', 'Clinical'],
+      eloralintide: ['41207310', 'Clinical'],
+      mazdutide: ['40421736', 'Clinical'],
       semaglutide: ['33567185', 'Clinical'],
       tirzepatide: ['35658024', 'Clinical'],
       retatrutide: ['43001755', 'Clinical'],
@@ -99,11 +103,24 @@ async function checkMonographs() {
       assert.equal(await hero.locator('.atlantic-tier').getByText(tier, { exact: true }).count(), 1, slug + ' evidence tier')
       const notes = hero.locator('.atlantic-notes')
       const links = await notes.locator('a').evaluateAll(nodes => nodes.map(a => a.href))
-      const featured = ['semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus'].includes(slug)
+      const trial = {
+        tirzepatide: ['2,539', '72 weeks', '−20.9%', '−3.1%', 'treatment-regimen'],
+        retatrutide: ['445', '68 weeks', '−23.7%', '−4.6%', 'treatment-policy'],
+        liraglutide: ['846', '56 weeks', '−6.0%', '−2.0%', 'type 2 diabetes'],
+        cagrilintide: ['706', '26 weeks', '−10.8%', '−3.0%', 'trial product'],
+        survodutide: ['387', '46 weeks', '−14.9%', '−2.8%', 'modified intention-to-treat'],
+        eloralintide: ['263', '48 weeks', '−20%', '−0.4%', 'efficacy estimand'],
+        mazdutide: ['610', '32 weeks', '−12.55%', '+0.45%', 'treatment-policy'],
+      }[slug]
+      const featured = trial || ['semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus'].includes(slug)
       const card = hero.locator('.study-reading')
       assert.equal(await card.count(), featured ? 1 : 0, slug + ' featured study')
       const citation = (featured ? card : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
       assert(await citation.isVisible(), slug + ' study source')
+      if (trial) {
+        const text = await card.innerText()
+        for (const value of trial) assert(text.includes(value), slug + ' trial missing ' + value)
+      }
       if (featured) {
         assert(await card.locator('.study-limit').isVisible(), slug + ' study limitation')
         assert(await card.locator('a[href="#evidence"]').isVisible(), slug + ' study findings')
@@ -185,6 +202,9 @@ async function checkMonographs() {
     assert.equal(await figure.locator('figcaption').count(), 1)
     assert.equal(await page.locator('main metadata').count(), 0)
     assert.equal(await source.locator('..').locator('[aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
+  }
+  for (const slug of ['liraglutide', 'survodutide', 'eloralintide', 'mazdutide']) {
+    await visit('/catalog/' + slug)
   }
   await visit('/catalog/elabela')
   let outline
