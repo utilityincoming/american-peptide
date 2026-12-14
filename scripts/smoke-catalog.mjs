@@ -99,7 +99,15 @@ async function checkMonographs() {
       assert.equal(await hero.locator('.atlantic-tier').getByText(tier, { exact: true }).count(), 1, slug + ' evidence tier')
       const notes = hero.locator('.atlantic-notes')
       const links = await notes.locator('a').evaluateAll(nodes => nodes.map(a => a.href))
-      assert(links.includes('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'))
+      const featured = ['semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus'].includes(slug)
+      const card = hero.locator('.study-reading')
+      assert.equal(await card.count(), featured ? 1 : 0, slug + ' featured study')
+      const citation = (featured ? card : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
+      assert(await citation.isVisible(), slug + ' study source')
+      if (featured) {
+        assert(await card.locator('.study-limit').isVisible(), slug + ' study limitation')
+        assert(await card.locator('a[href="#evidence"]').isVisible(), slug + ' study findings')
+      }
       assert(links.includes(record.approvalStatus.source))
       if (record.compoundingStatus.unavailable) {
         assert((await notes.innerText()).includes(record.compoundingStatus.reason))
