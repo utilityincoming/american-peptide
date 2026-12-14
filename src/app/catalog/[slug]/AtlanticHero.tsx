@@ -16,6 +16,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['liraglutide', {
+    family: 'GLP-1 receptor agonist',
+    summary: 'Liraglutide mimics the gut hormone GLP-1. It increases insulin release when blood glucose rises and affects signals that regulate appetite.',
+    study: 'Randomized human trial',
+    evidence: 'In SCALE Diabetes, adults with type 2 diabetes and overweight or obesity lost more weight on average with liraglutide than with placebo over 56 weeks.',
+    pmid: '26284720',
+  }],
+  ['survodutide', {
+    family: 'Glucagon and GLP-1 receptor agonist',
+    summary: 'Survodutide is an investigational peptide that activates two receptors involved in energy balance. Researchers are studying how this combination affects body weight and liver health.',
+    study: 'Phase 2 human trial',
+    evidence: 'In adults with overweight or obesity and no diabetes, researchers saw greater average weight loss with survodutide than with placebo over 46 weeks. Gastrointestinal side effects were more common.',
+    pmid: '38330987',
+  }],
+  ['eloralintide', {
+    family: 'Amylin receptor agonist',
+    summary: 'Eloralintide is an investigational peptide that mimics amylin, a pancreatic hormone involved in the feeling of fullness during a meal.',
+    study: 'Phase 2 human trial',
+    evidence: 'In a 48-week randomized trial, adults with overweight or obesity who received eloralintide lost more weight on average than those who received placebo. The trial excluded people with type 2 diabetes.',
+    pmid: '41207310',
+  }],
+  ['pramlintide', {
+    family: 'Amylin analogue',
+    summary: 'Pramlintide is a synthetic version of amylin. It slows the movement of food out of the stomach and helps regulate blood glucose after meals.',
+    study: 'Rat study',
+    evidence: 'Male rats given pramlintide ate less, mainly because their meals were smaller. This experiment examined feeding behavior in rats and cannot establish the size of an effect in people.',
+    pmid: '38493922',
+  }],
+  ['amylin', {
+    family: 'Pancreatic hormone',
+    summary: 'Pancreatic beta cells release amylin alongside insulin after a meal. Also called islet amyloid polypeptide, amylin helps regulate blood glucose and signals fullness.',
+    study: 'Literature review',
+    evidence: 'The authors reviewed how amylin regulates glucose and how it can form deposits in pancreatic islets. The review draws on earlier studies and reports no new clinical trial.',
+    pmid: '30919775',
+  }],
   ['ghrp-2', {
     family: 'Growth hormone secretagogue',
     summary: 'GHRP-2, also called pralmorelin, is a synthetic peptide that stimulates growth hormone release. Researchers have also studied its effects on other pituitary hormones.',
@@ -280,7 +315,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           )}
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {approval?.source?.href && <a href={approval.source.href}>Drugs@FDA ↗</a>}
-            {policy?.source?.href && <a href={policy.source.href}>{policy.label} source ↗</a>}
+            {policy?.source?.href && <a href={policy.source.href}>{policy.source.label === 'FDA drug shortages' ? policy.source.label : policy.label + ' source'} ↗</a>}
           </div>
           {!isUnavailable(compoundingStatus) && compoundingStatus.asOf && (
             <p className="text-small text-ink-muted">Policy checked <time dateTime={compoundingStatus.asOf}>{compoundingStatus.asOf}</time></p>

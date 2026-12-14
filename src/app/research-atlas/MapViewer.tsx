@@ -2,12 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Download, Minus, Plus, X } from 'lucide-react'
+import { MapLegend } from '@/components/graphics/MapLegend'
 import type { MapIdentity } from '@/lib/map-summary'
 
 export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; onClose: () => void; monograph?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
   const [zoom, setZoom] = useState(1)
+  const [downloadError, setDownloadError] = useState(false)
+  const asset = entry.path + '-map.svg'
+  const name = entry.slug + '-map'
+
+  async function savePng() {
+    setDownloadError(false)
+    try {
+      const { saveFigure } = await import('@/components/graphics/saveFigure')
+      if (viewport.current) await saveFigure(viewport.current, 'png', name, true, asset)
+    } catch {
+      setDownloadError(true)
+    }
+  }
 
   useEffect(() => { dialog.current?.showModal() }, [])
 
@@ -35,10 +49,11 @@ export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; o
         <div ref={viewport} tabIndex={0} role="region" aria-label="Enlarged structure"
           className="mx-auto aspect-[420/280] w-full max-w-[72dvh] overflow-auto overscroll-contain focus-visible:-outline-offset-4">
           <div className="relative aspect-[420/280] overflow-hidden" style={{ width: zoom * 100 + '%' }}>
-            <Image src={entry.path + '-map.svg'} width={420} height={540} unoptimized alt={entry.name + ' enlarged map'} className="absolute -top-[35.714%] w-full" />
+            <Image src={asset} width={420} height={540} unoptimized alt={entry.name + ' enlarged map'} className="absolute -top-[35.714%] w-full" />
           </div>
         </div>
       </div>
+      <MapLegend formula={entry.formula} />
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
         <div>
           <strong>{entry.mass} Da</strong>
@@ -49,7 +64,11 @@ export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; o
           <button className="reference-link tabular-nums" aria-label="Reset zoom" onClick={() => resize(1)}>{zoom * 100}%</button>
           <button className="reference-link disabled:opacity-40" disabled={zoom === 5} aria-label="Zoom in" onClick={() => resize(zoom + 0.5)}><Plus size={16} /></button>
         </div>
-        <a href={entry.path + '-map.svg'} download className="reference-button"><Download size={16} /> Save SVG</a>
+        <div className="flex flex-wrap gap-2">
+          <a href={asset} download={`americanpeptide-${name}.svg`} className="reference-button"><Download size={16} /> Save SVG</a>
+          <button onClick={savePng} className="reference-button"><Download size={16} /> Save PNG</button>
+        </div>
+        {downloadError && <p role="alert" className="text-sm">Could not save the PNG. Try the SVG instead.</p>}
       </div>
       <div className="border-t border-hairline px-4 py-3 text-sm sm:px-6">
         {!monograph && <Link href={'/catalog/' + entry.slug} className="font-semibold text-accent hover:underline">View {entry.name} monograph →</Link>}

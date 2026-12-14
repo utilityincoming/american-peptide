@@ -60,3 +60,9 @@ For the standalone NAD+ monograph, use CID 5892 and run `node --experimental-str
 The comparison view at `/research-atlas/compare` combines 20 existing illustrated records with the 80 structure-only entries in `src/lib/atlas-expansion.ts`. For the latter, use the same PubChem input format and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --expanded`. The thumbnails and downloadable SVGs use the existing map generator. No new receptor or pathway assignments are implied.
 
 The highest registered phase filter uses the saved ClinicalTrials.gov records. It describes the available study records, not evidence quality, efficacy or approval. Mass bars share one linear scale. The molecular maps are independently fitted to their frames.
+
+## Catalog 2D structures
+
+The separate structure card uses the original 600 × 600 PubChem PNG from `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{CID}/PNG?image_size=600x600`. The CID filename under `public/structures` follows the verified catalog identity. Keep the reviewed Apelin-13 WebP and custom sequence diagrams separate. Live compound search can request structures outside the catalog.
+
+When adding or replacing an image, check the compound, molecular form and depiction against the PubChem record. Record the SHA-256 of the original file under its catalog slug in `src/components/structure-digests.json`. Run `npx vitest run src/components/specimen-rendering.test.ts src/lib/atlas-expansion.test.ts` to check identity, file integrity, dimensions and map legends.

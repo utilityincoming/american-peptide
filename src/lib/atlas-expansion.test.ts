@@ -1,4 +1,4 @@
-import { mapSummary } from './map-summary'
+import { atoms as palette, mapSummary } from './map-summary'
 import { relatedMaps } from './map-guides'
 import { mapEntry } from './map-entries'
 import { readFileSync } from 'node:fs'
@@ -41,7 +41,14 @@ it('links every comparison map to a distinct monograph and its PubChem deposit',
     expect(mapBase(slug)).toBe(dir + '/' + slug)
     for (const kind of ['map', 'thumb']) {
       const svg = readFileSync(`public${dir}/${slug}-${kind}.svg`, 'utf8')
-      expect(svg, slug).toContain('PubChem CID ' + cid.value)
+      expect(svg, slug).toContain(`PubChem CID ${cid.value} · https://pubchem.ncbi.nlm.nih.gov/compound/${cid.value} ·`)
+      expect(svg, slug).toContain(kind === 'map' ? 'viewBox="0 0 420 540"' : 'viewBox="0 0 100 100"')
+      if (kind === 'map') {
+        const elements = new Set(formula.value.match(/[A-Z][a-z]?/g))
+        for (const [symbol, label, color] of palette) {
+          expect(svg.includes(`fill="${color}"/><text`) && svg.includes(`>${label}</text>`), slug + ' ' + symbol).toBe(elements.has(symbol))
+        }
+      }
       expect(svg, slug).toContain('Research use only')
       expect(svg, slug).toContain('data-atoms="' + atoms + '"')
     }
