@@ -13,7 +13,8 @@ export function useAtlasSearch() {
   return useSyncExternalStore(subscribe, () => location.search, () => '')
 }
 
-export function pushAtlasView(href: string) {
-  window.history.pushState(null, '', href)
+export function pushAtlasView(href: string, replace = false) {
+  if (replace) window.history.replaceState(null, '', href)
+  else window.history.pushState(null, '', href)
   window.dispatchEvent(new Event('atlaschange'))
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { breadcrumbJsonLd } from '@/lib/schema'
-import { mapBase, mapPath, mapSlugs } from '@/lib/map-comparison'
-import { getCompoundRecord } from '@/lib/compound-records'
-import { evidenceSnapshot } from '@/lib/evidence-snapshot'
+import { mapPath } from '@/lib/map-comparison'
+import { mapEntries } from '@/lib/map-entries'
 import PairExplorer from './PairExplorer'
 
 const title = 'Compare peptide molecular maps'
@@ -22,20 +21,10 @@ export default function Page() {
     { name: 'Research atlas', path: '/research-atlas' },
     { name: title, path: mapPath },
   ])
-  const entries = [...mapSlugs].map(slug => {
-    const record = getCompoundRecord(slug)!
-    const { name, pubchemCid, molecularFormula, molecularWeight } = record
-    if (!('value' in pubchemCid && 'value' in molecularFormula && 'value' in molecularWeight)) throw new Error(slug)
-    return {
-      name, slug, path: mapBase(slug), mass: molecularWeight.value, formula: molecularFormula.value,
-      pmid: record.pmids.items[0]?.pmid, nct: record.trials.items[0]?.nctId,
-      cid: pubchemCid.value, evidence: evidenceSnapshot(record),
-    }
-  }).sort((a, b) => a.name.localeCompare(b.name))
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <PairExplorer entries={entries} />
+      <PairExplorer entries={mapEntries()} />
     </>
   )
 }
