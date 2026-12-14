@@ -1,7 +1,8 @@
-import { relatedMaps } from '@/lib/map-guides'
-import { mapHref, mapSlugs } from '@/lib/map-comparison'
+import { MapCollections, MonographMap, RelatedStructures } from '@/components/graphics/MonographMap'
+import { formulaParts } from '@/lib/chemical-formula'
+import { mapSlugs } from '@/lib/map-comparison'
 import { hasAtlasFigures } from '@/lib/atlas-figures'
-import { AtlasArtwork, AtlasEvidence } from '@/components/graphics/AtlasFigures'
+import { AtlasMechanism, AtlasEvidence } from '@/components/graphics/AtlasFigures'
 import HelixHero from '@/components/graphics/HelixHero'
 import { GlassArt } from '@/components/graphics/GlassArt'
 import { monographArt } from '@/lib/monograph-art'
@@ -154,6 +155,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const record = recordOf(peptide.slug)
   const view = presentCompound(record)
   const art = monographArt(peptide)
+  const hasMap = mapSlugs.has(peptide.slug)
   const atlasSlug = hasAtlasFigures(peptide.slug) ? peptide.slug : null
   const incretin = incretinFor(peptide.slug)
   const approval = view.spec.find(row => row.key === 'approvalStatus')
@@ -372,16 +374,21 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 loadBearing={isLoadBearing}
                 className="mt-4"
               />
+              {hasMap && <MapCollections slug={peptide.slug} />}
             </div>
             <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-5 shadow-sm sm:p-7' : 'min-w-0'}>
               {incretin && <p className="mb-3 text-micro text-accent">Compound identity</p>}
-              {atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="map" name={peptide.name} />
+              {hasMap ? <MonographMap slug={peptide.slug} />
                 : art && <GlassArt sequence={art.seed} />}
               <dl className={incretin ? 'grid grid-cols-[1.2fr_1fr] gap-x-3 border-b border-hairline' : 'grid grid-cols-2 border-b border-hairline sm:grid-cols-3'}>
                 {keyFacts.map(([label, value]) => (
                   <div key={label} className="border-t border-hairline py-3">
                     <dt className="text-micro text-ink-muted">{label}</dt>
-                    <dd className="mt-1 font-scientific text-body font-semibold text-ink wrap-anywhere">{value}</dd>
+                    <dd className="mt-1 font-scientific text-body font-semibold text-ink tabular-nums wrap-anywhere">
+                      {hasMap && label === 'Formula' ? formulaParts(value).map((part, i) =>
+                        part.subscript ? <sub key={i}>{part.text}</sub> : part.text
+                      ) : value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -569,11 +576,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             <div id="specification" className="monograph-section">
               <div className="reference-panel mb-4">
                 <EvidenceLine record={evidenceSnapshot(record)} />
-                {mapSlugs.has(peptide.slug) && (
-                  <Link className="reference-link mt-3 mr-2" href={mapHref([peptide.slug, relatedMaps(peptide.slug)[0].id])}>Compare {peptide.name} molecular maps</Link>
-                )}
                 {atlasSlug && <Link className="reference-link mt-3" href={'/research-atlas?compound=' + atlasSlug}>Explore {peptide.name} in the atlas</Link>}
                 <p className="mt-2 text-sm text-ink-muted">Counts cover the saved records only. Registration and phase do not establish efficacy.</p>
+                {hasMap && <RelatedStructures slug={peptide.slug} />}
               </div>
               <CompoundDossier view={view} compare={compareRows} embedded />
             </div>
@@ -592,7 +597,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.mechanism && (
               <Block id="mechanism" title="Mechanism">
-                {atlasSlug ? <AtlasArtwork slug={atlasSlug} kind="mechanism" name={peptide.name} /> : <PathwayDiagram peptide={peptide} />}
+                {atlasSlug ? <AtlasMechanism slug={atlasSlug} name={peptide.name} /> : <PathwayDiagram peptide={peptide} />}
                 <p className="text-body text-ink-muted">
                   {peptide.mechanism}
                 </p>

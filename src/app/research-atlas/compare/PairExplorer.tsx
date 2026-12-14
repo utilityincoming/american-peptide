@@ -9,9 +9,9 @@ import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapPair } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
-import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
+import { atoms, mapSummary, phase, type Molecule } from '@/lib/map-summary'
 import { relatedMaps } from '@/lib/map-guides'
-import { atoms, MapViewer } from '../MapViewer'
+import { MapViewer } from '../MapViewer'
 import ComparisonSheet from './ComparisonSheet'
 
 const lanes = ['A', 'B']

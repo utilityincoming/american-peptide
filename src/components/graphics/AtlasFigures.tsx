@@ -47,32 +47,27 @@ function mechanism(slug: AtlasSlug) {
   }
 }
 
-export function AtlasArtwork({ slug, kind, name }: { slug: AtlasSlug; kind: 'map' | 'mechanism'; name: string }) {
-  const map = kind === 'map'
+export function AtlasMechanism({ slug, name }: { slug: AtlasSlug; name: string }) {
   const incretin = incretinFor(slug)
   const folder = atlasPath(slug)
-  const asset = map ? 'map' : folder === '/graphics/gh' ? 'receptor' : 'mechanism'
-  const label = map ? 'molecular map' : asset === 'receptor' ? 'receptor pathway' : 'mechanism diagram'
-  const [description, caption] = map
-    ? ['Heavy atom connectivity from PubChem.', slug === 'ghk-cu'
-      ? 'PubChem depicts an anion. The formula and mass describe the neutral copper complex. Hydrogen atoms and coordination geometry are omitted.'
-      : 'Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.']
-    : mechanism(slug)
+  const asset = folder === '/graphics/gh' ? 'receptor' : 'mechanism'
+  const label = asset === 'receptor' ? 'receptor pathway' : 'mechanism diagram'
+  const [description, caption] = mechanism(slug)
   return (
-    <figure className="mx-auto mb-5 max-w-[420px]" data-figure={incretin && !map ? 'receptors' : undefined}>
+    <figure className="mx-auto mb-5 max-w-[420px]" data-figure={incretin ? 'receptors' : undefined}>
       <FigureDownloads portrait name={`${slug}-${asset}`} label={label} assetUrl={`${folder}/${slug}-${asset}.svg`}>
-        {incretin && !map ? (
+        {incretin ? (
           <div className="bg-panel p-2"><ReceptorPanel compound={incretin} /></div>
         ) : (
-          <Image unoptimized src={`${folder}/${slug}-${incretin ? 'thumb' : asset}.svg`}
-            width={420} height={incretin ? 420 : 540}
-            className={incretin ? 'h-52 w-full bg-[#fffcf4] object-contain sm:h-60' : 'h-auto w-full'}
+          <Image unoptimized src={`${folder}/${slug}-${asset}.svg`}
+            width={420} height={540}
+            className="h-auto w-full"
             alt={`${name} · ${description}`} />
         )}
       </FigureDownloads>
       <figcaption className="border-t border-hairline pt-3 text-small leading-relaxed text-ink-muted">
         {caption}
-        {!map && diagramSources(slug).map(({ label, href }) => (
+        {diagramSources(slug).map(({ label, href }) => (
           <a key={href} className="ml-1 inline-block text-accent underline" href={href}>{label}</a>
         ))}
       </figcaption>
