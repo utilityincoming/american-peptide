@@ -356,6 +356,12 @@ export default async function VendorReviewPage({
         )}
 
         <p className="reference-panel mb-4">
+          {v.sourceReview && (
+            <span className="mb-2 block">
+              <strong>Website check · <time dateTime={v.sourceReview.checkedAt}>{v.sourceReview.checkedAt}</time></strong>
+              <span className="mt-1 block">{v.sourceReview.finding}</span>
+            </span>
+          )}
           <strong>{certificate}.</strong>{' '}
           {certificate === 'Lot-specific certificate' && 'A report covers one batch. Match the lot number and issue date before interpreting its results.'}
           {certificate === 'Undated certificate' && 'The report has no verified issue date. Its recency is unknown.'}

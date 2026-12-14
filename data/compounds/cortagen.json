@@ -3,20 +3,21 @@
   "name": "Cortagen",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C17H26N4O9",
+    "source": "pubchem:18439621"
   },
   "molecularWeight": {
-    "unavailable": true,
-    "reason": "No molecular weight on file from a verified source."
+    "value": 430.4,
+    "unit": "g/mol",
+    "source": "pubchem:18439621"
   },
   "cas": {
     "unavailable": true,
     "reason": "No CAS registry number on file from a verified source."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 18439621,
+    "source": "pubchem:18439621"
   },
   "sequence": {
     "value": "AEDP",

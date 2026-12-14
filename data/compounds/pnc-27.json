@@ -3,20 +3,21 @@
   "name": "PNC-27",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C188H293N53O44S",
+    "source": "pubchem:16201774"
   },
   "molecularWeight": {
-    "unavailable": true,
-    "reason": "No molecular weight on file from a verified source."
+    "value": 4032,
+    "unit": "g/mol",
+    "source": "pubchem:16201774"
   },
   "cas": {
     "unavailable": true,
     "reason": "No CAS registry number on file from a verified source."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16201774,
+    "source": "pubchem:16201774"
   },
   "sequence": {
     "unavailable": true,

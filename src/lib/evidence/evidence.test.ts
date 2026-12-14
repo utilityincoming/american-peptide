@@ -468,6 +468,14 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
     }
   })
 
+  it('keeps website checks separate from assay evidence', () => {
+    for (const vendor of VENDORS) {
+      expect(vendor.sourceReview?.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      const { sourceReview, ...withoutReview } = vendor
+      expect(vendorPurityClaim(withoutReview)).toEqual(vendorPurityClaim({ ...withoutReview, sourceReview }))
+    }
+  })
+
   it('accounts for vendors without assigning a lot date to a whole catalog', () => {
     const { reviewQueue } = runEvidenceAudit()
     expect(reviewQueue.certificates).toEqual([

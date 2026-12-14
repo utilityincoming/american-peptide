@@ -187,7 +187,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     .slice(0, 3)
     .map(t => ({ ...t, phase: t.phases, url: t.href }))
 
-  const verification = getPubchemVerification(peptide.slug)
+  const registry = getPubchemVerification(peptide.slug)
+  // The copper complexes have neutral catalog formulas and charged PubChem forms.
+  const differentForm = registry?.molecularFormula && peptide.molecularFormula &&
+    registry.molecularFormula !== peptide.molecularFormula
+  const verification = differentForm ? undefined : registry
   const mwClaim = molecularWeightClaim(verification)
   const mfClaim = molecularFormulaClaim(verification)
 
@@ -524,31 +528,38 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                 </dl>
               )}
-              {verification && (
+              {registry && (
                 <div className="mt-5 border-t border-hairline pt-4">
                   <div className="mb-2 flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={2} />
-                    <h3 className="text-small font-semibold text-accent">Chemistry verified</h3>
+                    {!differentForm && <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={2} />}
+                    <h3 className="text-small font-semibold text-accent">
+                      {differentForm ? 'Different form in PubChem' : 'Chemistry verified'}
+                    </h3>
                   </div>
+                  {differentForm && (
+                    <p className="mb-2 text-small text-ink">
+                      The catalog formula and mass describe the neutral complex. The PubChem record describes a charged form.
+                    </p>
+                  )}
                   <p className="text-small text-ink-muted">
-                    Cross-referenced against the PubChem reference record on{' '}
-                    <span className="text-ink-muted">{verification.checkedAt}</span>
-                    {verification.molecularFormula ? (
+                    PubChem record checked on{' '}
+                    <span className="text-ink-muted">{registry.checkedAt}</span>
+                    {registry.molecularFormula ? (
                       <>
                         {' '}— formula{' '}
-                        <span className="font-mono text-ink-muted">{verification.molecularFormula}</span>
+                        <span className="font-mono text-ink-muted">{registry.molecularFormula}</span>
                       </>
                     ) : null}
                     .
                   </p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                     <a
-                      href={`https://pubchem.ncbi.nlm.nih.gov/compound/${verification.cid}`}
+                      href={`https://pubchem.ncbi.nlm.nih.gov/compound/${registry.cid}`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-small font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      Verify on PubChem · CID {verification.cid}
+                      Verify on PubChem · CID {registry.cid}
                       <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
                     </a>
                     <Link

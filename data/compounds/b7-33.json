@@ -3,12 +3,13 @@
   "name": "B7-33",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C131H229N41O36S",
+    "source": "pubchem:162662592"
   },
   "molecularWeight": {
-    "unavailable": true,
-    "reason": "No molecular weight on file from a verified source."
+    "value": 2986.5,
+    "unit": "g/mol",
+    "source": "pubchem:162662592"
   },
   "cas": {
     "value": "1818415-56-3",
@@ -16,8 +17,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 162662592,
+    "source": "pubchem:162662592"
   },
   "uniprotId": {
     "value": "P04090",

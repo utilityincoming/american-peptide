@@ -1359,6 +1359,9 @@ const SEED_PEPTIDES: Peptide[] = [
   {
     slug: 'b7-33',
     name: 'B7-33',
+    pubchemCid: 162662592,
+    molecularFormula: 'C131H229N41O36S',
+    molecularWeight: 2986.5,
     aliases: ['Single-chain relaxin', 'relaxin B7-33'],
     categories: ['healing-repair'],
     shortDescription:
@@ -6118,6 +6121,9 @@ const SEED_PEPTIDES: Peptide[] = [
   {
     slug: 'pnc-27',
     name: 'PNC-27',
+    pubchemCid: 16201774,
+    molecularFormula: 'C188H293N53O44S',
+    molecularWeight: 4032,
     aliases: ['PNC27'],
     categories: ['longevity'],
     shortDescription:
@@ -6151,6 +6157,9 @@ const SEED_PEPTIDES: Peptide[] = [
   {
     slug: 'pe-22-28',
     name: 'PE 22-28',
+    pubchemCid: 165437303,
+    molecularFormula: 'C35H55N11O9',
+    molecularWeight: 773.9,
     aliases: ['PE22-28', 'spadin analog'],
     categories: ['cognitive'],
     shortDescription:
@@ -6252,6 +6261,9 @@ const SEED_PEPTIDES: Peptide[] = [
   {
     slug: 'cortagen',
     name: 'Cortagen',
+    pubchemCid: 18439621,
+    molecularFormula: 'C17H26N4O9',
+    molecularWeight: 430.4,
     aliases: ['Ala-Glu-Asp-Pro', 'AEDP'],
     categories: ['bioregulator'],
     shortDescription:
