@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ArrowLeftRight, Check, Plus, X } from 'lucide-react'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
 import { comparisonHref } from '@/lib/comparison-ids'
-import { mapHref, mapSlugs } from '@/lib/map-comparison'
+import { mapHref } from '@/lib/map-comparison'
 import { atlasPath } from '@/lib/atlas-figures'
 import type { HomeEntry } from '@/lib/home-atlas'
 import Link from './HoverPrefetchLink'
@@ -78,11 +78,7 @@ export function AtlasIndex({ entries }: Props) {
       <p className="text-micro text-action">Selected papers · {entries.length} compounds</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h2 id="atlas-title" className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
-        <div className="flex flex-wrap gap-2">
-          <Link className="reference-link" href="/research-atlas/collections">Browse collections</Link>
-          <Link className="reference-link" href="/research-atlas/gallery">Molecular gallery · {mapSlugs.size} structures</Link>
-          <Link className="reference-link" href="/research-atlas">Explore connections in the atlas →</Link>
-        </div>
+        <Link className="reference-link" href="/research-atlas#connections">Explore connections in the atlas →</Link>
       </div>
       <p className="mt-3 max-w-3xl text-ink-muted">
         Filter by study setting or publication type. Select two compounds to compare them side by side.
