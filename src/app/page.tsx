@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import { mapBase, mapHref, mapSlugs } from '@/lib/map-comparison'
 import { catalogEvidence, matchesEvidence } from '@/lib/catalog-evidence'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
@@ -114,6 +116,20 @@ export default async function HomePage() {
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
+        <Link href={mapHref(['semaglutide', 'tirzepatide'])} className="group grid items-center gap-4 rounded-lg border border-hairline bg-panel p-5 hover:border-accent sm:grid-cols-[1fr_auto] sm:px-8">
+          <div>
+            <p className="text-micro text-action">Molecular maps · {mapSlugs.size} compounds</p>
+            <h2 className="mt-2 font-serif text-2xl sm:text-3xl">Semaglutide and tirzepatide</h2>
+            <p className="mt-2 text-sm text-ink-muted">Compare formulas, molecular mass and study records side by side.</p>
+            <span className="mt-3 inline-flex items-center gap-2 font-semibold text-accent group-hover:underline">Compare maps <ArrowRight size={16} /></span>
+          </div>
+          <div className="grid grid-cols-2 divide-x divide-hairline overflow-hidden rounded-md border border-hairline bg-[#fffcf4]">
+            {['semaglutide', 'tirzepatide'].map(slug => (
+              <Image key={slug} alt="" unoptimized width={132} height={132} src={mapBase(slug) + '-thumb.svg'} className="mx-auto w-full max-w-36" />
+            ))}
+          </div>
+        </Link>
+
         <AtlasIndex entries={homeAtlas} />
 
         <section id="agent" aria-labelledby="agent-title" className="grid scroll-mt-24 gap-8 border-y border-hairline bg-wash p-5 sm:p-8 lg:grid-cols-[1.35fr_1fr]">

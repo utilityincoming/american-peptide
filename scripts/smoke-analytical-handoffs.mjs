@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
@@ -111,6 +112,16 @@ try {
   assert.equal(await page.getByRole('link', { name: 'Compare evidence', exact: true }).getAttribute('href'),
     '/catalog/compare?ids=ss-31,glutathione')
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download sheet' }).click()
+  const sheet = await download
+  assert.equal(sheet.suggestedFilename(), 'ss-31-vs-glutathione.html')
+  const offline = await browser.newPage({ offline: true })
+  await offline.setContent(await readFile(await sheet.path(), 'utf8'))
+  assert.equal(await offline.locator('article img').evaluateAll(images => images.filter(img => img.naturalWidth > 0).length), 2)
+  assert.equal(await offline.locator('a[href*="pubmed.ncbi.nlm.nih.gov"]').count(), 2)
+  assert.equal(await offline.getByText('Research use only.', { exact: true }).count(), 1)
+  await offline.close()
   console.log('Analytical handoffs passed on ' + origin)
 } finally {
   await browser.close()

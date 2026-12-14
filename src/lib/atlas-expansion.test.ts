@@ -1,6 +1,9 @@
+import { mapSummary } from './map-summary'
+import { relatedMaps } from './map-guides'
+import { evidenceSnapshot } from './evidence-snapshot'
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { mapHref, mapPair, mapSlugs } from './map-comparison'
+import { mapBase, mapHref, mapPair, mapSlugs } from './map-comparison'
 import { atlasPath, atlasSlugs, hasAtlasFigures } from './atlas-figures'
 import { expandedMaps } from './atlas-expansion'
 import { getCompoundRecord } from './compound-records'
@@ -37,4 +40,31 @@ it('preserves ordered pairs and always supplies two distinct known structures', 
   }
   expect(mapPair(null)).toEqual(['semaglutide', 'liraglutide'])
   expect(mapPair('unknown,ss-31,ss-31,ghk-cu,vip')).toEqual(['ss-31', 'ghk-cu'])
+})
+
+it('offers a valid distinct starting comparison for every illustrated monograph', () => {
+  for (const slug of mapSlugs) {
+    const suggestions = relatedMaps(slug)
+    expect(suggestions.length, slug).toBeGreaterThan(0)
+    for (const { id } of suggestions) {
+      expect(mapSlugs.has(id)).toBe(true)
+      expect(id).not.toBe(slug)
+    }
+  }
+})
+
+it('reports signed changes, two-letter elements and equal masses without ranking evidence', () => {
+  function entry(slug: string) {
+    const record = getCompoundRecord(slug)!
+    const { molecularFormula, molecularWeight } = record
+    if (!('value' in molecularFormula && 'value' in molecularWeight)) throw new Error(slug)
+    return { slug, name: record.name, formula: molecularFormula.value, mass: molecularWeight.value,
+      evidence: evidenceSnapshot(record), path: mapBase(slug), cid: 1 }
+  }
+  const pair = [entry('ghk-cu'), entry('epitalon')]
+  const result = mapSummary(pair)
+  expect(result.formula).toContain('Cu −1')
+  expect(result.mass).toContain('11.56 Da lighter')
+  expect(mapSummary(pair.reverse()).formula).toContain('Cu +1')
+  expect(mapSummary([entry('hexarelin'), entry('argireline')]).mass).toContain('equal')
 })
