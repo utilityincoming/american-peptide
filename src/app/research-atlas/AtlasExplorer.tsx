@@ -3,9 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { pushAtlasView, useAtlasSearch } from './use-atlas-search'
-import { mapHref, mapSlugs } from '@/lib/map-comparison'
+import { mapHref } from '@/lib/map-comparison'
 import { atlasHref, initial, lenses, resolveAtlas, type Lens } from '@/lib/atlas-view'
-import ReferenceHeader from '@/components/ReferenceHeader'
 import CopyComparison from '@/components/CopyComparison'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Network, Orbit, Layers } from 'lucide-react'
 import { atlasPath, type AtlasSlug } from '@/lib/atlas-figures'
@@ -66,8 +65,12 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
-      <ReferenceHeader label={`AmericanPeptide / ${entries.length} illustrated compounds`} title="Research atlas" actions={
+    <section id="connections" aria-labelledby="connections-title" className="mt-10 scroll-mt-24 border-t border-hairline-strong pt-7">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="connections-title" className="font-serif text-3xl font-medium tracking-tight">Research connections</h2>
+          <p className="mt-2 text-ink-muted">Explore receptors, mechanisms and selected studies for {entries.length} compounds.</p>
+        </div>
         <div className="flex w-full flex-wrap items-end gap-3 sm:w-auto">
           <label className="grid min-w-0 flex-1 gap-1 text-xs font-medium text-ink-muted sm:w-60 sm:flex-none">
             Jump to compound
@@ -84,13 +87,9 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
             <CopyComparison href={href} subject="atlas view" />
           </div>
         </div>
-      }>
-        Select a molecule to explore its connections and read the study behind it.
-      </ReferenceHeader>
+      </div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Link className="reference-link" href="/research-atlas/collections">Atlas collections</Link>
-        <Link className="reference-link" href="/research-atlas/gallery">Molecular gallery</Link>
-        <Link className="reference-link" href={mapHref([active.slug])}>Compare {mapSlugs.size} molecular maps <ArrowRight size={16} /></Link>
+        <Link className="reference-link" href={mapHref([active.slug])}>Compare {active.name} <ArrowRight size={16} /></Link>
         <div role="group" aria-label="Group compounds by" className="flex w-full justify-between gap-1 sm:w-auto sm:gap-3">
           {lenses.map((key, i) => {
             const Icon = icons[i]
@@ -193,6 +192,6 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
         </article>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-ink-muted">Research use only. Maps show heavy atom connectivity and omit bond order and stereochemistry. Study settings describe the selected paper only.</p>
-    </div>
+    </section>
   )
 }
