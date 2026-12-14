@@ -150,7 +150,7 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
           Linked zoom
           <div className="flex rounded-lg border border-hairline bg-panel">
             <button className={control} disabled={!maps || zoom === 1} aria-label="Zoom both out" onClick={() => resize(zoom - 0.5)}><Minus size={16} /></button>
-            <button className={control + ' w-16 tabular-nums'} aria-label="Reset linked zoom" onClick={() => resize(1)}>{zoom * 100}%</button>
+            <button className={control + ' w-16 tabular-nums'} aria-label={'Reset linked zoom · ' + zoom * 100 + '%'} onClick={() => resize(1)}>{zoom * 100}%</button>
             <button className={control} disabled={!maps || zoom === 5} aria-label="Zoom both in" onClick={() => resize(zoom + 0.5)}><Plus size={16} /></button>
           </div>
         </div>
