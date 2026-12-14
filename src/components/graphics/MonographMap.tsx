@@ -1,0 +1,84 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { Maximize2 } from 'lucide-react'
+import { atoms } from '@/lib/map-summary'
+import { mapEntry } from '@/lib/map-entries'
+import { mapHref } from '@/lib/map-comparison'
+import { collections, relatedMaps } from '@/lib/map-guides'
+import { galleryHref } from '@/lib/map-gallery'
+import FigureDownloads from './FigureDownloads'
+import MapZoom from './MapZoom'
+
+function collectionHref(slug: string, collection: string) {
+  return galleryHref({ collection, ids: [slug], q: '', mass: '', sort: '' })
+}
+
+export function MonographMap({ slug }: { slug: string }) {
+  const { name, path, formula, mass, cid } = mapEntry(slug)
+  const elements = new Set(formula.match(/[A-Z][a-z]?/g))
+  return (
+    <figure className="mb-4" aria-label={name + ' molecular map'}>
+      <FigureDownloads portrait name={slug + '-map'} label="molecular map" assetUrl={path + '-map.svg'}>
+        <div className="overflow-hidden rounded-md border border-hairline">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 bg-panel px-3 py-2">
+            <span className="text-micro text-ink-muted">Molecular map</span>
+            <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="text-small font-medium text-accent hover:underline">PubChem CID {cid} ↗</a>
+          </div>
+          <MapZoom entry={{ slug, name, path, formula, mass, cid }}>
+            <span className="relative mx-auto block aspect-[420/280] w-full max-w-[360px] overflow-hidden">
+              <Image unoptimized loading="eager" src={path + '-map.svg'} width={420} height={540}
+                className="absolute -top-[35.714%] w-full" alt={name + ' · Heavy atom connectivity from PubChem.'} />
+            </span>
+            <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-sm bg-[#fffcf4] px-1 text-xs font-semibold print:hidden">
+              <Maximize2 size={14} /> Enlarge
+            </span>
+          </MapZoom>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 border-t border-[#cad8d9] bg-[#f4f2e9] px-3 py-2 text-xs text-[#102e4b]">
+            {atoms.filter(([symbol]) => elements.has(symbol)).map(([symbol, label, color]) => (
+              <span key={symbol} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: color }} />{label}</span>
+            ))}
+          </div>
+        </div>
+      </FigureDownloads>
+      <figcaption className="text-small leading-relaxed text-ink-muted">
+        {slug === 'ghk-cu' && 'PubChem depicts an anion. The formula and mass describe the neutral copper complex. Coordination geometry is omitted. '}
+        Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.
+      </figcaption>
+    </figure>
+  )
+}
+
+export function MapCollections({ slug }: { slug: string }) {
+  const groups = collections.filter(group => group.members.includes(slug))
+  return (
+    <div className="mt-5 flex flex-wrap gap-2">
+      {groups.map(({ key, label }) => (
+        <Link key={key} className="reference-link" href={collectionHref(slug, key)}>Gallery · {label} ↗</Link>
+      ))}
+      <a className="reference-link" href="#related-structures">Related structures ↓</a>
+    </div>
+  )
+}
+
+export function RelatedStructures({ slug }: { slug: string }) {
+  const related = relatedMaps(slug)
+  return (
+    <div id="related-structures" className="mt-4 scroll-mt-24 border-t border-hairline pt-4">
+      <p className="text-micro text-ink-muted">Related structures</p>
+      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        {related.map(({ id, label }) => {
+          const entry = mapEntry(id)
+          return (
+            <Link key={id} href={mapHref([slug, id])} className="flex items-center gap-3 rounded-md border border-hairline bg-panel p-2 hover:border-accent">
+              <Image unoptimized src={entry.path + '-thumb.svg'} width={56} height={56} alt="" className="shrink-0 rounded-sm" />
+              <span>
+                <span className="block text-xs text-ink-muted">{label}</span>
+                <span className="font-semibold text-accent">Compare with {entry.name} →</span>
+              </span>
+            </Link>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

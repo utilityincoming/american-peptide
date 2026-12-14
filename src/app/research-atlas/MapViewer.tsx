@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Download, Minus, Plus, X } from 'lucide-react'
-import type { Molecule } from '@/lib/map-summary'
+import type { MapIdentity } from '@/lib/map-summary'
 
-export const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319']]
-
-export function MapViewer({ entry, onClose }: { entry: Molecule; onClose: () => void }) {
+export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; onClose: () => void; monograph?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
   const [zoom, setZoom] = useState(1)
@@ -54,7 +52,7 @@ export function MapViewer({ entry, onClose }: { entry: Molecule; onClose: () => 
         <a href={entry.path + '-map.svg'} download className="reference-button"><Download size={16} /> Save SVG</a>
       </div>
       <div className="border-t border-hairline px-4 py-3 text-sm sm:px-6">
-        <Link href={'/catalog/' + entry.slug} className="font-semibold text-accent hover:underline">View {entry.name} monograph →</Link>
+        {!monograph && <Link href={'/catalog/' + entry.slug} className="font-semibold text-accent hover:underline">View {entry.name} monograph →</Link>}
         <p className="mt-2 text-ink-muted">
           {entry.slug === 'ghk-cu' && 'Anion map with dashed copper contacts. Formula and mass refer to the neutral form. '}
           Heavy atoms only. Bond order and stereochemistry omitted. Research use only.

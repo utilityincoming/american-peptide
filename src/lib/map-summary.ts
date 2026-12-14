@@ -13,6 +13,10 @@ export type Molecule = {
   nct?: string
 }
 
+export const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319']]
+
+export type MapIdentity = Pick<Molecule, 'slug' | 'name' | 'path' | 'cid' | 'formula' | 'mass'>
+
 export const phase = (m: Molecule) => stages.find(([id]) => id === m.evidence.stage)![1]
 
 function composition(formula: string) {

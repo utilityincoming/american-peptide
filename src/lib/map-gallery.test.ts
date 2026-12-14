@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { collections, relatedMaps } from './map-guides'
 import { mapEntries } from './map-entries'
 import { galleryHref, galleryMatches, galleryPath, galleryView } from './map-gallery'
 
@@ -29,4 +30,28 @@ it('partitions the whole library by mass and sorts without mutating source order
   expect(results('?sort=heavy')).toEqual(entries.slice().sort((a, b) => b.mass - a.mass))
   expect(results('?sort=light')).toEqual(entries.slice().sort((a, b) => a.mass - b.mass))
   expect(entries).toEqual(original)
+})
+
+it('round-trips every collection and includes each selected monograph', () => {
+  expect(new Set(collections.map(group => group.key)).size).toBe(collections.length)
+  const covered = new Set<string>()
+  for (const { key, members } of collections) {
+    expect(members.length).toBeGreaterThan(1)
+    const view = galleryView('?collection=' + key + '&ids=' + members[0])
+    expect(view.collection).toBe(key)
+    expect(new URL(galleryHref(view), 'https://americanpeptide.com').searchParams.get('collection')).toBe(key)
+    expect(galleryMatches(entries, view).map(m => m.slug).sort()).toEqual([...members].sort())
+    for (const slug of members) covered.add(slug)
+  }
+  expect(covered).toEqual(new Set(entries.map(m => m.slug)))
+  for (const slug of covered) {
+    const related = relatedMaps(slug).map(m => m.id)
+    expect(new Set(related).size).toBe(related.length)
+  }
+})
+
+it('combines collection, mass and query filters and ignores unknown collections', () => {
+  expect(results('?collection=incretins&mass=large&q=tirz').map(m => m.slug)).toEqual(['tirzepatide'])
+  expect(results('?collection=incretins&mass=small')).toEqual([])
+  expect(results('?collection=unknown')).toEqual(results(''))
 })
