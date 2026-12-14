@@ -23,6 +23,7 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import Module from 'node:module'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { Peptide } from '../src/lib/peptides'
@@ -75,7 +76,7 @@ if (CACHE) mkdirSync(CACHE, { recursive: true })
 // ── HTTP (cached, polite, retried) ───────────────────────────────────────────
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 async function getJson(url: string): Promise<unknown | null> {
-  const key = CACHE ? path.join(CACHE, Buffer.from(url).toString('base64url').slice(0, 200) + '.json') : null
+  const key = CACHE ? path.join(CACHE, createHash('sha256').update(url).digest('hex') + '.json') : null
   if (key && existsSync(key)) return JSON.parse(readFileSync(key, 'utf8'))
   for (let i = 0; i < 5; i++) {
     const res = await fetch(url, { headers: { 'user-agent': 'research-catalog-seed/1.0' } }).catch(() => null)
@@ -336,19 +337,29 @@ async function build(p: Peptide) {
 
   // Trials: ClinicalTrials.gov by intervention, filtered to the compound.
   const ts = terms(p)
+  // Broad terms also return GLP-1 drugs and GnRH agonists unrelated to the named intervention.
+  const exactNames: Record<string, string[]> = {
+    glucagon: ['glucagon', 'glucagen', 'baqsimi', 'gvoke'],
+    gonadorelin: ['gonadorelin', 'gonadorelin acetate', 'gonadorelin hydrochloride', 'factrel'],
+  }
+  const names = exactNames[p.slug]
+  const intervention: Record<string, string> = names
+    ? { 'query.term': names.map(name => 'AREA[InterventionName]COVERAGE[FullMatch]"' + name + '"').join(' OR ') }
+    : { 'query.intr': ts.map(quote).join(' OR ') }
   const ctQuery =
     'https://clinicaltrials.gov/api/v2/studies?' +
-    new URLSearchParams({ 'query.intr': ts.map(quote).join(' OR '), fields: 'NCTId,BriefTitle,Phase,OverallStatus,Condition,InterventionName', pageSize: '1000', countTotal: 'true' })
+    new URLSearchParams({ ...intervention, fields: 'NCTId,BriefTitle,Phase,OverallStatus,Condition,InterventionName', pageSize: '1000', countTotal: 'true' })
   type Study = { protocolSection: Record<string, Record<string, unknown>> }
   const studies: Study[] = []
   for (let token: string | undefined, page = 0; page < 20; page++) {
-    const ct = (await getJson(token ? `${ctQuery}&pageToken=${token}` : ctQuery)) as { studies?: Study[]; nextPageToken?: string }
+    const ct = (await getJson(token ? `${ctQuery}&pageToken=${encodeURIComponent(token)}` : ctQuery)) as { studies?: Study[]; nextPageToken?: string }
     studies.push(...(ct.studies ?? []))
     token = ct.nextPageToken
     if (!token) break
   }
   const res = ts.map(wordRe)
-  const matched = studies.filter((s) =>
+  const unique = new Map(studies.map(s => [s.protocolSection.identificationModule.nctId, s]))
+  const matched = names ? [...unique.values()] : [...unique.values()].filter((s) =>
     ((s.protocolSection.armsInterventionsModule?.interventions as { name?: string }[] | undefined) ?? []).some((i) => res.some((r) => r.test((i.name ?? '').toLowerCase()))),
   )
   const trialItems = matched
@@ -400,7 +411,7 @@ async function build(p: Peptide) {
       query: ctQuery,
       retrieved: TODAY,
       matched: matched.length,
-      selection: 'Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.',
+      selection: names ? 'Exact intervention name or listed brand or salt, highest phase first and then descending NCT ID, capped at 25.' : 'Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.',
       items: trialItems,
     },
     pmids: {

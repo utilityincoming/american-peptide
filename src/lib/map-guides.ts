@@ -31,9 +31,23 @@ export const collections = [
   { key: 'disulfide', label: 'Disulfide-containing peptides', members: ['somatostatin', 'adipotide', 'oxytocin', 'vasopressin'] },
 ]
 
+export function collectionMatches(names: Record<string, string>, query: string) {
+  const normalize = (s: string) => s.toLowerCase().replace(/[\s,‐‑–—-]+/g, '')
+  const term = normalize(query)
+  return collections.filter(({ key, label, members }) =>
+    [key, label, ...members, ...members.map(id => names[id])].some(value => normalize(value).includes(term)),
+  )
+}
+
 export function relatedMaps(slug: string) {
-  const matches = collections.flatMap(({ label, members }) => members.includes(slug)
-    ? members.filter(id => id !== slug).map(id => ({ id, label }))
-    : [])
-  return matches.filter((item, i) => matches.findIndex(other => other.id === item.id) === i)
+  const shared = new Map<string, string[]>()
+  for (const { label, members } of collections) {
+    if (!members.includes(slug)) continue
+    for (const id of members) {
+      if (id !== slug) shared.set(id, [...(shared.get(id) ?? []), label])
+    }
+  }
+  // Prefer multiple shared features, preserving editorial order for ties.
+  return [...shared].sort((a, b) => b[1].length - a[1].length)
+    .map(([id, labels]) => ({ id, label: labels.join(' · ') }))
 }

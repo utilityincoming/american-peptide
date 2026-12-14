@@ -9,6 +9,7 @@ import { galleryHref, galleryMatches, galleryView, masses, orders } from '@/lib/
 import { collections } from '@/lib/map-guides'
 import { mapHref } from '@/lib/map-comparison'
 import { atoms, type Molecule } from '@/lib/map-summary'
+import MapSources from '../MapSources'
 import { MapViewer } from '../MapViewer'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 
@@ -107,6 +108,7 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
                     {picked ? <Check size={15} /> : <Plus size={15} />}Compare
                   </button>
                 </div>
+                <MapSources entry={m} />
               </div>
             </article>
           )
