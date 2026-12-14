@@ -24,7 +24,7 @@ it('renders the entire filtered HTTP response at the capture time', async () => 
 
 it('keeps spaces across inline markup in developer prose', () => {
   const blocks = html.match(/<(?:h[1-3]|p)\b[^>]*>[^]*?<\/(?:h[1-3]|p)>/g)!
-  const prose = blocks.map(block => block.replace(/<code\b[^>]*>[^]*?<\/code>/g, ' ').replace(/<[^>]*>/g, '')).join('\n')
+  const prose = blocks.map(block => block.split(/<code\b[^>]*>[^]*?<\/code>|<[^>]*>/g).join('')).join('\n')
   expect(prose).toContain('The open peptide catalog API')
   expect(prose).toContain('the Anonymous')
   expect(prose).toContain('credit AmericanPeptide.com')

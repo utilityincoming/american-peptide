@@ -1,9 +1,24 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
+import { createServer } from 'vite'
+import { NextRequest } from 'next/server.js'
 
-const [origin = 'http://localhost:3000', version, change] = process.argv.slice(2)
+const [version, change] = process.argv.slice(2)
+// Use the same TypeScript loader as the test suite. No external service or
+// running dev server is needed to produce a release from this checkout.
+const server = await createServer({
+  configFile: false,
+  resolve: { alias: { '@': resolve('src') } },
+  server: { middlewareMode: true, hmr: false, watch: null },
+  appType: 'custom',
+})
+const { GET } = await server.ssrLoadModule('/src/app/api/catalog/route.ts')
+const { openApiSpec } = await server.ssrLoadModule('/src/lib/openapi.ts')
+await server.close()
+
 async function get(path) {
-  const response = await fetch(new URL(path, origin))
+  const response = await GET(new NextRequest('https://americanpeptide.com' + path))
   assert.equal(response.status, 200, path)
   return response.json()
 }
@@ -18,7 +33,7 @@ if (version) {
   assert.equal(new Date(date).toISOString().slice(0, 10), date)
   assert.ok(change, 'Supply a changelog entry')
   const { count, peptides } = await get('/api/catalog')
-  const { properties } = (await get('/openapi.json')).components.schemas.Peptide
+  const { properties } = openApiSpec().components.schemas.Peptide
   assert.equal(count, peptides.length)
   const fields = Object.keys(properties)
   for (const row of peptides) assert.deepEqual(Object.keys(row).sort(), fields.toSorted())

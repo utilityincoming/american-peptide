@@ -11,14 +11,14 @@ except where separately licensed. See [LICENSE](LICENSE).
 
 ## Verify documentation
 
-With Node.js 24+, run `npm ci` and `npm run dev`. In a second terminal run
+With Node.js 24+, run `npm ci`, then
 `node scripts/capture-catalog.mjs` to refresh the full developer example,
 then `npm test`. The test replays the capture time for the request timestamp.
 Run `npm run lint` and `npm run build` before publishing.
 
 ## Publish a dataset release
 
-1. Run `node scripts/capture-catalog.mjs http://localhost:3000 YYYY.MM.DD "Summary of changes"`
+1. Run `node scripts/capture-catalog.mjs YYYY.MM.DD "Summary of changes"`
    with the release date. The script captures the unpaginated API, freezes
    the field dictionary and updates CITATION.cff. Existing release directories
    cannot be overwritten.
