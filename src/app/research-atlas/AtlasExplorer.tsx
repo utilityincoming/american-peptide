@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { pushAtlasView, useAtlasSearch } from './use-atlas-search'
 import { mapHref } from '@/lib/map-comparison'
 import { atlasHref, initial, lenses, resolveAtlas, type Lens } from '@/lib/atlas-view'
+import CatalogFloor from '@/components/CatalogFloor'
+import type { DiscoveryFields } from '@/lib/catalog-discovery'
 import CopyComparison from '@/components/CopyComparison'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Network, Orbit, Layers } from 'lucide-react'
 import { atlasPath, type AtlasSlug } from '@/lib/atlas-figures'
@@ -12,6 +14,7 @@ import { comparisonHref } from '@/lib/comparison-ids'
 import styles from './map.module.css'
 
 type Entry = {
+  floor: DiscoveryFields['floor']
   slug: AtlasSlug
   name: string
   mass: number
@@ -158,6 +161,7 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
             <span>{active.slug === 'ghk-cu' ? 'Neutral mass · ' : ''}{active.mass} Da</span>
           </div>
           <h2 className="font-serif text-3xl font-semibold">{active.name}</h2>
+          <CatalogFloor floor={active.floor} />
           <p className="mt-2 text-sm text-ink-muted"><strong className="text-accent">{active.status}</strong> · {active.mechanism}</p>
           {active.slug === 'ghk-cu' && <p className="mt-1 text-xs text-ink-muted">The molecular map shows the anion.</p>}
           <div className="reference-panel my-4">

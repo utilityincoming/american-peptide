@@ -16,10 +16,20 @@ it('searches all illustrated structures by name, formula and PubChem ID', () => 
 })
 
 it('preserves ordered, distinct selections across filtered views', () => {
-  const view = galleryView('?q=GHK%20Cu&mass=small&sort=heavy&ids=vip,vip,unknown,ss-31,selank')
+  const view = galleryView('?q=GHK%20Cu&floor=clinical&mass=small&sort=heavy&ids=vip,vip,unknown,ss-31,selank')
   expect(view.ids).toEqual(['vip', 'ss-31'])
   expect(galleryView(new URL(galleryHref(view), 'https://americanpeptide.com').search)).toEqual(view)
   expect(galleryHref(galleryView('?mass=invalid&sort=invalid&ids=unknown'))).toBe(galleryPath)
+})
+
+it('filters every map by its monograph evidence floor independently of mass and registry phase', () => {
+  const clinical = results('?floor=clinical')
+  const preclinical = results('?floor=preclinical')
+  expect(clinical.map(m => m.slug)).toContain('semax')
+  expect(preclinical.map(m => m.slug)).toContain('dsip')
+  expect(clinical.length + preclinical.length).toBe(entries.length)
+  expect(results('?floor=clinical&mass=small')).toEqual(clinical.filter(m => m.mass < 1000))
+  expect(results('?floor=unknown')).toEqual(results(''))
 })
 
 it('partitions the whole library by mass and sorts without mutating source order', () => {

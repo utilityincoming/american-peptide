@@ -9,6 +9,7 @@ export type Molecule = {
   cid: number
   path: string
   evidence: EvidenceSnapshot
+  floor: import('./evidence/types').Tier | undefined
   approval: string
   approvalDate?: string
   pmid?: string

@@ -419,13 +419,14 @@ function ComparisonGrid({ peptides, pair, discovery }: {
             })}
           </div>
           <CompareBiophysicsPanel entries={peptides.map(({name,slug,sequence})=>({name,slug,sequence}))} />
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-hairline bg-fill">
-            <table className="w-full min-w-[720px] border-collapse text-left align-top">
-              <thead>
+          <p className="mt-5 text-sm text-ink-muted md:hidden">Scroll across to compare compounds. The attribute column stays visible.</p>
+          <div role="region" aria-label="Compound attributes" tabIndex={0} className="mt-3 max-h-[72dvh] snap-x snap-mandatory scroll-pl-24 overflow-auto rounded-xl border border-hairline bg-panel focus-visible:outline-accent sm:snap-none">
+            <table className="w-full table-fixed border-separate border-spacing-0 text-left align-top wrap-anywhere" style={{ minWidth: 100 + peptides.length * 208 }}>
+              <thead className="sticky top-0 z-20 bg-surface">
                 <tr className="border-b border-hairline bg-fill">
                   <th
                     scope="col"
-                    className="sticky left-0 z-10 w-44 min-w-[10rem] border-r border-hairline bg-fill px-4 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
+                    className="sticky left-0 z-10 w-24 min-w-24 border-r border-hairline bg-surface px-2 sm:w-44 sm:min-w-40 sm:px-4 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
                   >
                     Attribute
                   </th>
@@ -433,7 +434,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
                     <th
                       key={p.slug}
                       scope="col"
-                      className="min-w-[14rem] border-l border-hairline px-4 py-4 align-top"
+                      className="min-w-[12rem] snap-start border-l border-hairline px-3 py-3 align-top sm:min-w-[14rem] sm:px-4"
                     >
                       <Link
                         href={`/catalog/${p.slug}`}
@@ -449,7 +450,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
                             </span>
                           )}
                         </div>
-                        <p className="line-clamp-2 text-[11px] leading-snug text-ink-subtle">
+                        <p className="hidden text-[11px] leading-snug text-ink-subtle sm:line-clamp-2">
                           {p.shortDescription}
                         </p>
                         <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-accent hover:underline">
@@ -473,14 +474,14 @@ function ComparisonGrid({ peptides, pair, discovery }: {
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 w-44 min-w-[10rem] border-r border-hairline bg-surface px-4 py-4 text-left text-[11px] font-medium uppercase tracking-wider text-ink-subtle"
+                      className="sticky left-0 z-10 w-24 min-w-24 border-r border-hairline bg-surface px-2 break-words sm:w-44 sm:min-w-40 sm:px-4 py-4 text-left text-[11px] font-medium uppercase tracking-wider text-ink-subtle"
                     >
                       {row.label}
                     </th>
                     {peptides.map((p) => (
                       <td
                         key={p.slug}
-                        className="min-w-[14rem] border-l border-hairline px-4 py-4 align-top text-sm"
+                        className="min-w-[12rem] border-l border-hairline px-3 py-3 align-top sm:min-w-[14rem] sm:px-4 text-sm"
                       >
                         {row.render(p)}
                       </td>
