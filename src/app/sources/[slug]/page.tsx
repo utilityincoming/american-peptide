@@ -143,11 +143,9 @@ export default async function SourcesPage({
             </span>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            AmericanPeptide doesn&rsquo;t sell {peptide.name}. It ranks where to
-            get it by one thing: the provenance tier of each vendor&rsquo;s purity
-            claim. A vendor that publishes an independent, per-batch COA backs a{' '}
-            <em>third-party</em> claim; one that only states its own number backs a{' '}
-            <em>vendor-reported</em> one. Same scale as the rest of the site —{' '}
+            AmericanPeptide sells nothing. We rank vendors by the documentation they publish. A website check
+            records what we could confirm on that date. Only a dated certificate
+            matching the lot can support a purity claim for that lot. See{' '}
             <Link href="/methodology" className="text-accent underline underline-offset-2">
               the Standard
             </Link>

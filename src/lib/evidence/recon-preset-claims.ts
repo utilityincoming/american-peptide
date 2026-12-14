@@ -64,6 +64,8 @@ export function reconPresetClaims(preset: ReconPreset, now = Date.now()): Claim<
   return claims.map(claim => ({ ...claim, freshness: freshnessFor(claim, now) }))
 }
 
+// Publication is an explicit allowlist. Rechecking an example or changing
+// its freshness cannot turn a calculator input into evidence of supply.
 export function publishedPresetClaims(preset: ReconPreset) {
-  return reconPresetClaims(preset).filter(claim => claim.estimate_kind === 'dose_convention')
+  return reconPresetClaims(preset).filter(claim => claim.field === 'reference_amount' && claim.estimate_kind === 'dose_convention')
 }

@@ -31,11 +31,10 @@ export default function SourceComparison({ slug }: { slug: string }) {
 
   return (
     <div className="space-y-8">
-      {reconciliation.groups.map(({ band, claimTier, sources }) => {
+      {reconciliation.groups.map(({ band, sources }) => {
         return (
           <div key={band.id}>
             <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
-              <TierBadge tier={claimTier} />
               <h3 className="text-sm font-semibold text-ink/85">{band.label}</h3>
               <span className="text-xs text-ink-subtle">
                 {sources.length} source{sources.length === 1 ? '' : 's'}
@@ -102,6 +101,13 @@ export default function SourceComparison({ slug }: { slug: string }) {
                         </span>
                       )}
                     </div>
+
+                    {v.sourceReview && (
+                      <p className="mt-2 text-sm text-ink-muted">
+                        Website check · <time dateTime={v.sourceReview.checkedAt}>{v.sourceReview.checkedAt}</time>.{' '}
+                        {v.sourceReview.finding}
+                      </p>
+                    )}
 
                     {signals.length > 0 && (
                       <div className="mt-2.5 flex flex-wrap gap-1.5">

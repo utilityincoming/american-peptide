@@ -519,6 +519,17 @@ describe('source review dates', () => {
     }
   })
 
+  it('requires a real certificate date and a valid percentage before counting a purity claim', () => {
+    const vendor = VENDORS.find(v => v.id === 'absim-peptides')!
+    const now = Date.parse('2026-12-14')
+    const claims = (coaDate: string, purityPct?: number) => reconcileCompoundSources('ghk-cu', {
+      vendors: [{ ...vendor, trust: { ...vendor.trust, coaDate, purityPct } }], now,
+    }).purityClaims
+    for (const date of ['2026-02-30', '2026-12-15', 'invalid']) expect(claims(date, 98)).toEqual([])
+    for (const pct of [undefined, 0, 101, NaN]) expect(claims('2026-12-01', pct)).toEqual([])
+    expect(claims('2026-12-01', 98)).toHaveLength(1)
+  })
+
   it('does not treat a missing certificate date as current', () => {
     const vendor = VENDORS[0]
     const claim = vendorPurityClaim({ ...vendor, trust: { ...vendor.trust, coaDate: undefined } })

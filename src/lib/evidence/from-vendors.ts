@@ -41,10 +41,16 @@ export function vendorClaimTier(v: Vendor): Tier {
 }
 
 /** A lot-specific certificate cannot supply a date for the entire vendor. */
-export function certificateStatus({ trust }: Vendor) {
+export function certificateStatus({ trust }: Vendor, now = Date.now()) {
   if (!trust.coaOnFile) return 'No certificate on file'
   if (trust.perBatchTesting) return 'Lot-specific certificate'
-  return trust.coaDate ? 'Dated certificate' : 'Undated certificate'
+  if (!trust.coaDate) return 'Undated certificate'
+  const date = Date.parse(trust.coaDate)
+  if (!Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== trust.coaDate || date > now) {
+    return 'Invalid certificate date'
+  }
+  if (trust.purityPct == null || !Number.isFinite(trust.purityPct) || trust.purityPct <= 0 || trust.purityPct > 100) return 'No stated purity'
+  return 'Dated certificate'
 }
 
 /**
@@ -54,11 +60,11 @@ export function certificateStatus({ trust }: Vendor) {
  * which the aggregator surfaces (an undated COA is a weaker claim) rather than
  * papering over with a fabricated date.
  */
-export function vendorPurityClaim(v: Vendor): Claim {
+export function vendorPurityClaim(v: Vendor, now = Date.now()): Claim {
   const tier = vendorClaimTier(v)
   const documented = tier === 'third_party'
   const pct = v.trust.purityPct
-  const date = certificateStatus(v) === 'Dated certificate' ? v.trust.coaDate : undefined
+  const date = certificateStatus(v, now) === 'Dated certificate' ? v.trust.coaDate : undefined
   const scopeNote =
     tier === 'third_party'
       ? SCOPE_NOTES.third_party
@@ -162,7 +168,7 @@ export function reconcileCompoundSources(
   })
 
   const sources: ReconciledVendorSource[] = sortedVendors.map((vendor) => {
-    const claim = vendorPurityClaim(vendor)
+    const claim = vendorPurityClaim(vendor, now)
     const explicitCoverage =
       (Array.isArray(vendor.peptides) && vendor.peptides.includes(slug)) ||
       Boolean(vendor.affiliate?.productUrls?.[slug])

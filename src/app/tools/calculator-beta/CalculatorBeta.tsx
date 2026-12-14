@@ -32,7 +32,7 @@ import type { BlendPeptide } from '@/lib/blend-screen-core'
 import { getPubchemVerification } from '@/lib/verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import PresetReview from '@/components/PresetReview'
-import { reconPresetClaims } from '@/lib/evidence/recon-preset-claims'
+import { publishedPresetClaims } from '@/lib/evidence/recon-preset-claims'
 import { TierBadge } from '@/components/evidence'
 
 const VIAL_PRESETS_MG = [2, 5, 10, 15, 20, 30, 50]
@@ -390,7 +390,7 @@ export default function CalculatorBeta({
                 const verification = activeSlug ? getPubchemVerification(activeSlug) : undefined
                 const mwClaim = molecularWeightClaim(verification)
                 const mfClaim = molecularFormulaClaim(verification)
-                const presetClaim = loaded ? reconPresetClaims(loaded)[0] : null
+                const presetClaim = loaded ? publishedPresetClaims(loaded)[0] : null
                 const displayName = loaded?.name ?? hydratedPeptide?.name ?? activeSlug
                 const displayMw = hydratedMw ?? hydratedPeptide?.molecularWeight ?? null
                 const displayFormula = hydratedPeptide?.molecularFormula ?? verification?.molecularFormula ?? null
