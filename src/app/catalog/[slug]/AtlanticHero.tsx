@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { EvidenceFloor } from '@/components/evidence'
 import { MapCollections, MapNotes, MonographMap } from '@/components/graphics/MonographMap'
+import { mapSlugs } from '@/lib/map-comparison'
 import { formulaParts } from '@/lib/chemical-formula'
 import { isUnavailable, type CompoundRecord } from '@/lib/compound-record'
 import type { CompoundView } from '@/lib/compound-presenter'
@@ -15,6 +16,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['ghrp-2', {
+    family: 'Growth hormone secretagogue',
+    summary: 'GHRP-2, also called pralmorelin, is a synthetic peptide that stimulates growth hormone release. Researchers have also studied its effects on other pituitary hormones.',
+    study: 'Rat study',
+    evidence: 'In rats, GHRP-2 stimulated release of adrenocorticotropic hormone (ACTH). The authors linked most of this response to signaling from the hypothalamus.',
+    pmid: '15645295',
+  }],
+  ['ghrp-6', {
+    family: 'Growth hormone secretagogue',
+    summary: 'GHRP-6 is a six-residue peptide that activates the ghrelin receptor. Researchers study its effects on growth hormone release and cellular metabolism.',
+    study: 'Mouse study',
+    evidence: 'In a mouse model of acute kidney injury, researchers studied a hydrogel containing GHRP-6. The results apply to that formulation and model.',
+    pmid: '41327290',
+  }],
+  ['hexarelin', {
+    family: 'Growth hormone secretagogue',
+    summary: 'Hexarelin, also known as examorelin, is a synthetic peptide that stimulates growth hormone release. Researchers also study how cells respond to it after injury.',
+    study: 'Rats and cultured cells',
+    evidence: 'Researchers found less cell death in rats after restoring blood flow to the kidneys and in cultured kidney cells after restoring oxygen. Human benefit remains unproven.',
+    pmid: '37710348',
+  }],
+  ['melanotan-2', {
+    family: 'Melanocortin receptor agonist',
+    summary: 'Melanotan II is a cyclic peptide that activates several melanocortin receptors. These receptors play different roles in pigmentation, appetite and behavior.',
+    study: 'Zebrafish study',
+    evidence: 'Researchers measured recognition memory and exploratory behavior in zebrafish fed a high-fat diet. The results cannot establish an effect on human cognition.',
+    pmid: '37478579',
+  }],
+  ['nad-plus', {
+    family: 'Redox coenzyme',
+    summary: 'NAD+ is the oxidized form of nicotinamide adenine dinucleotide. This coenzyme accepts electrons during metabolism and helps cells convert nutrients into usable energy.',
+    study: 'Mammalian cells',
+    evidence: 'Researchers identified SLC25A51 as a protein that transports NAD+ into mammalian mitochondria. This study did not test whether supplementation slows aging.',
+    pmid: '32906142',
+  }],
   ['sermorelin', {
     family: 'Growth hormone–releasing hormone analogue',
     summary: 'Sermorelin mirrors the first 29 amino acids of growth hormone–releasing hormone. It signals the pituitary gland to release growth hormone.',
@@ -191,6 +227,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
   if (!intro) return <div className="mx-auto max-w-6xl">{children}{verification}</div>
 
   const { slug, compoundingStatus } = record
+  const paper = record.pmids.items.find(item => item.pmid === intro.pmid)
   const approval = view.spec.find(row => row.key === 'approvalStatus')
   const policy = view.spec.find(row => row.key === 'compoundingStatus')
   return (
@@ -203,7 +240,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
             <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
-              {approval?.display.split(' (')[0] ?? 'FDA status unresolved'}
+              {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
             </a>
           </div>
           <dl className="mt-5 flex flex-wrap justify-between gap-3 border-t border-hairline pt-4 lg:mt-8 lg:pt-6">
@@ -226,16 +263,24 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           <p className="text-micro text-accent">Evidence · {intro.study}</p>
           <p>{intro.evidence}</p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'}>PMID {intro.pmid} ↗</a>
+            <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>
+              PubMed{paper?.year && ' · ' + paper.year} · PMID {intro.pmid} ↗
+            </a>
             <a href="#evidence">Research findings ↓</a>
           </div>
         </div>
         <div>
           <p className="text-micro text-accent">US regulatory status</p>
           <p>{isUnavailable(compoundingStatus) ? compoundingStatus.reason : compoundingStatus.detail}</p>
+          {slug === 'melanotan-2' && (
+            <p>
+              FDA lists Melanotan II among withdrawn nominations and describes potential safety risks in its{' '}
+              <a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks">compounding safety review ↗</a>.
+            </p>
+          )}
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {approval?.source?.href && <a href={approval.source.href}>Drugs@FDA ↗</a>}
-            {policy?.source?.href && <a href={policy.source.href}>503A source ↗</a>}
+            {policy?.source?.href && <a href={policy.source.href}>{policy.label} source ↗</a>}
           </div>
           {!isUnavailable(compoundingStatus) && compoundingStatus.asOf && (
             <p className="text-small text-ink-muted">Policy checked <time dateTime={compoundingStatus.asOf}>{compoundingStatus.asOf}</time></p>
@@ -243,8 +288,9 @@ export function MonographTitle({ intro, record, view, facts, verification, child
         </div>
         <div id="map-notes">
           <p className="text-micro text-accent">Reading the map</p>
+          {slug === 'nad-plus' && <p>PubChem CID 5892 represents nadide. Other protonation states have different charges and masses.</p>}
           <p><MapNotes slug={slug} inline /></p>
-          <MapCollections slug={slug} />
+          {mapSlugs.has(slug) && <MapCollections slug={slug} />}
         </div>
       </div>
       <div className="atlantic-footer">

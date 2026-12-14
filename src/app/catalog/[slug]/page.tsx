@@ -255,7 +255,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const residueCount = catalogStructure(peptide).count
   const keyFacts: [string, string][] = [
     ['Mass', peptide.molecularWeight != null ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 })} Da` : '—'],
-    ['Length', residueCount ? `${residueCount} aa` : '—'],
+    peptide.slug === 'nad-plus' ? ['Class', 'Coenzyme'] : ['Length', residueCount ? `${residueCount} aa` : '—'],
     ['Formula', peptide.molecularFormula ?? '—'],
     ['FDA', approval?.unavailable ? 'Unresolved' : peptide.fdaApproved ? 'Approved' : 'Not approved'],
   ]

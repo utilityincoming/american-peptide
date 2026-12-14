@@ -22,7 +22,9 @@ it('links every comparison map to a distinct monograph and its PubChem deposit',
     'neurotensin', 'neurokinin-a', 'neurokinin-b', 'kassinin',
     'carnosine', 'anserine', 'homocarnosine', 'balenine'])
   const deposits = new Set<number>()
-  for (const slug of slugs) {
+  // The standalone coenzyme map follows the same identity and asset checks.
+  expect(mapSlugs.has('nad-plus')).toBe(false)
+  for (const slug of [...slugs, 'nad-plus']) {
     const peptide = PEPTIDES.find(p => p.slug === slug)
     if (!peptide) throw new Error(slug)
     expect(Boolean(peptide.unlisted), slug).toBe(unlisted.has(slug))

@@ -7,7 +7,7 @@ import { atlasPath, atlasSlugs } from '../src/lib/atlas-figures.ts'
 
 const colors = {
   C: ['Carbon', '#0c2942'], N: ['Nitrogen', '#00769a'], O: ['Oxygen', '#c4344a'],
-  S: ['Sulfur', '#997400'], Cu: ['Copper', '#b36319'], Cl: ['Chlorine', '#387d46'],
+  P: ['Phosphorus', '#79429b'], S: ['Sulfur', '#997400'], Cu: ['Copper', '#b36319'], Cl: ['Chlorine', '#387d46'],
 }
 
 function geometry(sdf, cid, formula) {
@@ -100,7 +100,9 @@ function draw({ points, bonds, coordination }, thumb) {
   return `<g data-atoms="${points.length}"><path d="${path(bonds)}" stroke="#486c82" stroke-width="${Math.max(thumb ? 0.3 : 0.85, radius * 0.5).toFixed(2)}"/>${dashed}${circles.join('')}</g>${annotation}`
 }
 
-for (const slug of process.argv.includes('--expanded') ? expandedMaps : atlasSlugs) {
+const slugs = process.argv.includes('--monograph-only') ? ['nad-plus']
+  : process.argv.includes('--expanded') ? expandedMaps : atlasSlugs
+for (const slug of slugs) {
   const record = JSON.parse(readFileSync(`data/compounds/${slug}.json`, 'utf8'))
   const cid = record.pubchemCid.value
   const formula = record.molecularFormula.value
