@@ -406,7 +406,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
           <ComparisonEvidence slugs={peptides.map(p => p.slug)} />
           <h2 className="mt-10 mb-2 font-serif text-2xl font-semibold">Molecular profiles</h2>
           <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>
-          <ComparisonProfiles peptides={peptides} />
+          <ComparisonProfiles peptides={peptides.map(p => ({ ...p, floor: candidates.find(item => item.slug === p.slug)?.floor }))} />
           <div className="grid gap-3 sm:grid-cols-2">
             {peptides.map(p => {
               const state = { compound: p.slug, mw: p.molecularWeight, seq: catalogSequence(p.sequence) }

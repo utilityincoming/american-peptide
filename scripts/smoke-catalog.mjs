@@ -330,6 +330,22 @@ try {
       assert(searchBox && searchBox.y >= 0 && searchBox.y + searchBox.height <= viewport.height)
       assert.equal(await page.evaluate(() => window.scrollY), 0)
 
+      const research = page.getByRole('button', { name: 'Explore the research' })
+      const floor = page.getByRole('combobox', { name: 'Evidence floor' })
+      if (viewport.width < 768) {
+        assert.equal(await floor.isVisible(), false)
+        await research.press('Enter')
+      }
+      for (const [tier, slug] of [['clinical', 'semax'], ['preclinical', 'dsip']]) {
+        await floor.selectOption(tier)
+        await page.locator('#result-' + slug).waitFor()
+        assert.match(await page.locator('#result-' + slug).getAttribute('href'), new RegExp('floor%3D' + tier))
+        assert.equal(await page.locator('li [data-floor]:not([data-floor="' + tier + '"])').count(), 0)
+        assert(await page.locator('li [data-floor="' + tier + '"]').count() > 0)
+      }
+      await page.getByRole('button', { name: 'Remove filter: Evidence floor · Preclinical' }).click()
+      assert.equal(await floor.inputValue(), '')
+
       const filters = page.getByRole('button', { name: /^Filters/ })
       await filters.click()
       await page.getByRole('combobox', { name: 'US status' }).selectOption('yes')
@@ -401,6 +417,10 @@ try {
 
       await search.fill('Semaglutide')
       await page.getByRole('button', { name: 'Compare Semaglutide', exact: true, pressed: false }).click()
+      const preview = page.locator('section[aria-label="Comparison"]')
+      await preview.locator('summary').click()
+      assert.equal(await preview.locator('figcaption [data-floor]').count(), 2)
+      await assertNoOverflow(page, 'Comparison preview')
       await page.getByRole('link', { name: 'Compare 2 compounds', exact: true }).click()
       await page.waitForURL(origin + '/catalog/compare?ids=bpc-157,semaglutide')
       await page.getByRole('heading', { level: 1, name: 'BPC-157 vs Semaglutide', exact: true }).waitFor()
@@ -409,12 +429,14 @@ try {
       await page.goto(origin + '/catalog/compare?ids=semaglutide,tirzepatide&area=weight-loss&mechanism=GLP-1&fda=yes')
       await page.getByText(/GLP-1R across all selections/).waitFor()
       const picker = page.locator('#find-compounds')
+      await picker.getByRole('combobox', { name: 'Evidence floor' }).selectOption('clinical')
       await picker.getByRole('combobox', { name: 'Highest listed phase' }).selectOption('4')
       await picker.getByRole('button', { name: 'Filter matches' }).click()
       await page.waitForURL(url => url.searchParams.get('phase') === '4')
       await picker.getByRole('link', { name: '+ Liraglutide' }).click()
       await page.waitForURL(url => url.searchParams.get('ids') === 'semaglutide,tirzepatide,liraglutide')
       assert.equal(new URL(page.url()).searchParams.get('mechanism'), 'GLP-1')
+      assert.equal(new URL(page.url()).searchParams.get('floor'), 'clinical')
       await assertNoOverflow(page, 'Three-way comparison with discovery filters')
 
       await page.goto(origin + '/catalog?q=Ozempic&category=metabolic&utm_source=smoke#catalog')
