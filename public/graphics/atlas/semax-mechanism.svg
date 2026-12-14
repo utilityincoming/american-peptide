@@ -1,6 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img">
-<title>Semax · 02 / MECHANISM</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img" font-family="Arial, sans-serif">
+<title>Semax · Rat hippocampus</title>
+<desc>Researchers measured changes in BDNF and TrkB expression. Direct binding to TrkB remains unconfirmed.</desc>
 <metadata>AmericanPeptide.com · Research use only · Animal · PMID 16996037 · Source https://americanpeptide.com/catalog/semax#mechanism · Proposed mechanism · https://pubmed.ncbi.nlm.nih.gov/16996037/</metadata>
-<rect width="420" height="540" fill="#0c2942"/>
-<text x="23" y="32" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#7edfea">AMERICAN PEPTIDE</text><text x="397" y="32" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#7edfea">02 / MECHANISM</text><path d="M23 47H397M23 479H397" fill="none" stroke="#7edfea" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="23" y="87" font-family="Georgia, serif" font-size="36" font-weight="400" text-anchor="start" fill="#fffcf4">Semax</text><text x="23" y="524" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#7edfea">Research use only · AmericanPeptide.com</text><text x="397" y="524" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#ff967e">PROPOSED</text><text x="210" y="122" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#7edfea">Rat hippocampus</text><circle cx="87.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="87.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">M</text><circle cx="128.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="128.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">E</text><circle cx="169.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="169.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">H</text><circle cx="210.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="210.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">F</text><circle cx="251.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="251.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">P</text><circle cx="292.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="292.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">G</text><circle cx="333.0" cy="168.0" r="16.81" fill="#ff967e"/><text x="333.0" y="174" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">P</text><path d="M86 237H334M86 237V254M334 237V254M210 224V237" fill="none" stroke="#7edfea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#fffcf4">Expression measured</text><circle cx="86.0" cy="281.0" r="32" fill="#194663"/><text x="86" y="287" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#7edfea">BDNF</text><text x="86" y="335" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#fffcf4">Neurotrophin</text><circle cx="334.0" cy="281.0" r="32" fill="#194663"/><text x="334" y="287" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#7edfea">TrkB</text><text x="334" y="335" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#fffcf4">Receptor</text><path d="M23 349H397" fill="none" stroke="#43768a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="382" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#fffcf4">Neurotrophin signaling</text><text x="210" y="411" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#7edfea">The rat study examined BDNF and TrkB</text><text x="210" y="432" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#7edfea">expression. It did not establish a direct</text><text x="210" y="453" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#7edfea">interaction between Semax and TrkB.</text><text x="23" y="502" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#fffcf4">Animal · PMID 16996037</text>
+<rect x="0" y="0" width="420" height="540" rx="0" fill="#fffcf4"/>
+<rect x="0" y="0" width="420" height="100" rx="0" fill="#102f4c"/>
+<text x="20" y="27" text-anchor="start" font-size="13" fill="#a6eddb" font-weight="700">AMERICAN PEPTIDE</text>
+<text x="400" y="27" text-anchor="end" font-size="13" fill="#a6eddb" font-weight="700">02 / MECHANISM</text>
+<text x="20" y="76" text-anchor="start" font-size="32" fill="white" font-weight="600">Semax</text>
+<text x="400" y="72" text-anchor="end" font-size="13" fill="#ffdbad" font-weight="700">PROPOSED</text>
+<text x="210" y="134" text-anchor="middle" font-size="19" fill="#006568" font-weight="600">Rat hippocampus</text>
+<path d="M102 178h216" stroke="#102f4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="102" cy="178" r="15" fill="#102f4c"/>
+<text x="102" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">M</text>
+<circle cx="138" cy="178" r="15" fill="#102f4c"/>
+<text x="138" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">E</text>
+<circle cx="174" cy="178" r="15" fill="#102f4c"/>
+<text x="174" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">H</text>
+<circle cx="210" cy="178" r="15" fill="#102f4c"/>
+<text x="210" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">F</text>
+<circle cx="246" cy="178" r="15" fill="#102f4c"/>
+<text x="246" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">P</text>
+<circle cx="282" cy="178" r="15" fill="#102f4c"/>
+<text x="282" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">G</text>
+<circle cx="318" cy="178" r="15" fill="#102f4c"/>
+<text x="318" y="184" text-anchor="middle" font-size="17" fill="white" font-weight="600">P</text>
+<text x="210" y="230" text-anchor="middle" font-size="16" fill="#102f4c" font-weight="600">Expression measured</text>
+<path d="M210 237V248H115V262M210 248H305V262" stroke="#006568" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="31" y="262" width="168" height="65" rx="8" fill="#deefee"/>
+<text x="115" y="288" text-anchor="middle" font-size="21" fill="#006568" font-weight="600">BDNF</text>
+<text x="115" y="313" text-anchor="middle" font-size="16" fill="#102f4c" font-weight="600">Neurotrophin</text>
+<rect x="221" y="262" width="168" height="65" rx="8" fill="#deefee"/>
+<text x="305" y="288" text-anchor="middle" font-size="21" fill="#006568" font-weight="600">TrkB</text>
+<text x="305" y="313" text-anchor="middle" font-size="16" fill="#102f4c" font-weight="600">Receptor</text>
+<rect x="18" y="346" width="384" height="108" rx="8" fill="#e7f2ef"/>
+<text x="210" y="373" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="600">Researchers measured changes in</text>
+<text x="210" y="402" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="400">BDNF and TrkB expression. Direct</text>
+<text x="210" y="431" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="400">binding to TrkB remains unconfirmed.</text>
+<text x="210" y="480" text-anchor="middle" font-size="15" fill="#006568" font-weight="600">Animal study · PMID 16996037</text>
+<path d="M20 493H400" stroke="#aec2c5" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="210" y="521" text-anchor="middle" font-size="14" fill="#102f4c" font-weight="600">Research use only · AmericanPeptide.com</text>
 </svg>

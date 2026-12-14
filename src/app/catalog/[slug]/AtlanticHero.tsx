@@ -15,6 +15,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['semax', {
+    family: 'ACTH analogue',
+    summary: 'Researchers study this synthetic seven-residue peptide in models of nerve signaling and in stroke rehabilitation.',
+    study: 'Human study',
+    evidence: 'A study of recovery after ischemic stroke tracked motor function, daily activities and blood levels of the protein BDNF.',
+    pmid: '29798983',
+  }],
+  ['selank', {
+    family: 'Tuftsin analogue',
+    summary: 'Researchers study this synthetic peptide in relation to anxiety and signaling in the nervous system.',
+    study: 'Human study',
+    evidence: 'Researchers compared phenazepam alone with phenazepam plus Selank. The study did not test Selank alone.',
+    pmid: '26356395',
+  }],
+  ['dsip', {
+    family: 'Delta sleep-inducing peptide',
+    summary: 'The name reflects an early hypothesis about sleep. The role of this nine-residue peptide remains unresolved. Research use only.',
+    study: 'Animal study',
+    evidence: 'Researchers first isolated DSIP from rabbit blood in a study of slow-wave sleep. This work cannot establish a sleep benefit in people.',
+    pmid: '265572',
+  }],
+  ['ipamorelin', {
+    family: 'Ghrelin receptor agonist',
+    summary: 'Ipamorelin is a synthetic pentapeptide. Researchers study its effects on growth hormone release from the pituitary gland.',
+    study: 'Preclinical research',
+    evidence: 'Experiments in pituitary cells and animal models examined growth hormone release. These measurements cannot establish clinical benefit.',
+    pmid: '9849822',
+  }],
+  ['cagrilintide', {
+    family: 'Long-acting amylin analogue',
+    summary: 'Researchers study cagrilintide in relation to appetite and body weight, both alone and in combination with semaglutide.',
+    study: 'Human trial',
+    evidence: 'A 26-week phase 2 trial compared changes in body weight across groups receiving cagrilintide, liraglutide or placebo.',
+    pmid: '34798060',
+  }],
   ['tirzepatide', {
     family: 'GIP and GLP-1 receptor agonist',
     summary: 'Tirzepatide activates two receptors involved in blood glucose regulation and appetite. Researchers study its effects on weight and metabolism.',
@@ -127,7 +162,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
         </div>
         <div>
           <p className="text-micro text-accent">US regulatory status</p>
-          <p>{isUnavailable(compoundingStatus) ? policy?.display : compoundingStatus.detail}</p>
+          <p>{isUnavailable(compoundingStatus) ? compoundingStatus.reason : compoundingStatus.detail}</p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {approval?.source?.href && <a href={approval.source.href}>Drugs@FDA ↗</a>}
             {policy?.source?.href && <a href={policy.source.href}>503A source ↗</a>}
