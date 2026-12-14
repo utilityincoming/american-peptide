@@ -41,3 +41,23 @@ it('matches neighborhoods independent of point order and reverses highlights on 
     expect(marks[i].has(map.points.findIndex(point => point.symbol === 'Cl'))).toBe(false)
   }
 })
+
+it('limits methyl labels to the nitrogen-bound terminal carbon on the reviewed isomers', () => {
+  for (const slug of mapSlugs) {
+    const svg = readFileSync('public' + mapBase(slug) + '-map.svg', 'utf8')
+    const { points, paths } = mapLayout(svg)
+    const methyl = points.filter(point => point.methyl)
+    const isomer = slug === 'anserine' || slug === 'balenine'
+    expect(methyl, slug).toHaveLength(isomer ? 1 : 0)
+    expect(svg.includes('>CH₃</text>'), slug).toBe(isomer)
+    expect(svg.includes('>Cu</text>'), slug).toBe(slug === 'ghk-cu')
+    if (!isomer) continue
+    const { x, y, symbol } = methyl[0]
+    expect(symbol).toBe('C')
+    const position = x.toFixed(2) + ' ' + y.toFixed(2)
+    const neighbors = paths.flatMap(({ d }) => d.split('M').map(edge => edge.split('L'))
+      .filter(edge => edge.includes(position)).map(([a, b]) => a === position ? b : a))
+    expect(neighbors).toHaveLength(1)
+    expect(points.find(p => p.x.toFixed(2) + ' ' + p.y.toFixed(2) === neighbors[0])?.symbol).toBe('N')
+  }
+})

@@ -25,7 +25,7 @@ export function MonographMap({ slug }: { slug: string }) {
             <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
           </div>
           <MapZoom entry={{ slug, name, path, formula, mass, cid }}>
-            <span className="relative mx-auto block aspect-[420/280] w-full max-w-[360px] overflow-hidden">
+            <span className="relative mx-auto block aspect-[420/280] w-full max-w-[420px] overflow-hidden">
               <Image unoptimized loading="eager" src={path + '-map.svg'} width={420} height={540}
                 className="absolute -top-[35.714%] w-full" alt={name + ' · Heavy atom connectivity from PubChem.'} />
             </span>
@@ -33,15 +33,21 @@ export function MonographMap({ slug }: { slug: string }) {
               <Maximize2 size={14} /> Enlarge
             </span>
           </MapZoom>
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-[#cad8d9] bg-[#f4f2e9] px-3 py-2 text-xs text-[#102e4b]">
+          <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-[#cad8d9] bg-[#f4f2e9] px-3 py-3 text-sm text-[#102e4b]">
             {atoms.filter(([symbol]) => elements.has(symbol)).map(([symbol, label, color]) => (
               <span key={symbol} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: color }} />{label}</span>
             ))}
           </div>
         </div>
       </FigureDownloads>
-      <figcaption className="text-small leading-relaxed text-ink-muted">
-        {slug === 'ghk-cu' && 'PubChem depicts an anion. The formula and mass describe the neutral copper complex. Coordination geometry is omitted. '}
+      <figcaption className="text-sm leading-relaxed text-ink-muted">
+        {slug === 'ghk-cu' && (
+          <span className="reference-panel mb-2 block">
+            <span className="reference-label mb-1 block">Reading the map</span>
+            Dashed lines mark copper–nitrogen contacts. PubChem depicts an anion. The formula and mass describe the neutral copper complex. Coordination geometry is omitted.
+          </span>
+        )}
+        {(slug === 'anserine' || slug === 'balenine') && 'CH₃ marks the methyl group attached to the histidine ring. '}
         Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.
       </figcaption>
     </figure>

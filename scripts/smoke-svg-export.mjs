@@ -45,6 +45,13 @@ try {
       if (format === 'SVG') {
         const xml = bytes.toString()
         assert(xml.includes(citation) && xml.includes('Research use only') && !xml.includes('#') && !xml.includes('var(--'))
+        if (kind === 'trials') {
+          assert(xml.includes('Stripes show treatment-regimen estimates'))
+          assert.deepEqual(xml.match(/−[0-9]+[.][0-9]%/g), [
+            '−16.9%', '−14.9%', '−2.4%', '−22.5%', '−20.9%', '−2.4%', '−28.7%', '−23.7%', '−2.1%',
+          ])
+          for (const pmid of ['33567185', '35658024', '43001755']) assert(xml.includes('PMID ' + pmid))
+        }
         assert(xml.includes('<metadata>Graphic by AmericanPeptide.com') && xml.includes('CC BY 4.0'))
         assert(xml.includes('AmericanPeptide') && !xml.includes('var(--'))
         assert(await page.evaluate(source =>

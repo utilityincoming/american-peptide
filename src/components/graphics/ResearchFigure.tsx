@@ -11,7 +11,7 @@ export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' 
   const trials = kind === 'trials'
   const title = trials ? 'Mean change in body weight' : 'Receptor activity across three incretins'
   const note = trials
-    ? 'Separate trials with different populations and estimands. These results are not head-to-head comparisons.'
+    ? 'Separate trial populations and analysis methods limit comparisons between compounds.'
     : 'Filled circles indicate receptor activation. Symbols do not represent potency or clinical efficacy.'
 
   return (
@@ -27,9 +27,9 @@ export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' 
           <text x="30" y="14" fontWeight="600">AmericanPeptide</text>
           <text x="744" y="14" textAnchor="end" fill={muted}>Research use only</text>
         </g>
-        <text x="16" y="62" fontWeight="600">{title}</text>
+        <text x="16" y="62" fontSize="22" fontWeight="600">{title}</text>
         {trials ? <>
-          <text x="16" y="89" fill={muted}>Percent change from baseline</text>
+          <text x="16" y="89" fill={muted}>Mean change from baseline (%)</text>
           {[30,20,10,0].map(n => (
             <g key={n} transform={`translate(${745 - n * 11} 89)`}>
               <text textAnchor="middle" fill={muted}>{n ? '−' + n : 0}%</text>
@@ -42,15 +42,20 @@ export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' 
         {incretins.map((t, i) => (
           <g key={t.slug} transform={`translate(0 ${100 + i * 100})`}>
             <path d="M16 0H760" stroke="var(--gfx-grid)"/>
-            <text x="16" y="28" fontWeight="600">{t.name}</text>
+            <text x="16" y="28" fontSize="16" fontWeight="600">{t.name}</text>
             {trials ? <>
-              <text x="16" y="54">{t.study}</text>
+              <text x="16" y="54">{analyses[t.slug].trial}</text>
               <text x="16" y="78" fill={muted}>{t.arm} · {t.weeks} weeks</text>
               {trialRows(t).map(({ label, value }, j) => (
                 <g key={label} transform={`translate(0 ${21 + j * 29})`} fill={j === 2 ? 'var(--gfx-ink)' : mint}>
-                  <text x="148" y="5">{label.replace(' estimand', '')}</text>
+                  <text x="154" y="5">{label.replace(' estimand', '')}</text>
                   <text x="395" y="5" fontWeight="600" textAnchor="end">{percent(value)}</text>
-                  <rect x={745 + value * 11} y="-6" width={Math.abs(value) * 11} height="12" rx="2"/>
+                  <rect x={745 + value * 11} y="-6" width={Math.abs(value) * 11} height="12" rx="1"
+                    fill={j === 2 ? muted : j === 1 ? 'none' : mint} stroke={j === 1 ? mint : 'none'}/>
+                  {j === 1 && (
+                    <path stroke={mint} strokeWidth="2" d={Array.from({ length: Math.floor(Math.abs(value) * 11 / 7) },
+                      (_, k) => `M${744 - k * 7} -6l-6 12`).join('')} />
+                  )}
                 </g>
               ))}
             </> : <>
@@ -64,10 +69,11 @@ export default function ResearchFigure({ kind }: { kind: 'trials' | 'receptors' 
           </g>
         ))}
         <path d="M16 400H760" stroke="var(--gfx-grid)"/>
-        <text x="16" y="431">{note}</text>
+        <text x="16" y="425" fontWeight="600">{note}</text>
+        {trials && <text x="16" y="446" fill={muted}>Solid bars show efficacy estimates. Stripes show treatment-regimen estimates. Gray bars show placebo.</text>}
         {trials ? incretins.map((t, i) => (
           <g key={t.slug} transform={`translate(${16 + i * 250} 468)`} fill={muted}>
-            <text>{t.study} · PMID {analyses[t.slug].pmid}</text>
+            <text>{`${analyses[t.slug].trial} · PMID ${analyses[t.slug].pmid}`}</text>
             <text y="22">{analyses[t.slug].nct}</text>
           </g>
         )) : (
