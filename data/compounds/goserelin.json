@@ -1,0 +1,452 @@
+{
+  "name": "Goserelin",
+  "slug": "goserelin",
+  "pubchemCid": {
+    "value": 5311128,
+    "source": "pubchem:5311128"
+  },
+  "molecularFormula": {
+    "value": "C59H84N18O14",
+    "source": "pubchem:5311128"
+  },
+  "molecularWeight": {
+    "value": 1269.4,
+    "source": "pubchem:5311128",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA019726"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA019726",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22goserelin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 41,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00937768",
+        "title": "Leuprolide Acetate or Goserelin Acetate Compared With Observation in Treating Patients With High-Risk Prostate Cancer Who Have Undergone Radical Prostatectomy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Adenocarcinoma",
+          "Stage IIA Prostate Cancer",
+          "Stage IIB Prostate Cancer",
+          "Stage III Prostate Cancer",
+          "Stage IV Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01205685",
+        "title": "Endocrine Therapy + OSI-906 With or Without Erlotinib for Hormone-Sensitive Metastatic Breast Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hormone-sensitive Metastatic Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03678025",
+        "title": "Standard Systemic Therapy With or Without Definitive Treatment in Treating Participants With Metastatic Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Castration Levels of Testosterone",
+          "Metastatic Prostatic Adenocarcinoma",
+          "Stage IV Prostate Cancer AJCC v8",
+          "Stage IVA Prostate Cancer AJCC v8",
+          "Stage IVB Prostate Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01776008",
+        "title": "Akt Inhibitor MK-2206 and Anastrozole With or Without Goserelin Acetate in Treating Patients With Stage II-III Breast Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Estrogen Receptor Positive",
+          "HER2/Neu Negative",
+          "Recurrent Breast Carcinoma",
+          "Stage IIA Breast Cancer",
+          "Stage IIB Breast Cancer",
+          "Stage IIIA Breast Cancer",
+          "Stage IIIB Breast Cancer",
+          "Stage IIIC Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02344472",
+        "title": "Detect V / CHEVENDO (Chemo vs. Endo)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Metastatic Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02313051",
+        "title": "Everolimus trIal for Advanced prememopausaL Breast Cancer Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Metastatic Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00454571",
+        "title": "Pazopanib Hydrochloride After Leuprolide Acetate or Goserelin Acetate in Treating Patients With Relapsed Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Recurrent Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00303524",
+        "title": "Comparative Study of Oestradiol Suppression: Zoladex 10.8mg/3 Month vs. 3.6mg/Month in ER +ve EBC Pre-menopausal Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00002889",
+        "title": "Radiation Therapy With Androgen Suppression in Treating Patients With Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01786265",
+        "title": "Finite Androgen Ablation With or Without Abiraterone Acetate and Prednisone in Treating Patients With Recurrent Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma",
+          "Recurrent Prostate Carcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05582499",
+        "title": "Fudan University Shanghai Cancer Center Breast Cancer Precision Platform Series Study- Neoadjuvant Therapy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Breast Neoplasm",
+          "Breast Cancer",
+          "Breast Tumors",
+          "Triple-Negative Breast Cancer (TNBC)",
+          "HER2-positive Breast Cancer",
+          "HER2-negative Breast Cancer",
+          "Hormone Receptor Positive Tumor",
+          "Hormone Receptor Negative Tumor",
+          "Early-stage Breast Cancer",
+          "Locally Advanced Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07460752",
+        "title": "Evaluation of Alternative Site Goserelin Acetate Injection for Ovarian Function Suppression (OFS) in Local and Locally Advanced Premenopausal Hormone Receptor Positive Breast Cancer Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Anatomic Stage I Breast Cancer AJCC v8",
+          "Anatomic Stage II Breast Cancer AJCC v8",
+          "Anatomic Stage III Breast Cancer AJCC v8",
+          "Locally Advanced Hormone Receptor-Positive Breast Carcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03475758",
+        "title": "Goserelin for Ovarian Protection in Premenopausal Patients Receiving Cyclophosphamide",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Ovarian Failure"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03272477",
+        "title": "Study to Compare Neoadjuvant Combination of Trastuzumab and Pertuzumab With Concurrent Taxane Chemotherapy or Endocrine Therapy and Quality of Life Assessment Under Adjuvant Therapy in Operable HER2+/HR+ Breast Cancer Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Breast Neoplasms"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00014586",
+        "title": "Bicalutamide Compared With Observation Followed by Bicalutamide Plus Either Goserelin or Orchiectomy in Treating Patients With Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00010010",
+        "title": "Exemestane Plus Goserelin in Treating Premenopausal Women With Metastatic Breast Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00322348",
+        "title": "Study of Zoladex Given Every 12 Weeks Versus Given Every Month in Advanced Breast Cancer (ABC) Pre-menopausal Women",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Advanced Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05827081",
+        "title": "Phase IIIb Study of Ribociclib + ET in Early Breast Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Early Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02941926",
+        "title": "Study to Assess the Safety and Efficacy of Ribociclib (LEE011) in Combination With Letrozole for the Treatment of Men and Pre/Postmenopausal Women With HR+ HER2- aBC",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05720260",
+        "title": "Immunotherapy, Hormone Therapy, and AKT Inhibitor for Premenopausal ER Positive MBC",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Premenopausal Breast Cancer",
+          "Metastatic Breast Cancer",
+          "ER Positive Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00767286",
+        "title": "Goserelin, Flutamine, and Radiation Therapy in Treating Patients With Locally Advanced Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00541047",
+        "title": "RADICALS - Radiotherapy and Androgen Deprivation In Combination After Local Surgery",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Gastrointestinal Complications",
+          "Prostate Cancer",
+          "Sexual Dysfunction",
+          "Urinary Complications"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00388804",
+        "title": "External Beam Radiation Therapy (EBRT) With or Without Hormonal Therapy in Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03822468",
+        "title": "Study of 2 Ribociclib Doses in Combination With Aromatase Inhibitors in Women With HR+, HER2- Advanced Breast Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Breast Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00021450",
+        "title": "Radiation Therapy With or Without Bicalutamide and Goserelin in Treating Patients With Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A43101938%20OR%20EXT_ID%3A42226753%20OR%20EXT_ID%3A41761808%20OR%20EXT_ID%3A39975513%20OR%20EXT_ID%3A37114900%20OR%20EXT_ID%3A35343199%20OR%20EXT_ID%3A21188128%20OR%20EXT_ID%3A17257094%20OR%20EXT_ID%3A16111461%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 9,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "43101938",
+        "title": "Monthly versus three-monthly goserelin for ovarian function suppression in premenopausal breast cancer: Efficacy, safety, and practical considerations.",
+        "year": "2026",
+        "journal": "J Oncol Pharm Pract",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42226753",
+        "title": "Roles of Goserelin in Gynecological Disorders.",
+        "year": "2026",
+        "journal": "Drug Des Devel Ther",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41761808",
+        "title": "Meta-analysis of the effect of goserelin acetate implant on improving hormone levels in patients with endometriosis.",
+        "year": "2026",
+        "journal": "Pak J Pharm Sci",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "39975513",
+        "title": "Efficacy of goserelin in ovarian function suppression and preservation for pre- and perimenopausal breast cancer patients: a systematic review.",
+        "year": "2025",
+        "journal": "Ther Adv Med Oncol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "37114900",
+        "title": "Erythema nodosum caused by goserelin acetate sustained-release: Case report and literature review.",
+        "year": "2023",
+        "journal": "Int J Rheum Dis",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "35343199",
+        "title": "A review of clinical evidence to assess differences in efficacy and safety of luteinizing hormone-releasing hormone (LHRH) agonist (goserelin) and LHRH antagonist (degarelix).",
+        "year": "2022",
+        "journal": "Indian J Cancer",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "21188128",
+        "title": "Update on the management of prostate cancer with goserelin acetate: patient perspectives.",
+        "year": "2009",
+        "journal": "Cancer Manag Res",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "17257094",
+        "title": "Goserelin acetate in combination with radiotherapy for prostate cancer.",
+        "year": "2007",
+        "journal": "Expert Opin Pharmacother",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "16111461",
+        "title": "Use of goserelin in the treatment of breast cancer.",
+        "year": "2005",
+        "journal": "Expert Rev Anticancer Ther",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

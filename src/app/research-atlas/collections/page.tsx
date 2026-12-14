@@ -17,6 +17,9 @@ export const metadata: Metadata = {
 const guides = [
   { key: 'incretins', text: 'Compare GLP-1 receptor agonists and see which also target GIP or glucagon receptors.' },
   { key: 'amylin', text: 'Explore human amylin alongside analogues designed to change its physical properties or duration of action.' },
+  { key: 'vasopressin', text: 'Trace the differences between water balance, hemostasis and vascular responses.' },
+  { key: 'somatostatin', text: 'Compare cyclic analogues across studies of hormone secretion and neuroendocrine tumors.' },
+  { key: 'gnrh', text: 'Explore how timing shapes the pituitary response to six GnRH receptor agonists.' },
 ]
 
 export default function Page() {
@@ -27,7 +30,7 @@ export default function Page() {
       <Link className="reference-label hover:underline" href="/research-atlas">← Research atlas</Link>
       <h1 className="reference-heading my-4">{title}</h1>
       <p className="max-w-2xl text-lg text-ink-muted">{description}</p>
-      <div className="my-6 grid gap-5 sm:grid-cols-2">
+      <div className="my-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {guides.map(({ key, text }) => {
           const group = collections.find(item => item.key === key)!
           return (

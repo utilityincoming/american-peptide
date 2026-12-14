@@ -11,9 +11,10 @@ import { PEPTIDES } from './peptides'
 
 it('links every comparison map to a distinct monograph and its PubChem deposit', () => {
   const slugs = [...atlasSlugs, ...expandedMaps]
-  expect(new Set(slugs).size).toBe(66)
+  expect(new Set(slugs).size).toBe(74)
   // These public monographs are intentionally excluded from catalog browsing.
-  const unlisted = new Set(['exenatide', 'mazdutide', 'petrelintide', 'leuprolide', 'glucagon', 'ghk'])
+  const unlisted = new Set(['exenatide', 'mazdutide', 'petrelintide', 'leuprolide', 'glucagon', 'ghk',
+    'desmopressin', 'terlipressin', 'octreotide', 'lanreotide', 'goserelin', 'nafarelin', 'histrelin', 'angiotensin-ii'])
   const deposits = new Set<number>()
   for (const slug of slugs) {
     const peptide = PEPTIDES.find(p => p.slug === slug)

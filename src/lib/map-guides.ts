@@ -2,6 +2,10 @@
 export const collections = [
   { key: 'incretins', label: 'Incretin analogues', members: ['semaglutide', 'tirzepatide', 'retatrutide', 'liraglutide', 'survodutide', 'exenatide', 'mazdutide'] },
   { key: 'amylin', label: 'Amylin and analogues', members: ['cagrilintide', 'pramlintide', 'amylin', 'eloralintide', 'petrelintide'] },
+  { key: 'vasopressin', label: 'Vasopressin and analogues', members: ['vasopressin', 'desmopressin', 'terlipressin'] },
+  { key: 'somatostatin', label: 'Somatostatin and analogues', members: ['somatostatin', 'octreotide', 'lanreotide'] },
+  { key: 'gnrh', label: 'GnRH agonists', members: ['gonadorelin', 'goserelin', 'nafarelin', 'histrelin', 'leuprolide', 'triptorelin'] },
+  { key: 'vascular', label: 'Vasoactive hormones', members: ['angiotensin-ii', 'vasopressin'] },
   { key: 'glucagon', label: 'Glucagon receptor signaling', members: ['glucagon', 'mazdutide', 'survodutide', 'retatrutide'] },
   { key: 'ghrh', label: 'Growth hormone releasing hormone analogues', members: ['cjc-1295-with-dac', 'cjc-1295-no-dac', 'sermorelin', 'tesamorelin'] },
   { key: 'secretagogues', label: 'Growth hormone secretagogues', members: ['ipamorelin', 'ghrp-2', 'ghrp-6', 'hexarelin'] },

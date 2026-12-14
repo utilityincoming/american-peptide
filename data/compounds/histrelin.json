@@ -1,0 +1,190 @@
+{
+  "name": "Histrelin",
+  "slug": "histrelin",
+  "pubchemCid": {
+    "value": 25077993,
+    "source": "pubchem:25077993"
+  },
+  "molecularFormula": {
+    "value": "C66H86N18O12",
+    "source": "pubchem:25077993"
+  },
+  "molecularWeight": {
+    "value": 1323.5,
+    "source": "pubchem:25077993",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA022058"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA022058",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22histrelin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 6,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT03678025",
+        "title": "Standard Systemic Therapy With or Without Definitive Treatment in Treating Participants With Metastatic Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Castration Levels of Testosterone",
+          "Metastatic Prostatic Adenocarcinoma",
+          "Stage IV Prostate Cancer AJCC v8",
+          "Stage IVA Prostate Cancer AJCC v8",
+          "Stage IVB Prostate Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01697384",
+        "title": "Study to Evaluate Efficacy and Safety of Histrelin Subdermal Implant in Men With Advanced Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer",
+          "Adenocarcinoma of the Prostate"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02278185",
+        "title": "Enzalutamide Versus Standard Androgen Deprivation Therapy for the Treatment Hormone Sensitive Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Adenocarcinoma of the Prostate",
+          "Recurrent Prostate Cancer",
+          "Stage III Prostate Cancer",
+          "Stage IV Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05050084",
+        "title": "Two Studies for Patients With Unfavorable Intermediate Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a Higher Gene Risk Score, The Guidance Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04513717",
+        "title": "Two Studies for Patients With High Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a High Gene Risk Score, The PREDICT-RT Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma",
+          "Stage III Prostate Cancer AJCC v8",
+          "Stage IVA Prostate Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06378866",
+        "title": "Stereotactic Body Radiation Therapy Plus Immediate or Delayed Androgen Receptor Pathway Inhibitor and Androgen Deprivation Therapy or Salvage Radiation Therapy for the Treatment of Prostate Cancer, DIVINE Trial",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Recurrent Castration-Sensitive Prostate Carcinoma",
+          "Recurrent Prostate Cancer",
+          "Castration-resistant Prostate Cancer",
+          "Biochemically Recurrent Prostate Carcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A26683629%20OR%20EXT_ID%3A20329807%20OR%20EXT_ID%3A19228148%20OR%20EXT_ID%3A15801868%20OR%20EXT_ID%3A19920916%20OR%20EXT_ID%3A19228147%20OR%20EXT_ID%3A7684676%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 7,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "26683629",
+        "title": "Experience with the Histrelin Implant in Pediatric Patients.",
+        "year": "2016",
+        "journal": "Endocr Dev",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "20329807",
+        "title": "Histrelin: in advanced prostate cancer.",
+        "year": "2010",
+        "journal": "Drugs",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "19228148",
+        "title": "A review of the use of histrelin acetate in the treatment of prostate cancer.",
+        "year": "2009",
+        "journal": "BJU Int",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "15801868",
+        "title": "Histrelin Hydrogel Implant--Valera: Histrelin implant, LHRH-Hydrogel implant, RL 0903, SPD 424.",
+        "year": "2005",
+        "journal": "Drugs R D",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "19920916",
+        "title": "Experience with the once-yearly histrelin (GnRHa) subcutaneous implant in the treatment of central precocious puberty.",
+        "year": "2009",
+        "journal": "Drug Des Devel Ther",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "19228147",
+        "title": "A review of the pharmacokinetic and pharmacological properties of a once-yearly administered histrelin acetate implant in the treatment of prostate cancer.",
+        "year": "2009",
+        "journal": "BJU Int",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "7684676",
+        "title": "Histrelin. A review of its pharmacological properties and therapeutic role in central precocious puberty.",
+        "year": "1993",
+        "journal": "Drugs",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

@@ -35,6 +35,8 @@ const PAGES = [
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
   '/glossary', '/glossary/dose-response', '/sources', '/sources/thymosin-alpha-1',
+  '/research-atlas/collections/gnrh', '/research-atlas/collections/vasopressin', '/research-atlas/collections/somatostatin',
+  '/catalog/angiotensin-ii', '/catalog/desmopressin', '/catalog/octreotide', '/catalog/histrelin',
   '/research-atlas/collections', '/research-atlas/collections/incretins', '/research-atlas/collections/amylin',
   '/research-atlas', '/research-atlas/compare', '/research-atlas/gallery', '/research-areas', '/research-areas/bioregulators',
   '/vendors', '/vendors/paramount-peptides', '/us-peptides',

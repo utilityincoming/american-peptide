@@ -1,0 +1,438 @@
+{
+  "name": "Terlipressin",
+  "slug": "terlipressin",
+  "pubchemCid": {
+    "value": 72081,
+    "source": "pubchem:72081"
+  },
+  "molecularFormula": {
+    "value": "C52H74N16O15S2",
+    "source": "pubchem:72081"
+  },
+  "molecularWeight": {
+    "value": 1227.4,
+    "source": "pubchem:72081",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA022231"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA022231",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22terlipressin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 53,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT05315557",
+        "title": "Efficacy and Safety of Vasopressin Versus Terlipressin as a Second Vasopressor in Critically Ill Cirrhotics With Septic Shock- the VITEL-C Trial",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Septic Shock",
+          "Cirrhosis, Liver"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01143246",
+        "title": "A Placebo-Controlled, Double-Blind Study to Confirm the Reversal of Hepatorenal Syndrome Type 1 With Terlipressin",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatorenal Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00628160",
+        "title": "Terlipressin in Septic Shock in Cirrhosis",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Liver Cirrhosis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02695862",
+        "title": "To Assess Safety and Efficacy of Bolus Versus Continuous Infusion of Terlipressin in Acute Variceal Bleeding",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acute Variceal Bleeding"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04416282",
+        "title": "Efficacy of Early Terlipressin Plus Albumin Therapy in Comparison to Standard Treatment for HRS-AKI in Acute-on-chronic Liver Failure.",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acute-On-Chronic Liver Failure",
+          "Hepatorenal Syndrome",
+          "Acute Kidney Injury"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03822091",
+        "title": "Terlipressin Infusion Alone Vs Terlipressin With Noradrenaline Infusion In The Treatment of Hepatorenal Syndrome Type 1",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 HEPATO RENAL SYNDROME(HRS)"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04028323",
+        "title": "Functional MRI-based Assessment of Terlipressin vs. Octreotide on Renal Function in Cirrhotic Patients With Acute Variceal Bleeding (CHESS1903)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Renal Function Disorder",
+          "Acute Variceal Bleeding"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04460560",
+        "title": "Terlipressin for HRS-AKI in Liver Transplant Candidates (INFUSE)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatorenal Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04353193",
+        "title": "Hemodynamic Profile of Terlipressin and Octreotide in Patients With Cirrhosis and Portal Hypertension. A Randomised, Single Blinded Clinical Trial.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Liver Cirrhosis Portal"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07304466",
+        "title": "Effects of Terlipressin and Somatostatin on Portal Pressure in Patients Undergoing Living Donor Liver Transplantation",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Liver Transplantation",
+          "Portal Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03477461",
+        "title": "Effects of Terlipressin on Management of Potential Organ Donors",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Organ Donors"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01921985",
+        "title": "Terlipressin Administration in Patients Undergoing Major Liver Resection",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Liver Resection",
+          "Liver Failure"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01836224",
+        "title": "Efficacy and Safety of Monotherapy With Noradrenaline and Terlipressin in Patients of Cirrhosis With Septic Shock Admitted to Intensive Care Unit",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cirrhosis With Septic Shock"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06108362",
+        "title": "Effect of Terlipressin on the Incidence of Early Postoperative Acute Kidney Injury in Liver Transplantation Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acute Kidney Injury",
+          "Liver Transplant; Complications"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01640964",
+        "title": "An Exploratory Haemodynamic Study in Patients With Compensated Cirrhosis and Portal Hypertension",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Compensated Cirrhosis and Portal Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02770716",
+        "title": "Study To Confirm Efficacy and Safety of Terlipressin in Hepatorenal Syndrome (HRS) Type 1",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatorenal Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03336814",
+        "title": "Evaluation of Early Association of Terlipressin and Norepinephrine During Septic Shock; the TerliNor Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00966355",
+        "title": "Comparison of Terlipressin, Somatostatin, and Octreotide for Control of Variceal Bleeding",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Variceal Bleeding, Cirrhosis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02311608",
+        "title": "Effects of Terlipressin When Usual Somatostatin or Octreotide Dose Fails",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Liver Cirrhosis",
+          "Esophageal and Gastric Varices",
+          "Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04961528",
+        "title": "ACid Tranexamic or Terlipressin for Initial Emergency Treatment of Mild to seVere hEmoptysis: a Randomized Trial.",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hemoptysis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03584087",
+        "title": "Efficacy of Terlipressin Therapy in Acute Variceal Haemorrhage After EVL",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acute Variceal Haemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02489864",
+        "title": "The Effect of Terlipressin in the Prevention of Type 2 Hepatorenal Syndrome by Improving Mean Arterial Pressure",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Hepatorenal Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02588716",
+        "title": "Effects of Terlipressin on Blood Loss and Transfusion Requirements During Major Liver Resection.",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatectomy, Surgical Blood Loss, Terlipressin"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05875948",
+        "title": "Study to Evaluate R2R01 Plus Terlipressin Versus Terlipressin Alone in Patients With Hepatorenal Syndrome",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Hepatorenal Syndrome",
+          "Acute Kidney Injury"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00793559",
+        "title": "Terlipressin Administration in Septic Shock Refractory to Catecholamines",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A40178480%20OR%20EXT_ID%3A41711944%20OR%20EXT_ID%3A41853888%20OR%20EXT_ID%3A40734855%20OR%20EXT_ID%3A40240682%20OR%20EXT_ID%3A39955856%20OR%20EXT_ID%3A41314419%20OR%20EXT_ID%3A40809663%20OR%20EXT_ID%3A41204083%20OR%20EXT_ID%3A38353275%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 10,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "40178480",
+        "title": "The current applications and future directions of terlipressin.",
+        "year": "2025",
+        "journal": "Hepatol Commun",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41711944",
+        "title": "Terlipressin in paediatric hepatorenal syndrome-acute kidney injury (HRS-AKI).",
+        "year": "2026",
+        "journal": "Pediatr Nephrol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41853888",
+        "title": "Continuous Versus Bolus Terlipressin for Acute Oesophageal Variceal Bleeding and Hepatorenal Syndrome in Cirrhosis: Meta-Analysis.",
+        "year": "2026",
+        "journal": "Liver Int",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40734855",
+        "title": "Choosing Wisely: A Systematic Review of Terlipressin Versus Octreotide for Variceal Bleeding.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40240682",
+        "title": "Efficacy and safety of terlipressin infusion during liver surgery: a meta-analysis.",
+        "year": "2026",
+        "journal": "Updates Surg",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "39955856",
+        "title": "Multisystem hemodynamic effects of terlipressin in cirrhosis: A scoping review.",
+        "year": "2025",
+        "journal": "J Crit Care",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41314419",
+        "title": "Terlipressin Administration Strategies in Hepatorenal Syndrome-Acute Kidney Injury: A Narrative Review of Continuous Infusion and Intermittent Bolus Approaches.",
+        "year": "2025",
+        "journal": "Pharmacotherapy",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40809663",
+        "title": "Choosing the Right Vasoactive Agent in Acute Variceal Bleeding in Cirrhotic Patients: A Review of Terlipressin vs. Octreotide Outcomes.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41204083",
+        "title": "The use of terlipressin to treat refractory hypotension during allograft kidney transplantation: a report of 4 cases and literature review.",
+        "year": "2025",
+        "journal": "BMC Anesthesiol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "38353275",
+        "title": "Terlipressin for hepatorenal syndrome.",
+        "year": "2024",
+        "journal": "Curr Opin Gastroenterol",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}
