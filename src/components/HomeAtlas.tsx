@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ArrowLeftRight, Check, Plus, X } from 'lucide-react'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
 import { comparisonHref } from '@/lib/comparison-ids'
-import { mapHref } from '@/lib/map-comparison'
+import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { atlasPath } from '@/lib/atlas-figures'
 import type { HomeEntry } from '@/lib/home-atlas'
 import Link from './HoverPrefetchLink'
@@ -75,11 +75,12 @@ export function AtlasIndex({ entries }: Props) {
   const visible = entries.filter(entry => matches(entry.setting, filter))
   return (
     <section id="atlas" aria-labelledby="atlas-title" className="scroll-mt-24">
-      <p className="text-micro text-action">Illustrated atlas · {entries.length} compounds</p>
+      <p className="text-micro text-action">Selected papers · {entries.length} compounds</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h2 id="atlas-title" className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
         <div className="flex flex-wrap gap-2">
-          <Link className="reference-link" href="/research-atlas/gallery">Molecular gallery</Link>
+          <Link className="reference-link" href="/research-atlas/collections">Browse collections</Link>
+          <Link className="reference-link" href="/research-atlas/gallery">Molecular gallery · {mapSlugs.size} structures</Link>
           <Link className="reference-link" href="/research-atlas">Explore connections in the atlas →</Link>
         </div>
       </div>

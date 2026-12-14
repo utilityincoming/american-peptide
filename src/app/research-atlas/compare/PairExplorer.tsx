@@ -11,6 +11,7 @@ import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { atoms, mapSummary, phase, type Molecule } from '@/lib/map-summary'
 import { relatedMaps } from '@/lib/map-guides'
+import MapSources from '../MapSources'
 import { MapViewer } from '../MapViewer'
 import ComparisonSheet from './ComparisonSheet'
 
@@ -94,7 +95,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
               <div aria-hidden className="my-2 h-1.5 bg-fill-strong"><div className="h-full bg-accent" style={{ width: 100 * m.mass / Math.max(...pair.map(item => item.mass)) + '%' }} /></div>
               <p className="mt-4 text-sm font-semibold">{phase(m)}</p>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">{m.evidence.studies} registered · {m.evidence.citations} citations</p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">Record verified <time dateTime={m.evidence.verified}>{m.evidence.verified}</time></p>
+              <MapSources entry={m} />
             </article>
           ))}
         </div>

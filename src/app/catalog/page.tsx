@@ -10,6 +10,7 @@ import {
   LISTED_PEPTIDES,
   PEPTIDES,
 } from '@/lib/peptides'
+import { mapSlugs } from '@/lib/map-comparison'
 import CatalogBrowser from './CatalogBrowser'
 
 // The full catalog module (~600 KB of monographs) stays on the server: the
@@ -25,6 +26,7 @@ export default function CatalogPage() {
   const cards = PEPTIDES.map(p => ({ ...toCatalogCard(p), ...discoveryRecord(p) }))
   const stats = {
     count: CATALOG_COUNT,
+    structures: mapSlugs.size,
     categoryCount: CATEGORY_COUNT,
     fdaApprovedCount: cards.filter(p => p.approval === 'yes' && LISTED_SLUGS.includes(p.slug)).length,
   }

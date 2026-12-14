@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { collections, relatedMaps } from './map-guides'
+import { collectionMatches, collections, relatedMaps } from './map-guides'
 import { mapEntries } from './map-entries'
 import { galleryHref, galleryMatches, galleryPath, galleryView } from './map-gallery'
 
@@ -54,4 +54,17 @@ it('combines collection, mass and query filters and ignores unknown collections'
   expect(results('?collection=incretins&mass=large&q=tirz').map(m => m.slug)).toEqual(['tirzepatide'])
   expect(results('?collection=incretins&mass=small')).toEqual([])
   expect(results('?collection=unknown')).toEqual(results(''))
+})
+
+it('finds all shared collections by compound or family with flexible punctuation', () => {
+  const names = Object.fromEntries(entries.map(m => [m.slug, m.name]))
+  for (const { slug, name } of entries) {
+    const matches = collectionMatches(names, name)
+    for (const group of collections.filter(g => g.members.includes(slug))) expect(matches).toContain(group)
+  }
+  expect(collectionMatches(names, 'GHK Cu')).toEqual(collectionMatches(names, 'ghk-cu'))
+  expect(collectionMatches(names, 'GnRH')[0].key).toBe('gnrh')
+  expect(collectionMatches(names, 'unknown compound')).toEqual([])
+  expect(collectionMatches(names, '')).toEqual(collections)
+  expect(relatedMaps('ghk-cu')[0]).toEqual({ id: 'ghk', label: 'Three-residue structures · Below 650 Da' })
 })

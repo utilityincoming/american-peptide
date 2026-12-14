@@ -9,6 +9,8 @@ export type Molecule = {
   cid: number
   path: string
   evidence: EvidenceSnapshot
+  approval: string
+  approvalDate?: string
   pmid?: string
   nct?: string
 }

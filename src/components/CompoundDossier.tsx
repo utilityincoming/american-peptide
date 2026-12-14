@@ -36,7 +36,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
     ) : null
 
   return (
-    <section aria-labelledby="dossier-heading" className={embedded ? '' : 'border-b border-hairline px-4 py-8 md:px-6'}>
+    <section id="compound-sources" aria-labelledby="dossier-heading" className={embedded ? 'scroll-mt-32' : 'border-b border-hairline px-4 py-8 md:px-6'}>
       <div className={embedded ? '' : 'mx-auto max-w-5xl'}>
         <div className={embedded ? 'mb-4 flex flex-wrap items-baseline justify-between gap-2 pb-2' : 'mb-3 flex flex-wrap items-baseline justify-between gap-2'}>
           <h2 id="dossier-heading" className="text-h2">
