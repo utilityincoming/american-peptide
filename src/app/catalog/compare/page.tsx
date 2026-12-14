@@ -133,13 +133,13 @@ export default async function ComparePage({ searchParams }: Props) {
         <span className="truncate text-sm font-medium">{COMPARE.label}</span>
       </header>
 
-      <section className="border-b border-hairline px-6 py-10 md:px-10">
+      <section className="atlantic-band border-b border-hairline px-6 py-10 md:px-10">
         <div className={!pair && peptides.length === 2 ? 'mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[3fr_2fr]' : 'mx-auto max-w-6xl'}>
           <div>
             <h1 className="reference-heading mb-3">
               {pair ? pair.map(entry => entry.name).join(' vs ') : COMPARE.label}
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
+            <p className="max-w-2xl text-base leading-relaxed text-ink-muted">
               Side-by-side reference for sequence, molecular weight, mechanism,
               synthesis difficulty, and approval status. Add or remove peptides
               from the{' '}
@@ -393,7 +393,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
 }) {
   const selected = peptides.map(p => p.slug)
   const filters = discoveryValues(new URLSearchParams(discovery), RESEARCH_AREAS)
-  const candidates = LISTED_PEPTIDES.map(p => ({ ...discoveryRecord(p), slug: p.slug, name: p.name }))
+  const candidates = LISTED_PEPTIDES.map(p => ({ ...discoveryRecord(p), molecularWeight: p.molecularWeight, slug: p.slug, name: p.name }))
   const matches = candidates.filter(p => !selected.includes(p.slug) && matchesDiscovery(p, filters))
   const suffix = discovery ? '&' + discovery : ''
   const replacing = selected.length === MAX_COMPARE

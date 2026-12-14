@@ -147,7 +147,7 @@ export default async function ComparePage({ params }: RouteParams) {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
+      <section className="atlantic-band relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-40"
@@ -164,7 +164,7 @@ export default async function ComparePage({ params }: RouteParams) {
             >
               {c.aName} · {c.aPill}
             </span>
-            <span className="self-center text-ink-subtle">{' vs '}</span>
+            <span className="self-center text-ink-muted">{' vs '}</span>
             <span
               className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-medium"
               style={{ borderColor: `color-mix(in srgb, ${B} 25%, transparent)`, background: `color-mix(in srgb, ${B} 8%, transparent)`, color: B }}
@@ -173,22 +173,22 @@ export default async function ComparePage({ params }: RouteParams) {
             </span>
           </div>
           <div className="mb-4 grid items-center gap-4 md:grid-cols-[3fr_2fr]">
-            <h1 className="min-w-0 wrap-anywhere text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+            <h1 className="min-w-0 wrap-anywhere font-serif text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
               {c.aName.trim()} vs {c.bName.trim()}{' '}
-              <span className="block text-2xl font-normal text-ink-subtle md:text-3xl">{c.headline.trim()}</span>
+              <span className="block text-2xl font-normal text-ink-muted md:text-3xl">{c.headline.trim()}</span>
             </h1>
             <ComparisonVials compounds={[
               { name: c.aName, slug: c.aSlug ?? c.slug + '-a' },
               { name: c.bName, slug: c.bSlug ?? c.slug + '-b' },
             ]} />
           </div>
-          <LastUpdated date={c.updated} className="mb-4 text-[11px] text-ink-subtle" />
+          <LastUpdated date={c.updated} className="mb-4 text-[11px] text-ink-muted" />
           {c.intro.map((p, i) => (
-            <p key={i} className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
+            <p key={i} className="max-w-2xl text-sm leading-relaxed text-ink-muted md:text-base">
               {p}
             </p>
           ))}
-          <p className="mt-3 text-xs text-ink-subtle">
+          <p className="mt-3 text-xs text-ink-muted">
             Research reference only. Not medical advice, prescribing guidance, or a product recommendation.
           </p>
           <nav aria-label="Related research" className="mt-5 flex flex-wrap gap-2 text-xs">

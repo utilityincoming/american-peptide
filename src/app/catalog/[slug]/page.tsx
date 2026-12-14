@@ -390,7 +390,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       </header>
 
       {/* ── Title block: summary left, key facts right ── */}
-      <section className={intro ? 'hero-band atlantic-hero' : incretin ? 'hero-band bg-wash' : 'hero-band'}>
+      <section className={intro ? 'hero-band atlantic-band atlantic-hero' : incretin ? 'hero-band bg-wash' : 'hero-band'}>
         <MonographTitle intro={intro} record={record} view={view} facts={keyFacts} verification={verifiedStamp}>
           {incretin && (
             <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-small text-ink-muted">

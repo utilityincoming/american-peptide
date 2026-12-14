@@ -24,12 +24,7 @@
 
 .monograph > .atlantic-hero {
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
-  color: var(--ink);
-  background: linear-gradient(115deg, #163754, #1b465a);
   border-bottom: 1px solid var(--hairline);
-}
-html.light .monograph > .atlantic-hero {
-  background: linear-gradient(115deg, #f6f9fb, #deeff0);
 }
 .atlantic-hero .atlantic-summary {
   color: color-mix(in srgb, var(--ink) 75%, var(--ink-muted));

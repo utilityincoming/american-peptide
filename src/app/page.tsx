@@ -94,7 +94,7 @@ export default async function HomePage() {
   const examples = await exampleQuestions()
   return (
     <div className="home site-shell bg-surface text-ink">
-      <section aria-labelledby="home-title" className="relative z-10 border-b border-hairline">
+      <section aria-labelledby="home-title" className="atlantic-band relative z-10 border-b border-hairline">
         <div className={`${container} grid items-center gap-6 py-7 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:py-12`}>
           <div className="min-w-0">
             <p className="flex items-center gap-3 text-micro text-accent">

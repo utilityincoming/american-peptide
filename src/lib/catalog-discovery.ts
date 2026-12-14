@@ -25,6 +25,24 @@ export const floorFilters = [
   ['preclinical', 'Preclinical'],
 ] as const
 
+export const masses = [['small', 'Under 1 kDa'], ['medium', '1 to <3 kDa'], ['large', '3 kDa or more']] as const
+
+export function matchesMass(weight: number | undefined, mass: string) {
+  if (!mass) return true
+  if (weight == null || !Number.isFinite(weight)) return false
+  return mass === (weight < 1000 ? 'small' : weight < 3000 ? 'medium' : 'large')
+}
+
+export const floorGuide = 'The evidence floor is the lowest tier among core claims. Clinical evidence includes human studies. Preclinical evidence comes from laboratory or animal studies. Neither tier establishes effectiveness or approval.'
+
+export function structureQuery(area = '', floor = '', mass = '') {
+  const params = new URLSearchParams()
+  if (area) params.set('area', area)
+  if (floor) params.set('floor', floor)
+  if (mass) params.set('mass', mass)
+  return params.size ? '?' + params : ''
+}
+
 export type DiscoveryFields = {
   floor: Tier | undefined
   areas: string[]
@@ -32,7 +50,7 @@ export type DiscoveryFields = {
   approval: ReturnType<typeof approvalFilter>
 }
 
-export const discoveryKeys = ['area', 'mechanism', 'fda', 'evidence', 'phase', 'floor'] as const
+export const discoveryKeys = ['area', 'mechanism', 'fda', 'evidence', 'phase', 'floor', 'mass'] as const
 export type DiscoveryKey = typeof discoveryKeys[number]
 
 export function discoveryQuery(params: URLSearchParams) {
@@ -52,13 +70,15 @@ export function discoveryValues(params: URLSearchParams, areas: { slug: string; 
   const evidence = sources.find(([key]) => key === params.get('evidence'))
   const floor = floorFilters.find(([key]) => key === params.get('floor'))
   const phase = stages.find(([key]) => key === params.get('phase'))
-  return { area, mechanism, term, approval, evidence, phase, floor }
+  const mass = masses.find(([key]) => key === params.get('mass'))
+  return { area, mechanism, term, approval, evidence, phase, floor, mass }
 }
 
-export function matchesDiscovery(p: DiscoveryFields & { evidence: CatalogEvidence }, filters: ReturnType<typeof discoveryValues>) {
+export function matchesDiscovery(p: DiscoveryFields & { evidence: CatalogEvidence; molecularWeight?: number }, filters: ReturnType<typeof discoveryValues>) {
   const { area, term, approval, evidence, phase, floor } = filters
   return (!area || p.areas.includes(area.slug)) && (!term || p.mechanism.includes(term))
     && (!approval || p.approval === approval[0])
     && (!floor || p.floor === floor[0])
+    && matchesMass(p.molecularWeight, filters.mass?.[0] ?? '')
     && matchesEvidence(p.evidence, evidence?.[0] ?? null, phase?.[0] ?? null)
 }

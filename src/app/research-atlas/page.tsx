@@ -5,6 +5,7 @@ import { receptorTargets } from '@/lib/comparison-insights'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { getAreasForPeptide, RESEARCH_AREAS } from '@/lib/research-areas'
 import { AtlasFamilies } from '@/components/AtlasDiscovery'
+import { masses } from '@/lib/catalog-discovery'
 import AtlasHeader, { FloorOptions } from './AtlasHeader'
 import { mapEntry } from '@/lib/map-entries'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
@@ -40,16 +41,24 @@ export default function ResearchAtlas() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
         <AtlasHeader title="Research atlas" count={mapSlugs.size}>
           <form action={galleryPath} method="get" role="search" aria-label="Search molecular structures"
-            className="grid w-full gap-2 sm:grid-cols-[1fr_auto_auto]">
+            className="grid w-full gap-2 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]">
             <label className="sr-only" htmlFor="atlas-search">Name, formula or PubChem CID</label>
             <input type="search" name="q" id="atlas-search" maxLength={100} placeholder="Name, formula or CID"
               className="min-h-11 min-w-0 rounded-md bg-panel px-3 text-base text-ink placeholder:text-ink-muted" />
-            <select aria-label="Evidence floor" name="floor" className="min-h-11 rounded-md bg-panel px-3 text-sm text-ink">
+            <select aria-label="Evidence floor" name="floor" className="min-h-11 min-w-0 rounded-md bg-panel px-3 text-sm text-ink">
               <FloorOptions />
             </select>
-            <button className="min-h-11 rounded-md bg-[#93e4ce] px-6 font-semibold text-[#0b2339] hover:underline">Search</button>
+            <select aria-label="Research area" name="area" className="min-h-11 min-w-0 rounded-md bg-panel px-3 text-sm text-ink">
+              <option value="">All research areas</option>
+              {RESEARCH_AREAS.map(area => <option key={area.slug} value={area.slug}>{area.label}</option>)}
+            </select>
+            <select aria-label="Molecular mass" name="mass" className="min-h-11 min-w-0 rounded-md bg-panel px-3 text-sm text-ink">
+              <option value="">All masses</option>
+              {masses.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            </select>
+            <button className="reference-button">Search</button>
           </form>
-          <div className="flex flex-wrap gap-x-5 text-sm font-medium text-[#93e4ce]">
+          <div className="flex flex-wrap gap-x-5 text-sm font-medium text-accent">
             <Link className="inline-flex min-h-11 items-center hover:underline" href={galleryPath}>Molecular gallery →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href={mapHref(['anserine', 'balenine'])}>Compare molecular maps →</Link>
             <a className="inline-flex min-h-11 items-center hover:underline" href="#connections">Explore research connections ↓</a>

@@ -55,10 +55,10 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
       </AtlasHeader>
       <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-24 overflow-clip rounded-xl border border-hairline-strong">
         <LinkedMaps entries={entries} pair={pair} onChange={next => pushAtlasView(mapHref(next))} />
-        <div className="sticky top-[var(--app-header-h,61px)] z-10 grid grid-cols-2 divide-x divide-white/20 bg-[#10354a] text-white">
+        <div className="sticky top-[var(--app-header-h,61px)] z-10 grid grid-cols-2 divide-x divide-hairline bg-panel text-ink">
           {pair.map((m, i) => (
             <h2 key={m.slug} className="flex min-w-0 items-center gap-2 px-3 py-3 font-serif text-lg font-semibold wrap-anywhere sm:px-6 sm:text-2xl">
-              <span className="font-sans text-xs text-[#93e4ce]">{lanes[i]}</span>
+              <span className="font-sans text-xs text-[var(--hue-mint)]">{lanes[i]}</span>
               <Link href={'/catalog/' + m.slug} className="hover:underline">{m.name} <ArrowUpRight aria-hidden className="inline size-4" /></Link>
             </h2>
           ))}

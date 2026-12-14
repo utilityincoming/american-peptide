@@ -161,6 +161,18 @@ try {
   assert.equal(await offline.locator('a[href*="pubmed.ncbi.nlm.nih.gov"]').count(), 2)
   assert.equal(await offline.getByText('Research use only.', { exact: true }).count(), 1)
   await offline.close()
+  const facets = '?area=weight-loss&floor=clinical&mass=large'
+  await visit('/research-atlas/gallery' + facets)
+  const save = page.getByRole('button', { name: 'Save Semaglutide to workspace', exact: true })
+  await save.click()
+  const catalogLink = page.getByRole('link', { name: /Catalog by area, tier and mass/ })
+  assert.equal(await catalogLink.getAttribute('href'), '/catalog' + facets)
+  await follow(catalogLink)
+  const saved = page.getByRole('button', { name: 'Saved Semaglutide in workspace', pressed: true })
+  await saved.click()
+  await save.waitFor()
+  assert.equal(await page.getByRole('link', { name: 'Molecular gallery', exact: true }).getAttribute('href'), '/research-atlas/gallery' + facets)
+
   await visit('/research-atlas/gallery?floor=preclinical')
   const floor = page.getByRole('combobox', { name: 'Evidence floor' })
   await page.getByRole('button', { name: 'More filters' }).click()
