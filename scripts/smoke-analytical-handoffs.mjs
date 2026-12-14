@@ -195,6 +195,13 @@ try {
   await detail.getByRole('button', { name: 'Zoom in' }).click()
   assert.equal(await detail.getByRole('button', { name: 'Reset zoom' }).textContent(), '150%')
   assert.equal(await detail.getByRole('link', { name: 'Save SVG' }).getAttribute('href'), '/graphics/atlas/ghk-cu-map.svg')
+  assert.equal(await detail.getByText('Copper', { exact: true }).count(), 1)
+  const saving = page.waitForEvent('download')
+  await detail.getByRole('button', { name: 'Save PNG' }).click()
+  const png = await saving
+  assert.equal(png.suggestedFilename(), 'americanpeptide-ghk-cu-map.png')
+  const bytes = await readFile(await png.path())
+  assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1260, 1620])
   await page.keyboard.press('Escape')
   await detail.waitFor({ state: 'hidden' })
   assert(await open.evaluate(button => button === document.activeElement))

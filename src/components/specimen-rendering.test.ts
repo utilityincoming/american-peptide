@@ -1,4 +1,9 @@
 import CatalogTelemetryBar from './CatalogTelemetryBar'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { getPubchemVerification } from '@/lib/verification'
+import StructurePreview from './StructurePreview'
+import digests from './structure-digests.json'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -44,6 +49,20 @@ describe('catalog specimen rendering', () => {
 })
 
 describe('catalog structure preview', () => {
+  it.each(Object.entries(digests))('pins the local %s depiction to the verified PubChem record', (slug, digest) => {
+    const peptide = getPeptideBySlug(slug)!
+    const { cid } = getPubchemVerification(slug)!
+    const src = `/structures/${cid}.png`
+    const image = readFileSync('public' + src)
+    expect(createHash('sha256').update(image).digest('hex')).toBe(digest)
+    expect([image.readUInt32BE(16), image.readUInt32BE(20)]).toEqual([600, 600])
+    const html = renderToStaticMarkup(createElement(StructurePreview, { name: peptide.name, peptide, inlineOnly: true, cid }))
+    expect(html).toContain(`src="${src}"`)
+    expect(html).toContain(`href="https://pubchem.ncbi.nlm.nih.gov/compound/${cid}"`)
+    expect(html).not.toContain('/_next/image')
+  })
+
+
   it('uses the backbone and full catalog mass for a conjugate with a CID', () => {
     const html = renderToStaticMarkup(createElement(StructureCard, {
       name: 'Fixture', cid: 123, compact: true,

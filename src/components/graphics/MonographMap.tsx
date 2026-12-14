@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Maximize2 } from 'lucide-react'
-import { atoms } from '@/lib/map-summary'
+import { MapLegend } from './MapLegend'
 import { mapEntry } from '@/lib/map-entries'
 import { mapHref } from '@/lib/map-comparison'
 import { collections, relatedMaps } from '@/lib/map-guides'
@@ -15,7 +15,6 @@ function collectionHref(slug: string, collection: string) {
 
 export function MonographMap({ slug, captionId }: { slug: string; captionId?: string }) {
   const { name, path, formula, mass, cid } = mapEntry(slug)
-  const elements = new Set(formula.match(/[A-Z][a-z]?/g))
   return (
     <figure aria-describedby={captionId} className="mb-4" aria-label={name + ' molecular map'}>
       <FigureDownloads portrait name={slug + '-map'} label="molecular map" assetUrl={path + '-map.svg'}>
@@ -33,11 +32,7 @@ export function MonographMap({ slug, captionId }: { slug: string; captionId?: st
               <Maximize2 size={14} /> Enlarge
             </span>
           </MapZoom>
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-[#cad8d9] bg-[#f4f2e9] px-3 py-3 text-sm text-[#102e4b]">
-            {atoms.filter(([symbol]) => elements.has(symbol)).map(([symbol, label, color]) => (
-              <span key={symbol} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: color }} />{label}</span>
-            ))}
-          </div>
+          <MapLegend formula={formula} />
         </div>
       </FigureDownloads>
       {!captionId && <figcaption className="text-sm leading-relaxed text-ink-muted"><MapNotes slug={slug} /></figcaption>}
