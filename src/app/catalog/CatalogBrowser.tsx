@@ -6,6 +6,7 @@ import { vialColor } from '@/lib/vial-color'
 import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
 import MotifSnippet from '@/components/MotifSnippet'
 import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
+import CatalogFloor from '@/components/CatalogFloor'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import { catalogStructure } from '@/lib/peptide-visuals'
 import Link from '@/components/HoverPrefetchLink'
@@ -43,7 +44,7 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
-const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent underline-offset-4 sm:text-sm hover:underline'
+const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-white underline-offset-4 hover:text-[#9be7cf] sm:text-sm hover:underline'
 type CatalogCard = BaseCard & DiscoveryFields & { evidence: EvidenceSnapshot }
 
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
@@ -89,7 +90,7 @@ function getServerFilterSearch() {
 }
 
 function updateFilters(
-  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase' | 'area' | 'mechanism', string | null>>,
+  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase' | 'floor' | 'area' | 'mechanism', string | null>>,
   history: 'push' | 'replace' = 'push',
 ) {
   const url = new URL(window.location.href)
@@ -137,7 +138,7 @@ export default function CatalogBrowser({
   )
   const params = new URLSearchParams(search)
   const filters = discoveryValues(params, areas)
-  const { evidence, phase, area, mechanism, term, approval } = filters
+  const { evidence, phase, floor, area, mechanism, term, approval } = filters
   // The discovery panel uses the canonical status, including discontinued approvals.
   const facets = new URLSearchParams(search)
   facets.delete('fda')
@@ -149,6 +150,7 @@ export default function CatalogBrowser({
   // Advanced filters stay closed until asked; a deep link that sets one opens them.
   const advancedCount = [feature, difficulty, params.get('minDa'), params.get('maxDa'), params.get('sequence'), params.get('exact')]
     .filter(Boolean).length
+  const [researchOpen, setResearchOpen] = useState(false)
   const [filtersOverride, setFiltersOverride] = useState<boolean | null>(null)
   const filtersOpen = filtersOverride ?? advancedCount > 0
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
@@ -233,7 +235,7 @@ export default function CatalogBrowser({
   })
 
   function clearFilters() {
-    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, area: null, mechanism: null })
+    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, floor: null, area: null, mechanism: null })
   }
 
   const chips = [
@@ -249,39 +251,41 @@ export default function CatalogBrowser({
     ['fda', approval?.[1]],
     ['evidence', evidence?.[1]],
     ['phase', phase?.[1]],
+    ['floor', floor && `Evidence floor · ${floor[1]}`],
     ['exact', exact && 'Exact motif'],
   ] as const
   const hasFilters = chips.some(([, label]) => label)
-  const groups = area || term || approval || phase || evidence
+  const groups = area || term || approval || phase || floor || evidence
     ? [{ label: 'Matching compounds', items: filtered }]
     : groupBrowse(filtered)
   const atCap = selected.length >= MAX_COMPARE
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <section className="border-b border-hairline bg-wash px-4 md:px-10">
+      <section className="border-b-3 border-[#74cfb6] bg-linear-to-r from-[#0b2339] to-[#103c49] px-4 text-white md:px-10">
         <div className="mx-auto grid max-w-6xl gap-y-4 pt-6 pb-3 sm:pt-9 sm:pb-5 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-8">
           <div>
-            <h1 className="reference-heading">
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-[#93e4ce] uppercase before:h-0.5 before:w-7 before:bg-[#fc9675]">Research library</p>
+            <h1 className="font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
               Research peptide catalog
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-muted sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-pretty text-[#d1e4e8] sm:text-base">
               Explore mechanisms, sequences, structures, research areas, and their sources.
             </p>
           </div>
-          <dl className="grid grid-cols-[0.8fr_1fr_auto] divide-x divide-hairline-strong sm:flex">
+          <dl className="grid grid-cols-[0.8fr_1fr_auto] divide-x divide-white/25 sm:flex">
             {([
               [stats.count, 'entries'],
               [stats.categoryCount, 'categories'],
               [stats.fdaApprovedCount, 'FDA-approved'],
             ] as const).map(([value, label]) => (
               <div key={label} className="flex flex-col px-3 first:pl-0 last:pr-0 sm:px-6">
-                <dt className="order-last text-xs text-ink-muted sm:text-sm">{label}</dt>
-                <dd className="font-serif text-2xl leading-none font-semibold text-action tabular-nums sm:text-4xl">{value}</dd>
+                <dt className="order-last text-xs text-[#d1e4e8] sm:text-sm">{label}</dt>
+                <dd className="font-serif text-2xl leading-none font-semibold text-[#92e7d2] tabular-nums sm:text-4xl">{value}</dd>
               </div>
             ))}
           </dl>
-          <nav aria-label="Catalog tools" className="flex flex-wrap justify-between gap-x-2 sm:justify-start sm:gap-x-7 lg:col-span-2">
+          <nav aria-label="Catalog tools" className="grid grid-cols-[auto_1fr] gap-x-4 border-t border-white/20 pt-1 sm:flex sm:flex-wrap sm:gap-x-7 lg:col-span-2">
             <Link href="/catalog/compare" className={introLink}>Compare <ArrowRight aria-hidden="true" className="hidden size-4 sm:block" /></Link>
             <Link href="/research-atlas" className={introLink}>Research atlas</Link>
             <Link href="/research-atlas/collections" className={introLink}>Atlas collections</Link>
@@ -391,9 +395,18 @@ export default function CatalogBrowser({
       {/* ── Results toolbar ── */}
       <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <section aria-labelledby="discovery-title" className="reference-panel mb-4 sm:px-5">
+          <button
+            type="button"
+            aria-expanded={researchOpen}
+            aria-controls="research-filters"
+            onClick={() => setResearchOpen(!researchOpen)}
+            className="mb-2 flex min-h-11 w-full items-center justify-between text-sm font-medium text-accent md:hidden"
+          >
+            Explore the research <span aria-hidden="true">{researchOpen ? '−' : '+'}</span>
+          </button>
+          <section id="research-filters" aria-labelledby="discovery-title" className={`reference-panel mb-4 sm:px-5 ${researchOpen ? '' : 'hidden md:block'}`}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 id="discovery-title" className="font-serif text-xl font-medium text-ink">Explore the research</h2>
+              <h2 id="discovery-title" className="sr-only font-serif text-xl font-medium text-ink md:not-sr-only">Explore the research</h2>
               {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}
             </div>
             <DiscoveryControls areas={areas} peptides={peptides} filters={filters}
@@ -492,7 +505,7 @@ export default function CatalogBrowser({
                 return (
                   <div key={group.label}>
                     <div className="mb-3 flex items-baseline gap-2 border-b-2 border-ink pb-2">
-                      <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-h2">
+                      <h2 className="font-serif text-xl font-semibold tracking-tight text-ink sm:text-h2">
                         {group.label}
                       </h2>
                       <span className="shrink-0 text-xs tabular-nums text-ink-muted sm:text-sm">
@@ -659,13 +672,13 @@ function CatalogThumbnail({ slug }: { slug: string }) {
 function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   return (
     <li className={
-      'relative flex min-w-0 flex-col rounded-sm border px-4 pt-4 transition-colors ' +
+      'relative flex min-w-0 flex-col rounded-xl border px-4 pt-4 shadow-xs transition-colors ' +
       (selected ? 'border-accent bg-accent/5' : 'border-hairline bg-panel hover:border-accent')
     }>
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-3 [&_img]:size-16 [&_img]:rounded-lg sm:[&_img]:size-19">
         <CatalogThumbnail slug={peptide.slug} />
         <div className="min-w-0 flex-1 wrap-anywhere">
-          <h3 className="font-serif text-[1.375rem] leading-tight font-semibold">
+          <h3 className="font-serif text-2xl leading-tight font-semibold">
             <Link
               {...resultLinkProps(peptide.slug, href)}
               aria-label={`View ${peptide.name}`}
@@ -677,11 +690,12 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
             </Link>
           </h3>
           {peptide.aliases?.[0] && <p className="text-xs text-ink-muted">aka {peptide.aliases[0]}</p>}
+          <CatalogFloor floor={peptide.floor} />
           <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
         </div>
       </div>
       <p className="mt-2 mb-3 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
-      <div className="mt-auto border-y border-hairline bg-wash px-2 py-2.5">
+      <div className="mt-auto rounded-lg bg-wash px-2 py-2.5">
         <EvidenceLine record={peptide.evidence} />
       </div>
       <div className="flex items-center justify-between gap-2">
@@ -713,6 +727,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
           {mapSlugs.has(peptide.slug) && <CatalogThumbnail slug={peptide.slug} />}
           {peptide.name}
         </Link>
+        <CatalogFloor floor={peptide.floor} />
         {peptide.aliases?.[0] && <span className="block text-xs text-ink-muted">aka {peptide.aliases[0]}</span>}
         <MotifSnippet hit={hit} descriptionId={`motif-${peptide.slug}`} />
       </th>
@@ -754,9 +769,9 @@ function CompareBar({
   return (
     <section
       aria-label="Comparison"
-      className="fixed inset-x-0 bottom-[var(--research-banner-height,0px)] z-40 max-h-[calc(100dvh-var(--research-banner-height,0px))] overflow-y-auto border-t border-hairline bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
-      {canCompare && <details className="mx-auto max-h-[45dvh] max-w-6xl overflow-auto px-4 md:px-10">
-        <summary className="w-fit cursor-pointer py-2 text-xs font-medium text-accent">Preview selected profiles</summary>
+      className="fixed inset-x-0 bottom-[var(--research-banner-height,0px)] z-40 max-h-[calc(100dvh-var(--research-banner-height,0px))] overflow-y-auto border-t-2 border-accent bg-surface shadow-[0_-12px_32px_#102c431a]">
+      {canCompare && <details className="mx-auto max-h-[56dvh] max-w-6xl overflow-auto px-4 md:px-10">
+        <summary className="w-fit cursor-pointer py-3 text-sm font-medium text-accent">Preview selected profiles</summary>
         <ComparisonProfiles peptides={peptides} />
       </details>}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 md:px-10">

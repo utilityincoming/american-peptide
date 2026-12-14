@@ -18,9 +18,9 @@ it('distinguishes retrieval dates, verification and a field due for review', () 
   expect(snapshot.overdue).toEqual(['Compounding'])
 })
 
-it('keeps all five discovery filters and excludes unrelated parameters', () => {
-  const params = new URLSearchParams('area=weight-loss&mechanism=GLP-1&fda=yes&evidence=both&phase=4&utm_source=test&ids=abc')
-  expect(discoveryQuery(params)).toBe('area=weight-loss&mechanism=GLP-1&fda=yes&evidence=both&phase=4')
+it('keeps all six discovery filters and excludes unrelated parameters', () => {
+  const params = new URLSearchParams('area=weight-loss&mechanism=GLP-1&fda=yes&evidence=both&phase=4&floor=clinical&utm_source=test&ids=abc')
+  expect(discoveryQuery(params)).toBe('area=weight-loss&mechanism=GLP-1&fda=yes&evidence=both&phase=4&floor=clinical')
   const filters = discoveryValues(params, RESEARCH_AREAS)
   const matches = LISTED_PEPTIDES.filter(p => matchesDiscovery(discoveryRecord(p), filters))
   expect(matches.map(p => p.slug).sort()).toEqual(['liraglutide', 'semaglutide', 'tirzepatide'])

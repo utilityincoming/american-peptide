@@ -1,7 +1,9 @@
 import { massPosition, sequenceProfile } from '@/lib/peptide-visuals'
+import CatalogFloor from './CatalogFloor'
+import type { DiscoveryFields } from '@/lib/catalog-discovery'
 import type { CatalogCard } from '@/lib/catalog-card'
 
-export default function ComparisonProfiles({ peptides }: { peptides: CatalogCard[] }) {
+export default function ComparisonProfiles({ peptides }: { peptides: (CatalogCard & Pick<DiscoveryFields, 'floor'>)[] }) {
   const profiles = peptides.map(peptide => sequenceProfile(peptide.sequence))
   const longest = Math.max(1, ...profiles.map(profile => profile.length))
   return <div className="grid grid-cols-2 gap-2 text-ink tabular-nums md:flex">
@@ -12,8 +14,11 @@ export default function ComparisonProfiles({ peptides }: { peptides: CatalogCard
         { name: 'Mass', value: mass, text: mass === null ? 'Unavailable' : `${peptide.molecularWeight} Da` },
         { name: 'Length', value: profile.length ? profile.length / longest : null, text: profile.length ? `${profile.length} aa` : 'Unavailable' },
       ]
-      return <figure key={peptide.slug} className="bench-well min-w-0 flex-1 p-2">
-        <figcaption className="mb-2 break-words text-sm font-semibold">{peptide.name}</figcaption>
+      return <figure key={peptide.slug} className="bench-well min-w-0 flex-1 rounded-lg p-2 sm:p-4">
+        <figcaption className="mb-3 font-serif text-lg font-semibold wrap-anywhere sm:text-2xl">
+          {peptide.name}
+          <CatalogFloor floor={peptide.floor} />
+        </figcaption>
         {labels.map(({ name, value, text }) => <div key={name} className="mb-2 text-xs">
           <div className="flex flex-wrap justify-between gap-x-2"><span>{name}</span><span className="font-scientific">{text}</span></div>
           <svg role="img" aria-label={`${name}: ${text}`} viewBox="-1 0 102 8" preserveAspectRatio="none" className="h-2 w-full">

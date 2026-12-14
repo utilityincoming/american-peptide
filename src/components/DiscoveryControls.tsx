@@ -1,4 +1,4 @@
-import { approvalFilters, type DiscoveryKey, type discoveryValues } from '@/lib/catalog-discovery'
+import { approvalFilters, floorFilters, type DiscoveryKey, type discoveryValues } from '@/lib/catalog-discovery'
 import { sources, stages } from '@/lib/catalog-evidence'
 
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
@@ -9,7 +9,7 @@ export default function DiscoveryControls({ areas, peptides, filters, onFilter }
   filters: ReturnType<typeof discoveryValues>
   onFilter?: (key: DiscoveryKey, value: string) => void
 }) {
-  const { area, mechanism, approval, evidence, phase } = filters
+  const { area, mechanism, approval, evidence, phase, floor } = filters
   // The comparison page uses a native GET form. Catalog filters update in place.
   function bind(name: DiscoveryKey, value: string) {
     if (!onFilter) return { name, defaultValue: value }
@@ -17,8 +17,8 @@ export default function DiscoveryControls({ areas, peptides, filters, onFilter }
   }
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr_1fr]">
-        <label className="grid min-w-0 gap-1 text-sm font-medium text-ink min-[375px]:col-span-2 lg:col-span-1">
+      <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+        <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
           Research area
           <select className={filterField} {...bind('area', area?.slug ?? '')}>
             <option value="">All areas</option>
@@ -40,6 +40,13 @@ export default function DiscoveryControls({ areas, peptides, filters, onFilter }
           </select>
         </label>
         <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
+          Evidence floor
+          <select className={filterField} {...bind('floor', floor?.[0] ?? '')}>
+            <option value="">All tiers</option>
+            {floorFilters.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </label>
+        <label className="grid min-w-0 gap-1 text-sm font-medium text-ink">
           Evidence source
           <select className={filterField} {...bind('evidence', evidence?.[0] ?? '')}>
             <option value="">All sources</option>
@@ -55,7 +62,7 @@ export default function DiscoveryControls({ areas, peptides, filters, onFilter }
         </label>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-        Mechanism searches include hypotheses. Counts cover saved records only. Trial phase does not establish efficacy or FDA approval.
+        The evidence floor is the lowest tier among the monograph’s core claims. Mechanism searches include hypotheses. Counts cover saved records only. Trial phase does not establish efficacy or FDA approval.
       </p>
     </>
   )
