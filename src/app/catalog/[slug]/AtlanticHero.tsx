@@ -295,56 +295,64 @@ export const introductions = new Map<string, Introduction>([
 const readings = new Map([
   ['35658024', {
     design: 'Phase 3 trial',
-    subject: 'SURMOUNT-1 · 2,539 adults · 72 weeks',
+    subject: 'SURMOUNT-1',
+    details: '2,539 adults · 72 weeks',
     finding: 'Mean weight change was −15.0%, −19.5% and −20.9% across the three tirzepatide groups versus −3.1% with placebo. The treatment-regimen estimand included people who stopped treatment.',
     limit: 'Participants had obesity or overweight with a related condition. The trial excluded people with diabetes.',
     citation: 'Jastreboff et al. · N Engl J Med · 2022',
   }],
   ['43001755', {
     design: 'Phase 3 trial',
-    subject: 'TRIUMPH-4 · 445 adults · 68 weeks',
+    subject: 'TRIUMPH-4',
+    details: '445 adults · 68 weeks',
     finding: 'Mean weight change was −20.0% and −23.7% in the two retatrutide groups versus −4.6% with placebo. The treatment-policy analysis included treatment changes.',
     limit: 'Participants had painful knee osteoarthritis and a BMI of at least 27. The trial used a different analysis for pain.',
     citation: 'Schnitzer et al. · N Engl J Med · 2026',
   }],
   ['26284720', {
     design: 'Randomized trial',
-    subject: 'SCALE Diabetes · 846 adults · 56 weeks',
+    subject: 'SCALE Diabetes',
+    details: '846 adults · 56 weeks',
     finding: 'Mean weight change was −6.0% and −4.7% in the two liraglutide groups versus −2.0% with placebo. All groups received diet and physical activity guidance.',
     limit: 'Participants had type 2 diabetes and a BMI of at least 27. The abstract does not name an estimand.',
     citation: 'Davies et al. · JAMA · 2015',
   }],
   ['34798060', {
     design: 'Phase 2 trial',
-    subject: 'Dose-finding study · 706 adults · 26 weeks',
+    subject: 'Dose-finding study',
+    details: '706 adults · 26 weeks',
     finding: 'Mean weight change ranged from −6.0% to −10.8% across five cagrilintide groups versus −3.0% with placebo. The trial product estimand assumed continued treatment.',
     limit: 'The trial enrolled adults with overweight or obesity without diabetes. The range describes group means, not individual responses.',
     citation: 'Lau et al. · Lancet · 2021',
   }],
   ['38330987', {
     design: 'Phase 2 trial',
-    subject: '387 adults enrolled · 46 weeks',
+    subject: '387 adults enrolled',
+    details: '46 weeks',
     finding: 'Mean weight change ranged from −6.2% to −14.9% across four survodutide groups versus −2.8% with placebo. The modified intention-to-treat analysis used the assigned groups.',
     limit: 'Participants had a BMI of at least 27 without diabetes. Only 233 of 386 treated participants completed treatment.',
     citation: 'le Roux et al. · Lancet Diabetes Endocrinol · 2024',
   }],
   ['41207310', {
     design: 'Phase 2 trial',
-    subject: '263 adults · 48 weeks',
+    subject: '263 adults',
+    details: '48 weeks',
     finding: 'Mean weight change ranged from −9% to −20% across six eloralintide groups versus −0.4% with placebo under the efficacy estimand.',
     limit: 'The trial enrolled adults with overweight or obesity and excluded people with type 2 diabetes.',
     citation: 'Billings et al. · Lancet · 2025',
   }],
   ['40421736', {
     design: 'Phase 3 trial',
-    subject: 'GLORY-1 · 610 adults · 32 weeks',
+    subject: 'GLORY-1',
+    details: '610 adults · 32 weeks',
     finding: 'Mean weight change was −10.09% and −12.55% in the two mazdutide groups versus +0.45% with placebo. The treatment-policy estimand accounted for early discontinuation and new weight therapies.',
     limit: 'The trial enrolled adults in China with overweight or obesity. Week 32 was the primary assessment in a 48-week trial.',
     citation: 'Ji et al. · N Engl J Med · 2025',
   }],
   ['33567185', {
     design: 'Randomized trial',
-    subject: 'STEP 1 · 1,961 adults · 68 weeks',
+    subject: 'STEP 1',
+    details: '1,961 adults · 68 weeks',
     finding: 'Mean body weight changed by −14.9% with semaglutide and −2.4% with placebo. Both groups received lifestyle support.',
     limit: 'The trial enrolled adults with overweight or obesity and excluded people with diabetes.',
     citation: 'Wilding et al. · N Engl J Med · 2021',
@@ -427,12 +435,15 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           {reading ? (
             <div className="study-reading" role="group" aria-label="Featured evidence">
               <div className="study-byline">
-                <span className="text-micro"><span className="hidden sm:inline">Featured </span>Evidence</span>
+                <span className="text-micro">Study focus</span>
                 <span>{reading.design}</span>
               </div>
-              <p className="study-subject">{reading.subject}</p>
+              <p className="study-subject">
+                {reading.subject}
+                {reading.details && <small>{reading.details}</small>}
+              </p>
               <p>{reading.finding}</p>
-              <p className="study-limit"><strong>Limit</strong> {reading.limit}</p>
+              <p className="study-limit"><strong>Study limit</strong> {reading.limit}</p>
               <div className="study-citation">
                 <span>{reading.citation}</span>
                 <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>

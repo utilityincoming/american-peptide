@@ -8,8 +8,8 @@ export default function MapZoom({ entry, children }: { entry: MapIdentity; child
   const [open, setOpen] = useState(false)
   return (
     <>
-      <a href={entry.path + '-map.svg'} aria-haspopup="dialog" aria-label={'Enlarge ' + entry.name + ' map'}
-        className="relative block bg-[#fffcf4] text-[#102e4b] hover:text-[#00617c] focus-visible:-outline-offset-4"
+      <a href={entry.path + '-map.svg'} aria-haspopup="dialog"
+        className="relative block hover:text-accent focus-visible:-outline-offset-4"
         onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()

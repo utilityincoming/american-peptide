@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Maximize2 } from 'lucide-react'
+import { mapLayout } from '@/lib/map-layout'
+import { MapGraph } from './MapGraph'
 import { MapLegend } from './MapLegend'
 import { mapEntry } from '@/lib/map-entries'
 import { mapHref } from '@/lib/map-comparison'
@@ -15,21 +19,25 @@ function collectionHref(slug: string, collection: string) {
 
 export function MonographMap({ slug, captionId }: { slug: string; captionId?: string }) {
   const { name, path, formula, mass, cid } = mapEntry(slug)
+  const layout = mapLayout(readFileSync(join(process.cwd(), 'public', path + '-map.svg'), 'utf8'))
   return (
     <figure aria-describedby={captionId} className="mb-4" aria-label={name + ' molecular map'}>
       <FigureDownloads portrait name={slug + '-map'} label="molecular map" assetUrl={path + '-map.svg'}>
-        <div className="overflow-hidden rounded-md border border-hairline">
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-panel px-3 py-2">
+        <div className="map-palette monograph-map overflow-hidden rounded-md border border-hairline">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-panel px-3 py-2 sm:px-4 sm:py-3">
             <span className="text-micro text-ink-muted">Molecular map</span>
             <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
           </div>
           <MapZoom entry={{ slug, name, path, formula, mass, cid }}>
-            <span className="relative mx-auto block aspect-[420/280] w-full max-w-[420px] overflow-hidden">
-              <Image unoptimized loading="eager" src={path + '-map.svg'} width={420} height={540}
-                className="absolute -top-[35.714%] w-full" alt={name + ' · Heavy atom connectivity from PubChem.'} />
-            </span>
-            <span className="flex items-center justify-end gap-1 px-3 pb-2 text-sm font-semibold print:hidden">
-              <Maximize2 size={14} /> Enlarge
+            <svg className="block w-full" viewBox="0 0 480 280" role="img"
+              aria-label={name + ' heavy atom connectivity from PubChem'}>
+              <g transform={`translate(240 140) scale(${layout.fit / layout.unit})`}>
+                <MapGraph layout={layout} />
+              </g>
+            </svg>
+            <span className="flex items-center gap-1.5 px-3 pb-2 text-sm font-semibold sm:px-4 sm:pb-3 print:hidden">
+              <span className="mr-auto text-[.8125rem] font-medium">{layout.points.length} heavy atoms</span>{' '}
+              <Maximize2 size={14} /> Enlarge<span className="sr-only"> {name} map</span>
             </span>
           </MapZoom>
           <MapLegend formula={formula} />

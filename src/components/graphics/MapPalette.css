@@ -1,0 +1,21 @@
+.map-palette {
+  --C: #d3e3eb;
+  --N: #32cfd9;
+  --O: #ff7a87;
+  --S: #f6c65b;
+  --P: #d9a5ff;
+  --Cu: #ffa96c;
+  --Cl: #9bd96b;
+  --bond: #7895aa;
+}
+
+html.light .map-palette {
+  --C: #133852;
+  --N: #0086a0;
+  --O: #cc4156;
+  --S: #947403;
+  --P: #79429b;
+  --Cu: #b9551d;
+  --Cl: #387d46;
+  --bond: #69869a;
+}
