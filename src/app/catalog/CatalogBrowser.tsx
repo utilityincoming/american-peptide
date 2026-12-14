@@ -283,6 +283,7 @@ export default function CatalogBrowser({
           <nav aria-label="Catalog tools" className="flex flex-wrap justify-between gap-x-2 sm:justify-start sm:gap-x-7 lg:col-span-2">
             <Link href="/catalog/compare" className={introLink}>Compare <ArrowRight aria-hidden="true" className="hidden size-4 sm:block" /></Link>
             <Link href="/research-atlas" className={introLink}>Research atlas</Link>
+            <Link href="/research-atlas/gallery" className={introLink}>Molecular gallery</Link>
             <Link href="/workspace" className={introLink}>Workspace</Link>
             <Link href="/compounds" className={introLink}>Compound search</Link>
           </nav>

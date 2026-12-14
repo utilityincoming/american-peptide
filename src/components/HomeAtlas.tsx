@@ -78,7 +78,10 @@ export function AtlasIndex({ entries }: Props) {
       <p className="text-micro text-action">Illustrated atlas · {entries.length} compounds</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h2 id="atlas-title" className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
-        <Link className="reference-link" href="/research-atlas">Explore connections in the atlas →</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link className="reference-link" href="/research-atlas/gallery">Molecular gallery</Link>
+          <Link className="reference-link" href="/research-atlas">Explore connections in the atlas →</Link>
+        </div>
       </div>
       <p className="mt-3 max-w-3xl text-ink-muted">
         Filter by study setting or publication type. Select two compounds to compare them side by side.

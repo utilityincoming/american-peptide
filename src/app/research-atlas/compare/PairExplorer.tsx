@@ -1,9 +1,9 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, ArrowLeftRight, ArrowUpRight, Download, Search, ZoomIn, X } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, ArrowUpRight, Download, Search, ZoomIn } from 'lucide-react'
 import { stages } from '@/lib/catalog-evidence'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapPair } from '@/lib/map-comparison'
@@ -11,9 +11,9 @@ import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
 import { relatedMaps } from '@/lib/map-guides'
+import { atoms, MapViewer } from '../MapViewer'
 import ComparisonSheet from './ComparisonSheet'
 
-const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319']]
 const lanes = ['A', 'B']
 const select = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
@@ -21,8 +21,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
   const search = useAtlasSearch()
   const ids = mapPair(new URLSearchParams(search).get('ids'))
   const href = mapHref(ids)
-  const viewer = useRef<HTMLDialogElement>(null)
-  const [enlarged, setEnlarged] = useState(0)
+  const [enlarged, setEnlarged] = useState<Molecule | null>(null)
   const [lane, setLane] = useState(1)
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
@@ -67,7 +66,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
                 </select>
               </label>
               <button aria-label={'Enlarge ' + m.name + ' map'} className="relative aspect-[420/280] overflow-hidden bg-[#fffcf4] text-[#102e4b] hover:text-[#00617c] focus-visible:z-10"
-                onClick={() => { setEnlarged(i); viewer.current?.showModal() }}>
+                onClick={() => setEnlarged(m)}>
 
                 <Image src={m.path + '-map.svg'} width={420} height={540} unoptimized alt={m.name + ' heavy atom map'} className="absolute -top-[35.714%] w-full" />
                 <ZoomIn className="absolute right-2 bottom-2 size-4 sm:right-4 sm:bottom-4 sm:size-5" aria-hidden />
@@ -125,22 +124,12 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
         </section>
       )}
 
-      <dialog ref={viewer} aria-label="Molecular map detail" className="fixed inset-0 m-auto w-[min(96vw,1000px)] rounded-lg bg-[#fffcf4] text-[#102e4b] backdrop:bg-black/70">
-        <div className="flex items-center justify-between gap-3 border-b border-[#cad8d9] px-4 py-2">
-          <h2 className="font-serif text-xl font-semibold">{pair[enlarged].name}</h2>
-          <button aria-label="Close map" className="flex size-11 shrink-0 items-center justify-center" onClick={() => viewer.current?.close()}><X /></button>
-        </div>
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Enlarged structure">
-          <div className="relative aspect-[420/280] min-w-[650px] overflow-hidden">
-            <Image src={pair[enlarged].path + '-map.svg'} width={420} height={540} unoptimized alt={pair[enlarged].name + ' enlarged map'} className="absolute -top-[35.714%] w-full" />
-          </div>
-        </div>
-        <p className="border-t border-[#cad8d9] p-4 text-sm"><span className="sm:hidden">Scroll horizontally to explore. </span>Heavy atoms only · Bond order and stereochemistry omitted · Research use only</p>
-      </dialog>
+      {enlarged && <MapViewer entry={enlarged} onClose={() => setEnlarged(null)} />}
 
       <section aria-label="Structure library" className="mt-9">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-serif text-3xl font-semibold">Structure library</h2>
+          <Link href="/research-atlas/gallery" className="reference-link">Molecular gallery</Link>
           <div className="flex items-center gap-2 text-sm">Replace {lanes.map((label, i) => <button key={label} aria-pressed={lane === i} onClick={() => setLane(i)} className="reference-link aria-pressed:bg-ink aria-pressed:text-surface">Map {label}</button>)}</div>
         </div>
         <div className="my-4 flex flex-wrap items-center gap-3">

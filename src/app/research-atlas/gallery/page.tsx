@@ -1,0 +1,30 @@
+import type { Metadata } from 'next'
+import { breadcrumbJsonLd } from '@/lib/schema'
+import { galleryPath } from '@/lib/map-gallery'
+import { mapEntries } from '@/lib/map-entries'
+import Gallery from './Gallery'
+
+const title = 'Molecular gallery'
+const description = 'Explore 40 peptide molecular maps by name, formula, PubChem CID or mass. Enlarge structures, download SVGs and compare two compounds side by side.'
+
+export const metadata: Metadata = {
+  title, description,
+  alternates: { canonical: galleryPath },
+  openGraph: {
+    title, description, url: galleryPath, type: 'website',
+    images: [{ url: galleryPath + '/opengraph-image', width: 1200, height: 630, alt: title }],
+  },
+}
+
+export default function Page() {
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Research atlas', path: '/research-atlas' },
+    { name: title, path: galleryPath },
+  ])
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <Gallery entries={mapEntries()} />
+    </>
+  )
+}
