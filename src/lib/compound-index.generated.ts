@@ -18,10 +18,13 @@ import c_b7_33 from '../../data/compounds/b7-33.json'
 import c_bimagrumab from '../../data/compounds/bimagrumab.json'
 import c_bpc_157 from '../../data/compounds/bpc-157.json'
 import c_bpc_157_tb_500 from '../../data/compounds/bpc-157-tb-500.json'
+import c_bradykinin from '../../data/compounds/bradykinin.json'
 import c_bronchogen from '../../data/compounds/bronchogen.json'
+import c_buserelin from '../../data/compounds/buserelin.json'
 import c_cagrilintide from '../../data/compounds/cagrilintide.json'
 import c_cagrisema from '../../data/compounds/cagrisema.json'
 import c_calcitonin from '../../data/compounds/calcitonin.json'
+import c_carbetocin from '../../data/compounds/carbetocin.json'
 import c_cardiogen from '../../data/compounds/cardiogen.json'
 import c_cartalax from '../../data/compounds/cartalax.json'
 import c_cerebrolysin from '../../data/compounds/cerebrolysin.json'
@@ -75,6 +78,7 @@ import c_klow from '../../data/compounds/klow.json'
 import c_klow_2 from '../../data/compounds/klow-2.json'
 import c_kpv from '../../data/compounds/kpv.json'
 import c_lanreotide from '../../data/compounds/lanreotide.json'
+import c_leu_enkephalin from '../../data/compounds/leu-enkephalin.json'
 import c_leuprolide from '../../data/compounds/leuprolide.json'
 import c_liraglutide from '../../data/compounds/liraglutide.json'
 import c_ll_37 from '../../data/compounds/ll-37.json'
@@ -83,6 +87,7 @@ import c_matrixyl from '../../data/compounds/matrixyl.json'
 import c_mazdutide from '../../data/compounds/mazdutide.json'
 import c_melanotan_1 from '../../data/compounds/melanotan-1.json'
 import c_melanotan_2 from '../../data/compounds/melanotan-2.json'
+import c_met_enkephalin from '../../data/compounds/met-enkephalin.json'
 import c_mgf from '../../data/compounds/mgf.json'
 import c_mk_677 from '../../data/compounds/mk-677.json'
 import c_mots_c from '../../data/compounds/mots-c.json'
@@ -115,6 +120,7 @@ import c_snap_8 from '../../data/compounds/snap-8.json'
 import c_somatostatin from '../../data/compounds/somatostatin.json'
 import c_somatropin from '../../data/compounds/somatropin.json'
 import c_ss_31 from '../../data/compounds/ss-31.json'
+import c_substance_p from '../../data/compounds/substance-p.json'
 import c_suprefort from '../../data/compounds/suprefort.json'
 import c_survodutide from '../../data/compounds/survodutide.json'
 import c_svetinorm from '../../data/compounds/svetinorm.json'
@@ -161,10 +167,13 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'bimagrumab': c_bimagrumab,
   'bpc-157': c_bpc_157,
   'bpc-157-tb-500': c_bpc_157_tb_500,
+  'bradykinin': c_bradykinin,
   'bronchogen': c_bronchogen,
+  'buserelin': c_buserelin,
   'cagrilintide': c_cagrilintide,
   'cagrisema': c_cagrisema,
   'calcitonin': c_calcitonin,
+  'carbetocin': c_carbetocin,
   'cardiogen': c_cardiogen,
   'cartalax': c_cartalax,
   'cerebrolysin': c_cerebrolysin,
@@ -218,6 +227,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'klow-2': c_klow_2,
   'kpv': c_kpv,
   'lanreotide': c_lanreotide,
+  'leu-enkephalin': c_leu_enkephalin,
   'leuprolide': c_leuprolide,
   'liraglutide': c_liraglutide,
   'll-37': c_ll_37,
@@ -226,6 +236,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'mazdutide': c_mazdutide,
   'melanotan-1': c_melanotan_1,
   'melanotan-2': c_melanotan_2,
+  'met-enkephalin': c_met_enkephalin,
   'mgf': c_mgf,
   'mk-677': c_mk_677,
   'mots-c': c_mots_c,
@@ -258,6 +269,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'somatostatin': c_somatostatin,
   'somatropin': c_somatropin,
   'ss-31': c_ss_31,
+  'substance-p': c_substance_p,
   'suprefort': c_suprefort,
   'survodutide': c_survodutide,
   'svetinorm': c_svetinorm,

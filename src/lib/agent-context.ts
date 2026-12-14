@@ -59,7 +59,7 @@ function peptideFactBlock(p: Peptide): string {
   const aka = p.aliases?.length ? ` (also: ${p.aliases.join(', ')})` : ''
   lines.push(`## ${p.name}${aka}`)
   lines.push(`- Class: ${p.categories.map(getCategoryLabel).join(', ')}`)
-  lines.push(`- FDA approved: ${p.fdaApproved ? 'Yes' : 'No'}`)
+  lines.push(`- FDA approved: ${p.researchReference ? 'Unresolved' : p.fdaApproved ? 'Yes' : 'No'}`)
   if (p.molecularFormula) lines.push(`- Molecular formula: ${p.molecularFormula}`)
   if (p.molecularWeight) lines.push(`- Molecular weight: ${p.molecularWeight} Da`)
   if (p.cas) lines.push(`- CAS: ${p.cas}`)

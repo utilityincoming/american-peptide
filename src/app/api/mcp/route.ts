@@ -78,6 +78,7 @@ const handler = createMcpHandler(
                 aliases: p.aliases ?? [],
                 categories: p.categories,
                 fdaApproved: Boolean(p.fdaApproved),
+                ...(p.researchReference ? { fdaStatus: 'unresolved' } : {}),
                 summary: p.shortDescription,
                 url: `${API_SITE}/catalog/${p.slug}`,
               })),

@@ -1,0 +1,154 @@
+{
+  "name": "Met-enkephalin",
+  "slug": "met-enkephalin",
+  "pubchemCid": {
+    "value": 443363,
+    "source": "pubchem:443363"
+  },
+  "molecularFormula": {
+    "value": "C27H35N5O7S",
+    "source": "pubchem:443363"
+  },
+  "molecularWeight": {
+    "value": 573.7,
+    "source": "pubchem:443363",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for met-enkephalin, methionine enkephalin, metenkephalin, opioid growth factor, methionine-enkephalin, met enkephalin, enkephalin."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22met+enkephalin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 4,
+    "selection": "Registry results naming opioid growth factor (Met-enkephalin) as an intervention. Combination products excluded.",
+    "items": [
+      {
+        "nctId": "NCT00706576",
+        "title": "Treatment of Unresectable Hepatocellular Cancer With Opioid Growth Factor",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hepatocellular Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00109941",
+        "title": "Opioid Growth Factor in Treating Patients With Advanced Pancreatic Cancer That Cannot Be Removed By Surgery",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pancreatic Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00783172",
+        "title": "Opioid Growth Factor (OGF) and Gemcitabine: Novel Treatment for Pancreatic Cancer",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Pancreatic Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00982696",
+        "title": "Treatment of Advanced Head and Neck Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Carcinoma, Squamous Cell of Head and Neck"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A1207728%20OR%20EXT_ID%3A18543754%20OR%20EXT_ID%3A11559929%20OR%20EXT_ID%3A3150774%20OR%20EXT_ID%3A1901393%20OR%20EXT_ID%3A14750419%20OR%20EXT_ID%3A6095226%20OR%20EXT_ID%3A7045830%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 8,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "items": [
+      {
+        "pmid": "1207728",
+        "title": "Identification of two related pentapeptides from the brain with potent opiate agonist activity.",
+        "year": "1975",
+        "journal": "Nature",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "18543754",
+        "title": "[Pharmacodynamic properties of a combination of met-enkephalin and alpha 1-13 adrenocorticotropic hormone].",
+        "year": "2008",
+        "journal": "Med Arh",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "11559929",
+        "title": "Effects of beta-endorphin and met-enkephalin on platelet activity.",
+        "year": "2001",
+        "journal": "Am J Hematol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "3150774",
+        "title": "Synthesis and biological activity of novel Met-enkephalin analogs.",
+        "year": "1988",
+        "journal": "NIDA Res Monogr",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "1901393",
+        "title": "Endocrine control of hypothalamic and pituitary met-enkephalin and beta-endorphin contents.",
+        "year": "1991",
+        "journal": "Neuroendocrinology",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "14750419",
+        "title": "[Met-enkephalin plasma concentration and content in liver tissue in patients with primary biliary cirrhosis].",
+        "year": "2003",
+        "journal": "Przegl Lek",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "6095226",
+        "title": "[Effect of met-enkephalin on pituitary hormone secretion].",
+        "year": "1984",
+        "journal": "Pol Tyg Lek",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "7045830",
+        "title": "Vertebrate brain-gut peptides related to FMRFamide and Met-enkephalin Arg6Phe7.",
+        "year": "1981",
+        "journal": "Peptides",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

@@ -19,7 +19,7 @@ const guides = [
   { key: 'amylin', text: 'Explore human amylin alongside analogues designed to change its physical properties or duration of action.' },
   { key: 'vasopressin', text: 'Trace the differences between water balance, hemostasis and vascular responses.' },
   { key: 'somatostatin', text: 'Compare cyclic analogues across studies of hormone secretion and neuroendocrine tumors.' },
-  { key: 'gnrh', text: 'Explore how timing shapes the pituitary response to six GnRH receptor agonists.' },
+  { key: 'gnrh', text: 'Explore how timing shapes the pituitary response to seven GnRH receptor agonists.' },
 ]
 
 export default function Page() {

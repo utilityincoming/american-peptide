@@ -12,4 +12,6 @@ export const expandedMaps = [
   'leuprolide', 'glucagon', 'ghk',
   'desmopressin', 'terlipressin', 'octreotide', 'lanreotide',
   'goserelin', 'nafarelin', 'histrelin', 'angiotensin-ii',
+  'carbetocin', 'buserelin', 'leu-enkephalin',
+  'met-enkephalin', 'bradykinin', 'substance-p',
 ] as const
