@@ -68,14 +68,25 @@ async function checkMonographs() {
     assert.doesNotMatch(await page.locator('main').innerText(), /Graphic by AmericanPeptide.com/)
     assert.equal(new URL(page.url()).pathname, path)
     const slug = path.split('/').at(-1)
-    const pmid = { semaglutide: '33567185', 'bpc-157': '14554208', 'ghk-cu': '37062921' }[slug]
-    if (pmid && path === '/catalog/' + slug) {
+    const study = {
+      semaglutide: ['33567185', 'Clinical'],
+      tirzepatide: ['35658024', 'Clinical'],
+      retatrutide: ['43001755', 'Clinical'],
+      'bpc-157': ['14554208', 'Preclinical'],
+      'ghk-cu': ['37062921', 'Preclinical'],
+      'tb-500': ['38382158', 'Preclinical'],
+      epitalon: ['40908429', 'Preclinical'],
+      'mots-c': ['25738459', 'Preclinical'],
+    }[slug]
+    const atlantic = study && path === '/catalog/' + slug
+    if (atlantic) {
+      const [pmid, tier] = study
       const hero = page.locator('.atlantic-hero')
       const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
       assert.equal(await hero.locator('h1').textContent(), record.name)
       assert.equal(await hero.locator('figure[aria-describedby="map-notes"]').count(), 1)
       assert.equal(await hero.locator('#map-notes').count(), 1)
-      assert.match(await hero.locator('.atlantic-tier').innerText(), slug === 'semaglutide' ? /Clinical/ : /Preclinical/)
+      assert.equal(await hero.locator('.atlantic-tier').getByText(tier, { exact: true }).count(), 1, slug + ' evidence tier')
       const notes = hero.locator('.atlantic-notes')
       const links = await notes.locator('a').evaluateAll(nodes => nodes.map(a => a.href))
       assert(links.includes('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'))
@@ -88,6 +99,16 @@ async function checkMonographs() {
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({ width, height: 900 })
       await assertNoOverflow(page, path)
+      if (atlantic) {
+        const map = page.locator('.atlantic-hero figure[aria-describedby="map-notes"]')
+        const clearance = await map.locator('a[aria-haspopup="dialog"]').evaluate(link =>
+          link.lastElementChild.getBoundingClientRect().top - link.firstElementChild.getBoundingClientRect().bottom)
+        assert(clearance >= -1, slug + ' map label overlaps the drawing at ' + width)
+        const controls = map.getByRole('button', { name: /^Download molecular map as (SVG|PNG)$/ })
+        const [svg, png] = await controls.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().toJSON()))
+        assert(svg && png && svg.width === png.width && svg.width >= 44 && svg.height >= 44 && png.height >= 44
+          && svg.top === png.top && svg.right < png.left, slug + ' map downloads at ' + width)
+      }
     }
     const emptyHeaders = await page.locator('main th').evaluateAll(cells =>
       cells.filter(cell => !cell.textContent.trim()).length,

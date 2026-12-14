@@ -15,6 +15,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['tirzepatide', {
+    family: 'GIP and GLP-1 receptor agonist',
+    summary: 'Tirzepatide activates two receptors involved in blood glucose regulation and appetite. Researchers study its effects on weight and metabolism.',
+    study: 'Human trial',
+    evidence: 'SURMOUNT-1 compared tirzepatide with placebo over 72 weeks in adults with obesity or overweight who did not have diabetes.',
+    pmid: '35658024',
+  }],
+  ['retatrutide', {
+    family: 'GIP, GLP-1 and glucagon receptor agonist',
+    summary: 'Retatrutide is an investigational peptide that activates three receptors involved in appetite and energy metabolism.',
+    study: 'Human trial',
+    evidence: 'TRIUMPH-4 evaluated weight change and knee pain in adults with knee osteoarthritis and overweight or obesity.',
+    pmid: '43001755',
+  }],
+  ['tb-500', {
+    family: 'Thymosin β4 fragment',
+    summary: 'TB-500 contains seven amino acids from thymosin β4. Findings about the full protein may not apply to this fragment. Research use only.',
+    study: 'Laboratory and animal models',
+    evidence: 'Researchers measured TB-500 and its metabolites in rats and screened them in laboratory wound models. These tests cannot establish healing in people.',
+    pmid: '38382158',
+  }],
+  ['epitalon', {
+    family: 'Synthetic tetrapeptide',
+    summary: 'Researchers study how this four-residue peptide affects telomeres, the protective structures at the ends of chromosomes.',
+    study: 'Cell culture',
+    evidence: 'A study of human cell lines found that telomere responses varied by cell type. It did not measure lifespan in people.',
+    pmid: '40908429',
+  }],
+  ['mots-c', {
+    family: 'Mitochondrial peptide',
+    summary: 'Mitochondrial DNA encodes this 16-residue peptide. Researchers study its role in energy metabolism and insulin sensitivity.',
+    study: 'Animal study',
+    evidence: 'Researchers studied insulin resistance and diet-related weight changes in mice. These findings cannot establish a benefit in people.',
+    pmid: '25738459',
+  }],
   ['semaglutide', {
     family: 'GLP-1 receptor agonist',
     summary: 'Researchers study how semaglutide affects blood glucose, body weight and cardiovascular outcomes.',
