@@ -284,6 +284,45 @@ export const introductions = new Map<string, Introduction>([
   }],
 ])
 
+// Key the interpretation to the publication so a changed PMID cannot inherit it.
+const readings = new Map([
+  ['33567185', {
+    design: 'Randomized trial',
+    subject: 'STEP 1 · 1,961 adults · 68 weeks',
+    finding: 'Mean body weight changed by −14.9% with semaglutide and −2.4% with placebo. Both groups received lifestyle support.',
+    limit: 'The trial enrolled adults with overweight or obesity and excluded people with diabetes.',
+    citation: 'Wilding et al. · N Engl J Med · 2021',
+  }],
+  ['14554208', {
+    design: 'Animal study',
+    subject: 'Achilles tendon injury in rats',
+    finding: 'The researchers reported stronger healing tendons and better limb function in rats given BPC-157 than in controls.',
+    limit: 'The study cannot establish whether BPC-157 improves tendon healing in people.',
+    citation: 'Staresinic et al. · J Orthop Res · 2003',
+  }],
+  ['37917869', {
+    design: 'Observational cohort',
+    subject: '140 children with septic shock',
+    finding: 'Children with low platelet counts and multiple organ failure had higher blood levels of humanin.',
+    limit: 'After adjustment for age and illness severity, the association was no longer statistically significant.',
+    citation: 'Atreya et al. · Shock · 2024',
+  }],
+  ['26556394', {
+    design: 'Literature review',
+    subject: 'Membranes and immune signaling',
+    finding: 'The authors reviewed how LL-37 interacts with cell membranes and helps immune cells respond to signs of injury.',
+    limit: 'The review describes biological mechanisms. It does not establish a clinical benefit.',
+    citation: 'Xhindoli et al. · Biochim Biophys Acta · 2016',
+  }],
+  ['32906142', {
+    design: 'Cell study',
+    subject: 'NAD+ transport in mammalian cells',
+    finding: 'Researchers identified SLC25A51 as a protein that carries NAD+ into mitochondria. Cells lacking the protein had less NAD+ in their mitochondria.',
+    limit: 'The experiments did not test whether taking NAD+ slows aging in people.',
+    citation: 'Luongo et al. · Nature · 2020',
+  }],
+])
+
 type Props = {
   intro?: Introduction
   record: CompoundRecord
@@ -297,11 +336,27 @@ export function MonographTitle({ intro, record, view, facts, verification, child
   if (!intro) return <div className="mx-auto max-w-6xl">{children}{verification}</div>
 
   const { slug, compoundingStatus } = record
+  const reading = readings.get(intro.pmid)
   const paper = record.pmids.items.find(item => item.pmid === intro.pmid)
   const approval = view.spec.find(row => row.key === 'approvalStatus')
   const policy = view.spec.find(row => row.key === 'compoundingStatus')
+  const identity = (
+    <dl className="mt-5 flex flex-wrap justify-between gap-3 border-t border-hairline pt-4 lg:mt-8 lg:pt-6">
+      {facts.slice(0, 3).map(([label, value]) => (
+        <div key={label}>
+          <dt className="text-micro text-ink-muted">{label}</dt>
+          <dd className="mt-1 font-scientific text-sm font-medium tabular-nums sm:text-lg">
+            {label === 'Formula' ? formulaParts(value).map((part, i) =>
+              part.subscript ? <sub key={i}>{part.text}</sub> : part.text
+            ) : value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+  const map = <MonographMap slug={slug} captionId="map-notes" />
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-6xl" data-reading={reading ? 'featured' : undefined}>
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="min-w-0">
           <p className="atlantic-family">{intro.family}</p>
@@ -313,32 +368,40 @@ export function MonographTitle({ intro, record, view, facts, verification, child
               {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
             </a>
           </div>
-          <dl className="mt-5 flex flex-wrap justify-between gap-3 border-t border-hairline pt-4 lg:mt-8 lg:pt-6">
-            {facts.slice(0, 3).map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-micro text-ink-muted">{label}</dt>
-                <dd className="mt-1 font-scientific text-sm font-medium tabular-nums sm:text-lg">
-                  {label === 'Formula' ? formulaParts(value).map((part, i) =>
-                    part.subscript ? <sub key={i}>{part.text}</sub> : part.text
-                  ) : value}
-                </dd>
+          {reading ? (
+            <div className="study-reading" role="group" aria-label="Featured evidence">
+              <div className="study-byline">
+                <span className="text-micro"><span className="hidden sm:inline">Featured </span>Evidence</span>
+                <span>{reading.design}</span>
               </div>
-            ))}
-          </dl>
+              <p className="study-subject">{reading.subject}</p>
+              <p>{reading.finding}</p>
+              <p className="study-limit"><strong>Limit</strong> {reading.limit}</p>
+              <div className="study-citation">
+                <span>{reading.citation}</span>
+                <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>
+                  PMID {intro.pmid} ↗
+                </a>
+              </div>
+              <a className="study-more" href="#evidence">All research findings ↓</a>
+            </div>
+          ) : identity}
         </div>
-        <MonographMap slug={slug} captionId="map-notes" />
+        {reading ? <div className="study-structure">{map}{identity}</div> : map}
       </div>
       <div className="atlantic-notes">
-        <div>
-          <p className="text-micro text-accent">Evidence · {intro.study}</p>
-          <p>{intro.evidence}</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>
-              PubMed{paper?.year && ' · ' + paper.year} · PMID {intro.pmid} ↗
-            </a>
-            <a href="#evidence">Research findings ↓</a>
+        {!reading && (
+          <div>
+            <p className="text-micro text-accent">Evidence · {intro.study}</p>
+            <p>{intro.evidence}</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>
+                PubMed{paper?.year && ' · ' + paper.year} · PMID {intro.pmid} ↗
+              </a>
+              <a href="#evidence">Research findings ↓</a>
+            </div>
           </div>
-        </div>
+        )}
         <div>
           <p className="text-micro text-accent">US regulatory status</p>
           <p>{isUnavailable(compoundingStatus) ? compoundingStatus.reason : compoundingStatus.detail}</p>

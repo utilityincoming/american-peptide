@@ -100,3 +100,113 @@
   .atlantic-footer:not(:has(details[open])) { display: flex; align-items: center; justify-content: space-between; }
   .atlantic-footer > details:not([open]) { margin: 0; }
 }
+
+/* Evidence-first introductions */
+.monograph [data-reading] h1 {
+  font-size: clamp(2.5rem, 5.1vw, 4.25rem);
+  margin-block: .55rem;
+}
+[data-reading] .atlantic-summary { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.55; }
+[data-reading] > .grid { gap: clamp(1.5rem, 4vw, 3.25rem); }
+.study-reading {
+  background: var(--panel);
+  color: var(--ink);
+  margin-top: 1.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  box-shadow: 0 5px 18px #0b263209;
+}
+.study-byline, .study-citation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .875rem;
+}
+.study-byline { color: var(--accent); font-weight: 600; }
+.study-byline .text-micro { font-size: .75rem; letter-spacing: .09em; }
+.study-byline > span:last-child {
+  padding: .18rem .55rem;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+  border-radius: .35rem;
+}
+.study-reading .study-subject {
+  margin-block: .85rem .45rem;
+  font: 600 clamp(1.35rem, 2vw, 1.65rem)/1.22 var(--font-serif), Georgia, serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.study-limit {
+  margin-top: .9rem;
+  padding-left: .8rem;
+  border-left: 3px solid var(--accent-terra);
+  font-size: .95rem;
+}
+.study-limit strong { margin-right: .25rem; }
+.study-citation { border-top: 1px solid var(--hairline); padding-top: .9rem; margin-top: 1.05rem; color: var(--ink-muted); }
+.study-citation a, .study-more { font-size: .9rem; color: var(--accent); font-weight: 600; text-underline-offset: .2rem; }
+.study-citation a { text-decoration: underline; }
+.study-more { display: inline-block; margin-top: .8rem; }
+.study-more:hover { text-decoration: underline; }
+.study-structure {
+  min-width: 0;
+  width: min(100%, 32rem);
+  margin: auto;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px #07193214;
+  border: 1px solid var(--hairline);
+}
+.study-structure figure[aria-describedby] { border: 0; border-radius: 0; box-shadow: none; }
+.study-structure [data-download] > div { border: 0; border-radius: 0; }
+.study-structure dl { margin: 0; padding: 1rem 1.2rem; }
+.study-structure dd { font-size: 1rem; }
+[data-reading] .atlantic-notes { margin-top: 1.25rem; font-size: .95rem; }
+@media (width >= 64rem) {
+  [data-reading] .atlantic-notes { grid-template-columns: 1.1fr 1fr; }
+}
+@media (width < 40rem) {
+  .monograph > .atlantic-hero:has([data-reading]) { padding-block: 1rem; }
+  [data-reading] > .grid { gap: 1rem; }
+  [data-reading] .atlantic-summary + div { margin-top: .65rem; }
+  .study-reading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-top: .875rem;
+    padding: .875rem .875rem .25rem;
+    line-height: 1.5;
+  }
+  .study-reading > :is(p, .study-byline) { grid-column: 1 / -1; }
+  .study-byline > span:last-child { padding: .125rem .375rem; }
+  .study-reading .study-subject { margin-block: .5rem .25rem; font-weight: 600; }
+  .study-limit { margin-top: .625rem; padding-left: .625rem; }
+  .study-citation { display: contents; }
+  .study-citation span {
+    grid-column: 1 / -1;
+    margin-top: .75rem;
+    border-top: 1px solid var(--hairline);
+    padding-top: .625rem;
+  }
+  .study-citation a, .study-more {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+  .study-structure dl { padding: .75rem; gap: .5rem; }
+  .study-structure dd { font-size: .875rem; }
+  [data-reading] .atlantic-notes { margin-top: 1rem; padding-inline: .875rem; }
+  [data-reading] .atlantic-notes > div { padding-block: .75rem; }
+  [data-reading] .atlantic-notes > div > * + * { margin-top: .375rem; }
+  [data-reading] .atlantic-footer, [data-reading] .atlantic-footer > details { margin-top: .625rem; }
+}
+@media (width < 23rem) {
+  .study-reading { grid-template-columns: 1fr; }
+}
