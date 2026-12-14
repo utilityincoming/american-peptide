@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import { galleryPath } from '@/lib/map-gallery'
+import { mapSlugs } from '@/lib/map-comparison'
 import { mapEntries } from '@/lib/map-entries'
 import Gallery from './Gallery'
 
 const title = 'Molecular gallery'
-const description = 'Explore 40 peptide molecular maps by name, formula, PubChem CID or mass. Enlarge structures, download SVGs and compare two compounds side by side.'
+const description = `Explore ${mapSlugs.size} peptide molecular maps by name, formula, PubChem CID or mass. Enlarge structures, download SVGs and compare two compounds side by side.`
 
 export const metadata: Metadata = {
   title, description,

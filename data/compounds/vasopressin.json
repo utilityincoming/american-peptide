@@ -3,8 +3,8 @@
   "name": "Vasopressin",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C46H65N15O12S2",
+    "source": "pubchem:644077"
   },
   "molecularWeight": {
     "value": 1084.2,
@@ -17,8 +17,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 644077,
+    "source": "pubchem:644077"
   },
   "sequence": {
     "value": "CYFQNCPRG",

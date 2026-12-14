@@ -3,8 +3,8 @@
   "name": "Ghrelin",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C149H249N47O42",
+    "source": "pubchem:16133832"
   },
   "molecularWeight": {
     "value": 3370.9,
@@ -17,8 +17,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16133832,
+    "source": "pubchem:16133832"
   },
   "sequence": {
     "value": "GSSFLSPEHQRVQQRKESKKPPAKLQPR",

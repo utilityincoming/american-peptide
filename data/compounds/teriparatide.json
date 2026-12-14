@@ -19,8 +19,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 129631922,
+    "source": "pubchem:129631922"
   },
   "sequence": {
     "value": "SVSEIQLMHNLGKHLNSMERVEWLRKKLQDVHNF",

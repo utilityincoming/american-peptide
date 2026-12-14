@@ -3,8 +3,8 @@
   "name": "Somatostatin",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C76H104N18O19S2",
+    "source": "pubchem:16129706"
   },
   "molecularWeight": {
     "value": 1637.9,
@@ -17,8 +17,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16129706,
+    "source": "pubchem:16129706"
   },
   "sequence": {
     "value": "AGCKNFFWKTFTSC",

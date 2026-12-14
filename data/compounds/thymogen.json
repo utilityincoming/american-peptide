@@ -17,8 +17,8 @@
     "reason": "No CAS registry number on file from a verified source."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 100094,
+    "source": "pubchem:100094"
   },
   "sequence": {
     "unavailable": true,

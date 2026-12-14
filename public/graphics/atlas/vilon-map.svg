@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img">
+<title>Vilon · Molecular map</title>
+<metadata>AmericanPeptide.com · Research use only · PubChem CID 7010502 · https://pubchem.ncbi.nlm.nih.gov/compound/7010502 · Heavy atoms · Bond order and stereochemistry omitted · Not to scale</metadata>
+<rect width="420" height="540" fill="#fffcf4"/>
+<g data-atoms="19"><path d="M177.08 294.80L202.11 269.68M115.08 182.98L149.36 192.09M174.38 166.97L149.36 192.09M40.00 258.34L74.27 267.46M83.51 301.69L74.27 267.46M158.60 226.33L192.87 235.44M192.87 235.44L202.11 269.68M236.38 278.79L245.62 313.03M380.00 221.66L354.97 246.78M261.41 253.67L236.38 278.79M261.41 253.67L295.68 262.79M236.38 278.79L202.11 269.68M295.68 262.79L320.70 237.66M158.60 226.33L133.57 251.45M158.60 226.33L149.36 192.09M320.70 237.66L354.97 246.78M133.57 251.45L99.30 242.34M99.30 242.34L74.27 267.46" stroke="#486c82" stroke-width="3.90"/><circle cx="177.08" cy="294.80" r="7.80" fill="#c4344a"/><circle cx="115.08" cy="182.98" r="7.80" fill="#c4344a"/><circle cx="174.38" cy="166.97" r="7.80" fill="#c4344a"/><circle cx="40.00" cy="258.34" r="7.80" fill="#c4344a"/><circle cx="83.51" cy="301.69" r="7.80" fill="#c4344a"/><circle cx="192.87" cy="235.44" r="7.80" fill="#00769a"/><circle cx="245.62" cy="313.03" r="7.80" fill="#00769a"/><circle cx="380.00" cy="221.66" r="7.80" fill="#00769a"/><circle cx="261.41" cy="253.67" r="7.80" fill="#0c2942"/><circle cx="236.38" cy="278.79" r="7.80" fill="#0c2942"/><circle cx="295.68" cy="262.79" r="7.80" fill="#0c2942"/><circle cx="158.60" cy="226.33" r="7.80" fill="#0c2942"/><circle cx="320.70" cy="237.66" r="7.80" fill="#0c2942"/><circle cx="202.11" cy="269.68" r="7.80" fill="#0c2942"/><circle cx="133.57" cy="251.45" r="7.80" fill="#0c2942"/><circle cx="354.97" cy="246.78" r="7.80" fill="#0c2942"/><circle cx="99.30" cy="242.34" r="7.80" fill="#0c2942"/><circle cx="149.36" cy="192.09" r="7.80" fill="#0c2942"/><circle cx="74.27" cy="267.46" r="7.80" fill="#0c2942"/></g>
+<g font-family="Arial, sans-serif" fill="#0c2942">
+<g font-size="13" font-weight="700" fill="#006988"><text x="23" y="32">AMERICAN PEPTIDE</text><text x="397" y="32" text-anchor="end">01 / STRUCTURE</text></g>
+<path d="M23 47H397M23 424H397M23 479H397" stroke="#81aab9"/>
+<text x="23" y="87" font-family="Georgia, serif" font-size="36">Vilon</text>
+<circle cx="29" cy="402" r="4" fill="#0c2942"/><text x="39" y="407" font-size="14">Carbon</text><circle cx="124" cy="402" r="4" fill="#00769a"/><text x="134" y="407" font-size="14">Nitrogen</text><circle cx="219" cy="402" r="4" fill="#c4344a"/><text x="229" y="407" font-size="14">Oxygen</text>
+<text x="23" y="449" font-size="18" font-family="monospace" font-weight="700">C11H21N3O5</text>
+<text x="397" y="449" text-anchor="end" fill="#006988" font-size="17" font-weight="700">275.3 Da</text>
+<text x="23" y="469" font-size="13">Heavy atoms · Bond order and stereochemistry omitted</text>
+<text x="23" y="502" font-size="14" font-weight="700">PubChem CID 7010502 · Not to scale</text>
+<text x="23" y="524" font-size="12" fill="#006988">Research use only · AmericanPeptide.com</text></g>
+</svg>

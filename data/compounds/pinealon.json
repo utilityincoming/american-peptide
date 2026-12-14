@@ -3,8 +3,8 @@
   "name": "Pinealon",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C15H26N6O8",
+    "source": "pubchem:10273502"
   },
   "molecularWeight": {
     "value": 418.4,
@@ -16,8 +16,8 @@
     "reason": "No CAS registry number on file from a verified source."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 10273502,
+    "source": "pubchem:10273502"
   },
   "sequence": {
     "value": "EDR",
