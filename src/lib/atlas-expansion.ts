@@ -8,4 +8,6 @@ export const expandedMaps = [
   'eloralintide', 'ghrelin', 'melanotan-2', 'oxytocin', 'pinealon',
   'prostamax', 'snap-8', 'somatostatin', 'survodutide', 'teriparatide',
   'thymogen', 'triptorelin', 'vasopressin', 'vesugen', 'vilon',
+  'exenatide', 'mazdutide', 'petrelintide',
+  'leuprolide', 'glucagon', 'ghk',
 ] as const
