@@ -2,7 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useSyncExternalStore } from 'react'
+import { pushAtlasView, useAtlasSearch } from './use-atlas-search'
+import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { atlasHref, initial, lenses, resolveAtlas, type Lens } from '@/lib/atlas-view'
 import ReferenceHeader from '@/components/ReferenceHeader'
 import CopyComparison from '@/components/CopyComparison'
@@ -44,17 +45,8 @@ function position(count: number, i: number) {
   return { x: 50 + 38 * Math.cos(angle), y: 49 + 34 * Math.sin(angle) }
 }
 
-function subscribe(update: () => void) {
-  window.addEventListener('popstate', update)
-  window.addEventListener('atlaschange', update)
-  return () => {
-    window.removeEventListener('popstate', update)
-    window.removeEventListener('atlaschange', update)
-  }
-}
-
 export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; areas: Record<string, string> }) {
-  const search = useSyncExternalStore(subscribe, () => location.search, () => '')
+  const search = useAtlasSearch()
   const { lens, topic, topics, matches, active } = resolveAtlas(entries, search)
   const href = atlasHref(lens, topic, active.slug)
   const areaSlug = lens === 'Research areas' ? areas[topic] : null
@@ -66,8 +58,7 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
   function explore(next: Lens, label: string, focus?: AtlasSlug) {
     const nextHref = atlasHref(next, label, focus ?? entries.find(entry => entry[next].includes(label))!.slug)
     if (href === nextHref) return
-    window.history.pushState(null, '', nextHref)
-    window.dispatchEvent(new Event('atlaschange'))
+    pushAtlasView(nextHref)
   }
 
   function setSlug(slug: AtlasSlug) {
@@ -97,6 +88,7 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
         Select a molecule to explore its connections and read the study behind it.
       </ReferenceHeader>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <Link className="reference-link" href={mapHref([active.slug])}>Compare {mapSlugs.size} molecular maps <ArrowRight size={16} /></Link>
         <div role="group" aria-label="Group compounds by" className="flex w-full justify-between gap-1 sm:w-auto sm:gap-3">
           {lenses.map((key, i) => {
             const Icon = icons[i]

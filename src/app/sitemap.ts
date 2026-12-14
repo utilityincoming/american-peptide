@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/synthesis', priority: 0.8 },
     { path: '/research-areas', priority: 0.8 },
     { path: '/research-atlas', priority: 0.8 },
+    { path: '/research-atlas/compare', priority: 0.7 },
     { path: '/glossary', priority: 0.8 },
     // ── Tools & Research ──────────────────────────────────
     { path: '/research', priority: 0.8 },

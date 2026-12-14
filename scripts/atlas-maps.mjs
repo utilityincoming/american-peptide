@@ -1,4 +1,5 @@
 // Regenerate from PubChem 2D V2000 files named <CID>.sdf. See docs/atlas-figures.md.
+import { expandedMaps } from '../src/lib/atlas-expansion.ts'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
@@ -79,7 +80,7 @@ function draw({ points, bonds, coordination }, thumb) {
   return `<g data-atoms="${points.length}"><path d="${path(bonds)}" stroke="#486c82" stroke-width="${Math.max(thumb ? 0.3 : 0.85, radius * 0.5).toFixed(2)}"/>${dashed}${circles.join('')}</g>`
 }
 
-for (const slug of atlasSlugs) {
+for (const slug of process.argv.includes('--expanded') ? expandedMaps : atlasSlugs) {
   const record = JSON.parse(readFileSync(`data/compounds/${slug}.json`, 'utf8'))
   const cid = record.pubchemCid.value
   const formula = record.molecularFormula.value
