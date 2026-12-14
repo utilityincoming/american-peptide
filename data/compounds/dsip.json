@@ -37,12 +37,12 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "value": "pcac-declined",
-    "detail": "Nominated as emideltide. Removed from Category 2 in April 2026, but on July 24, 2026 PCAC voted 7–6, with one abstention, against 503A inclusion — the only rejection of the meeting.",
-    "since": "2026-07-24",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026"
+    "value": "outside-policy",
+    "detail": "Neither DSIP nor its synonym emideltide appears in Appendix A of the HHS interim peptide policy. An advisory vote does not authorize compounding.",
+    "since": "2026-10-30",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=DSIP+OR+%22Delta+Sleep-Inducing+Peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

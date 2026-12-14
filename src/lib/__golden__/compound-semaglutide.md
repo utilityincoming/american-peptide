@@ -11,7 +11,7 @@
 | C-terminus | free acid (-OH) |  |
 | Modifications | Aib2 (GLP-1 position 8); Lys20 (GLP-1 position 26) acylated: C18 fatty diacid via γGlu–2×OEG linker; Arg28 (GLP-1 position 34) |  |
 | FDA approval | FDA-approved (ANDA220314, NDA209637, NDA213051, NDA213182, NDA215256, NDA218316) | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22SEMAGLUTIDE%22&limit=50) |
-| 503A compounding | [Approved drug — shortage compounding ended](/glp-1#compounding-503a) | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
+| 503A compounding | [Injection shortage resolved](/glp-1#compounding-503a) [^4] | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
 
 ## Sequence
 
@@ -101,3 +101,4 @@ Retrieved 2026-12-10; 40 of 6098 results, Best Match order. Not yet attached to 
 [^1]: Corroborated by FDA label (DailyMed).
 [^2]: Repository value; PubChem also lists 250685-44-0, 910467-59-3.
 [^3]: Notation: One-letter; Aib written as A. Modification positions per the FDA label; residue composition verified against the PubChem molecular formula. Corroborated by FDA label (DailyMed).
+[^4]: FDA resolved the semaglutide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products. Reviewed 2026-12-13.

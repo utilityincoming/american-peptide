@@ -45,11 +45,11 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "value": "not-nominated",
-    "detail": "Investigational and not approved anywhere. There is no lawful compounding route for an investigational compound, and it is not on the 503A bulks docket.",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
+    "value": "ineligible",
+    "detail": "FDA states that retatrutide cannot be used in compounding under federal law. It has no FDA-approved drug product.",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=retatrutide+OR+LY3437943&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

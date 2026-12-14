@@ -42,11 +42,11 @@
     "note": "Geref (sermorelin acetate): NDA019863 approved 1990-12-28 and NDA020443 approved 1997-09-26. Drugs@FDA lists every product as Discontinued."
   },
   "compoundingStatus": {
-    "value": "not-nominated",
-    "detail": "Approved as Geref in 1990 and later withdrawn from the market for commercial reasons. It does not appear on the current Category 2 list.",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+    "value": "discontinued-product",
+    "detail": "Drugs@FDA lists all Geref products under NDA 019863 and NDA 020443 as discontinued. This marketing status alone does not determine 503A eligibility.",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA019863+OR+application_number:NDA020443&limit=2"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sermorelin+OR+%22GRF+1-29%22+OR+Geref&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

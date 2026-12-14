@@ -1,0 +1,38 @@
+.board {
+  --C: #d3e3eb;
+  --N: #32cfd9;
+  --O: #ff7a87;
+  --S: #f6c65b;
+  --Cu: #ffa96c;
+  --bond: #7895aa;
+}
+
+:global(html.light) .board {
+  --C: #133852;
+  --N: #0086a0;
+  --O: #cc4156;
+  --S: #b58210;
+  --Cu: #b9551d;
+  --bond: #69869a;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 12 / 7;
+  background: radial-gradient(circle, var(--hairline) 0.8px, transparent 1px) center / 19px 19px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.frame[data-zoomed="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.frame[data-zoomed="true"]:active {
+  cursor: grabbing;
+}
+
+.frame:focus-visible {
+  outline-offset: -4px;
+}

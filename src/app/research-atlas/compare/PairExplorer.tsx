@@ -3,16 +3,16 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, ArrowLeftRight, ArrowUpRight, Download, Search, ZoomIn } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react'
 import { stages } from '@/lib/catalog-evidence'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapPair } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
-import { atoms, mapSummary, phase, type Molecule } from '@/lib/map-summary'
+import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
 import { relatedMaps } from '@/lib/map-guides'
 import MapSources from '../MapSources'
-import { MapViewer } from '../MapViewer'
+import LinkedMaps from '../LinkedMaps'
 import ComparisonSheet from './ComparisonSheet'
 
 const lanes = ['A', 'B']
@@ -22,7 +22,6 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
   const search = useAtlasSearch()
   const ids = mapPair(new URLSearchParams(search).get('ids'))
   const href = mapHref(ids)
-  const [enlarged, setEnlarged] = useState<Molecule | null>(null)
   const [lane, setLane] = useState(1)
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
@@ -30,7 +29,6 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
   const matches = entries.filter(m => (!filter || m.evidence.stage === filter)
     && (m.name + ' ' + m.slug).toLowerCase().includes(query.trim().toLowerCase()))
   const summary = mapSummary(pair)
-  const { elements } = summary
   const suggestions = pair.flatMap((m, i) => relatedMaps(m.slug)
     .filter(({ id }) => !ids.includes(id))
     .slice(0, 2)
@@ -56,36 +54,8 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
           <Link className="reference-button" href={comparisonHref(ids)}>Compare evidence <ArrowUpRight size={17} /></Link>
         </div>
       </div>
-      <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-24 border border-hairline-strong">
-        <div className="relative grid grid-cols-2 divide-x divide-[#45617b] bg-[#102e4b] text-[#fffcf4]">
-          {pair.map((m, i) => (
-            <div key={i} className="flex min-w-0 flex-col">
-              <label className={'flex min-h-20 flex-wrap items-center gap-2 px-3 py-3 sm:px-6 ' + (i ? 'pl-6 sm:pl-10' : 'pr-6 sm:pr-10')}>
-                <span className="font-scientific text-xs tracking-wider text-[#95eacb]">MAP {lanes[i]}</span>
-                <select aria-label={'Compound ' + lanes[i]} className="min-h-11 w-full min-w-0 flex-auto bg-[#102e4b] font-serif text-base font-semibold sm:w-40 sm:text-2xl" value={m.slug} onChange={e => choose(i, e.target.value)}>
-                  {entries.map(item => <option key={item.slug} value={item.slug} disabled={item.slug === ids[1-i]}>{item.name}</option>)}
-                </select>
-              </label>
-              <button aria-label={'Enlarge ' + m.name + ' map'} className="relative aspect-[420/280] overflow-hidden bg-[#fffcf4] text-[#102e4b] hover:text-[#00617c] focus-visible:z-10"
-                onClick={() => setEnlarged(m)}>
-
-                <Image src={m.path + '-map.svg'} width={420} height={540} unoptimized alt={m.name + ' heavy atom map'} className="absolute -top-[35.714%] w-full" />
-                <ZoomIn className="absolute right-2 bottom-2 size-4 sm:right-4 sm:bottom-4 sm:size-5" aria-hidden />
-              </button>
-              <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-[#cad8d9] bg-[#fffcf4] px-3 pb-2 text-[#102e4b] sm:px-6">
-                <a className="inline-flex min-h-11 items-center gap-1 text-xs underline-offset-4 hover:underline sm:text-sm" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + m.cid}>CID {m.cid} <ArrowUpRight size={14} /></a>
-                <a className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#00617c] hover:underline" href={m.path + '-map.svg'} download aria-label={'Save SVG for ' + m.name}><Download size={15} /> Save SVG</a>
-              </div>
-            </div>
-          ))}
-          <button className="absolute top-5 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-[#50768b] bg-[#102e4b] text-[#9af3ca] hover:bg-[#1c4867]" aria-label="Swap compounds" onClick={() => pushAtlasView(mapHref([ids[1], ids[0]]))}><ArrowLeftRight size={19} /></button>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#cad8d9] bg-[#f4f2e9] px-4 py-3 text-xs text-[#102e4b] sm:px-6">
-          {atoms.filter(([symbol]) => elements.has(symbol)).map(([symbol, label, color]) =>
-            <span key={symbol} className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ backgroundColor: color }} />{label}</span>)}
-          <span className="sm:ml-auto">Independent scales · Hydrogen, bond order and stereochemistry omitted</span>
-          {elements.has('Cu') && <span>GHK-Cu shows the anion with dashed copper contacts. The mass refers to the neutral form.</span>}
-        </div>
+      <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-24 overflow-hidden rounded-xl border border-hairline-strong">
+        <LinkedMaps entries={entries} pair={pair} onChange={next => pushAtlasView(mapHref(next))} />
         <div className="grid grid-cols-2 divide-x divide-hairline-strong border-t border-hairline-strong bg-panel">
           {pair.map(m => (
             <article key={m.slug} className="min-w-0 p-3 sm:p-6">
@@ -125,7 +95,6 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
         </section>
       )}
 
-      {enlarged && <MapViewer entry={enlarged} onClose={() => setEnlarged(null)} />}
 
       <section aria-label="Structure library" className="mt-9">
         <div className="flex flex-wrap items-center justify-between gap-4">

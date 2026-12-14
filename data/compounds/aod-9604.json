@@ -34,11 +34,11 @@
   },
   "compoundingStatus": {
     "value": "pcac-declined",
-    "detail": "Removed from Category 2 in September 2024 after the nomination was withdrawn, then reviewed on December 4, 2024, where PCAC voted against 503A inclusion.",
+    "detail": "The committee voted against including AOD-9604 free base and acetate on the 503A bulks list.",
     "since": "2024-12-04",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/media/184043/download"
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/media/185642/download"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=AOD-9604&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

@@ -50,12 +50,11 @@
     "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LIRAGLUTIDE%22&limit=100"
   },
   "compoundingStatus": {
-    "value": "copy-of-approved",
-    "detail": "An approved drug covered by the same copy rule. FDA included it in the April 2026 proposal to exclude the GLP-1 drugs from the 503B bulks list.",
-    "since": "2026-04-30",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
+    "value": "current-shortage",
+    "detail": "FDA lists liraglutide injection presentations with current shortage status. Availability varies by presentation. Check the current FDA record before relying on this snapshot.",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://api.fda.gov/drug/shortages.json?search=generic_name:liraglutide&limit=50"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Liraglutide+OR+Victoza+OR+Saxenda+OR+NN2211&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

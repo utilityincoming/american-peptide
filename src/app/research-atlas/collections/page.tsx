@@ -21,7 +21,7 @@ export default function Page() {
       <h1 className="reference-heading my-4">{title}</h1>
       <p className="max-w-2xl text-lg text-ink-muted">{description}</p>
       <CollectionBrowser names={Object.fromEntries(mapEntries().map(m => [m.slug, m.name]))} />
-      <p className="mt-6 text-sm text-ink-muted">Research use only. Maps show heavy atom connectivity at independent scales. Compounds may appear in multiple collections.</p>
+      <p className="mt-6 text-sm text-ink-muted">Research use only. Thumbnails show heavy atom connectivity at independent scales. Compounds may appear in multiple collections.</p>
     </div>
   )
 }

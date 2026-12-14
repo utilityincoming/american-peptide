@@ -58,7 +58,9 @@ describe('peptides.ts ↔ data/compounds drift guard', () => {
         expect(isUnavailable(r.approvalStatus)).toBe(true)
       } else if (p.fdaApproved) expect(val(r.approvalStatus), 'approvalStatus').toBe('fda-approved')
       else expect(['not-approved', 'approved-discontinued'], 'approvalStatus').toContain(val(r.approvalStatus))
-      expect(val(r.compoundingStatus), 'compoundingStatus').toBe(regulatoryFor(slug)?.status)
+      const reg = regulatoryFor(slug)
+      expect(val(r.compoundingStatus), 'compoundingStatus').toBe(reg?.status)
+      if (reg) expect(r.compoundingStatus).toMatchObject({ source: reg.source.url, detail: reg.detail })
     })
   }
 })

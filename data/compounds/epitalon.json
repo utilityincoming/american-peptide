@@ -37,12 +37,12 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "value": "pcac-recommended",
-    "detail": "Removed from Category 2 on April 22, 2026 and reviewed on July 24, 2026, where the committee favored inclusion.",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026",
-    "since": "2026-07-24"
+    "value": "interim-policy",
+    "detail": "HHS identifies epitalon acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.",
+    "since": "2026-10-30",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=epitalon+OR+epithalon+OR+AEDG&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

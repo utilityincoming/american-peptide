@@ -11,7 +11,7 @@
 | C-terminus | free acid (-OH) |  |
 | Modifications | Cu(II) complex |  |
 | FDA approval | Not FDA-approved [^6] | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22GHK-CU%22&limit=50) |
-| 503A compounding | Removed from Category 2 — not yet permitted | [FDA](https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks) |
+| 503A compounding | Category 1 excludes injectable GHK-Cu [^7] | [FDA](https://www.fda.gov/media/94155/download) |
 
 ## Sequence
 
@@ -80,3 +80,4 @@ Retrieved 2026-12-10; 40 of 108 results, Best Match order. Not yet attached to s
 [^4]: This CID is an anionic deposit of the copper complex; see the molecular-formula note.
 [^5]: PubChem synonym Gly-His-Lys.
 [^6]: Drugs@FDA (openFDA) returned no application for this active ingredient.
+[^7]: FDA lists GHK-Cu in 503A Category 1 only for non-injectable routes. The nomination for injectable use was withdrawn. Category 1 indicates ongoing evaluation. Reviewed 2026-12-13.

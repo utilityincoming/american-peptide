@@ -60,8 +60,7 @@ export default function CompoundingStatus({
         Compounding status under 503A
       </h2>
       <p className="mb-5 text-xs text-ink-subtle">
-        Whether a licensed compounding pharmacy may legally prepare these
-        substances — a separate question from FDA drug approval
+        FDA and HHS actions affecting compounding, including separate 503B restrictions where indicated.
       </p>
 
       <p className="mb-6 text-sm leading-relaxed text-ink/65">{intro}</p>
@@ -106,11 +105,10 @@ export default function CompoundingStatus({
       <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-hairline bg-fill px-4 py-3">
         <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
         <p className="text-xs leading-relaxed text-ink-subtle">
-          None of these statuses is FDA approval, and none establishes efficacy,
-          dosing, or a benefit-risk profile. Legal 503A compounding requires FDA
-          to place a substance on the bulks list through notice-and-comment
-          rulemaking. That step had not been completed for any peptide on this
-          page as of the review date.
+          Compounded drugs do not undergo FDA approval. Advisory votes and conditional
+          enforcement policies are separate from final rules. Eligibility depends on the
+          substance, formulation and applicable requirements under{' '}
+          <a className="underline" href="https://www.fda.gov/drugs/human-drug-compounding/bulk-drug-substances-used-compounding-under-section-503a-fdc-act">section 503A</a>.
         </p>
       </div>
 

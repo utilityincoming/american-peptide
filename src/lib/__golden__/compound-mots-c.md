@@ -10,7 +10,7 @@
 | N-terminus | free amine (H-) |  |
 | C-terminus | free acid (-OH) |  |
 | FDA approval | Not FDA-approved [^3] | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22MOTS-C%22&limit=50) |
-| 503A compounding | Advisory committee recommended — rulemaking pending | [FDA](https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026) |
+| 503A compounding | Conditional HHS enforcement discretion [^4] | [HHS interim policy](https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf) |
 
 ## Sequence
 
@@ -76,3 +76,4 @@ Retrieved 2026-12-10; 40 of 272 results, Best Match order. Not yet attached to s
 [^1]: No CAS registry number on file from a verified source. PubChem deposit field lists 1627580-64-6 (pubchem:146675088); not adopted until verified against a registry.
 [^2]: UniProt "Mitochondrial-derived peptide MOTS-c"; residue composition verified against the PubChem molecular formula. Corroborated by PubChem CID 146675088.
 [^3]: Drugs@FDA (openFDA) returned no application for this active ingredient.
+[^4]: HHS identifies MOTS-c acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list. Reviewed 2026-12-13.

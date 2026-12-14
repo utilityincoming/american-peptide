@@ -36,9 +36,9 @@
     "value": "pcac-declined",
     "detail": "Covered by the same December 4, 2024 review and vote as the no-DAC form.",
     "since": "2024-12-04",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/media/184043/download"
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/media/185642/download"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=CJC-1295+OR+%22with+DAC%22+OR+%22CJC-1295+DAC%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

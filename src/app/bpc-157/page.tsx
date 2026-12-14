@@ -170,7 +170,7 @@ const FAQS = [
   },
   {
     q: 'Did the FDA approve BPC-157 in 2026?',
-    a: 'No. Two separate things happened, and neither is approval. In April 2026 FDA removed BPC-157 from Category 2, the list of bulk substances it had identified as presenting significant safety risks. In July 2026 the Pharmacy Compounding Advisory Committee voted 8 to 6, with one abstention, to recommend adding it to the 503A bulks list. That vote is not binding on FDA. Lawful compounding would still require FDA to place the substance on the bulks list through notice-and-comment rulemaking, which had not happened as of September 2026. Drug approval is a different process again, and BPC-157 has not entered it.',
+    a: 'No. BPC-157 is not FDA-approved. HHS included BPC-157 acetate in its October 2026 interim enforcement policy for section 503A. That policy has specific conditions and does not add BPC-157 to the final bulks list or establish safety or efficacy.',
   },
   {
     q: 'Are there completed human clinical trials of BPC-157?',
@@ -479,7 +479,7 @@ export default function BPC157Page() {
 
             <CompoundingStatus
               slugs={['bpc-157', 'tb-500', 'kpv', 'ghk-cu']}
-              intro="The regulatory position of these peptides changed materially in 2026, and it changed in a direction most summaries overstate. BPC-157 spent nearly three years on the list of bulk substances FDA considers a significant safety risk. It came off that list in April 2026, and an FDA advisory committee narrowly recommended it for compounding that July. Neither step makes it a legal compounded preparation today, and neither makes it an approved drug."
+              intro="The October 2026 HHS policy covers specific forms of BPC-157, TB-500 and KPV under limited conditions. FDA evaluates GHK-Cu separately by route."
             />
 
             <HeadToHeadGrid

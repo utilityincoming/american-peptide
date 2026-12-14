@@ -191,7 +191,7 @@ const FAQS = [
   },
   {
     q: 'Can a compounding pharmacy legally prepare ipamorelin or CJC-1295?',
-    a: 'Not under section 503A. FDA recommended against including ipamorelin on the 503A bulks list and its advisory committee voted against it on October 29, 2024. The same happened for CJC-1295, in every salt and free-base form with and without DAC, on December 4, 2024. The stated concerns were insufficient human safety data, questions about unintended endocrine effects, and a lack of reproducible efficacy outside small or open-label studies. Ibutamoren, GHRP-2 and GHRP-6 remain on the Category 2 list of substances FDA considers to present significant safety risks.',
+    a: 'Neither appears on the final 503A bulks list or in the October 2026 HHS interim peptide policy. The advisory committee recommended against inclusion for ipamorelin in October 2024 and for CJC-1295 forms with and without DAC in December 2024.',
   },
   {
     q: 'Were GH peptides affected by the 2026 peptide reclassification?',
@@ -377,7 +377,7 @@ export default function GHPeptidesPage() {
                 'ghrp-6',
                 'mk-677',
               ]}
-              intro="The GH-axis peptides are the instructive counterexample to the healing peptides. While BPC-157 and TB-500 were moving off the safety-risk list in 2026, this class went the other way: FDA recommended against 503A inclusion for ipamorelin and CJC-1295, and its advisory committee agreed in late 2024. Ibutamoren, GHRP-2 and GHRP-6 remain on the Category 2 list. Anyone who has read that peptides were broadly deregulated has read about a different set of molecules."
+              intro="The advisory committee recommended against 503A listing for ipamorelin and CJC-1295. FDA lists ibutamoren mesylate in Category 2 under both 503A and 503B. The Category 2 entries for GHRP-2 and GHRP-6 concern 503B outsourcing facilities."
             />
 
             <HeadToHeadGrid

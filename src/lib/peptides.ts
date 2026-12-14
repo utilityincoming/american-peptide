@@ -4153,7 +4153,7 @@ const SEED_PEPTIDES: Peptide[] = [
       'Sleep — one small double-blind, placebo-controlled study in 14 adults with chronic insomnia (PMID 3622582); not replicated at scale.',
       'Weak sleep-factor hypothesis — no gene, precursor or receptor identified, and some analogues, not DSIP itself, promoted slow-wave sleep in animal work (PMID 16539679).',
       'Other reported effects — a 1986 review covers non-sleep effects and a possible, unestablished adrenergic mechanism (Graf & Kastin, Peptides 1986, PMID 3550726).',
-      'Regulatory — PCAC voted 7–6 against 503A inclusion in July 2026. Not FDA-approved; research compound.',
+      'Regulatory — HHS does not list DSIP (emideltide) in its October 2026 interim peptide policy. DSIP has no FDA approval.',
     ],
     faqs: [
       {

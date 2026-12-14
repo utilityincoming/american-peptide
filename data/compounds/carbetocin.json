@@ -29,7 +29,7 @@
   },
   "approvalStatus": {
     "unavailable": true,
-    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for carbetocin, carbetocin acetate, pabal, duratocin."
+    "reason": "US approval unresolved. No exact ingredient or brand match in the Drugs@FDA or Orange Book product files on 2026-12-14 for carbetocin, carbetocin acetate, pabal, duratocin."
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22carbetocin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
