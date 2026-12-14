@@ -162,6 +162,20 @@ try {
   await page.getByRole('button', { name: 'Reset filters' }).click()
   assert.equal(await page.locator('article').count(), 60)
   assert.equal(await compare.getAttribute('href'), '/research-atlas/compare?ids=glutathione,ghk-cu')
+  for (const [key, count] of [['incretins', 5], ['amylin', 4]]) {
+    await visit('/research-atlas/collections/' + key)
+    const left = page.getByLabel('Compound A', { exact: true })
+    const right = page.getByLabel('Compound B', { exact: true })
+    assert.equal(await left.locator('option').count(), count)
+    const original = await left.inputValue()
+    const other = await right.inputValue()
+    await page.getByRole('button', { name: /Swap/ }).click()
+    assert.equal(await left.inputValue(), other)
+    await right.selectOption(other)
+    assert.equal(await left.inputValue(), original)
+    assert.equal(await page.getByRole('link', { name: /Open full comparison/ }).getAttribute('href'),
+      '/research-atlas/compare?ids=' + original + ',' + other)
+  }
   console.log('Analytical handoffs passed on ' + origin)
 } finally {
   await browser.close()

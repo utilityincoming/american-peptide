@@ -1,7 +1,6 @@
 'use client'
 
 import { useId, useMemo, useRef, useState } from 'react'
-import { downloadSequence } from './graphics/sequence-export'
 import { useResidueInspection } from './ResidueInspection'
 import SequenceTopologyPlot from './SequenceTopologyPlot'
 import { Copy } from 'lucide-react'
@@ -168,7 +167,10 @@ export default function SequencePropertyStrip({ grid, sequence, cTerm, structure
         <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(chain.rawCopy, 'Sequence')}>
           <Copy className="h-3.5 w-3.5" aria-hidden="true" />{chain.rawCopyLabel}
         </button>
-        <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => strip.current && downloadSequence(strip.current, chain.rawCopy + ' · ' + mode)}>Export SVG</button>
+        <button type="button" className="scientific-badge min-h-8 text-accent" onClick={async () => {
+          const { downloadSequence } = await import('./graphics/sequence-export')
+          if (strip.current) downloadSequence(strip.current, chain.rawCopy + ' · ' + mode)
+        }}>Export SVG</button>
         {threeCopy && (
           <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(threeCopy, '3-letter sequence')}>
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />Copy 3-letter sequence
