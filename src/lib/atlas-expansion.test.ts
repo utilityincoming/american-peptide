@@ -7,14 +7,18 @@ import { mapBase, mapHref, mapPair, mapSlugs } from './map-comparison'
 import { atlasPath, atlasSlugs, hasAtlasFigures } from './atlas-figures'
 import { expandedMaps } from './atlas-expansion'
 import { getCompoundRecord } from './compound-records'
-import { LISTED_PEPTIDES } from './peptides'
+import { PEPTIDES } from './peptides'
 
-it('links every comparison map to a distinct listed record and its PubChem deposit', () => {
+it('links every comparison map to a distinct monograph and its PubChem deposit', () => {
   const slugs = [...atlasSlugs, ...expandedMaps]
-  expect(new Set(slugs).size).toBe(60)
+  expect(new Set(slugs).size).toBe(66)
+  // These public monographs are intentionally excluded from catalog browsing.
+  const unlisted = new Set(['exenatide', 'mazdutide', 'petrelintide', 'leuprolide', 'glucagon', 'ghk'])
   const deposits = new Set<number>()
   for (const slug of slugs) {
-    expect(LISTED_PEPTIDES.some(p => p.slug === slug), slug).toBe(true)
+    const peptide = PEPTIDES.find(p => p.slug === slug)
+    if (!peptide) throw new Error(slug)
+    expect(Boolean(peptide.unlisted), slug).toBe(unlisted.has(slug))
     const record = getCompoundRecord(slug)!
     const cid = record.pubchemCid
     if (!('value' in cid)) throw new Error(slug)

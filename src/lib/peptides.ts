@@ -1195,6 +1195,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
     ],
     sequence: 'HSQGTFTSDYSKYLDSRRAQDFVQWLMNT',
+    pubchemCid: 16132283,
     molecularWeight: 3482.8,
     molecularFormula: 'C153H225N43O49S',
     cas: '16941-32-5',
@@ -6417,6 +6418,7 @@ const SEED_PEPTIDES: Peptide[] = [
       { q: 'Is it approved?', a: 'No — it is a research and cosmetic-ingredient compound, not an FDA-approved drug. This page is a research and educational reference.' },
     ],
     sequence: 'GHK',
+    pubchemCid: 73587,
     molecularWeight: 340.4,
     molecularFormula: 'C14H24N6O4',
     storage:

@@ -48,6 +48,7 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
         </div>
       </div>
       <nav aria-label="Atlas collections" className="mt-4 flex flex-wrap gap-2">
+        <Link className="reference-link" href="/research-atlas/collections">All collections →</Link>
         <Link className="reference-link" href="/research-atlas/collections/incretins">Incretin analogues →</Link>
         <Link className="reference-link" href="/research-atlas/collections/amylin">Amylin and analogues →</Link>
       </nav>
