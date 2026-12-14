@@ -44,12 +44,12 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "value": "removed-pending-rulemaking",
-    "detail": "Injectable GHK-Cu was placed in Category 2 in September 2023 and removed on April 22, 2026. It was not among the peptides reviewed at the July 2026 PCAC meeting. Topical cosmetic use is a separate regulatory question entirely.",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
-    "since": "2026-04-22"
+    "value": "route-specific",
+    "detail": "FDA lists GHK-Cu in 503A Category 1 only for non-injectable routes. The nomination for injectable use was withdrawn. Category 1 indicates ongoing evaluation.",
+    "since": "2026-05-14",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/media/94155/download"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=GHK-Cu+OR+%22GHK+Cu%22+OR+%22copper+tripeptide%22+OR+%22copper+peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

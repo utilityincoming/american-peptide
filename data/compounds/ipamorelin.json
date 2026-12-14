@@ -32,11 +32,11 @@
   },
   "compoundingStatus": {
     "value": "pcac-declined",
-    "detail": "Reviewed on October 29, 2024. FDA recommended against inclusion and PCAC voted against adding ipamorelin to the 503A bulks list. Ipamorelin acetate remains in Category 2 for 503B outsourcing facilities.",
+    "detail": "The committee voted against adding ipamorelin free base and ipamorelin acetate to the 503A bulks list. The vote is advisory.",
     "since": "2024-10-29",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/media/185412/download"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ipamorelin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

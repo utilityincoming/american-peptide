@@ -1,38 +1,20 @@
 // Compounding status under section 503A of the Federal Food, Drug, and Cosmetic Act.
 //
-// WHY THIS EXISTS
-// The single most consequential thing that changed for research peptides in
-// 2024–2026 is not a trial readout — it is whether a licensed compounding
-// pharmacy may legally prepare the substance at all. That status moved in
-// opposite directions for the healing peptides (BPC-157, TB-500) and the
-// GH-axis peptides (ipamorelin, CJC-1295), and almost nothing on the open web
-// states it correctly. Reference pages that get it right are genuinely useful.
-//
-// WHAT THE CATEGORIES MEAN
-//   Category 1 — nominated bulk substances FDA may allow in 503A compounding
-//                while it evaluates them.
-//   Category 2 — substances FDA identified as presenting significant safety
-//                risks. In practice, not compoundable.
-//   Neither    — removed from Category 2 but not yet placed on the 503A bulks
-//                list. This is a genuine limbo, and it is where several of the
-//                best-known research peptides sit right now.
-//
-// THE HARD PART, STATED PLAINLY
-// Removal from Category 2 is NOT permission. The Pharmacy Compounding Advisory
-// Committee (PCAC) recommendation is NOT permission, and is not binding on FDA.
-// Legal 503A compounding requires FDA to place the substance on the bulks list
-// through notice-and-comment rulemaking, which had not happened for any of
-// these peptides as of the review date below. None of this is FDA APPROVAL of
-// a drug, and none of it establishes efficacy, dosing, or a benefit-risk
-// profile. Copy that blurs those steps is the failure mode to avoid.
-//
+// Distinguish advisory votes, conditional enforcement policies and final rules.
+// None of those actions establishes product approval or clinical efficacy.
 // SOURCES are carried per entry so the claim and its provenance travel
 // together — the same discipline as lib/evidence and the verification manifest.
 
 /** Editorial review date for everything in this file. Drives the visible stamp. */
-export const REGULATORY_REVIEWED = '2026-09-02'
+export const REGULATORY_REVIEWED = '2026-12-13'
 
 export type CompoundingStatus =
+  | 'interim-policy'
+  | 'outside-policy'
+  | 'route-specific'
+  | 'current-shortage'
+  | 'ineligible'
+  | 'discontinued-product'
   | 'copy-of-approved'
   | 'category-2'
   | 'removed-pending-rulemaking'
@@ -49,16 +31,46 @@ export interface StatusStyle {
 }
 
 export const STATUS_STYLES: Record<CompoundingStatus, StatusStyle> = {
+  'interim-policy': {
+    label: 'Conditional HHS enforcement discretion',
+    meaning: 'The interim policy covers only the specified forms and circumstances.',
+    tone: 'amber',
+  },
+  'outside-policy': {
+    label: 'Outside the HHS interim peptide policy',
+    meaning: 'The substance is absent from Appendix A.',
+    tone: 'neutral',
+  },
+  'route-specific': {
+    label: 'Category 1 excludes injectable GHK-Cu',
+    meaning: 'FDA lists only non-injectable routes under its interim policy.',
+    tone: 'amber',
+  },
+  'current-shortage': {
+    label: 'Injection shortage listed',
+    meaning: 'Shortage status can change and does not waive other compounding requirements.',
+    tone: 'amber',
+  },
+  'ineligible': {
+    label: 'Ineligible for compounding',
+    meaning: 'FDA states that this substance cannot be used in compounding under federal law.',
+    tone: 'red',
+  },
+  'discontinued-product': {
+    label: 'Approved products discontinued',
+    meaning: 'A discontinued listing alone cannot establish compounding eligibility.',
+    tone: 'neutral',
+  },
   'copy-of-approved': {
-    label: 'Approved drug — shortage compounding ended',
+    label: 'Injection shortage resolved',
     meaning:
-      'An approved product whose shortage has been resolved, so compounding an essentially-identical copy is no longer permitted.',
+      'Restrictions on regular or inordinate compounding of essentially identical copies apply.',
     tone: 'green',
   },
   'category-2': {
     label: 'Category 2',
     meaning:
-      'FDA has identified significant safety risks. Not available through 503A compounding.',
+      'FDA identifies significant safety risks under the section specified in the record.',
     tone: 'red',
   },
   'removed-pending-rulemaking': {
@@ -110,9 +122,9 @@ export const FDA_CAT2 = {
   url: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks',
 }
 
-const PCAC_JULY_2026 = {
-  label: 'FDA — Pharmacy Compounding Advisory Committee, July 23–24, 2026',
-  url: 'https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026',
+const HHS_INTERIM = {
+  label: 'HHS — Interim peptide policy, Appendices A and B',
+  url: 'https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf',
 }
 
 const FDA_GLP1_COMPOUNDING = {
@@ -122,7 +134,7 @@ const FDA_GLP1_COMPOUNDING = {
 
 const PCAC_DEC_2024 = {
   label: 'FDA — Pharmacy Compounding Advisory Committee, December 4, 2024',
-  url: 'https://www.fda.gov/media/184043/download',
+  url: 'https://www.fda.gov/media/185642/download',
 }
 
 export const REGULATORY: RegulatoryEntry[] = [
@@ -130,74 +142,77 @@ export const REGULATORY: RegulatoryEntry[] = [
   {
     slug: 'bpc-157',
     name: 'BPC-157',
-    status: 'pcac-recommended',
+    status: 'interim-policy',
     detail:
-      'Added to Category 2 in September 2023 and removed on April 22, 2026. PCAC then voted 8–6, with one abstention, to recommend it for the 503A bulks list. The vote does not authorize compounding.',
-    since: '2026-07-23',
-    source: PCAC_JULY_2026,
+      'HHS identifies BPC-157 acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
   {
     slug: 'tb-500',
     name: 'TB-500',
-    status: 'pcac-recommended',
+    status: 'interim-policy',
     detail:
-      'Nominated as the thymosin β4 fragment LKKTETQ. Removed from Category 2 on April 22, 2026; recommended by PCAC on the same 8–6 vote as BPC-157 and KPV.',
-    since: '2026-07-23',
-    source: PCAC_JULY_2026,
+      'HHS identifies TB-500 acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
   {
     slug: 'kpv',
     name: 'KPV',
-    status: 'pcac-recommended',
+    status: 'interim-policy',
     detail:
-      'Removed from Category 2 on April 22, 2026 and recommended by PCAC 8–6, with one abstention, on July 23, 2026.',
-    since: '2026-07-23',
-    source: PCAC_JULY_2026,
+      'HHS identifies KPV acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
   {
     slug: 'ghk-cu',
     name: 'GHK-Cu',
-    status: 'removed-pending-rulemaking',
+    status: 'route-specific',
     detail:
-      'Injectable GHK-Cu was placed in Category 2 in September 2023 and removed on April 22, 2026. It was not among the peptides reviewed at the July 2026 PCAC meeting. Topical cosmetic use is a separate regulatory question entirely.',
-    since: '2026-04-22',
-    source: FDA_CAT2,
+      'FDA lists GHK-Cu in 503A Category 1 only for non-injectable routes. The nomination for injectable use was withdrawn. Category 1 indicates ongoing evaluation.',
+    since: '2026-05-14',
+    source: {
+      label: 'FDA — 503A nomination categories',
+      url: 'https://www.fda.gov/media/94155/download',
+    },
   },
   {
     slug: 'mots-c',
     name: 'MOTS-c',
-    status: 'pcac-recommended',
+    status: 'interim-policy',
     detail:
-      'Removed from Category 2 on April 22, 2026; PCAC recommended inclusion 7–5, with two abstentions, on July 23, 2026.',
-    since: '2026-07-23',
-    source: PCAC_JULY_2026,
+      'HHS identifies MOTS-c acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
   {
     slug: 'semax',
     name: 'Semax',
-    status: 'pcac-recommended',
+    status: 'interim-policy',
     detail:
-      'The heptapeptide form was removed from Category 2 on April 22, 2026 and reviewed on the second day of the July 2026 PCAC meeting, which favored inclusion.',
-    since: '2026-07-24',
-    source: PCAC_JULY_2026,
+      'HHS identifies Semax free base in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
   {
     slug: 'epitalon',
     name: 'Epitalon',
-    status: 'pcac-recommended',
+    status: 'interim-policy',
     detail:
-      'Removed from Category 2 on April 22, 2026 and reviewed on July 24, 2026, where the committee favored inclusion.',
-    since: '2026-07-24',
-    source: PCAC_JULY_2026,
+      'HHS identifies epitalon acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
   {
     slug: 'dsip',
     name: 'DSIP',
-    status: 'pcac-declined',
+    status: 'outside-policy',
     detail:
-      'Nominated as emideltide. Removed from Category 2 in April 2026, but on July 24, 2026 PCAC voted 7–6, with one abstention, against 503A inclusion — the only rejection of the meeting.',
-    since: '2026-07-24',
-    source: PCAC_JULY_2026,
+      'Neither DSIP nor its synonym emideltide appears in Appendix A of the HHS interim peptide policy. An advisory vote does not authorize compounding.',
+    since: '2026-10-30',
+    source: HHS_INTERIM,
   },
 
   // ── GH axis — the class that moved the other way ──────────────────────────
@@ -206,9 +221,12 @@ export const REGULATORY: RegulatoryEntry[] = [
     name: 'Ipamorelin',
     status: 'pcac-declined',
     detail:
-      'Reviewed on October 29, 2024. FDA recommended against inclusion and PCAC voted against adding ipamorelin to the 503A bulks list. Ipamorelin acetate remains in Category 2 for 503B outsourcing facilities.',
+      'The committee voted against adding ipamorelin free base and ipamorelin acetate to the 503A bulks list. The vote is advisory.',
     since: '2024-10-29',
-    source: FDA_CAT2,
+    source: {
+      label: 'FDA — October 2024 committee minutes',
+      url: 'https://www.fda.gov/media/185412/download',
+    },
   },
   {
     slug: 'cjc-1295-no-dac',
@@ -260,7 +278,7 @@ export const REGULATORY: RegulatoryEntry[] = [
     name: 'AOD-9604',
     status: 'pcac-declined',
     detail:
-      'Removed from Category 2 in September 2024 after the nomination was withdrawn, then reviewed on December 4, 2024, where PCAC voted against 503A inclusion.',
+      'The committee voted against including AOD-9604 free base and acetate on the 503A bulks list.',
     since: '2024-12-04',
     source: PCAC_DEC_2024,
   },
@@ -279,24 +297,23 @@ export const REGULATORY: RegulatoryEntry[] = [
   {
     slug: 'sermorelin',
     name: 'Sermorelin',
-    status: 'not-nominated',
+    status: 'discontinued-product',
     detail:
-      'Approved as Geref in 1990 and later withdrawn from the market for commercial reasons. It does not appear on the current Category 2 list.',
-    source: FDA_CAT2,
+      'Drugs@FDA lists all Geref products under NDA 019863 and NDA 020443 as discontinued. This marketing status alone does not determine 503A eligibility.',
+    source: {
+      label: 'FDA — Geref applications',
+      url: 'https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA019863+OR+application_number:NDA020443&limit=2',
+    },
   },
 
   // ── Metabolic — a different legal route entirely ──────────────────────────
-  // These are approved drugs, so the bulks list never applied. What governed
-  // them is the rule against compounding an essentially-identical copy of a
-  // commercially available product, which is suspended while a drug is in
-  // shortage and resumes when the shortage is resolved.
   {
     slug: 'semaglutide',
     name: 'Semaglutide',
     status: 'copy-of-approved',
     detail:
-      'FDA declared the shortage resolved on February 21, 2025. Enforcement discretion for compounded copies ended April 22, 2025 for 503A pharmacies and May 22, 2025 for 503B outsourcing facilities. In April 2026 FDA proposed excluding semaglutide from the 503B bulks list, finding no clinical need for bulk compounding.',
-    since: '2025-04-22',
+      'FDA resolved the semaglutide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products.',
+    since: '2025-02-21',
     source: FDA_GLP1_COMPOUNDING,
   },
   {
@@ -304,26 +321,31 @@ export const REGULATORY: RegulatoryEntry[] = [
     name: 'Tirzepatide',
     status: 'copy-of-approved',
     detail:
-      'FDA declared the shortage resolved on December 19, 2024 — the first of the class. Enforcement discretion ended February 18, 2025 for 503A pharmacies and March 19, 2025 for 503B outsourcing facilities.',
-    since: '2025-02-18',
+      'FDA resolved the tirzepatide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products.',
+    since: '2024-12-19',
     source: FDA_GLP1_COMPOUNDING,
   },
   {
     slug: 'liraglutide',
     name: 'Liraglutide',
-    status: 'copy-of-approved',
+    status: 'current-shortage',
     detail:
-      'An approved drug covered by the same copy rule. FDA included it in the April 2026 proposal to exclude the GLP-1 drugs from the 503B bulks list.',
-    since: '2026-04-30',
-    source: FDA_GLP1_COMPOUNDING,
+      'FDA lists liraglutide injection presentations with current shortage status. Availability varies by presentation. Check the current FDA record before relying on this snapshot.',
+    source: {
+      label: 'FDA — Liraglutide shortage records',
+      url: 'https://api.fda.gov/drug/shortages.json?search=generic_name:liraglutide&limit=50',
+    },
   },
   {
     slug: 'retatrutide',
     name: 'Retatrutide',
-    status: 'not-nominated',
+    status: 'ineligible',
     detail:
-      'Investigational and not approved anywhere. There is no lawful compounding route for an investigational compound, and it is not on the 503A bulks docket.',
-    source: FDA_GLP1_COMPOUNDING,
+      'FDA states that retatrutide cannot be used in compounding under federal law. It has no FDA-approved drug product.',
+    source: {
+      label: 'FDA — Unapproved GLP-1 drugs',
+      url: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss',
+    },
   },
 
   // ── Other ─────────────────────────────────────────────────────────────────

@@ -48,11 +48,11 @@
   },
   "compoundingStatus": {
     "value": "copy-of-approved",
-    "detail": "FDA declared the shortage resolved on December 19, 2024 — the first of the class. Enforcement discretion ended February 18, 2025 for 503A pharmacies and March 19, 2025 for 503B outsourcing facilities.",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize",
-    "since": "2025-02-18"
+    "detail": "FDA resolved the tirzepatide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products.",
+    "since": "2024-12-19",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=tirzepatide&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

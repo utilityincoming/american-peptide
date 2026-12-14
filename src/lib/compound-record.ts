@@ -88,6 +88,12 @@ const Approval = z.strictObject({
 })
 
 export const COMPOUNDING_VALUES = [
+  'interim-policy',
+  'outside-policy',
+  'route-specific',
+  'current-shortage',
+  'ineligible',
+  'discontinued-product',
   'copy-of-approved',
   'category-2',
   'removed-pending-rulemaking',

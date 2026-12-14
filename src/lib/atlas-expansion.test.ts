@@ -31,6 +31,7 @@ it('links every comparison map to a distinct monograph and its PubChem deposit',
     const atoms = Array.from(formula.value.matchAll(/([A-Z][a-z]?)(\d*)/g))
       .reduce((sum, [, symbol, n]) => sum + (symbol === 'H' ? 0 : Number(n || 1)), 0)
     const dir = hasAtlasFigures(slug) ? atlasPath(slug) : '/graphics/atlas'
+    expect(mapBase(slug)).toBe(dir + '/' + slug)
     for (const kind of ['map', 'thumb']) {
       const svg = readFileSync(`public${dir}/${slug}-${kind}.svg`, 'utf8')
       expect(svg, slug).toContain('PubChem CID ' + cid.value)

@@ -108,11 +108,11 @@ describe('finding-specific sources', () => {
     expect(html).not.toContain('Clinical trial')
     expect(html.match(/FDA safety concerns/g)).toHaveLength(1)
     if (slug === 'ghk-cu') {
-      expect(html).toContain('injectable GHK-Cu')
-      expect(html).not.toContain('FDA meeting materials')
+      expect(html).toContain('non-injectable routes')
+      expect(html).toContain('https://www.fda.gov/media/94155/download')
       expect(rows[5][1]).toMatch(/catalog\/ahk-cu.*catalog\/matrixyl/)
     } else {
-      expect(html).toContain('FDA meeting materials')
+      expect(html).toContain('HHS interim policy')
     }
     if (slug === 'tb-500') {
       expect(rows[0][1]).toMatch(/TB-500 fragment.*Thymosin β4 · platelet actin/)
@@ -137,7 +137,7 @@ describe('cognition research', () => {
     expect(Array.from(html.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\//g), match => match[1])).toEqual(ids)
     expect(html.match(/https:\/\/doi\.org\//g)).toHaveLength(ids.length)
     expect(html).toContain('healthy adults')
-    if (slug === 'semax') expect(html).toContain('FDA meeting materials')
+    if (slug === 'semax') expect(html).toContain('HHS interim policy')
     else expect(html).toContain('No compounding review on file')
     if (slug === 'selank') expect(html).toContain('did not test Selank alone')
     if (slug === 'cerebrolysin') expect(html).not.toContain('FDA safety concerns')

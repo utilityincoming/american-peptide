@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { DatedField } from '@/lib/compound-record'
-import { FDA_CAT2 } from '@/lib/regulatory-503a'
+import { FDA_CAT2, regulatoryFor } from '@/lib/regulatory-503a'
 import type { SourceRef } from '@/lib/compound-presenter'
 import { analyses } from '@/lib/estimands'
 
@@ -132,6 +132,7 @@ export default function ResearchFindings({ compound, findings, approval, compoun
   compounding?: SourceRef
   overdue?: DatedField
 }) {
+  const review = regulatoryFor(compound.slug)
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t-2 border-ink bg-wash px-4 py-3 text-small">
@@ -153,13 +154,9 @@ export default function ResearchFindings({ compound, findings, approval, compoun
           {overdue && (
             <span className="text-ink-muted"> · Record dated <time dateTime={overdue.asOf}>{overdue.asOf}</time> · Review overdue</span>
           )}
-          <p className="mt-1">
-            {compound.slug === 'ghk-cu'
-              ? 'The FDA safety notice concerns injectable GHK-Cu. Topical cosmetics are outside its scope.'
-              : 'An advisory vote does not authorize compounding. The meeting materials describe the proposal.'}
-          </p>
+          <p className="mt-1">{review?.detail}</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            {compounding.href !== FDA_CAT2.url && <a className={link} href={compounding.href}>FDA meeting materials</a>}
+            {compounding.href !== FDA_CAT2.url && <a className={link} href={compounding.href}>{compounding.label}</a>}
             <a className={link} href={FDA_CAT2.url}>FDA safety concerns</a>
           </div>
         </div>

@@ -53,11 +53,11 @@
   },
   "compoundingStatus": {
     "value": "copy-of-approved",
-    "detail": "FDA declared the shortage resolved on February 21, 2025. Enforcement discretion for compounded copies ended April 22, 2025 for 503A pharmacies and May 22, 2025 for 503B outsourcing facilities. In April 2026 FDA proposed excluding semaglutide from the 503B bulks list, finding no clinical need for bulk compounding.",
-    "asOf": "2026-09-02",
-    "reviewBy": "2026-11-01",
-    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize",
-    "since": "2025-04-22"
+    "detail": "FDA resolved the semaglutide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products.",
+    "since": "2025-02-21",
+    "asOf": "2026-12-13",
+    "reviewBy": "2027-02-11",
+    "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=semaglutide&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

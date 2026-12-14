@@ -9,7 +9,9 @@ import { RESEARCH_AREAS } from './research-areas'
 
 it('distinguishes retrieval dates, verification and a field due for review', () => {
   const record = getCompoundRecord('semaglutide')!
-  const snapshot = evidenceSnapshot({ ...record, pmids: { ...record.pmids, retrieved: '2026-01-02' } }, '2026-12-13')
+  if (!('value' in record.compoundingStatus)) throw new Error('Expected a dated compounding record')
+  const compoundingStatus = { ...record.compoundingStatus, asOf: '2026-09-02', reviewBy: '2026-11-01' }
+  const snapshot = evidenceSnapshot({ ...record, compoundingStatus, pmids: { ...record.pmids, retrieved: '2026-01-02' } }, '2026-12-13')
   expect(snapshot.pubmed).toBe('2026-01-02')
   expect(snapshot.registry).toBe(record.trials.retrieved)
   expect(snapshot.verified).toBe(record.lastVerified)

@@ -681,7 +681,7 @@ export default function GLP1Page() {
             <CompoundingStatus
               id="compounding-503a"
               slugs={['semaglutide', 'tirzepatide', 'liraglutide', 'retatrutide']}
-              intro="The incretin agonists reached the compounding question by a different road than the research peptides. These are approved drugs, so the bulks list never applied to them. What applied instead is the rule against compounding an essentially-identical copy of a commercially available product — a rule suspended while a drug is in shortage, and reinstated when the shortage ends. That is what closed the compounded-GLP-1 era in 2025, and it is why a compounded version is not simply a cheaper equivalent."
+              intro="Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available drugs. Shortage status can affect that assessment. Retatrutide has a separate eligibility issue."
             />
 
             <HeadToHeadGrid

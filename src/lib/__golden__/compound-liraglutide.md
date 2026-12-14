@@ -10,7 +10,7 @@
 | N-terminus | Not publicly disclosed [^4] |  |
 | C-terminus | Not publicly disclosed [^4] |  |
 | FDA approval | FDA-approved (ANDA212552, ANDA212972, ANDA213155, ANDA214568, ANDA215245, ANDA215421, ANDA215503, ANDA216476, ANDA217063, ANDA217234, ANDA217590, ANDA218115, BLA208583, NDA022341, NDA206321) | [Drugs@FDA (openFDA)](https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22LIRAGLUTIDE%22&limit=100) |
-| 503A compounding | Approved drug — shortage compounding ended | [FDA](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize) |
+| 503A compounding | Injection shortage listed [^5] | [FDA drug shortages](https://api.fda.gov/drug/shortages.json?search=generic_name:liraglutide&limit=50) |
 
 ## Sequence
 
@@ -101,3 +101,4 @@ Retrieved 2026-12-10; 40 of 5829 results, Best Match order. Not yet attached to 
 [^2]: The Saxenda and generic liraglutide labels state 3751.2 Da. The average mass of C172H265N43O51 with IUPAC standard atomic weights is 3751.26; the label rounds from a different atomic-weight table.
 [^3]: Not yet verified against a primary source. Catalog annotation: Lys26 palmitoylated, Arg34.
 [^4]: Terminal state not verified against a primary source.
+[^5]: FDA lists liraglutide injection presentations with current shortage status. Availability varies by presentation. Check the current FDA record before relying on this snapshot. Reviewed 2026-12-13.

@@ -101,6 +101,8 @@ export function resolveSource(source: string): SourceRef {
   if ((m = source.match(/^computed:(.+)$/)))
     return { label: `Computed: ${m[1].replace(/\bpubchem:(\d+)/g, 'PubChem CID $1')}` }
   if (source.startsWith('repo:')) return { label: 'AmericanPeptide catalog (no primary source on file)' }
+  if (source.startsWith('https://www.hhs.gov/')) return { label: 'HHS interim policy', href: source }
+  if (source.startsWith('https://api.fda.gov/drug/shortages')) return { label: 'FDA drug shortages', href: source }
   if (source.startsWith('https://api.fda.gov/drug/drugsfda')) return { label: 'Drugs@FDA (openFDA)', href: source }
   if (source.startsWith('https://cdn.who.int/')) return { label: 'WHO Proposed INN List 128, p. 1051', href: source }
   if (source.startsWith('https://gsrs.ncats.nih.gov/')) return { label: 'FDA substance registry (GSRS)', href: source }
@@ -155,6 +157,7 @@ export function presentCompound(record: CompoundRecord): CompoundView {
     const f = field as never
     const src = field as { source: string; note?: string; corroboratedBy?: string; conflict?: { value: string; source: string; note?: string } }
     const parts: string[] = []
+    if (key === 'compoundingStatus' && 'detail' in field) parts.push(field.detail + ' Reviewed ' + field.asOf + '.')
     if (src.note) parts.push(src.note)
     if (src.corroboratedBy) parts.push(`Corroborated by ${resolveSource(src.corroboratedBy).label}.`)
     if (src.conflict)
