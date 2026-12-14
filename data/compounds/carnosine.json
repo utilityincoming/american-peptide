@@ -1,0 +1,198 @@
+{
+  "name": "Carnosine",
+  "slug": "carnosine",
+  "pubchemCid": {
+    "value": 439224,
+    "source": "pubchem:439224"
+  },
+  "molecularFormula": {
+    "value": "C9H14N4O3",
+    "source": "pubchem:439224"
+  },
+  "molecularWeight": {
+    "value": 226.23,
+    "source": "pubchem:439224",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient match for Carnosine in the Drugs@FDA and Orange Book product files reviewed on 2026-12-14."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22carnosine%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 11,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT02928250",
+        "title": "Role of Carnosine as an Adjuvant Therapy for Diabetic Nephropathy in Pediatrics With Type 1 Diabetes",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes",
+          "Oxidative Stress",
+          "Carnosine",
+          "Diabetic Nephropathy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05422352",
+        "title": "Role of Carnosine in Combination With Vitamin B Complex in Preventing the Progression of Diabetic Neuropathy in Type 2 Diabetes Patients",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetic Neuropathies"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05211817",
+        "title": "Research on Prevention, Intervention and Mechanisms of Obesity and Its Comorbidities",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity",
+          "Exercise",
+          "Nutrition, Healthy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02917928",
+        "title": "The Potential of Carnosine Supplementation in Optimising Cardiometabolic Health",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Poor Glycemic Control",
+          "Cardiovascular Risk Factors",
+          "Cognitive Function 1, Social"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06480760",
+        "title": "Effects of Carnosine In Patients With Peripheral Arterial Disease Patients",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00810368",
+        "title": "Treatment Study of Carnosine Versus Placebo in Gulf War Illness (GWI)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Persian Gulf Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02011100",
+        "title": "Effect of Carnosine on Diabetes and Cardiovascular Risk Factors",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Metabolic Diseases, Type 2 Diabetes, Cardiovascular Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05371145",
+        "title": "Carnosine for Peripheral Arterial Disease Patients",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03844113",
+        "title": "Carnosine for Peripheral Vascular Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02686996",
+        "title": "The Potential of Carnosine Supplementation in Reducing the Cardiometabolic Risk",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Insulin Sensitivity"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04870229",
+        "title": "Carnosine for Peripheral Arterial Disease",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Peripheral Arterial Disease"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=43108190",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "43108190",
+        "title": "L-carnosine protects against methotrexate-induced hepatotoxicity in mice via suppression of oxidative stress and the AP-1/P-JNK/caspase-3 apoptotic axis.",
+        "year": "2026",
+        "journal": "Naunyn Schmiedebergs Arch Pharmacol",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

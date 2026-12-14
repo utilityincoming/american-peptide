@@ -16,4 +16,7 @@ export const expandedMaps = [
   'met-enkephalin', 'bradykinin', 'substance-p',
   'angiotensin-i', 'angiotensin-iii', 'angiotensin-iv', 'angiotensin-1-7',
   'cetrorelix', 'ganirelix', 'degarelix', 'abarelix',
+  'secretin-16129665', 'gastrin-17', 'caerulein', 'sincalide',
+  'neurotensin', 'neurokinin-a', 'neurokinin-b', 'kassinin',
+  'carnosine', 'anserine', 'homocarnosine', 'balenine',
 ] as const

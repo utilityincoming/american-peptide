@@ -1,0 +1,56 @@
+{
+  "name": "Balenine",
+  "slug": "balenine",
+  "pubchemCid": {
+    "value": 10198648,
+    "source": "pubchem:10198648"
+  },
+  "molecularFormula": {
+    "value": "C10H16N4O3",
+    "source": "pubchem:10198648"
+  },
+  "molecularWeight": {
+    "value": 240.26,
+    "source": "pubchem:10198648",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient match for Balenine in the Drugs@FDA and Orange Book product files reviewed on 2026-12-14."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22balenine%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 0,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=40077698",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "40077698",
+        "title": "Anserine, Balenine, and Ergothioneine: Impact of Histidine-Containing Compounds on Exercise Performance-A Narrative Review.",
+        "year": "2025",
+        "journal": "Nutrients",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

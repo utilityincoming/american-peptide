@@ -36,6 +36,7 @@ const PAGES = [
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
   '/glossary', '/glossary/dose-response', '/sources', '/sources/thymosin-alpha-1',
   '/research-atlas/collections/gnrh', '/research-atlas/collections/vasopressin', '/research-atlas/collections/somatostatin',
+  '/research-atlas/compare?ids=anserine,balenine', '/catalog/secretin-16129665', '/catalog/sincalide',
   '/research-atlas/collections/angiotensins', '/research-atlas/collections/gnrh-antagonists',
   '/catalog/angiotensin-1-7', '/catalog/abarelix', '/catalog/ganirelix',
   '/catalog/carbetocin', '/catalog/buserelin', '/catalog/leu-enkephalin', '/catalog/met-enkephalin', '/catalog/bradykinin', '/catalog/substance-p',
