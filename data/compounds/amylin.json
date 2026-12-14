@@ -3,8 +3,8 @@
   "name": "Amylin",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C165H261N51O55S2",
+    "source": "pubchem:16132430"
   },
   "molecularWeight": {
     "value": 3903.3,
@@ -17,8 +17,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16132430,
+    "source": "pubchem:16132430"
   },
   "sequence": {
     "value": "KCNTATCATQRLANFLVHSSNNFGAILSSTNVGSNTY",

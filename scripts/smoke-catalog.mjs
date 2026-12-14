@@ -121,6 +121,7 @@ async function checkMonographs() {
     assert.equal(await page.locator('main metadata').count(), 0)
     assert.equal(await source.locator('..').locator('[aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
   }
+  await visit('/catalog/elabela')
   let outline
   for (const [slug, study, values] of [
     ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%', '−2.4%']],

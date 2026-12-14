@@ -11,18 +11,25 @@ import { LISTED_PEPTIDES } from './peptides'
 
 it('links every comparison map to a distinct listed record and its PubChem deposit', () => {
   const slugs = [...atlasSlugs, ...expandedMaps]
-  expect(new Set(slugs).size).toBe(40)
+  expect(new Set(slugs).size).toBe(60)
+  const deposits = new Set<number>()
   for (const slug of slugs) {
     expect(LISTED_PEPTIDES.some(p => p.slug === slug), slug).toBe(true)
     const record = getCompoundRecord(slug)!
     const cid = record.pubchemCid
     if (!('value' in cid)) throw new Error(slug)
+    expect(deposits.has(cid.value), slug).toBe(false)
+    deposits.add(cid.value)
+    const formula = record.molecularFormula
+    if (!('value' in formula)) throw new Error(slug)
+    const atoms = Array.from(formula.value.matchAll(/([A-Z][a-z]?)(\d*)/g))
+      .reduce((sum, [, symbol, n]) => sum + (symbol === 'H' ? 0 : Number(n || 1)), 0)
     const dir = hasAtlasFigures(slug) ? atlasPath(slug) : '/graphics/atlas'
     for (const kind of ['map', 'thumb']) {
       const svg = readFileSync(`public${dir}/${slug}-${kind}.svg`, 'utf8')
       expect(svg, slug).toContain('PubChem CID ' + cid.value)
       expect(svg, slug).toContain('Research use only')
-      expect(svg, slug).toMatch(/data-atoms="[1-9]\d*"/)
+      expect(svg, slug).toContain('data-atoms="' + atoms + '"')
     }
   }
 })

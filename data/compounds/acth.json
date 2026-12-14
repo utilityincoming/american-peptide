@@ -3,8 +3,8 @@
   "name": "ACTH (Corticotropin)",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C207H308N56O58S",
+    "source": "pubchem:16132265"
   },
   "molecularWeight": {
     "value": 4541.1,
@@ -17,8 +17,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16132265,
+    "source": "pubchem:16132265"
   },
   "sequence": {
     "value": "SYSMEHFRWGKPVGKKRRPVKVYPNGAEDESAEAFPLEF",

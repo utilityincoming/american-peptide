@@ -7,7 +7,7 @@ const entries = mapEntries()
 const results = (search: string) => galleryMatches(entries, galleryView(search))
 
 it('searches all illustrated structures by name, formula and PubChem ID', () => {
-  expect(results('')).toHaveLength(40)
+  expect(results('')).toHaveLength(60)
   for (const m of entries) {
     for (const term of [m.name.toUpperCase(), m.formula.toLowerCase(), String(m.cid)]) {
       expect(results('?q=' + encodeURIComponent(term))).toContain(m)

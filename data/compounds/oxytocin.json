@@ -18,8 +18,8 @@
     "note": "No registry cross-reference available to corroborate it."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 439302,
+    "source": "pubchem:439302"
   },
   "sequence": {
     "unavailable": true,

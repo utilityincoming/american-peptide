@@ -18,8 +18,8 @@
     "reason": "No CAS registry number on file from a verified source."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 9848296,
+    "source": "pubchem:9848296"
   },
   "sequence": {
     "value": "KEDP",

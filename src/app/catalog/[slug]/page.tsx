@@ -376,7 +376,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               />
               {hasMap && <MapCollections slug={peptide.slug} />}
             </div>
-            <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-5 shadow-sm sm:p-7' : 'min-w-0'}>
+            <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-3 shadow-sm sm:p-6' : 'min-w-0'}>
               {incretin && <p className="mb-3 text-micro text-accent">Compound identity</p>}
               {hasMap ? <MonographMap slug={peptide.slug} />
                 : art && <GlassArt sequence={art.seed} />}
@@ -568,7 +568,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             )}
 
             <Block id="overview" title="Overview">
-              <p className="text-body text-ink">
+              <p className="text-body text-ink wrap-anywhere">
                 {peptide.description}
               </p>
             </Block>
