@@ -13,11 +13,11 @@ function collectionHref(slug: string, collection: string) {
   return galleryHref({ collection, ids: [slug], q: '', mass: '', sort: '' })
 }
 
-export function MonographMap({ slug }: { slug: string }) {
+export function MonographMap({ slug, captionId }: { slug: string; captionId?: string }) {
   const { name, path, formula, mass, cid } = mapEntry(slug)
   const elements = new Set(formula.match(/[A-Z][a-z]?/g))
   return (
-    <figure className="mb-4" aria-label={name + ' molecular map'}>
+    <figure aria-describedby={captionId} className="mb-4" aria-label={name + ' molecular map'}>
       <FigureDownloads portrait name={slug + '-map'} label="molecular map" assetUrl={path + '-map.svg'}>
         <div className="overflow-hidden rounded-md border border-hairline">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-panel px-3 py-2">
@@ -40,17 +40,24 @@ export function MonographMap({ slug }: { slug: string }) {
           </div>
         </div>
       </FigureDownloads>
-      <figcaption className="text-sm leading-relaxed text-ink-muted">
-        {slug === 'ghk-cu' && (
-          <span className="reference-panel mb-2 block">
-            <span className="reference-label mb-1 block">Reading the map</span>
-            Dashed lines mark copper–nitrogen contacts. PubChem depicts an anion. The formula and mass describe the neutral copper complex. Coordination geometry is omitted.
-          </span>
-        )}
-        {(slug === 'anserine' || slug === 'balenine') && 'CH₃ marks the methyl group attached to the histidine ring. '}
-        Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.
-      </figcaption>
+      {!captionId && <figcaption className="text-sm leading-relaxed text-ink-muted"><MapNotes slug={slug} /></figcaption>}
     </figure>
+  )
+}
+
+export function MapNotes({ slug, inline }: { slug: string; inline?: boolean }) {
+  const copper = 'Dashed lines mark copper–nitrogen contacts. PubChem depicts an anion. The formula and mass describe the neutral copper complex. Coordination geometry is omitted.'
+  return (
+    <>
+      {slug === 'ghk-cu' && (inline ? copper + ' ' :
+        <span className="reference-panel mb-2 block">
+          <span className="reference-label mb-1 block">Reading the map</span>
+          {copper}
+        </span>
+      )}
+      {(slug === 'anserine' || slug === 'balenine') && 'CH₃ marks the methyl group attached to the histidine ring. '}
+      Connectivity only. Hydrogen atoms, bond order and stereochemistry are omitted.
+    </>
   )
 }
 

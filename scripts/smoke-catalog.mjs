@@ -67,6 +67,23 @@ async function checkMonographs() {
     assert.doesNotMatch(await page.locator('main h1').first().textContent(), /  /)
     assert.doesNotMatch(await page.locator('main').innerText(), /Graphic by AmericanPeptide.com/)
     assert.equal(new URL(page.url()).pathname, path)
+    const slug = path.split('/').at(-1)
+    const pmid = { semaglutide: '33567185', 'bpc-157': '14554208', 'ghk-cu': '37062921' }[slug]
+    if (pmid && path === '/catalog/' + slug) {
+      const hero = page.locator('.atlantic-hero')
+      const record = JSON.parse(readFileSync(new URL('../data/compounds/' + slug + '.json', import.meta.url), 'utf8'))
+      assert.equal(await hero.locator('h1').textContent(), record.name)
+      assert.equal(await hero.locator('figure[aria-describedby="map-notes"]').count(), 1)
+      assert.equal(await hero.locator('#map-notes').count(), 1)
+      assert.match(await hero.locator('.atlantic-tier').innerText(), slug === 'semaglutide' ? /Clinical/ : /Preclinical/)
+      const notes = hero.locator('.atlantic-notes')
+      const links = await notes.locator('a').evaluateAll(nodes => nodes.map(a => a.href))
+      assert(links.includes('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'))
+      assert(links.includes(record.approvalStatus.source) && links.includes(record.compoundingStatus.source))
+      assert.equal(await notes.locator('time').getAttribute('datetime'), record.compoundingStatus.asOf)
+      assert(await page.locator('.atlantic-actions a[href^="#"]').evaluateAll(nodes =>
+        nodes.length > 0 && nodes.every(a => document.getElementById(a.hash.slice(1)))))
+    }
     await page.evaluate(() => document.fonts.ready)
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({ width, height: 900 })

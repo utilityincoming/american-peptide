@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-export default function MonographJumpRail({ sections }: {
+export default function MonographJumpRail({ sections, compact }: {
+  compact?: boolean
   sections: { id: string; label: string }[]
 }) {
   const list = useRef<HTMLUListElement>(null)
@@ -40,6 +41,33 @@ export default function MonographJumpRail({ sections }: {
     if (item.left < bounds.left) rail.scrollLeft += item.left - bounds.left
     else if (item.right > bounds.right) rail.scrollLeft += item.right - bounds.right
   }, [active])
+
+  if (compact) {
+    return (
+      <nav aria-label="On this monograph" className="relative shrink-0">
+        <details onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+        }} onKeyDown={event => {
+          if (event.key !== 'Escape') return
+          event.currentTarget.open = false
+          event.currentTarget.querySelector('summary')?.focus()
+        }}>
+          <summary className="cursor-pointer rounded-md border border-hairline-strong bg-wash px-2 py-2">All sections</summary>
+          <ul className="absolute right-0 top-full mt-1 max-h-[55dvh] w-72 max-w-[90vw] overflow-y-auto rounded-md border border-hairline bg-panel p-2 shadow-md">
+            {sections.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+                  onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}
+                  className="block rounded-sm px-3 py-2.5 text-sm hover:bg-wash aria-[current=location]:font-semibold aria-[current=location]:text-accent">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </nav>
+    )
+  }
 
   return (
     <nav aria-label="On this monograph"
