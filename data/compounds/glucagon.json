@@ -54,355 +54,318 @@
     "reason": "No 503A compounding review on file."
   },
   "trials": {
-    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Glucagon+OR+GlucaGen+OR+Baqsimi+OR+Gvoke&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
-    "retrieved": "2026-12-10",
-    "matched": 2600,
-    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.term=AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22glucagon%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22glucagen%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22baqsimi%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22gvoke%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-13",
+    "matched": 72,
+    "selection": "Exact intervention name or listed brand or salt, highest phase first and then descending NCT ID, capped at 25.",
     "items": [
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT04949867",
+        "title": "Dual-Hormone Closed-Loop Glucose Control in Adolescents With Type 1 Diabetes",
         "phases": [
           "PHASE4"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT04053712",
+        "title": "Dual-hormone Closed-loop Glucose Control in Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes",
+          "Hypoglycemia"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT03533179",
+        "title": "Glucagon's Cardiovascular Effects With and Without Beta-blocker-induced Cardioinhibition",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Drug Overdose",
+          "Overdose of Beta-adrenergic Blocking Drug"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT02516150",
+        "title": "Effect of Ethanol Intoxication on the Anti-Hypoglycemic Action of Glucagon",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 1 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT02232971",
+        "title": "Treatment of Low Blood Sugar With Glucagon Among Patients With Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT02078726",
+        "title": "Glucagon Use in Colonoscopies",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Colon Cancer"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT01674283",
+        "title": "Effect of Glucagon on Uterine Contractility at the Time of Embryo Transfer in in Vitro Fertilization",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Women With Fertility Disorder"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT01155206",
+        "title": "Acute Regulation of Intestinal and Hepatic Lipoprotein Production by Glucagon",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT06588504",
+        "title": "Research Study in Japan to Compare Dasiglucagon With Glucagon in Treating Very Low Levels of Blood Sugar in Asian Adults With Type 1 Diabetes and Testing of Dasiglucagon for the Same Condition in Japanese Adolescents",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT03650582",
+        "title": "Intranasal Glucagon and Energy Balance",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-13"
+      },
+      {
+        "nctId": "NCT03378635",
+        "title": "A Trial to Confirm the Efficacy and Safety of Dasiglucagon in the Treatment of Hypoglycemia in Type 1 Diabetes Subjects",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
         "conditions": [
           "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Diabetes Mellitus, Type 1"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT03216226",
+        "title": "A Trial to Evaluate the Immunogenicity of Dasiglucagon and GlucaGen in Patients With Type 1 Diabetes Mellitus",
         "phases": [
-          "PHASE4"
+          "PHASE3"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
           "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Diabetes Mellitus, Type 1"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT03091673",
+        "title": "Glucose Response of G-Pen (Glucagon Injection) in Pediatric T1D Patients",
         "phases": [
-          "PHASE4"
+          "PHASE3"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Diabetes Mellitus, Type 1"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT07300982",
+        "title": "Studies of Insulin and Glucagon Action in the Liver",
         "phases": [
-          "PHASE4"
+          "PHASE1",
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "NOT_YET_RECRUITING",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Diabetes (DM)"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT05960565",
+        "title": "Glucagon Enhanced Insulin Absorption in Diabetes Mellitus Type 1",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "TERMINATED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Type 1 Diabetes"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT05454709",
+        "title": "A Stable Glucagon Analog Administered by a Bihormonal Closed Loop System",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "WITHDRAWN",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Diabetes Mellitus, Type 1"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT03490942",
+        "title": "Glucagon Infusion in T1D Patients With Recurrent Severe Hypoglycemia: Effects on Counter-Regulatory Responses",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "TERMINATED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Hypoglycemia Unawareness",
+          "Diabetes Mellitus, Type 1"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT03255629",
+        "title": "Closed-Loop Glucagon Pump for Treatment of Post-Bariatric Hypoglycemia",
         "phases": [
-          "PHASE4"
+          "PHASE1",
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Post-bariatric Hypoglycemia"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02971228",
+        "title": "Feasibility Trial Testing the Bionic Pancreas With ZP4207",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Diabetes Mellitus, Type 1"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02937558",
+        "title": "CSI-Glucagon for Prevention of Hypoglycemia in Children With Congenital Hyperinsulinism",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Congenital Hyperinsulinism"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02846857",
+        "title": "Closed-loop Control of Glucose Levels (Artificial Pancreas) for 15 Weeks in Adolescents and Adults With Type 1 Diabetes",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "WITHDRAWN",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Type 1 Diabetes"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02798250",
+        "title": "Safety of Overestimation of a Meal Insulin Bolus in the Context of Dual-hormone Closed-loop Operation - Part 2",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Type 1 Diabetes"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02660008",
+        "title": "Single Doses of ZP4207 Adm. sc to Hypoglycemic TD1 pt. to Describe the PK and PD of ZP4207 as Comp. to Marketed Glucagon",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Hypoglycemia"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02626936",
+        "title": "Safety of Overestimation of a Meal Insulin Bolus in the Context of Dual-hormone Closed-loop Operation",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Type 1 Diabetes"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
+        "nctId": "NCT02490098",
+        "title": "Closed-loop Control of Postprandial Glucose Levels in Children and Adults With Type 1 Diabetes",
         "phases": [
-          "PHASE4"
+          "PHASE2"
         ],
-        "status": "ACTIVE_NOT_RECRUITING",
+        "status": "WITHDRAWN",
         "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
+          "Type 1 Diabetes"
         ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "ACTIVE_NOT_RECRUITING",
-        "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "ACTIVE_NOT_RECRUITING",
-        "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "ACTIVE_NOT_RECRUITING",
-        "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "ACTIVE_NOT_RECRUITING",
-        "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06986603",
-        "title": "Glucagon Dose-Response in Patients With Post-Bariatric Hypoglycemia",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "ACTIVE_NOT_RECRUITING",
-        "conditions": [
-          "Hypoglycemia",
-          "Hypoglycemia, Reactive",
-          "Bariatric Surgery"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06461377",
-        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Type 2 Diabetes",
-          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06461377",
-        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Type 2 Diabetes",
-          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06461377",
-        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Type 2 Diabetes",
-          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06461377",
-        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Type 2 Diabetes",
-          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06461377",
-        "title": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Type 2 Diabetes",
-          "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
-        ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       }
     ]
   },

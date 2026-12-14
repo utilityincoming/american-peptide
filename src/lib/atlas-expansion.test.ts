@@ -1,6 +1,6 @@
 import { mapSummary } from './map-summary'
 import { relatedMaps } from './map-guides'
-import { evidenceSnapshot } from './evidence-snapshot'
+import { mapEntry } from './map-entries'
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { mapBase, mapHref, mapPair, mapSlugs } from './map-comparison'
@@ -67,17 +67,43 @@ it('offers a valid distinct starting comparison for every illustrated monograph'
 })
 
 it('reports signed changes, two-letter elements and equal masses without ranking evidence', () => {
-  function entry(slug: string) {
-    const record = getCompoundRecord(slug)!
-    const { molecularFormula, molecularWeight } = record
-    if (!('value' in molecularFormula && 'value' in molecularWeight)) throw new Error(slug)
-    return { slug, name: record.name, formula: molecularFormula.value, mass: molecularWeight.value,
-      evidence: evidenceSnapshot(record), path: mapBase(slug), cid: 1 }
-  }
-  const pair = [entry('ghk-cu'), entry('epitalon')]
+  const pair = [mapEntry('ghk-cu'), mapEntry('epitalon')]
   const result = mapSummary(pair)
   expect(result.formula).toContain('Cu −1')
   expect(result.mass).toContain('11.56 Da lighter')
   expect(mapSummary(pair.reverse()).formula).toContain('Cu +1')
-  expect(mapSummary([entry('hexarelin'), entry('argireline')]).mass).toContain('equal')
+  expect(mapSummary([mapEntry('hexarelin'), mapEntry('argireline')]).mass).toContain('equal')
+})
+
+it('keeps each illustrated record traceable to distinct, dated sources', () => {
+  for (const slug of mapSlugs) {
+    const { approvalStatus, trials, pmids } = getCompoundRecord(slug)!
+    const entry = mapEntry(slug)
+    const { evidence } = entry
+    expect(new URL(trials.query).hostname, slug).toBe('clinicaltrials.gov')
+    expect(['eutils.ncbi.nlm.nih.gov', 'www.ebi.ac.uk'], slug).toContain(new URL(pmids.query).hostname)
+    expect(new Set(trials.items.map(t => t.nctId)).size, slug).toBe(evidence.studies)
+    expect(new Set(pmids.items.map(p => p.pmid)).size, slug).toBe(evidence.citations)
+    expect(evidence.studies, slug).toBeLessThanOrEqual(trials.matched)
+    expect(evidence.citations, slug).toBeLessThanOrEqual(pmids.total)
+    expect(trials.items.every(t => t.retrieved === evidence.registry && t.title.trim()), slug).toBe(true)
+    expect(pmids.items.every(p => p.retrieved === evidence.pubmed && p.title.trim()), slug).toBe(true)
+    // Empty searches are valid. Flag a newly empty record for explicit review.
+    if (!evidence.studies && !evidence.citations) {
+      expect(slug).toBe('snap-8')
+      expect(trials.matched + pmids.total).toBe(0)
+    }
+    if ('value' in approvalStatus) {
+      expect(approvalStatus.source, slug).toMatch(/^https:\/\//)
+      expect(entry.approvalDate, slug).toBe(approvalStatus.asOf)
+      expect(entry.approval, slug).toBe({
+        'fda-approved': 'FDA-approved',
+        'approved-discontinued': 'Approved, discontinued',
+        'not-approved': 'Not FDA-approved',
+      }[approvalStatus.value])
+    } else {
+      expect(entry.approval, slug).toBe('US approval unresolved')
+      expect(entry.approvalDate, slug).toBeUndefined()
+    }
+  }
 })

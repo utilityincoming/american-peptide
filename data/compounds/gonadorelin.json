@@ -41,395 +41,60 @@
     "reason": "No 503A compounding review on file."
   },
   "trials": {
-    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gonadorelin+OR+GnRH+OR+LHRH+OR+Gonadoliberin+OR+%22Luteinizing+hormone-releasing+hormone%22+OR+Factrel&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
-    "retrieved": "2026-12-10",
-    "matched": 3580,
-    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.term=AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22gonadorelin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22gonadorelin+acetate%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22gonadorelin+hydrochloride%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22factrel%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-13",
+    "matched": 4,
+    "selection": "Exact intervention name or listed brand or salt, highest phase first and then descending NCT ID, capped at 25.",
     "items": [
       {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "nctId": "NCT03989024",
+        "title": "Pulsatile Gonadotropin-releasing Hormone for Infertility in Non-obese Patients With Polycystic Ovary Syndrome",
         "phases": [
           "PHASE4"
         ],
-        "status": "RECRUITING",
+        "status": "UNKNOWN",
         "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
+          "Polycystic Ovary Syndrome",
+          "Infertility",
+          "Ovulation Disorder"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "nctId": "NCT03142893",
+        "title": "Hormonal Mechanisms of Sleep Restriction - Axis Study",
         "phases": [
-          "PHASE4"
+          "PHASE1"
         ],
-        "status": "RECRUITING",
+        "status": "ACTIVE_NOT_RECRUITING",
         "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
+          "Sleep Restriction"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "nctId": "NCT00000325",
+        "title": "Psychostimulant Abuse - Novel Treatment Approaches - 1",
         "phases": [
-          "PHASE4"
+          "PHASE1"
         ],
-        "status": "RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
+          "Cocaine-Related Disorders"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       },
       {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
+        "nctId": "NCT05184374",
+        "title": "Efficacy of Prolonged GnRH Test in Male Adolescents With Postoperative HH",
         "phases": [
-          "PHASE4"
+          "NA"
         ],
-        "status": "RECRUITING",
+        "status": "UNKNOWN",
         "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
+          "Hypogonadotropic Hypogonadism"
         ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07848828",
-        "title": "Autonomic and Renal Contributions to Hypertension With ADT",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Androgen Deprivation Therapy",
-          "Prostate Cancer",
-          "Hypertension",
-          "Autonomic Dysfunction",
-          "Renal Disease"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07696351",
-        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Deep Infiltrating Endometriosis (DIE)",
-          "Infertility"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07696351",
-        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Deep Infiltrating Endometriosis (DIE)",
-          "Infertility"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07696351",
-        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Deep Infiltrating Endometriosis (DIE)",
-          "Infertility"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07696351",
-        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Deep Infiltrating Endometriosis (DIE)",
-          "Infertility"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07696351",
-        "title": "Ultra-Long GnRH-a Pretreatment for FET Outcomes in Patients With Deep Infiltrating Endometriosis",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Deep Infiltrating Endometriosis (DIE)",
-          "Infertility"
-        ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-13"
       }
     ]
   },

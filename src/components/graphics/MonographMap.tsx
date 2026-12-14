@@ -68,17 +68,21 @@ export function RelatedStructures({ slug }: { slug: string }) {
   return (
     <div id="related-structures" className="mt-4 scroll-mt-24 border-t border-hairline pt-4">
       <p className="text-micro text-ink-muted">Related structures</p>
+      <p className="mt-1 text-sm text-ink-muted">Shared collections explain each pairing. Similar structures can have different biological effects.</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {related.map(({ id, label }) => {
           const entry = mapEntry(id)
           return (
-            <Link key={id} href={mapHref([slug, id])} className="flex items-center gap-3 rounded-md border border-hairline bg-panel p-2 hover:border-accent">
+            <div key={id} className="flex items-center gap-3 rounded-md border border-hairline bg-panel p-2 hover:border-accent">
               <Image unoptimized src={entry.path + '-thumb.svg'} width={56} height={56} alt="" className="shrink-0 rounded-sm" />
-              <span>
-                <span className="block text-xs text-ink-muted">{label}</span>
-                <span className="font-semibold text-accent wrap-anywhere">Compare with {entry.name} →</span>
-              </span>
-            </Link>
+              <div className="min-w-0 wrap-anywhere">
+                <Link className="font-semibold hover:underline" href={'/catalog/' + id}>{entry.name}</Link>
+                <p className="text-xs text-ink-muted">{label}</p>
+                <Link href={mapHref([slug, id])} className="inline-flex min-h-8 items-center text-sm font-medium text-accent hover:underline">
+                  Compare maps<span className="sr-only"> with {entry.name}</span> →
+                </Link>
+              </div>
+            </div>
           )
         })}
       </div>
