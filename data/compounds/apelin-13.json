@@ -36,10 +36,10 @@
   },
   "approvalStatus": {
     "value": "not-approved",
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-14",
     "reviewBy": "2027-12-10",
-    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22APJ%20RECEPTOR%20AGONIST%22&limit=100",
-    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22APELIN-13%22%20OR%20products.active_ingredients.name.exact%3A%22APELIN%2013%22&limit=1",
+    "note": "The exact-name search found no matching application. Other names and formulations may be indexed separately."
   },
   "compoundingStatus": {
     "unavailable": true,

@@ -1278,7 +1278,6 @@ function SourcesPanel({ slug }: { slug: string }) {
         {groups.map((group, gi) => (
           <div key={group.band.id}>
             <div className="mb-1 flex flex-wrap items-center gap-2">
-              <TierBadge tier={group.claimTier} />
               <h3 className="font-sans text-small font-semibold uppercase tracking-widest text-ink">
                 {group.band.label}
               </h3>
@@ -1375,7 +1374,14 @@ function VendorCard({
           )}
         </div>
       </div>
-      <p className="mb-2 line-clamp-1 text-small text-ink-muted">{vendor.blurb}</p>
+      {vendor.sourceReview ? (
+        <p className="mb-2 text-small text-ink-muted">
+          Website check · <time dateTime={vendor.sourceReview.checkedAt}>{vendor.sourceReview.checkedAt}</time>.{' '}
+          {vendor.sourceReview.finding}
+        </p>
+      ) : (
+        <p className="mb-2 line-clamp-1 text-small text-ink-muted">{vendor.blurb}</p>
+      )}
 
       {badge === 'featured' && vendor.affiliate?.offer && (
         <p className="text-ink mb-2 text-small font-semibold">

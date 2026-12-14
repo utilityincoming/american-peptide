@@ -155,6 +155,32 @@ async function checkPharmacokinetics() {
   note(`pharmacokinetics: ${cases} input combinations compared`)
 }
 
+// The public calculator takes plain sequences. Catalog resolution and
+// modification-aware scoring are specific to .com and outside this contract.
+async function checkBlendMath() {
+  const org = await import(orgCalc('blend-screen.ts'))
+  const properties = await import(comCalc('peptide-properties.ts'))
+  const { gravy } = await import(comCalc('amino-acids.ts'))
+  const alphabet = [...properties.STANDARD_AA]
+  const inputs = [[], ...alphabet.map(code => [code]), alphabet, [...alphabet, ...alphabet]]
+  let cases = 0
+  for (const codes of inputs) {
+    for (const [name, fn, args] of [
+      ['gravy', gravy, [codes]],
+      ['isoelectricPoint', properties.isoelectricPoint, [codes]],
+      ...[0, org.DEFAULT_BUFFER_PH, 7, 14].map(ph => ['chargeAtPH', properties.chargeAtPH, [codes, ph]]),
+    ]) {
+      const actual = fn(...args)
+      const expected = org[name](...args)
+      if (!Number.isFinite(actual) || !approxEqual(actual, expected)) {
+        hard(`blend-screen ${name}(${args.join('; ')}): .com=${actual} .org=${expected}`)
+      }
+      cases++
+    }
+  }
+  note(`blend-screen: ${cases} shared arithmetic checks on unmodified inputs`)
+}
+
 // ── 2. Constants parity ──────────────────────────────────────────────────────
 // The public blend-screen entry point re-exports thresholds defined in the core.
 const BLEND_CONSTS = [
@@ -285,6 +311,7 @@ console.log('')
 await checkReconstitution()
 await checkPharmacokinetics()
 const { orgSrc } = checkBlendConstants()
+await checkBlendMath()
 checkPin(orgSrc)
 checkData()
 

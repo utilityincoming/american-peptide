@@ -16,6 +16,41 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['humanin', {
+    family: 'Mitochondrial peptide',
+    summary: 'Humanin is a small peptide encoded by mitochondrial DNA. Researchers study how its concentration in blood changes during illness and whether it reflects how cells respond to stress.',
+    study: 'Observational cohort',
+    evidence: 'Among 140 children with septic shock, humanin levels were higher in those with low platelets and multiple organ failure. The association lost statistical significance after adjustment for age and illness severity.',
+    pmid: '37917869',
+  }],
+  ['kisspeptin-10', {
+    family: 'Neuroendocrine signaling',
+    summary: 'Kisspeptin-10 is a ten-amino-acid fragment that activates the kisspeptin receptor. This signaling pathway helps regulate reproductive hormones. Researchers also study its role in metabolism.',
+    study: 'Mouse study',
+    evidence: 'In female mice fed a high-fat diet, researchers observed lower food intake and blood glucose with kisspeptin-10. The study cannot establish the same effects in people.',
+    pmid: '41301510',
+  }],
+  ['ll-37', {
+    family: 'Innate immunity',
+    summary: 'LL-37 is a peptide that human cells release from a larger protein called hCAP18. It participates in the innate immune response and helps cells communicate during inflammation.',
+    study: 'Literature review',
+    evidence: 'The authors reviewed how LL-37 interacts with membranes and influences immune cells. These findings describe biological mechanisms and do not establish clinical benefit.',
+    pmid: '26556394',
+  }],
+  ['ara-290', {
+    family: 'Tissue protection research',
+    summary: 'ARA-290, also called cibinetide, is an investigational peptide derived from erythropoietin. Researchers study its effects on inflammation and tissue injury.',
+    study: 'Phase 2 human trial',
+    evidence: 'Eight of nine participants with diabetic macular edema completed a 12-week study. Average visual acuity did not improve, although participants reported better scores on a visual function questionnaire.',
+    pmid: '32674280',
+  }],
+  ['apelin-13', {
+    family: 'Cardiovascular signaling',
+    summary: 'Apelin-13 is a short peptide that activates the apelin receptor, also called APJ. This pathway helps regulate blood vessel tone and heart function.',
+    study: 'Literature review',
+    evidence: 'Researchers reviewed how apelin-13 may influence inflammation and oxidative stress in vascular disease. The review does not establish that apelin-13 prevents disease in people.',
+    pmid: '37716542',
+  }],
   ['liraglutide', {
     family: 'GLP-1 receptor agonist',
     summary: 'Liraglutide mimics the gut hormone GLP-1. It increases insulin release when blood glucose rises and affects signals that regulate appetite.',
@@ -307,9 +342,9 @@ export function MonographTitle({ intro, record, view, facts, verification, child
         <div>
           <p className="text-micro text-accent">US regulatory status</p>
           <p>{isUnavailable(compoundingStatus) ? compoundingStatus.reason : compoundingStatus.detail}</p>
-          {slug === 'melanotan-2' && (
+          {(slug === 'melanotan-2' || slug === 'll-37') && (
             <p>
-              FDA lists Melanotan II among withdrawn nominations and describes potential safety risks in its{' '}
+              FDA lists {view.name} among withdrawn nominations and describes potential safety risks in its{' '}
               <a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks">compounding safety review ↗</a>.
             </p>
           )}

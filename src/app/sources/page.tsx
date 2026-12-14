@@ -136,12 +136,9 @@ export default function SourcesIndexPage() {
             </span>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            AmericanPeptide sells nothing. It reads what each vendor actually
-            publishes and ranks them by one thing: the provenance tier of the
-            purity claim. An independent, per-batch COA backs a{' '}
-            <em>third-party</em> claim; a vendor&rsquo;s own number backs a{' '}
-            <em>vendor-reported</em> one. Same scale as the chemistry, the
-            monographs, and everything else here —{' '}
+            AmericanPeptide sells nothing. We rank vendors by the documentation they publish. A website check
+            records what we could confirm on that date. Only a dated certificate
+            matching the lot can support a purity claim for that lot. See{' '}
             <Link href="/methodology" className="text-accent hover:underline">
               the Standard
             </Link>

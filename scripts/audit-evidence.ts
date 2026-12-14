@@ -571,14 +571,14 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
 
   // Include unsupported records in raw schema checks, even when held from display.
   for (const vendor of VENDORS) {
-    const status = certificateStatus(vendor)
+    const status = certificateStatus(vendor, now)
     if (status !== 'Dated certificate') {
       reviewQueue.certificates.push({ vendor: vendor.id, status })
     }
     auditedClaims.push({
       sourceId: `vendor:${vendor.id}`,
       surface: 'vendor-purity',
-      claim: vendorPurityClaim(vendor),
+      claim: vendorPurityClaim(vendor, now),
     })
   }
 
