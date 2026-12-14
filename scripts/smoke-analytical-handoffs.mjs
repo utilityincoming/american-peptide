@@ -90,7 +90,7 @@ try {
   const first = maps.getByLabel('Compound A', { exact: true })
   const second = maps.getByLabel('Compound B', { exact: true })
   await maps.getByRole('button', { name: 'Enlarge Glutathione map' }).waitFor()
-  assert.equal(await first.locator('option').count(), 80)
+  assert.equal(await first.locator('option').count(), 88)
   assert.equal(await second.inputValue(), 'ss-31')
   await maps.getByText(/Median bond lengths match/).waitFor()
   await maps.getByRole('button', { name: 'Zoom both in' }).click()
@@ -157,6 +157,16 @@ try {
   await maps.getByRole('button', { name: 'Enlarge GHK-Cu map' }).waitFor()
   assert.equal(await first.inputValue(), 'glutathione')
 
+  await maps.getByRole('combobox', { name: 'Preset' }).selectOption({ label: 'Ovarian stimulation' })
+  await maps.getByText('Chlorine', { exact: true }).waitFor()
+  assert.equal(await first.inputValue(), 'cetrorelix')
+  assert.equal(await second.inputValue(), 'ganirelix')
+  const highlight = maps.getByRole('button', { name: 'Highlight differences' })
+  await highlight.click()
+  await maps.getByText(/Rings \(A [1-9]/).waitFor()
+  await highlight.click()
+  assert.equal(await highlight.getAttribute('aria-pressed'), 'false')
+
   await visit('/catalog/glutathione')
   const monographMap = page.getByRole('link', { name: 'Enlarge Glutathione map' })
   await follow(monographMap)
@@ -172,16 +182,16 @@ try {
   await page.getByRole('button', { name: 'Compare GHK-Cu', exact: true }).press('Enter')
   assert.equal(await compare.getAttribute('href'), '/research-atlas/compare?ids=glutathione,ghk-cu')
   await page.getByRole('button', { name: 'Reset filters' }).click()
-  assert.equal(await page.locator('article').count(), 80)
+  assert.equal(await page.locator('article').count(), 88)
   assert.equal(await compare.getAttribute('href'), '/research-atlas/compare?ids=glutathione,ghk-cu')
   await follow(page.getByRole('link', { name: /All collections/ }))
   const groups = page.locator('main a[href*="gallery?collection="]')
   await groups.first().waitFor()
-  assert.equal(await groups.count(), 29)
+  assert.equal(await groups.count(), 31)
   await follow(groups.filter({ hasText: 'Glucagon receptor signaling' }))
   await page.getByRole('button', { name: 'Compare Glucagon', exact: true }).waitFor()
   assert.equal(await page.locator('article').count(), 4)
-  for (const [key, count] of [['incretins', 7], ['amylin', 5], ['gnrh', 7], ['vasopressin', 3], ['somatostatin', 3]]) {
+  for (const [key, count] of [['incretins', 7], ['amylin', 5], ['gnrh', 7], ['angiotensins', 5], ['gnrh-antagonists', 4], ['vasopressin', 3], ['somatostatin', 3]]) {
     await visit('/research-atlas/collections/' + key)
     const left = page.getByLabel('Compound A', { exact: true })
     const right = page.getByLabel('Compound B', { exact: true })
@@ -195,7 +205,8 @@ try {
     assert.equal(await page.getByRole('link', { name: /Open full comparison/ }).getAttribute('href'),
       '/research-atlas/compare?ids=' + original + ',' + other)
   }
-  const references = ['carbetocin', 'buserelin', 'leu-enkephalin', 'met-enkephalin', 'bradykinin', 'substance-p']
+  const references = ['angiotensin-i', 'angiotensin-iii', 'angiotensin-iv', 'angiotensin-1-7',
+    'carbetocin', 'buserelin', 'leu-enkephalin', 'met-enkephalin', 'bradykinin', 'substance-p']
   for (const slug of references) {
     await visit('/catalog/' + slug)
     const panel = page.locator('#sources')

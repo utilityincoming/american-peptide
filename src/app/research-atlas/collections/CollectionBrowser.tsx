@@ -10,6 +10,8 @@ import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 
 const path = '/research-atlas/collections'
 const guides = [
+  { key: 'angiotensins', text: 'Trace how removing residues from either end changes the angiotensin fragments.' },
+  { key: 'gnrh-antagonists', text: 'Compare four antagonists studied in ovarian stimulation and prostate cancer.' },
   { key: 'incretins', text: 'Compare GLP-1 receptor agonists and see which also target GIP or glucagon receptors.' },
   { key: 'amylin', text: 'Explore human amylin alongside analogues designed to change its physical properties or duration of action.' },
   { key: 'vasopressin', text: 'Trace the differences between water balance, hemostasis and vascular responses.' },

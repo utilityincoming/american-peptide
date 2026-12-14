@@ -1,0 +1,376 @@
+{
+  "name": "Degarelix",
+  "slug": "degarelix",
+  "pubchemCid": {
+    "value": 16136245,
+    "source": "pubchem:16136245"
+  },
+  "molecularFormula": {
+    "value": "C82H103ClN18O16",
+    "source": "pubchem:16136245"
+  },
+  "molecularWeight": {
+    "value": 1632.3,
+    "source": "pubchem:16136245",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA022201"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA022201",
+    "note": "Firmagon (NDA022201) has a US prescription listing. Approval applies to the labeled product and indication."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22degarelix%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 66,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT02234089",
+        "title": "Therapy Pathways in the Treatment of Hormone Naïve Prostate Cancer Patients With and Without Comorbidities Treated With Degarelix or Luteinizing-Hormone-Releasing-Hormone (LHRH) Agonists.",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Advanced Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03678025",
+        "title": "Standard Systemic Therapy With or Without Definitive Treatment in Treating Participants With Metastatic Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Castration Levels of Testosterone",
+          "Metastatic Prostatic Adenocarcinoma",
+          "Stage IV Prostate Cancer AJCC v8",
+          "Stage IVA Prostate Cancer AJCC v8",
+          "Stage IVB Prostate Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04585932",
+        "title": "Androgen Deprivation Therapy and Apalutamide With or Without Radiation Therapy for the Treatment of Biochemically Recurrent Prostate Cancer, RESTART Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Biochemically Recurrent Prostate Carcinoma",
+          "Metastatic Prostate Carcinoma",
+          "Oligometastatic Prostate Carcinoma",
+          "Stage IV Prostate Cancer AJCC v8",
+          "Stage IVA Prostate Cancer AJCC v8",
+          "Stage IVB Prostate Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01696877",
+        "title": "A Neoadjuvant Study of Androgen Ablation Combined With Cyclophosphamide and GVAX Vaccine for Localized Prostate Cancer",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer Adenocarcinoma in Situ"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00117312",
+        "title": "Extension Study Investigating the Long-Term Safety and Tolerability of Repeat Doses of FE200486 in Prostate Cancer Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00116779",
+        "title": "A Parallel Group Comparison of the Efficacy and Safety of Degarelix at Two Different Dosing Regimens in Patients With Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02560051",
+        "title": "Hormone Therapy Plus Chemotherapy as Initial Treatment for Local Failures or Advanced Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostatic Neoplasms"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01786265",
+        "title": "Finite Androgen Ablation With or Without Abiraterone Acetate and Prednisone in Treating Patients With Recurrent Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma",
+          "Recurrent Prostate Carcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02726009",
+        "title": "A Trial to Evaluate Safety of Firmagon® (Degarelix) in Indian Patients Diagnosed With Advanced Hormone-dependent Prostate Cancer",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01545882",
+        "title": "A Phase II Study of Degarelix in the Management of Non-Metastatic Hormone-Refractory Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostatic Neoplasms"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02489357",
+        "title": "Pembrolizumab and Cryosurgery in Treating Patients With Newly Diagnosed, Oligo-metastatic Prostate Cancer",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Stage IV Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04248621",
+        "title": "Androgen Deprivation Therapy on Bone Mineral Density Change in Prostate Cancer Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Prostatic Neoplasms"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00819156",
+        "title": "Dose Finding Trial With a New Treatment (Degarelix) for Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03069937",
+        "title": "Phase II Study of Docetaxel Before Degarelix in Patients With Newly Diagnosed Metastatic Prostate Cancer.",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Metastatic Prostatic Adenocarcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02526784",
+        "title": "A Trial Evaluating Two Subcutaneous Injection Techniques and Intramuscular Administration of Degarelix in Patients With Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02494713",
+        "title": "Hormonal Therapy and Chemotherapy Followed by Prostatectomy in Patients With Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02886598",
+        "title": "Safety and Efficacy of Firmagon® (Degarelix) for Injection",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00117286",
+        "title": "Extension Study Investigating the Long-Term Safety of Degarelix One-Month Depots in Patients With Prostate Cancer",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01377389",
+        "title": "Ipilimumab + Androgen Depravation Therapy in Prostate Cancer",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00833248",
+        "title": "Neoadjuvant Study Investigating Degarelix in Patients Suffering From Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00884273",
+        "title": "Investigation of the Effect of Degarelix in Terms of Prostate Volume Reduction in Prostate Cancer Patients",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01215513",
+        "title": "Long-Term Safety and Tolerability of Degarelix One-Month Dosing Regimen in Korean Patients",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03358563",
+        "title": "Pilot Trial of Chemohormonal Therapy Followed by Prostatectomy in High Risk Prostate Cancer",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02020070",
+        "title": "Combining Ipilimumab, Degarelix, and Radical Prostatectomy in Men With Newly Diagnosed Metastatic Castration Sensitive Prostate Cancer or Ipilimumab and Degarelix in Men With Biochemically Recurrent Castration Sensitive Prostate Cancer After Radical Prostatectomy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Metastatic Castration Sensitive Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05701007",
+        "title": "Real World Evidence Study on Metastatic Prostate Cancer in the Pirkanmaa Hospital District in Finland",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Metastatic Castration Sensitive Prostate Cancer (mCSPC)",
+          "Metastatic Castration Resistant Prostate Cancer (mCRPC)"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=43103165",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "43103165",
+        "title": "LHRH agonists versus antagonists and cardiovascular events in metastatic hormone-sensitive prostate cancer: Patient selection and the pooling of degarelix and relugolix.",
+        "year": "2026",
+        "journal": "Urol Oncol",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

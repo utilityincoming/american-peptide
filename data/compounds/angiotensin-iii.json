@@ -1,0 +1,56 @@
+{
+  "name": "Angiotensin III",
+  "slug": "angiotensin-iii",
+  "pubchemCid": {
+    "value": 3082042,
+    "source": "pubchem:3082042"
+  },
+  "molecularFormula": {
+    "value": "C46H66N12O9",
+    "source": "pubchem:3082042"
+  },
+  "molecularWeight": {
+    "value": 931.1,
+    "source": "pubchem:3082042",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient match for Angiotensin III in the Drugs@FDA and Orange Book product files reviewed on 2026-12-14."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22angiotensin+iii%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 0,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=35489649",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "35489649",
+        "title": "Roles of Angiotensin III in the brain and periphery.",
+        "year": "2022",
+        "journal": "Peptides",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

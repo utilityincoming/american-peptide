@@ -8,6 +8,28 @@ import Comparison from './Comparison'
 
 const guides = [
   {
+    key: 'angiotensins',
+    description: 'Follow the fragments of angiotensin I and see how removing residues from either end changes the structure.',
+    heading: 'Two ways to make a seven-residue peptide',
+    detail: 'Angiotensin II contains eight residues. Removing its first aspartate yields angiotensin III. Removing its last phenylalanine instead yields angiotensin-(1-7). Compare the two fragments to see why length alone cannot identify a peptide.',
+    profiles: [
+      ['angiotensin-i', 'Precursor · 1–10'], ['angiotensin-ii', 'Residues 1–8'], ['angiotensin-iii', 'Residues 2–8'],
+      ['angiotensin-iv', 'Residues 3–8'], ['angiotensin-1-7', 'Residues 1–7'],
+    ],
+    initial: ['angiotensin-iii', 'angiotensin-1-7'],
+  },
+  {
+    key: 'gnrh-antagonists',
+    description: 'Compare four peptide GnRH antagonists across reproductive endocrinology and prostate cancer research.',
+    heading: 'One receptor, different endpoints',
+    detail: 'These antagonists block pituitary GnRH receptors. Ovarian stimulation studies track premature luteinizing hormone surges. Prostate cancer studies often measure testosterone suppression. Similar structures alone cannot predict either outcome.',
+    profiles: [
+      ['cetrorelix', 'Ovarian stimulation'], ['ganirelix', 'Ovarian stimulation'],
+      ['degarelix', 'Prostate cancer'], ['abarelix', 'Prostate cancer · discontinued in the US'],
+    ],
+    initial: ['cetrorelix', 'ganirelix'],
+  },
+  {
     key: 'vasopressin',
     description: 'Compare vasopressin with two analogues studied for their effects on water balance, hemostasis and vascular tone.',
     heading: 'Why the endpoints differ',

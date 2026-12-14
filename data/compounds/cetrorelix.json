@@ -1,0 +1,355 @@
+{
+  "name": "Cetrorelix",
+  "slug": "cetrorelix",
+  "pubchemCid": {
+    "value": 25074887,
+    "source": "pubchem:25074887"
+  },
+  "molecularFormula": {
+    "value": "C70H92ClN17O14",
+    "source": "pubchem:25074887"
+  },
+  "molecularWeight": {
+    "value": 1431.0,
+    "source": "pubchem:25074887",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA021197"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA021197",
+    "note": "Cetrotide (NDA021197) has a US prescription listing. Approval applies to the labeled product and indication."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22cetrorelix%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 23,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT03680053",
+        "title": "Comparison of the Live Birth Rate Between the PPOS and the GnRH Antagonist Protocol in Patients Undergoing IVF",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Infertility",
+          "ART"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04727671",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes in Polycystic Ovary Syndrome Patients.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03763786",
+        "title": "Frozen Embryo Transfer With GnRH-antagonist Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01595334",
+        "title": "Study on Influence of Leutinizing Hormone (LH) on Oocyte Maturity",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01185704",
+        "title": "Analysis of Two Therapeutic With Cetrotide® in Polycystic Ovarian (PCO) Women in Assisted Reproductive Technology (ART)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovarian Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03118830",
+        "title": "Long Protocol and Freeze All Embryos vs Antagonist Protocol With Fresh Embryo Transfer in PCOS Patients Undergoing ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Invitro Fertilization"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01225835",
+        "title": "Progesterone Serum Levels in Subfertile Female Patients Undergoing in Vitro Fertilisation (IVF)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05738382",
+        "title": "Efficacy and Safety of BG2109 During Controlled Ovarian Hyperstimulation in Female Subjects Undergoing ART Procedures",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Assisted Reproductive Technology",
+          "Controlled Ovarian Hyperstimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03181685",
+        "title": "Patients' Preference for Subcutaneous or Vaginal Progesterone as Luteal Support in IVF/ICSI Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Infertility",
+          "In Vitro Fertilization"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04724343",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on IVF/ICSI Outcomes.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04819204",
+        "title": "Testosterone and Neurovascular Control in Humans",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05951400",
+        "title": "Progesterone Primed Protocol Versus GnRH Antagonist in With PCO Undergoing ICSI",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "IVF",
+          "PCO"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04724486",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Intracytoplasmic Sperm Injection",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05972902",
+        "title": "Dydrogesterone, Cetrorelix Acetate and Triptorelin in Intra Cytoplasmic Sperm Injection Outcomes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03477929",
+        "title": "Cetrorelix and Ganirelix Flexible Protocol for (IVF)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility/Sterility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02478775",
+        "title": "Dysregulation of FSH in Obesity: Functional and Statistical Analysis",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Fertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00571870",
+        "title": "Gonadotropin-releasing Hormone Antagonist on Triggering Day: A Randomized Controlled Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01468441",
+        "title": "Ovarian Stimulation Using Recombinant Follicle-stimulating Hormone (FSH) and Gonadotrophin Releasing Hormone (GnRH) Agonist in Alternate Days",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02784457",
+        "title": "Gonadotropin Releasing Hormone Antagonist in Treatment of Early-onset Severe Ovarian Hyperstimulation Syndrome",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Assisted Reproduction"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00628121",
+        "title": "Clinical Pharmacological Study of GnRH Antagonist, Cetrorelix for Healthy Female Volunteer",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Premenopause"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04727684",
+        "title": "Effect of GnRH Agonist vs GnRH Antagonist on Oocyte Morphology in Polycystic Ovary Syndrome Patients During IVF/ICSI",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Infertility",
+          "Intracytoplasmic Sperm Injection",
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04094467",
+        "title": "Comparison Between Two Different Protocols in Polycystic Ovary Symdrome Women Undergoing Intra-cytoplasmic Injection",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01457703",
+        "title": "Reproductive Hormonal Alterations in Obesity",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=42312112",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "42312112",
+        "title": "Efficacy and safety of different cetrorelix doses in the luteal phase for preventing ovarian hyperstimulation syndrome: A cross-sectional study.",
+        "year": "2026",
+        "journal": "Int J Reprod Biomed",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}
