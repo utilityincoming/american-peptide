@@ -12,7 +12,7 @@ export default async function PartnerResources({ searchParams }: {
 }) {
   if (IS_APP_BUILD) notFound()
   const { compound } = await searchParams
-  const names = Object.fromEntries(PEPTIDES.map(p => [p.slug, p.name]))
+  const names = Object.fromEntries(PEPTIDES.filter(p => !p.researchReference).map(p => [p.slug, p.name]))
   const shared = typeof compound === 'string' && Object.hasOwn(names, compound) ? compound : undefined
   return <div className="mx-auto grid max-w-3xl gap-8 px-4 py-12 text-ink">
     <header><h1 className="text-4xl font-semibold">Research partner resources</h1>

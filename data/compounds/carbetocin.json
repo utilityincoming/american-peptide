@@ -1,0 +1,433 @@
+{
+  "name": "Carbetocin",
+  "slug": "carbetocin",
+  "pubchemCid": {
+    "value": 16681432,
+    "source": "pubchem:16681432"
+  },
+  "molecularFormula": {
+    "value": "C45H69N11O12S",
+    "source": "pubchem:16681432"
+  },
+  "molecularWeight": {
+    "value": 988.2,
+    "source": "pubchem:16681432",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for carbetocin, carbetocin acetate, pabal, duratocin."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22carbetocin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 76,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT06776926",
+        "title": "Timing of Carbetocin Administration in Postpartum Hemorrhage",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Carbetocin"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05806307",
+        "title": "Methods Decreasing Bleeding in Open Myomectomy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Misoprostol Allergy",
+          "Oxytocin Allergy",
+          "Tranexamic Acid Allergy",
+          "Ethamsylate Allergy",
+          "Myoma",
+          "Blood Loss, Surgical"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01428817",
+        "title": "Carbetocin at Elective Cesarean Delivery Part 2",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02396303",
+        "title": "Carbetocin Versus Oxytocin in Caesarean Section for the Control of Postpartum Haemorrhage",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Postpartum Haemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05110482",
+        "title": "Carbetocin Versus Syntocinon for Prevention of Postpartum Hemorrhage in Cardiac Patients Undergoing Caesarean Section",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Adverse Effect of Oxytocic Drugs"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06159959",
+        "title": "Carbetocin in the Prevention of Primary Postpartum Haemorrhage",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Post Partum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06420297",
+        "title": "OLE Study of Carbetocin Nasal Spray for the Treatment of Hyperphagia in Prader-Willi Syndrome",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hyperphagia in Prader-Willi Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04313218",
+        "title": "Carbetocin Versus Misoprostol. A Retrospective Comparative Study",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cesarean Section Complications"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04089176",
+        "title": "Carbetocin Versus Oxytocin for Prevention of Postcesarean Hemorrhage in Pregnancy With High Risk for PPH",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Cesarean Section",
+          "High Risk Pregnancy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07948291",
+        "title": "Timing of Carbetocin Administration in Grand Multiparous Women",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Grand Multiparity"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03716076",
+        "title": "Carbetocin on Myocardial Repolarization Dynamics in Obstetrics Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cardiac Arrythmias"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02277067",
+        "title": "Carbetocin Versus Misoprostol in High Risk Patients for Postpartum Hemorrhage After C.S.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Postpartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04201665",
+        "title": "EMG for Uterotonic Efficiency Estimation",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04902729",
+        "title": "Oxytocin vs Carbetocin at Cesarean Delivery in Women With Morbid Obesity",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Post Partum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02086994",
+        "title": "Prevention of Postpartum Hemorrhage in Patients With Severe Preeclampsia Using Carbetocin Versus Misoprostol",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Severe Pre-eclampsia, Postpartum Condition or Complication"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01382732",
+        "title": "Carbetocin vs. Oxytocin for Prevention of Postpartum Bleeding in Patients With Severe Preeclampsia",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Severe Preeclampsia",
+          "Postpartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02304042",
+        "title": "Carbetocin Versus Oxytocin in the Prevention of Post Partum Haemorrhage (PPH) in Women Delivered Vaginally With at Least 2 Risk Factors for Atonic PPH: A Randomised Controlled Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Delivery"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06333340",
+        "title": "Comparative Efficacy of Carbetocin and Oxytocin in Parturients at Risk of Atonic Postpartum Hemorrhage Undergoing Elective Cesarean Delivery",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Post Partum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04756661",
+        "title": "Uterotonics for Severe Preeclampsia",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Preeclampsia Severe"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03578263",
+        "title": "Carbetocin Versus Oxytocin and Ergometrine for the Prevention of Postpartum Hemorrhage",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cesarean Section Complications"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02079558",
+        "title": "Efficacy of Oxytocin vs. Carbetocin in Prevention of Postpartum Hemorrhage After Cesarean Section",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01725243",
+        "title": "Carbetocin at Cesarean Delivery for Labor Arrest",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Postpartum Hemorrhage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06930391",
+        "title": "Effect of Extracellular Calcium on Carbetocin Mediated Contractility in Human Myometrium",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage (Primary)"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07187544",
+        "title": "Effect of Co-administration of Carbetocin and Calcium Chloride on Uterine Tone in Patients Undergoing Elective Cesarean Delivery",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage (Primary)"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07636421",
+        "title": "Carbetocin Monotherapy Versus Carbetocin Plus Oxytocin Infusion in Elective Cesarean Delivery: A Non-Inferiority Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Postpartum Hemorrhage",
+          "Uterine Atony",
+          "Cesarean Section",
+          "Blood Loss, Surgical"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A40240535%20OR%20EXT_ID%3A42553864%20OR%20EXT_ID%3A42102921%20OR%20EXT_ID%3A40568196%20OR%20EXT_ID%3A40487679%20OR%20EXT_ID%3A39722234%20OR%20EXT_ID%3A36002156%20OR%20EXT_ID%3A36578852%20OR%20EXT_ID%3A36246091%20OR%20EXT_ID%3A35409454%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 10,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "items": [
+      {
+        "pmid": "40240535",
+        "title": "Carbetocin versus oxytocin in prevention of postpartum hemorrhage after cesarean delivery in high-risk women. A systematic review and meta-analysis.",
+        "year": "2025",
+        "journal": "Arch Gynecol Obstet",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42553864",
+        "title": "A Comparative Study on Oxytocin Versus Carbetocin in Prevention of Primary Postpartum Haemorrhage After Childbirth.",
+        "year": "2026",
+        "journal": "Niger Med J",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42102921",
+        "title": "Carbetocin vs oxytocin for prevention of postpartum hemorrhage in women with obesity undergoing cesarean delivery: A systematic review and meta-analysis.",
+        "year": "2026",
+        "journal": "J Gynecol Obstet Hum Reprod",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40568196",
+        "title": "A meta-analysis of randomized controlled trials examining the effectiveness of carbetocin in reducing intraoperative blood loss during abdominal myomectomy.",
+        "year": "2025",
+        "journal": "Front Med (Lausanne)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40487679",
+        "title": "Heat-Stable Carbetocin in the Management of Postpartum Haemorrhage in Low- and Middle-Income Countries: A Comprehensive Review of Clinical Evidence, Cost-Effectiveness, Implementation Challenges and Adoption Strategies.",
+        "year": "2025",
+        "journal": "Int J Womens Health",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "39722234",
+        "title": "A systematic review and meta-analysis of randomized trials comparing carbetocin to oxytocin in prevention of postpartum hemorrhage after cesarean delivery in low-risk women.",
+        "year": "2025",
+        "journal": "J Obstet Gynaecol Res",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "36002156",
+        "title": "Is there a role for carbetocin in the prophylaxis of postpartum obstetric haemorrhage?",
+        "year": "2022",
+        "journal": "Drug Ther Bull",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "36578852",
+        "title": "Efficacy and Safety of Carbetocin Versus Misoprostol in Cesarean Section: A Systematic Review and Meta-Analysis.",
+        "year": "2022",
+        "journal": "Cureus",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "36246091",
+        "title": "Intravenous Carbetocin Versus Rectal Misoprostol for the Active Management of the Third Stage of Labor: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+        "year": "2022",
+        "journal": "Cureus",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "35409454",
+        "title": "Implementing Heat-Stable Carbetocin for Postpartum Haemorrhage Prevention in Low-Resource Settings: A Rapid Scoping Review.",
+        "year": "2022",
+        "journal": "Int J Environ Res Public Health",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

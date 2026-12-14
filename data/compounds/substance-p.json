@@ -1,0 +1,192 @@
+{
+  "name": "Substance P",
+  "slug": "substance-p",
+  "pubchemCid": {
+    "value": 36511,
+    "source": "pubchem:36511"
+  },
+  "molecularFormula": {
+    "value": "C63H98N18O13S",
+    "source": "pubchem:36511"
+  },
+  "molecularWeight": {
+    "value": 1347.6,
+    "source": "pubchem:36511",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for substance p, substance p acetate, substance P amide, tachykinin 1."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22substance+p%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 6,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT01280149",
+        "title": "Reduction of IgE Antibody in Human Allergic Subjects",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Seasonal Allergic Rhinitis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06959004",
+        "title": "Substance P-Induced Migraine Attacks Without Aura",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Migraine"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03738878",
+        "title": "Mechanism(s) Underlying Hypotensive Response to ARB/NEP Inhibition - Aim 1",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06632080",
+        "title": "Effects of Substance P on Headache Induction in Healthy Individuals",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Healthy Volunteers Only"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04676763",
+        "title": "Substance P Challenge in Healthy Participants",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Skin Diseases"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02820558",
+        "title": "Neuropeptide Therapy of Recent Onset Type 1 Diabetes",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A42534550%20OR%20EXT_ID%3A42932923%20OR%20EXT_ID%3A42945423%20OR%20EXT_ID%3A42244108%20OR%20EXT_ID%3A42793284%20OR%20EXT_ID%3A42072660%20OR%20EXT_ID%3A42850877%20OR%20EXT_ID%3A39500351%20OR%20EXT_ID%3A40427622%20OR%20EXT_ID%3A40746227%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 10,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "items": [
+      {
+        "pmid": "42534550",
+        "title": "Perioperative substance P/NK1R pharmacology: from PONV control to a testable cancer neuro-immune hypothesis.",
+        "year": "2026",
+        "journal": "Front Immunol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42932923",
+        "title": "Substance P in the neural control of breathing.",
+        "year": "2026",
+        "journal": "Am J Physiol Lung Cell Mol Physiol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42945423",
+        "title": "Role of Substance P in physiological and pathological states of the pancreas.",
+        "year": "2026",
+        "journal": "Neuroendocrinology",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42244108",
+        "title": "Broadening the View: Substance P and Its Metabolism in Pruritus-Related Diseases.",
+        "year": "2026",
+        "journal": "J Dermatol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42793284",
+        "title": "The Mast Cell-Substance P Neuroimmune Axis in Allergic Contact Dermatitis and Atopic Dermatitis: Molecular Mechanisms and Pathophysiological Perspectives.",
+        "year": "2026",
+        "journal": "Curr Issues Mol Biol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42072660",
+        "title": "Mast Cells and Substance P: Neuroinflammatory Loops at the Molecular and Translational Clinical Levels.",
+        "year": "2026",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42850877",
+        "title": "Neuropeptides and their receptors in CNS cancer imaging/theranostics: Review of recent advances and increased interest with emphasis on the somatostatin/bombesin/substance P peptide receptor families.",
+        "year": "2026",
+        "journal": "J Neuroendocrinol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "39500351",
+        "title": "The Double-Edged Effects of Substance P in the Pathology of Alzheimer's Disease.",
+        "year": "2025",
+        "journal": "Aging Dis",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40427622",
+        "title": "The Role of Substance P in Corneal Homeostasis.",
+        "year": "2025",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40746227",
+        "title": "Substance P and the trigeminovascular system: From preclinical mechanisms to human headache induction.",
+        "year": "2025",
+        "journal": "Cephalalgia",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

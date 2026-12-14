@@ -1,0 +1,230 @@
+{
+  "name": "Bradykinin",
+  "slug": "bradykinin",
+  "pubchemCid": {
+    "value": 439201,
+    "source": "pubchem:439201"
+  },
+  "molecularFormula": {
+    "value": "C50H73N15O11",
+    "source": "pubchem:439201"
+  },
+  "molecularWeight": {
+    "value": 1060.2,
+    "source": "pubchem:439201",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for bradykinin, bradykinin acetate, bradykinin triacetate."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22bradykinin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 9,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00166166",
+        "title": "Endothelial Hyperpolarization in Humans",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hyperlipidemia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00780377",
+        "title": "Intracoronary Bradykinin Mediated t-PA Release in Heart Transplant Recipients",
+        "phases": [
+          "NA"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Heart Transplantation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02189122",
+        "title": "Comparative Effects of Aspirin and NHP-544C",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03738878",
+        "title": "Mechanism(s) Underlying Hypotensive Response to ARB/NEP Inhibition - Aim 1",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01595516",
+        "title": "Nebivolol and Endothelial Regulation of Fibrinolysis (NERF)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prehypertension",
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00868855",
+        "title": "Tissue-Type Plasminogen Activator (t-PA) Release Predicts Major Adverse Cardiac Events (MACE) in Patients With Non-critical Coronary Artery Disease",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Coronary Artery Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00780637",
+        "title": "Brachial Artery t-PA Release in Heart Transplant Recipients",
+        "phases": [
+          "NA"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Heart Transplantation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00780481",
+        "title": "Characterization of Brachial Arterial t-PA Release, Endothelial Function, Obesity and Inflammation",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01413542",
+        "title": "Pharmacogenetics of Ace Inhibitor-Associated Angioedema",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypertension",
+          "Diabetes Type 2"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A41178473%20OR%20EXT_ID%3A41710883%20OR%20EXT_ID%3A42640320%20OR%20EXT_ID%3A42397484%20OR%20EXT_ID%3A40869540%20OR%20EXT_ID%3A40907118%20OR%20EXT_ID%3A41548609%20OR%20EXT_ID%3A39334789%20OR%20EXT_ID%3A39768131%20OR%20EXT_ID%3A37920409%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 10,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "items": [
+      {
+        "pmid": "41178473",
+        "title": "Bradykinin-bradykinin 2 receptor and oxidative stress.",
+        "year": "2025",
+        "journal": "Ann Med",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41710883",
+        "title": "The immunomodulatory potential of bradykinin signaling in autoimmune conditions.",
+        "year": "2026",
+        "journal": "Front Immunol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42640320",
+        "title": "[Clinical presentation and diagnosis of bradykinin-mediated angioedema].",
+        "year": "2026",
+        "journal": "Dermatologie (Heidelb)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42397484",
+        "title": "Therapeutic Targeting of the Bradykinin B2 Receptor in Immunological and Vascular Diseases: Insights from Kinin Biology to Clinical Outcomes.",
+        "year": "2026",
+        "journal": "Clin Rev Allergy Immunol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40869540",
+        "title": "Bradykinin-Mediated Angioedema Induced by Drugs.",
+        "year": "2025",
+        "journal": "J Clin Med",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40907118",
+        "title": "C1 inhibitor: from complement system to bradykinin angioedema.",
+        "year": "2025",
+        "journal": "Curr Opin Immunol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41548609",
+        "title": "Non-peptide bradykinin B2 receptor ligands possessing the substituted quinolinyl moiety: Pharmacological properties and prospective clinical uses.",
+        "year": "2026",
+        "journal": "Peptides",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "39334789",
+        "title": "Escin's Action on Bradykinin Pathway: Advantageous Clinical Properties for an Unknown Mechanism?",
+        "year": "2024",
+        "journal": "Antioxidants (Basel)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "39768131",
+        "title": "Alzheimer's Disease: In Vitro and In Vivo Evidence of Activation of the Plasma Bradykinin-Forming Cascade and Implications for Therapy.",
+        "year": "2024",
+        "journal": "Cells",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "37920409",
+        "title": "Pathophysiology of bradykinin and histamine mediated angioedema.",
+        "year": "2023",
+        "journal": "Front Allergy",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

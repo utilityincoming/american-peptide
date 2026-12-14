@@ -36,6 +36,7 @@ const PAGES = [
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
   '/glossary', '/glossary/dose-response', '/sources', '/sources/thymosin-alpha-1',
   '/research-atlas/collections/gnrh', '/research-atlas/collections/vasopressin', '/research-atlas/collections/somatostatin',
+  '/catalog/carbetocin', '/catalog/buserelin', '/catalog/leu-enkephalin', '/catalog/met-enkephalin', '/catalog/bradykinin', '/catalog/substance-p',
   '/catalog/angiotensin-ii', '/catalog/desmopressin', '/catalog/octreotide', '/catalog/histrelin',
   '/research-atlas/collections', '/research-atlas/collections/incretins', '/research-atlas/collections/amylin',
   '/research-atlas', '/research-atlas/compare', '/research-atlas/gallery', '/research-areas', '/research-areas/bioregulators',

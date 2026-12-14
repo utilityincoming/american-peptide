@@ -1,0 +1,209 @@
+{
+  "name": "Buserelin",
+  "slug": "buserelin",
+  "pubchemCid": {
+    "value": 50225,
+    "source": "pubchem:50225"
+  },
+  "molecularFormula": {
+    "value": "C60H86N16O13",
+    "source": "pubchem:50225"
+  },
+  "molecularWeight": {
+    "value": 1239.4,
+    "source": "pubchem:50225",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for buserelin, buserelin acetate, suprefact, suprecur."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22buserelin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 10,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00054106",
+        "title": "Hormone Therapy and OGX-011 Before Radical Prostatectomy in Treating Patients With Prostate Cancer",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01213147",
+        "title": "Mild Stimulation Protocol Versus Microdose Gonadotropin-releasing Hormone Agonist Flare up Protocol in Poor Responders",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pregnancy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00651326",
+        "title": "Androgen Suppression and Radiation With/Out Docetaxel in High-Risk Localized Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00002633",
+        "title": "Hormone Therapy With or Without Surgery or Radiation Therapy in Treating Patients With Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05050084",
+        "title": "Two Studies for Patients With Unfavorable Intermediate Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a Higher Gene Risk Score, The Guidance Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00830492",
+        "title": "Clomiphene Citrate (CC)/Gonadotropin/Gonadotropin Releasing Hormone (GnRH) Antagonist Versus Gonadotropin/GnRH Agonist",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Ovarian Stimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00823121",
+        "title": "Replacement of Fresh Embryo Transfers (ETs) by Frozen Embryo Transfers (FETs) Using Vitrification",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "In Vitro Fertilization"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01816789",
+        "title": "Age Versus Ovarian Reserve Markers Based Therapy in IVF (IVF)/Intracytoplasmic Sperm Injection (ICSI) Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "In Vitro Fertilization",
+          "Ovarian Stimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00003653",
+        "title": "Hormone Therapy in Treating Patients With Rising PSA Levels Following Radiation Therapy for Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04513717",
+        "title": "Two Studies for Patients With High Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a High Gene Risk Score, The PREDICT-RT Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Prostate Adenocarcinoma",
+          "Stage III Prostate Cancer AJCC v8",
+          "Stage IVA Prostate Cancer AJCC v8"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A2109679%20OR%20EXT_ID%3A2506941%20OR%20EXT_ID%3A3097673%20OR%20EXT_ID%3A2106146%20OR%20EXT_ID%3A3097663%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 5,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "items": [
+      {
+        "pmid": "2109679",
+        "title": "Buserelin. A review of its pharmacodynamic and pharmacokinetic properties, and clinical profile.",
+        "year": "1990",
+        "journal": "Drugs",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "2506941",
+        "title": "Buserelin in the treatment of prostatic cancer.",
+        "year": "1989",
+        "journal": "Biomed Pharmacother",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "3097673",
+        "title": "The effects of buserelin on the hormonal states in PCOD.",
+        "year": "1986",
+        "journal": "Prog Clin Biol Res",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "2106146",
+        "title": "Efficacy and safety of intranasal buserelin acetate in the treatment of endometriosis: a review of six clinical trials and comparison with danazol.",
+        "year": "1990",
+        "journal": "Prog Clin Biol Res",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "3097663",
+        "title": "Efficacy of different modalities of LHRH agonist (buserelin) administration on the inhibition of the pituitary-ovarian axis for the treatment of endometriosis.",
+        "year": "1986",
+        "journal": "Prog Clin Biol Res",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

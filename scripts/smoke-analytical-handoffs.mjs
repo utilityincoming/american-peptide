@@ -90,7 +90,7 @@ try {
   const first = maps.getByLabel('Compound A', { exact: true })
   const second = maps.getByLabel('Compound B', { exact: true })
   await maps.getByRole('button', { name: 'Enlarge Glutathione map' }).waitFor()
-  assert.equal(await first.locator('option').count(), 74)
+  assert.equal(await first.locator('option').count(), 80)
   assert.equal(await second.inputValue(), 'ss-31')
   await maps.getByRole('button', { name: 'Swap compounds' }).click()
   const swapped = page.url()
@@ -160,16 +160,16 @@ try {
   await page.getByRole('button', { name: 'Compare GHK-Cu', exact: true }).press('Enter')
   assert.equal(await compare.getAttribute('href'), '/research-atlas/compare?ids=glutathione,ghk-cu')
   await page.getByRole('button', { name: 'Reset filters' }).click()
-  assert.equal(await page.locator('article').count(), 74)
+  assert.equal(await page.locator('article').count(), 80)
   assert.equal(await compare.getAttribute('href'), '/research-atlas/compare?ids=glutathione,ghk-cu')
   await follow(page.getByRole('link', { name: /All collections/ }))
   const groups = page.locator('main a[href*="gallery?collection="]')
   await groups.first().waitFor()
-  assert.equal(await groups.count(), 26)
+  assert.equal(await groups.count(), 29)
   await follow(groups.filter({ hasText: 'Glucagon receptor signaling' }))
   await page.getByRole('button', { name: 'Compare Glucagon', exact: true }).waitFor()
   assert.equal(await page.locator('article').count(), 4)
-  for (const [key, count] of [['incretins', 7], ['amylin', 5], ['gnrh', 6], ['vasopressin', 3], ['somatostatin', 3]]) {
+  for (const [key, count] of [['incretins', 7], ['amylin', 5], ['gnrh', 7], ['vasopressin', 3], ['somatostatin', 3]]) {
     await visit('/research-atlas/collections/' + key)
     const left = page.getByLabel('Compound A', { exact: true })
     const right = page.getByLabel('Compound B', { exact: true })
@@ -183,6 +183,19 @@ try {
     assert.equal(await page.getByRole('link', { name: /Open full comparison/ }).getAttribute('href'),
       '/research-atlas/compare?ids=' + original + ',' + other)
   }
+  const references = ['carbetocin', 'buserelin', 'leu-enkephalin', 'met-enkephalin', 'bradykinin', 'substance-p']
+  for (const slug of references) {
+    await visit('/catalog/' + slug)
+    const panel = page.locator('#sources')
+    assert.match(await panel.innerText(), /US approval remains unresolved/)
+    assert.equal(await panel.locator('a[href*="health-products.canada.ca"]').count(),
+      ['carbetocin', 'buserelin'].includes(slug) ? 1 : 0)
+    assert.equal(await page.locator('main a[href^="/go/"], main a[href^="/buy"]').count(), 0)
+  }
+  await visit('/buy?compound=carbetocin')
+  const recent = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-recent-compounds') ?? '[]'))
+  assert(!recent.some(slug => references.includes(slug)))
+  assert.equal(await page.getByText('Saved compound link', { exact: true }).count(), 0)
   console.log('Analytical handoffs passed on ' + origin)
 } finally {
   await browser.close()

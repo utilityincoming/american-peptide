@@ -7,6 +7,7 @@ import { presentCompound, compoundEntityInput, UNAVAILABLE_TEXT, type CompoundVi
 import { molecularEntityJsonLd } from './schema'
 import { isUnavailable } from './compound-record'
 import { getPeptideBySlug } from './peptides'
+import { serializePeptide } from './catalog-api'
 import { regulatoryFor } from './regulatory-503a'
 import { ALL_SLUGS } from './compound-fixtures'
 
@@ -50,7 +51,12 @@ describe('peptides.ts ↔ data/compounds drift guard', () => {
       expect(val(r.uniprotId), 'uniprotId').toBe(p.uniprotId)
       expect(val(r.sequence), 'sequence').toBe(p.sequence?.trim().match(/^[A-Z]+(?=\s|\(|$)/)?.[0])
       // fdaApproved means an approved product is on the market; approved-then-discontinued is false.
-      if (p.fdaApproved) expect(val(r.approvalStatus), 'approvalStatus').toBe('fda-approved')
+      if (p.researchReference) {
+        expect(p.unlisted).toBe(true)
+        expect(p.fdaApproved).toBeUndefined()
+        expect(serializePeptide(p).fdaStatus).toBe('unresolved')
+        expect(isUnavailable(r.approvalStatus)).toBe(true)
+      } else if (p.fdaApproved) expect(val(r.approvalStatus), 'approvalStatus').toBe('fda-approved')
       else expect(['not-approved', 'approved-discontinued'], 'approvalStatus').toContain(val(r.approvalStatus))
       expect(val(r.compoundingStatus), 'compoundingStatus').toBe(regulatoryFor(slug)?.status)
     })

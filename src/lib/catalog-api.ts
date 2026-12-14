@@ -69,6 +69,7 @@ export interface ApiPeptide {
   pubchemCid: number | null
   uniprotId: string | null
   fdaApproved: boolean
+  fdaStatus?: 'unresolved'
   url: string
 }
 
@@ -109,6 +110,7 @@ function buildPeptideResponse(p: Peptide): ApiPeptide {
     pubchemCid: p.pubchemCid ?? null,
     uniprotId: p.uniprotId ?? null,
     fdaApproved: Boolean(p.fdaApproved),
+    ...(p.researchReference ? { fdaStatus: 'unresolved' as const } : {}),
     url: `${API_SITE}/catalog/${p.slug}`,
   }
 }

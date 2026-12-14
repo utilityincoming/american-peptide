@@ -1,0 +1,70 @@
+{
+  "name": "Leu-enkephalin",
+  "slug": "leu-enkephalin",
+  "pubchemCid": {
+    "value": 461776,
+    "source": "pubchem:461776"
+  },
+  "molecularFormula": {
+    "value": "C28H37N5O7",
+    "source": "pubchem:461776"
+  },
+  "molecularWeight": {
+    "value": 555.6,
+    "source": "pubchem:461776",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient or brand match in Drugs@FDA on 2026-12-14 for leu-enkephalin, leucine enkephalin, leuenkephalin, leucine-enkephalin, leu enkephalin, enkephalin."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22leu+enkephalin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 0,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A1207728%20OR%20EXT_ID%3A2165733%20OR%20EXT_ID%3A6994445%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 3,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "items": [
+      {
+        "pmid": "1207728",
+        "title": "Identification of two related pentapeptides from the brain with potent opiate agonist activity.",
+        "year": "1975",
+        "journal": "Nature",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "2165733",
+        "title": "Neuropeptides as positive or negative neuronal growth regulatory factors: effects of ACTH and leu-enkephalin on cultured serotonergic neurons.",
+        "year": "1990",
+        "journal": "Adv Exp Med Biol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "6994445",
+        "title": "alpha-Neo-endorphin: a \"big\" leu-enkephalin from porcine hypothalami.",
+        "year": "1980",
+        "journal": "Adv Biochem Psychopharmacol",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

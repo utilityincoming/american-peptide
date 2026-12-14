@@ -252,7 +252,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     ['Mass', peptide.molecularWeight != null ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 })} Da` : '—'],
     ['Length', residueCount ? `${residueCount} aa` : '—'],
     ['Formula', peptide.molecularFormula ?? '—'],
-    ['FDA', peptide.fdaApproved ? 'Approved' : 'Not approved'],
+    ['FDA', approval?.unavailable ? 'Unresolved' : peptide.fdaApproved ? 'Approved' : 'Not approved'],
   ]
   if (view.trials.listed) keyFacts.push([TRIAL_COUNT_LABEL, String(view.trials.listed)])
   if (view.literature.items.length) keyFacts.push(['Recent papers', String(view.literature.items.length)])
@@ -953,7 +953,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),
               { id: 'production', label: 'Production' },
               ...(peptide.faqs?.length ? [{ id: 'questions', label: 'Questions' }] : []),
-              { id: 'sources', label: 'Sourcing' },
+              { id: 'sources', label: peptide.researchReference ? 'Product records' : 'Sourcing' },
               { id: 'references', label: 'References' },
             ]} />
             {/* Only the community reference amount has a published claim (§9). */}
@@ -1002,6 +1002,21 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {/* Sources panel — live trust-ranked vendors via generalized reconciliation helper, else status */}
             <div id="sources" className="monograph-section">
               {(() => {
+                if (peptide.researchReference) {
+                  const code = peptide.slug === 'carbetocin' ? '98638' : peptide.slug === 'buserelin' ? '43417' : null
+                  return (
+                    <div className="space-y-3 rounded-md border border-hairline bg-fill p-5 text-small">
+                      <h3 className="font-semibold">Product records · Research reference only</h3>
+                      <p>US approval remains unresolved. An exact ingredient or brand search cannot rule out other names or formulations.</p>
+                      <a className="block text-accent underline" href="https://www.accessdata.fda.gov/scripts/cder/daf/">Search Drugs@FDA</a>
+                      {code && (
+                        <a className="block text-accent underline" href={'https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=' + code}>
+                          Health Canada · {peptide.slug === 'carbetocin' ? 'Duratocin (DIN 02496526)' : 'Suprefact (DIN 02225166)'}
+                        </a>
+                      )}
+                    </div>
+                  )
+                }
                 const reconciliation = reconcileCompoundSources(peptide.slug)
                 // No vendors means two different things. On the Play build it's
                 // the whole directory being hidden; on the web it's a compound the
@@ -1084,8 +1099,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             ))}
           </nav>
         )}
-        <RecordCompound slug={peptide.slug} />
-        <PartnerExit slug={peptide.slug} compoundName={peptide.name} />
+        {!peptide.researchReference && (
+          <>
+            <RecordCompound slug={peptide.slug} />
+            <PartnerExit slug={peptide.slug} compoundName={peptide.name} />
+          </>
+        )}
       </section>
     </div>
   )

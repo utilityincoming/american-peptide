@@ -29,12 +29,12 @@ const guides = [
   },
   {
     key: 'gnrh',
-    description: 'Compare gonadorelin with five gonadotropin-releasing hormone analogues studied across reproductive endocrinology and oncology.',
+    description: 'Compare gonadorelin with six gonadotropin-releasing hormone analogues studied across reproductive endocrinology and oncology.',
     heading: 'Timing changes the response',
     detail: 'Pulsatile GnRH stimulates pituitary gonadotropin release. Sustained agonist exposure can produce an initial rise followed by suppression. The formulation and study time point matter when interpreting hormone measurements.',
     profiles: [
       ['gonadorelin', 'Native GnRH sequence'], ['goserelin', 'Analogue'], ['nafarelin', 'Analogue'],
-      ['histrelin', 'Analogue'], ['leuprolide', 'Analogue'], ['triptorelin', 'Analogue'],
+      ['histrelin', 'Analogue'], ['leuprolide', 'Analogue'], ['triptorelin', 'Analogue'], ['buserelin', 'Analogue'],
     ],
     initial: ['goserelin', 'histrelin'],
   },
