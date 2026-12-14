@@ -9,19 +9,10 @@ import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapPair } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
-import type { EvidenceSnapshot } from '@/lib/evidence-snapshot'
+import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
+import { relatedMaps } from '@/lib/map-guides'
+import ComparisonSheet from './ComparisonSheet'
 
-type Molecule = {
-  slug: string
-  name: string
-  formula: string
-  mass: number
-  cid: number
-  path: string
-  evidence: EvidenceSnapshot
-}
-
-const phase = (m: Molecule) => stages.find(([id]) => id === m.evidence.stage)![1]
 const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319']]
 const lanes = ['A', 'B']
 const select = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
@@ -38,8 +29,13 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
   const pair = ids.map(id => entries.find(entry => entry.slug === id)!)
   const matches = entries.filter(m => (!filter || m.evidence.stage === filter)
     && (m.name + ' ' + m.slug).toLowerCase().includes(query.trim().toLowerCase()))
-  const difference = Math.abs(pair[0].mass - pair[1].mass)
-  const elements = new Set(pair.flatMap(m => m.formula.match(/[A-Z][a-z]?/g) ?? []))
+  const summary = mapSummary(pair)
+  const { elements } = summary
+  const suggestions = pair.flatMap((m, i) => relatedMaps(m.slug)
+    .filter(({ id }) => !ids.includes(id))
+    .slice(0, 2)
+    .map(({ label, id }) => ({ label, first: m, second: entries.find(entry => entry.slug === id)!, lane: 1 - i })))
+
   function choose(i: number, slug: string) {
     if (ids.includes(slug)) return
     pushAtlasView(mapHref(ids.map((id, index) => index === i ? slug : id)))
@@ -53,6 +49,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="reference-heading">Compare molecular maps</h1>
         <div className="flex max-w-full flex-wrap items-center gap-3">
+          <ComparisonSheet key={href + '-sheet'} pair={pair} href={href} />
           <div key={href} className="max-w-full rounded-md border border-hairline-strong bg-panel px-3 text-sm font-medium text-accent">
             <CopyComparison href={href} subject="map comparison" />
           </div>
@@ -104,9 +101,29 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
         </div>
         <div className="reference-panel" aria-live="polite">
           <p className="mb-1 text-xs font-semibold text-accent">Research use only</p>
-          <strong>{pair[0].name} and {pair[1].name} differ by {Number(difference.toFixed(3))} Da.</strong> Mass bars share a linear scale. The highest phase in saved registry records does not establish efficacy or approval.
+          <strong>{summary.mass}</strong>
+          <p className="mt-2 tabular-nums">{summary.formula}</p>
+          <p className="mt-1 tabular-nums">{summary.coverage}</p>
+          <p className="mt-2 text-xs leading-relaxed text-ink-muted">Mass bars share a linear scale. Counts cover saved records only. The highest phase in saved registry records does not establish efficacy or approval.</p>
         </div>
       </section>
+
+      {suggestions.length > 0 && (
+        <section aria-label="Related comparisons" className="mt-6">
+          <h2 className="font-serif text-2xl font-semibold">Related comparisons</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {suggestions.map(({ first, second, label, lane }) => (
+              <button key={first.slug + second.slug} className="rounded-md border border-hairline bg-panel p-3 text-left hover:border-accent" onClick={() => {
+                choose(lane, second.slug)
+                document.getElementById('maps')?.focus()
+              }}>
+                <span className="block text-xs text-ink-muted">{label}</span>
+                <span className="font-semibold text-accent">{lane ? first.name : second.name} vs {lane ? second.name : first.name} ↑</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <dialog ref={viewer} aria-label="Molecular map detail" className="fixed inset-0 m-auto w-[min(96vw,1000px)] rounded-lg bg-[#fffcf4] text-[#102e4b] backdrop:bg-black/70">
         <div className="flex items-center justify-between gap-3 border-b border-[#cad8d9] px-4 py-2">

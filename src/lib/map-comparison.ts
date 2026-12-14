@@ -1,5 +1,5 @@
 import { expandedMaps } from './atlas-expansion'
-import { atlasSlugs } from './atlas-figures'
+import { atlasPath, atlasSlugs, hasAtlasFigures } from './atlas-figures'
 import { parseComparisonIds } from './comparison-ids'
 
 export const mapSlugs = new Set<string>([...atlasSlugs, ...expandedMaps])
@@ -14,4 +14,8 @@ export function mapPair(raw: string | null) {
 
 export function mapHref(ids: string[]) {
   return mapPath + '?ids=' + mapPair(ids.join(',')).join(',')
+}
+
+export function mapBase(slug: string) {
+  return (hasAtlasFigures(slug) ? atlasPath(slug) : '/graphics/atlas') + '/' + slug
 }
