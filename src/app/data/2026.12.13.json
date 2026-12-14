@@ -1,0 +1,137 @@
+{
+  "version": "2026.12.13",
+  "change": "First archived release of the complete public catalog and its OpenAPI field definitions.",
+  "count": 133,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Stable identifier used in catalog URLs"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other names and abbreviations"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Category IDs for filtering"
+    },
+    "categoryLabels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Readable category names"
+    },
+    "researchAreas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Research topics associated with the entry"
+    },
+    "researchAreaGuides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ResearchAreaGuide"
+      },
+      "description": "Related guides with slug, label and URL"
+    },
+    "shortDescription": {
+      "type": "string",
+      "description": "One-line summary"
+    },
+    "description": {
+      "type": "string",
+      "description": "Catalog overview"
+    },
+    "background": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Editorial context, by paragraph"
+    },
+    "keyResearch": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Research highlights"
+    },
+    "faqs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Faq"
+      },
+      "description": "Questions and answers"
+    },
+    "mechanism": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Proposed or established mechanism"
+    },
+    "molecularWeight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Molecular weight in daltons"
+    },
+    "molecularFormula": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Molecular formula"
+    },
+    "sequence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sequence with available modification notes"
+    },
+    "cas": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "CAS registry number"
+    },
+    "pubchemCid": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "PubChem compound identifier"
+    },
+    "uniprotId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "UniProt accession, when available"
+    },
+    "fdaApproved": {
+      "type": "boolean",
+      "description": "FDA approval flag for the compound"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical monograph URL"
+    }
+  }
+}

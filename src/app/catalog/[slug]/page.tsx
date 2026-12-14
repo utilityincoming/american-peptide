@@ -531,12 +531,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
-                  href={correctionHref}
+                  href={`https://github.com/utilityincoming/american-peptide/issues/new?template=citation-correction.yml&slug=${encodeURIComponent(peptide.slug)}`}
                   className="group inline-flex items-center gap-1.5 text-small text-ink-faint transition-colors hover:text-accent"
                 >
                   <Flag className="h-3.5 w-3.5 shrink-0 text-ink-faint group-hover:text-accent" />
-                  Suggest correction / Flag citation
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  Suggest correction on GitHub
+                </Link>
+                <Link href={correctionHref} className="text-small text-ink-muted underline">
+                  Use the contact form
                 </Link>
               </div>
         </div>
