@@ -34,6 +34,7 @@
   color: #93e7d3;
   text-transform: uppercase;
   letter-spacing: .12em;
+  text-wrap: balance;
   font-size: .75rem;
   font-weight: 600;
 }
@@ -55,8 +56,8 @@
   box-shadow: 0 10px 30px #07193230;
 }
 .atlantic-hero [data-download] ~ span { margin-left: .75rem; }
+.atlantic-hero [data-download] ~ button { flex: 0 0 3.5rem; padding-inline: .25rem; }
 .atlantic-hero [data-download] ~ button:last-of-type { margin-right: .75rem; }
-.atlantic-hero [data-download] a[aria-haspopup="dialog"] > span:last-child { position: absolute; bottom: 0; right: 0; }
 .atlantic-notes {
   display: grid;
   margin-top: 1.5rem;
