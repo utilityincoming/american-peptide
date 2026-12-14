@@ -1,88 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img" font-family="Arial, sans-serif">
-<title>Cagrilintide · Amylin and calcitonin</title>
-<desc>Structural studies show cagrilintide bound to three amylin receptor subtypes and the calcitonin receptor.</desc>
+<title>Cagrilintide · Receptor binding</title>
+<desc>Structural studies show binding to four receptors. Binding alone cannot predict effects on body weight.</desc>
 <metadata>AmericanPeptide.com · Research use only · Established mechanism · https://americanpeptide.com/catalog/cagrilintide#mechanism · https://pubmed.ncbi.nlm.nih.gov/40204768/</metadata>
-<rect width="420" height="540" fill="#0c2942"/>
-<path d="M23 47H397M23 349H397M23 479H397" stroke="#518092"/>
-<text x="23" y="32" fill="#75e2e6" text-anchor="start" font-size="13" font-weight="700" font-family="Arial, sans-serif">AMERICAN PEPTIDE</text>
-<text x="397" y="32" fill="#75e2e6" text-anchor="end" font-size="13" font-weight="700" font-family="Arial, sans-serif">02 / MECHANISM</text>
-<text x="23" y="87" fill="#fffcf4" text-anchor="start" font-size="36" font-weight="400" font-family="Georgia, serif">Cagrilintide</text>
-<text x="210" y="131" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">Receptor binding</text>
-<path stroke="#234861" stroke-width="44" d="M23 229H397"/><path d="M23 207H397M23 251H397" stroke="#518092"/>
-<g transform="translate(75.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
-<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
-<rect x="-30" y="-29" width="6" height="54" rx="3"/>
-<path d="M-27 25q4.5 15 9 0" fill="none"/>
-<rect x="-21" y="-25" width="6" height="54" rx="3"/>
-<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="-12" y="-29" width="6" height="54" rx="3"/>
-<path d="M-9 25q4.5 15 9 0" fill="none"/>
-<rect x="-3" y="-25" width="6" height="54" rx="3"/>
-<path d="M0 -25q4.5 -15 9 0" fill="none"/>
-<rect x="6" y="-29" width="6" height="54" rx="3"/>
-<path d="M9 25q4.5 15 9 0" fill="none"/>
-<rect x="15" y="-25" width="6" height="54" rx="3"/>
-<path d="M18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="24" y="-29" width="6" height="54" rx="3"/>
-</g>
-<text x="75.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">AMY₁R</text>
-<g transform="translate(165.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
-<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
-<rect x="-30" y="-29" width="6" height="54" rx="3"/>
-<path d="M-27 25q4.5 15 9 0" fill="none"/>
-<rect x="-21" y="-25" width="6" height="54" rx="3"/>
-<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="-12" y="-29" width="6" height="54" rx="3"/>
-<path d="M-9 25q4.5 15 9 0" fill="none"/>
-<rect x="-3" y="-25" width="6" height="54" rx="3"/>
-<path d="M0 -25q4.5 -15 9 0" fill="none"/>
-<rect x="6" y="-29" width="6" height="54" rx="3"/>
-<path d="M9 25q4.5 15 9 0" fill="none"/>
-<rect x="15" y="-25" width="6" height="54" rx="3"/>
-<path d="M18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="24" y="-29" width="6" height="54" rx="3"/>
-</g>
-<text x="165.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">AMY₂R</text>
-<g transform="translate(255.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
-<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
-<rect x="-30" y="-29" width="6" height="54" rx="3"/>
-<path d="M-27 25q4.5 15 9 0" fill="none"/>
-<rect x="-21" y="-25" width="6" height="54" rx="3"/>
-<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="-12" y="-29" width="6" height="54" rx="3"/>
-<path d="M-9 25q4.5 15 9 0" fill="none"/>
-<rect x="-3" y="-25" width="6" height="54" rx="3"/>
-<path d="M0 -25q4.5 -15 9 0" fill="none"/>
-<rect x="6" y="-29" width="6" height="54" rx="3"/>
-<path d="M9 25q4.5 15 9 0" fill="none"/>
-<rect x="15" y="-25" width="6" height="54" rx="3"/>
-<path d="M18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="24" y="-29" width="6" height="54" rx="3"/>
-</g>
-<text x="255.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">AMY₃R</text>
-<g transform="translate(345.0 229)" fill="#75e2e6" stroke="#75e2e6" stroke-width="1.7">
-<path d="M-15 -53L-3 -47L12 -58" fill="none" stroke="#ff967e" stroke-width="5" stroke-linecap="round"/><circle cx="-15" cy="-53" r="5" stroke="none" fill="#ff967e"/><circle cx="12" cy="-58" r="5" stroke="none" fill="#ff967e"/>
-<rect x="-30" y="-29" width="6" height="54" rx="3"/>
-<path d="M-27 25q4.5 15 9 0" fill="none"/>
-<rect x="-21" y="-25" width="6" height="54" rx="3"/>
-<path d="M-18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="-12" y="-29" width="6" height="54" rx="3"/>
-<path d="M-9 25q4.5 15 9 0" fill="none"/>
-<rect x="-3" y="-25" width="6" height="54" rx="3"/>
-<path d="M0 -25q4.5 -15 9 0" fill="none"/>
-<rect x="6" y="-29" width="6" height="54" rx="3"/>
-<path d="M9 25q4.5 15 9 0" fill="none"/>
-<rect x="15" y="-25" width="6" height="54" rx="3"/>
-<path d="M18 -25q4.5 -15 9 0" fill="none"/>
-<rect x="24" y="-29" width="6" height="54" rx="3"/>
-</g>
-<text x="345.0" y="295" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial, sans-serif">CTR</text>
-<text x="210" y="328" fill="#a3bdce" text-anchor="middle" font-size="14" font-weight="400" font-family="Arial, sans-serif">CTR = calcitonin receptor</text>
-<text x="210" y="382" fill="#fffcf4" text-anchor="middle" font-size="23" font-weight="700" font-family="Arial, sans-serif">Amylin and calcitonin</text>
-<text x="210" y="410" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="400" font-family="Arial, sans-serif">Structural studies show cagrilintide</text>
-<text x="210" y="432" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="400" font-family="Arial, sans-serif">bound to three amylin receptor subtypes</text>
-<text x="210" y="454" fill="#75e2e6" text-anchor="middle" font-size="16" font-weight="400" font-family="Arial, sans-serif">and the calcitonin receptor.</text>
-<text x="23" y="502" fill="#fffcf4" text-anchor="start" font-size="14" font-weight="700" font-family="Arial, sans-serif">PMID 40204768</text>
-<text x="23" y="524" fill="#75e2e6" text-anchor="start" font-size="12" font-weight="400" font-family="Arial, sans-serif">Research use only · AmericanPeptide.com</text>
-<text x="397" y="524" fill="#ff967e" text-anchor="end" font-size="12" font-weight="700" font-family="Arial, sans-serif">ESTABLISHED</text>
+<rect x="0" y="0" width="420" height="540" rx="0" fill="#fffcf4"/>
+<rect x="0" y="0" width="420" height="100" rx="0" fill="#102f4c"/>
+<text x="20" y="27" text-anchor="start" font-size="13" fill="#a6eddb" font-weight="700">AMERICAN PEPTIDE</text>
+<text x="400" y="27" text-anchor="end" font-size="13" fill="#a6eddb" font-weight="700">02 / MECHANISM</text>
+<text x="20" y="76" text-anchor="start" font-size="32" fill="white" font-weight="600">Cagrilintide</text>
+<text x="400" y="72" text-anchor="end" font-size="13" fill="#a6eddb" font-weight="700">ESTABLISHED</text>
+<text x="210" y="134" text-anchor="middle" font-size="19" fill="#006568" font-weight="600">Receptor binding</text>
+<rect x="15" y="202" width="390" height="35" rx="8" fill="#ceeae6"/>
+<rect x="33" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="42" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="51" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="60" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="69" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="78" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="87" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<path d="M36 239q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5" stroke="#006568" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M46 167l16 10 16 -10" stroke="#b54432" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="46" cy="167" r="6" fill="#b54432"/>
+<circle cx="62" cy="177" r="6" fill="#b54432"/>
+<circle cx="78" cy="167" r="6" fill="#b54432"/>
+<text x="62" y="280" text-anchor="middle" font-size="18" fill="#102f4c" font-weight="600">AMY₁R</text>
+<rect x="131" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="140" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="149" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="158" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="167" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="176" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="185" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<path d="M134 239q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5" stroke="#006568" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M144 167l16 10 16 -10" stroke="#b54432" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="144" cy="167" r="6" fill="#b54432"/>
+<circle cx="160" cy="177" r="6" fill="#b54432"/>
+<circle cx="176" cy="167" r="6" fill="#b54432"/>
+<text x="160" y="280" text-anchor="middle" font-size="18" fill="#102f4c" font-weight="600">AMY₂R</text>
+<rect x="229" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="238" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="247" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="256" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="265" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="274" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="283" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<path d="M232 239q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5" stroke="#006568" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M242 167l16 10 16 -10" stroke="#b54432" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="242" cy="167" r="6" fill="#b54432"/>
+<circle cx="258" cy="177" r="6" fill="#b54432"/>
+<circle cx="274" cy="167" r="6" fill="#b54432"/>
+<text x="258" y="280" text-anchor="middle" font-size="18" fill="#102f4c" font-weight="600">AMY₃R</text>
+<rect x="327" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="336" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="345" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="354" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="363" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="372" y="194" width="7" height="54" rx="3" fill="#006568"/>
+<rect x="381" y="189" width="7" height="54" rx="3" fill="#006568"/>
+<path d="M330 239q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5v47q4 16 9 4v-46q5 -14 9 -5" stroke="#006568" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M340 167l16 10 16 -10" stroke="#b54432" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="340" cy="167" r="6" fill="#b54432"/>
+<circle cx="356" cy="177" r="6" fill="#b54432"/>
+<circle cx="372" cy="167" r="6" fill="#b54432"/>
+<text x="356" y="280" text-anchor="middle" font-size="18" fill="#102f4c" font-weight="600">CTR</text>
+<path d="M30 292v6h260v-6M325 292v6h62v-6" stroke="#006568" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="160" y="321" text-anchor="middle" font-size="16" fill="#006568" font-weight="600">Amylin receptors</text>
+<text x="355" y="321" text-anchor="middle" font-size="15" fill="#006568" font-weight="600">Calcitonin</text>
+<rect x="18" y="346" width="384" height="108" rx="8" fill="#e7f2ef"/>
+<text x="210" y="373" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="600">Structural studies show binding to</text>
+<text x="210" y="402" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="400">four receptors. Binding alone cannot</text>
+<text x="210" y="431" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="400">predict effects on body weight.</text>
+<text x="210" y="480" text-anchor="middle" font-size="15" fill="#006568" font-weight="600">Structural study · PMID 40204768</text>
+<path d="M20 493H400" stroke="#aec2c5" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="210" y="521" text-anchor="middle" font-size="14" fill="#102f4c" font-weight="600">Research use only · AmericanPeptide.com</text>
 </svg>

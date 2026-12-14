@@ -1,6 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img">
-<title>DSIP · 02 / MECHANISM</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img" font-family="Arial, sans-serif">
+<title>DSIP · Delta sleep-inducing peptide</title>
+<desc>Does DSIP regulate sleep? The dashed line marks a hypothesis. A specific receptor remains unknown.</desc>
 <metadata>AmericanPeptide.com · Research use only · Review · PMID 16539679 · Source https://americanpeptide.com/catalog/dsip#mechanism · Unresolved mechanism · https://pubmed.ncbi.nlm.nih.gov/16539679/</metadata>
-<rect width="420" height="540" fill="#0c2942"/>
-<text x="23" y="32" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#7edfea">AMERICAN PEPTIDE</text><text x="397" y="32" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#7edfea">02 / MECHANISM</text><path d="M23 47H397M23 479H397" fill="none" stroke="#7edfea" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="23" y="87" font-family="Georgia, serif" font-size="36" font-weight="400" text-anchor="start" fill="#fffcf4">DSIP</text><text x="23" y="524" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#7edfea">Research use only · AmericanPeptide.com</text><text x="397" y="524" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#ff967e">UNRESOLVED</text><text x="210" y="127" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#7edfea">Delta sleep-inducing peptide</text><circle cx="66.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="66.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">W</text><circle cx="102.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="102.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">A</text><circle cx="138.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="138.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">G</text><circle cx="174.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="174.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">G</text><circle cx="210.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="210.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">D</text><circle cx="246.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="246.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">A</text><circle cx="282.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="282.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">S</text><circle cx="318.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="318.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">G</text><circle cx="354.0" cy="174.0" r="14.76" fill="#ff967e"/><text x="354.0" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2942">E</text><path stroke-dasharray="4 6" d="M210 198V302" fill="none" stroke="#7edfea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="210.0" cy="249.0" r="30" fill="#1c4b64"/><text x="210" y="260" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="middle" fill="#fffcf4">?</text><text x="210" y="326" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#7edfea">Sleep regulation</text><path d="M23 349H397" fill="none" stroke="#43768a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="382" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#fffcf4">An open question</text><text x="210" y="411" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#7edfea">The proposed sleep pathway lacks a</text><text x="210" y="432" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#7edfea">confirmed receptor. The dashed line</text><text x="210" y="453" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#7edfea">marks an unverified connection.</text><text x="23" y="502" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#fffcf4">Review · PMID 16539679</text>
+<rect x="0" y="0" width="420" height="540" rx="0" fill="#fffcf4"/>
+<rect x="0" y="0" width="420" height="100" rx="0" fill="#102f4c"/>
+<text x="20" y="27" text-anchor="start" font-size="13" fill="#a6eddb" font-weight="700">AMERICAN PEPTIDE</text>
+<text x="400" y="27" text-anchor="end" font-size="13" fill="#a6eddb" font-weight="700">02 / MECHANISM</text>
+<text x="20" y="76" text-anchor="start" font-size="32" fill="white" font-weight="600">DSIP</text>
+<text x="400" y="72" text-anchor="end" font-size="13" fill="#ffdbad" font-weight="700">UNRESOLVED</text>
+<text x="210" y="134" text-anchor="middle" font-size="19" fill="#006568" font-weight="600">Delta sleep-inducing peptide</text>
+<path d="M66 175h288" stroke="#102f4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="66" cy="175" r="15" fill="#102f4c"/>
+<text x="66" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">W</text>
+<circle cx="102" cy="175" r="15" fill="#102f4c"/>
+<text x="102" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">A</text>
+<circle cx="138" cy="175" r="15" fill="#102f4c"/>
+<text x="138" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">G</text>
+<circle cx="174" cy="175" r="15" fill="#102f4c"/>
+<text x="174" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">G</text>
+<circle cx="210" cy="175" r="15" fill="#102f4c"/>
+<text x="210" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">D</text>
+<circle cx="246" cy="175" r="15" fill="#102f4c"/>
+<text x="246" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">A</text>
+<circle cx="282" cy="175" r="15" fill="#102f4c"/>
+<text x="282" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">S</text>
+<circle cx="318" cy="175" r="15" fill="#102f4c"/>
+<text x="318" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">G</text>
+<circle cx="354" cy="175" r="15" fill="#102f4c"/>
+<text x="354" y="181" text-anchor="middle" font-size="17" fill="white" font-weight="600">E</text>
+<path d="M210 195V291" stroke="#b54432" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="5 7"/>
+<circle cx="210" cy="244" r="30" fill="#ffdfc9"/>
+<text x="210" y="255" text-anchor="middle" font-size="32" fill="#b54432" font-weight="600">?</text>
+<text x="210" y="319" text-anchor="middle" font-size="20" fill="#102f4c" font-weight="600">Sleep regulation</text>
+<rect x="18" y="346" width="384" height="108" rx="8" fill="#e7f2ef"/>
+<text x="210" y="373" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="600">Does DSIP regulate sleep?</text>
+<text x="210" y="402" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="400">The dashed line marks a hypothesis.</text>
+<text x="210" y="431" text-anchor="middle" font-size="17" fill="#102f4c" font-weight="400">A specific receptor remains unknown.</text>
+<text x="210" y="480" text-anchor="middle" font-size="15" fill="#006568" font-weight="600">Review · PMID 16539679</text>
+<path d="M20 493H400" stroke="#aec2c5" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="210" y="521" text-anchor="middle" font-size="14" fill="#102f4c" font-weight="600">Research use only · AmericanPeptide.com</text>
 </svg>

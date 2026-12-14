@@ -69,6 +69,11 @@ async function checkMonographs() {
     assert.equal(new URL(page.url()).pathname, path)
     const slug = path.split('/').at(-1)
     const study = {
+      semax: ['29798983', 'Clinical'],
+      selank: ['26356395', 'Clinical'],
+      dsip: ['265572', 'Preclinical'],
+      ipamorelin: ['9849822', 'Preclinical'],
+      cagrilintide: ['34798060', 'Clinical'],
       semaglutide: ['33567185', 'Clinical'],
       tirzepatide: ['35658024', 'Clinical'],
       retatrutide: ['43001755', 'Clinical'],
@@ -90,8 +95,14 @@ async function checkMonographs() {
       const notes = hero.locator('.atlantic-notes')
       const links = await notes.locator('a').evaluateAll(nodes => nodes.map(a => a.href))
       assert(links.includes('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'))
-      assert(links.includes(record.approvalStatus.source) && links.includes(record.compoundingStatus.source))
-      assert.equal(await notes.locator('time').getAttribute('datetime'), record.compoundingStatus.asOf)
+      assert(links.includes(record.approvalStatus.source))
+      if (record.compoundingStatus.unavailable) {
+        assert((await notes.innerText()).includes(record.compoundingStatus.reason))
+        assert.equal(await notes.locator('time').count(), 0)
+      } else {
+        assert(links.includes(record.compoundingStatus.source))
+        assert.equal(await notes.locator('time').getAttribute('datetime'), record.compoundingStatus.asOf)
+      }
       assert(await page.locator('.atlantic-actions a[href^="#"]').evaluateAll(nodes =>
         nodes.length > 0 && nodes.every(a => document.getElementById(a.hash.slice(1)))))
     }

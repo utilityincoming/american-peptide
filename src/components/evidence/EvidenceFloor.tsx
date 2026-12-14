@@ -54,7 +54,7 @@ export default function EvidenceFloor({
   const present = TIER_ORDER.filter((t) => primaryDistribution[t])
 
   return (
-    <span className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
+    <span data-floor={floor.floor} className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
       <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-sm border border-hairline bg-fill px-3 py-1">
         <span className="text-micro uppercase tracking-wide text-ink-faint">Evidence floor</span>
         <span className={`text-small font-semibold ${hue.text}`}>{TIERS[floor.floor].label}</span>
