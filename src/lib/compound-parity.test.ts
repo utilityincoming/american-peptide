@@ -6,7 +6,10 @@ import { COMPOUND_RECORDS, getCompoundRecord } from './compound-records'
 import { presentCompound, compoundEntityInput, UNAVAILABLE_TEXT, type CompoundView } from './compound-presenter'
 import { molecularEntityJsonLd } from './schema'
 import { isUnavailable } from './compound-record'
-import { getPeptideBySlug } from './peptides'
+import { getPeptideBySlug, LISTED_PEPTIDES } from './peptides'
+import { discoveryRecord } from './discovery-record'
+import { mapEntries } from './map-entries'
+import { monographEvidenceSummary } from './evidence/from-catalog'
 import { serializePeptide } from './catalog-api'
 import { regulatoryFor } from './regulatory-503a'
 import { ALL_SLUGS } from './compound-fixtures'
@@ -113,5 +116,27 @@ describe('JSON ↔ .md ↔ JSON-LD byte identity (all slugs, over the .md HTTP h
       expect(md).toContain('License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)')
       expect(md).toContain('Commercial Status: Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.')
     })
+  }
+})
+
+it('keeps saved PubMed citations consistent across compounds and retrieval snapshots', () => {
+  // Sources may abbreviate the journal differently. Compare publication identity.
+  const papers = new Map<string, string>()
+  for (const { slug, pmids } of COMPOUND_RECORDS.values()) {
+    expect(new Set(pmids.items.map(item => item.pmid)).size, slug).toBe(pmids.items.length)
+    for (const { pmid, title, year, retrieved } of pmids.items) {
+      const identity = year + ' ' + title.trim()
+      expect(retrieved, slug + ' PMID ' + pmid).toBe(pmids.retrieved)
+      if (papers.has(pmid)) expect(identity, slug + ' PMID ' + pmid).toBe(papers.get(pmid))
+      papers.set(pmid, identity)
+    }
+  }
+})
+
+it('uses the monograph evidence floor across discovery and the molecular atlas', () => {
+  const cards = LISTED_PEPTIDES.map(p => ({ slug: p.slug, floor: discoveryRecord(p).floor }))
+  for (const { slug, floor } of [...cards, ...mapEntries()]) {
+    expect(['clinical', 'preclinical'], slug).toContain(floor)
+    expect(floor, slug).toBe(monographEvidenceSummary({ slug }).primaryFloor?.floor)
   }
 })

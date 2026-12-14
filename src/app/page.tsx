@@ -3,12 +3,17 @@ import { catalogEvidence, matchesEvidence } from '@/lib/catalog-evidence'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { homeAtlas } from '@/lib/home-atlas'
-import { AtlasGallery, AtlasIndex } from '@/components/HomeAtlas'
+import { mapSlugs } from '@/lib/map-comparison'
+import { catalogClaims, isLoadBearing } from '@/lib/evidence/from-catalog'
+import { computeEvidenceFloor } from '@/lib/evidence/types'
+import HomeSearch from '@/components/HomeSearch'
+import HomeMolecules from '@/components/HomeMolecules'
+import { AtlasIndex } from '@/components/HomeAtlas'
 import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from '@/components/HoverPrefetchLink'
-import { ArrowRight, Search } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
 import { getPopularQuestions } from '@/lib/agent-faqs'
 import FaqAccordion from '@/components/FaqAccordion'
@@ -32,6 +37,10 @@ export const metadata: Metadata = {
     ...HOME_META,
   },
 }
+
+const suggestions = LISTED_PEPTIDES.map(({ slug, name, aliases }) => ({
+  slug, name, aliases, floor: computeEvidenceFloor(catalogClaims({ slug }), isLoadBearing)?.floor,
+}))
 
 const listedEvidence = LISTED_PEPTIDES.map(p => catalogEvidence(getCompoundRecord(p.slug)!))
 const discovery = [
@@ -85,33 +94,39 @@ export default async function HomePage() {
   const examples = await exampleQuestions()
   return (
     <div className="home site-shell bg-surface text-ink">
-      <section aria-labelledby="home-title" className="isolate border-b-4 border-[#72cbd2] bg-[radial-gradient(ellipse_at_78%_37%,#154964,transparent_52%)] bg-[#09243d] text-[#fffaf1]">
-        <div className={`${container} grid items-center gap-7 py-9 md:grid-cols-[1.1fr_1fr] md:gap-10 lg:py-12`}>
+      <section aria-labelledby="home-title" className="relative z-10 border-b border-hairline">
+        <div className={`${container} grid items-center gap-6 py-7 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:py-12`}>
           <div className="min-w-0">
-            <p className="flex items-center gap-3 text-micro text-[#95e3e7]">
-              <span className="h-0.5 w-6 bg-[#ff967e]" />Research reference
+            <p className="flex items-center gap-3 text-micro text-accent">
+              <span className="h-0.5 w-8 bg-[#ec8668]" />Peptide research library
             </p>
-            <h1 id="home-title" className="mt-5 text-[clamp(2.35rem,5vw,4.3rem)] leading-[1.04] tracking-tight">
-              Peptide research, <em className="block text-[#95e3e7]">in context.</em>
+            <h1 id="home-title" className="mt-4 font-serif text-[clamp(2.2rem,10.7vw,3.25rem)] leading-[1.04] tracking-tight md:text-[clamp(2.5rem,5vw,4.5rem)]">
+              Explore peptides <span className="block text-accent">by evidence.</span>
             </h1>
-            <p className="mt-5 max-w-md text-lg text-[#d2e1e9]">
-              Explore molecular structures, see what researchers measured and follow the evidence to the original papers.
+            <p className="mt-4 max-w-md leading-relaxed text-ink-muted sm:text-lg">
+              Find a compound, inspect its molecular structure and trace research findings to the original studies.
             </p>
-            <form action="/catalog" method="get" role="search" aria-label="Search the peptide catalog"
-              className="mt-7 flex items-center gap-2 rounded-sm bg-[#fffdf7] p-1.5 text-[#112f50]">
-              <Search className="ml-2 hidden size-5 shrink-0 sm:block" aria-hidden="true" />
-              <label htmlFor="home-search" className="sr-only">Name, alias, or sequence</label>
-              <input id="home-search" name="q" type="search" required placeholder="Name, alias, or sequence"
-                className="min-h-11 min-w-0 flex-1 px-2 text-base placeholder:text-[#50677c]" />
-              <button className="min-h-11 rounded-sm bg-[#006492] px-4 text-sm font-semibold text-white hover:underline">Search</button>
-            </form>
-            <div className="mt-2 flex flex-wrap gap-x-5 text-sm text-[#d2e1e9]">
-              <Link className="inline-flex min-h-11 items-center hover:underline" href="/catalog">Full catalog</Link>
-              <a className="inline-flex min-h-11 items-center hover:underline" href="#agent">Ask the Peptide Agent ↓</a>
-            </div>
+            <HomeSearch entries={suggestions} />
           </div>
-          <AtlasGallery entries={homeAtlas} />
+          <HomeMolecules />
         </div>
+        <nav aria-label="Research shortcuts" className={container}>
+          <div className="grid divide-y divide-hairline border-t border-hairline py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-6">
+            {[
+              ['/catalog', 'Catalog', `${suggestions.length} compound profiles`],
+              ['/research-atlas', 'Research atlas', `${mapSlugs.size} illustrated structures`],
+              ['/catalog/compare', 'Compare', 'Review compounds side by side'],
+            ].map(([href, name, description]) => (
+              <Link key={href} href={href} className="group flex items-center justify-between gap-2 py-3 sm:px-5 sm:py-1 sm:first:pl-0 sm:last:pr-0">
+                <span>
+                  <span className="font-serif text-2xl group-hover:underline">{name}</span>
+                  <span className="mt-1 block text-sm text-ink-muted">{description}</span>
+                </span>
+                <ArrowRight aria-hidden className="size-5 shrink-0 text-accent" />
+              </Link>
+            ))}
+          </div>
+        </nav>
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>

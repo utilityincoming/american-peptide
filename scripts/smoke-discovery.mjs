@@ -134,6 +134,14 @@ function checkJsonLd(path, html) {
     }
   }
   const all = docs.flatMap((d) => nodes(d))
+  const entity = docs.find(d => d['@type'] === 'MolecularEntity')
+  if (entity && path.startsWith('/catalog/')) {
+    const url = SITE + path
+    const page = docs.find(d => d['@type'] === 'WebPage')
+    const dataset = docs.find(d => d['@type'] === 'Dataset')
+    if (entity.url !== url || page?.url !== url || dataset?.url !== url) fail(path, 'compound JSON-LD URLs must match the canonical monograph')
+    if (!entity['@id'] || page?.mainEntity?.['@id'] !== entity['@id']) fail(path, 'monograph mainEntity must reference its molecular entity')
+  }
   const defined = new Map() // @id -> Set of types
   for (const d of docs) {
     for (const top of Array.isArray(d) ? d : [d]) {

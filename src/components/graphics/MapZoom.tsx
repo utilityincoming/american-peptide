@@ -1,9 +1,8 @@
 'use client'
 
-import { lazy, Suspense, useState, type ReactNode } from 'react'
+import LazyMapViewer from './LazyMapViewer'
+import { useState, type ReactNode } from 'react'
 import type { MapIdentity } from '@/lib/map-summary'
-
-const MapViewer = lazy(() => import('@/app/research-atlas/MapViewer').then(module => ({ default: module.MapViewer })))
 
 export default function MapZoom({ entry, children }: { entry: MapIdentity; children: ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -18,11 +17,7 @@ export default function MapZoom({ entry, children }: { entry: MapIdentity; child
         }}>
         {children}
       </a>
-      {open && (
-        <Suspense fallback={<span role="status">Opening map…</span>}>
-          <MapViewer entry={entry} monograph onClose={() => setOpen(false)} />
-        </Suspense>
-      )}
+      {open && <LazyMapViewer entry={entry} monograph onClose={() => setOpen(false)} />}
     </>
   )
 }
