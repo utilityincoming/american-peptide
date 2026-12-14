@@ -7,7 +7,7 @@ import { atlasPath, atlasSlugs } from '../src/lib/atlas-figures.ts'
 
 const colors = {
   C: ['Carbon', '#0c2942'], N: ['Nitrogen', '#00769a'], O: ['Oxygen', '#c4344a'],
-  S: ['Sulfur', '#997400'], Cu: ['Copper', '#b36319'],
+  S: ['Sulfur', '#997400'], Cu: ['Copper', '#b36319'], Cl: ['Chlorine', '#387d46'],
 }
 
 function geometry(sdf, cid, formula) {

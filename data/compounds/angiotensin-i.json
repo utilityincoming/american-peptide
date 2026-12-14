@@ -1,0 +1,56 @@
+{
+  "name": "Angiotensin I",
+  "slug": "angiotensin-i",
+  "pubchemCid": {
+    "value": 3081372,
+    "source": "pubchem:3081372"
+  },
+  "molecularFormula": {
+    "value": "C62H89N17O14",
+    "source": "pubchem:3081372"
+  },
+  "molecularWeight": {
+    "value": 1296.5,
+    "source": "pubchem:3081372",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient match for Angiotensin I in the Drugs@FDA and Orange Book product files reviewed on 2026-12-14."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22angiotensin+i%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 0,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": []
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=42134073",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "42134073",
+        "title": "Simultaneous UPLC-MS/MS quantification of angiotensin (I and II) and eight adrenal steroids for the assessment of plasma renin activity and secondary hypertension subtyping.",
+        "year": "2026",
+        "journal": "J Chromatogr B Analyt Technol Biomed Life Sci",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

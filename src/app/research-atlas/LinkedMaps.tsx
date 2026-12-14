@@ -15,12 +15,24 @@ type Props = {
   onChange: (ids: string[]) => void
 }
 
-const Graph = memo(function Graph({ layout }: { layout: Layout }) {
+const presets = [
+  ['Angiotensin I → II', 'angiotensin-i', 'angiotensin-ii', 'The precursor loses His–Leu at the C-terminus.'],
+  ['Angiotensin III → IV', 'angiotensin-iii', 'angiotensin-iv', 'The first arginine of angiotensin III is absent in IV.'],
+  ['Seven-residue fragments', 'angiotensin-iii', 'angiotensin-1-7', 'Angiotensin III retains the terminal phenylalanine. Angiotensin-(1-7) retains the initial aspartate.'],
+  ['Ovarian stimulation', 'cetrorelix', 'ganirelix', 'Both contain one chlorine atom. Ganirelix has ten more carbon atoms than cetrorelix.'],
+  ['Prostate cancer', 'degarelix', 'abarelix', 'Degarelix contains four more nitrogen atoms and two more oxygen atoms than abarelix.'],
+]
+
+const Graph = memo(function Graph({ layout, marks }: { layout: Layout; marks?: Set<number> }) {
   return (
     <g transform={layout.transform}>
       {layout.paths.map(({ d, contact }, i) => (
         <path key={i} d={d} fill="none" stroke={contact ? 'var(--Cu)' : 'var(--bond)'}
           strokeWidth={layout.unit * 0.11} strokeDasharray={contact ? layout.unit * 0.12 : undefined} />
+      ))}
+      {marks && Array.from(marks, i => (
+        <circle key={i} cx={layout.points[i].x} cy={layout.points[i].y} r={layout.unit * 0.39}
+          fill="none" stroke="currentColor" strokeWidth={layout.unit * 0.08} />
       ))}
       {layout.points.map(({ x, y, symbol }, i) => (
         <circle key={i} cx={x} cy={y} r={layout.unit * (symbol === 'Cu' ? 0.3 : 0.22)} fill={'var(--' + symbol + ')'} />
@@ -35,13 +47,17 @@ const control = 'inline-flex min-h-11 min-w-11 items-center justify-center round
 export default function LinkedMaps({ entries, pair, onChange }: Props) {
   const [a, b] = pair
   const key = a.slug + ',' + b.slug
-  const [result, setResult] = useState<{ key: string; maps?: Layout[] }>()
+  const [result, setResult] = useState<{ key: string; maps?: Layout[]; differences?: Set<number>[] }>()
+  const options = presets.filter(([, left, right]) => [left, right].every(id => entries.some(entry => entry.slug === id)))
+  const active = options.find(([, left, right]) => [left, right].includes(a.slug) && [left, right].includes(b.slug))
+  const [highlight, setHighlight] = useState(false)
   const [matched, setMatched] = useState(true)
   const [detail, setDetail] = useState<MapIdentity>()
   const [position, setPosition] = useState({ ...origin, key })
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const { zoom, x, y } = position.key === key ? position : origin
   const maps = result?.key === key ? result.maps : undefined
+  const marks = highlight && maps ? result?.differences : undefined
   const elements = new Set((a.formula + b.formula).match(/[A-Z][a-z]?/g))
   const swap = () => onChange([b.slug, a.slug])
 
@@ -49,8 +65,11 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
     const controller = new AbortController()
     const { signal } = controller
     import('@/lib/map-layout')
-      .then(({ loadMap }) => Promise.all([loadMap(a.path, signal), loadMap(b.path, signal)]))
-      .then(maps => { if (!signal.aborted) setResult({ key, maps }) })
+      .then(async ({ loadMap, mapDifferences }) => {
+        const maps = await Promise.all([loadMap(a.path, signal), loadMap(b.path, signal)])
+        return { maps, differences: mapDifferences(maps) }
+      })
+      .then(data => { if (!signal.aborted) setResult({ key, ...data }) })
       .catch(() => { if (!signal.aborted) setResult({ key }) })
     return () => controller.abort()
   }, [a.path, b.path, key])
@@ -66,6 +85,22 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
 
   return (
     <div className={styles.board + ' bg-panel'}>
+      {options.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-4 border-b border-hairline bg-wash px-3 py-2 text-sm sm:px-5">
+          <label className="inline-flex min-w-0 items-center gap-2 font-medium">
+            Preset
+            <select className="min-h-11 min-w-0 rounded-md border border-hairline bg-panel px-2"
+              value={active?.[0] ?? ''} onChange={event => {
+                const preset = options.find(([label]) => label === event.target.value)
+                if (preset) onChange(preset.slice(1, 3))
+              }}>
+              <option value="" disabled>Choose a pair</option>
+              {options.map(([label]) => <option key={label}>{label}</option>)}
+            </select>
+          </label>
+          <p className="min-w-0 flex-1 basis-64 text-ink-muted">{active?.[3]}</p>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline p-2 sm:px-5">
         <div className="flex rounded-lg border border-hairline p-0.5">
           {['Match bond lengths', 'Fit each map'].map((label, i) => (
@@ -74,6 +109,8 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
               onClick={() => { setMatched(!i); resize(1) }}>{label}</button>
           ))}
         </div>
+        <button className={control + ' border border-hairline px-3 aria-pressed:bg-ink aria-pressed:text-surface'}
+          disabled={!maps} aria-pressed={highlight} onClick={() => setHighlight(!highlight)}>Highlight differences</button>
         <button className={control + ' gap-2 px-3 text-accent'} aria-label="Swap compounds" onClick={swap}>
           <ArrowLeftRight size={17} /> Swap
         </button>
@@ -124,7 +161,7 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
                 {layout ? (
                   <svg viewBox="0 0 480 280" role="img" aria-label={entry.name + ' heavy atom map'}>
                     <g transform={`translate(${240 + x} ${140 + y}) scale(${scale * zoom})`}>
-                      <Graph layout={layout} />
+                      <Graph layout={layout} marks={marks?.[i]} />
                     </g>
                   </svg>
                 ) : (
@@ -156,6 +193,9 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
         </div>
       </div>
       <p className="px-3 py-3 text-xs leading-relaxed text-ink-muted sm:px-5" role="status">
+        {marks && <span className="mb-1 block font-medium text-ink">
+          Rings (A {marks[0].size} · B {marks[1].size}) mark atoms whose element and neighbor pattern within three bonds is absent from the other map. Repeated patterns count as a match regardless of frequency.
+        </span>}
         {!maps ? (result?.key === key ? 'Linked view unavailable. Original maps use independent scales.' : 'Loading linked maps…')
           : matched ? 'Median bond lengths match across drawings.' : 'Each map fits its own frame.'}
         {zoom > 1 && ' Drag or use the arrow keys on either map to pan both.'}

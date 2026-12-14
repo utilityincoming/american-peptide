@@ -5,6 +5,8 @@ export const collections = [
   { key: 'vasopressin', label: 'Vasopressin and analogues', members: ['vasopressin', 'desmopressin', 'terlipressin'] },
   { key: 'somatostatin', label: 'Somatostatin and analogues', members: ['somatostatin', 'octreotide', 'lanreotide'] },
   { key: 'gnrh', label: 'GnRH agonists', members: ['gonadorelin', 'goserelin', 'nafarelin', 'histrelin', 'leuprolide', 'triptorelin', 'buserelin'] },
+  { key: 'angiotensins', label: 'Angiotensins', members: ['angiotensin-i', 'angiotensin-ii', 'angiotensin-iii', 'angiotensin-iv', 'angiotensin-1-7'] },
+  { key: 'gnrh-antagonists', label: 'GnRH antagonists', members: ['cetrorelix', 'ganirelix', 'degarelix', 'abarelix'] },
   { key: 'oxytocin', label: 'Oxytocin and carbetocin', members: ['oxytocin', 'carbetocin'] },
   { key: 'enkephalins', label: 'Enkephalins', members: ['leu-enkephalin', 'met-enkephalin'] },
   { key: 'sensory', label: 'Sensory signaling', members: ['bradykinin', 'substance-p'] },

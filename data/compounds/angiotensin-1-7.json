@@ -1,0 +1,190 @@
+{
+  "name": "Angiotensin-(1-7)",
+  "slug": "angiotensin-1-7",
+  "pubchemCid": {
+    "value": 123805,
+    "source": "pubchem:123805"
+  },
+  "molecularFormula": {
+    "value": "C41H62N12O11",
+    "source": "pubchem:123805"
+  },
+  "molecularWeight": {
+    "value": 899.0,
+    "source": "pubchem:123805",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "unavailable": true,
+    "reason": "US approval unresolved. No exact ingredient match for Angiotensin-(1-7) in the Drugs@FDA and Orange Book product files reviewed on 2026-12-14."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22angiotensin-%281-7%29%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 10,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT03604289",
+        "title": "Angiotensin 1-7 in Obesity Hypertension",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Obesity",
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02646475",
+        "title": "Metabolic Effects of Angiotensin-(1-7)",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Insulin Resistance",
+          "Hypertension",
+          "Metabolic Cardiovascular Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03252093",
+        "title": "Evaluation of the Safety and Efficacy of Ang-(1-7) to Enhance Cognitive Function in Participants Undergoing CABG",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Coronary Artery Bypass Surgery",
+          "Cognitive Impairment"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04570501",
+        "title": "Angiotensin (1-7) for the Treatment of COVID-19 in Hospitalized Patients",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Covid19"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02591173",
+        "title": "Blood Pressure Lowering Effects of Angiotensin-(1-7) in Primary Autonomic Failure",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Autonomic Nervous System Disorders",
+          "Pure Autonomic Failure",
+          "Shy-Drager Syndrome",
+          "Orthostatic Hypotension, Dysautonomic"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06482853",
+        "title": "Cardiovascular Effects of Angiotensin-(1-7) in Obesity Hypertension",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05301192",
+        "title": "Angiotensin-(1-7) Cardiovascular Effects in Aging",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Aging"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04633772",
+        "title": "Use of Angiotensin-(1-7) in COVID-19",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infection, Coronavirus",
+          "Respiratory Failure"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03777215",
+        "title": "Angiotensin-(1-7) and Energy Expenditure in Human Obesity",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03159988",
+        "title": "Angiotensin (1-7) Treatment to Improve Cognitive Functioning in Heart Failure Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "SUSPENDED",
+        "conditions": [
+          "Chronic Heart Failure",
+          "Cognitive Impairment"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=42932510",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "42932510",
+        "title": "Angiotensin-(1-7) and ACE2 in maternal obesity: a pathway to protection.",
+        "year": "2026",
+        "journal": "Am J Physiol Heart Circ Physiol",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

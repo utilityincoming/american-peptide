@@ -1,0 +1,375 @@
+{
+  "name": "Ganirelix",
+  "slug": "ganirelix",
+  "pubchemCid": {
+    "value": 16130957,
+    "source": "pubchem:16130957"
+  },
+  "molecularFormula": {
+    "value": "C80H113ClN18O13",
+    "source": "pubchem:16130957"
+  },
+  "molecularWeight": {
+    "value": 1570.3,
+    "source": "pubchem:16130957",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA204246"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:ANDA204246",
+    "note": "Fyremadel (ANDA204246) has a US prescription listing. Approval applies to the labeled product and indication."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22ganirelix%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 32,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00702273",
+        "title": "Follow-up Study of Frozen-thawed Embryo Transfer (FTET) Cycles After Cryopreservation of Embryos in Clinical Trial P05787 (P05716)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "In Vitro Fertilization"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00823602",
+        "title": "Agonist Gonadotropin-Releasing Hormone (GnRH) Versus Antagonist GnRH",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02069808",
+        "title": "Efficacy of Recombinant FSH/GnRH Antagonist Protocol With and Without LH Adjunct for Egg Bank Donation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Egg Donation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00724789",
+        "title": "Monitor the Incidence of Congenital Malformations in Infants of Women Who Have Been Treated With Ganirelix (Orgalutran®)(Study 38644)(P05966)(COMPLETED)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pregnancy",
+          "Neonates"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02635607",
+        "title": "Effectiveness and Safety Study of Fixed Versus Flexible of Gonadotropin-releasing Hormone Antagonist Protocol",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00461422",
+        "title": "Early Follicular Supplementation of Ganirelix in IVF 2004",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility",
+          "IVF Treatment"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01424618",
+        "title": "A Novel Approach to Endometrial Preparation in Recipients of Donor Eggs",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Implantation, Embryo"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01816321",
+        "title": "Corifollitropin Alfa Followed by Menotropin for Poor Ovarian Responders Trial",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility",
+          "Poor Ovarian Response"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04037605",
+        "title": "Hormonal Mechanisms of Sleep Restriction - Axis Study in Older Men and Postmenopausal Women",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Sleep Restriction"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00225433",
+        "title": "Luteal Phase FSH in the IVF Poor Responder",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03477929",
+        "title": "Cetrorelix and Ganirelix Flexible Protocol for (IVF)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Infertility/Sterility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00703014",
+        "title": "Pregnancy and Neonatal Follow-up of Ongoing Pregnancies Established in Clinical Trial P05787 (P05712)",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pregnancy",
+          "Neonates"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05751252",
+        "title": "Sub-therapeutic GnRH- Antagonist Treatment to Rectify LH Pulsatility in Lean Women With PCOS.",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01645241",
+        "title": "Evolutive Potential of Embryos Obtained From Oocytes After Luteal Phase Ovarian Stimulation",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "INFERTILITY",
+          "Fertility Preservation",
+          "Ovulation Induction",
+          "Vitrification",
+          "Oocyte Donation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00725491",
+        "title": "A Study to Assess the Efficacy and Safety of Ganirelix (Orgalutran®) Treatment in Chinese Women Undergoing Controlled Ovarian Stimulation for in Vitro Fertilization (IVF) or Intra Cytoplasmatic Sperm Injection (ICSI) (Study 38651)(P05703)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Controlled Ovarian Stimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03142893",
+        "title": "Hormonal Mechanisms of Sleep Restriction - Axis Study",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Sleep Restriction"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00780858",
+        "title": "Premature Luteinization Prevention by GnRH Antagonist in Patients Undergoing IUI",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03051087",
+        "title": "To Compare and Evaluate the Efficacy and Safety of Ganilever PFS(Prefilled Syringe) and Orgalutran®",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Controlled Ovarian Stimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04654741",
+        "title": "The Rate of Embryo Euploidy in Progestin-primed Ovarian Stimulation Cycles",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "IVF",
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01599494",
+        "title": "An Efficacy and Safety Study of Corifollitropin Alfa (MK-8962) in Contrast to Recombinant FSH for Use in Controlled Ovarian Stimulation of Indian Women (P07056, Also Known as MK-8962-029)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Infertility"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00988260",
+        "title": "Japanese Bridging Trial of Org 37462 (Study P05969)(COMPLETED)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Controlled Ovarian Stimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00823004",
+        "title": "Antagonist/Letrozole in Poor Responders",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Ovarian Stimulation"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01614067",
+        "title": "Delayed Start to Ovarian Stimulation",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Diminished Ovarian Reserve",
+          "Infertility",
+          "In Vitro Fertilization"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01153581",
+        "title": "Sex Hormones and Orthostatic Tolerance",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Orthostatic Intolerance"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00757185",
+        "title": "Compromised Microcirculation in Women With Polycystic Ovary Syndrome",
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Ovary Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=41142490",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "41142490",
+        "title": "Real-World Safety and Effectiveness of Ganirelix for Ovarian Stimulation in Chinese Women: A Multicenter, Prospective, Single-Arm, Observational Study.",
+        "year": "2025",
+        "journal": "Womens Health Rep (New Rochelle)",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

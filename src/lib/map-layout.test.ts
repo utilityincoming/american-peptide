@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { mapBase, mapSlugs } from './map-comparison'
-import { mapLayout } from './map-layout'
+import { mapDifferences, mapLayout } from './map-layout'
 
 it('frames every atom at a common median bond scale without reflecting or stretching the drawing', () => {
   for (const slug of mapSlugs) {
@@ -23,4 +23,21 @@ it('frames every atom at a common median bond scale without reflecting or stretc
 it('rejects incomplete assets instead of presenting them as matched maps', () => {
   expect(() => mapLayout('<svg/>')).toThrow()
   expect(() => mapLayout('<g data-atoms="2"></g>')).toThrow()
+})
+
+it('matches neighborhoods independent of point order and reverses highlights on swap', () => {
+  const read = (slug: string) => mapLayout(readFileSync('public' + mapBase(slug) + '-map.svg', 'utf8'))
+  for (const slug of mapSlugs) {
+    const map = read(slug)
+    expect(mapDifferences([map, { ...map, points: map.points.slice().reverse() }]).map(set => set.size), slug).toEqual([0, 0])
+  }
+  const a = read('cetrorelix')
+  const b = read('ganirelix')
+  const marks = mapDifferences([a, b])
+  expect(marks).toEqual(mapDifferences([b, a]).reverse())
+  for (const [i, map] of [a, b].entries()) {
+    expect(marks[i].size).toBeGreaterThan(0)
+    expect(marks[i].size).toBeLessThan(map.points.length)
+    expect(marks[i].has(map.points.findIndex(point => point.symbol === 'Cl'))).toBe(false)
+  }
 })

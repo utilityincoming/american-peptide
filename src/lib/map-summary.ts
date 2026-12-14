@@ -15,7 +15,7 @@ export type Molecule = {
   nct?: string
 }
 
-export const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319']]
+export const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319'], ['Cl', 'Chlorine', '#387d46']]
 
 export type MapIdentity = Pick<Molecule, 'slug' | 'name' | 'path' | 'cid' | 'formula' | 'mass'>
 

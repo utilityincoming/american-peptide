@@ -46,3 +46,33 @@ export async function loadMap(path: string, signal: AbortSignal) {
   if (!response.ok) throw new Error(path)
   return mapLayout(await response.text())
 }
+
+// Compare local connectivity, independent of atom order, translation and rotation.
+// Ignore dashed coordination contacts, just as for the bond scale.
+function neighborhoods({ points, paths }: ReturnType<typeof mapLayout>) {
+  const index = new Map(points.map(({ x, y }, i) => [x + ' ' + y, i]))
+  const neighbors = points.map(() => [] as number[])
+  for (const { d, contact } of paths) {
+    if (contact) continue
+    for (const [, x, y, u, v] of d.matchAll(/M([.\d]+) ([.\d]+)L([.\d]+) ([.\d]+)/g)) {
+      const a = index.get(Number(x) + ' ' + Number(y))
+      const b = index.get(Number(u) + ' ' + Number(v))
+      if (a === undefined || b === undefined) throw new Error('Unknown bond endpoint')
+      neighbors[a].push(b)
+      neighbors[b].push(a)
+    }
+  }
+  let keys = points.map(point => String(point.symbol))
+  for (let depth = 0; depth < 3; depth++) {
+    keys = neighbors.map((adjacent, i) => keys[i] + '(' + adjacent.map(j => keys[j]).sort().join(',') + ')')
+  }
+  return keys
+}
+
+export function mapDifferences(maps: ReturnType<typeof mapLayout>[]) {
+  const patterns = maps.map(neighborhoods)
+  return patterns.map((keys, i) => {
+    const other = new Set(patterns[1 - i])
+    return new Set(keys.flatMap((key, index) => other.has(key) ? [] : [index]))
+  })
+}

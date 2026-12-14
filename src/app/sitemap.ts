@@ -53,6 +53,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/research-atlas/collections', priority: 0.7 },
     { path: '/research-atlas/collections/incretins', priority: 0.7 },
     { path: '/research-atlas/collections/gnrh', priority: 0.7 },
+    { path: '/research-atlas/collections/angiotensins', priority: 0.7 },
+    { path: '/research-atlas/collections/gnrh-antagonists', priority: 0.7 },
     { path: '/research-atlas/collections/vasopressin', priority: 0.7 },
     { path: '/research-atlas/collections/somatostatin', priority: 0.7 },
     { path: '/research-atlas/collections/amylin', priority: 0.7 },

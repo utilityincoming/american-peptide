@@ -1,0 +1,75 @@
+{
+  "name": "Abarelix",
+  "slug": "abarelix",
+  "pubchemCid": {
+    "value": 16131215,
+    "source": "pubchem:16131215"
+  },
+  "molecularFormula": {
+    "value": "C72H95ClN14O14",
+    "source": "pubchem:16131215"
+  },
+  "molecularWeight": {
+    "value": 1416.1,
+    "source": "pubchem:16131215",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "approved-discontinued",
+    "applications": [
+      "NDA021320"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA021320",
+    "note": "Plenaxis (NDA021320) is listed as discontinued in the FDA Orange Book."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22abarelix%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 1,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00841113",
+        "title": "Abarelix Versus Goserelin Plus Bicalutamide in Patients With Advanced or Metastatic Prostate Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Prostate Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=20053189",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "20053189",
+        "title": "Abarelix and other gonadotrophin-releasing hormone antagonists in prostate cancer.",
+        "year": "2009",
+        "journal": "BJU Int",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}
