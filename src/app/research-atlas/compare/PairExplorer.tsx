@@ -5,6 +5,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, ArrowLeftRight, ArrowUpRight, Download, Search, ZoomIn, X } from 'lucide-react'
 import { stages } from '@/lib/catalog-evidence'
+import CopyComparison from '@/components/CopyComparison'
+import { mapHref, mapPair } from '@/lib/map-comparison'
+import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
 import type { EvidenceSnapshot } from '@/lib/evidence-snapshot'
 
@@ -24,7 +27,9 @@ const lanes = ['A', 'B']
 const select = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
 export default function PairExplorer({ entries }: { entries: Molecule[] }) {
-  const [ids, setIds] = useState(['semaglutide', 'liraglutide'])
+  const search = useAtlasSearch()
+  const ids = mapPair(new URLSearchParams(search).get('ids'))
+  const href = mapHref(ids)
   const viewer = useRef<HTMLDialogElement>(null)
   const [enlarged, setEnlarged] = useState(0)
   const [lane, setLane] = useState(1)
@@ -37,7 +42,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
   const elements = new Set(pair.flatMap(m => m.formula.match(/[A-Z][a-z]?/g) ?? []))
   function choose(i: number, slug: string) {
     if (ids.includes(slug)) return
-    setIds(ids.map((id, index) => index === i ? slug : id))
+    pushAtlasView(mapHref(ids.map((id, index) => index === i ? slug : id)))
   }
 
   return (
@@ -47,9 +52,14 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
       </Link>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="reference-heading">Compare molecular maps</h1>
-        <Link className="reference-button" href={comparisonHref(ids)}>Compare evidence <ArrowUpRight size={17} /></Link>
+        <div className="flex max-w-full flex-wrap items-center gap-3">
+          <div key={href} className="max-w-full rounded-md border border-hairline-strong bg-panel px-3 text-sm font-medium text-accent">
+            <CopyComparison href={href} subject="map comparison" />
+          </div>
+          <Link className="reference-button" href={comparisonHref(ids)}>Compare evidence <ArrowUpRight size={17} /></Link>
+        </div>
       </div>
-      <section id="maps" aria-label="Molecular maps" className="scroll-mt-24 border border-hairline-strong">
+      <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-24 border border-hairline-strong">
         <div className="relative grid grid-cols-2 divide-x divide-[#45617b] bg-[#102e4b] text-[#fffcf4]">
           {pair.map((m, i) => (
             <div key={i} className="flex min-w-0 flex-col">
@@ -71,7 +81,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
               </div>
             </div>
           ))}
-          <button className="absolute top-5 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-[#50768b] bg-[#102e4b] text-[#9af3ca] hover:bg-[#1c4867]" aria-label="Swap compounds" onClick={() => setIds([...ids].reverse())}><ArrowLeftRight size={19} /></button>
+          <button className="absolute top-5 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-[#50768b] bg-[#102e4b] text-[#9af3ca] hover:bg-[#1c4867]" aria-label="Swap compounds" onClick={() => pushAtlasView(mapHref([ids[1], ids[0]]))}><ArrowLeftRight size={19} /></button>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#cad8d9] bg-[#f4f2e9] px-4 py-3 text-xs text-[#102e4b] sm:px-6">
           {atoms.filter(([symbol]) => elements.has(symbol)).map(([symbol, label, color]) =>
@@ -88,11 +98,12 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
               <div aria-hidden className="my-2 h-1.5 bg-fill-strong"><div className="h-full bg-accent" style={{ width: 100 * m.mass / Math.max(...pair.map(item => item.mass)) + '%' }} /></div>
               <p className="mt-4 text-sm font-semibold">{phase(m)}</p>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">{m.evidence.studies} registered · {m.evidence.citations} citations</p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">Verified {m.evidence.verified}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">Record verified <time dateTime={m.evidence.verified}>{m.evidence.verified}</time></p>
             </article>
           ))}
         </div>
         <div className="reference-panel" aria-live="polite">
+          <p className="mb-1 text-xs font-semibold text-accent">Research use only</p>
           <strong>{pair[0].name} and {pair[1].name} differ by {Number(difference.toFixed(3))} Da.</strong> Mass bars share a linear scale. The highest phase in saved registry records does not establish efficacy or approval.
         </div>
       </section>
@@ -128,9 +139,11 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
           {matches.map(m => (
             <button key={m.slug} disabled={ids.includes(m.slug)} onClick={() => {
               choose(lane, m.slug)
-              document.getElementById('maps')?.scrollIntoView()
+              const maps = document.getElementById('maps')
+              maps?.focus({ preventScroll: true })
+              maps?.scrollIntoView()
             }} className="flex flex-col items-start gap-1 border-t-2 border-accent bg-wash p-3 text-left hover:bg-fill-strong disabled:border-ink">
-              <Image width={100} height={100} alt="" className="mb-2 w-full bg-[#fffcf4] object-contain" style={{height: 100}} src={m.path + '-thumb.svg'} unoptimized />
+              <Image width={100} height={100} alt="" className="mb-2 w-full bg-[#fffcf4] object-contain" style={{ height: 100 }} src={m.path + '-thumb.svg'} unoptimized />
               <span className="font-serif text-base font-semibold wrap-anywhere">{m.name}</span>
               <span className="text-xs text-ink-muted">{phase(m)}</span>
               <span className="mt-auto pt-2 text-xs font-medium text-accent">{ids.includes(m.slug) ? 'Selected · ' + lanes[ids.indexOf(m.slug)] : 'Use for ' + lanes[lane] + ' ↑'}</span>

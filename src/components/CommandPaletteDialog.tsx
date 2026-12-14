@@ -43,6 +43,7 @@ interface CommandItem {
 }
 
 const PAGES: CommandItem[] = [
+  { id: 'page-map-comparison', kind: 'page', label: 'Compare molecular maps', href: '/research-atlas/compare', keywords: 'atlas structure side by side peptide molecular weight mass pubchem svg' },
   { id: 'page-evidence-dates', kind: 'page', label: 'How evidence dates work', subtitle: 'Record reviews, retrieval dates and certificate limits', href: '/methodology#evidence-dates', keywords: 'verified verification overdue certificate coa dates evidence' },
   { id: 'page-compare', kind: 'page', label: COMPARE.label, subtitle: COMPARE.description, href: COMPARE.href, keywords: 'compare head to head comparison guides' },
   { id: 'page-tools', kind: 'page', label: 'Tools', href: '/tools', keywords: 'tools directory calculators lab' },

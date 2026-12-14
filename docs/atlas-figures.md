@@ -53,7 +53,7 @@ The incretin pages keep their interactive sequence views, compact receptor panel
 
 For an independent connectivity check, read the V2000 atom and bond blocks directly from PubChem. Drop hydrogens, numbering the remaining atoms from zero in file order. Encode each pair of indices smaller first as `i-j`. Sort pairs lexicographically, keeping type 6 contacts from `PUBCHEM_NONSTANDARDBOND` separate. Join the three comma-separated lists of element symbols, ordinary edges and contacts with `|` and hash the UTF-8 string with SHA-256. The tests reconstruct this signature from SVG colors and path endpoints for each map and thumbnail. Update the expected signatures only from reviewed deposits.
 
-## Local comparison prototype
+## Side-by-side molecular maps
 
 The comparison view at `/research-atlas/compare` combines 20 existing illustrated records with the 20 structure-only entries in `src/lib/atlas-expansion.ts`. For the latter, use the same PubChem input format and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --expanded`. The thumbnails and downloadable SVGs use the existing map generator. No new receptor or pathway assignments are implied.
 

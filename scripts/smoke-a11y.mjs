@@ -35,7 +35,7 @@ const PAGES = [
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
   '/glossary', '/glossary/dose-response', '/sources', '/sources/thymosin-alpha-1',
-  '/research-atlas', '/research-areas', '/research-areas/bioregulators',
+  '/research-atlas', '/research-atlas/compare', '/research-areas', '/research-areas/bioregulators',
   '/vendors', '/vendors/paramount-peptides', '/us-peptides',
   '/tools', '/tools/design-lab', '/tools/reconstitution-calculator', '/tools/coa-decoder',
   '/tools/calculator-beta', '/tools/blend-calculator',

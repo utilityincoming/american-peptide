@@ -11,6 +11,7 @@ import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import CompareBiophysicsPanel from '@/components/CompareBiophysicsPanel'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
 import type { Metadata } from 'next'
+import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { MAX_COMPARE, parseComparisonIds, comparisonHref } from '@/lib/comparison-ids'
 import ComparisonGuides from '@/components/ComparisonGuides'
 import { COMPARE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
@@ -84,7 +85,8 @@ export default async function ComparePage({ searchParams }: Props) {
   }
   const discovery = discoveryQuery(filters)
   const catalog = discovery ? '/catalog?' + discovery : '/catalog'
-  const pair = illustratedPair(peptides.map(p => p.slug))
+  const selectedSlugs = peptides.map(p => p.slug)
+  const pair = illustratedPair(selectedSlugs)
   const itemListLd =
     peptides.length >= 2
       ? {
@@ -162,6 +164,9 @@ export default async function ComparePage({ searchParams }: Props) {
                   <Link href="#comparison-evidence">Evidence and US status</Link>
                   <Link href="#find-compounds">Find another compound</Link>
                 </>
+              )}
+              {selectedSlugs.length === 2 && selectedSlugs.every(slug => mapSlugs.has(slug)) && (
+                <Link href={mapHref(selectedSlugs)}>Compare molecular maps</Link>
               )}
               <Link href="#comparison-guides">Comparison Guides</Link>
               <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
