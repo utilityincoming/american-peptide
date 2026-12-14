@@ -1,0 +1,451 @@
+{
+  "name": "Octreotide",
+  "slug": "octreotide",
+  "pubchemCid": {
+    "value": 448601,
+    "source": "pubchem:448601"
+  },
+  "molecularFormula": {
+    "value": "C49H66N10O10S2",
+    "source": "pubchem:448601"
+  },
+  "molecularWeight": {
+    "value": 1019.2,
+    "source": "pubchem:448601",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA208232"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA208232",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22octreotide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 29,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT02217826",
+        "title": "Single Dose Pharmacodynamic and Pharmacokinetic Study of DG3173",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00171613",
+        "title": "A Study of Octreotide Depot vs Saline Control in Pediatric Hypothalamic Obesity Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypothalamic Obesity"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02217800",
+        "title": "The Effect of Subcutaneous Infusions of 3 Doses of DG3173 on Growth Hormone Levels in Untreated Acromegalics",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02235987",
+        "title": "Single Dose Pharmacology Study of DG3173 and Octreotide in Acromegalic Patients.",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02111044",
+        "title": "Phase II Study With ITF2984 in Acromegalic Patients",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03734627",
+        "title": "Gastrointestinal Nutrient Transit and Enteroendocrine Function After Upper Gastrointestinal Surgery",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Esophageal Cancer",
+          "Nutrition Disorders",
+          "Appetite Disorders",
+          "Dumping Syndrome",
+          "Delayed Gastric Emptying",
+          "Surgery"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04028323",
+        "title": "Functional MRI-based Assessment of Terlipressin vs. Octreotide on Renal Function in Cirrhotic Patients With Acute Variceal Bleeding (CHESS1903)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Renal Function Disorder",
+          "Acute Variceal Bleeding"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04353193",
+        "title": "Hemodynamic Profile of Terlipressin and Octreotide in Patients With Cirrhosis and Portal Hypertension. A Randomised, Single Blinded Clinical Trial.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Liver Cirrhosis Portal"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02333565",
+        "title": "Combination of Everolimus and Octreotide LAR in Aggressive Recurrent Meningiomas",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Recurrent Meningiomas",
+          "Resistant Meningiomas"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00521300",
+        "title": "Preoperative Octreotide Treatment of Acromegaly",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01295060",
+        "title": "Long-term Safety and Efficacy Study of Octreotide Implant in Patients With Acromegaly",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05477576",
+        "title": "Study of RYZ101 Compared With SOC in Pts w Inoperable SSTR+ Well-differentiated GEP-NET That Has Progressed Following 177Lu-SSA Therapy",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "GEP-NET",
+          "Gastroenteropancreatic Neuroendocrine Tumor",
+          "Gastroenteropancreatic Neuroendocrine Tumor Disease",
+          "Neuroendocrine Tumors",
+          "Carcinoid",
+          "Carcinoid Tumor",
+          "Pancreatic NET"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06865677",
+        "title": "Sacituzumab Govitecan for Relapsed Ovarian, Endometrial, and Cervical Carcinomas",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Recurrent Platinum Resistant Epithelial Ovarian Carcinoma",
+          "Recurrent Epithelial Endometrial Carcinoma",
+          "Recurrent Epithelial Cervical Carcinoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01561066",
+        "title": "Autologous Fibrin Glues for Fistulas Closure",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Enterocutaneous Fistulas",
+          "Intra-abdominal Infection"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00399893",
+        "title": "Octreotide Therapy in Children and Young Adults With Prader-Willi Syndrome (PWS)",
+        "phases": [
+          "NA"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Prader-Willi Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03179995",
+        "title": "Trial Using Octreotide to Enhance Liver Recovery After Hepatectomy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Major Liver Resection"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00223691",
+        "title": "Treatment of Orthostatic Hypotension in Autonomic Failure",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Autonomic Failure",
+          "Orthostatic Hypotension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02457156",
+        "title": "Cattell-Warren Versus Blumgart Techniques of Pancreatico-jejunostomy Following Pancreato-duodenectomy",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Pancreatic Cancer"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00966355",
+        "title": "Comparison of Terlipressin, Somatostatin, and Octreotide for Control of Variceal Bleeding",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Variceal Bleeding, Cirrhosis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02977897",
+        "title": "Fecal Calprotectin Levels in Mycophenolate Mofetil Induced Diarrhea and Treatment With Octreotide",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Diarrhea",
+          "Immunosuppression"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01229943",
+        "title": "Everolimus and Octreotide Acetate With or Without Bevacizumab in Treating Patients With Locally Advanced or Metastatic Pancreatic Neuroendocrine Tumors That Cannot Be Removed by Surgery",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Advanced Pancreatic Neuroendocrine Tumor",
+          "Locally Advanced Pancreatic Neuroendocrine Tumor",
+          "Pancreatic Gastrinoma",
+          "Pancreatic Neuroendocrine Tumor G1",
+          "Pancreatic Neuroendocrine Tumor G2",
+          "Pancreatic Vipoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00002253",
+        "title": "A Multicenter Placebo-Controlled Double Blind Study to Evaluate the Efficacy and Safety of Sandostatin ( SMS 201-995 ) in Patients With Acquired Immunodeficiency Related Diarrhea Who Were Either \"Responders\" or \"Non-Responders\" in a Prior Placebo-Controlled Double-Blind Sandostatin Study.",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diarrhea",
+          "HIV Infections"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02920567",
+        "title": "Impact of Prophylactic Octreotide to Pancreatic Exocrine Secretion",
+        "phases": [
+          "NA"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Periampullary Tumors"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00332969",
+        "title": "Efficacy of Octreotide Treatment in Patients With Primary Inoperable Thymoma",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Thymoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00006269",
+        "title": "Octreotide in the Prevention of Diarrhea in Patients Receiving Irinotecan for Metastatic Colon Cancer",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Colorectal Cancer",
+          "Diarrhea"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A37088017%20OR%20EXT_ID%3A42478204%20OR%20EXT_ID%3A42515664%20OR%20EXT_ID%3A40933598%20OR%20EXT_ID%3A41647114%20OR%20EXT_ID%3A40734855%20OR%20EXT_ID%3A40629899%20OR%20EXT_ID%3A40809663%20OR%20EXT_ID%3A41878918%20OR%20EXT_ID%3A37211679%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 10,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "37088017",
+        "title": "Targeting neuroendocrine tumors with octreotide and lanreotide: Key points for clinical practice from NET specialists.",
+        "year": "2023",
+        "journal": "Cancer Treat Rev",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42478204",
+        "title": "Octreotide in the management of chyle leaks after head and neck surgery: a systematic review of cohort studies.",
+        "year": "2026",
+        "journal": "J Laryngol Otol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42515664",
+        "title": "Efficacy and Safety of Octreotide for Gastrointestinal Bleeding Due to Portal Hypertension in Children-A Systematic Review.",
+        "year": "2026",
+        "journal": "Pharmaceuticals (Basel)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40933598",
+        "title": "Octreotide and direct/indirect lung injury.",
+        "year": "2025",
+        "journal": "Res Pharm Sci",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41647114",
+        "title": "Octreotide long-acting release in the treatment of autosomal dominant polycystic kidney disease: a meta-analysis.",
+        "year": "2025",
+        "journal": "Front Endocrinol (Lausanne)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40734855",
+        "title": "Choosing Wisely: A Systematic Review of Terlipressin Versus Octreotide for Variceal Bleeding.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40629899",
+        "title": "The use of octreotide in pediatric patients: Practical applications for gastrointestinal disorders and beyond: A narrative review.",
+        "year": "2025",
+        "journal": "Nutr Clin Pract",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40809663",
+        "title": "Choosing the Right Vasoactive Agent in Acute Variceal Bleeding in Cirrhotic Patients: A Review of Terlipressin vs. Octreotide Outcomes.",
+        "year": "2025",
+        "journal": "Cureus",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41878918",
+        "title": "[Optimal timing for octreotide administration in adult patients with chylothorax: A scoping review].",
+        "year": "2026",
+        "journal": "Nutr Hosp",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "37211679",
+        "title": "Octreotide and Octreotide-derived delivery systems.",
+        "year": "2023",
+        "journal": "J Drug Target",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

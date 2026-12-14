@@ -1,0 +1,187 @@
+{
+  "name": "Angiotensin II",
+  "slug": "angiotensin-ii",
+  "pubchemCid": {
+    "value": 172198,
+    "source": "pubchem:172198"
+  },
+  "molecularFormula": {
+    "value": "C50H71N13O12",
+    "source": "pubchem:172198"
+  },
+  "molecularWeight": {
+    "value": 1046.2,
+    "source": "pubchem:172198",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "ANDA216966"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:ANDA216966",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22angiotensin+ii%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 5,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT05824767",
+        "title": "Serum Biomarkers to Predict Response to Angiotensin II in Septic Shock",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Septic Shock",
+          "Vasodilatory Shock"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04529005",
+        "title": "Angiotensin II in the Perioperative Management of Hypotension in Kidney Transplant Recipients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Shock, Surgical",
+          "Shock",
+          "Hypotension and Shock",
+          "Kidney Transplant; Complications",
+          "Intraoperative Hypotension",
+          "Postoperative Hypotension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00711789",
+        "title": "Angiotensin in Septic Kidney Injury Trial",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Acute Renal Failure",
+          "Sepsis",
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01502787",
+        "title": "Comparison of Nebivolol and Metoprolol With Exercise and Angiotensin II in Hypertensive Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06746753",
+        "title": "Mechanistic Assessment of Norepinephrine Therapy vs. Angiotensin-II in Septic Shock",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Septic Shock"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A41942842%20OR%20EXT_ID%3A43172595%20OR%20EXT_ID%3A43165026%20OR%20EXT_ID%3A42792698%20OR%20EXT_ID%3A43028189%20OR%20EXT_ID%3A43170156%20OR%20EXT_ID%3A42276941%20OR%20EXT_ID%3A42261794%20OR%20EXT_ID%3A42061711%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 9,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "41942842",
+        "title": "An overview of reviews of Angiotensin II in distributive shock.",
+        "year": "2026",
+        "journal": "BMC Anesthesiol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "43172595",
+        "title": "Angiotensin II type 1 receptor PET imaging.",
+        "year": "2026",
+        "journal": "Pharmacol Res",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "43165026",
+        "title": "Angiotensin II as upstream modulator of atherosclerosis and venous thromboembolism: mechanisms and therapeutic implications.",
+        "year": "2026",
+        "journal": "Mol Biol Rep",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42792698",
+        "title": "Physical Exercise and Angiotensin II Receptors: A Systematic Review.",
+        "year": "2026",
+        "journal": "Biomedicines",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "43028189",
+        "title": "Angiotensin II-Induced Cardiac Fibrosis: Genomic and Molecular Drivers, Emerging Biomarkers and Therapeutic Perspectives.",
+        "year": "2026",
+        "journal": "Int J Mol Sci",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "43170156",
+        "title": "From neurohormonal stress to metabolic failure: Angiotensin II, PPARα and myocardial fatty acid metabolism in heart failure (Review).",
+        "year": "2027",
+        "journal": "Int J Mol Med",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42276941",
+        "title": "Advances in Cardiovascular Pharmacotherapy. VIII. Angiotensin II in Vasodilatory Shock.",
+        "year": "2026",
+        "journal": "J Cardiothorac Vasc Anesth",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42261794",
+        "title": "Role of Angiotensin II as a Vasoactive Agent to Treat Distributive Shock With a Focus on Preliminary Data in Pediatric-Aged Patients.",
+        "year": "2026",
+        "journal": "Paediatr Anaesth",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42061711",
+        "title": "Angiotensin II in the treatment of distributive shock and identification of clinical profiles with greater therapeutic benefit.",
+        "year": "2026",
+        "journal": "Rev Esp Anestesiol Reanim (Engl Ed)",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

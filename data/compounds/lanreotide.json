@@ -1,0 +1,370 @@
+{
+  "name": "Lanreotide",
+  "slug": "lanreotide",
+  "pubchemCid": {
+    "value": 6918011,
+    "source": "pubchem:6918011"
+  },
+  "molecularFormula": {
+    "value": "C54H69N11O10S2",
+    "source": "pubchem:6918011"
+  },
+  "molecularWeight": {
+    "value": 1096.3,
+    "source": "pubchem:6918011",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA022074"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA022074",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22lanreotide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 20,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT06807437",
+        "title": "Lanreotide Versus Placebo Before Surgery to Prevent a Surgical Complication Called a Pancreatic Fistula",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Pancreatic Carcinoma",
+          "Pancreatic Neoplasm"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01616927",
+        "title": "Study of Lanreotide to Treat Polycystic Kidney Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Autosomal Dominant Polycystic Kidney Disease (ADPKD)"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03043664",
+        "title": "Study of Pembrolizumab With Lanreotide Depot for Gastroenteropancreatic Neuroendocrine Tumors",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Gastroenteropancreatic Neuroendocrine Tumors"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05477576",
+        "title": "Study of RYZ101 Compared With SOC in Pts w Inoperable SSTR+ Well-differentiated GEP-NET That Has Progressed Following 177Lu-SSA Therapy",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "GEP-NET",
+          "Gastroenteropancreatic Neuroendocrine Tumor",
+          "Gastroenteropancreatic Neuroendocrine Tumor Disease",
+          "Neuroendocrine Tumors",
+          "Carcinoid",
+          "Carcinoid Tumor",
+          "Pancreatic NET"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02351128",
+        "title": "Treatment of Unresecable and/or Metastatic Merkel Cell Carcinoma by Somatostatine Analogues",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Carcinoma, Merkel Cell"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00771888",
+        "title": "Open-Label Extension of LOCKCYST Trial",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Polycystic Liver Disease",
+          "Hepatomegaly",
+          "Liver Diseases",
+          "Polycystic Kidney",
+          "Autosomal Dominant"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02493517",
+        "title": "Efficacy and Safety of Lanreotide Autogel® 60, 90 or 120 mg With Lanreotide 40 mg Prolonged Release (PR) in Acromegaly",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02288377",
+        "title": "A Study Evaluating Lanreotide as Maintenance Therapy in Patients With Non-Resectable Duodeno-Pancreatic Neuroendocrine Tumors (REMINET)",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Metastatic/Locally Advanced, Non-resectable, Duodeno-pancreatic Neuroendocrine Tumours"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05048901",
+        "title": "Cabozantinib and Lanreotide as Treatment for Gastroenteropancreatic Neuroendocrine Tumors",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Neuroendocrine Tumors,Gastroenteropancreatic"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02973204",
+        "title": "Circulating Tumor Cells and Tumor DNA in HCC and NET",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Carcinoma, Hepatocellular",
+          "Neuroendocrine Tumors"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03012594",
+        "title": "Lanreotide in the Treatment of Small Bowel Motility Disorders",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Gastrointestinal Motility Disorder",
+          "Intestinal Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04427787",
+        "title": "A Trial Aiming to Assess the Safety and Activity of the Combination of Cabozantinib Plus Lanreotide in GEP and NET",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Metastatic Well Differentiated Neuroendocrine Neoplasm",
+          "Neuroendocrine Tumors"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02127437",
+        "title": "Lanreotide In Polycystic Kidney Disease Study",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Autosomal Dominant Polycystic Kidney Disease (ADPKD"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02075606",
+        "title": "Circulating Tumour Cells in Somatuline Autogel Treated NeuroEndocrine Tumours Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "NeuroEndocrine Tumours"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00774930",
+        "title": "An Efficacy and Safety Study of Somatuline Depot (Lanreotide) Injection to Treat Carcinoid Syndrome",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Carcinoid Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00565097",
+        "title": "Lanreotide as Treatment of Polycystic Livers",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Polycystic Liver Disease",
+          "Hepatomegaly",
+          "Liver Diseases",
+          "Polycystic Kidney, Autosomal Dominant"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01861717",
+        "title": "A Pilot Study of Pre- and Post-operative Use of Somatuline Depot.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Acromegaly"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02054637",
+        "title": "Resolving Bile Reflux by Lanreotide in Patients With Roux-en-Y Gastrojejunostomy",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Acid Reflux Esophagitis",
+          "Non-acid Reflux Esophagitis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04065165",
+        "title": "Lanreotide Combined With Telotristat Ethyl or Placebo for the First-line Treatment in Patients With Advanced Well Differentiated Small Intestinal Neuroendocrine Tumours (siNET) With Highly-functioning Carcinoid Syndrome",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Small Intestinal NET",
+          "Carcinoid Heart Disease"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03946527",
+        "title": "LAnreotide in Metastatic Pheochromocytoma / PARAganglioma (LAMPARA)",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Paraganglioma",
+          "Pheochromocytoma"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A37088017%20OR%20EXT_ID%3A38847075%20OR%20EXT_ID%3A30582380%20OR%20EXT_ID%3A30209440%20OR%20EXT_ID%3A27619395%20OR%20EXT_ID%3A27822010%20OR%20EXT_ID%3A28947880%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 7,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "37088017",
+        "title": "Targeting neuroendocrine tumors with octreotide and lanreotide: Key points for clinical practice from NET specialists.",
+        "year": "2023",
+        "journal": "Cancer Treat Rev",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "38847075",
+        "title": "An update on the safety of lanreotide autogel for the treatment of patients with neuroendocrine tumors.",
+        "year": "2024",
+        "journal": "Expert Opin Drug Saf",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "30582380",
+        "title": "The safety of lanreotide for neuroendocrine tumor.",
+        "year": "2019",
+        "journal": "Expert Opin Drug Saf",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "30209440",
+        "title": "An update of lanreotide acetate for treatment of adults with carcinoid syndrome.",
+        "year": "2018",
+        "journal": "Drugs Today (Barc)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "27619395",
+        "title": "Lanreotide Depot: An Antineoplastic Treatment of Carcinoid or Neuroendocrine Tumors.",
+        "year": "2016",
+        "journal": "J Gastrointest Cancer",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "27822010",
+        "title": "Clinical utility of lanreotide Autogel® in gastroenteropancreatic neuroendocrine tumors.",
+        "year": "2016",
+        "journal": "Drug Des Devel Ther",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "28947880",
+        "title": "Current treatment options for gastroenteropancreatic neuroendocrine tumors with a focus on the role of lanreotide.",
+        "year": "2017",
+        "journal": "Contemp Oncol (Pozn)",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

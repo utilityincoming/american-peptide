@@ -10,4 +10,6 @@ export const expandedMaps = [
   'thymogen', 'triptorelin', 'vasopressin', 'vesugen', 'vilon',
   'exenatide', 'mazdutide', 'petrelintide',
   'leuprolide', 'glucagon', 'ghk',
+  'desmopressin', 'terlipressin', 'octreotide', 'lanreotide',
+  'goserelin', 'nafarelin', 'histrelin', 'angiotensin-ii',
 ] as const

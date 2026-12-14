@@ -1,0 +1,437 @@
+{
+  "name": "Desmopressin",
+  "slug": "desmopressin",
+  "pubchemCid": {
+    "value": 5311065,
+    "source": "pubchem:5311065"
+  },
+  "molecularFormula": {
+    "value": "C46H64N14O12S2",
+    "source": "pubchem:5311065"
+  },
+  "molecularWeight": {
+    "value": 1069.2,
+    "source": "pubchem:5311065",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA019955"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA019955",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22desmopressin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 46,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT04420585",
+        "title": "Desmopressin for Bedwetting in Children With SCD",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Nocturnal Enuresis",
+          "Anemia, Sickle Cell"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04103034",
+        "title": "A SAD/MAD Study of Safety, Tolerability and Pharmacologic Activity of BT200 in Normal Volunteers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cerebrovascular Stroke",
+          "Large-Artery Atherosclerosis (Embolus/Thrombosis)",
+          "Intracranial Arteriosclerosis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05467033",
+        "title": "Safety Outcomes Post Kidney Biopsy - Randomized Clinical Evaluation of Efficacy of Desmopressin",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Kidney Biopsy"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00230594",
+        "title": "Desmopressin Response in the Young",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Primary Nocturnal Enuresis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01994330",
+        "title": "Severe Aortic Stenosis and Acquired Von Willebrand´s Disease: The Impact of Desmopressin in Valve-Replacement Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acquired Von Willebrand Disease Secondary to Severe Aortic Stenosis",
+          "Heye´s Syndrome",
+          "Severe Aortic Stenosis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01262456",
+        "title": "Investigation of the Superiority Effect of Orally Disintegrating Desmopressin Tablets to Placebo in Terms of Night Voids Reduction in Nocturia Adult Male Patients",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00885924",
+        "title": "Desmopressin as Treatment for Postoperative Bleeding After Cardiac Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Hemorrhage",
+          "Postoperative Blood Loss"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02262936",
+        "title": "Comparison Between Desmopressin and Fesoterodine for Treatment of Night Time Voiding in Women Aged 65 and Older",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00902655",
+        "title": "Desmopressin in the Treatment of Mixed Nocturia With Nocturnal Polyuria and Low Nocturnal Bladder Capacity",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06020456",
+        "title": "Genetic Factors of the Desmopressin Response in Carriers of Hemophilia A",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Carrier of Hemophilia A",
+          "Desmopressin",
+          "Factor VIII Deficiency"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT05945420",
+        "title": "Adding Desmopressin to Tamsulosin for Treatment of BPH",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Nocturnal Polyurea in Patients With BPH"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02584231",
+        "title": "Pharmacokinetics and Pharmacodynamics of Desmopressin Oral Lyophilisate Formulation in the Paediatric Population",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Monosymptomatic Nocturnal Enuresis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00902057",
+        "title": "Desmopressin for Bleeding Related to Low Body Temperature",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Hypothermia Induced Impairment of Primary Haemostasis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01184859",
+        "title": "Comparative Trial to Investigate the Dose-Response of 4 Different Dose Levels of Minirin Melt and Placebo",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT02506023",
+        "title": "Characterization of Laboratory Response to DDAVP in Adult Hemophilia A Carriers",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hemophilia A"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01779466",
+        "title": "Daytime Impact Sleep Study",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01582542",
+        "title": "Desmopressin for Improving Nocturnal Enuresis in Patients After Radical Cystectomy With Bladder Reconstruction",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Nocturnal Enuresis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT03676361",
+        "title": "To Evaluate the Renal Tubular Function Pre and Post Nephrectomy in Living Donors",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Kidney Damage"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00477490",
+        "title": "Efficacy and Safety of Desmopressin Melt for the Treatment of Nocturia",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01078753",
+        "title": "Study With Two Different Doses of Desmopressin Orally Lyophilisate Tablet With Nocturnal Enuresis",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturnal Enuresis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT01552343",
+        "title": "Study Investigating the Impact Burden of Nocturia Using the Nocturia Impact Diary",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturia"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT04569591",
+        "title": "DDAVP for Pituitary Adenoma",
+        "phases": [
+          "NA"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Cushing's Disease",
+          "Pituitary Adenoma"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07840313",
+        "title": "Prophylactic Desmopressin Before Native Kidney Biopsy in Severe Renal Impairment",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Severe Renal Impairment"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT07292753",
+        "title": "Vitamin D Versus Desmopressin Versus Combination Therapy in Children With Primary Monosymptomatic Nocturnal Enuresis and Vitamin D Deficiency",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Nocturnal Enuresis",
+          "Vitamin D Deficiency"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT06635629",
+        "title": "Desmopressin Stimulation Test Performance in ACTH-Dependent Cushing Syndrome",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Cushing Syndrome"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A42896092%20OR%20EXT_ID%3A43169476%20OR%20EXT_ID%3A42960364%20OR%20EXT_ID%3A42864513%20OR%20EXT_ID%3A42719070%20OR%20EXT_ID%3A41333971%20OR%20EXT_ID%3A41863889%20OR%20EXT_ID%3A41377554%20OR%20EXT_ID%3A40728007%20OR%20EXT_ID%3A40723839%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 10,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "42896092",
+        "title": "Desmopressin (DDAVP): indications and practicalities.",
+        "year": "2026",
+        "journal": "Swiss Med Wkly",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "43169476",
+        "title": "Predicting desmopressin response in inherited bleeding disorders.",
+        "year": "2026",
+        "journal": "Res Pract Thromb Haemost",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42960364",
+        "title": "Desmoda: The latest US FDA-approved oral desmopressin solution for all age groups.",
+        "year": "2026",
+        "journal": "Saudi J Anaesth",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42864513",
+        "title": "Use of Desmopressin in Spontaneous Nontraumatic Intracerebral Hemorrhage Among Patients Taking Antiplatelet Therapy: Systematic Review and Bayesian Meta-analysis.",
+        "year": "2026",
+        "journal": "Neurocrit Care",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "42719070",
+        "title": "Efficacy of desmopressin in reducing post-procedural bleeding among chronic kidney disease patients: a systematic review and meta-analysis.",
+        "year": "2026",
+        "journal": "Front Med (Lausanne)",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41333971",
+        "title": "The Role of Desmopressin in Kidney Biopsies: A Narrative Review.",
+        "year": "2025",
+        "journal": "Can J Kidney Health Dis",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41863889",
+        "title": "Desmopressin for antiplatelet-associated traumatic intracranial hemorrhage: A systematic review.",
+        "year": "2026",
+        "journal": "Clin Neurol Neurosurg",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "41377554",
+        "title": "Haemostasis and beyond: The expanding role of desmopressin in intensive care.",
+        "year": "2025",
+        "journal": "World J Crit Care Med",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40728007",
+        "title": "Desmopressin for nocturnal enuresis in children.",
+        "year": "2025",
+        "journal": "Cochrane Database Syst Rev",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "40723839",
+        "title": "A Review of Desmopressin Use in Bleeding Disorders: An Unsung Hero?",
+        "year": "2025",
+        "journal": "Biomolecules",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}

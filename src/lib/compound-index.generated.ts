@@ -8,6 +8,7 @@ import c_ahk_cu from '../../data/compounds/ahk-cu.json'
 import c_alpha_klotho from '../../data/compounds/alpha-klotho.json'
 import c_amycretin from '../../data/compounds/amycretin.json'
 import c_amylin from '../../data/compounds/amylin.json'
+import c_angiotensin_ii from '../../data/compounds/angiotensin-ii.json'
 import c_aod_9604 from '../../data/compounds/aod-9604.json'
 import c_apelin_13 from '../../data/compounds/apelin-13.json'
 import c_apitegromab from '../../data/compounds/apitegromab.json'
@@ -31,6 +32,7 @@ import c_cjc_1295_no_dac from '../../data/compounds/cjc-1295-no-dac.json'
 import c_cjc_1295_with_dac from '../../data/compounds/cjc-1295-with-dac.json'
 import c_cortagen from '../../data/compounds/cortagen.json'
 import c_dermorphin from '../../data/compounds/dermorphin.json'
+import c_desmopressin from '../../data/compounds/desmopressin.json'
 import c_dihexa from '../../data/compounds/dihexa.json'
 import c_dsip from '../../data/compounds/dsip.json'
 import c_dulaglutide from '../../data/compounds/dulaglutide.json'
@@ -55,10 +57,12 @@ import c_glow from '../../data/compounds/glow.json'
 import c_glucagon from '../../data/compounds/glucagon.json'
 import c_glutathione from '../../data/compounds/glutathione.json'
 import c_gonadorelin from '../../data/compounds/gonadorelin.json'
+import c_goserelin from '../../data/compounds/goserelin.json'
 import c_gotratix from '../../data/compounds/gotratix.json'
 import c_hcg from '../../data/compounds/hcg.json'
 import c_hexarelin from '../../data/compounds/hexarelin.json'
 import c_hgh_fragment_176_191 from '../../data/compounds/hgh-fragment-176-191.json'
+import c_histrelin from '../../data/compounds/histrelin.json'
 import c_hmg from '../../data/compounds/hmg.json'
 import c_humanin from '../../data/compounds/humanin.json'
 import c_igf_1 from '../../data/compounds/igf-1.json'
@@ -70,6 +74,7 @@ import c_kisspeptin_10 from '../../data/compounds/kisspeptin-10.json'
 import c_klow from '../../data/compounds/klow.json'
 import c_klow_2 from '../../data/compounds/klow-2.json'
 import c_kpv from '../../data/compounds/kpv.json'
+import c_lanreotide from '../../data/compounds/lanreotide.json'
 import c_leuprolide from '../../data/compounds/leuprolide.json'
 import c_liraglutide from '../../data/compounds/liraglutide.json'
 import c_ll_37 from '../../data/compounds/ll-37.json'
@@ -83,6 +88,8 @@ import c_mk_677 from '../../data/compounds/mk-677.json'
 import c_mots_c from '../../data/compounds/mots-c.json'
 import c_myostatin from '../../data/compounds/myostatin.json'
 import c_nad_plus from '../../data/compounds/nad-plus.json'
+import c_nafarelin from '../../data/compounds/nafarelin.json'
+import c_octreotide from '../../data/compounds/octreotide.json'
 import c_orforglipron from '../../data/compounds/orforglipron.json'
 import c_oxytocin from '../../data/compounds/oxytocin.json'
 import c_p21 from '../../data/compounds/p21.json'
@@ -114,6 +121,7 @@ import c_svetinorm from '../../data/compounds/svetinorm.json'
 import c_taxorest from '../../data/compounds/taxorest.json'
 import c_tb_500 from '../../data/compounds/tb-500.json'
 import c_teriparatide from '../../data/compounds/teriparatide.json'
+import c_terlipressin from '../../data/compounds/terlipressin.json'
 import c_tesamorelin from '../../data/compounds/tesamorelin.json'
 import c_tesamorelin_ipamorelin from '../../data/compounds/tesamorelin-ipamorelin.json'
 import c_testagen from '../../data/compounds/testagen.json'
@@ -143,6 +151,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'alpha-klotho': c_alpha_klotho,
   'amycretin': c_amycretin,
   'amylin': c_amylin,
+  'angiotensin-ii': c_angiotensin_ii,
   'aod-9604': c_aod_9604,
   'apelin-13': c_apelin_13,
   'apitegromab': c_apitegromab,
@@ -166,6 +175,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'cjc-1295-with-dac': c_cjc_1295_with_dac,
   'cortagen': c_cortagen,
   'dermorphin': c_dermorphin,
+  'desmopressin': c_desmopressin,
   'dihexa': c_dihexa,
   'dsip': c_dsip,
   'dulaglutide': c_dulaglutide,
@@ -190,10 +200,12 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'glucagon': c_glucagon,
   'glutathione': c_glutathione,
   'gonadorelin': c_gonadorelin,
+  'goserelin': c_goserelin,
   'gotratix': c_gotratix,
   'hcg': c_hcg,
   'hexarelin': c_hexarelin,
   'hgh-fragment-176-191': c_hgh_fragment_176_191,
+  'histrelin': c_histrelin,
   'hmg': c_hmg,
   'humanin': c_humanin,
   'igf-1': c_igf_1,
@@ -205,6 +217,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'klow': c_klow,
   'klow-2': c_klow_2,
   'kpv': c_kpv,
+  'lanreotide': c_lanreotide,
   'leuprolide': c_leuprolide,
   'liraglutide': c_liraglutide,
   'll-37': c_ll_37,
@@ -218,6 +231,8 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'mots-c': c_mots_c,
   'myostatin': c_myostatin,
   'nad-plus': c_nad_plus,
+  'nafarelin': c_nafarelin,
+  'octreotide': c_octreotide,
   'orforglipron': c_orforglipron,
   'oxytocin': c_oxytocin,
   'p21': c_p21,
@@ -249,6 +264,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'taxorest': c_taxorest,
   'tb-500': c_tb_500,
   'teriparatide': c_teriparatide,
+  'terlipressin': c_terlipressin,
   'tesamorelin': c_tesamorelin,
   'tesamorelin-ipamorelin': c_tesamorelin_ipamorelin,
   'testagen': c_testagen,

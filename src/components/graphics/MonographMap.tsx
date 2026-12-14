@@ -55,6 +55,9 @@ export function MapCollections({ slug }: { slug: string }) {
       {groups.map(({ key, label }) => (
         <Link key={key} className="reference-link text-left" href={collectionHref(slug, key)}>Gallery · {label} ↗</Link>
       ))}
+      {groups.filter(group => ['incretins', 'amylin', 'vasopressin', 'somatostatin', 'gnrh'].includes(group.key)).map(group => (
+        <Link key={group.key} className="reference-link" href={'/research-atlas/collections/' + group.key}>Guide · {group.label} →</Link>
+      ))}
       <a className="reference-link" href="#related-structures">Related structures ↓</a>
     </div>
   )

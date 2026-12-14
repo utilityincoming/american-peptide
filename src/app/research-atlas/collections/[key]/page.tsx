@@ -8,6 +8,37 @@ import Comparison from './Comparison'
 
 const guides = [
   {
+    key: 'vasopressin',
+    description: 'Compare vasopressin with two analogues studied for their effects on water balance, hemostasis and vascular tone.',
+    heading: 'Why the endpoints differ',
+    detail: 'Desmopressin has relative V2 selectivity. Its studies may measure water retention or release of von Willebrand factor. Terlipressin studies in hepatorenal syndrome evaluate changes in kidney function after vasoconstriction. These endpoints answer different questions.',
+    profiles: [
+      ['vasopressin', 'Native hormone'], ['desmopressin', 'V2-preferring analogue'], ['terlipressin', 'Vasoconstrictor analogue'],
+    ],
+    initial: ['desmopressin', 'terlipressin'],
+  },
+  {
+    key: 'somatostatin',
+    description: 'Explore somatostatin and two cyclic analogues used in research on hormone secretion and neuroendocrine tumors.',
+    heading: 'Hormone control and tumor growth',
+    detail: 'Acromegaly studies often measure growth hormone or IGF-1. Neuroendocrine tumor studies may track symptoms or time to progression. Check the population, endpoint and formulation before comparing findings.',
+    profiles: [
+      ['somatostatin', 'Native hormone'], ['octreotide', 'Cyclic analogue'], ['lanreotide', 'Cyclic analogue'],
+    ],
+    initial: ['octreotide', 'lanreotide'],
+  },
+  {
+    key: 'gnrh',
+    description: 'Compare gonadorelin with five gonadotropin-releasing hormone analogues studied across reproductive endocrinology and oncology.',
+    heading: 'Timing changes the response',
+    detail: 'Pulsatile GnRH stimulates pituitary gonadotropin release. Sustained agonist exposure can produce an initial rise followed by suppression. The formulation and study time point matter when interpreting hormone measurements.',
+    profiles: [
+      ['gonadorelin', 'Native GnRH sequence'], ['goserelin', 'Analogue'], ['nafarelin', 'Analogue'],
+      ['histrelin', 'Analogue'], ['leuprolide', 'Analogue'], ['triptorelin', 'Analogue'],
+    ],
+    initial: ['goserelin', 'histrelin'],
+  },
+  {
     key: 'incretins',
     description: 'All seven compounds activate the GLP-1 receptor. Four also activate the GIP receptor, the glucagon receptor, or both.',
     heading: 'Why two dual agonists differ',
@@ -98,6 +129,11 @@ export default async function Page(props: Props) {
           <p className="mt-2 text-ink-muted">PubChem supplies the structures. Follow each monograph for studies and sources. Molecular mass and receptor count cannot establish potency, safety or clinical benefit.</p>
         </section>
       </div>
+      <nav aria-label="Other comparison guides" className="mb-6 flex flex-wrap gap-2">
+        {collections.filter(group => group.key !== key && guides.some(guide => guide.key === group.key)).map(group => (
+          <Link key={group.key} className="reference-link" href={'/research-atlas/collections/' + group.key}>{group.label} →</Link>
+        ))}
+      </nav>
       <p className="text-sm text-ink-muted">Research use only. AmericanPeptide does not provide medical advice.</p>
     </div>
   )

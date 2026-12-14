@@ -1,0 +1,112 @@
+{
+  "name": "Nafarelin",
+  "slug": "nafarelin",
+  "pubchemCid": {
+    "value": 25077405,
+    "source": "pubchem:25077405"
+  },
+  "molecularFormula": {
+    "value": "C66H83N17O13",
+    "source": "pubchem:25077405"
+  },
+  "molecularWeight": {
+    "value": 1322.5,
+    "source": "pubchem:25077405",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA019886"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA019886",
+    "note": "Selected product record. Approval applies to the labeled formulation and indications."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22nafarelin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 1,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00034047",
+        "title": "Endometriosis : Traditional Medicine vs Hormone Therapy",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Endometriosis",
+          "Pelvic Pain"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A1531576%20OR%20EXT_ID%3A10900582%20OR%20EXT_ID%3A11212082%20OR%20EXT_ID%3A2137975%20OR%20EXT_ID%3A2140979%20OR%20EXT_ID%3A10774100%29%20AND%20SRC%3AMED&format=json",
+    "retrieved": "2026-12-14",
+    "total": 6,
+    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "items": [
+      {
+        "pmid": "1531576",
+        "title": "Nafarelin in the management of endometriosis: quality of life assessment.",
+        "year": "1992",
+        "journal": "Am J Obstet Gynecol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "10900582",
+        "title": "Clinical use of nafarelin in the treatment of leiomyomas. A review of the literature.",
+        "year": "2000",
+        "journal": "J Reprod Med",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "11212082",
+        "title": "Efficacy of nafarelin in assisted reproductive technology: a meta-analysis.",
+        "year": "2001",
+        "journal": "Hum Reprod Update",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "2137975",
+        "title": "Comparison of the pharmacology of nafarelin and danazol.",
+        "year": "1990",
+        "journal": "Am J Obstet Gynecol",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "2140979",
+        "title": "Nafarelin. A review of its pharmacodynamic and pharmacokinetic properties, and clinical potential in sex hormone-related conditions.",
+        "year": "1990",
+        "journal": "Drugs",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "pmid": "10774100",
+        "title": "[Conservative treatment of interstitial ectopic pregnancy and endometriosis with laparoscopic methotrexate and potassium chloride and complementary management with nasal nafarelin. Report of a case and review of the literature].",
+        "year": "2000",
+        "journal": "Ginecol Obstet Mex",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}
