@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { atlasPath, hasAtlasFigures } from '@/lib/atlas-figures'
+import { mapBase, mapSlugs } from '@/lib/map-comparison'
 import { vialColor } from '@/lib/vial-color'
 import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
 import MotifSnippet from '@/components/MotifSnippet'
@@ -643,8 +643,8 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
 }
 
 function CatalogThumbnail({ slug }: { slug: string }) {
-  if (hasAtlasFigures(slug)) {
-    return <Image unoptimized src={`${atlasPath(slug)}/${slug}-thumb.svg`} width={52} height={52} alt="" className="size-12 shrink-0 rounded-sm border border-hairline sm:size-[52px]" />
+  if (mapSlugs.has(slug)) {
+    return <Image unoptimized src={`${mapBase(slug)}-thumb.svg`} width={52} height={52} alt="" className="size-12 shrink-0 rounded-sm border border-hairline sm:size-[52px]" />
   }
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8 shrink-0" style={{ color: vialColor(slug) }}>
@@ -707,7 +707,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
           aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
           className="inline-flex min-h-6 items-center gap-2 font-semibold text-ink hover:text-accent hover:underline"
         >
-          {hasAtlasFigures(peptide.slug) && <CatalogThumbnail slug={peptide.slug} />}
+          {mapSlugs.has(peptide.slug) && <CatalogThumbnail slug={peptide.slug} />}
           {peptide.name}
         </Link>
         {peptide.aliases?.[0] && <span className="block text-xs text-ink-muted">aka {peptide.aliases[0]}</span>}

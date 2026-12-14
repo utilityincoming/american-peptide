@@ -1,3 +1,4 @@
+import { relatedMaps } from '@/lib/map-guides'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { hasAtlasFigures } from '@/lib/atlas-figures'
 import { AtlasArtwork, AtlasEvidence } from '@/components/graphics/AtlasFigures'
@@ -566,8 +567,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             <div id="specification" className="monograph-section">
               <div className="reference-panel mb-4">
                 <EvidenceLine record={evidenceSnapshot(record)} />
-                {!atlasSlug && mapSlugs.has(peptide.slug) && (
-                  <Link className="reference-link mt-3" href={mapHref([peptide.slug])}>Compare {peptide.name} molecular maps</Link>
+                {mapSlugs.has(peptide.slug) && (
+                  <Link className="reference-link mt-3 mr-2" href={mapHref([peptide.slug, relatedMaps(peptide.slug)[0].id])}>Compare {peptide.name} molecular maps</Link>
                 )}
                 {atlasSlug && <Link className="reference-link mt-3" href={'/research-atlas?compound=' + atlasSlug}>Explore {peptide.name} in the atlas</Link>}
                 <p className="mt-2 text-sm text-ink-muted">Counts cover the saved records only. Registration and phase do not establish efficacy.</p>

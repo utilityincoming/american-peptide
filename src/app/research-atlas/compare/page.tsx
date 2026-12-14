@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { breadcrumbJsonLd } from '@/lib/schema'
-import { mapPath, mapSlugs } from '@/lib/map-comparison'
-import { atlasPath, hasAtlasFigures } from '@/lib/atlas-figures'
+import { mapBase, mapPath, mapSlugs } from '@/lib/map-comparison'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { evidenceSnapshot } from '@/lib/evidence-snapshot'
 import PairExplorer from './PairExplorer'
@@ -27,9 +26,9 @@ export default function Page() {
     const record = getCompoundRecord(slug)!
     const { name, pubchemCid, molecularFormula, molecularWeight } = record
     if (!('value' in pubchemCid && 'value' in molecularFormula && 'value' in molecularWeight)) throw new Error(slug)
-    const dir = hasAtlasFigures(slug) ? atlasPath(slug) : '/graphics/atlas'
     return {
-      name, slug, path: dir + '/' + slug, mass: molecularWeight.value, formula: molecularFormula.value,
+      name, slug, path: mapBase(slug), mass: molecularWeight.value, formula: molecularFormula.value,
+      pmid: record.pmids.items[0]?.pmid, nct: record.trials.items[0]?.nctId,
       cid: pubchemCid.value, evidence: evidenceSnapshot(record),
     }
   }).sort((a, b) => a.name.localeCompare(b.name))

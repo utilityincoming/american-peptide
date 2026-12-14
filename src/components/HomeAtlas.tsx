@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ArrowLeftRight, Check, Plus, X } from 'lucide-react'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
 import { comparisonHref } from '@/lib/comparison-ids'
+import { mapHref } from '@/lib/map-comparison'
 import { atlasPath } from '@/lib/atlas-figures'
 import type { HomeEntry } from '@/lib/home-atlas'
 import Link from './HoverPrefetchLink'
@@ -151,13 +152,14 @@ export function AtlasIndex({ entries }: Props) {
             ))}
             {!full && <span className="text-sm text-ink-muted">Choose one more</span>}
           </div>
-          <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:gap-4">
             <button className="min-h-11 text-sm hover:underline" onClick={() => setSelected([])}>Clear</button>
             {full && (
               <>
                 <button className="inline-flex min-h-11 items-center gap-2 text-sm hover:underline" onClick={() => setSelected([...selected].reverse())}>
                   <ArrowLeftRight className="size-4" /> Swap
                 </button>
+                <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" href={mapHref(selected)}>View maps</Link>
                 <Link className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 text-sm font-semibold text-surface" href={comparisonHref(selected)}>
                   Compare <ArrowRight className="size-4" />
                 </Link>
