@@ -56,7 +56,7 @@ describe('/go/<partner>', () => {
   it('preserves the Peptide Pro homepage referral even with a catalog slug', async () => {
     expect(await go('peptide-pro', '?p=bpc-157')).toEqual({
       status: 302,
-      location: 'https://peptidepro.io/?wlr_ref=REF-052-ISG',
+      location: 'https://peptidepro.io/?wlr_ref=REF-052-ISG&utm_campaign=ampep',
     })
   })
 

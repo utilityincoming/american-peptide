@@ -525,7 +525,10 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/peptide-pro',
-      url: 'https://peptidepro.io?wlr_ref=REF-052-ISG',
+      // WPLoyalty `wlr_ref` has no campaign field, so the tag rides as
+      // utm_campaign, which WooCommerce's built-in Order Attribution records on
+      // each order (visible in the order admin).
+      url: withCampaign('https://peptidepro.io?wlr_ref=REF-052-ISG', 'utm_campaign'),
       active: true,
     },
     notes:
