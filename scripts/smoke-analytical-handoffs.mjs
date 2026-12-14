@@ -136,7 +136,7 @@ try {
   await offline.close()
   await visit('/research-atlas/gallery?mass=small&sort=light')
   const gallery = page.getByRole('complementary', { name: 'Gallery comparison' })
-  await page.locator('article').first().getByRole('heading', { name: 'Vilon' }).waitFor()
+  await page.locator('article').first().getByRole('heading', { name: 'Carnosine' }).waitFor()
   await page.getByRole('button', { name: 'Compare Glutathione', exact: true }).press('Enter')
   await page.getByLabel('Search structures').fill('139035031')
   const open = page.getByRole('button', { name: 'Enlarge GHK-Cu map' })
