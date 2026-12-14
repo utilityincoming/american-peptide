@@ -16,6 +16,14 @@ type Props = {
 }
 
 const presets = [
+  ['Digestive signals', 'secretin-16129665', 'gastrin-17', 'Only the gastrin-17 map contains sulfur. The secretin map represents CID 16129665.'],
+  ['Sulfur counts', 'caerulein', 'sincalide', 'Sincalide contains an extra sulfur atom despite its lower mass.'],
+  ['Neurokinins', 'neurokinin-a', 'neurokinin-b', 'Look for sulfur in gold. Neurokinin B has two sulfur atoms and neurokinin A has one.'],
+  ['Tachykinins', 'kassinin', 'neurokinin-a', 'Both contain a single sulfur atom. Kassinin has four more oxygen atoms.'],
+  ['Neuronal signals', 'neurotensin', 'substance-p', 'Substance P contains sulfur. Neurotensin has no sulfur in its formula.'],
+  ['Histidine isomers', 'anserine', 'balenine', 'The methyl group attaches to a different nitrogen in the histidine ring. Formula and mass alone cannot distinguish this pair.'],
+  ['Chain length', 'carnosine', 'homocarnosine', 'Homocarnosine has an extra methylene group in the chain preceding histidine.'],
+  ['Ring methylation', 'carnosine', 'anserine', 'A methyl group replaces a hydrogen on the histidine ring in anserine.'],
   ['Angiotensin I → II', 'angiotensin-i', 'angiotensin-ii', 'The precursor loses His–Leu at the C-terminus.'],
   ['Angiotensin III → IV', 'angiotensin-iii', 'angiotensin-iv', 'The first arginine of angiotensin III is absent in IV.'],
   ['Seven-residue fragments', 'angiotensin-iii', 'angiotensin-1-7', 'Angiotensin III retains the terminal phenylalanine. Angiotensin-(1-7) retains the initial aspartate.'],
@@ -50,14 +58,15 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
   const [result, setResult] = useState<{ key: string; maps?: Layout[]; differences?: Set<number>[] }>()
   const options = presets.filter(([, left, right]) => [left, right].every(id => entries.some(entry => entry.slug === id)))
   const active = options.find(([, left, right]) => [left, right].includes(a.slug) && [left, right].includes(b.slug))
-  const [highlight, setHighlight] = useState(false)
+  const [highlight, setHighlight] = useState<boolean>()
+  const showRings = highlight ?? (a.mass === b.mass && a.formula === b.formula)
   const [matched, setMatched] = useState(true)
   const [detail, setDetail] = useState<MapIdentity>()
   const [position, setPosition] = useState({ ...origin, key })
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const { zoom, x, y } = position.key === key ? position : origin
   const maps = result?.key === key ? result.maps : undefined
-  const marks = highlight && maps ? result?.differences : undefined
+  const marks = showRings && maps ? result?.differences : undefined
   const elements = new Set((a.formula + b.formula).match(/[A-Z][a-z]?/g))
   const swap = () => onChange([b.slug, a.slug])
 
@@ -110,7 +119,7 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
           ))}
         </div>
         <button className={control + ' border border-hairline px-3 aria-pressed:bg-ink aria-pressed:text-surface'}
-          disabled={!maps} aria-pressed={highlight} onClick={() => setHighlight(!highlight)}>Highlight differences</button>
+          disabled={!maps} aria-pressed={showRings} onClick={() => setHighlight(!showRings)}>Highlight differences</button>
         <button className={control + ' gap-2 px-3 text-accent'} aria-label="Swap compounds" onClick={swap}>
           <ArrowLeftRight size={17} /> Swap
         </button>

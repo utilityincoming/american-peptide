@@ -14,23 +14,27 @@ import c_angiotensin_i from '../../data/compounds/angiotensin-i.json'
 import c_angiotensin_ii from '../../data/compounds/angiotensin-ii.json'
 import c_angiotensin_iii from '../../data/compounds/angiotensin-iii.json'
 import c_angiotensin_iv from '../../data/compounds/angiotensin-iv.json'
+import c_anserine from '../../data/compounds/anserine.json'
 import c_aod_9604 from '../../data/compounds/aod-9604.json'
 import c_apelin_13 from '../../data/compounds/apelin-13.json'
 import c_apitegromab from '../../data/compounds/apitegromab.json'
 import c_ara_290 from '../../data/compounds/ara-290.json'
 import c_argireline from '../../data/compounds/argireline.json'
 import c_b7_33 from '../../data/compounds/b7-33.json'
+import c_balenine from '../../data/compounds/balenine.json'
 import c_bimagrumab from '../../data/compounds/bimagrumab.json'
 import c_bpc_157 from '../../data/compounds/bpc-157.json'
 import c_bpc_157_tb_500 from '../../data/compounds/bpc-157-tb-500.json'
 import c_bradykinin from '../../data/compounds/bradykinin.json'
 import c_bronchogen from '../../data/compounds/bronchogen.json'
 import c_buserelin from '../../data/compounds/buserelin.json'
+import c_caerulein from '../../data/compounds/caerulein.json'
 import c_cagrilintide from '../../data/compounds/cagrilintide.json'
 import c_cagrisema from '../../data/compounds/cagrisema.json'
 import c_calcitonin from '../../data/compounds/calcitonin.json'
 import c_carbetocin from '../../data/compounds/carbetocin.json'
 import c_cardiogen from '../../data/compounds/cardiogen.json'
+import c_carnosine from '../../data/compounds/carnosine.json'
 import c_cartalax from '../../data/compounds/cartalax.json'
 import c_cerebrolysin from '../../data/compounds/cerebrolysin.json'
 import c_cerluten from '../../data/compounds/cerluten.json'
@@ -59,6 +63,7 @@ import c_foxo4_dri from '../../data/compounds/foxo4-dri.json'
 import c_fsh from '../../data/compounds/fsh.json'
 import c_ganirelix from '../../data/compounds/ganirelix.json'
 import c_garetosmab from '../../data/compounds/garetosmab.json'
+import c_gastrin_17 from '../../data/compounds/gastrin-17.json'
 import c_ghk from '../../data/compounds/ghk.json'
 import c_ghk_cu from '../../data/compounds/ghk-cu.json'
 import c_ghrelin from '../../data/compounds/ghrelin.json'
@@ -75,12 +80,14 @@ import c_hexarelin from '../../data/compounds/hexarelin.json'
 import c_hgh_fragment_176_191 from '../../data/compounds/hgh-fragment-176-191.json'
 import c_histrelin from '../../data/compounds/histrelin.json'
 import c_hmg from '../../data/compounds/hmg.json'
+import c_homocarnosine from '../../data/compounds/homocarnosine.json'
 import c_humanin from '../../data/compounds/humanin.json'
 import c_igf_1 from '../../data/compounds/igf-1.json'
 import c_igf_1_des from '../../data/compounds/igf-1-des.json'
 import c_igf_1_lr3 from '../../data/compounds/igf-1-lr3.json'
 import c_insulin from '../../data/compounds/insulin.json'
 import c_ipamorelin from '../../data/compounds/ipamorelin.json'
+import c_kassinin from '../../data/compounds/kassinin.json'
 import c_kisspeptin_10 from '../../data/compounds/kisspeptin-10.json'
 import c_klow from '../../data/compounds/klow.json'
 import c_klow_2 from '../../data/compounds/klow-2.json'
@@ -102,6 +109,9 @@ import c_mots_c from '../../data/compounds/mots-c.json'
 import c_myostatin from '../../data/compounds/myostatin.json'
 import c_nad_plus from '../../data/compounds/nad-plus.json'
 import c_nafarelin from '../../data/compounds/nafarelin.json'
+import c_neurokinin_a from '../../data/compounds/neurokinin-a.json'
+import c_neurokinin_b from '../../data/compounds/neurokinin-b.json'
+import c_neurotensin from '../../data/compounds/neurotensin.json'
 import c_octreotide from '../../data/compounds/octreotide.json'
 import c_orforglipron from '../../data/compounds/orforglipron.json'
 import c_oxytocin from '../../data/compounds/oxytocin.json'
@@ -118,11 +128,13 @@ import c_prostamax from '../../data/compounds/prostamax.json'
 import c_pt_141 from '../../data/compounds/pt-141.json'
 import c_retatrutide from '../../data/compounds/retatrutide.json'
 import c_secretin from '../../data/compounds/secretin.json'
+import c_secretin_16129665 from '../../data/compounds/secretin-16129665.json'
 import c_selank from '../../data/compounds/selank.json'
 import c_semaglutide from '../../data/compounds/semaglutide.json'
 import c_semax from '../../data/compounds/semax.json'
 import c_sermorelin from '../../data/compounds/sermorelin.json'
 import c_sigumir from '../../data/compounds/sigumir.json'
+import c_sincalide from '../../data/compounds/sincalide.json'
 import c_slu_pp_332 from '../../data/compounds/slu-pp-332.json'
 import c_snap_8 from '../../data/compounds/snap-8.json'
 import c_somatostatin from '../../data/compounds/somatostatin.json'
@@ -171,23 +183,27 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'angiotensin-ii': c_angiotensin_ii,
   'angiotensin-iii': c_angiotensin_iii,
   'angiotensin-iv': c_angiotensin_iv,
+  'anserine': c_anserine,
   'aod-9604': c_aod_9604,
   'apelin-13': c_apelin_13,
   'apitegromab': c_apitegromab,
   'ara-290': c_ara_290,
   'argireline': c_argireline,
   'b7-33': c_b7_33,
+  'balenine': c_balenine,
   'bimagrumab': c_bimagrumab,
   'bpc-157': c_bpc_157,
   'bpc-157-tb-500': c_bpc_157_tb_500,
   'bradykinin': c_bradykinin,
   'bronchogen': c_bronchogen,
   'buserelin': c_buserelin,
+  'caerulein': c_caerulein,
   'cagrilintide': c_cagrilintide,
   'cagrisema': c_cagrisema,
   'calcitonin': c_calcitonin,
   'carbetocin': c_carbetocin,
   'cardiogen': c_cardiogen,
+  'carnosine': c_carnosine,
   'cartalax': c_cartalax,
   'cerebrolysin': c_cerebrolysin,
   'cerluten': c_cerluten,
@@ -216,6 +232,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'fsh': c_fsh,
   'ganirelix': c_ganirelix,
   'garetosmab': c_garetosmab,
+  'gastrin-17': c_gastrin_17,
   'ghk': c_ghk,
   'ghk-cu': c_ghk_cu,
   'ghrelin': c_ghrelin,
@@ -232,12 +249,14 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'hgh-fragment-176-191': c_hgh_fragment_176_191,
   'histrelin': c_histrelin,
   'hmg': c_hmg,
+  'homocarnosine': c_homocarnosine,
   'humanin': c_humanin,
   'igf-1': c_igf_1,
   'igf-1-des': c_igf_1_des,
   'igf-1-lr3': c_igf_1_lr3,
   'insulin': c_insulin,
   'ipamorelin': c_ipamorelin,
+  'kassinin': c_kassinin,
   'kisspeptin-10': c_kisspeptin_10,
   'klow': c_klow,
   'klow-2': c_klow_2,
@@ -259,6 +278,9 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'myostatin': c_myostatin,
   'nad-plus': c_nad_plus,
   'nafarelin': c_nafarelin,
+  'neurokinin-a': c_neurokinin_a,
+  'neurokinin-b': c_neurokinin_b,
+  'neurotensin': c_neurotensin,
   'octreotide': c_octreotide,
   'orforglipron': c_orforglipron,
   'oxytocin': c_oxytocin,
@@ -275,11 +297,13 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'pt-141': c_pt_141,
   'retatrutide': c_retatrutide,
   'secretin': c_secretin,
+  'secretin-16129665': c_secretin_16129665,
   'selank': c_selank,
   'semaglutide': c_semaglutide,
   'semax': c_semax,
   'sermorelin': c_sermorelin,
   'sigumir': c_sigumir,
+  'sincalide': c_sincalide,
   'slu-pp-332': c_slu_pp_332,
   'snap-8': c_snap_8,
   'somatostatin': c_somatostatin,

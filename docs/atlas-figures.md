@@ -55,6 +55,6 @@ For an independent connectivity check, read the V2000 atom and bond blocks direc
 
 ## Side-by-side molecular maps
 
-The comparison view at `/research-atlas/compare` combines 20 existing illustrated records with the 68 structure-only entries in `src/lib/atlas-expansion.ts`. For the latter, use the same PubChem input format and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --expanded`. The thumbnails and downloadable SVGs use the existing map generator. No new receptor or pathway assignments are implied.
+The comparison view at `/research-atlas/compare` combines 20 existing illustrated records with the 80 structure-only entries in `src/lib/atlas-expansion.ts`. For the latter, use the same PubChem input format and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --expanded`. The thumbnails and downloadable SVGs use the existing map generator. No new receptor or pathway assignments are implied.
 
 The highest registered phase filter uses the saved ClinicalTrials.gov records. It describes the available study records, not evidence quality, efficacy or approval. Mass bars share one linear scale. The molecular maps are independently fitted to their frames.

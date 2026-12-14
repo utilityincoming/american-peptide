@@ -1,0 +1,87 @@
+{
+  "name": "Sincalide",
+  "slug": "sincalide",
+  "pubchemCid": {
+    "value": 9833444,
+    "source": "pubchem:9833444"
+  },
+  "molecularFormula": {
+    "value": "C49H62N10O16S3",
+    "source": "pubchem:9833444"
+  },
+  "molecularWeight": {
+    "value": 1143.3,
+    "source": "pubchem:9833444",
+    "unit": "g/mol"
+  },
+  "lastVerified": "2026-12-14",
+  "cas": {
+    "unavailable": true,
+    "reason": "No independently corroborated CAS number on file."
+  },
+  "sequence": {
+    "unavailable": true,
+    "reason": "No curated sequence with verified modifications on file."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file."
+  },
+  "approvalStatus": {
+    "value": "fda-approved",
+    "applications": [
+      "NDA017697"
+    ],
+    "asOf": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA017697",
+    "note": "Kinevac (NDA017697) has a US prescription listing for diagnostic use. Approval applies to the labeled product."
+  },
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22sincalide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=100&countTotal=true",
+    "retrieved": "2026-12-14",
+    "matched": 2,
+    "selection": "Exact intervention name or acetate form among the first 100 registry results. Up to 25 shown in registry order.",
+    "items": [
+      {
+        "nctId": "NCT00004414",
+        "title": "Sincalide (Cholecystokinin Octapeptide) Versus Placebo in Neonates at High Risk for Developing Parenteral Nutrition Associated Cholestasis",
+        "phases": [
+          "NA"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Cholestasis"
+        ],
+        "retrieved": "2026-12-14"
+      },
+      {
+        "nctId": "NCT00706381",
+        "title": "Thyroid Hormones Homeostasis and Energy Metabolism Changes During Stimulation of Endogenously Secreted Bile Acids (BAs)",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Healthy Volunteers"
+        ],
+        "retrieved": "2026-12-14"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=34874343",
+    "retrieved": "2026-12-14",
+    "total": 1,
+    "selection": "One selected PubMed record for the research question discussed here.",
+    "items": [
+      {
+        "pmid": "34874343",
+        "title": "Sincalide-Stimulated Cholescintigraphy: A Retrospective Study and Proposal of a Modified Workflow.",
+        "year": "2022",
+        "journal": "Clin Nucl Med",
+        "retrieved": "2026-12-14"
+      }
+    ]
+  }
+}
