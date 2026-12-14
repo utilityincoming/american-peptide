@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { EvidenceFloor } from '@/components/evidence'
-import { MapNotes, MonographMap } from '@/components/graphics/MonographMap'
+import { MapCollections, MapNotes, MonographMap } from '@/components/graphics/MonographMap'
 import { formulaParts } from '@/lib/chemical-formula'
 import { isUnavailable, type CompoundRecord } from '@/lib/compound-record'
 import type { CompoundView } from '@/lib/compound-presenter'
@@ -244,6 +244,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
         <div id="map-notes">
           <p className="text-micro text-accent">Reading the map</p>
           <p><MapNotes slug={slug} inline /></p>
+          <MapCollections slug={slug} />
         </div>
       </div>
       <div className="atlantic-footer">

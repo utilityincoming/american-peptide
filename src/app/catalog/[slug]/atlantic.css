@@ -86,6 +86,12 @@ html.light .monograph > .atlantic-hero {
 .atlantic-notes > div + div { border-top: 1px solid var(--hairline); }
 .atlantic-notes > div > * + * { margin-top: .5rem; }
 .atlantic-notes a { font-size: .875rem; font-weight: 600; color: var(--accent); }
+.atlantic-notes .reference-link {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
 .atlantic-notes a:hover { text-decoration: underline; }
 .atlantic-footer { margin-top: 1rem; }
 .atlantic-footer > div { margin: 0; }
