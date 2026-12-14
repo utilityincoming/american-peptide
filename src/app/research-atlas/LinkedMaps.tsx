@@ -1,11 +1,11 @@
 'use client'
 
 import Image from 'next/image'
+import LazyMapViewer from '@/components/graphics/LazyMapViewer'
 import { ArrowLeftRight, Download, Maximize2, Minus, Plus } from 'lucide-react'
 import { memo, useEffect, useRef, useState } from 'react'
 import { atoms, type MapIdentity } from '@/lib/map-summary'
 import type { mapLayout } from '@/lib/map-layout'
-import { MapViewer } from './MapViewer'
 import styles from './LinkedMaps.module.css'
 
 type Layout = ReturnType<typeof mapLayout>
@@ -226,7 +226,7 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
         {' '}Drawings do not represent physical dimensions. Hydrogen atoms, bond order and stereochemistry are omitted.
         {elements.has('Cu') && ' Dashed lines show copper–nitrogen contacts in the GHK-Cu anion. The mass refers to the neutral form.'}
       </p>
-      {detail && <MapViewer entry={detail} onClose={() => setDetail(undefined)} />}
+      {detail && <LazyMapViewer entry={detail} onClose={() => setDetail(undefined)} />}
     </div>
   )
 }

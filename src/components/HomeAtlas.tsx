@@ -7,8 +7,10 @@ import { useComparisonSelection } from '@/lib/use-comparison-selection'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { mapHref } from '@/lib/map-comparison'
 import { atlasPath } from '@/lib/atlas-figures'
+import type { MapIdentity } from '@/lib/map-summary'
 import type { HomeEntry } from '@/lib/home-atlas'
 import Link from './HoverPrefetchLink'
+import LazyMapViewer from './graphics/LazyMapViewer'
 
 type Props = { entries: HomeEntry[] }
 
@@ -18,32 +20,33 @@ function thumbnail(slug: HomeEntry['slug']) {
 
 const control = 'inline-flex size-11 items-center justify-center rounded-full border border-[#78a5b8] hover:bg-white/10'
 
-export function AtlasGallery({ entries }: Props) {
+export function AtlasGallery({ entries }: { entries: (MapIdentity & { drawing: React.ReactNode })[] }) {
   const [index, setIndex] = useState(0)
+  const [large, setLarge] = useState(false)
   const entry = entries[index]
   return (
-    <figure aria-label="Molecular structures" className="min-w-0">
-      <div className="relative grid h-56 place-items-center overflow-hidden bg-[radial-gradient(#8ad2df38_1px,transparent_1.2px)] bg-size-[21px_21px] sm:h-72 lg:h-80">
-        <span aria-hidden="true" className="absolute inset-x-[5%] inset-y-[12%] -rotate-[23deg] rounded-[50%] border border-[#8bd6df33]" />
-        <span aria-hidden="true" className="absolute inset-x-[19%] inset-y-0 rotate-[38deg] rounded-[50%] border border-[#8bd6df33]" />
-        <span className="absolute top-0 left-0 font-scientific text-xs text-[#b5cdd8]">
-          FIG. {String(index + 1).padStart(2, '0')} / {entries.length}
-        </span>
-        <Image unoptimized loading="eager" src={thumbnail(entry.slug)} width={340} height={340}
-          alt={`${entry.name} heavy atom connectivity`}
-          className="absolute h-full w-full object-contain mix-blend-screen hue-rotate-180 invert" />
+    <figure aria-label="Molecular structures" className="min-w-0 rounded-2xl bg-linear-to-br from-[#113551] to-[#092238] px-3 pt-3 pb-1 text-white shadow-lg sm:px-6 sm:pt-5 sm:pb-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-micro text-[#9ce4d4]">Molecular atlas</span>
+        <button aria-haspopup="dialog" onClick={() => setLarge(true)}
+          className="min-h-11 rounded-lg border border-[#548098] bg-[#153e58] px-3 text-sm font-semibold hover:underline">
+          Enlarge +
+        </button>
       </div>
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#507186] pt-3">
+      <div className="h-48 bg-[radial-gradient(#76d6d430_1px,transparent_1.2px)] bg-size-[18px_18px] sm:h-64">
+        {entry.drawing ?? (
+          <Image unoptimized loading="eager" src={entry.path + '-thumb.svg'} width={340} height={340}
+            alt={entry.name + ' heavy atom connectivity'} className="h-full w-full object-contain mix-blend-screen hue-rotate-180 invert" />
+        )}
+      </div>
+      {large && <LazyMapViewer entry={entry} onClose={() => setLarge(false)} />}
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-y border-[#507186] py-3">
         <div aria-live="polite" className="min-w-0 flex-1">
-          <Link href={`/catalog/${entry.slug}`} className="font-serif text-xl hover:underline lg:text-2xl">{entry.name}</Link>
-          <p className="text-sm text-[#c7dee8]">
-            {entry.slug === 'ghk-cu' ? 'Anion map · Neutral mass' : 'Heavy atoms · Catalog mass'} {entry.mass} Da
-          </p>
-          <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${entry.cid}`} className="text-xs text-[#95e3e7] hover:underline">
-            PubChem CID {entry.cid}
-          </a>
+          <Link href={'/catalog/' + entry.slug} className="font-serif text-2xl wrap-anywhere hover:underline lg:text-3xl">{entry.name}</Link>
+          <p className="text-sm text-[#c7dee8]">{entry.slug === 'ghk-cu' ? 'Anion map · Neutral mass' : 'Heavy atoms'} · {entry.mass} Da</p>
+          <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid} className="text-xs text-[#95e3e7] hover:underline">PubChem CID {entry.cid}</a>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           <button aria-label="Previous structure" className={control} onClick={() => setIndex((index + entries.length - 1) % entries.length)}>
             <ArrowLeft className="size-5" />
           </button>
@@ -52,6 +55,14 @@ export function AtlasGallery({ entries }: Props) {
           </button>
         </div>
       </figcaption>
+      <div className="flex flex-wrap justify-between gap-x-2">
+        {entries.map((item, i) => item.drawing && (
+          <button key={item.slug} aria-pressed={index === i} onClick={() => setIndex(i)}
+            className="min-h-11 border-t-2 border-transparent text-xs font-semibold text-[#cbe1ee] hover:underline aria-pressed:border-[#97efd4] aria-pressed:text-[#97efd4] sm:text-sm">
+            {item.name}
+          </button>
+        ))}
+      </div>
     </figure>
   )
 }

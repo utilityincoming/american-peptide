@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import LazyMapViewer from '@/components/graphics/LazyMapViewer'
 import Link from 'next/link'
 import { Check, Maximize2, Plus, Search, X } from 'lucide-react'
 import AtlasHeader, { FloorOptions } from '../AtlasHeader'
@@ -12,7 +13,6 @@ import { collections } from '@/lib/map-guides'
 import { mapHref } from '@/lib/map-comparison'
 import { atoms, type Molecule } from '@/lib/map-summary'
 import MapSources from '../MapSources'
-import { MapViewer } from '../MapViewer'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 
 const control = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
@@ -130,7 +130,7 @@ export default function Gallery({ entries }: { entries: Molecule[] }) {
           {selected.length === 2 && <Link href={mapHref(view.ids)} className="reference-button ml-auto">Compare maps →</Link>}
         </aside>
       )}
-      {detail && <MapViewer entry={detail} onClose={() => setDetail(null)} />}
+      {detail && <LazyMapViewer entry={detail} onClose={() => setDetail(null)} />}
     </div>
   )
 }
