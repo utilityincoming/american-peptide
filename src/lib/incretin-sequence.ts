@@ -11,7 +11,7 @@ export function sequenceLabels(slug: string) {
   if (!sequence || !residue || sequence.value[residue.local - 1] !== 'K') {
     throw new Error('Missing or invalid lysine position for ' + slug)
   }
-  const reference = residue.reference ? ' (' + residue.reference + ')' : ''
+  const reference = residue.reference ? ' (' + residue.reference + ')' : ' (GLP-1 position not applicable)'
   const { cTerm } = sequence.modifications
   const amide = /\((Ser\d+-NH2)\)/.exec(cTerm)?.[1]
   const end = cTerm.split(' (')[0]

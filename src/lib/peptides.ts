@@ -86,6 +86,12 @@ function enrich(seed: Peptide): Peptide {
   const profile = SYNTHESIS_PROFILES[seed.slug]
   return {
     ...seed,
+    // Keep the source annotation intact. Display local positions first on the
+    // GLP-1(7–37) backbone, using the same convention as semaglutide.
+    ...(seed.slug === 'liraglutide' && seed.sequence ? {
+      sequence: seed.sequence.replace('Lys26 palmitoylated, Arg34',
+        'Lys20 (GLP-1 position 26) palmitoylated; Arg28 (GLP-1 position 34)'),
+    } : {}),
     // Hand-edited seed values win over PubChem; only fill gaps.
     pubchemCid: seed.pubchemCid ?? hit?.cid,
     molecularWeight: seed.molecularWeight ?? hit?.molecularWeight ?? undefined,

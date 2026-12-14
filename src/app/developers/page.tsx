@@ -4,6 +4,12 @@ import { ArrowRight, Code2, Database, Scale, Zap } from 'lucide-react'
 import { CATALOG_COUNT } from '@/lib/peptides'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
+import example from './catalog.generated.json'
+
+if (CATALOG_COUNT !== 116) {
+  throw new Error(`Expected 116 listed catalog records, found ${CATALOG_COUNT}. Review the release before building.`)
+}
+
 const SITE = 'https://americanpeptide.com'
 
 export const metadata: Metadata = {
@@ -21,42 +27,16 @@ export const metadata: Metadata = {
   },
 }
 
-const exampleList = `GET /api/catalog?area=weight-loss&fda=true
-
-{
-  "version": "1.0",
-  "license": "CC BY 4.0",
-  "attribution": "AmericanPeptide.com",
-  "documentation": "https://americanpeptide.com/developers",
-  "count": 2,
-  "peptides": [
-    {
-      "slug": "semaglutide",
-      "name": "Semaglutide",
-      "aliases": ["Ozempic", "Wegovy", "Rybelsus"],
-      "categories": ["metabolic"],
-      "researchAreaGuides": [
-        { "slug": "weight-loss", "label": "Weight Loss & Metabolic Health",
-          "url": "https://americanpeptide.com/research-areas/weight-loss" }
-      ],
-      "molecularFormula": "C157H235N41O47",
-      "pubchemCid": 56843331,
-      "fdaApproved": true,
-      "url": "https://americanpeptide.com/catalog/semaglutide"
-    }
-  ]
-}`
-
 const endpoints = [
   {
     method: 'GET',
-    path: '/api/catalog',
-    desc: 'List all peptides. Supports query filters (below).',
+    path: '/api/v2/catalog',
+    desc: 'v2 (recommended). List entries in slug order. Example request is /api/v2/catalog?limit=25. Follow pagination.nextOffset with the same filters until it is null. The page limit is 100.',
   },
   {
     method: 'GET',
-    path: '/api/v2/catalog',
-    desc: 'List entries in slug order. Example request is /api/v2/catalog?limit=25. Follow pagination.nextOffset with the same filters until it is null. The page limit is 100.',
+    path: '/api/catalog',
+    desc: 'v1 (stable, unpaginated). List all peptides. Supports query filters (below).',
   },
   {
     method: 'GET',
@@ -116,7 +96,7 @@ const features = [
   {
     Icon: Database,
     title: 'PubChem-enriched',
-    body: 'Each entry carries mechanism, sequence, molecular weight/formula, identifiers (CAS, PubChem CID, UniProt), plus editorial background, research findings, and FAQs.',
+    body: 'Each entry carries mechanism, sequence, molecular weight/formula, identifiers (CAS, PubChem CID), plus editorial background, research findings, and FAQs.',
   },
   {
     Icon: Zap,
@@ -158,9 +138,9 @@ export default function DevelopersPage() {
             Open data · CC BY 4.0
           </div>
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            The open peptide{' '}
+            The open peptide
             <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
-              catalog API
+              {' catalog API'}
             </span>
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
@@ -209,11 +189,20 @@ export default function DevelopersPage() {
             ))}
           </div>
 
+          <div className="space-y-2 text-sm text-ink-muted">
+            <Link className="text-accent underline" href="/data">Download and cite the dataset</Link>
+            <p>Self-host with Node.js 24+ and <code>npm ci</code>. See the{' '}
+              <a className="text-accent underline" href="https://github.com/utilityincoming/american-peptide#quick-start">repository quick start</a> and code licence.</p>
+          </div>
+
           {/* Endpoints */}
           <div>
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Endpoints
             </h2>
+            <p className="mb-4 text-sm text-ink-muted">
+              v1 stays available for at least 12 months after deprecation notice. Removing or renaming fields, changing their types or meaning, or changing default pagination requires a new major version.
+            </p>
             <div className="overflow-hidden rounded-2xl border border-hairline">
               {endpoints.map((e, i) => (
                 <div
@@ -267,8 +256,9 @@ export default function DevelopersPage() {
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
               Example
             </h2>
-            <pre tabIndex={0} className="overflow-x-auto rounded-2xl border border-hairline bg-code p-5 font-mono text-[12px] leading-relaxed text-ink/75">
-              {exampleList}
+            <code className="block mb-3 break-all">GET /api/catalog?area=weight-loss&amp;fda=true</code>
+            <pre id="catalog-example" tabIndex={0} className="max-h-[32rem] overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-hairline bg-code p-5 font-mono text-[12px] leading-relaxed text-ink/75">
+              {JSON.stringify(example, null, 2)}
             </pre>
           </div>
 
@@ -319,8 +309,7 @@ export default function DevelopersPage() {
             </h2>
             <div className="rounded-2xl border border-hairline bg-fill p-6">
               <p className="mb-4 text-sm leading-relaxed text-ink/60">
-                The API works with no key at the{' '}
-                <span className="text-ink/80">Anonymous</span> tier. Want
+                The API works with no key at the Anonymous tier. Want
                 higher limits? Mint a free key — no signup — and send it with
                 each request:
               </p>
@@ -345,24 +334,16 @@ curl https://americanpeptide.com/api/keys \\
                 {[
                   { tier: 'Anonymous', min: '30', day: '1,000' },
                   { tier: 'Free (with key)', min: '120', day: '10,000' },
-                  { tier: 'Pro', min: '600', day: '200,000' },
                 ].map((row, i) => (
                   <div
                     key={row.tier}
                     className={
                       'grid grid-cols-3 gap-2 px-4 py-2.5 text-sm ' +
                       (i > 0 ? 'border-t border-hairline ' : '') +
-                      (row.tier === 'Pro' ? 'text-ink-subtle' : 'text-ink/75')
+                      'text-ink/75'
                     }
                   >
-                    <span>
-                      {row.tier}
-                      {row.tier === 'Pro' && (
-                        <span className="ml-2 text-[10px] uppercase tracking-wider text-ink-subtle">
-                          coming soon
-                        </span>
-                      )}
-                    </span>
+                    <span>{row.tier}</span>
                     <span className="text-right font-mono">{row.min}</span>
                     <span className="text-right font-mono">{row.day}</span>
                   </div>
@@ -479,8 +460,7 @@ claude mcp add --transport http american-peptide \\
                 Creative Commons Attribution 4.0
               </a>
               . You may use, adapt, and redistribute it — including commercially
-              — provided you credit{' '}
-              <span className="text-ink/80">AmericanPeptide.com</span> with a
+              — provided you credit AmericanPeptide.com with a
               link back to the source.
             </p>
             <p className="text-xs leading-relaxed text-ink-subtle">

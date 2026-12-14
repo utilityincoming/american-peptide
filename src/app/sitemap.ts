@@ -1,3 +1,4 @@
+import { releases } from './data/releases'
 import type { MetadataRoute } from 'next'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
@@ -68,6 +69,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Specialized hubs ──────────────────────────────────
     { path: '/melanocortin', priority: 0.7 },
     { path: '/developers', priority: 0.7 },
+    { path: '/data', priority: 0.9 },
+    { path: '/data/attribution', priority: 0.6 },
     // ── Company / info ────────────────────────────────────
     // Trust pages carried by the brand itself, not by the research clusters.
     // They were indexable from day one but only loosely linked (contact ← about
@@ -154,6 +157,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...releases.map(({ version }) => ({ url: SITE + "/data/" + version, priority: 0.7 })),
     { url: `${SITE}/tools/merchant-policy-readiness-bench`, lastModified: new Date('2026-12-12') },
     { url: `${SITE}/tools/vendor-launch-economics-sandbox`, lastModified: new Date('2026-12-12') },
     ...categoryRoutes,

@@ -1,0 +1,37 @@
+name: Citation correction
+description: Report a catalog value or citation that needs review.
+title: "[Correction] "
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: Compound slug
+      placeholder: semaglutide
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      placeholder: molecularFormula
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed value
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Link to the publication, registry or regulatory record.
+    validations:
+      required: true

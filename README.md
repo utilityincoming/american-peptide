@@ -6,7 +6,8 @@
 
 Browse a cited catalog, compare peptides, read a Certificate of Analysis, and ask
 an agent that grounds answers in PubChem, ClinicalTrials.gov, PubMed, and UniProt.
-Catalog copy is research-framed and licensed CC BY 4.0.
+Catalog content is licensed CC BY 4.0. Application code and build scripts are
+**all rights reserved** except where separately licensed. See [LICENSE](LICENSE).
 
 [Live site](https://americanpeptide.com) · [Research agent](https://americanpeptide.com/research) · [Research Workspace](https://americanpeptide.com/research-workspace) · [Developers](https://americanpeptide.com/developers)
 
@@ -22,6 +23,20 @@ Catalog copy is research-framed and licensed CC BY 4.0.
 > score is a transparency checklist. The site does not sell placement.
 
 ---
+
+## Use the data without cloning
+
+- API base — [https://americanpeptide.com/api](https://americanpeptide.com/api/v2/catalog), starting with `GET /v2/catalog`.
+- [Dated snapshots, field dictionary and citations](https://americanpeptide.com/data) in JSON, CSV and NDJSON.
+- MCP endpoint — [https://americanpeptide.com/api/mcp](https://americanpeptide.com/api/mcp).
+
+## Remote MCP server
+
+```
+https://americanpeptide.com/api/mcp
+```
+
+Streamable HTTP. The tools reuse the catalog and the same grounding executors as the on-site agent. Results include canonical URLs and CC BY 4.0 attribution.
 
 ## Where to go
 
@@ -59,14 +74,6 @@ Successful lookup responses are cached for one hour for ClinicalTrials.gov, six 
 
 Provider order and failover live in `src/app/api/chat`. Claude's model chain is in `src/lib/models.ts`. `AGENT_MODEL` overrides the Anthropic primary. `/api/analyze-peptide` and `/api/jobs/fact-qa` stay on Claude.
 
-## Remote MCP server
-
-```
-https://americanpeptide.com/api/mcp
-```
-
-Streamable HTTP. The tools reuse the catalog and the same grounding executors as the on-site agent. Results include canonical URLs and CC BY 4.0 attribution.
-
 ## Data and schema
 
 Monographs emit Schema.org `MolecularEntity`, `Dataset`, `BreadcrumbList`, and `FAQPage` built only from questions already on the page. Interactive tools emit `WebApplication`. The Dataset license is CC BY 4.0 and the creator is AmericanPeptide.com. The markup describes a research reference. It does not describe a product for sale. Builders live in `src/lib/schema.ts`.
@@ -83,12 +90,12 @@ Monographs emit Schema.org `MolecularEntity`, `Dataset`, `BreadcrumbList`, and `
 
 ## Quick start
 
-**Prerequisites:** Node.js 20+ and npm.
+**Prerequisites:** Node.js 24+ and npm.
 
 ```bash
 git clone https://github.com/utilityincoming/american-peptide.git
 cd american-peptide
-npm install
+npm ci
 cp .env.example .env.local   # only needed for the agent, Stripe, Redis, or analytics
 npm run dev
 ```

@@ -1,0 +1,444 @@
+{
+  "version": "1.0",
+  "license": "CC BY 4.0",
+  "attribution": "AmericanPeptide.com",
+  "documentation": "https://americanpeptide.com/developers",
+  "generated": "2026-12-14T00:38:21.118Z",
+  "filters": {
+    "category": null,
+    "area": "weight-loss",
+    "fda": true,
+    "q": null
+  },
+  "categories": [
+    {
+      "id": "metabolic",
+      "label": "Metabolic"
+    },
+    {
+      "id": "growth-hormone",
+      "label": "Growth Hormone"
+    },
+    {
+      "id": "healing-repair",
+      "label": "Healing & Repair"
+    },
+    {
+      "id": "cognitive",
+      "label": "Cognitive"
+    },
+    {
+      "id": "longevity",
+      "label": "Longevity"
+    },
+    {
+      "id": "cosmetic",
+      "label": "Cosmetic"
+    },
+    {
+      "id": "reproductive",
+      "label": "Reproductive"
+    },
+    {
+      "id": "immune",
+      "label": "Immune"
+    },
+    {
+      "id": "mitochondrial",
+      "label": "Mitochondrial"
+    },
+    {
+      "id": "bioregulator",
+      "label": "Bioregulators"
+    },
+    {
+      "id": "peptide-hormone",
+      "label": "Peptide Hormones"
+    }
+  ],
+  "researchAreas": [
+    {
+      "slug": "weight-loss",
+      "label": "Weight Loss & Metabolic Health"
+    },
+    {
+      "slug": "wound-healing",
+      "label": "Wound Healing & Tissue Repair"
+    },
+    {
+      "slug": "cognition-neuroprotection",
+      "label": "Cognition & Neuroprotection"
+    },
+    {
+      "slug": "anxiety-mood",
+      "label": "Anxiety, Mood & Stress"
+    },
+    {
+      "slug": "sleep-circadian",
+      "label": "Sleep & Circadian Rhythm"
+    },
+    {
+      "slug": "longevity-aging",
+      "label": "Longevity & Aging"
+    },
+    {
+      "slug": "growth-hormone-axis",
+      "label": "Growth Hormone & Body Composition"
+    },
+    {
+      "slug": "muscle-lean-mass",
+      "label": "Muscle Preservation & Lean Mass"
+    },
+    {
+      "slug": "skin-hair",
+      "label": "Skin & Hair"
+    },
+    {
+      "slug": "sexual-reproductive",
+      "label": "Sexual & Reproductive Health"
+    },
+    {
+      "slug": "immune-inflammation",
+      "label": "Immune & Inflammation"
+    },
+    {
+      "slug": "mitochondrial",
+      "label": "Mitochondrial & Bioenergetics"
+    },
+    {
+      "slug": "bioregulators",
+      "label": "Peptide Bioregulators"
+    },
+    {
+      "slug": "peptide-hormones",
+      "label": "Peptide Hormone Synthesis"
+    }
+  ],
+  "count": 4,
+  "peptides": [
+    {
+      "slug": "semaglutide",
+      "name": "Semaglutide",
+      "aliases": [
+        "Ozempic",
+        "Wegovy",
+        "Rybelsus"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "categoryLabels": [
+        "Metabolic"
+      ],
+      "researchAreas": [
+        "Type 2 diabetes",
+        "Obesity",
+        "MASH",
+        "Cardiovascular risk reduction"
+      ],
+      "researchAreaGuides": [
+        {
+          "slug": "weight-loss",
+          "label": "Weight Loss & Metabolic Health",
+          "url": "https://americanpeptide.com/research-areas/weight-loss"
+        }
+      ],
+      "shortDescription": "The once-weekly GLP-1 receptor agonist behind Ozempic, Wegovy, and Rybelsus — FDA-approved for type 2 diabetes, chronic weight management, cardiovascular risk reduction, and MASH.",
+      "description": "Semaglutide is a 31-amino-acid GLP-1 receptor agonist engineered for once-weekly dosing via fatty-acid acylation and amino-acid substitutions that resist DPP-4 degradation. It is FDA-approved for type 2 diabetes (Ozempic, 2017; oral Rybelsus, 2019), chronic weight management (Wegovy, 2021), cardiovascular risk reduction in adults with obesity and established heart disease (2024), and — as of August 2025 — metabolic dysfunction-associated steatohepatitis (MASH) with moderate-to-advanced fibrosis. The STEP-1 obesity trial reported ~14.9% mean weight reduction at 68 weeks.",
+      "background": [
+        "Semaglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist built on the backbone of human GLP-1. Two engineering changes define it: a C18 fatty-diacid chain attached through a linker that promotes reversible binding to albumin, and amino-acid substitutions that resist degradation by the enzyme DPP-4. Together these extend its half-life to roughly a week, enabling once-weekly administration. An oral formulation (Rybelsus) co-formulates the peptide with the absorption enhancer SNAC to protect it through the stomach.",
+        "Its pivotal data anchor the modern incretin era. The STEP-1 trial (Wilding et al., NEJM 2021, PMID 33567185) reported −14.9% mean body-weight change at 68 weeks on the 2.4 mg dose versus −2.4% on placebo — roughly 70% of participants lost at least 10% of body weight. The SELECT cardiovascular-outcomes trial reported a 20% reduction in major adverse cardiovascular events in adults with overweight or obesity and established cardiovascular disease but without diabetes, leading to a dedicated CV indication in 2024; the SOUL trial (McGuire et al., NEJM 2025, PMID 40162642) then showed the oral formulation cuts MACE by 14% in high-risk type 2 diabetes.",
+        "The liver program is the most recent expansion. The ESSENCE Phase 3 trial (Sanyal et al., NEJM 2025, PMID 40305708) reported resolution of steatohepatitis without worsening of fibrosis in 62.9% of participants on semaglutide 2.4 mg versus 34.3% on placebo at 72 weeks, and in August 2025 the FDA granted accelerated approval of Wegovy for noncirrhotic MASH with moderate-to-advanced fibrosis. Semaglutide’s acylation-plus-DPP-4-resistance template now informs the entire incretin class — dual agonists like tirzepatide and triple agonists like retatrutide are its molecular descendants."
+      ],
+      "keyResearch": [
+        "Weight management — STEP-1 (NEJM 2021) reported −14.9% mean weight reduction at 68 weeks (2.4 mg) versus −2.4% placebo; ~70% of participants lost ≥10% of body weight.",
+        "Cardiovascular outcomes — SELECT reported a 20% MACE reduction in obesity with established CVD (no diabetes); SOUL (NEJM 2025) reported a 14% MACE reduction for oral semaglutide in high-risk type 2 diabetes.",
+        "MASH — ESSENCE Phase 3 (NEJM 2025) reported 62.9% steatohepatitis resolution versus 34.3% placebo; FDA accelerated approval for MASH followed in August 2025.",
+        "Glycemic control — the original approved use: glucose-dependent insulin secretion and glucagon suppression in type 2 diabetes (SUSTAIN program).",
+        "Half-life engineering — fatty-acid acylation and DPP-4-resistant substitutions extend the half-life to ~1 week; the oral form adds the SNAC absorption enhancer."
+      ],
+      "faqs": [
+        {
+          "q": "What is semaglutide?",
+          "a": "Semaglutide is a long-acting GLP-1 receptor agonist FDA-approved for type 2 diabetes (Ozempic, Rybelsus), chronic weight management (Wegovy), cardiovascular risk reduction in obesity with established heart disease, and — since August 2025 — MASH with moderate-to-advanced fibrosis."
+        },
+        {
+          "q": "How much weight loss did semaglutide produce in STEP-1?",
+          "a": "In the pivotal STEP-1 trial (NEJM 2021), adults on semaglutide 2.4 mg lost a mean of 14.9% of body weight at 68 weeks versus 2.4% on placebo; about 70% lost at least 10%, and about half lost at least 15%. These are trial population means, not individual predictions."
+        },
+        {
+          "q": "Is semaglutide the same as Ozempic and Wegovy?",
+          "a": "Semaglutide is the active ingredient in Ozempic, Wegovy and Rybelsus. Ozempic (weekly injection) and Rybelsus (daily oral tablet) are approved for type 2 diabetes; Wegovy (weekly injection, higher 2.4 mg dose) is approved for chronic weight management, cardiovascular risk reduction, and MASH. This page is a research reference, not medical advice."
+        },
+        {
+          "q": "Is semaglutide approved for fatty liver (MASH)?",
+          "a": "Yes — in August 2025 the FDA granted accelerated approval of Wegovy for adults with noncirrhotic MASH and moderate-to-advanced liver fibrosis, based on the ESSENCE Phase 3 trial (62.9% steatohepatitis resolution versus 34.3% placebo at 72 weeks)."
+        },
+        {
+          "q": "What are the side effects of semaglutide?",
+          "a": "The most common adverse events in trials are gastrointestinal — nausea, vomiting, diarrhea, and constipation — usually during dose escalation. The label carries a boxed warning about thyroid C-cell tumors seen in rodent studies. This page is a research reference, not medical advice."
+        },
+        {
+          "q": "Why is semaglutide dosed once weekly?",
+          "a": "A fatty-diacid side chain lets it bind reversibly to albumin, and amino-acid substitutions resist breakdown by the enzyme DPP-4 — together stretching GLP-1’s natural minutes-long half-life to about one week."
+        },
+        {
+          "q": "How does semaglutide compare to tirzepatide and retatrutide?",
+          "a": "Semaglutide activates GLP-1 alone; tirzepatide adds GIP (dual agonist, ~22.5% mean weight loss in SURMOUNT-1) and retatrutide adds both GIP and glucagon (triple agonist, ~28.7% in the first Phase 3 readout). Cross-trial comparisons are not head-to-head; semaglutide remains the most extensively studied and broadly approved of the three."
+        },
+        {
+          "q": "Is semaglutide a peptide?",
+          "a": "Yes — a 31-residue analog of human GLP-1 (~4,113.6 Da) built by solid-phase synthesis, with a C18 fatty-diacid chain on a linker attached to a lysine. The oral Rybelsus form co-formulates the same peptide with the SNAC absorption enhancer."
+        },
+        {
+          "q": "What purity should a research-grade COA show?",
+          "a": "AmericanPeptide looks for at least 99% HPLC purity. Match the certificate of analysis (COA) to the lot and check the mass spectrum for identity. Purity alone cannot establish sterility or suitability for human use."
+        }
+      ],
+      "mechanism": "GLP-1 receptor agonism → glucose-dependent insulin secretion, glucagon suppression, slowed gastric emptying, and central appetite suppression.",
+      "molecularWeight": 4113.58,
+      "molecularFormula": "C187H291N45O59",
+      "sequence": "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Aib2 as Ala; Arg28; Lys20 (GLP-1 position 26) acylated; C-terminal free acid)",
+      "cas": "910463-68-2",
+      "pubchemCid": 56843331,
+      "uniprotId": null,
+      "fdaApproved": true,
+      "url": "https://americanpeptide.com/catalog/semaglutide"
+    },
+    {
+      "slug": "tirzepatide",
+      "name": "Tirzepatide",
+      "aliases": [
+        "Mounjaro",
+        "Zepbound"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "categoryLabels": [
+        "Metabolic"
+      ],
+      "researchAreas": [
+        "Type 2 diabetes",
+        "Obesity",
+        "Obstructive sleep apnea"
+      ],
+      "researchAreaGuides": [
+        {
+          "slug": "weight-loss",
+          "label": "Weight Loss & Metabolic Health",
+          "url": "https://americanpeptide.com/research-areas/weight-loss"
+        },
+        {
+          "slug": "sleep-circadian",
+          "label": "Sleep & Circadian Rhythm",
+          "url": "https://americanpeptide.com/research-areas/sleep-circadian"
+        }
+      ],
+      "shortDescription": "Tirzepatide is the active ingredient in Mounjaro and Zepbound. SURMOUNT-5 compared it directly with semaglutide in adults with obesity.",
+      "description": "Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-1, researchers estimated a 22.5% mean weight reduction at 72 weeks for the 15 mg group assuming continued treatment. In SURMOUNT-5, mean weight loss at 72 weeks was 20.2% with tirzepatide and 13.7% with semaglutide under the modified treatment-regimen estimand (PMID 40353578).",
+      "background": [
+        "Eli Lilly developed tirzepatide as a single 39-amino-acid peptide. A fatty-acid side chain binds albumin, extending circulation time. The FDA approved Mounjaro for type 2 diabetes in 2022 and Zepbound for chronic weight management in 2023.",
+        "GIP and GLP-1 are gut hormones released after a meal. Both help the pancreas respond to rising blood glucose. Researchers combined their signals in one molecule to study how they influence appetite and glucose control together.",
+        "SURMOUNT-5 asked whether the two drugs differed in the same population. Adults with obesity who did not have diabetes lost more weight on average with tirzepatide than with semaglutide. Because the molecules also differ in structure, the trial cannot isolate the contribution of GIP alone."
+      ],
+      "keyResearch": [
+        "SURMOUNT-1 — mean weight loss at 72 weeks was 20.9% in the 15 mg group and 3.1% with placebo under the treatment-regimen estimand (PMID 35658024).",
+        "SURMOUNT-5 — adults with obesity and without diabetes lost an average of 20.2% with tirzepatide and 13.7% with semaglutide at 72 weeks under the modified treatment-regimen estimand (PMID 40353578).",
+        "SURMOUNT-OSA — in trial 1, the apnea-hypopnea index fell by 25.3 events per hour with tirzepatide and 5.3 with placebo at 52 weeks (PMID 38912654).",
+        "SURPASS-2 — at 40 weeks, mean HbA1c fell by 2.30 percentage points with tirzepatide 15 mg and 1.86 points with semaglutide 1 mg in adults with type 2 diabetes (PMID 34170647).",
+        "SURPASS-CVOT — cardiovascular death, myocardial infarction or stroke occurred in 12.2% on tirzepatide and 13.1% on dulaglutide. The trial demonstrated noninferiority but did not establish superiority (PMID 41406444)."
+      ],
+      "faqs": [
+        {
+          "q": "What did SURMOUNT-OSA measure in obstructive sleep apnea?",
+          "a": "Researchers counted breathing interruptions and reductions per hour of sleep in adults with obesity and moderate to severe obstructive sleep apnea. Both trials found a larger decrease with tirzepatide than with placebo (PMID 38912654). Zepbound is FDA-approved for this indication."
+        },
+        {
+          "q": "How does GIP receptor activation contribute to the effects of tirzepatide?",
+          "a": "GIP receptor signaling helps pancreatic beta cells release insulin when glucose rises. Tirzepatide activates both GIP and GLP-1 receptors. SURMOUNT-5 compared two drugs, so it cannot isolate how much of the weight difference came from GIP signaling alone (PMID 40353578)."
+        },
+        {
+          "q": "What is tirzepatide?",
+          "a": "Tirzepatide is a dual GIP/GLP-1 receptor agonist approved for type 2 diabetes (Mounjaro) and chronic weight management (Zepbound)."
+        },
+        {
+          "q": "How is tirzepatide different from semaglutide?",
+          "a": "Semaglutide activates the GLP-1 receptor alone; tirzepatide activates both GIP and GLP-1 receptors, a dual mechanism studied for greater metabolic effect."
+        },
+        {
+          "q": "What does \"twincretin\" mean?",
+          "a": "It is an informal term for a peptide that engages two incretin pathways — here GIP and GLP-1 — within a single molecule."
+        },
+        {
+          "q": "Is tirzepatide FDA approved?",
+          "a": "Yes, for type 2 diabetes and chronic weight management under the brand names Mounjaro and Zepbound. This page is a research and educational reference."
+        },
+        {
+          "q": "How much weight loss did tirzepatide produce in trials?",
+          "a": "SURMOUNT-1 estimated 22.5% mean loss at 72 weeks in the 15 mg group assuming adherence. That estimate describes a study group. Individual results varied."
+        },
+        {
+          "q": "Is tirzepatide the same as Mounjaro and Zepbound?",
+          "a": "Tirzepatide is the active ingredient in both prescription products. Their approved uses differ. Those approvals apply only to the prescription products."
+        },
+        {
+          "q": "How does tirzepatide compare to retatrutide?",
+          "a": "Both activate GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor and remains investigational. SURMOUNT-1 and TRIUMPH-4 enrolled different populations."
+        },
+        {
+          "q": "What purity should a research-grade tirzepatide COA show?",
+          "a": "AmericanPeptide looks for at least 99% HPLC purity. Match the certificate of analysis (COA) to the lot and check the mass spectrum for identity. Purity alone cannot establish sterility or suitability for human use."
+        }
+      ],
+      "mechanism": "GIP and GLP-1 receptor activation increases glucose-dependent insulin secretion and promotes satiety.",
+      "molecularWeight": 4813.53,
+      "molecularFormula": "C225H348N48O68",
+      "sequence": "YAEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS (Aib2 and Aib13 as Ala; Lys20 (GLP-1 position not applicable) acylated; C-terminal amide)",
+      "cas": "2023788-19-2",
+      "pubchemCid": 166567236,
+      "uniprotId": null,
+      "fdaApproved": true,
+      "url": "https://americanpeptide.com/catalog/tirzepatide"
+    },
+    {
+      "slug": "liraglutide",
+      "name": "Liraglutide",
+      "aliases": [
+        "Victoza",
+        "Saxenda",
+        "NN2211"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "categoryLabels": [
+        "Metabolic"
+      ],
+      "researchAreas": [
+        "Type 2 diabetes",
+        "Obesity",
+        "Cardiovascular risk reduction"
+      ],
+      "researchAreaGuides": [
+        {
+          "slug": "weight-loss",
+          "label": "Weight Loss & Metabolic Health",
+          "url": "https://americanpeptide.com/research-areas/weight-loss"
+        }
+      ],
+      "shortDescription": "The once-daily GLP-1 agonist that preceded semaglutide — FDA-approved for diabetes (Victoza) and obesity (Saxenda).",
+      "description": "Liraglutide is a GLP-1 receptor agonist and the direct predecessor of semaglutide — the drug that proved the once-daily, acylated GLP-1 template before Novo Nordisk stretched it to once-weekly dosing. A fatty-acid chain on the GLP-1 backbone extends its half-life to about 13 hours, enough for daily injection. It was FDA-approved for type 2 diabetes (Victoza, 2010) and later, at higher dose, for chronic weight management (Saxenda, 2014).",
+      "background": [
+        "Liraglutide is where the modern GLP-1 story really begins for daily therapy. It is a GLP-1(7-37) analog carrying a single amino-acid substitution and, crucially, a C16 palmitic-acid chain attached through a glutamate spacer to a lysine — an acylation that lets the peptide bind reversibly to albumin and resist rapid clearance. That change pushed GLP-1’s natural half-life of minutes out to roughly half a day, making once-daily injection practical.",
+        "Novo Nordisk brought it to market for type 2 diabetes as Victoza (2010) and then, at a higher dose, for chronic weight management as Saxenda (2014), backed by a cardiovascular-outcomes trial (LEADER) showing benefit in high-risk patients. Semaglutide is its direct successor — the same acylation strategy taken further to reach once-weekly dosing and larger weight effects — which makes liraglutide both a still-used medicine and the historical bridge to the drugs that followed it."
+      ],
+      "keyResearch": [
+        "Glycemic control — the original approved use (Victoza) for type 2 diabetes via GLP-1 receptor agonism.",
+        "Weight management — approved at higher dose as Saxenda for chronic weight management.",
+        "Cardiovascular outcomes — the LEADER trial reported reduced major adverse cardiovascular events in high-risk type 2 diabetes.",
+        "Once-daily acylation — a C16 fatty-acid chain and albumin binding extend its half-life to ~13 hours, the template semaglutide later extended to weekly.",
+        "FDA-approved — Victoza (2010) and Saxenda (2014)."
+      ],
+      "faqs": [
+        {
+          "q": "What is liraglutide?",
+          "a": "Liraglutide is a once-daily GLP-1 receptor agonist approved for type 2 diabetes (Victoza) and chronic weight management (Saxenda); it is the direct predecessor of semaglutide."
+        },
+        {
+          "q": "How is it different from semaglutide?",
+          "a": "Both are acylated GLP-1 agonists, but liraglutide is dosed once daily (~13-hour half-life) while semaglutide was engineered for once-weekly dosing and larger average weight loss."
+        },
+        {
+          "q": "What is the difference between Victoza and Saxenda?",
+          "a": "Both are liraglutide. Victoza is approved for type 2 diabetes; Saxenda is the higher-dose version approved for chronic weight management."
+        },
+        {
+          "q": "Is liraglutide FDA-approved?",
+          "a": "Yes — for type 2 diabetes (Victoza) and chronic weight management (Saxenda). This page is a research and educational reference, not medical advice."
+        }
+      ],
+      "mechanism": "GLP-1 receptor agonism → glucose-dependent insulin secretion, glucagon suppression, slowed gastric emptying, and central appetite reduction.",
+      "molecularWeight": 3751.2,
+      "molecularFormula": "C172H265N43O51",
+      "sequence": "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG (Lys20 (GLP-1 position 26) palmitoylated; Arg28 (GLP-1 position 34))",
+      "cas": "204656-20-2",
+      "pubchemCid": 16134956,
+      "uniprotId": null,
+      "fdaApproved": true,
+      "url": "https://americanpeptide.com/catalog/liraglutide"
+    },
+    {
+      "slug": "tesamorelin",
+      "name": "Tesamorelin",
+      "aliases": [
+        "Egrifta"
+      ],
+      "categories": [
+        "growth-hormone",
+        "metabolic"
+      ],
+      "categoryLabels": [
+        "Growth Hormone",
+        "Metabolic"
+      ],
+      "researchAreas": [
+        "Visceral adiposity",
+        "HIV-associated lipodystrophy",
+        "Cognition"
+      ],
+      "researchAreaGuides": [
+        {
+          "slug": "weight-loss",
+          "label": "Weight Loss & Metabolic Health",
+          "url": "https://americanpeptide.com/research-areas/weight-loss"
+        },
+        {
+          "slug": "cognition-neuroprotection",
+          "label": "Cognition & Neuroprotection",
+          "url": "https://americanpeptide.com/research-areas/cognition-neuroprotection"
+        }
+      ],
+      "shortDescription": "GHRH analog FDA-approved for HIV-associated lipodystrophy.",
+      "description": "Tesamorelin is a stabilized 44-amino-acid GHRH analog approved by the FDA in 2010 for reduction of excess abdominal fat in HIV-infected patients with lipodystrophy.",
+      "background": [
+        "Tesamorelin is a stabilized 44-amino-acid analog of growth-hormone-releasing hormone (GHRH). By stimulating the pituitary to release endogenous GH, it preserves more of the body’s natural feedback than exogenous GH would.",
+        "It is FDA-approved (Egrifta, 2010) specifically to reduce excess visceral abdominal fat in people with HIV-associated lipodystrophy. Beyond that indication it has been studied for visceral adiposity more broadly and, in research settings, for effects on cognition."
+      ],
+      "keyResearch": [
+        "Visceral fat reduction — the approved use, lowering excess abdominal fat in HIV-associated lipodystrophy.",
+        "GH axis — GHRH-receptor agonism raising endogenous GH and IGF-1.",
+        "Cognition — examined in research for effects related to GH signaling.",
+        "Hepatic fat — studied as a metabolic endpoint.",
+        "FDA-approved (Egrifta) — for a specific HIV-related indication."
+      ],
+      "faqs": [
+        {
+          "q": "What is tesamorelin?",
+          "a": "Tesamorelin is a GHRH analog FDA-approved (Egrifta) to reduce excess abdominal fat in people with HIV-associated lipodystrophy."
+        },
+        {
+          "q": "How does it work?",
+          "a": "It stimulates the pituitary to release the body’s own growth hormone, rather than supplying GH directly."
+        },
+        {
+          "q": "What is it approved for?",
+          "a": "Reduction of excess visceral abdominal fat in HIV-associated lipodystrophy. Other uses described here are research contexts, not approved indications."
+        },
+        {
+          "q": "Is this medical advice?",
+          "a": "No — this page is a research and educational reference, not medical advice or a dosing protocol."
+        }
+      ],
+      "mechanism": "GHRH receptor agonism → endogenous GH release.",
+      "molecularWeight": 5135.9,
+      "molecularFormula": "C221H366N72O67S",
+      "sequence": "YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL (N-hexenoyl; C-terminal amide)",
+      "cas": "218949-48-5",
+      "pubchemCid": 16137828,
+      "uniprotId": null,
+      "fdaApproved": true,
+      "url": "https://americanpeptide.com/catalog/tesamorelin"
+    }
+  ]
+}
