@@ -430,7 +430,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 loadBearing={isLoadBearing}
                 className="mt-4"
               />
-              {hasMap && <MapCollections slug={peptide.slug} />}
+              {hasMap && !intro && <MapCollections slug={peptide.slug} />}
             </div>
             <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-3 shadow-sm sm:p-6' : 'min-w-0'}>
               {incretin && <p className="mb-3 text-micro text-accent">Compound identity</p>}

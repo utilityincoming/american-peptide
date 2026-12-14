@@ -25,7 +25,10 @@ const { GET: mdGET } = await import('@/app/md/catalog/[slug]/route')
 const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord(slug)!)
 
 describe('monograph sources', () => {
-  it.each(['tesamorelin', 'cjc-1295-with-dac', 'pt-141', 'kpv', 'aod-9604'])(
+  it.each([
+    'tesamorelin', 'cjc-1295-with-dac', 'pt-141', 'kpv', 'aod-9604',
+    'sermorelin', 'thymosin-alpha-1', 'glutathione', 'oxytocin', 'ss-31',
+  ])(
     'links the %s introduction to a study saved for that compound',
     slug => {
       const { items } = getCompoundRecord(slug)!.pmids

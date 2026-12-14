@@ -24,21 +24,32 @@
 
 .monograph > .atlantic-hero {
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
-  color: #fffdf7;
-  background: linear-gradient(113deg, #0e2d4a, #12385a 62%, #134865);
+  color: var(--ink);
+  background: linear-gradient(115deg, #163754, #1b465a);
+  border-bottom: 1px solid var(--hairline);
+}
+html.light .monograph > .atlantic-hero {
+  background: linear-gradient(115deg, #f6f9fb, #deeff0);
+}
+.atlantic-hero .atlantic-summary {
+  color: color-mix(in srgb, var(--ink) 75%, var(--ink-muted));
+  text-wrap: pretty;
+}
+.atlantic-hero :is(dt, .atlantic-notes .text-micro) {
+  font-size: .75rem;
 }
 .atlantic-hero .atlantic-family {
   display: flex;
   align-items: center;
   gap: .625rem;
-  color: #93e7d3;
+  color: var(--hue-mint);
   text-transform: uppercase;
   letter-spacing: .12em;
   text-wrap: balance;
   font-size: .75rem;
   font-weight: 600;
 }
-.atlantic-family::before { content: ''; width: 2rem; height: 2px; background: #fc967d; }
+.atlantic-family::before { content: ''; flex: 0 0 2rem; height: 2px; background: var(--accent-terra); }
 .monograph .atlantic-hero h1 {
   margin-block: .75rem;
   color: inherit;
@@ -54,7 +65,7 @@
   margin: 0 auto;
   color: var(--ink);
   width: min(100%, 34rem);
-  box-shadow: 0 10px 30px #07193230;
+  box-shadow: 0 8px 24px #07193214;
 }
 .atlantic-hero [data-download] a[aria-haspopup="dialog"] > span:first-child { max-width: 30rem; }
 .atlantic-hero [data-download] ~ span { margin-left: .75rem; }
@@ -65,18 +76,25 @@
   margin-top: 1.5rem;
   padding-inline: 1rem;
   color: var(--ink);
-  background: var(--surface);
+  background: var(--panel);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  font-size: .9375rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 .atlantic-notes > div { padding-block: 1rem; }
 .atlantic-notes > div + div { border-top: 1px solid var(--hairline); }
 .atlantic-notes > div > * + * { margin-top: .5rem; }
 .atlantic-notes a { font-size: .875rem; font-weight: 600; color: var(--accent); }
+.atlantic-notes .reference-link {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
 .atlantic-notes a:hover { text-decoration: underline; }
 .atlantic-footer { margin-top: 1rem; }
-.atlantic-footer > div { --ink-muted: #e4efef; --ink: #fffdf7; --accent: #91dcff; --hairline-strong: #7b9faa; margin: 0; }
+.atlantic-footer > div { margin: 0; }
 .atlantic-footer > details { margin-top: 1rem; }
 @media (width >= 64rem) {
   .atlantic-actions { gap: 2rem; }

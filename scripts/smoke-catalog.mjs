@@ -69,6 +69,11 @@ async function checkMonographs() {
     assert.equal(new URL(page.url()).pathname, path)
     const slug = path.split('/').at(-1)
     const study = {
+      sermorelin: ['34665524', 'Preclinical'],
+      'thymosin-alpha-1': ['36056913', 'Clinical'],
+      glutathione: ['37404670', 'Preclinical'],
+      oxytocin: ['37460365', 'Clinical'],
+      'ss-31': ['38602181', 'Clinical'],
       semax: ['29798983', 'Clinical'],
       selank: ['26356395', 'Clinical'],
       dsip: ['265572', 'Preclinical'],
@@ -156,6 +161,9 @@ async function checkMonographs() {
       assert(await art.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0), slug + ' ' + kind)
     }
     assert.equal(await page.locator(`main [data-download="${slug}-evidence"] svg[role="img"]:visible`).count(), 1)
+  }
+  for (const slug of ['thymosin-alpha-1', 'glutathione', 'oxytocin', 'ss-31']) {
+    await visit('/catalog/' + slug)
   }
   async function checkFigure(kind) {
     const source = page.locator('main [data-download="incretin-' + kind + '"]')
