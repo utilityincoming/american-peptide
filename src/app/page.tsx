@@ -10,6 +10,7 @@ import HomeSearch from '@/components/HomeSearch'
 import HomeMolecules from '@/components/HomeMolecules'
 import { AtlasIndex } from '@/components/HomeAtlas'
 import { introductions, readings } from './catalog/[slug]/AtlanticHero'
+import './home-preview.css'
 import { topics } from './research-atlas/questions/topics'
 import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
@@ -116,26 +117,14 @@ export default async function HomePage() {
               Search the catalog for molecular structures, published findings and the limits of each study.
             </p>
             <HomeSearch entries={suggestions} />
+            <nav aria-label="Research shortcuts" className="home-links">
+              <Link href="/catalog"><strong>{suggestions.length}</strong> profiles</Link>
+              <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
+              <Link href="/catalog/compare">Compare <ArrowRight aria-hidden size={16} /></Link>
+            </nav>
           </div>
           <HomeMolecules />
         </div>
-        <nav aria-label="Research shortcuts" className={container}>
-          <div className="grid divide-y divide-hairline border-t border-hairline py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-6">
-            {[
-              ['/catalog', 'Catalog', `${suggestions.length} compound profiles`],
-              ['/research-atlas', 'Research atlas', `${mapSlugs.size} illustrated structures`],
-              ['/catalog/compare', 'Compare', 'Review compounds side by side'],
-            ].map(([href, name, description]) => (
-              <Link key={href} href={href} className="group flex items-center justify-between gap-2 py-3 sm:px-5 sm:py-1 sm:first:pl-0 sm:last:pr-0">
-                <span>
-                  <span className="font-serif text-2xl group-hover:underline">{name}</span>
-                  <span className="mt-1 block text-sm text-ink-muted">{description}</span>
-                </span>
-                <ArrowRight aria-hidden className="size-5 shrink-0 text-accent" />
-              </Link>
-            ))}
-          </div>
-        </nav>
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
@@ -144,16 +133,30 @@ export default async function HomePage() {
             <h2 id="home-questions" className="font-serif text-3xl">Research questions</h2>
             <Link href="/research-atlas/questions" className={textLink}>All questions <ArrowRight aria-hidden className="size-4" /></Link>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {topics.map(({ key, label, question, pair }) => (
-              <Link key={key} href={'/research-atlas/questions?topic=' + key + '&view=findings'}
-                className="flex flex-col gap-4 rounded-xl border border-hairline p-5 hover:border-accent hover:bg-wash">
-                <span className="text-micro text-accent">{label}</span>
-                <span className="font-serif text-2xl leading-tight">{question}</span>
-                <span className="mt-auto flex items-center justify-between text-sm text-ink-muted">
-                  {pair.map(paper => paper.entry.name).join(' · ')} <ArrowRight aria-hidden className="size-4 text-accent" />
-                </span>
-              </Link>
+          <div className="question-grid">
+            {topics.map(({ key, label, question, pair, context }, index) => (
+              <article key={key}>
+                <p className="text-micro text-accent"><span>0{index + 1}</span> {label}</p>
+                <h3 className="font-serif text-2xl leading-tight">
+                  <Link href={'/research-atlas/questions?topic=' + key + '&view=findings'}>{question}</Link>
+                </h3>
+                <p className="text-sm text-ink-muted">{pair.map(paper => paper.entry.name).join(' · ')}</p>
+                <details>
+                  <summary>Study context</summary>
+                  <p>{context}</p>
+                  <div className="flex flex-wrap gap-x-4">
+                    {pair.map(({ entry, pmid }) => (
+                      <a key={pmid} href={'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'}>{entry.name} ↗</a>
+                    ))}
+                  </div>
+                </details>
+                <div className="question-links">
+                  {['Findings', 'Mechanisms', 'Structures'].map(view => (
+                    <Link key={view} href={'/research-atlas/questions?topic=' + key + '&view=' + view.toLowerCase()}
+                      aria-label={view + ' for ' + label.toLowerCase()}>{view}</Link>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </section>

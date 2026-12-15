@@ -7,7 +7,7 @@ import { mapLayout } from '@/lib/map-layout'
 import { AtlasGallery } from './HomeAtlas'
 
 const colors: Record<string, string> = {
-  C: '#f4f8ef', N: '#57dece', O: '#ff886e', Cu: '#ffc07f', S: '#f4d06e',
+  C: 'var(--atom-c)', N: 'var(--atom-n)', O: 'var(--atom-o)', Cu: 'var(--atom-cu)', S: 'var(--atom-s)',
 }
 
 function featuredMap(name: string, path: string) {
@@ -16,7 +16,7 @@ function featuredMap(name: string, path: string) {
     <svg viewBox="0 0 480 280" role="img" aria-label={name + ' heavy atom connectivity'} className="h-full w-full">
       <g transform={`translate(240 140) scale(${map.fit / map.unit}) ${map.transform}`}>
         {map.paths.map(({ d, contact }, index) => (
-          <path key={index} d={d} fill="none" stroke={contact ? colors.Cu : '#90afc2'} strokeWidth={map.unit * 0.09}
+          <path key={index} d={d} fill="none" stroke={contact ? colors.Cu : 'var(--bond)'} strokeWidth={map.unit * 0.09}
             strokeDasharray={contact ? map.unit * 0.15 : undefined} />
         ))}
         {map.points.map(({ x, y, symbol }, index) => (

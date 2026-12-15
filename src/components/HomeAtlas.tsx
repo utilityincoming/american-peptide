@@ -36,18 +36,18 @@ export function AtlasGallery({ entries }: { entries: GalleryEntry[] }) {
     setIndex(i)
   }
   return (
-    <figure aria-label="Molecular structures" className="min-w-0 rounded-2xl bg-linear-to-br from-[#113551] to-[#092238] px-3 pt-3 pb-1 text-white shadow-lg sm:px-6 sm:pt-5 sm:pb-3">
+    <figure aria-label="Molecular structures" className="atlas-plate">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-micro text-[#9ce4d4]">Molecular atlas</span>
+        <span className="text-micro text-[#9ce4d4]">Molecular atlas · {index + 1} / {entries.length}</span>
         <button aria-haspopup="dialog" onClick={() => setLarge(true)}
           className="min-h-11 rounded-lg border border-[#548098] bg-[#153e58] px-3 text-sm font-semibold hover:underline">
           Enlarge +
         </button>
       </div>
-      <div data-highlight={active?.symbol} className="home-map h-48 bg-[radial-gradient(#76d6d430_1px,transparent_1.2px)] bg-size-[18px_18px] sm:h-64">
+      <div data-highlight={active?.symbol} className="home-map">
         {entry.drawing ?? (
           <Image unoptimized loading="eager" src={entry.path + '-thumb.svg'} width={340} height={340}
-            alt={entry.name + ' heavy atom connectivity'} className="h-full w-full object-contain mix-blend-screen hue-rotate-180 invert" />
+            alt={entry.name + ' heavy atom connectivity'} className="h-full w-full object-contain" />
         )}
       </div>
       {entry.drawing && (
