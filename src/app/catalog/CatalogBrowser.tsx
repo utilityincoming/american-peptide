@@ -433,7 +433,7 @@ export default function CatalogBrowser({
               {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}
             </div>
             <p className="mb-3 text-sm leading-relaxed text-ink-muted">
-              The evidence floor describes the weakest evidence supporting the profile’s key claims. The featured paper filter applies to one selected publication.
+              The featured paper filter applies to one publication per profile. Mixed studies appear under both Animal and Laboratory.
             </p>
             <DiscoveryControls areas={areas} peptides={peptides} filters={filters}
               onFilter={(key, value) => updateFilters({ [key]: value }, key === 'mechanism' ? 'replace' : 'push')} />
