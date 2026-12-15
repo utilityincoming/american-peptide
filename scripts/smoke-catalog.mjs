@@ -330,6 +330,18 @@ async function checkMonographs() {
       assert.equal(labels.filter(label => label.trim()).length, count, kind + ' ' + tag)
     }
   }
+  for (const ids of ['semaglutide,tirzepatide', 'ghk-cu,tb-500', 'pramlintide,kisspeptin-10']) {
+    const path = '/catalog/compare?ids=' + ids
+    await page.goto(origin + path)
+    const columns = page.locator('[data-study-pair] article')
+    assert.equal(await columns.count(), 2, path)
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      await assertNoOverflow(page, path)
+      assert(await columns.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), path)
+    }
+  }
   await visit('/glp-1')
   await checkFigure('receptors')
   await page.goto(origin + '/glp-1#compounding-503a')
