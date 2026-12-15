@@ -42,7 +42,7 @@ const PAGES = [
   '/catalog/carbetocin', '/catalog/buserelin', '/catalog/leu-enkephalin', '/catalog/met-enkephalin', '/catalog/bradykinin', '/catalog/substance-p',
   '/catalog/angiotensin-ii', '/catalog/desmopressin', '/catalog/octreotide', '/catalog/histrelin',
   '/research-atlas/collections', '/research-atlas/collections/incretins', '/research-atlas/collections/amylin',
-  '/research-atlas', '/research-atlas/compare', '/research-atlas/gallery', '/research-areas', '/research-areas/bioregulators',
+  '/research-atlas', '/research-atlas/compare', '/research-atlas/gallery', '/research-atlas/questions', '/research-areas', '/research-areas/bioregulators',
   '/vendors', '/vendors/paramount-peptides', '/us-peptides',
   '/tools', '/tools/design-lab', '/tools/reconstitution-calculator', '/tools/coa-decoder',
   '/tools/calculator-beta', '/tools/blend-calculator',
