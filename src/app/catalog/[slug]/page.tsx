@@ -69,6 +69,7 @@ import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import { catalogClaims, isLoadBearing, reconPresetFor, publishedPresetClaims } from '@/lib/evidence/from-catalog'
 import { certificateStatus, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
+import { publicationLabel } from '@/lib/literature-review'
 import { getLatestResearch } from '@/lib/freshness'
 import AgentPrompt from '@/components/AgentPrompt'
 import PathwayDiagram from '@/components/PathwayDiagram'
@@ -791,7 +792,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   {incretin && !latest.trials.length ? (
                     <>Trial records come from the ClinicalTrials.gov snapshot dated {view.trials.retrieved}. {latest.articles.length > 0 && 'Publications are unfiltered PubMed search results. '}</>
                   ) : (
-                    <>Recent clinical trials and publications mentioning {latest.query}. The listings are refreshed daily and show unfiltered search results. </>
+                    <>Recent clinical trials and publications mentioning {latest.query}. The listings are refreshed daily and may include unrelated search results. </>
                   )}
                   AmericanPeptide does not endorse specific results. Search for {peptide.name} on{' '}
                   <a href={trialSearch} className="text-accent underline underline-offset-4">
@@ -850,7 +851,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                                 {a.title}
                               </span>
                               <span className="mt-1 block text-small text-ink-muted">
-                                {[a.journal, a.date].filter(Boolean).map((item) => `${item} · `)}
+                                {[publicationLabel(a), a.journal, a.date].filter(Boolean).map((item) => `${item} · `)}
                                 <span className="font-scientific">PMID {a.pmid}</span>
                               </span>
                             </a>

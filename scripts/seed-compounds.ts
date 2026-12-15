@@ -59,6 +59,7 @@ const OUT = path.join(ROOT, 'data', 'compounds')
   })
 })()
 
+const { matchesCompound, reviewedPmids } = await import('../src/lib/literature-review')
 const { PEPTIDES } = await import('../src/lib/peptides')
 const { regulatoryFor, REGULATORY_REVIEWED } = await import('../src/lib/regulatory-503a')
 
@@ -380,7 +381,8 @@ async function build(p: Peptide) {
   // Literature: PubMed Best Match.
   const pmTerm = ts.map((t) => `"${t}"[tiab]`).join(' OR ')
   const pmQuery = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?' + new URLSearchParams({ db: 'pubmed', term: pmTerm, sort: 'relevance', retmax: '40', retmode: 'json' })
-  const es = ((await getJson(pmQuery)) as { esearchresult: { count: string; idlist: string[] } }).esearchresult
+  const selected = reviewedPmids(p.slug)
+  const es = selected ? { idlist: selected, count: String(selected.length) } : ((await getJson(pmQuery)) as { esearchresult: { count: string; idlist: string[] } }).esearchresult
   let lit: { pmid: string; title: string; year: string; journal: string; retrieved: string }[] = []
   if (es.idlist.length) {
     const sum = ((await getJson('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?' + new URLSearchParams({ db: 'pubmed', id: es.idlist.join(','), retmode: 'json' }))) as {
@@ -392,7 +394,7 @@ async function build(p: Peptide) {
         const year = (r.pubdate ?? '').slice(0, 4).match(/^\d{4}$/)?.[0] ?? (r.sortpubdate ?? '').slice(0, 4)
         return { pmid: id, title: (r.title ?? '').trim(), year, journal: (r.fulljournalname || r.booktitle || '').trim(), retrieved: TODAY }
       })
-      .filter((a) => a.title && /^\d{4}$/.test(a.year) && a.journal)
+      .filter((a) => matchesCompound(p.slug, a.pmid) && a.title && /^\d{4}$/.test(a.year) && a.journal)
   }
 
   return {
@@ -415,10 +417,14 @@ async function build(p: Peptide) {
       items: trialItems,
     },
     pmids: {
-      query: pmQuery,
+      query: selected
+        ? 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=' + selected.join(',')
+        : pmQuery,
       retrieved: TODAY,
       total: Number(es.count),
-      selection: 'PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.',
+      selection: selected
+        ? 'Selected PubMed records checked for compound identity against the abstracts.'
+        : 'PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.',
       items: lit,
     },
   }

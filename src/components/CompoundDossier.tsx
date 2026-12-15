@@ -113,7 +113,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
           <div className="mt-8">
             <h3 className="mb-1 text-h3 font-semibold text-ink">Literature</h3>
             <p className="mb-3 text-small text-ink-muted">
-              PubMed, Best Match order, retrieved <time dateTime={view.literature.retrieved}>{view.literature.retrieved}</time>:{' '}
+              PubMed, {view.literature.selected ? 'selected records' : 'Best Match order'}, retrieved <time dateTime={view.literature.retrieved}>{view.literature.retrieved}</time>:{' '}
               {view.literature.items.length} of {view.literature.total} results. Listed at compound level; not yet
               attached to specific claims, so no validation tier is shown.
             </p>
@@ -123,6 +123,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
                 {view.literature.items.map((a) => (
                   <li key={a.pmid}>
                     <a href={a.href} className="font-mono text-accent underline underline-offset-2" rel="noopener">PMID {a.pmid}</a>{' '}
+                    {a.label && <strong className="text-ink">{a.label} · </strong>}
                     <span className="text-ink">{a.title}</span>{' '}
                     <span className="text-small text-ink-muted">({a.journal}, {a.year})</span>
                   </li>

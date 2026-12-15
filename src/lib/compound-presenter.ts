@@ -13,6 +13,7 @@
 //     claim (or given a validation tier) until its abstract has been read.
 
 import { API_SITE, API_LICENSE, API_ATTRIBUTION } from './catalog-api'
+import { publicationLabel } from './literature-review'
 import { incretinFor } from './incretins'
 import { STATUS_STYLES } from './regulatory-503a'
 import { formatResidue, isUnavailable, type CompoundRecord, type FieldKey } from './compound-record'
@@ -78,10 +79,11 @@ export interface CompoundView {
     groups: TrialGroup[]
   }
   literature: {
+    selected: boolean
     query: string
     retrieved: string
     total: number
-    items: { pmid: string; href: string; title: string; journal: string; year: string }[]
+    items: { label: string | null; pmid: string; href: string; title: string; journal: string; year: string }[]
   }
 }
 
@@ -244,10 +246,12 @@ export function presentCompound(record: CompoundRecord): CompoundView {
   }
 
   const literature: CompoundView['literature'] = {
+    selected: record.pmids.query.includes('/esummary.fcgi?'),
     query: record.pmids.query,
     retrieved: record.pmids.retrieved,
     total: record.pmids.total,
     items: record.pmids.items.map((a) => ({
+      label: publicationLabel(a),
       pmid: a.pmid,
       href: `https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,
       title: a.title,
@@ -347,10 +351,10 @@ export function compoundMarkdown(view: CompoundView): string {
     const l = view.literature
     lines.push('## Literature (PubMed)', '')
     lines.push(
-      `Retrieved ${l.retrieved}; ${l.items.length} of ${l.total} results, Best Match order. Not yet attached to specific claims. Query: ${l.query}`,
+      `Retrieved ${l.retrieved}; ${l.items.length} of ${l.total} results, ${l.selected ? 'selected records' : 'Best Match order'}. Not yet attached to specific claims. Query: ${l.query}`,
       '',
     )
-    for (const a of l.items) lines.push(`- PMID [${a.pmid}](${a.href}) — ${a.title} (${a.journal}, ${a.year})`)
+    for (const a of l.items) lines.push(`- PMID [${a.pmid}](${a.href}) — ${a.label ? a.label + ' · ' : ''}${a.title} (${a.journal}, ${a.year})`)
     lines.push('')
   }
 
