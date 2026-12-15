@@ -784,3 +784,11 @@ header.site-shell {
 @utility reference-panel {
   @apply border-l-2 border-accent bg-wash px-4 py-3 text-sm leading-relaxed text-ink;
 }
+
+.home-map[data-highlight="C"] circle:not([data-element="C"]),
+.home-map[data-highlight="N"] circle:not([data-element="N"]),
+.home-map[data-highlight="O"] circle:not([data-element="O"]),
+.home-map[data-highlight="S"] circle:not([data-element="S"]),
+.home-map[data-highlight="Cu"] circle:not([data-element="Cu"]) {
+  opacity: 0.15;
+}

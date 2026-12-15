@@ -173,7 +173,10 @@ async function checkMonographs() {
       assert.equal(await card.count(), featured ? 1 : 0, slug + ' featured study')
       const citation = (featured ? card.locator('.study-citation') : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
       assert(await citation.isVisible(), slug + ' study source')
-      const reader = ['semaglutide', 'bpc-157', 'ghk-cu'].includes(slug)
+      const reader = [
+        'semaglutide', 'bpc-157', 'ghk-cu', 'tirzepatide', 'retatrutide',
+        'tb-500', 'mots-c', 'epitalon', 'semax', 'dsip',
+      ].includes(slug)
       assert.equal(await hero.locator('[data-reader]').count(), reader ? 1 : 0)
       if (reader) assert.equal(await card.locator('.reader-ref').getAttribute('href'), await citation.getAttribute('href'))
       if (trial) {
@@ -614,7 +617,10 @@ try {
       await gallery.getByRole('link', { name: 'Glutathione', exact: true }).waitFor()
       await gallery.getByRole('button', { name: 'Next structure' }).click()
       await gallery.getByRole('link', { name: 'GHK-Cu', exact: true }).waitFor()
+      await gallery.getByRole('button', { name: 'Copper' }).press('Enter')
+      assert.equal(await gallery.getByRole('status').innerText(), '1 copper atom highlighted')
       await gallery.getByRole('button', { name: 'Oxytocin' }).click()
+      assert.equal(await gallery.locator('[data-highlight]').count(), 0)
       await gallery.getByRole('button', { name: 'Enlarge' }).click()
       await assertNoOverflow(page, 'Enlarged homepage map')
       const zoom = page.getByRole('dialog', { name: 'Molecular map detail' })

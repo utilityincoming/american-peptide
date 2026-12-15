@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { homeAtlas } from '@/lib/home-atlas'
 import { mapEntry } from '@/lib/map-entries'
+import { atoms } from '@/lib/map-summary'
 import { mapLayout } from '@/lib/map-layout'
 import { AtlasGallery } from './HomeAtlas'
 
@@ -9,11 +10,9 @@ const colors: Record<string, string> = {
   C: '#f4f8ef', N: '#57dece', O: '#ff886e', Cu: '#ffc07f', S: '#f4d06e',
 }
 
-// Reuse the Atlas coordinates and copper contacts. Only the three featured
-// structures need the wider, dark-background drawing on the homepage.
-function FeaturedMap({ name, path }: { name: string; path: string }) {
+function featuredMap(name: string, path: string) {
   const map = mapLayout(readFileSync(join(process.cwd(), 'public', path + '-thumb.svg'), 'utf8'))
-  return (
+  const drawing = (
     <svg viewBox="0 0 480 280" role="img" aria-label={name + ' heavy atom connectivity'} className="h-full w-full">
       <g transform={`translate(240 140) scale(${map.fit / map.unit}) ${map.transform}`}>
         {map.paths.map(({ d, contact }, index) => (
@@ -21,11 +20,16 @@ function FeaturedMap({ name, path }: { name: string; path: string }) {
             strokeDasharray={contact ? map.unit * 0.15 : undefined} />
         ))}
         {map.points.map(({ x, y, symbol }, index) => (
-          <circle key={index} cx={x} cy={y} r={map.unit * 0.18} fill={colors[symbol!]} />
+          <circle data-element={symbol} key={index} cx={x} cy={y} r={map.unit * 0.18} fill={colors[symbol!]} />
         ))}
       </g>
     </svg>
   )
+  const elements = atoms.flatMap(([symbol, label]) => {
+    const count = map.points.filter(point => point.symbol === symbol).length
+    return count ? [{ symbol, label, count, color: colors[symbol] }] : []
+  })
+  return { drawing, elements }
 }
 
 export default function HomeMolecules() {
@@ -33,7 +37,8 @@ export default function HomeMolecules() {
   const slugs = [...featured, ...homeAtlas.map(entry => entry.slug).filter(slug => !featured.includes(slug))]
   const entries = slugs.map(slug => {
     const { name, path, mass, cid, formula } = mapEntry(slug)
-    return { name, slug, path, mass, cid, formula, drawing: featured.includes(slug) ? <FeaturedMap name={name} path={path} /> : null }
+    const map = featured.includes(slug) ? featuredMap(name, path) : { drawing: null, elements: [] }
+    return { name, slug, path, mass, cid, formula, ...map }
   })
   return <AtlasGallery entries={entries} />
 }

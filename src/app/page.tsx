@@ -9,6 +9,8 @@ import { computeEvidenceFloor } from '@/lib/evidence/types'
 import HomeSearch from '@/components/HomeSearch'
 import HomeMolecules from '@/components/HomeMolecules'
 import { AtlasIndex } from '@/components/HomeAtlas'
+import { introductions, readings } from './catalog/[slug]/AtlanticHero'
+import { topics } from './research-atlas/questions/topics'
 import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
@@ -41,6 +43,13 @@ export const metadata: Metadata = {
 const suggestions = LISTED_PEPTIDES.map(({ slug, name, aliases }) => ({
   slug, name, aliases, floor: computeEvidenceFloor(catalogClaims({ slug }), isLoadBearing)?.floor,
 }))
+
+const recent = LISTED_PEPTIDES.map(({ name, slug }) => ({
+  name, slug, date: getCompoundRecord(slug)!.lastVerified,
+})).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
+
+const featuredId = introductions.get('ghk-cu')!.pmid
+const featured = readings.get(featuredId)!
 
 const listedEvidence = LISTED_PEPTIDES.map(p => catalogEvidence(getCompoundRecord(p.slug)!))
 const discovery = [
@@ -101,10 +110,10 @@ export default async function HomePage() {
               <span className="h-0.5 w-8 bg-[#ec8668]" />Peptide research library
             </p>
             <h1 id="home-title" className="mt-4 font-serif text-[clamp(2.2rem,10.7vw,3.25rem)] leading-[1.04] tracking-tight md:text-[clamp(2.5rem,5vw,4.5rem)]">
-              Explore peptides <span className="block text-accent">by evidence.</span>
+              Peptide research, <span className="block text-accent">in context.</span>
             </h1>
             <p className="mt-4 max-w-md leading-relaxed text-ink-muted sm:text-lg">
-              Find a compound, inspect its molecular structure and trace research findings to the original studies.
+              Search the catalog for molecular structures, published findings and the limits of each study.
             </p>
             <HomeSearch entries={suggestions} />
           </div>
@@ -130,6 +139,44 @@ export default async function HomePage() {
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
+        <section aria-labelledby="home-questions">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="home-questions" className="font-serif text-3xl">Research questions</h2>
+            <Link href="/research-atlas/questions" className={textLink}>All questions <ArrowRight aria-hidden className="size-4" /></Link>
+          </div>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {topics.map(({ key, label, question, pair }) => (
+              <Link key={key} href={'/research-atlas/questions?topic=' + key + '&view=findings'}
+                className="flex flex-col gap-4 rounded-xl border border-hairline p-5 hover:border-accent hover:bg-wash">
+                <span className="text-micro text-accent">{label}</span>
+                <span className="font-serif text-2xl leading-tight">{question}</span>
+                <span className="mt-auto flex items-center justify-between text-sm text-ink-muted">
+                  {pair.map(paper => paper.entry.name).join(' · ')} <ArrowRight aria-hidden className="size-4 text-accent" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <div className="grid gap-8 border-y border-hairline py-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
+          <article className="space-y-3">
+            <p className="text-micro text-accent">Featured paper · {featured.design}</p>
+            <h2 className="font-serif text-3xl"><Link className="hover:underline" href="/catalog/ghk-cu">GHK-Cu and collagen IV in skin samples</Link></h2>
+            <p className="leading-relaxed">{featured.finding}</p>
+            <p className="border-l-2 border-[#d97654] pl-4 leading-relaxed text-ink-muted"><strong>Study limit</strong> {featured.limit}</p>
+            <a className={textLink} href={'https://pubmed.ncbi.nlm.nih.gov/' + featuredId + '/'}>{featured.citation} · PMID {featuredId} ↗</a>
+          </article>
+          <section aria-labelledby="home-recent">
+            <h2 id="home-recent" className="mb-4 font-serif text-3xl">Recently verified records</h2>
+            {recent.map(({ slug, name, date }) => (
+              <Link key={slug} href={'/catalog/' + slug} className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline py-4 hover:text-accent">
+                <span className="font-semibold">{name}</span>
+                <time dateTime={date} className="text-sm tabular-nums text-ink-muted">{date}</time>
+              </Link>
+            ))}
+          </section>
+        </div>
+
         <FeaturedComparison />
         <AtlasFamilies />
         <AtlasIndex entries={homeAtlas} />
