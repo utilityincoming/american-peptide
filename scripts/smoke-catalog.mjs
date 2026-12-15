@@ -193,11 +193,21 @@ async function checkMonographs() {
       const citation = (featured ? card.locator('.study-citation') : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
       assert(await citation.isVisible(), slug + ' study source')
       const reader = [
+        'somatostatin', 'vesugen',
         'semaglutide', 'bpc-157', 'ghk-cu', 'tirzepatide', 'retatrutide',
         'tb-500', 'mots-c', 'epitalon', 'semax', 'dsip',
         'selank', 'ipamorelin', 'kpv', 'ss-31', 'glutathione',
         'pt-141', 'cagrilintide', 'liraglutide', 'oxytocin', 'sermorelin',
       ].includes(slug)
+      if (reader) {
+        assert.equal(await hero.locator('[data-reader]').getAttribute('data-reader'), slug)
+        assert.equal(await hero.locator('.map-legend button').first().isVisible(), true)
+        assert.equal(await card.locator('.journal-reading dt').count(), 3)
+        const ref = card.locator('.reader-ref')
+        assert((await ref.getAttribute('aria-label')).includes(await ref.innerText()))
+        assert.equal(await hero.locator('figcaption#map-notes').count(), 1)
+        assert.equal(await card.locator('a[href="#references"]').count(), 1)
+      }
       assert.equal(await hero.locator('[data-reader]').count(), reader ? 1 : 0)
       if (reader) assert.equal(await card.locator('.reader-ref').getAttribute('href'), await citation.getAttribute('href'))
       if (trial) {
