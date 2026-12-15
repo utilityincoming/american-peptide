@@ -30,6 +30,16 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['ara-290', '32674280', 'Lois et al. · J Clin Med · 2020', 'Phase 2 trial', '9 enrolled · 8 completed 12 weeks', 'clinical'],
+  ['argireline', '23417317', 'Wang et al. · Am J Clin Dermatol · 2013', 'Randomized trial', '60 participants in China · 4 weeks', 'preclinical'],
+  ['melanotan-1', '25230094', 'Lim et al. · JAMA Dermatol · 2015', 'Randomized trial', '55 adults · Skin phototypes III to VI', 'clinical'],
+  ['triptorelin', '35947347', 'Li et al. · Adv Ther · 2022', 'Phase 3 trial', '300 women in China · 24 centers', 'clinical'],
+  ['ghrelin', '25785049', 'Seyhanli et al. · Int J Clin Exp Med · 2015', 'Observational study', '30 patients · 30 control volunteers', 'preclinical'],
+  ['vip', '36044317', 'Youssef et al. · Crit Care Med · 2022', 'Randomized trial', '196 patients · 10 US hospitals', 'preclinical'],
+  ['elabela', '32686917', 'Pan et al. · J Cell Mol Med · 2020', 'Mouse study', 'Mice · Four weeks of observation', 'preclinical'],
+  ['glucagon', '39614598', 'Cohen et al. · J Feline Med Surg · 2024', 'Crossover study', '6 healthy cats · Randomized crossover', 'clinical'],
+  ['histrelin', '26683629', 'Eugster · Endocr Dev · 2016', 'Literature review', 'Pediatric studies · Central precocious puberty', 'clinical'],
+  ['desmopressin', '40728007', 'Hahn et al. · Cochrane Database Syst Rev · 2025', 'Systematic review', '16 studies · 1,267 participants in this analysis', 'clinical'],
   ['exenatide', '28910237', 'Holman et al. · N Engl J Med · 2017', 'Randomized trial', '14,752 patients · Median follow-up of 3.2 years', 'clinical'],
   ['octreotide', '19704057', 'Rinke et al. · J Clin Oncol · 2009', 'Randomized trial', '85 patients · Interim analysis', 'clinical'],
   ['lanreotide', '25014687', 'Caplin et al. · N Engl J Med · 2014', 'Randomized trial', '204 patients · 96-week study', 'clinical'],
@@ -98,8 +108,8 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
-  it('covers all 820 distinct pairs', () => {
-    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(820)
+  it('covers all 1,275 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(1275)
   })
 
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {

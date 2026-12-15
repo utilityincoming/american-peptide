@@ -61,7 +61,17 @@ async function checkMonographs() {
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   )
-  const trialCards = {
+  const studyCards = {
+    'ara-290': ['32674280', 'Clinical'],
+    argireline: ['23417317', 'Preclinical'],
+    'melanotan-1': ['25230094', 'Clinical'],
+    triptorelin: ['35947347', 'Clinical'],
+    ghrelin: ['25785049', 'Preclinical'],
+    vip: ['36044317', 'Preclinical'],
+    elabela: ['32686917', 'Preclinical'],
+    glucagon: ['39614598', 'Clinical'],
+    histrelin: ['26683629', 'Clinical'],
+    desmopressin: ['40728007', 'Clinical'],
     exenatide: ['28910237', 'Clinical'],
     octreotide: ['19704057', 'Clinical'],
     lanreotide: ['25014687', 'Clinical'],
@@ -80,7 +90,7 @@ async function checkMonographs() {
     assert.equal(new URL(page.url()).pathname, path)
     const slug = path.split('/').at(-1)
     const study = {
-      ...trialCards,
+      ...studyCards,
       pinealon: ['22567179', 'Preclinical'],
       carnosine: ['43108190', 'Preclinical'],
       petrelintide: ['41217931', 'Clinical'],
@@ -134,7 +144,7 @@ async function checkMonographs() {
         eloralintide: ['263', '48 weeks', '−20%', '−0.4%', 'efficacy estimand'],
         mazdutide: ['610', '32 weeks', '−12.55%', '+0.45%', 'treatment-policy'],
       }[slug]
-      const featured = trial || Object.hasOwn(trialCards, slug) || [
+      const featured = trial || Object.hasOwn(studyCards, slug) || [
         'semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus',
         'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'ipamorelin', 'kpv',
         'kisspeptin-10', 'ghrp-6', 'hexarelin', 'pramlintide',
@@ -244,8 +254,7 @@ async function checkMonographs() {
   for (const slug of ['pinealon', 'carnosine', 'petrelintide', 'amylin']) {
     await visit('/catalog/' + slug)
   }
-  for (const slug of Object.keys(trialCards)) await visit('/catalog/' + slug)
-  await visit('/catalog/elabela')
+  for (const slug of Object.keys(studyCards)) await visit('/catalog/' + slug)
   let outline
   for (const [slug, study, values] of [
     ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%', '−2.4%']],

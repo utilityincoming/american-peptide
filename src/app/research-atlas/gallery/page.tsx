@@ -5,7 +5,7 @@ import { mapSlugs } from '@/lib/map-comparison'
 import { mapEntries } from '@/lib/map-entries'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { getAreasForPeptide, RESEARCH_AREAS } from '@/lib/research-areas'
-import { introductions } from '@/app/catalog/[slug]/AtlanticHero'
+import { introductions, readings } from '@/app/catalog/[slug]/AtlanticHero'
 import { studyKinds } from '@/lib/map-studies'
 import Gallery from './Gallery'
 
@@ -22,10 +22,15 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  const entries = mapEntries().map(m => ({
-    ...m, kinds: studyKinds(introductions.get(m.slug)?.pmid),
-    areas: getAreasForPeptide(getPeptideBySlug(m.slug)!).map(area => area.slug),
-  }))
+  const entries = mapEntries().map(m => {
+    const pmid = introductions.get(m.slug)?.pmid
+    const study = pmid && readings.get(pmid)
+    return {
+      ...m, kinds: studyKinds(pmid),
+      paper: pmid && study ? { pmid, subject: study.subject, details: study.details, limit: study.limit } : null,
+      areas: getAreasForPeptide(getPeptideBySlug(m.slug)!).map(area => area.slug),
+    }
+  })
   const areas = RESEARCH_AREAS.map(({ slug, label }) => ({ slug, label }))
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Research atlas', path: '/research-atlas' },
