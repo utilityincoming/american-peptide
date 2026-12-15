@@ -141,7 +141,12 @@ async function checkMonographs() {
         assert(await card.locator('.study-limit').isVisible(), slug + ' study limitation')
         assert(await card.locator('a[href="#evidence"]').isVisible(), slug + ' study findings')
       }
-      assert(links.includes(record.approvalStatus.source))
+      if (record.approvalStatus.unavailable) {
+        assert.equal(await hero.getByText('FDA status unresolved', { exact: true }).count(), 1)
+        assert.equal(await notes.getByText(/Drugs@FDA/).count(), 0)
+      } else {
+        assert(links.includes(record.approvalStatus.source), slug + ' approval source')
+      }
       if (record.compoundingStatus.unavailable) {
         assert((await notes.innerText()).includes(record.compoundingStatus.reason))
         assert.equal(await notes.locator('time').count(), 0)
