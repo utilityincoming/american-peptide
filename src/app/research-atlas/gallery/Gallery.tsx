@@ -10,9 +10,9 @@ import WatchButton from '@/components/WatchButton'
 import { floorGuide, masses, structureQuery } from '@/lib/catalog-discovery'
 import CatalogFloor from '@/components/CatalogFloor'
 import CopyComparison from '@/components/CopyComparison'
-import { galleryHref, galleryMatches, galleryView, orders } from '@/lib/map-gallery'
+import { galleryComparisonHref, galleryHref, galleryMatches, galleryView, orders } from '@/lib/map-gallery'
+import { studyLabel, studyLabels, type StudyKind } from '@/lib/map-studies'
 import { collections } from '@/lib/map-guides'
-import { mapHref } from '@/lib/map-comparison'
 import { atoms, type Molecule } from '@/lib/map-summary'
 import MapSources from '../MapSources'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
@@ -20,14 +20,15 @@ import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 const control = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
 export default function Gallery({ entries, areas }: {
-  entries: (Molecule & { areas: string[] })[]
+  entries: (Molecule & { areas: string[]; kinds: StudyKind[] })[]
   areas: { slug: string; label: string }[]
 }) {
   const view = galleryView(useAtlasSearch(), areas)
   const shared = structureQuery(view.area, view.floor, view.mass)
   const href = galleryHref(view)
   const collection = collections.find(group => group.key === view.collection)
-  const matches = galleryMatches(entries, view)
+  const available = galleryMatches(entries, { ...view, study: '' })
+  const matches = view.study ? galleryMatches(entries, view) : available
   const [expanded, setExpanded] = useState<boolean | null>(null)
   const showMore = expanded ?? Boolean(view.area || view.mass || view.collection || view.sort)
   const secondary = showMore ? control : control + ' hidden sm:block'
@@ -86,11 +87,24 @@ export default function Gallery({ entries, areas }: {
           <option value="">Featured</option>
           {orders.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
-        <button className="reference-link" onClick={() => change({ q: '', collection: '', area: '', floor: '', mass: '', sort: '' })}>Reset filters</button>
+        <button className="reference-link" onClick={() => change({ q: '', collection: '', area: '', study: '', floor: '', mass: '', sort: '' })}>Reset filters</button>
         <div key={href} className="rounded-md border border-hairline-strong bg-panel px-3 text-center text-sm font-semibold text-accent">
           <CopyComparison href={href} subject="gallery" />
         </div>
       </div>
+      <fieldset className="mb-4">
+        <legend className="text-sm font-semibold">Featured paper</legend>
+        <div className="my-2 flex flex-wrap gap-2">
+          {(['', 'human', 'animal', 'lab', 'review'] as const).map(kind => (
+            <button key={kind} aria-pressed={view.study === kind} onClick={() => change({ study: kind })}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline-strong px-4 text-sm font-medium hover:border-accent aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface">
+              {kind ? studyLabels[kind] : 'All maps'}
+              <span className="font-mono text-xs">{kind ? available.filter(m => m.kinds.includes(kind)).length : available.length}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-sm text-ink-muted">Filters describe the selected paper only. Mixed studies appear in both groups. Choose All maps to include compounds without a featured paper.</p>
+      </fieldset>
       <div className="mb-3 flex flex-wrap justify-between gap-1 text-sm">
         <strong role="status">{collection && collection.label + ' · '}{matches.length} of {collection?.members.length ?? entries.length} maps</strong>
         <div className="flex flex-wrap gap-x-4 font-medium text-accent">
@@ -122,6 +136,7 @@ export default function Gallery({ entries, areas }: {
                   <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
                 </div>
                 <CatalogFloor floor={m.floor} />
+                {m.kinds.length > 0 && <p className="mt-2 text-sm font-medium text-accent">Featured paper · {studyLabel(m.kinds)}</p>}
                 <p className="mt-2 font-scientific text-sm break-all text-ink-muted">{m.formula}</p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3">
                   <span className="text-xs leading-relaxed text-ink-muted">{m.evidence.studies} {m.evidence.studies === 1 ? 'study' : 'studies'} · {m.evidence.citations} citations</span>
@@ -138,11 +153,11 @@ export default function Gallery({ entries, areas }: {
       </div>
       {selected.length > 0 && (
         <aside aria-label="Gallery comparison" className="sticky bottom-[var(--research-banner-height,0px)] z-30 mx-auto mt-5 flex max-h-[45dvh] max-w-3xl flex-wrap items-center gap-2 overflow-auto rounded-lg border border-hairline-strong bg-panel p-3 shadow-lg">
-          <span className="text-sm font-semibold">{selected.length} / 2</span>
+          <span role="status" className="text-sm font-semibold">{selected.length === 1 ? 'Choose a second map' : '2 maps selected'}</span>
           {selected.map(m => (
             <button key={m.slug} className="reference-link" aria-label={'Remove ' + m.name} onClick={() => toggle(m.slug)}>{m.name} <X size={14} /></button>
           ))}
-          {selected.length === 2 && <Link href={mapHref(view.ids)} className="reference-button ml-auto">Compare maps →</Link>}
+          {selected.length === 2 && <Link href={galleryComparisonHref(view)} className="reference-button ml-auto">Compare maps →</Link>}
         </aside>
       )}
       {detail && <LazyMapViewer entry={detail} onClose={() => setDetail(null)} />}

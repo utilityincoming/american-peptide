@@ -8,6 +8,7 @@ import { stages } from '@/lib/catalog-evidence'
 import CatalogFloor from '@/components/CatalogFloor'
 import AtlasHeader, { FloorOptions } from '../AtlasHeader'
 import CopyComparison from '@/components/CopyComparison'
+import { galleryComparisonHref, galleryHref, galleryPath, galleryView } from '@/lib/map-gallery'
 import { mapHref, mapPair } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisonHref } from '@/lib/comparison-ids'
@@ -15,14 +16,21 @@ import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
 import { relatedMaps } from '@/lib/map-guides'
 import MapSources from '../MapSources'
 import LinkedMaps from '../LinkedMaps'
+import SelectedPapers, { type Papers } from './SelectedPapers'
 import ComparisonSheet from './ComparisonSheet'
 
 const lanes = ['A', 'B']
 const select = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
-export default function PairExplorer({ entries }: { entries: Molecule[] }) {
+export default function PairExplorer({ entries, areas, papers }: {
+  entries: Molecule[]
+  areas: { slug: string }[]
+  papers: Papers
+}) {
   const search = useAtlasSearch()
-  const ids = mapPair(new URLSearchParams(search).get('ids'))
+  const params = new URLSearchParams(search)
+  const ids = mapPair(params.get('ids'))
+  const gallery = params.get('from') === 'gallery' ? { ...galleryView(search, areas), ids } : null
   const href = mapHref(ids)
   const [lane, setLane] = useState(1)
   const [floor, setFloor] = useState('')
@@ -37,15 +45,20 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
     .slice(0, 2)
     .map(({ label, id }) => ({ label, first: m, second: entries.find(entry => entry.slug === id)!, lane: 1 - i })))
 
+  function changePair(next: string[]) {
+    pushAtlasView(gallery ? galleryComparisonHref({ ...gallery, ids: next }) : mapHref(next))
+  }
+
   function choose(i: number, slug: string) {
     if (ids.includes(slug)) return
-    pushAtlasView(mapHref(ids.map((id, index) => index === i ? slug : id)))
+    changePair(ids.map((id, index) => index === i ? slug : id))
   }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-9">
       <AtlasHeader title="Compare molecular maps" count={entries.length}>
         <div className="flex max-w-full flex-wrap items-center gap-3 rounded-lg bg-surface p-2 text-ink">
+          {gallery && <Link href={galleryHref(gallery)} className="reference-link">Back to results</Link>}
           <ComparisonSheet key={href + '-sheet'} pair={pair} href={href} />
           <div key={href} className="max-w-full rounded-md border border-hairline-strong bg-panel px-3 text-sm font-medium text-accent">
             <CopyComparison href={href} subject="map comparison" />
@@ -54,7 +67,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
         </div>
       </AtlasHeader>
       <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-24 overflow-clip rounded-xl border border-hairline-strong">
-        <LinkedMaps entries={entries} pair={pair} onChange={next => pushAtlasView(mapHref(next))} />
+        <LinkedMaps entries={entries} pair={pair} onChange={changePair} />
         <div className="sticky top-[var(--app-header-h,61px)] z-10 grid grid-cols-2 divide-x divide-hairline bg-panel text-ink">
           {pair.map((m, i) => (
             <h2 key={m.slug} className="flex min-w-0 items-center gap-2 px-3 py-3 font-serif text-lg font-semibold wrap-anywhere sm:px-6 sm:text-2xl">
@@ -95,6 +108,8 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
         </div>
       </section>
 
+      <SelectedPapers pair={pair} papers={papers} />
+
       {suggestions.length > 0 && (
         <section aria-label="Related comparisons" className="mt-6">
           <h2 className="font-serif text-2xl font-semibold">Related comparisons</h2>
@@ -116,7 +131,7 @@ export default function PairExplorer({ entries }: { entries: Molecule[] }) {
       <section aria-label="Structure library" className="mt-9">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-serif text-3xl font-semibold">Structure library</h2>
-          <Link href="/research-atlas/gallery" className="reference-link">Molecular gallery</Link>
+          <Link href={gallery ? galleryHref(gallery) : galleryPath} className="reference-link">Molecular gallery</Link>
           <div className="flex items-center gap-2 text-sm">Replace {lanes.map((label, i) => <button key={label} aria-pressed={lane === i} onClick={() => setLane(i)} className="reference-link aria-pressed:bg-ink aria-pressed:text-surface">Map {label}</button>)}</div>
         </div>
         <div className="my-4 flex flex-wrap items-center gap-3">

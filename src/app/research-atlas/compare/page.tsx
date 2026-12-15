@@ -2,6 +2,10 @@ import type { Metadata } from 'next'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import { mapPath } from '@/lib/map-comparison'
 import { mapEntries } from '@/lib/map-entries'
+import { RESEARCH_AREAS } from '@/lib/research-areas'
+import { introductions, readings } from '@/app/catalog/[slug]/AtlanticHero'
+import { studyDesign } from '@/lib/map-studies'
+import type { Papers } from './SelectedPapers'
 import PairExplorer from './PairExplorer'
 
 const title = 'Compare peptide molecular maps'
@@ -17,6 +21,13 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
+  const entries = mapEntries()
+  const papers: Papers = {}
+  for (const { slug } of entries) {
+    const pmid = introductions.get(slug)?.pmid
+    const study = pmid && readings.get(pmid)
+    if (pmid && study) papers[slug] = { pmid, ...study, design: studyDesign(pmid, study.design) }
+  }
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Research atlas', path: '/research-atlas' },
     { name: title, path: mapPath },
@@ -24,7 +35,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <PairExplorer entries={mapEntries()} />
+      <PairExplorer entries={entries} papers={papers} areas={RESEARCH_AREAS.map(({ slug }) => ({ slug }))} />
     </>
   )
 }

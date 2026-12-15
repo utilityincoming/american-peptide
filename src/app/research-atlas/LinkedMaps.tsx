@@ -1,15 +1,14 @@
 'use client'
 
 import Image from 'next/image'
-import { MapGraph } from '@/components/graphics/MapGraph'
 import LazyMapViewer from '@/components/graphics/LazyMapViewer'
 import { ArrowLeftRight, Download, Maximize2, Minus, Plus } from 'lucide-react'
-import { memo, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { atoms, type MapIdentity } from '@/lib/map-summary'
-import type { mapLayout } from '@/lib/map-layout'
+import type { loadPair } from './linked-map-renderer'
 import styles from './LinkedMaps.module.css'
 
-type Layout = ReturnType<typeof mapLayout>
+type RenderedPair = Awaited<ReturnType<typeof loadPair>>
 type Props = {
   entries: MapIdentity[]
   pair: MapIdentity[]
@@ -32,15 +31,13 @@ const presets = [
   ['Prostate cancer', 'degarelix', 'abarelix', 'Degarelix contains four more nitrogen atoms and two more oxygen atoms than abarelix.'],
 ]
 
-const Graph = memo(MapGraph)
-
 const origin = { zoom: 1, x: 0, y: 0 }
 const control = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-sm font-medium hover:bg-wash disabled:opacity-40'
 
 export default function LinkedMaps({ entries, pair, onChange }: Props) {
   const [a, b] = pair
   const key = a.slug + ',' + b.slug
-  const [result, setResult] = useState<{ key: string; maps?: Layout[]; differences?: Set<number>[] }>()
+  const [result, setResult] = useState<{ key: string; data?: RenderedPair }>()
   const options = presets.filter(([, left, right]) => [left, right].every(id => entries.some(entry => entry.slug === id)))
   const active = options.find(([, left, right]) => [left, right].includes(a.slug) && [left, right].includes(b.slug))
   const [highlight, setHighlight] = useState<boolean>()
@@ -50,20 +47,18 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
   const [position, setPosition] = useState({ ...origin, key })
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const { zoom, x, y } = position.key === key ? position : origin
-  const maps = result?.key === key ? result.maps : undefined
-  const marks = showRings && maps ? result?.differences : undefined
+  const data = result?.key === key ? result.data : undefined
+  const maps = data?.maps
+  const marks = showRings && maps ? data?.differences : undefined
   const elements = new Set((a.formula + b.formula).match(/[A-Z][a-z]?/g))
   const swap = () => onChange([b.slug, a.slug])
 
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    import('@/lib/map-layout')
-      .then(async ({ loadMap, mapDifferences }) => {
-        const maps = await Promise.all([loadMap(a.path, signal), loadMap(b.path, signal)])
-        return { maps, differences: mapDifferences(maps) }
-      })
-      .then(data => { if (!signal.aborted) setResult({ key, ...data }) })
+    import('./linked-map-renderer')
+      .then(({ loadPair }) => loadPair(a.path, b.path, signal))
+      .then(data => { if (!signal.aborted) setResult({ key, data }) })
       .catch(() => { if (!signal.aborted) setResult({ key }) })
     return () => controller.abort()
   }, [a.path, b.path, key])
@@ -152,10 +147,10 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
                   point.y = event.clientY
                 }}
                 onLostPointerCapture={() => { drag.current = null }}>
-                {layout ? (
+                {layout && data ? (
                   <svg viewBox="0 0 480 280" role="img" aria-label={entry.name + ' heavy atom map'}>
                     <g transform={`translate(${240 + x} ${140 + y}) scale(${scale * zoom})`}>
-                      <Graph layout={layout} marks={marks?.[i]} />
+                      <data.Graph layout={layout} marks={marks?.[i]} />
                     </g>
                   </svg>
                 ) : (

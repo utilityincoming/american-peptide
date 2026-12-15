@@ -1,0 +1,58 @@
+export const studyLabels = {
+  human: 'Human',
+  animal: 'Animal',
+  lab: 'Laboratory',
+  review: 'Review',
+}
+
+export type StudyKind = keyof typeof studyLabels
+
+// Classify the featured PMID, so a replacement paper never inherits a compound's label.
+const studies = new Map<string, StudyKind[]>([
+  ['30919775', ['review']], // amylin
+  ['14554208', ['animal']], // bpc-157
+  ['34798060', ['human']], // cagrilintide
+  ['43108190', ['animal']], // carnosine
+  ['265572', ['animal']], // dsip
+  ['41207310', ['human']], // eloralintide
+  ['40908429', ['lab']], // epitalon
+  ['37062921', ['lab']], // ghk-cu
+  ['41327290', ['animal']], // ghrp-6
+  ['37404670', ['human']], // glutathione
+  ['37710348', ['animal', 'lab']], // hexarelin
+  ['37917869', ['human']], // humanin
+  ['9849822', ['animal']], // ipamorelin
+  ['41301510', ['animal']], // kisspeptin-10
+  ['18061177', ['animal', 'lab']], // kpv
+  ['26284720', ['human']], // liraglutide
+  ['26556394', ['review']], // ll-37
+  ['40421736', ['human']], // mazdutide
+  ['25738459', ['animal']], // mots-c
+  ['41217931', ['lab']], // petrelintide
+  ['22567179', ['animal']], // pinealon
+  ['38493922', ['animal']], // pramlintide
+  ['43001755', ['human']], // retatrutide
+  ['26356395', ['human']], // selank
+  ['33567185', ['human']], // semaglutide
+  ['29798983', ['human']], // semax
+  ['38602181', ['human']], // ss-31
+  ['38330987', ['human']], // survodutide
+  ['38382158', ['lab']], // tb-500
+  ['25038357', ['human']], // tesamorelin
+  ['35658024', ['human']], // tirzepatide
+])
+
+export function studyKinds(pmid?: string): StudyKind[] {
+  return pmid ? studies.get(pmid) ?? [] : []
+}
+
+export function studyLabel(kinds: StudyKind[]) {
+  return kinds.map(kind => studyLabels[kind]).join(' + ')
+}
+
+export function studyDesign(pmid: string, design: string) {
+  const label = studyLabel(studyKinds(pmid))
+  if (!label || design === 'Literature review' || design === label + ' study') return design
+  if (design === 'Lab study' && label === 'Laboratory') return 'Laboratory study'
+  return label + ' · ' + design
+}

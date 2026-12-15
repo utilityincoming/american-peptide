@@ -9,12 +9,12 @@ import { MapLegend } from './MapLegend'
 import { mapEntry } from '@/lib/map-entries'
 import { mapHref } from '@/lib/map-comparison'
 import { collections, relatedMaps } from '@/lib/map-guides'
-import { galleryHref } from '@/lib/map-gallery'
+import { galleryHref, galleryView } from '@/lib/map-gallery'
 import FigureDownloads from './FigureDownloads'
 import MapZoom from './MapZoom'
 
 function collectionHref(slug: string, collection: string) {
-  return galleryHref({ collection, area: '', ids: [slug], q: '', floor: '', mass: '', sort: '' })
+  return galleryHref({ ...galleryView(''), collection, ids: [slug] })
 }
 
 export function MonographMap({ slug, captionId }: { slug: string; captionId?: string }) {
