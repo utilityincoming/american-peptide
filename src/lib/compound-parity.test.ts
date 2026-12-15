@@ -13,7 +13,7 @@ import { monographEvidenceSummary } from './evidence/from-catalog'
 import { serializePeptide } from './catalog-api'
 import { regulatoryFor } from './regulatory-503a'
 import { getPubchemVerification } from './verification'
-import { introductions } from '@/app/catalog/[slug]/AtlanticHero'
+import { introductions, readings } from '@/app/catalog/[slug]/AtlanticHero'
 import { ALL_SLUGS } from './compound-fixtures'
 
 // The .md route also appends live "Latest research"; keep the suite offline.
@@ -23,6 +23,53 @@ vi.mock('@/lib/freshness', () => ({
 const { GET: mdGET } = await import('@/app/md/catalog/[slug]/route')
 
 const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord(slug)!)
+
+// Pin the featured paper independently of the whole monograph's evidence floor.
+// Slug, PMID, citation, study design, population or model, evidence floor.
+const featuredStudies = [
+  ['ghk-cu', '37062921', 'Jiang et al. · J Cosmet Dermatol · 2023', 'Lab study', 'Cultured fibroblasts and isolated skin', 'preclinical'],
+  ['tb-500', '38382158', 'Rahaman et al. · J Chromatogr B · 2024', 'Lab study', 'Fibroblasts · TB-500 and its breakdown products', 'preclinical'],
+  ['mots-c', '25738459', 'Lee et al. · Cell Metab · 2015', 'Mouse study', 'Mice · Aging and high-fat diet models', 'preclinical'],
+  ['epitalon', '40908429', 'Al-Dulaimi et al. · Biogerontology · 2025', 'Cell study', 'Normal cells and breast cancer cell lines', 'preclinical'],
+  ['ipamorelin', '9849822', 'Raun et al. · Eur J Endocrinol · 1998', 'Animal study', 'Hormone responses in pigs', 'preclinical'],
+  ['kpv', '18061177', 'Dalmasso et al. · Gastroenterology · 2008', 'Cells and mice', 'Intestinal cells and two mouse models of colitis', 'preclinical'],
+  ['kisspeptin-10', '41301510', 'Sridhar et al. · Biomolecules · 2025', 'Mouse study', 'Female mice · 21 days', 'clinical'],
+  ['ghrp-6', '41327290', 'Zhao et al. · J Nanobiotechnology · 2025', 'Mouse study', 'Mice with acute kidney injury · GHRP-6 hydrogel', 'preclinical'],
+  ['hexarelin', '37710348', 'Guan et al. · Eur J Med Res · 2023', 'Rats and cells', 'Rat kidneys and cultured kidney cells', 'preclinical'],
+  ['pramlintide', '38493922', 'Kern et al. · Peptides · 2024', 'Rat study', 'Male rats · 1 week', 'clinical'],
+  ['tirzepatide', '35658024', 'Jastreboff et al. · N Engl J Med · 2022', 'Phase 3 trial', '2,539 adults · 72 weeks', 'clinical'],
+  ['retatrutide', '43001755', 'Schnitzer et al. · N Engl J Med · 2026', 'Phase 3 trial', '445 adults · 68 weeks', 'clinical'],
+  ['liraglutide', '26284720', 'Davies et al. · JAMA · 2015', 'Randomized trial', '846 adults · 56 weeks', 'clinical'],
+  ['cagrilintide', '34798060', 'Lau et al. · Lancet · 2021', 'Phase 2 trial', '706 adults · 26 weeks', 'clinical'],
+  ['survodutide', '38330987', 'le Roux et al. · Lancet Diabetes Endocrinol · 2024', 'Phase 2 trial', '387 adults enrolled', 'clinical'],
+  ['eloralintide', '41207310', 'Billings et al. · Lancet · 2025', 'Phase 2 trial', '263 adults', 'clinical'],
+  ['mazdutide', '40421736', 'Ji et al. · N Engl J Med · 2025', 'Phase 3 trial', '610 adults · 32 weeks', 'clinical'],
+  ['semaglutide', '33567185', 'Wilding et al. · N Engl J Med · 2021', 'Randomized trial', '1,961 adults · 68 weeks', 'clinical'],
+  ['bpc-157', '14554208', 'Staresinic et al. · J Orthop Res · 2003', 'Animal study', 'Achilles tendon injury in rats', 'preclinical'],
+  ['humanin', '37917869', 'Atreya et al. · Shock · 2024', 'Observational cohort', '140 children with septic shock', 'preclinical'],
+  ['ll-37', '26556394', 'Xhindoli et al. · Biochim Biophys Acta · 2016', 'Literature review', 'Membranes and immune signaling', 'preclinical'],
+  ['nad-plus', '32906142', 'Luongo et al. · Nature · 2020', 'Cell study', 'NAD+ transport in mammalian cells', 'preclinical'],
+] as const
+
+describe('featured studies', () => {
+  it('covers every study card exactly once', () => {
+    expect(featuredStudies.map(row => row[1]).sort()).toEqual([...readings.keys()].sort())
+  })
+
+  it.each(featuredStudies)('keeps the reviewed source and context for %s', (slug, pmid, citation, design, sample, floor) => {
+    expect(introductions.get(slug)?.pmid).toBe(pmid)
+    const study = readings.get(pmid)!
+    expect(study.citation).toBe(citation)
+    const paper = getCompoundRecord(slug)!.pmids.items.find(item => item.pmid === pmid)
+    if (paper) expect(citation.endsWith(' · ' + paper.year)).toBe(true)
+    expect(study.design).toBe(design)
+    expect([study.subject, study.details]).toContain(sample)
+    expect(monographEvidenceSummary({ slug }).primaryFloor?.floor).toBe(floor)
+    expect(study.finding.trim()).toMatch(/\w/)
+    expect(study.limit.trim()).toMatch(/\w/)
+    expect(study.limit.trim()).not.toBe(study.finding.trim())
+  })
+})
 
 describe('monograph sources', () => {
   it.each([...introductions.keys()])(
