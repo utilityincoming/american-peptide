@@ -353,80 +353,87 @@
     ]
   },
   "pmids": {
-    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A40240535%20OR%20EXT_ID%3A42553864%20OR%20EXT_ID%3A42102921%20OR%20EXT_ID%3A40568196%20OR%20EXT_ID%3A40487679%20OR%20EXT_ID%3A39722234%20OR%20EXT_ID%3A36002156%20OR%20EXT_ID%3A36578852%20OR%20EXT_ID%3A36246091%20OR%20EXT_ID%3A35409454%29%20AND%20SRC%3AMED&format=json",
-    "retrieved": "2026-12-14",
-    "total": 10,
-    "selection": "Selected PubMed articles indexed by Europe PMC. The featured article is listed first.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2829949473+OR+40240535+OR+42553864+OR+42102921+OR+40568196+OR+40487679+OR+39722234+OR+36002156+OR+36578852+OR+36246091+OR+35409454%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 11,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "29949473",
+        "title": "Heat-Stable Carbetocin versus Oxytocin to Prevent Hemorrhage after Vaginal Birth.",
+        "year": "2018",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "40240535",
         "title": "Carbetocin versus oxytocin in prevention of postpartum hemorrhage after cesarean delivery in high-risk women. A systematic review and meta-analysis.",
         "year": "2025",
         "journal": "Arch Gynecol Obstet",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42553864",
         "title": "A Comparative Study on Oxytocin Versus Carbetocin in Prevention of Primary Postpartum Haemorrhage After Childbirth.",
         "year": "2026",
         "journal": "Niger Med J",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42102921",
         "title": "Carbetocin vs oxytocin for prevention of postpartum hemorrhage in women with obesity undergoing cesarean delivery: A systematic review and meta-analysis.",
         "year": "2026",
         "journal": "J Gynecol Obstet Hum Reprod",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40568196",
         "title": "A meta-analysis of randomized controlled trials examining the effectiveness of carbetocin in reducing intraoperative blood loss during abdominal myomectomy.",
         "year": "2025",
         "journal": "Front Med (Lausanne)",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40487679",
         "title": "Heat-Stable Carbetocin in the Management of Postpartum Haemorrhage in Low- and Middle-Income Countries: A Comprehensive Review of Clinical Evidence, Cost-Effectiveness, Implementation Challenges and Adoption Strategies.",
         "year": "2025",
         "journal": "Int J Womens Health",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "39722234",
         "title": "A systematic review and meta-analysis of randomized trials comparing carbetocin to oxytocin in prevention of postpartum hemorrhage after cesarean delivery in low-risk women.",
         "year": "2025",
         "journal": "J Obstet Gynaecol Res",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "36002156",
         "title": "Is there a role for carbetocin in the prophylaxis of postpartum obstetric haemorrhage?",
         "year": "2022",
         "journal": "Drug Ther Bull",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "36578852",
         "title": "Efficacy and Safety of Carbetocin Versus Misoprostol in Cesarean Section: A Systematic Review and Meta-Analysis.",
         "year": "2022",
         "journal": "Cureus",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "36246091",
         "title": "Intravenous Carbetocin Versus Rectal Misoprostol for the Active Management of the Third Stage of Labor: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
         "year": "2022",
         "journal": "Cureus",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "35409454",
         "title": "Implementing Heat-Stable Carbetocin for Postpartum Haemorrhage Prevention in Low-Resource Settings: A Rapid Scoping Review.",
         "year": "2022",
         "journal": "Int J Environ Res Public Health",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       }
     ]
   }

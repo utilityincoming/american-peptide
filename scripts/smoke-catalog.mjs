@@ -61,6 +61,17 @@ async function checkMonographs() {
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   )
+  const trialCards = {
+    exenatide: ['28910237', 'Clinical'],
+    octreotide: ['19704057', 'Clinical'],
+    lanreotide: ['25014687', 'Clinical'],
+    teriparatide: ['11346808', 'Clinical'],
+    terlipressin: ['33657294', 'Clinical'],
+    carbetocin: ['29949473', 'Preclinical'],
+    goserelin: ['25738668', 'Clinical'],
+    vasopressin: ['18305265', 'Clinical'],
+    'angiotensin-ii': ['28528561', 'Clinical'],
+  }
   async function visit(path) {
     const response = await page.goto(origin + path)
     assert.equal(response.status(), 200, path)
@@ -69,6 +80,7 @@ async function checkMonographs() {
     assert.equal(new URL(page.url()).pathname, path)
     const slug = path.split('/').at(-1)
     const study = {
+      ...trialCards,
       pinealon: ['22567179', 'Preclinical'],
       carnosine: ['43108190', 'Preclinical'],
       petrelintide: ['41217931', 'Clinical'],
@@ -122,7 +134,7 @@ async function checkMonographs() {
         eloralintide: ['263', '48 weeks', '−20%', '−0.4%', 'efficacy estimand'],
         mazdutide: ['610', '32 weeks', '−12.55%', '+0.45%', 'treatment-policy'],
       }[slug]
-      const featured = trial || [
+      const featured = trial || Object.hasOwn(trialCards, slug) || [
         'semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus',
         'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'ipamorelin', 'kpv',
         'kisspeptin-10', 'ghrp-6', 'hexarelin', 'pramlintide',
@@ -232,6 +244,7 @@ async function checkMonographs() {
   for (const slug of ['pinealon', 'carnosine', 'petrelintide', 'amylin']) {
     await visit('/catalog/' + slug)
   }
+  for (const slug of Object.keys(trialCards)) await visit('/catalog/' + slug)
   await visit('/catalog/elabela')
   let outline
   for (const [slug, study, values] of [

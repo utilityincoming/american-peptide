@@ -358,80 +358,87 @@
     ]
   },
   "pmids": {
-    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A40178480%20OR%20EXT_ID%3A41711944%20OR%20EXT_ID%3A41853888%20OR%20EXT_ID%3A40734855%20OR%20EXT_ID%3A40240682%20OR%20EXT_ID%3A39955856%20OR%20EXT_ID%3A41314419%20OR%20EXT_ID%3A40809663%20OR%20EXT_ID%3A41204083%20OR%20EXT_ID%3A38353275%29%20AND%20SRC%3AMED&format=json",
-    "retrieved": "2026-12-14",
-    "total": 10,
-    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2833657294+OR+40178480+OR+41711944+OR+41853888+OR+40734855+OR+40240682+OR+39955856+OR+41314419+OR+40809663+OR+41204083+OR+38353275%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 11,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "33657294",
+        "title": "Terlipressin plus Albumin for the Treatment of Type 1 Hepatorenal Syndrome.",
+        "year": "2021",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "40178480",
         "title": "The current applications and future directions of terlipressin.",
         "year": "2025",
         "journal": "Hepatol Commun",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41711944",
         "title": "Terlipressin in paediatric hepatorenal syndrome-acute kidney injury (HRS-AKI).",
         "year": "2026",
         "journal": "Pediatr Nephrol",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41853888",
         "title": "Continuous Versus Bolus Terlipressin for Acute Oesophageal Variceal Bleeding and Hepatorenal Syndrome in Cirrhosis: Meta-Analysis.",
         "year": "2026",
         "journal": "Liver Int",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40734855",
         "title": "Choosing Wisely: A Systematic Review of Terlipressin Versus Octreotide for Variceal Bleeding.",
         "year": "2025",
         "journal": "Cureus",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40240682",
         "title": "Efficacy and safety of terlipressin infusion during liver surgery: a meta-analysis.",
         "year": "2026",
         "journal": "Updates Surg",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "39955856",
         "title": "Multisystem hemodynamic effects of terlipressin in cirrhosis: A scoping review.",
         "year": "2025",
         "journal": "J Crit Care",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41314419",
         "title": "Terlipressin Administration Strategies in Hepatorenal Syndrome-Acute Kidney Injury: A Narrative Review of Continuous Infusion and Intermittent Bolus Approaches.",
         "year": "2025",
         "journal": "Pharmacotherapy",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40809663",
         "title": "Choosing the Right Vasoactive Agent in Acute Variceal Bleeding in Cirrhotic Patients: A Review of Terlipressin vs. Octreotide Outcomes.",
         "year": "2025",
         "journal": "Cureus",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41204083",
         "title": "The use of terlipressin to treat refractory hypotension during allograft kidney transplantation: a report of 4 cases and literature review.",
         "year": "2025",
         "journal": "BMC Anesthesiol",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "38353275",
         "title": "Terlipressin for hepatorenal syndrome.",
         "year": "2024",
         "journal": "Curr Opin Gastroenterol",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       }
     ]
   }

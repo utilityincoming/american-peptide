@@ -371,80 +371,87 @@
     ]
   },
   "pmids": {
-    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A37088017%20OR%20EXT_ID%3A42478204%20OR%20EXT_ID%3A42515664%20OR%20EXT_ID%3A40933598%20OR%20EXT_ID%3A41647114%20OR%20EXT_ID%3A40734855%20OR%20EXT_ID%3A40629899%20OR%20EXT_ID%3A40809663%20OR%20EXT_ID%3A41878918%20OR%20EXT_ID%3A37211679%29%20AND%20SRC%3AMED&format=json",
-    "retrieved": "2026-12-14",
-    "total": 10,
-    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2819704057+OR+37088017+OR+42478204+OR+42515664+OR+40933598+OR+41647114+OR+40734855+OR+40629899+OR+40809663+OR+41878918+OR+37211679%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 11,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "19704057",
+        "title": "Placebo-controlled, double-blind, prospective, randomized study on the effect of octreotide LAR in the control of tumor growth in patients with metastatic neuroendocrine midgut tumors: a report from the PROMID Study Group.",
+        "year": "2009",
+        "journal": "J Clin Oncol",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "37088017",
         "title": "Targeting neuroendocrine tumors with octreotide and lanreotide: Key points for clinical practice from NET specialists.",
         "year": "2023",
         "journal": "Cancer Treat Rev",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42478204",
         "title": "Octreotide in the management of chyle leaks after head and neck surgery: a systematic review of cohort studies.",
         "year": "2026",
         "journal": "J Laryngol Otol",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42515664",
         "title": "Efficacy and Safety of Octreotide for Gastrointestinal Bleeding Due to Portal Hypertension in Children-A Systematic Review.",
         "year": "2026",
         "journal": "Pharmaceuticals (Basel)",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40933598",
         "title": "Octreotide and direct/indirect lung injury.",
         "year": "2025",
         "journal": "Res Pharm Sci",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41647114",
         "title": "Octreotide long-acting release in the treatment of autosomal dominant polycystic kidney disease: a meta-analysis.",
         "year": "2025",
         "journal": "Front Endocrinol (Lausanne)",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40734855",
         "title": "Choosing Wisely: A Systematic Review of Terlipressin Versus Octreotide for Variceal Bleeding.",
         "year": "2025",
         "journal": "Cureus",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40629899",
         "title": "The use of octreotide in pediatric patients: Practical applications for gastrointestinal disorders and beyond: A narrative review.",
         "year": "2025",
         "journal": "Nutr Clin Pract",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40809663",
         "title": "Choosing the Right Vasoactive Agent in Acute Variceal Bleeding in Cirrhotic Patients: A Review of Terlipressin vs. Octreotide Outcomes.",
         "year": "2025",
         "journal": "Cureus",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41878918",
         "title": "[Optimal timing for octreotide administration in adult patients with chylothorax: A scoping review].",
         "year": "2026",
         "journal": "Nutr Hosp",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "37211679",
         "title": "Octreotide and Octreotide-derived delivery systems.",
         "year": "2023",
         "journal": "J Drug Target",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       }
     ]
   }

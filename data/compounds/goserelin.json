@@ -379,73 +379,80 @@
     ]
   },
   "pmids": {
-    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A43101938%20OR%20EXT_ID%3A42226753%20OR%20EXT_ID%3A41761808%20OR%20EXT_ID%3A39975513%20OR%20EXT_ID%3A37114900%20OR%20EXT_ID%3A35343199%20OR%20EXT_ID%3A21188128%20OR%20EXT_ID%3A17257094%20OR%20EXT_ID%3A16111461%29%20AND%20SRC%3AMED&format=json",
-    "retrieved": "2026-12-14",
-    "total": 9,
-    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2825738668+OR+43101938+OR+42226753+OR+41761808+OR+39975513+OR+37114900+OR+35343199+OR+21188128+OR+17257094+OR+16111461%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 10,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "25738668",
+        "title": "Goserelin for ovarian protection during breast-cancer adjuvant chemotherapy.",
+        "year": "2015",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "43101938",
         "title": "Monthly versus three-monthly goserelin for ovarian function suppression in premenopausal breast cancer: Efficacy, safety, and practical considerations.",
         "year": "2026",
         "journal": "J Oncol Pharm Pract",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42226753",
         "title": "Roles of Goserelin in Gynecological Disorders.",
         "year": "2026",
         "journal": "Drug Des Devel Ther",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41761808",
         "title": "Meta-analysis of the effect of goserelin acetate implant on improving hormone levels in patients with endometriosis.",
         "year": "2026",
         "journal": "Pak J Pharm Sci",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "39975513",
         "title": "Efficacy of goserelin in ovarian function suppression and preservation for pre- and perimenopausal breast cancer patients: a systematic review.",
         "year": "2025",
         "journal": "Ther Adv Med Oncol",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "37114900",
         "title": "Erythema nodosum caused by goserelin acetate sustained-release: Case report and literature review.",
         "year": "2023",
         "journal": "Int J Rheum Dis",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "35343199",
         "title": "A review of clinical evidence to assess differences in efficacy and safety of luteinizing hormone-releasing hormone (LHRH) agonist (goserelin) and LHRH antagonist (degarelix).",
         "year": "2022",
         "journal": "Indian J Cancer",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "21188128",
         "title": "Update on the management of prostate cancer with goserelin acetate: patient perspectives.",
         "year": "2009",
         "journal": "Cancer Manag Res",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "17257094",
         "title": "Goserelin acetate in combination with radiotherapy for prostate cancer.",
         "year": "2007",
         "journal": "Expert Opin Pharmacother",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "16111461",
         "title": "Use of goserelin in the treatment of breast cancer.",
         "year": "2005",
         "journal": "Expert Rev Anticancer Ther",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       }
     ]
   }
