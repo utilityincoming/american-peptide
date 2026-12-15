@@ -30,6 +30,16 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['angiotensin-i', '42134073', 'Yin et al. · J Chromatogr B Analyt Technol Biomed Life Sci · 2026', 'Analytical study', 'Human plasma · Ten analytes', 'preclinical'],
+  ['bradykinin', '41178473', 'Zhao et al. · Ann Med · 2025', 'Literature review', 'Cell signaling across different tissues', 'preclinical'],
+  ['bronchogen', '21240358', 'Monaselidze et al. · Bull Exp Biol Med · 2011', 'Laboratory study', 'Isolated DNA from calf thymus and mouse liver', 'preclinical'],
+  ['buserelin', '2109679', 'Brogden et al. · Drugs · 1990', 'Literature review', 'Review of pharmacology and clinical studies', 'preclinical'],
+  ['dermorphin', '25376170', 'Robinson et al. · J Vet Pharmacol Ther · 2015', 'Animal study', 'Ten horses · Plasma concentrations and heart rate', 'preclinical'],
+  ['dihexa', '25674052', 'Uribe et al. · Front Cell Neurosci · 2015', 'Animal study', 'Larval zebrafish · Lateral line model', 'preclinical'],
+  ['neurokinin-b', '41953732', 'Szysiak et al. · J Vet Res · 2026', 'Animal study', '24 ewe lambs · Ages 4 to 10 months', 'preclinical'],
+  ['neurotensin', '42976971', 'Xu et al. · Neurosci Biobehav Rev · 2027', 'Literature review', 'Published online in 2026 · 2027 journal issue', 'preclinical'],
+  ['sermorelin', '34665524', 'Memdouh et al. · Drug Test Anal · 2021', 'Analytical study', 'Four analogs · Laboratory samples', 'preclinical'],
+  ['substance-p', '42932923', 'Parks et al. · Am J Physiol Lung Cell Mol Physiol · 2026', 'Literature review', 'Respiratory rhythm and responses to carbon dioxide', 'preclinical'],
   ['pt-141', '31599840', 'Kingsberg et al. · Obstet Gynecol · 2019', 'Phase 3 trials', '1,267 premenopausal women randomized · 24 weeks', 'clinical'],
   ['leuprolide', '36404242', 'Eitel et al. · J Adolesc Health · 2023', 'Retrospective study', '48 transgender and gender-diverse young people', 'clinical'],
   ['gastrin-17', '42438996', 'Yao et al. · Cardiovasc Ther · 2026', 'Retrospective study', '334 patients at one center · 69 with bleeding', 'preclinical'],
@@ -128,8 +138,8 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
-  it('covers all 2,485 distinct pairs', () => {
-    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(2485)
+  it('covers all 3,240 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(3240)
   })
 
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {

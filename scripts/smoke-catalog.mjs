@@ -62,6 +62,16 @@ async function checkMonographs() {
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   )
   const studyCards = {
+    'angiotensin-i': ['42134073', 'Preclinical'],
+    bradykinin: ['41178473', 'Preclinical'],
+    bronchogen: ['21240358', 'Preclinical'],
+    buserelin: ['2109679', 'Preclinical'],
+    dermorphin: ['25376170', 'Preclinical'],
+    dihexa: ['25674052', 'Preclinical'],
+    'neurokinin-b': ['41953732', 'Preclinical'],
+    neurotensin: ['42976971', 'Preclinical'],
+    sermorelin: ['34665524', 'Preclinical'],
+    'substance-p': ['42932923', 'Preclinical'],
     'pt-141': ['31599840', 'Clinical'],
     leuprolide: ['36404242', 'Clinical'],
     'gastrin-17': ['42438996', 'Preclinical'],
@@ -116,7 +126,6 @@ async function checkMonographs() {
       petrelintide: ['41217931', 'Clinical'],
       tesamorelin: ['25038357', 'Clinical'],
       amylin: ['30919775', 'Preclinical'],
-      sermorelin: ['34665524', 'Preclinical'],
       glutathione: ['37404670', 'Preclinical'],
       'ss-31': ['38602181', 'Clinical'],
       semax: ['29798983', 'Clinical'],
@@ -176,6 +185,8 @@ async function checkMonographs() {
       const reader = [
         'semaglutide', 'bpc-157', 'ghk-cu', 'tirzepatide', 'retatrutide',
         'tb-500', 'mots-c', 'epitalon', 'semax', 'dsip',
+        'selank', 'ipamorelin', 'kpv', 'ss-31', 'glutathione',
+        'pt-141', 'cagrilintide', 'liraglutide', 'oxytocin', 'sermorelin',
       ].includes(slug)
       assert.equal(await hero.locator('[data-reader]').count(), reader ? 1 : 0)
       if (reader) assert.equal(await card.locator('.reader-ref').getAttribute('href'), await citation.getAttribute('href'))
