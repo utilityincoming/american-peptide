@@ -62,6 +62,16 @@ async function checkMonographs() {
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   )
   const studyCards = {
+    adipotide: ['22072637', 'Preclinical'],
+    caerulein: ['43165142', 'Preclinical'],
+    ghk: ['37035833', 'Preclinical'],
+    gonadorelin: ['25890780', 'Clinical'],
+    'leu-enkephalin': ['1207728', 'Preclinical'],
+    'met-enkephalin': ['1901393', 'Preclinical'],
+    somatostatin: ['14507421', 'Preclinical'],
+    thymogen: ['1300740', 'Clinical'],
+    vesugen: ['39518916', 'Preclinical'],
+    vilon: ['12420071', 'Preclinical'],
     'angiotensin-i': ['42134073', 'Preclinical'],
     bradykinin: ['41178473', 'Preclinical'],
     bronchogen: ['21240358', 'Preclinical'],

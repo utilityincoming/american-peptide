@@ -16,8 +16,8 @@ it('labels every featured paper and leaves unselected or replacement papers uncl
   expect(matches('study=unknown')).toHaveLength(100)
   expect(matches('study=review').sort()).toEqual([
     'abarelix', 'amylin', 'angiotensin-iii', 'apelin-13', 'balenine',
-    'bradykinin', 'buserelin', 'desmopressin', 'histrelin', 'll-37', 'nafarelin',
-    'neurotensin', 'oxytocin', 'secretin-16129665', 'substance-p',
+    'bradykinin', 'buserelin', 'desmopressin', 'histrelin', 'll-37', 'met-enkephalin', 'nafarelin',
+    'neurotensin', 'oxytocin', 'secretin-16129665', 'somatostatin', 'substance-p',
   ])
   expect(matches('study=human')).toHaveLength(36)
   expect(matches('study=human&q=ghk-cu')).toEqual([])
@@ -27,9 +27,9 @@ it('labels every featured paper and leaves unselected or replacement papers uncl
 it('includes mixed studies in both groups without duplicating their maps', () => {
   const animal = matches('study=animal')
   const lab = matches('study=lab')
-  expect(animal).toHaveLength(21)
-  expect(lab).toHaveLength(14)
-  expect(animal.filter(slug => lab.includes(slug)).sort()).toEqual(['angiotensin-iv', 'bronchogen', 'ghrp-2', 'hexarelin', 'kpv', 'neurokinin-a'])
+  expect(animal).toHaveLength(27)
+  expect(lab).toHaveLength(17)
+  expect(animal.filter(slug => lab.includes(slug)).sort()).toEqual(['angiotensin-iv', 'bronchogen', 'ghrp-2', 'hexarelin', 'kpv', 'neurokinin-a', 'vilon'])
   expect(studyLabel(studyKinds('18061177'))).toBe('Animal + Laboratory')
 })
 
@@ -47,7 +47,7 @@ it('keeps study design labels specific without repeating the model', () => {
 })
 
 it('keeps featured human trials separate from the monograph evidence floor', () => {
-  expect(entries.filter(m => m.kinds.length)).toHaveLength(80)
+  expect(entries.filter(m => m.kinds.length)).toHaveLength(90)
   expect(matches('study=human&floor=preclinical')).toContain('carbetocin')
   expect(matches('study=human&floor=clinical')).not.toContain('carbetocin')
 })
