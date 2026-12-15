@@ -19,6 +19,7 @@ import { RecordCompound } from '@/components/RecentPartnerAccess'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import citationPapers from '@/app/research/citations/featured.json'
 import { notFound } from 'next/navigation'
 import {
   breadcrumbJsonLd,
@@ -283,6 +284,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   // Authoritative external references, generated from identifiers/name — no
   // fabricated citations. Rendered as a "Further reading" block.
   const references: { label: string; href: string }[] = []
+
   if (peptide.pubchemCid)
     references.push({
       label: 'PubChem compound record',
@@ -1085,6 +1087,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 Further reading
               </h2>
               <ul className="space-y-1">
+                {Object.hasOwn(citationPapers, peptide.slug) && (
+                  <li>
+                    <Link className="inline-flex min-h-11 items-center text-accent hover:underline" href={'/research/citations?compound=' + peptide.slug}>
+                      Explore {peptide.name} citations →
+                    </Link>
+                  </li>
+                )}
                 {references.map((r) => (
                   <li key={r.href}>
                     <a
