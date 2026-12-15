@@ -2,7 +2,7 @@ import type { mapLayout } from '@/lib/map-layout'
 
 type Layout = ReturnType<typeof mapLayout>
 
-export function MapGraph({ layout, marks }: { layout: Layout; marks?: Set<number> }) {
+export function MapGraph({ layout, marks, interactive }: { layout: Layout; marks?: Set<number>; interactive?: boolean }) {
   return (
     <g transform={layout.transform}>
       {layout.paths.map(({ d, contact }, i) => (
@@ -14,13 +14,15 @@ export function MapGraph({ layout, marks }: { layout: Layout; marks?: Set<number
           fill="var(--accent)" fillOpacity="0.13" stroke="var(--accent)" strokeOpacity="0.62" strokeWidth={layout.unit * 0.075} />
       ))}
       {layout.points.map(({ x, y, symbol }, i) => (
-        <circle key={i} cx={x} cy={y} r={layout.unit * (symbol === 'Cu' ? 0.43 : 0.22)} fill={'var(--' + symbol + ')'} />
+        <circle key={i} cx={x} cy={y} r={layout.unit * (symbol === 'Cu' ? 0.43 : 0.22)} fill={'var(--' + symbol + ')'}
+          opacity={interactive ? 'var(--atom-' + symbol + ', 1)' : undefined} />
       ))}
       {layout.points.map(({ x, y, methyl, symbol }, i) => {
         if (!methyl && symbol !== 'Cu') return null
         // Counter-rotate labels so they stay upright in both scale modes.
         return (
           <g key={i} transform={`translate(${x} ${y}) rotate(${-layout.rotation}) scale(${layout.unit})`}
+            opacity={interactive ? 'var(--atom-' + symbol + ', 1)' : undefined}
             textAnchor="middle" fontSize="0.44" fontWeight="700">
             {methyl ? <>
               <circle r="0.32" stroke="var(--accent)" strokeWidth="0.06" fill="none" />

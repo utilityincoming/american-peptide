@@ -30,6 +30,16 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['pt-141', '31599840', 'Kingsberg et al. · Obstet Gynecol · 2019', 'Phase 3 trials', '1,267 premenopausal women randomized · 24 weeks', 'clinical'],
+  ['leuprolide', '36404242', 'Eitel et al. · J Adolesc Health · 2023', 'Retrospective study', '48 transgender and gender-diverse young people', 'clinical'],
+  ['gastrin-17', '42438996', 'Yao et al. · Cardiovasc Ther · 2026', 'Retrospective study', '334 patients at one center · 69 with bleeding', 'preclinical'],
+  ['abarelix', '20053189', 'Kirby et al. · BJU Int · 2009', 'Literature review', 'Review of clinical studies of GnRH antagonists', 'preclinical'],
+  ['angiotensin-iii', '35489649', "O’Connor et al. · Peptides · 2022", 'Literature review', 'Review of central and peripheral signaling', 'preclinical'],
+  ['angiotensin-iv', '39857655', 'Papp et al. · Biomedicines · 2024', 'Electrophysiology study', 'Rat prefrontal cortex · Pyramidal cells', 'preclinical'],
+  ['anserine', '42776684', 'Kaewkhow et al. · Methods Protoc · 2026', 'Analytical study', 'Chicken, pork, beef and buffalo meat samples', 'preclinical'],
+  ['balenine', '40077698', 'Jędrejko et al. · Nutrients · 2025', 'Literature review', 'Narrative review of histidine-containing compounds', 'preclinical'],
+  ['secretin-16129665', '42887002', 'Andersen et al. · Annu Rev Physiol · 2026', 'Literature review', 'Review of digestive and kidney physiology', 'preclinical'],
+  ['neurokinin-a', '42779250', 'Miller et al. · Neurogastroenterol Motil · 2026', 'Mouse tissue study', 'Colon tissue and fecal samples from female mice aged 5 and 22 months', 'preclinical'],
   ['ganirelix', '41142490', 'Li et al. · Womens Health Rep (New Rochelle) · 2025', 'Prospective cohort', '1,025 women in China · 16 centers', 'clinical'],
   ['sincalide', '34874343', 'Vasireddi et al. · Clin Nucl Med · 2022', 'Retrospective study', '302 patients · Retrospective scan review', 'clinical'],
   ['cjc-1295-with-dac', '16352683', 'Teichman et al. · J Clin Endocrinol Metab · 2006', 'Randomized trials', 'Healthy adults aged 21–61 · Two placebo-controlled trials', 'clinical'],
@@ -118,8 +128,8 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
-  it('covers all 1,830 distinct pairs', () => {
-    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(1830)
+  it('covers all 2,485 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(2485)
   })
 
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {
@@ -140,7 +150,7 @@ describe('study comparisons', () => {
   })
 
   it('omits incomplete, repeated and larger selections', () => {
-    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['anserine', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
+    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['homocarnosine', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
       expect(renderToStaticMarkup(createElement(StudyPair, { slugs }))).toBe('')
     }
   })

@@ -16,6 +16,69 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['leuprolide', {
+    family: 'Reproductive research',
+    summary: 'Leuprolide is a gonadotropin-releasing hormone (GnRH) agonist studied for its effects on reproductive hormone signaling.',
+    study: 'Retrospective study',
+    evidence: 'Clinical and biochemical measures of puberty',
+    pmid: '36404242',
+  }],
+  ['gastrin-17', {
+    family: 'Digestive research',
+    summary: 'Gastrin-17 is a peptide hormone involved in gastric acid secretion. Researchers have studied its concentration in blood as a marker of gastric health.',
+    study: 'Retrospective study',
+    evidence: 'Upper gastrointestinal bleeding after coronary intervention',
+    pmid: '42438996',
+  }],
+  ['abarelix', {
+    family: 'Reproductive research',
+    summary: 'Abarelix is a GnRH receptor antagonist studied in advanced prostate cancer.',
+    study: 'Literature review',
+    evidence: 'Testosterone suppression in prostate cancer',
+    pmid: '20053189',
+  }],
+  ['angiotensin-iii', {
+    family: 'Cardiovascular research',
+    summary: 'Angiotensin III is a peptide in the renin–angiotensin system, which helps regulate blood pressure.',
+    study: 'Literature review',
+    evidence: 'Blood pressure regulation and metabolism',
+    pmid: '35489649',
+  }],
+  ['angiotensin-iv', {
+    family: 'Neuroscience research',
+    summary: 'Angiotensin IV is a fragment of angiotensin II. Researchers study its interaction with insulin-regulated aminopeptidase (IRAP).',
+    study: 'Electrophysiology study',
+    evidence: 'Electrical responses in cortical neurons',
+    pmid: '39857655',
+  }],
+  ['anserine', {
+    family: 'Food chemistry',
+    summary: 'Anserine is a histidine-containing dipeptide found in muscle tissue.',
+    study: 'Analytical study',
+    evidence: 'Measuring anserine and carnosine in food',
+    pmid: '42776684',
+  }],
+  ['balenine', {
+    family: 'Muscle research',
+    summary: 'Balenine is a histidine-containing dipeptide studied in muscle biology.',
+    study: 'Literature review',
+    evidence: 'Muscle recovery and exercise performance',
+    pmid: '40077698',
+  }],
+  ['secretin-16129665', {
+    family: 'Digestive research',
+    summary: 'Secretin is a peptide hormone involved in bicarbonate secretion and acid–base balance.',
+    study: 'Literature review',
+    evidence: 'Bicarbonate secretion beyond digestion',
+    pmid: '42887002',
+  }],
+  ['neurokinin-a', {
+    family: 'Digestive research',
+    summary: 'Neurokinin A is a tachykinin peptide involved in signaling to smooth muscle in the digestive tract.',
+    study: 'Mouse tissue study',
+    evidence: 'Age and neurokinin A release in the colon',
+    pmid: '42779250',
+  }],
   ['ganirelix', {
     family: 'Reproductive research',
     summary: 'Ganirelix blocks gonadotropin-releasing hormone (GnRH) receptors. Researchers study its effects on luteinizing hormone during ovarian stimulation.',
@@ -468,6 +531,86 @@ export const introductions = new Map<string, Introduction>([
 
 // Key the interpretation to the publication so a changed PMID cannot inherit it.
 export const readings = new Map([
+  ['31599840', {
+    design: 'Phase 3 trials',
+    subject: 'RECONNECT · Desire and related distress',
+    details: '1,267 premenopausal women randomized · 24 weeks',
+    finding: 'In two placebo-controlled trials, women with hypoactive sexual desire disorder reported greater improvement in sexual desire and related distress with bremelanotide than with placebo.',
+    limit: 'The analysis of effectiveness included 1,202 participants. Most were White and enrolled in the United States, which limits generalization to other populations.',
+    citation: 'Kingsberg et al. · Obstet Gynecol · 2019',
+  }],
+  ['36404242', {
+    design: 'Retrospective study',
+    subject: 'Clinical and biochemical measures of puberty',
+    details: '48 transgender and gender-diverse young people',
+    finding: 'All participants reported suppression of pubertal progression. The difference between formulations in the proportion of hormone tests meeting the suppression threshold was not statistically significant.',
+    limit: 'Half the participants also received gender-affirming hormones. Some switched formulations during the study. The comparison cannot establish equivalence.',
+    citation: 'Eitel et al. · J Adolesc Health · 2023',
+  }],
+  ['42438996', {
+    design: 'Retrospective study',
+    subject: 'Upper gastrointestinal bleeding after coronary intervention',
+    details: '334 patients at one center · 69 with bleeding',
+    finding: 'Patients who experienced upper gastrointestinal bleeding during dual antiplatelet therapy had higher serum gastrin-17 levels than those without bleeding.',
+    limit: 'Medication use affected model performance. This association cannot establish whether gastrin-17 predicts bleeding in other patient groups.',
+    citation: 'Yao et al. · Cardiovasc Ther · 2026',
+  }],
+  ['20053189', {
+    design: 'Literature review',
+    subject: 'Testosterone suppression in prostate cancer',
+    details: 'Review of clinical studies of GnRH antagonists',
+    finding: 'The authors described a rapid fall in testosterone with abarelix and degarelix without the initial rise seen with GnRH agonists.',
+    limit: 'The review focused on hormone levels and short-term complications. Those outcomes cannot establish a long-term survival advantage.',
+    citation: 'Kirby et al. · BJU Int · 2009',
+  }],
+  ['35489649', {
+    design: 'Literature review',
+    subject: 'Blood pressure regulation and metabolism',
+    details: 'Review of central and peripheral signaling',
+    finding: 'The authors described how angiotensin III acts in the brain to influence blood pressure and examined a possible role in metabolic disease.',
+    limit: 'The proposed metabolic role remains a research question. The review does not establish a benefit for people with metabolic disease.',
+    citation: 'O’Connor et al. · Peptides · 2022',
+  }],
+  ['39857655', {
+    design: 'Electrophysiology study',
+    subject: 'Electrical responses in cortical neurons',
+    details: 'Rat prefrontal cortex · Pyramidal cells',
+    finding: 'Angiotensin IV reduced electrical currents evoked by NMDA in a subset of pyramidal neurons. The effect persisted when researchers isolated the cells from synaptic input.',
+    limit: 'The experiment measured currents in rat neurons. It did not measure learning or memory in people.',
+    citation: 'Papp et al. · Biomedicines · 2024',
+  }],
+  ['42776684', {
+    design: 'Analytical study',
+    subject: 'Measuring anserine and carnosine in food',
+    details: 'Chicken, pork, beef and buffalo meat samples',
+    finding: 'Among the samples tested, white-feather Nin-Kaset chicken contained the most anserine. Pork contained the most carnosine.',
+    limit: 'These measurements describe the foods tested. They do not show how much people absorb or whether consumption affects health.',
+    citation: 'Kaewkhow et al. · Methods Protoc · 2026',
+  }],
+  ['40077698', {
+    design: 'Literature review',
+    subject: 'Muscle recovery and exercise performance',
+    details: 'Narrative review of histidine-containing compounds',
+    finding: 'The authors found limited evidence from animal models linking balenine to muscle regeneration and antioxidant defenses.',
+    limit: 'The studies differed in their methods and in the compounds they examined. The review could not establish that balenine improves exercise performance in humans.',
+    citation: 'Jędrejko et al. · Nutrients · 2025',
+  }],
+  ['42887002', {
+    design: 'Literature review',
+    subject: 'Bicarbonate secretion beyond digestion',
+    details: 'Review of digestive and kidney physiology',
+    finding: 'The authors described how secretin signaling in the pancreas, bile ducts and kidneys may help regulate pH after meals.',
+    limit: 'The review examined physiological mechanisms. It cannot establish whether changing secretin signaling improves clinical outcomes.',
+    citation: 'Andersen et al. · Annu Rev Physiol · 2026',
+  }],
+  ['42779250', {
+    design: 'Mouse tissue study',
+    subject: 'Age and neurokinin A release in the colon',
+    details: 'Colon tissue and fecal samples from female mice aged 5 and 22 months',
+    finding: 'Colon tissue from older mice released a smaller share of its neurokinin A content than tissue from younger mice, averaging 30% versus 65%.',
+    limit: 'The study compared two age groups of mice. It did not validate a stool test for bowel dysfunction in people.',
+    citation: 'Miller et al. · Neurogastroenterol Motil · 2026',
+  }],
   ['41142490', {
     design: 'Prospective cohort',
     subject: 'Adverse events during ovarian stimulation',
@@ -985,9 +1128,11 @@ export function MonographTitle({ intro, record, view, facts, verification, child
       ))}
     </dl>
   )
-  const map = <MonographMap slug={slug} captionId="map-notes" />
+  const reader = ['semaglutide', 'bpc-157', 'ghk-cu'].includes(slug)
+  const source = 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
+  const map = <MonographMap slug={slug} captionId="map-notes" interactive={reader} />
   return (
-    <div className="mx-auto max-w-6xl" data-reading={reading ? 'featured' : undefined}>
+    <div className="mx-auto max-w-6xl" data-reader={reader || undefined} data-reading={reading ? 'featured' : undefined}>
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="min-w-0">
           <p className="atlantic-family">{intro.family}</p>
@@ -1002,18 +1147,23 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           {reading ? (
             <div className="study-reading" role="group" aria-label="Featured evidence">
               <div className="study-byline">
-                <span className="text-micro">Study focus</span>
+                <span className="text-micro">{reader ? 'Featured paper' : 'Study focus'}</span>
                 <span>{reading.design}</span>
               </div>
               <p className="study-subject">
                 {reading.subject}
                 {reading.details && <small>{reading.details}</small>}
               </p>
-              <p>{reading.finding}</p>
+              <p>
+                {reading.finding}
+                {reader && (
+                  <sup> <a className="reader-ref" href={source} aria-label={'[1] Open study on PubMed, PMID ' + intro.pmid}>[1]</a></sup>
+                )}
+              </p>
               <p className="study-limit"><strong>Study limit</strong> {reading.limit}</p>
               <div className="study-citation">
-                <span>{reading.citation}</span>
-                <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>
+                <span>{reader && '[1] '}{reading.citation}</span>
+                <a href={source} title={paper?.title}>
                   PMID {intro.pmid} ↗
                 </a>
               </div>
@@ -1029,7 +1179,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
             <p className="text-micro text-accent">Evidence · {intro.study}</p>
             <p>{intro.evidence}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1">
-              <a href={'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'} title={paper?.title}>
+              <a href={source} title={paper?.title}>
                 PubMed{paper?.year && ' · ' + paper.year} · PMID {intro.pmid} ↗
               </a>
               <a href="#evidence">Research findings ↓</a>

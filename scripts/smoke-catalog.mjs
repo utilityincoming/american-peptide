@@ -62,6 +62,16 @@ async function checkMonographs() {
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   )
   const studyCards = {
+    'pt-141': ['31599840', 'Clinical'],
+    leuprolide: ['36404242', 'Clinical'],
+    'gastrin-17': ['42438996', 'Preclinical'],
+    abarelix: ['20053189', 'Preclinical'],
+    'angiotensin-iii': ['35489649', 'Preclinical'],
+    'angiotensin-iv': ['39857655', 'Preclinical'],
+    anserine: ['42776684', 'Preclinical'],
+    balenine: ['40077698', 'Preclinical'],
+    'secretin-16129665': ['42887002', 'Preclinical'],
+    'neurokinin-a': ['42779250', 'Preclinical'],
     ganirelix: ['41142490', 'Clinical'],
     sincalide: ['34874343', 'Clinical'],
     'cjc-1295-with-dac': ['16352683', 'Clinical'],
@@ -161,8 +171,11 @@ async function checkMonographs() {
       ].includes(slug)
       const card = hero.locator('.study-reading')
       assert.equal(await card.count(), featured ? 1 : 0, slug + ' featured study')
-      const citation = (featured ? card : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
+      const citation = (featured ? card.locator('.study-citation') : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
       assert(await citation.isVisible(), slug + ' study source')
+      const reader = ['semaglutide', 'bpc-157', 'ghk-cu'].includes(slug)
+      assert.equal(await hero.locator('[data-reader]').count(), reader ? 1 : 0)
+      if (reader) assert.equal(await card.locator('.reader-ref').getAttribute('href'), await citation.getAttribute('href'))
       if (trial) {
         const text = await card.innerText()
         for (const value of trial) assert(text.includes(value), slug + ' trial missing ' + value)
@@ -263,7 +276,7 @@ async function checkMonographs() {
     await visit('/catalog/' + slug)
   }
   for (const slug of Object.keys(studyCards)) {
-    if (!gh.includes(slug)) await visit('/catalog/' + slug)
+    if (!gh.includes(slug) && slug !== 'pt-141') await visit('/catalog/' + slug)
   }
   let outline
   for (const [slug, study, values] of [
@@ -582,8 +595,18 @@ try {
         status: 302,
         location: 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide&campaign=ampep',
       })
-      for (const slug of ['semaglutide', 'ghk-cu']) {
-        await page.goto(origin + '/catalog/' + slug)
+      for (const slug of ['bpc-157', 'semaglutide', 'ghk-cu']) {
+        if (slug !== 'bpc-157') await page.goto(origin + '/catalog/' + slug)
+        const legend = page.getByRole('group', { name: 'Highlight atoms' })
+        const atom = legend.getByRole('button', { name: slug === 'ghk-cu' ? 'Copper' : 'Carbon' })
+        await atom.press('Enter')
+        const count = { 'bpc-157': 62, semaglutide: 187, 'ghk-cu': 1 }[slug]
+        assert.match(await page.locator('.reader-label').innerText(), new RegExp(count + ' (carbon|copper) atoms? highlighted'))
+        const faded = page.locator('.monograph-map circle').evaluateAll(nodes =>
+          nodes.filter(node => getComputedStyle(node).opacity !== '1').length)
+        assert.equal(await faded, await page.locator('.monograph-map circle').count() - count)
+        await atom.press('Enter')
+        assert.equal(await atom.getAttribute('aria-pressed'), 'false')
         await assertNoOverflow(page, '/catalog/' + slug)
       }
       await page.goto(origin + '/')
