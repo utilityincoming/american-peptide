@@ -12,7 +12,7 @@ import {
 } from '@/lib/peptides'
 import { mapSlugs } from '@/lib/map-comparison'
 import { introductions, readings } from './[slug]/AtlanticHero'
-import { studyDesign, studyKinds } from '@/lib/map-studies'
+import { studyDesign, studyKinds, studyLabels, type StudyKind } from '@/lib/map-studies'
 import CatalogBrowser from './CatalogBrowser'
 
 // The full catalog module (~600 KB of monographs) stays on the server: the
@@ -44,6 +44,7 @@ export default function CatalogPage() {
       <CatalogVialSymbol />
       <CatalogBrowser
         peptides={cards}
+        studyOptions={Object.entries(studyLabels) as [StudyKind, string][]}
         areas={AREAS}
         listedSlugs={LISTED_SLUGS}
         stats={stats}
