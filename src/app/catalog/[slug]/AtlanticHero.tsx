@@ -1274,6 +1274,8 @@ export function MonographTitle({ intro, record, view, facts, verification, child
   const reader = [
     'semaglutide', 'bpc-157', 'ghk-cu', 'tirzepatide', 'retatrutide',
     'tb-500', 'mots-c', 'epitalon', 'semax', 'dsip',
+    'selank', 'ipamorelin', 'kpv', 'ss-31', 'glutathione',
+    'pt-141', 'cagrilintide', 'liraglutide', 'oxytocin', 'sermorelin',
   ].includes(slug)
   const source = 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
   const map = <MonographMap slug={slug} captionId="map-notes" interactive={reader} />

@@ -185,6 +185,8 @@ async function checkMonographs() {
       const reader = [
         'semaglutide', 'bpc-157', 'ghk-cu', 'tirzepatide', 'retatrutide',
         'tb-500', 'mots-c', 'epitalon', 'semax', 'dsip',
+        'selank', 'ipamorelin', 'kpv', 'ss-31', 'glutathione',
+        'pt-141', 'cagrilintide', 'liraglutide', 'oxytocin', 'sermorelin',
       ].includes(slug)
       assert.equal(await hero.locator('[data-reader]').count(), reader ? 1 : 0)
       if (reader) assert.equal(await card.locator('.reader-ref').getAttribute('href'), await citation.getAttribute('href'))
