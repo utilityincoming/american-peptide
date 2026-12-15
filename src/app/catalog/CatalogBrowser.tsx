@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { studyLabels, type StudyKind } from '@/lib/map-studies'
 import { mapBase, mapSlugs } from '@/lib/map-comparison'
 import { vialColor } from '@/lib/vial-color'
 import { createSequenceIndex, matchesFacets, searchSequences, type MotifHit } from '@/lib/catalog-search'
@@ -46,7 +47,12 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
 const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:text-accent sm:text-sm hover:underline'
-type CatalogCard = BaseCard & DiscoveryFields & { evidence: EvidenceSnapshot }
+type CatalogCard = BaseCard & DiscoveryFields & {
+  evidence: EvidenceSnapshot
+  paper: { pmid: string; design: string; kinds: StudyKind[] } | null
+}
+
+const studyOptions = Object.entries(studyLabels) as [StudyKind, string][]
 
 const filterField = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink sm:text-sm'
 
@@ -91,7 +97,7 @@ function getServerFilterSearch() {
 }
 
 function updateFilters(
-  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase' | 'floor' | 'mass' | 'area' | 'mechanism', string | null>>,
+  changes: Partial<Record<'q' | 'category' | 'synthesis' | 'difficulty' | 'minDa' | 'maxDa' | 'fda' | 'sequence' | 'exact' | 'evidence' | 'phase' | 'floor' | 'mass' | 'area' | 'mechanism' | 'study', string | null>>,
   history: 'push' | 'replace' = 'push',
 ) {
   const url = new URL(window.location.href)
@@ -144,6 +150,7 @@ export default function CatalogBrowser({
   const facets = new URLSearchParams(search)
   facets.delete('fda')
   const query = params.get('q') ?? ''
+  const study = studyOptions.find(([key]) => key === params.get('study'))
   const category = normalizeCatalogQuery(params.get('category'))
   const active = CATEGORIES.find((c) => c.id === category)?.id ?? null
   const feature = FEATURES.find((f) => f === params.get('synthesis')) ?? null
@@ -227,6 +234,7 @@ export default function CatalogBrowser({
   // the full catalog so unlisted entries stay findable by name/alias.
   const source = q ? peptides : listed
   const filtered = source.filter((p) => {
+    if (study && !p.paper?.kinds.includes(study[0])) return false
     if (!matchesDiscovery(p, filters)) return false
     if (active && !p.categories.includes(active)) return false
     if (feature && !(p.syntheticFeatures ?? []).includes(feature)) return false
@@ -236,10 +244,11 @@ export default function CatalogBrowser({
   })
 
   function clearFilters() {
-    updateFilters({ q: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, mass: null, floor: null, area: null, mechanism: null })
+    updateFilters({ q: null, study: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, mass: null, floor: null, area: null, mechanism: null })
   }
 
   const chips = [
+    ['study', study && 'Featured paper · ' + study[1]],
     ['q', query.trim() && `Search “${query}”`],
     ['category', CATEGORIES.find(c => c.id === active)?.label],
     ['synthesis', feature],
@@ -257,14 +266,14 @@ export default function CatalogBrowser({
     ['exact', exact && 'Exact motif'],
   ] as const
   const hasFilters = chips.some(([, label]) => label)
-  const groups = area || filters.mass || term || approval || phase || floor || evidence
+  const groups = study || area || filters.mass || term || approval || phase || floor || evidence
     ? [{ label: 'Matching compounds', items: filtered }]
     : groupBrowse(filtered)
   const shared = structureQuery(area?.slug, floor?.[0], filters.mass?.[0])
   const atCap = selected.length >= MAX_COMPARE
 
   return (
-    <div className="min-h-screen bg-surface text-ink">
+    <div className="catalog-library min-h-screen bg-surface text-ink">
       <section className="atlantic-band border-b border-hairline px-4 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-y-4 pt-6 pb-3 sm:pt-9 sm:pb-5 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-8">
           <div>
@@ -273,7 +282,7 @@ export default function CatalogBrowser({
               Research peptide catalog
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-muted sm:text-base">
-              Explore mechanisms, sequences, structures, research areas, and their sources.
+              Find molecular maps, compare compounds and follow the evidence to its source.
             </p>
           </div>
           <dl className="grid grid-cols-[0.8fr_1fr_auto] divide-x divide-hairline sm:flex">
@@ -398,6 +407,16 @@ export default function CatalogBrowser({
       {/* ── Results toolbar ── */}
       <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <div className="paper-filter" role="group" aria-label="Featured paper">
+            <span className="font-medium">Featured paper</span>
+            <button type="button" aria-pressed={!study} onClick={() => updateFilters({ study: null })}>Any</button>
+            {studyOptions.map(([key, label]) => (
+              <button key={key} type="button" aria-pressed={study?.[0] === key}
+                onClick={() => updateFilters({ study: study?.[0] === key ? null : key })}>
+                {label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             aria-expanded={researchOpen}
@@ -413,6 +432,9 @@ export default function CatalogBrowser({
               {shared && <Link href={'/research-atlas/gallery' + shared} className="text-sm font-medium text-accent underline underline-offset-4">View maps by area, tier and mass</Link>}
               {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}
             </div>
+            <p className="mb-3 text-sm leading-relaxed text-ink-muted">
+              The evidence floor describes the weakest evidence supporting the profile’s key claims. The featured paper filter applies to one selected publication.
+            </p>
             <DiscoveryControls areas={areas} peptides={peptides} filters={filters}
               onFilter={(key, value) => updateFilters({ [key]: value }, key === 'mechanism' ? 'replace' : 'push')} />
           </section>
@@ -652,7 +674,7 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
       // carries whether the peptide is already in the comparison.
       aria-label={disableAdd ? `Compare ${peptide.name} (comparison full, max ${MAX_COMPARE})` : `Compare ${peptide.name}`}
       className={
-        'relative z-20 inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-sm font-medium transition-colors ' +
+        'relative z-20 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-hairline-strong px-3 text-sm font-medium transition-colors aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface ' +
         (disableAdd ? 'cursor-not-allowed text-ink-subtle' : 'text-accent hover:underline')
       }
     >
@@ -664,7 +686,7 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
 
 function CatalogThumbnail({ slug }: { slug: string }) {
   if (mapSlugs.has(slug)) {
-    return <Image unoptimized src={`${mapBase(slug)}-thumb.svg`} width={52} height={52} alt="" className="size-12 shrink-0 rounded-sm border border-hairline sm:size-[52px]" />
+    return <Image unoptimized src={`${mapBase(slug)}-thumb.svg`} width={52} height={52} alt="" className="catalog-map size-12 shrink-0 rounded-lg border border-hairline sm:size-[52px]" />
   }
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8 shrink-0" style={{ color: vialColor(slug) }}>
@@ -673,13 +695,29 @@ function CatalogThumbnail({ slug }: { slug: string }) {
   )
 }
 
+function CatalogEvidence({ peptide }: { peptide: CatalogCard }) {
+  const { paper, evidence } = peptide
+  return (
+    <div className="catalog-evidence">
+      {paper && (
+        <a className="relative z-10 mb-2 block text-sm font-medium text-accent hover:underline"
+          href={'https://pubmed.ncbi.nlm.nih.gov/' + paper.pmid + '/'}>
+          <span className="block text-xs text-ink-muted">Featured paper</span>
+          {paper.design} ↗
+        </a>
+      )}
+      <EvidenceLine record={evidence} />
+    </div>
+  )
+}
+
 function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: RowProps) {
   return (
     <li className={
-      'relative flex min-w-0 flex-col rounded-xl border px-4 pt-4 shadow-xs transition-colors ' +
+      'catalog-card relative flex min-w-0 flex-col rounded-2xl border p-4 shadow-xs transition-colors ' +
       (selected ? 'border-accent bg-accent/5' : 'border-hairline bg-panel hover:border-accent')
     }>
-      <div className="flex items-start gap-3 [&_img]:size-16 [&_img]:rounded-lg sm:[&_img]:size-19">
+      <div className="flex items-start gap-3">
         <CatalogThumbnail slug={peptide.slug} />
         <div className="min-w-0 flex-1 wrap-anywhere">
           <h3 className="font-serif text-2xl leading-tight font-semibold">
@@ -699,11 +737,11 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
         </div>
       </div>
       <p className="mt-2 mb-3 line-clamp-2 text-sm leading-relaxed text-ink-muted">{peptide.shortDescription}</p>
-      <div className="mt-auto rounded-lg bg-wash px-2 py-2.5">
-        <EvidenceLine record={peptide.evidence} />
+      <div className="mt-auto rounded-xl bg-wash px-3 py-3">
+        <CatalogEvidence peptide={peptide} />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-2">
-        <div className="py-2 text-xs text-ink-muted">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="text-xs leading-relaxed text-ink-muted">
           <p className="font-scientific font-medium text-ink tabular-nums">{metaLine(peptide)}</p>
           <p className="flex flex-wrap gap-x-2">
             {CATEGORIES.find((c) => c.id === peptide.categories[0])?.label}
@@ -743,7 +781,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
         {peptide.molecularWeight != null ? peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}
       </td>
       <td className="py-3 pr-4 text-right font-scientific tabular-nums">{count || '—'}</td>
-      <td className="py-3 pr-4"><EvidenceLine record={peptide.evidence} /></td>
+      <td className="py-3 pr-4"><CatalogEvidence peptide={peptide} /></td>
       <td className="py-3 pr-4">
         {peptide.approval === 'yes' ? <span className="font-semibold text-accent">FDA</span> : <span className="text-ink-muted">{approvalFilters.find(([key]) => key === peptide.approval)?.[1]}</span>}
       </td>
@@ -789,10 +827,11 @@ function CompareBar({
           <GitCompareArrows className="h-4 w-4 text-accent" />
           <span className="font-medium text-ink">
             Compare ({selected.length}/{MAX_COMPARE})
+            {!canCompare && <span className="block text-ink-muted">Select one more</span>}
           </span>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+        <div className="flex min-w-0 flex-auto flex-wrap items-center gap-1.5 sm:flex-1">
           {peptides.map((p) => (
             <span
               key={p.slug}
@@ -803,7 +842,7 @@ function CompareBar({
                 type="button"
                 onClick={() => onRemove(p.slug)}
                 aria-label={`Remove ${p.name}`}
-                className="inline-flex size-6 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink"
+                className="inline-flex size-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink"
               >
                 <X aria-hidden="true" className="h-3 w-3" />
               </button>

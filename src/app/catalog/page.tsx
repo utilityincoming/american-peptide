@@ -11,6 +11,8 @@ import {
   PEPTIDES,
 } from '@/lib/peptides'
 import { mapSlugs } from '@/lib/map-comparison'
+import { introductions, readings } from './[slug]/AtlanticHero'
+import { studyDesign, studyKinds } from '@/lib/map-studies'
 import CatalogBrowser from './CatalogBrowser'
 
 // The full catalog module (~600 KB of monographs) stays on the server: the
@@ -23,7 +25,14 @@ const LISTED_SLUGS = LISTED_PEPTIDES.map((p) => p.slug)
 const REFERENCE_URLS = referenceUrls()
 
 export default function CatalogPage() {
-  const cards = PEPTIDES.map(p => ({ ...toCatalogCard(p), ...discoveryRecord(p) }))
+  const cards = PEPTIDES.map(p => {
+    const pmid = introductions.get(p.slug)?.pmid
+    const reading = pmid && readings.get(pmid)
+    const paper = pmid && reading ? {
+      pmid, design: studyDesign(pmid, reading.design), kinds: studyKinds(pmid),
+    } : null
+    return { ...toCatalogCard(p), ...discoveryRecord(p), paper }
+  })
   const stats = {
     count: CATALOG_COUNT,
     structures: mapSlugs.size,

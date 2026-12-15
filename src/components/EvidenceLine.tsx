@@ -15,7 +15,7 @@ export default function EvidenceLine({ record }: { record: EvidenceSnapshot }) {
             ))}
           </svg>
         )}
-        {label}
+        {stage === 'none' ? 'No registered study listed' : label}
       </span>
       <span>{studies > 0 && <>{studies} {studies === 1 ? 'study' : 'studies'} · </>}{citations} {citations === 1 ? 'citation' : 'citations'}</span>
       <span className="w-full leading-relaxed">

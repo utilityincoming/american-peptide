@@ -463,6 +463,16 @@ try {
       assert(searchBox && searchBox.y >= 0 && searchBox.y + searchBox.height <= viewport.height)
       assert.equal(await page.evaluate(() => window.scrollY), 0)
 
+      const papers = page.getByRole('group', { name: 'Featured paper', exact: true })
+      await papers.getByRole('button', { name: 'Laboratory' }).press('Enter')
+      await search.fill('GHK-Cu')
+      const copper = page.locator('.catalog-card').filter({ has: page.locator('#result-ghk-cu') })
+      await copper.locator('a[href="https://pubmed.ncbi.nlm.nih.gov/37062921/"]').waitFor()
+      assert.equal(new URL(page.url()).searchParams.get('study'), 'lab')
+      await papers.getByRole('button', { name: 'Human' }).click()
+      await copper.waitFor({ state: 'hidden' })
+      await page.getByRole('button', { name: 'Clear filters', exact: true }).click()
+      assert.equal(new URL(page.url()).searchParams.has('study'), false)
       const research = page.getByRole('button', { name: 'Explore the research' })
       const floor = page.getByRole('combobox', { name: 'Evidence floor' })
       if (viewport.width < 768) {
