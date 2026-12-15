@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./catalog/[slug]/atlantic.css";
+@import "../components/graphics/MapPalette.css";
 
 /* Atlantic surfaces, scientific links and primary actions. */
 :root {

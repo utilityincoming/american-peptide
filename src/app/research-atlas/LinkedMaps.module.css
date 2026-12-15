@@ -1,23 +1,3 @@
-.board {
-  --C: #d3e3eb;
-  --N: #32cfd9;
-  --O: #ff7a87;
-  --S: #f6c65b;
-  --Cu: #ffa96c;
-  --Cl: #9bd96b;
-  --bond: #7895aa;
-}
-
-:global(html.light) .board {
-  --C: #133852;
-  --N: #0086a0;
-  --O: #cc4156;
-  --S: #b58210;
-  --Cu: #b9551d;
-  --Cl: #387d46;
-  --bond: #69869a;
-}
-
 .frame {
   position: relative;
   aspect-ratio: 12 / 7;

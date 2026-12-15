@@ -181,10 +181,12 @@ async function checkMonographs() {
     await visit('/catalog/' + slug)
     await checkShareCard('/catalog/' + slug)
     assert.equal(await page.locator('main img[src="/glass-chain.jpg"]').count(), 0)
-    for (const kind of ['map', gh.includes(slug) ? 'receptor' : 'mechanism']) {
-      const art = page.locator(`main figure img[src="/graphics/${folder}/${slug}-${kind}.svg"]`)
-      assert(await art.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0), slug + ' ' + kind)
-    }
+    const map = page.locator(`main figure a[href="/graphics/${folder}/${slug}-map.svg"]`)
+    const count = await map.locator('svg[role="img"] circle[fill^="var"]').count()
+    assert(count > 0 && (await map.innerText()).includes(count + ' heavy atoms'), slug + ' molecular map')
+    const kind = gh.includes(slug) ? 'receptor' : 'mechanism'
+    const art = page.locator(`main figure img[src="/graphics/${folder}/${slug}-${kind}.svg"]`)
+    assert(await art.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0), slug + ' ' + kind)
     assert.equal(await page.locator(`main [data-download="${slug}-evidence"] svg[role="img"]:visible`).count(), 1)
   }
   for (const slug of ['thymosin-alpha-1', 'glutathione', 'oxytocin', 'ss-31']) {
