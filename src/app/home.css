@@ -1,0 +1,112 @@
+.home .atlantic-band {
+  --tide: #8fe6d1;
+  background: linear-gradient(125deg, #10263c, #123448);
+}
+html.light .home .atlantic-band {
+  --tide: #006a64;
+  background: linear-gradient(120deg, #fffdf7 25%, #f1f8f6);
+}
+.home #home-title {
+  font-size: clamp(2.25rem, 10.4vw, 3.85rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+.home #home-title span, .home .atlantic-band .text-accent { color: var(--tide); }
+.home .atlantic-band form {
+  box-shadow: 0 5px 18px #09283a0d;
+  border-color: #88a8aa;
+}
+.home .atlantic-band form > button { background: #10545a; }
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 18px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+  font-size: 15px;
+}
+.home-links a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+}
+.home-links a + a { margin-left: 5%; }
+.home-links a:last-child { margin-left:auto; color:var(--tide); font-weight:600; }
+.home-links strong { color:var(--ink); font: 500 1.6rem var(--font-spectral), Georgia, serif; }
+.home-links a:hover, .question-grid a:hover { text-decoration: underline; }
+.atlas-plate {
+  --atom-c: #edf6ff;
+  --atom-n: #5ce2c8;
+  --atom-o: #ff987b;
+  --atom-cu: #ffc798;
+  --atom-s: #ffdf75;
+  --bond: #95bfc9;
+  --dot: #afdcff2b;
+  min-width: 0;
+  background: #1c4055;
+  border: 1px solid #719aaa61;
+  border-radius: 20px;
+  padding: 14px 22px 4px;
+  box-shadow: 0 10px 35px #001f3312;
+}
+html.light .atlas-plate {
+  --atom-c: #163c57;
+  --atom-n: #008674;
+  --atom-o: #ce5037;
+  --atom-cu: #a3481a;
+  --atom-s: #b27a00;
+  --bond: #7795a1;
+  --dot: #2d657928;
+  background: #e7f3f1;
+  border-color: #c9dfdf;
+}
+.atlas-plate .home-map {
+  height: clamp(175px, 17vw, 240px);
+  background: radial-gradient(var(--dot) 1px, transparent 1.25px) center / 17px 17px;
+}
+html:not(.light) .atlas-plate img { mix-blend-mode:screen; filter:hue-rotate(180deg) invert(1); }
+.atlas-plate .text-micro, .atlas-plate a[href^="https"], .atlas-plate button[aria-pressed="true"] { color: var(--tide); }
+.atlas-plate p, .atlas-plate button[aria-pressed="false"] { color: var(--ink-muted); }
+.atlas-plate figcaption, .atlas-plate button[aria-haspopup], .atlas-plate figcaption button { border-color: var(--hairline); }
+.atlas-plate button[aria-haspopup] { background: transparent; }
+.atlas-plate > div:last-child button[aria-pressed="true"] { border-color: var(--tide); }
+.question-grid { display:grid; gap:16px; margin-top:18px; align-items:start; }
+.question-grid article {
+  border:1px solid var(--hairline);
+  border-radius:16px;
+  background:var(--panel);
+  padding:20px 20px 0;
+}
+.question-grid .text-micro span { color:var(--accent-terra); margin-right:8px; }
+.question-grid h3 { margin:15px 0 10px; letter-spacing:-.024em; text-wrap:balance; }
+.question-grid details { margin:6px 0; font-size:15px; color:var(--ink-muted); }
+.question-grid summary { padding:11px 0; font-weight:500; cursor:pointer; }
+.question-grid details a, .question-links a { display:flex; align-items:center; min-height:46px; font-size:14px; font-weight:550; color:var(--accent); }
+.question-links { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 8px; border-top:1px solid var(--hairline); }
+@media (min-width: 768px) {
+  .home #home-title { font-size:clamp(2.1rem, 5vw, 3.9rem); }
+  .question-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .question-grid h3 { min-height:2.5em; }
+}
+@media (max-width: 940px) {
+  .atlas-plate { padding:10px 12px 2px; }
+  .question-grid article { padding:16px 14px 0; }
+  .home-links { font-size:14px; margin-top:6px; padding-top:4px; }
+  .home-links strong { font-size:1.25rem; }
+}
+@media (max-width: 370px) {
+  .home-links a + a { margin-left:8px; }
+  .home-links svg { display:none; }
+  .home #home-title { font-size:10vw; }
+  .question-links a { font-size:13px; }
+}
+html:not(.light) .question-grid .text-micro span { color: #ffad89; }
+@media (min-width: 768px) and (max-width: 980px) {
+  .question-grid h3 { font-size: 1.25rem; min-height: 3.75em; }
+  .question-links { flex-direction: column; }
+  .question-links a + a { border-top: 1px solid var(--hairline); }
+}

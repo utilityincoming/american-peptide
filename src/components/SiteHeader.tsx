@@ -80,7 +80,7 @@ export default function SiteHeader() {
       className="site-shell sticky top-0 z-40 border-b border-hairline bg-surface"
     >
       <div className="site-shell-container flex items-center justify-between py-3">
-        <BrandMark className="atlantic-brand shrink-0 [&>span]:sr-only md:[&>span]:not-sr-only" />
+        <BrandMark className={pathname === '/' ? 'atlantic-brand shrink-0' : 'atlantic-brand shrink-0 [&>span]:sr-only md:[&>span]:not-sr-only'} />
 
         <div className="flex items-center gap-2">
           <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
@@ -118,7 +118,7 @@ export default function SiteHeader() {
             })}
           </nav>
 
-          <nav aria-label="Catalog and tools" className="flex gap-3 text-sm text-ink-muted md:hidden">
+          {pathname !== '/' && <nav aria-label="Catalog and tools" className="flex gap-3 text-sm text-ink-muted md:hidden">
             {MOBILE_QUICK_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -129,7 +129,7 @@ export default function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-          </nav>
+          </nav>}
 
           <CommandPalette />
 
@@ -159,7 +159,7 @@ export default function SiteHeader() {
             <Sparkles className="h-4 w-4" />
             Peptide Agent
           </Link>
-          {MOBILE_MENU_LINKS.map((link) => {
+          {(pathname === '/' ? NAV_LINKS : MOBILE_MENU_LINKS).map((link) => {
             const active = isNavActive(pathname, link)
             return (
               <Link
