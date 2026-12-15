@@ -292,7 +292,87 @@ export const introductions = new Map<string, Introduction>([
 ])
 
 // Key the interpretation to the publication so a changed PMID cannot inherit it.
-const readings = new Map([
+export const readings = new Map([
+  ['37062921', {
+    design: 'Lab study',
+    subject: 'Collagen IV in skin samples',
+    details: 'Cultured fibroblasts and isolated skin',
+    finding: 'The strongest GHK-Cu and hyaluronic acid combination produced a 25.4-fold increase in the collagen IV signal in cells and a 2.03-fold increase in skin samples.',
+    limit: 'The figures describe a combination of ingredients. The study did not measure visible changes in people.',
+    citation: 'Jiang et al. · J Cosmet Dermatol · 2023',
+  }],
+  ['38382158', {
+    design: 'Lab study',
+    subject: 'Wound closure in cultured cells',
+    details: 'Fibroblasts · TB-500 and its breakdown products',
+    finding: 'Only one breakdown product, Ac-LKKTE, significantly improved wound closure compared with the control in a fibroblast assay. TB-500 itself showed no significant effect.',
+    limit: 'The researchers measured how cells closed a gap in culture. Healing in patients remains untested in this study.',
+    citation: 'Rahaman et al. · J Chromatogr B · 2024',
+  }],
+  ['25738459', {
+    design: 'Mouse study',
+    subject: 'Insulin sensitivity',
+    details: 'Mice · Aging and high-fat diet models',
+    finding: 'In mice, MOTS-c prevented insulin resistance associated with aging or a high-fat diet. It also prevented diet-induced obesity in this experiment.',
+    limit: 'The study examined prevention in mice. It cannot establish whether MOTS-c reverses insulin resistance in people.',
+    citation: 'Lee et al. · Cell Metab · 2015',
+  }],
+  ['40908429', {
+    design: 'Cell study',
+    subject: 'Telomere length',
+    details: 'Normal cells and breast cancer cell lines',
+    finding: 'Telomeres lengthened in both groups. The researchers linked this change to higher telomerase activity in normal cells and an alternative lengthening pathway in cancer cells.',
+    limit: 'Telomere length in cultured cells cannot show whether people live longer or whether long-term use is safe.',
+    citation: 'Al-Dulaimi et al. · Biogerontology · 2025',
+  }],
+  ['9849822', {
+    design: 'Animal study',
+    subject: 'Growth hormone release',
+    details: 'Hormone responses in pigs',
+    finding: 'Ipamorelin stimulated growth hormone release. ACTH and cortisol levels did not differ significantly from those seen with growth hormone–releasing hormone.',
+    limit: 'The comparison measured hormone responses in pigs. It cannot establish long-term safety in humans.',
+    citation: 'Raun et al. · Eur J Endocrinol · 1998',
+  }],
+  ['18061177', {
+    design: 'Cells and mice',
+    subject: 'Inflammatory signaling',
+    details: 'Intestinal cells and two mouse models of colitis',
+    finding: 'KPV reduced inflammatory signaling in cultured cells. In mice with chemically induced colitis, the researchers also found lower expression of pro-inflammatory cytokines.',
+    limit: 'These experiments did not measure symptoms or remission in people with inflammatory bowel disease.',
+    citation: 'Dalmasso et al. · Gastroenterology · 2008',
+  }],
+  ['41301510', {
+    design: 'Mouse study',
+    subject: 'Energy intake and glucose',
+    details: 'Female mice · 21 days',
+    finding: 'In mice fed a high-fat diet, kisspeptin-10 reduced energy intake, blood glucose and body weight to levels seen in controls fed a standard diet.',
+    limit: 'The study followed female mice for three weeks. It did not test whether the changes persisted afterward.',
+    citation: 'Sridhar et al. · Biomolecules · 2025',
+  }],
+  ['41327290', {
+    design: 'Mouse study',
+    subject: 'Kidney cell survival',
+    details: 'Mice with acute kidney injury · GHRP-6 hydrogel',
+    finding: 'The researchers reported higher survival of kidney tubule cells under reduced blood flow. They linked the effect to changes in cellular signaling and metabolism.',
+    limit: 'The study tested a specific hydrogel. Its findings cannot establish the effects of other GHRP-6 formulations in patients.',
+    citation: 'Zhao et al. · J Nanobiotechnology · 2025',
+  }],
+  ['37710348', {
+    design: 'Rats and cells',
+    subject: 'Kidney injury after blood flow returns',
+    details: 'Rat kidneys and cultured kidney cells',
+    finding: 'Hexarelin reduced programmed cell death in rat kidneys after blood flow was interrupted and restored. The researchers saw a similar effect in cultured kidney cells.',
+    limit: 'The rats received hexarelin before the injury. The experiment cannot show whether it helps after a human kidney injury.',
+    citation: 'Guan et al. · Eur J Med Res · 2023',
+  }],
+  ['38493922', {
+    design: 'Rat study',
+    subject: 'Meal size and food intake',
+    details: 'Male rats · 1 week',
+    finding: 'Rats given pramlintide ate less, mainly because they ate smaller meals. They also gained less weight than control rats over the week.',
+    limit: 'This short study measured feeding behavior in male rats. It cannot establish long-term weight changes in people.',
+    citation: 'Kern et al. · Peptides · 2024',
+  }],
   ['35658024', {
     design: 'Phase 3 trial',
     subject: 'SURMOUNT-1',
