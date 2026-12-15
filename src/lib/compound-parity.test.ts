@@ -1,6 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import StudyPair from '@/components/StudyPair'
 import { NextRequest } from 'next/server'
 import { COMPOUND_RECORDS, getCompoundRecord } from './compound-records'
 import { presentCompound, compoundEntityInput, UNAVAILABLE_TEXT, type CompoundView } from './compound-presenter'
@@ -68,6 +71,35 @@ describe('featured studies', () => {
     expect(study.finding.trim()).toMatch(/\w/)
     expect(study.limit.trim()).toMatch(/\w/)
     expect(study.limit.trim()).not.toBe(study.finding.trim())
+  })
+})
+
+describe('study comparisons', () => {
+  const pairs = featuredStudies.flatMap((left, index) =>
+    featuredStudies.slice(index + 1).map(right => ({ left, right })),
+  )
+
+  it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {
+    const html = renderToStaticMarkup(createElement(StudyPair, { slugs: [left[0], right[0]] }))
+    expect(html).toContain('separate studies')
+    expect(html).toContain('prevent a direct ranking')
+    const columns = html.split('<article ').slice(1)
+    expect(columns).toHaveLength(2)
+    for (const [i, [slug, pmid, citation, design, , floor]] of [left, right].entries()) {
+      expect(columns[i]).toContain('/catalog/' + slug + '#specification')
+      expect(columns[i]).toContain('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/')
+      expect(columns[i]).toContain(citation)
+      expect(columns[i]).toContain(design)
+      expect(columns[i]).toContain('>' + floor + '<')
+      expect(columns[i]).toContain(readings.get(pmid)!.limit)
+      expect(columns[i]).toContain('role="img"')
+    }
+  })
+
+  it('omits incomplete, repeated and larger selections', () => {
+    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['semax', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
+      expect(renderToStaticMarkup(createElement(StudyPair, { slugs }))).toBe('')
+    }
   })
 })
 
