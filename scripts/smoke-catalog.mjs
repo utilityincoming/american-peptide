@@ -77,6 +77,11 @@ async function checkMonographs() {
       semax: ['29798983', 'Clinical'],
       selank: ['26356395', 'Clinical'],
       dsip: ['265572', 'Preclinical'],
+      kpv: ['18061177', 'Preclinical'],
+      'kisspeptin-10': ['41301510', 'Clinical'],
+      'ghrp-6': ['41327290', 'Preclinical'],
+      hexarelin: ['37710348', 'Preclinical'],
+      pramlintide: ['38493922', 'Clinical'],
       ipamorelin: ['9849822', 'Preclinical'],
       cagrilintide: ['34798060', 'Clinical'],
       liraglutide: ['26284720', 'Clinical'],
@@ -112,7 +117,11 @@ async function checkMonographs() {
         eloralintide: ['263', '48 weeks', '−20%', '−0.4%', 'efficacy estimand'],
         mazdutide: ['610', '32 weeks', '−12.55%', '+0.45%', 'treatment-policy'],
       }[slug]
-      const featured = trial || ['semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus'].includes(slug)
+      const featured = trial || [
+        'semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus',
+        'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'ipamorelin', 'kpv',
+        'kisspeptin-10', 'ghrp-6', 'hexarelin', 'pramlintide',
+      ].includes(slug)
       const card = hero.locator('.study-reading')
       assert.equal(await card.count(), featured ? 1 : 0, slug + ' featured study')
       const citation = (featured ? card : notes).locator('a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')
@@ -205,7 +214,7 @@ async function checkMonographs() {
     assert.equal(await page.locator('main metadata').count(), 0)
     assert.equal(await source.locator('..').locator('[aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
   }
-  for (const slug of ['liraglutide', 'survodutide', 'eloralintide', 'mazdutide']) {
+  for (const slug of ['liraglutide', 'survodutide', 'eloralintide', 'mazdutide', 'kisspeptin-10', 'ghrp-6', 'hexarelin', 'pramlintide']) {
     await visit('/catalog/' + slug)
   }
   await visit('/catalog/elabela')
