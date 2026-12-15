@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ArrowDown, ArrowUpRight, BookOpen, ChartNoAxesColumn, Info, Microscope } from 'lucide-react'
 import { EvidenceFloor } from '@/components/evidence'
 import { MapCollections, MapNotes, MonographMap } from '@/components/graphics/MonographMap'
 import { mapSlugs } from '@/lib/map-comparison'
@@ -1399,6 +1400,23 @@ type Props = {
   children: ReactNode
 }
 
+// Key each caption to the structure, independently of the featured paper.
+const figureTitles = new Map([
+  ['semaglutide', 'Semaglutide and its fatty acid side chain'],
+  ['bpc-157', 'The 15-residue chain of BPC-157'],
+  ['ghk-cu', 'Copper coordination in GHK-Cu'],
+  ['somatostatin', 'The disulfide bridge in somatostatin-14'],
+  ['vesugen', 'The three residues of Vesugen (Lys–Glu–Asp)'],
+])
+
+const studyMethods = new Map([
+  ['33567185', 'Double-blind comparison with placebo in 1,961 adults over 68 weeks.'],
+  ['14554208', 'Researchers compared tendon strength and limb function in treated and control groups.'],
+  ['37062921', 'Researchers tested GHK-Cu with hyaluronic acid in cultured fibroblasts, then in isolated skin.'],
+  ['14507421', 'The authors reviewed the pharmacology and distribution of five receptor subtypes.'],
+  ['39518916', 'Researchers compared three peptides in neurons derived from older donors’ skin cells.'],
+])
+
 export function MonographTitle({ intro, record, view, facts, verification, children }: Props) {
   if (!intro) return <div className="mx-auto max-w-6xl">{children}{verification}</div>
 
@@ -1421,16 +1439,18 @@ export function MonographTitle({ intro, record, view, facts, verification, child
       ))}
     </dl>
   )
-  const reader = [
+  const methods = studyMethods.get(intro.pmid)
+  const caption = methods && figureTitles.get(slug)
+  const reader = Boolean(caption) || [
     'semaglutide', 'bpc-157', 'ghk-cu', 'tirzepatide', 'retatrutide',
     'tb-500', 'mots-c', 'epitalon', 'semax', 'dsip',
     'selank', 'ipamorelin', 'kpv', 'ss-31', 'glutathione',
     'pt-141', 'cagrilintide', 'liraglutide', 'oxytocin', 'sermorelin',
   ].includes(slug)
   const source = 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
-  const map = <MonographMap slug={slug} captionId="map-notes" interactive={reader} />
+  const map = <MonographMap slug={slug} captionId="map-notes" interactive={reader} caption={caption} />
   return (
-    <div className="mx-auto max-w-6xl" data-reader={reader || undefined} data-reading={reading ? 'featured' : undefined}>
+    <div className="mx-auto max-w-6xl" data-journal={caption ? slug : undefined} data-reader={reader || undefined} data-reading={reading ? 'featured' : undefined}>
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="min-w-0">
           <p className="atlantic-family">{intro.family}</p>
@@ -1442,7 +1462,40 @@ export function MonographTitle({ intro, record, view, facts, verification, child
               {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
             </a>
           </div>
-          {reading ? (
+          {caption && reading ? (
+            <div className="study-reading" role="group" aria-label="Featured evidence">
+              <div className="study-byline">
+                <span className="text-micro"><BookOpen size={16} aria-hidden /> Featured paper</span>
+                <span>{reading.design}</span>
+              </div>
+              <p className="study-subject">{reading.subject}</p>
+              <dl className="journal-reading">
+                <div>
+                  <dt><Microscope size={16} aria-hidden />{reading.design === 'Literature review' ? 'Scope' : 'Methods'}</dt>
+                  <dd>{methods}</dd>
+                </div>
+                <div>
+                  <dt><ChartNoAxesColumn size={16} aria-hidden />Finding</dt>
+                  <dd>
+                    {reading.finding}{' '}
+                    <sup><a href={source} className="reader-ref" aria-label={'[1] Open cited paper on PubMed, PMID ' + intro.pmid}>[1]</a></sup>
+                  </dd>
+                </div>
+                <div className="study-limit">
+                  <dt><Info size={16} aria-hidden />Study limit</dt>
+                  <dd>{reading.limit}</dd>
+                </div>
+              </dl>
+              <div className="study-citation">
+                <span>[1] {reading.citation}</span>
+                <a href={source} title={paper?.title}>PMID {intro.pmid} <ArrowUpRight size={15} aria-hidden /></a>
+              </div>
+              <div className="journal-jumps">
+                <a className="study-more" href="#evidence">All research findings <ArrowDown size={15} aria-hidden /></a>
+                <a href="#references">References <ArrowDown size={15} aria-hidden /></a>
+              </div>
+            </div>
+          ) : reading ? (
             <div className="study-reading" role="group" aria-label="Featured evidence">
               <div className="study-byline">
                 <span className="text-micro">{reader ? 'Featured paper' : 'Study focus'}</span>
@@ -1501,10 +1554,10 @@ export function MonographTitle({ intro, record, view, facts, verification, child
             <p className="text-small text-ink-muted">Policy checked <time dateTime={compoundingStatus.asOf}>{compoundingStatus.asOf}</time></p>
           )}
         </div>
-        <div id="map-notes">
-          <p className="text-micro text-accent">Reading the map</p>
+        <div id={caption ? undefined : 'map-notes'}>
+          <p className="text-micro text-accent">{caption ? 'Explore the atlas' : 'Reading the map'}</p>
           {slug === 'nad-plus' && <p>PubChem CID 5892 represents nadide. Other protonation states have different charges and masses.</p>}
-          <p><MapNotes slug={slug} inline /></p>
+          {!caption && <p><MapNotes slug={slug} inline /></p>}
           {mapSlugs.has(slug) && <MapCollections slug={slug} />}
         </div>
       </div>

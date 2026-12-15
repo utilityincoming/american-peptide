@@ -18,7 +18,7 @@ function collectionHref(slug: string, collection: string) {
   return galleryHref({ ...galleryView(''), collection, ids: [slug] })
 }
 
-export function MonographMap({ slug, captionId, interactive }: { slug: string; captionId?: string; interactive?: boolean }) {
+export function MonographMap({ slug, captionId, interactive, caption }: { slug: string; captionId?: string; interactive?: boolean; caption?: string }) {
   const { name, path, formula, mass, cid } = mapEntry(slug)
   const layout = mapLayout(readFileSync(join(process.cwd(), 'public', path + '-map.svg'), 'utf8'))
   const elements = interactive ? atoms.map(([symbol, label]) => ({
@@ -29,7 +29,7 @@ export function MonographMap({ slug, captionId, interactive }: { slug: string; c
       <FigureDownloads portrait name={slug + '-map'} label="molecular map" assetUrl={path + '-map.svg'}>
         <div className="map-palette monograph-map overflow-hidden rounded-md border border-hairline">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-panel px-3 py-2 sm:px-4 sm:py-3">
-            <span className="text-micro text-ink-muted">Molecular map</span>
+            <span className="text-micro text-ink-muted">{caption && <b className="journal-index">Fig. 1</b>} Molecular map</span>
             <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
           </div>
           <MapZoom entry={{ slug, name, path, formula, mass, cid }} elements={elements}>
@@ -47,6 +47,11 @@ export function MonographMap({ slug, captionId, interactive }: { slug: string; c
           {!interactive && <MapLegend formula={formula} />}
         </div>
       </FigureDownloads>
+      {caption && (
+        <figcaption id={captionId} className="journal-caption">
+          <strong>{caption}.</strong> <MapNotes slug={slug} inline />
+        </figcaption>
+      )}
       {!captionId && <figcaption className="text-sm leading-relaxed text-ink-muted"><MapNotes slug={slug} /></figcaption>}
     </figure>
   )

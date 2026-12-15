@@ -373,3 +373,112 @@ html.light .monograph > .atlantic-hero:has([data-reader]) {
   [data-reader] .study-citation { font-size: .8125rem; }
   [data-reader] .map-legend button { font-size: .8125rem; padding: .4rem .55rem; }
 }
+
+/* Scientific Reading 2.0 — five-monograph pilot */
+.monograph > .atlantic-hero:has([data-journal]) {
+  --reader-map: #18364c;
+  --reader-rule: #39576b;
+  --reader-muted: #ccdee7;
+  --reader-key: #82e4cf;
+  --reader-limit: #ffbb96;
+  background: #102839;
+  padding-block: clamp(1.4rem, 2.6vw, 2.5rem);
+}
+html.light .monograph > .atlantic-hero:has([data-journal]) {
+  --reader-map: #eef5f4;
+  --reader-rule: #c6d5d6;
+  --reader-key: #00665c;
+  --reader-limit: #973f2b;
+  --reader-muted: #405566;
+  background: #fcfbf7;
+}
+[data-journal] .atlantic-family { letter-spacing: .12em; }
+.monograph .atlantic-hero [data-journal] h1 {
+  font-size: clamp(2.65rem, 4.65vw, 4.625rem);
+  letter-spacing: -.045em;
+  margin: .6rem 0 .4rem;
+}
+[data-journal] .atlantic-summary { line-height: 1.43; text-wrap: pretty; }
+[data-journal] .study-reading { padding-top: 1.1rem; margin-top: 1.35rem; }
+[data-journal] :is(.study-byline .text-micro, .journal-reading dt, .study-citation a, .journal-jumps a) {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+[data-journal] .study-reading .study-subject {
+  margin: .72rem 0 .25rem;
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+}
+.journal-reading > div {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: .65rem;
+  padding-block: .8rem;
+}
+.journal-reading > div + div { border-top: 1px solid var(--reader-rule); }
+.journal-reading dt {
+  color: var(--reader-key);
+  align-self: start;
+  font-size: .9rem;
+  line-height: 1.6rem;
+  font-weight: 620;
+}
+.journal-reading dd { line-height: 1.55; font-size: 1.02rem; }
+.journal-reading > div:first-child dd { color: var(--reader-muted); font-size: 1rem; }
+[data-journal] .journal-reading .study-limit {
+  margin: .1rem 0 0;
+  padding: .9rem 1rem;
+  background: color-mix(in srgb, var(--reader-limit) 7%, transparent);
+  border: 0;
+  border-radius: .35rem;
+  grid-template-columns: 6.2rem 1fr;
+}
+.journal-reading .study-limit dt { color: var(--reader-limit); }
+.journal-reading .study-limit dd { font-size: .97rem; color: var(--reader-muted); }
+[data-journal] .study-citation { margin-top: .5rem; padding-top: .25rem; border: 0; }
+[data-journal] .study-citation a { gap: .2rem; }
+.journal-jumps { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+[data-journal] .journal-jumps a { min-height: 2.75rem; margin: 0; color: var(--reader-key); font-size: .94rem; font-weight: 620; }
+.journal-jumps a:hover { text-decoration: underline; text-underline-offset: .2em; }
+[data-journal] .study-structure {
+  border-top: 2px solid var(--reader-key);
+  max-width: 100%;
+  width: 100%;
+}
+[data-journal] .study-structure figure { margin: 0; }
+[data-journal] .monograph-map > div:first-child { padding: .8rem 0; }
+.journal-index {
+  color: var(--reader-key);
+  border-right: 1px solid var(--reader-rule);
+  padding-right: .65rem;
+  margin-right: .4rem;
+}
+[data-journal] .monograph-map > a {
+  --line: color-mix(in srgb, var(--reader-key) 6%, transparent);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px var(--reader-rule);
+  border-radius: .5rem;
+}
+[data-journal="semaglutide"] .monograph-map svg[role="img"] path { vector-effect: non-scaling-stroke; stroke-width: 1.18px; }
+[data-journal] .monograph-map .map-legend { padding: .4rem 0 .8rem; border-bottom: 1px solid var(--reader-rule); }
+[data-journal] .map-legend button { border-radius: .35rem; }
+.journal-caption { color: var(--reader-muted); padding: .85rem 0 1rem; font-size: .94rem; line-height: 1.5; text-wrap: pretty; }
+.journal-caption strong { color: var(--reader-key); font-weight: 650; }
+[data-journal] .study-structure dl { border-bottom: 0; }
+[data-journal] .atlantic-notes { margin-top: 1.3rem; }
+@media (width < 40rem) {
+  [data-journal] .study-byline { font-size: .8125rem; }
+  [data-journal] .study-reading { margin-top: .9rem; padding-top: .85rem; }
+  [data-journal] .journal-reading > div, [data-journal] .journal-reading .study-limit {
+    grid-template-columns: 1fr;
+    gap: .15rem;
+    padding-block: .55rem;
+  }
+  .journal-reading dd { font-size: 1rem; }
+  [data-journal] .study-citation { justify-content: flex-start; row-gap: 0; }
+  [data-journal] .study-citation a { min-height: 2.5rem; }
+  [data-journal] .study-citation span { padding-top: .3rem; }
+  [data-journal] .study-structure dl { padding-block: .85rem; }
+}
