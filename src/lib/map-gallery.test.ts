@@ -5,7 +5,7 @@ import { discoveryRecord } from './discovery-record'
 import { getPeptideBySlug } from './peptides'
 import { RESEARCH_AREAS } from './research-areas'
 import { mapEntries } from './map-entries'
-import { galleryHref, galleryMatches, galleryPath, galleryView } from './map-gallery'
+import { galleryComparisonHref, galleryHref, galleryMatches, galleryPath, galleryView } from './map-gallery'
 
 const entries = mapEntries()
 const results = (search: string) => galleryMatches(entries, galleryView(search))
@@ -104,4 +104,15 @@ it('handles exact mass boundaries and missing measurements', () => {
   expect(matchesMass(3000, 'large')).toBe(true)
   expect(matchesMass(undefined, 'small')).toBe(false)
   expect(matchesMass(undefined, '')).toBe(true)
+})
+
+it('preserves filters and updated selections across a map comparison', () => {
+  const view = galleryView('?q=A%26B&collection=histidine&area=weight-loss&floor=clinical&mass=small&sort=light&ids=anserine,balenine', RESEARCH_AREAS)
+  const url = new URL(galleryComparisonHref(view), 'https://americanpeptide.com')
+  expect(url.pathname).toBe('/research-atlas/compare')
+  expect(url.searchParams.get('from')).toBe('gallery')
+  expect(galleryView(url.search, RESEARCH_AREAS)).toEqual(view)
+  url.searchParams.set('ids', 'anserine,carnosine')
+  url.searchParams.set('redirect', 'https://example.org')
+  expect(galleryHref(galleryView(url.search, RESEARCH_AREAS))).toBe(galleryHref({ ...view, ids: ['anserine', 'carnosine'] }))
 })
