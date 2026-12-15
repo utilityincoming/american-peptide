@@ -6,6 +6,7 @@ import { Maximize2 } from 'lucide-react'
 import { mapLayout } from '@/lib/map-layout'
 import { MapGraph } from './MapGraph'
 import { MapLegend } from './MapLegend'
+import { atoms } from '@/lib/map-summary'
 import { mapEntry } from '@/lib/map-entries'
 import { mapHref } from '@/lib/map-comparison'
 import { collections, relatedMaps } from '@/lib/map-guides'
@@ -17,9 +18,12 @@ function collectionHref(slug: string, collection: string) {
   return galleryHref({ ...galleryView(''), collection, ids: [slug] })
 }
 
-export function MonographMap({ slug, captionId }: { slug: string; captionId?: string }) {
+export function MonographMap({ slug, captionId, interactive }: { slug: string; captionId?: string; interactive?: boolean }) {
   const { name, path, formula, mass, cid } = mapEntry(slug)
   const layout = mapLayout(readFileSync(join(process.cwd(), 'public', path + '-map.svg'), 'utf8'))
+  const elements = interactive ? atoms.map(([symbol, label]) => ({
+    symbol, label, count: layout.points.filter(point => point.symbol === symbol).length,
+  })).filter(element => element.count) : undefined
   return (
     <figure aria-describedby={captionId} className="mb-4" aria-label={name + ' molecular map'}>
       <FigureDownloads portrait name={slug + '-map'} label="molecular map" assetUrl={path + '-map.svg'}>
@@ -28,11 +32,11 @@ export function MonographMap({ slug, captionId }: { slug: string; captionId?: st
             <span className="text-micro text-ink-muted">Molecular map</span>
             <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
           </div>
-          <MapZoom entry={{ slug, name, path, formula, mass, cid }}>
+          <MapZoom entry={{ slug, name, path, formula, mass, cid }} elements={elements}>
             <svg className="block w-full" viewBox="0 0 480 280" role="img"
               aria-label={name + ' heavy atom connectivity from PubChem'}>
               <g transform={`translate(240 140) scale(${layout.fit / layout.unit})`}>
-                <MapGraph layout={layout} />
+                <MapGraph layout={layout} interactive={interactive} />
               </g>
             </svg>
             <span className="flex items-center gap-1.5 px-3 pb-2 text-sm font-semibold sm:px-4 sm:pb-3 print:hidden">
@@ -40,7 +44,7 @@ export function MonographMap({ slug, captionId }: { slug: string; captionId?: st
               <Maximize2 size={14} /> Enlarge<span className="sr-only"> {name} map</span>
             </span>
           </MapZoom>
-          <MapLegend formula={formula} />
+          {!interactive && <MapLegend formula={formula} />}
         </div>
       </FigureDownloads>
       {!captionId && <figcaption className="text-sm leading-relaxed text-ink-muted"><MapNotes slug={slug} /></figcaption>}
