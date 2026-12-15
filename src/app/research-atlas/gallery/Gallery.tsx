@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
+import MapPreview from '../MapPreview'
 import LazyMapViewer from '@/components/graphics/LazyMapViewer'
 import Link from 'next/link'
-import { Check, Maximize2, Plus, Search, X } from 'lucide-react'
+import { Check, Plus, Search, X } from 'lucide-react'
 import AtlasHeader, { FloorOptions } from '../AtlasHeader'
 import WatchButton from '@/components/WatchButton'
 import { floorGuide, masses, structureQuery } from '@/lib/catalog-discovery'
@@ -119,16 +119,7 @@ export default function Gallery({ entries, areas }: {
                 <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link href={'/catalog/' + m.slug} className="hover:underline">{m.name}</Link></h2>
                 <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
               </div>
-              <div className="relative border-y border-hairline bg-[#fffcf4] text-[#31546a]">
-                <span className="pointer-events-none absolute top-3 left-4 font-mono text-xs">CID {m.cid}</span>
-                <button aria-label={'Enlarge ' + m.name + ' map'} className="flex w-full justify-center pt-9 pb-5 focus-visible:-outline-offset-4" onClick={() => setDetail(m)}>
-                  <Maximize2 className="absolute top-3 right-4" size={16} />
-                  <span className="relative block aspect-[420/280] w-full max-w-[290px] overflow-hidden">
-                    <Image unoptimized loading={index < 3 ? 'eager' : 'lazy'} src={m.path + '-map.svg'} width={420} height={540} alt="" className="absolute -top-[35.714%] w-full" />
-                  </span>
-                </button>
-                {m.slug === 'ghk-cu' && <span className="pointer-events-none absolute bottom-1 left-4 text-xs">Anion map · Neutral mass</span>}
-              </div>
+              <MapPreview entry={m} eager={index < 3} onOpen={() => setDetail(m)} />
               <div className="flex flex-1 flex-col p-4">
                 <CatalogFloor floor={m.floor} />
                 {m.paper && (

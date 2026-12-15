@@ -13,7 +13,7 @@ export default function SelectedPapers({ pair, papers }: { pair: Molecule[]; pap
       <h2 id="papers-title" className="font-serif text-3xl font-semibold">Study context</h2>
       <p className="mt-2 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
         {count === 2
-          ? 'These papers describe separate studies. Differences in methods and populations prevent a direct ranking.'
+          ? 'These papers describe separate studies. Differences in endpoints, follow-up and populations prevent a direct ranking.'
           : 'One monograph has a featured study. Both compounds have source records you can explore.'}
       </p>
       <div className="grid gap-4 sm:grid-cols-2">

@@ -50,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/research-areas', priority: 0.8 },
     { path: '/research-atlas', priority: 0.8 },
     { path: '/research-atlas/gallery', priority: 0.7 },
+    { path: '/research-atlas/questions', priority: 0.7 },
     { path: '/research-atlas/collections', priority: 0.7 },
     { path: '/research-atlas/collections/incretins', priority: 0.7 },
     { path: '/research-atlas/collections/gnrh', priority: 0.7 },

@@ -30,6 +30,16 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['ganirelix', '41142490', 'Li et al. · Womens Health Rep (New Rochelle) · 2025', 'Prospective cohort', '1,025 women in China · 16 centers', 'clinical'],
+  ['sincalide', '34874343', 'Vasireddi et al. · Clin Nucl Med · 2022', 'Retrospective study', '302 patients · Retrospective scan review', 'clinical'],
+  ['cjc-1295-with-dac', '16352683', 'Teichman et al. · J Clin Endocrinol Metab · 2006', 'Randomized trials', 'Healthy adults aged 21–61 · Two placebo-controlled trials', 'clinical'],
+  ['thymosin-alpha-1', '36056913', 'Shehadeh et al. · J Infect Dis · 2023', 'Randomized pilot trial', '49 hospitalized patients · Open-label trial', 'clinical'],
+  ['nafarelin', '1531576', 'Burry · Am J Obstet Gynecol · 1992', 'Literature review', 'Review of nafarelin and danazol studies', 'clinical'],
+  ['apelin-13', '37716542', 'Zeng et al. · Curr Probl Cardiol · 2024', 'Literature review', 'Review of vascular disease research', 'preclinical'],
+  ['oxytocin', '37460365', 'Hermesch et al. · Am J Obstet Gynecol · 2024', 'Literature review', 'Review of labor management trials', 'clinical'],
+  ['melanotan-2', '37478579', 'Wekwejt et al. · Biomed Pharmacother · 2023', 'Zebrafish study', 'Zebrafish · Three weeks of dietary exposure', 'clinical'],
+  ['ghrp-2', '15645295', 'Hirotani et al. · Naunyn Schmiedebergs Arch Pharmacol · 2005', 'Animal and cell study', 'Conscious rats and isolated rat pituitary cells', 'clinical'],
+  ['kassinin', '11245256', 'Grace et al. · J Biomol Struct Dyn · 2001', 'NMR spectroscopy', 'Water and a model membrane system', 'preclinical'],
   ['ara-290', '32674280', 'Lois et al. · J Clin Med · 2020', 'Phase 2 trial', '9 enrolled · 8 completed 12 weeks', 'clinical'],
   ['argireline', '23417317', 'Wang et al. · Am J Clin Dermatol · 2013', 'Randomized trial', '60 participants in China · 4 weeks', 'preclinical'],
   ['melanotan-1', '25230094', 'Lim et al. · JAMA Dermatol · 2015', 'Randomized trial', '55 adults · Skin phototypes III to VI', 'clinical'],
@@ -108,8 +118,8 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
-  it('covers all 1,275 distinct pairs', () => {
-    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(1275)
+  it('covers all 1,830 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(1830)
   })
 
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {
@@ -130,7 +140,7 @@ describe('study comparisons', () => {
   })
 
   it('omits incomplete, repeated and larger selections', () => {
-    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['oxytocin', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
+    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['anserine', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
       expect(renderToStaticMarkup(createElement(StudyPair, { slugs }))).toBe('')
     }
   })

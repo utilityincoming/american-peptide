@@ -1,0 +1,22 @@
+import Image from 'next/image'
+import { Maximize2 } from 'lucide-react'
+import type { Molecule } from '@/lib/map-summary'
+
+export default function MapPreview({ entry: m, eager, onOpen }: {
+  entry: Molecule
+  eager: boolean
+  onOpen: () => void
+}) {
+  return (
+    <div className="relative border-y border-hairline bg-[#fffcf4] text-[#31546a]">
+      <span className="pointer-events-none absolute top-3 left-4 font-mono text-xs">CID {m.cid}</span>
+      <button aria-label={'Enlarge ' + m.name + ' map'} className="flex w-full justify-center pt-9 pb-5 focus-visible:-outline-offset-4" onClick={onOpen}>
+        <Maximize2 className="absolute top-3 right-4" size={16} />
+        <span className="relative block aspect-[420/280] w-full max-w-[290px] overflow-hidden">
+          <Image unoptimized loading={eager ? 'eager' : 'lazy'} src={m.path + '-map.svg'} width={420} height={540} alt="" className="absolute -top-[35.714%] w-full" />
+        </span>
+      </button>
+      {m.slug === 'ghk-cu' && <span className="pointer-events-none absolute bottom-1 left-4 text-xs">Anion map · Neutral mass</span>}
+    </div>
+  )
+}

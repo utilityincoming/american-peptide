@@ -16,6 +16,34 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['ganirelix', {
+    family: 'Reproductive research',
+    summary: 'Ganirelix blocks gonadotropin-releasing hormone (GnRH) receptors. Researchers study its effects on luteinizing hormone during ovarian stimulation.',
+    study: 'Prospective cohort',
+    evidence: 'Adverse events during ovarian stimulation',
+    pmid: '41142490',
+  }],
+  ['sincalide', {
+    family: 'Digestive research',
+    summary: 'Sincalide is a peptide related to cholecystokinin. Researchers use it to study how the gallbladder empties.',
+    study: 'Retrospective study',
+    evidence: 'Gallbladder emptying on imaging',
+    pmid: '34874343',
+  }],
+  ['nafarelin', {
+    family: 'Reproductive research',
+    summary: 'Nafarelin is a GnRH agonist studied in endometriosis.',
+    study: 'Literature review',
+    evidence: 'Side effects in endometriosis studies',
+    pmid: '1531576',
+  }],
+  ['kassinin', {
+    family: 'Peptide structure',
+    summary: 'Kassinin is a twelve-residue tachykinin peptide originally identified in amphibians.',
+    study: 'NMR spectroscopy',
+    evidence: 'How surroundings affect peptide shape',
+    pmid: '11245256',
+  }],
   ['argireline', {
     family: 'Skin research',
     summary: 'Argireline is a synthetic hexapeptide modeled on part of the protein SNAP-25.',
@@ -440,6 +468,86 @@ export const introductions = new Map<string, Introduction>([
 
 // Key the interpretation to the publication so a changed PMID cannot inherit it.
 export const readings = new Map([
+  ['41142490', {
+    design: 'Prospective cohort',
+    subject: 'Adverse events during ovarian stimulation',
+    details: '1,025 women in China · 16 centers',
+    finding: 'Investigators recorded adverse events in 124 participants (12.1%). They attributed events in 13 participants (1.3%) to ganirelix.',
+    limit: 'Everyone received ganirelix. Without a comparison group, the study cannot establish how much risk the drug added.',
+    citation: 'Li et al. · Womens Health Rep (New Rochelle) · 2025',
+  }],
+  ['34874343', {
+    design: 'Retrospective study',
+    subject: 'Gallbladder emptying on imaging',
+    details: '302 patients · Retrospective scan review',
+    finding: 'By 30 minutes, 77.2% of patients had reached the study threshold for a normal gallbladder ejection fraction.',
+    limit: 'Researchers analyzed existing scans. A shorter examination would need prospective validation in other patients.',
+    citation: 'Vasireddi et al. · Clin Nucl Med · 2022',
+  }],
+  ['16352683', {
+    design: 'Randomized trials',
+    subject: 'Growth hormone and IGF-1 levels',
+    details: 'Healthy adults aged 21–61 · Two placebo-controlled trials',
+    finding: 'Mean growth hormone levels rose for at least six days and mean IGF-1 levels for nine to eleven days after a single administration of long-acting CJC-1295.',
+    limit: 'The trials measured hormone levels in healthy adults. They cannot establish long-term health benefits or effects of the version without DAC.',
+    citation: 'Teichman et al. · J Clin Endocrinol Metab · 2006',
+  }],
+  ['36056913', {
+    design: 'Randomized pilot trial',
+    subject: 'Recovery among patients with COVID-19',
+    details: '49 hospitalized patients · Open-label trial',
+    finding: 'Neither oxygen-support subgroup showed a statistically significant difference in clinical recovery between thymalfasin and standard care.',
+    limit: 'The small groups yielded wide confidence intervals. A change in immune cell counts in one subgroup does not establish faster recovery.',
+    citation: 'Shehadeh et al. · J Infect Dis · 2023',
+  }],
+  ['1531576', {
+    design: 'Literature review',
+    subject: 'Side effects in endometriosis studies',
+    details: 'Review of nafarelin and danazol studies',
+    finding: 'The review described hot flashes more often with nafarelin and highlighted weight gain among the androgenic effects of danazol.',
+    limit: 'The review discussed how symptoms could affect satisfaction. It did not establish which treatment patients preferred.',
+    citation: 'Burry · Am J Obstet Gynecol · 1992',
+  }],
+  ['37716542', {
+    design: 'Literature review',
+    subject: 'Vascular signaling and inflammation',
+    details: 'Review of vascular disease research',
+    finding: 'The authors described links between apelin-13 signaling, lower oxidative stress and reduced inflammation in experimental models.',
+    limit: 'These mechanisms do not establish that apelin-13 prevents vascular disease in people.',
+    citation: 'Zeng et al. · Curr Probl Cardiol · 2024',
+  }],
+  ['37460365', {
+    design: 'Literature review',
+    subject: 'Labor duration and cesarean delivery',
+    details: 'Review of labor management trials',
+    finding: 'Some approaches shortened labor. Most studies found no difference in cesarean delivery rates between the groups they compared.',
+    limit: 'Several trials combined oxytocin with other interventions. Their results cannot isolate the contribution of oxytocin alone.',
+    citation: 'Hermesch et al. · Am J Obstet Gynecol · 2024',
+  }],
+  ['37478579', {
+    design: 'Zebrafish study',
+    subject: 'Recognition memory and exploratory behavior',
+    details: 'Zebrafish · Three weeks of dietary exposure',
+    finding: 'Zebrafish on a high-fat diet showed poorer recognition memory and less exploration. Fish that also received melanotan II performed similarly to controls.',
+    limit: 'These behavioral tests in fish cannot establish cognitive or emotional effects in people.',
+    citation: 'Wekwejt et al. · Biomed Pharmacother · 2023',
+  }],
+  ['15645295', {
+    design: 'Animal and cell study',
+    subject: 'Release of adrenocorticotropic hormone (ACTH)',
+    details: 'Conscious rats and isolated rat pituitary cells',
+    finding: 'GHRP-2 raised circulating ACTH in rats. Researchers detected no increase in ACTH release from isolated pituitary cells.',
+    limit: 'The two models differed in their responses. Neither establishes the size or duration of a response in people.',
+    citation: 'Hirotani et al. · Naunyn Schmiedebergs Arch Pharmacol · 2005',
+  }],
+  ['11245256', {
+    design: 'NMR spectroscopy',
+    subject: 'How surroundings affect peptide shape',
+    details: 'Water and a model membrane system',
+    finding: 'Kassinin favored an extended chain in water. In a membrane model, the central and C-terminal regions formed a helix.',
+    limit: 'The model approximates part of a membrane environment. It cannot show how the peptide acts at a receptor in living tissue.',
+    citation: 'Grace et al. · J Biomol Struct Dyn · 2001',
+  }],
   ['32674280', {
     design: 'Phase 2 trial',
     subject: 'Diabetic macular edema',

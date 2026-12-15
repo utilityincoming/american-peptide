@@ -62,6 +62,16 @@ async function checkMonographs() {
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   )
   const studyCards = {
+    ganirelix: ['41142490', 'Clinical'],
+    sincalide: ['34874343', 'Clinical'],
+    'cjc-1295-with-dac': ['16352683', 'Clinical'],
+    'thymosin-alpha-1': ['36056913', 'Clinical'],
+    nafarelin: ['1531576', 'Clinical'],
+    'apelin-13': ['37716542', 'Preclinical'],
+    oxytocin: ['37460365', 'Clinical'],
+    'melanotan-2': ['37478579', 'Clinical'],
+    'ghrp-2': ['15645295', 'Clinical'],
+    kassinin: ['11245256', 'Preclinical'],
     'ara-290': ['32674280', 'Clinical'],
     argireline: ['23417317', 'Preclinical'],
     'melanotan-1': ['25230094', 'Clinical'],
@@ -97,9 +107,7 @@ async function checkMonographs() {
       tesamorelin: ['25038357', 'Clinical'],
       amylin: ['30919775', 'Preclinical'],
       sermorelin: ['34665524', 'Preclinical'],
-      'thymosin-alpha-1': ['36056913', 'Clinical'],
       glutathione: ['37404670', 'Preclinical'],
-      oxytocin: ['37460365', 'Clinical'],
       'ss-31': ['38602181', 'Clinical'],
       semax: ['29798983', 'Clinical'],
       selank: ['26356395', 'Clinical'],
@@ -232,7 +240,7 @@ async function checkMonographs() {
     assert(await art.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0), slug + ' ' + kind)
     assert.equal(await page.locator(`main [data-download="${slug}-evidence"] svg[role="img"]:visible`).count(), 1)
   }
-  for (const slug of ['thymosin-alpha-1', 'glutathione', 'oxytocin', 'ss-31']) {
+  for (const slug of ['glutathione', 'ss-31']) {
     await visit('/catalog/' + slug)
   }
   async function checkFigure(kind) {
@@ -254,7 +262,9 @@ async function checkMonographs() {
   for (const slug of ['pinealon', 'carnosine', 'petrelintide', 'amylin']) {
     await visit('/catalog/' + slug)
   }
-  for (const slug of Object.keys(studyCards)) await visit('/catalog/' + slug)
+  for (const slug of Object.keys(studyCards)) {
+    if (!gh.includes(slug)) await visit('/catalog/' + slug)
+  }
   let outline
   for (const [slug, study, values] of [
     ['semaglutide', 'STEP 1', ['−16.9%', '−14.9%', '−2.4%']],

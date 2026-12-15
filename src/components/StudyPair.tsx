@@ -15,7 +15,7 @@ export default function StudyPair({ slugs }: { slugs: string[] }) {
       <h3 className="text-micro text-accent">Study comparison</h3>
       <p className="mt-1 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
         Each column follows one paper. The evidence floor covers the full monograph.
-        These are separate studies. Differences in populations and methods prevent a direct ranking.
+        These are separate studies. Differences in endpoints, follow-up and populations prevent a direct ranking.
       </p>
       <div className="grid grid-cols-2 gap-x-2 sm:gap-x-5">
         {slugs.map((slug, i) => {
