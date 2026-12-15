@@ -30,6 +30,16 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['semax', '29798983', 'Gusev et al. · Zh Nevrol Psikhiatr Im S S Korsakova · 2018', 'Clinical study', '110 patients · Early or later rehabilitation', 'clinical'],
+  ['selank', '26356395', 'Medvedev et al. · Zh Nevrol Psikhiatr Im S S Korsakova · 2015', 'Clinical comparison', '70 patients · Two treatment groups', 'clinical'],
+  ['dsip', '265572', 'Schoenenberger and Monnier · Proc Natl Acad Sci U S A · 1977', 'Animal study', '58 rabbits including controls', 'preclinical'],
+  ['pinealon', '22567179', 'Arutjunyan et al. · Int J Clin Exp Med · 2012', 'Animal study', 'Rat offspring · Prenatal metabolic stress', 'preclinical'],
+  ['ss-31', '38602181', 'Thompson et al. · Genet Med · 2024', 'Open-label extension', 'Barth syndrome · 10 participants', 'clinical'],
+  ['glutathione', '37404670', 'Zhang et al. · J Dent Sci · 2023', 'Case-control study', '87 patients · 90 matched controls', 'preclinical'],
+  ['carnosine', '43108190', 'Sheikhhayat et al. · Naunyn Schmiedebergs Arch Pharmacol · 2026', 'Mouse study', '30 male mice · Five groups', 'preclinical'],
+  ['petrelintide', '41217931', 'Fischer Munch et al. · J Med Chem · 2025', 'Laboratory study', 'Chemical and biological assays', 'clinical'],
+  ['tesamorelin', '25038357', 'Stanley et al. · JAMA · 2014', 'Randomized trial', '50 participants randomized · 6 months', 'clinical'],
+  ['amylin', '30919775', 'Ling et al. · Curr Protein Pept Sci · 2019', 'Literature review', 'Pancreatic function and protein aggregation', 'preclinical'],
   ['ghk-cu', '37062921', 'Jiang et al. · J Cosmet Dermatol · 2023', 'Lab study', 'Cultured fibroblasts and isolated skin', 'preclinical'],
   ['tb-500', '38382158', 'Rahaman et al. · J Chromatogr B · 2024', 'Lab study', 'Fibroblasts · TB-500 and its breakdown products', 'preclinical'],
   ['mots-c', '25738459', 'Lee et al. · Cell Metab · 2015', 'Mouse study', 'Mice · Aging and high-fat diet models', 'preclinical'],
@@ -79,6 +89,10 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
+  it('covers all 496 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(496)
+  })
+
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {
     const html = renderToStaticMarkup(createElement(StudyPair, { slugs: [left[0], right[0]] }))
     expect(html).toContain('separate studies')
@@ -97,7 +111,7 @@ describe('study comparisons', () => {
   })
 
   it('omits incomplete, repeated and larger selections', () => {
-    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['semax', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
+    for (const slugs of [[], ['ghk-cu'], ['ghk-cu', 'ghk-cu'], ['oxytocin', 'ghk-cu'], ['ghk-cu', 'tb-500', 'bpc-157']]) {
       expect(renderToStaticMarkup(createElement(StudyPair, { slugs }))).toBe('')
     }
   })

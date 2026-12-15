@@ -16,6 +16,27 @@ type Introduction = {
 }
 
 export const introductions = new Map<string, Introduction>([
+  ['pinealon', {
+    family: 'Neuroscience',
+    summary: 'Pinealon is a synthetic tripeptide studied in experimental models of neural stress.',
+    study: 'Rat study',
+    evidence: 'Researchers studied rat offspring after prenatal exposure to elevated homocysteine.',
+    pmid: '22567179',
+  }],
+  ['carnosine', {
+    family: 'Dipeptide research',
+    summary: 'Carnosine is a dipeptide of beta-alanine and histidine.',
+    study: 'Mouse study',
+    evidence: 'The authors reported reduced liver injury in a mouse model of methotrexate exposure.',
+    pmid: '43108190',
+  }],
+  ['petrelintide', {
+    family: 'Amylin research',
+    summary: 'Petrelintide is a long-acting analogue of amylin, a hormone involved in appetite regulation.',
+    study: 'Drug development',
+    evidence: 'The paper describes the design and stability of petrelintide.',
+    pmid: '41217931',
+  }],
   ['humanin', {
     family: 'Mitochondrial peptide',
     summary: 'Humanin is a small peptide encoded by mitochondrial DNA. Researchers study how its concentration in blood changes during illness and whether it reflects how cells respond to stress.',
@@ -293,6 +314,86 @@ export const introductions = new Map<string, Introduction>([
 
 // Key the interpretation to the publication so a changed PMID cannot inherit it.
 export const readings = new Map([
+  ['29798983', {
+    design: 'Clinical study',
+    subject: 'Recovery after ischemic stroke',
+    details: '110 patients · Early or later rehabilitation',
+    finding: 'Patients receiving Semax had higher plasma BDNF levels and improved faster on the Barthel Index, a measure of independence in daily activities.',
+    limit: 'Rehabilitation timing also influenced recovery. The abstract does not describe random assignment to Semax.',
+    citation: 'Gusev et al. · Zh Nevrol Psikhiatr Im S S Korsakova · 2018',
+  }],
+  ['26356395', {
+    design: 'Clinical comparison',
+    subject: 'Anxiety and tolerability',
+    details: '70 patients · Two treatment groups',
+    finding: 'The authors reported earlier improvement on the Hamilton depression scale and fewer adverse effects with Selank plus phenazepam than with phenazepam alone.',
+    limit: 'Both groups received phenazepam. This study cannot establish how Selank performs on its own.',
+    citation: 'Medvedev et al. · Zh Nevrol Psikhiatr Im S S Korsakova · 2015',
+  }],
+  ['265572', {
+    design: 'Animal study',
+    subject: 'Brain waves during sleep',
+    details: '58 rabbits including controls',
+    finding: 'Of nine peptides tested, only synthetic DSIP significantly increased both delta and spindle patterns in electrical recordings of brain activity.',
+    limit: 'The study measured brain waves in rabbits. It did not evaluate sleep quality or insomnia in people.',
+    citation: 'Schoenenberger and Monnier · Proc Natl Acad Sci U S A · 1977',
+  }],
+  ['22567179', {
+    design: 'Animal study',
+    subject: 'Learning and spatial orientation',
+    details: 'Rat offspring · Prenatal metabolic stress',
+    finding: 'Offspring of rats exposed to Pinealon during pregnancy performed better on spatial learning tasks. Their isolated nerve cells also showed less oxidative damage.',
+    limit: 'The study examined a specific prenatal stress model. It cannot establish effects on memory or aging in adults.',
+    citation: 'Arutjunyan et al. · Int J Clin Exp Med · 2012',
+  }],
+  ['38602181', {
+    design: 'Open-label extension',
+    subject: 'TAZPOWER',
+    details: 'Barth syndrome · 10 participants',
+    finding: 'Eight participants reached week 168. The authors reported a 96.1 m increase in six-minute walking distance from the start of the extension.',
+    limit: 'Everyone in the extension received elamipretide. Without a concurrent control group, the change cannot be attributed to the drug alone.',
+    citation: 'Thompson et al. · Genet Med · 2024',
+  }],
+  ['37404670', {
+    design: 'Case-control study',
+    subject: 'Glutathione in blood',
+    details: '87 patients · 90 matched controls',
+    finding: 'People with recurrent minor mouth ulcers had lower serum levels of reduced glutathione and higher levels of oxidized glutathione than healthy controls.',
+    limit: 'The comparison cannot show whether these differences preceded the ulcers or whether supplementation affects recurrence.',
+    citation: 'Zhang et al. · J Dent Sci · 2023',
+  }],
+  ['43108190', {
+    design: 'Mouse study',
+    subject: 'Markers of liver injury',
+    details: '30 male mice · Five groups',
+    finding: 'In mice exposed to methotrexate, the group receiving carnosine alongside it showed lower liver enzyme activity and less tissue damage than mice receiving methotrexate alone.',
+    limit: 'The study examined drug-induced injury in mice. It did not measure liver health or longevity in people.',
+    citation: 'Sheikhhayat et al. · Naunyn Schmiedebergs Arch Pharmacol · 2026',
+  }],
+  ['41217931', {
+    design: 'Laboratory study',
+    subject: 'Stability of an amylin analogue',
+    details: 'Chemical and biological assays',
+    finding: 'The authors reported that petrelintide retained biological activity while remaining stable enough for formulation near neutral pH.',
+    limit: 'Stability and activity in these tests cannot predict the amount or duration of weight change in people.',
+    citation: 'Fischer Munch et al. · J Med Chem · 2025',
+  }],
+  ['25038357', {
+    design: 'Randomized trial',
+    subject: 'Visceral fat in adults with HIV',
+    details: '50 participants randomized · 6 months',
+    finding: 'Mean visceral fat area changed by −34 cm² with tesamorelin and +8 cm² with placebo. The estimated difference was −42 cm² (95% CI −71 to −14).',
+    limit: 'Participants had HIV and abdominal fat accumulation. The trial did not establish whether the change reduced long-term health risks.',
+    citation: 'Stanley et al. · JAMA · 2014',
+  }],
+  ['30919775', {
+    design: 'Literature review',
+    subject: 'Amylin and glucose regulation',
+    details: 'Pancreatic function and protein aggregation',
+    finding: 'The authors described how beta cells release amylin alongside insulin and how amylin can form aggregates in pancreatic islets.',
+    limit: 'This review summarizes earlier work. It provides no new trial comparing native amylin with an analogue.',
+    citation: 'Ling et al. · Curr Protein Pept Sci · 2019',
+  }],
   ['37062921', {
     design: 'Lab study',
     subject: 'Collagen IV in skin samples',

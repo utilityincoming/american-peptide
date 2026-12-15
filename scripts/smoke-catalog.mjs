@@ -69,6 +69,11 @@ async function checkMonographs() {
     assert.equal(new URL(page.url()).pathname, path)
     const slug = path.split('/').at(-1)
     const study = {
+      pinealon: ['22567179', 'Preclinical'],
+      carnosine: ['43108190', 'Preclinical'],
+      petrelintide: ['41217931', 'Clinical'],
+      tesamorelin: ['25038357', 'Clinical'],
+      amylin: ['30919775', 'Preclinical'],
       sermorelin: ['34665524', 'Preclinical'],
       'thymosin-alpha-1': ['36056913', 'Clinical'],
       glutathione: ['37404670', 'Preclinical'],
@@ -121,6 +126,8 @@ async function checkMonographs() {
         'semaglutide', 'bpc-157', 'humanin', 'll-37', 'nad-plus',
         'ghk-cu', 'tb-500', 'mots-c', 'epitalon', 'ipamorelin', 'kpv',
         'kisspeptin-10', 'ghrp-6', 'hexarelin', 'pramlintide',
+        'semax', 'selank', 'dsip', 'pinealon', 'ss-31', 'glutathione',
+        'carnosine', 'petrelintide', 'tesamorelin', 'amylin',
       ].includes(slug)
       const card = hero.locator('.study-reading')
       assert.equal(await card.count(), featured ? 1 : 0, slug + ' featured study')
@@ -215,6 +222,9 @@ async function checkMonographs() {
     assert.equal(await source.locator('..').locator('[aria-label^="Download "][aria-label$=" as SVG"]').count(), 1)
   }
   for (const slug of ['liraglutide', 'survodutide', 'eloralintide', 'mazdutide', 'kisspeptin-10', 'ghrp-6', 'hexarelin', 'pramlintide']) {
+    await visit('/catalog/' + slug)
+  }
+  for (const slug of ['pinealon', 'carnosine', 'petrelintide', 'amylin']) {
     await visit('/catalog/' + slug)
   }
   await visit('/catalog/elabela')
@@ -330,7 +340,7 @@ async function checkMonographs() {
       assert.equal(labels.filter(label => label.trim()).length, count, kind + ' ' + tag)
     }
   }
-  for (const ids of ['semaglutide,tirzepatide', 'ghk-cu,tb-500', 'pramlintide,kisspeptin-10']) {
+  for (const ids of ['semaglutide,tirzepatide', 'ghk-cu,tb-500', 'pramlintide,kisspeptin-10', 'semax,selank', 'petrelintide,amylin']) {
     const path = '/catalog/compare?ids=' + ids
     await page.goto(origin + path)
     const columns = page.locator('[data-study-pair] article')
