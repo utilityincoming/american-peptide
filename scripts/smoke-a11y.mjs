@@ -31,6 +31,7 @@ const PAGES = [
   // Each research-workspace tab, with data so the charts render.
   '/research-workspace?tool=compare&ids=bpc-157,tb-500,semaglutide',
   '/research-workspace?tool=pulse', '/research-workspace?tool=forge&seq=GEPPPGKPADDAGLV',
+  '/research/citations', '/research/citations?compound=liraglutide',
   '/catalog', '/catalog/bpc-157', '/catalog/ghk-cu', '/catalog/semaglutide', '/catalog/igf-1',
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',

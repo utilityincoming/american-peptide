@@ -735,6 +735,20 @@ try {
       await page.waitForURL(origin + '/catalog?q=GEPPP')
       await page.locator('#result-bpc-157').waitFor()
 
+      await page.goto(origin + '/research/citations?compound=ghk-cu')
+      await page.getByRole('button', { name: /^Preprints/ }).click()
+      await page.getByRole('searchbox', { name: 'Search citations' }).fill('38014118')
+      await page.getByLabel('Sort citations').selectOption('oldest')
+      await page.waitForURL(url => url.searchParams.get('q') === '38014118' &&
+        url.searchParams.get('type') === 'Preprints' && url.searchParams.get('sort') === 'oldest')
+      await page.reload()
+      await page.locator('.ce-list a[href="https://pubmed.ncbi.nlm.nih.gov/38014118/"]').waitFor()
+      assert.equal(await page.locator('.ce-list li').count(), 1)
+      await assertNoOverflow(page, '/research/citations')
+      await page.goto(origin + '/research/citations?compound=liraglutide&q=26284720')
+      await page.locator('.ce-notice a[href="https://pubmed.ncbi.nlm.nih.gov/26746470/"]').first().waitFor()
+      assert.equal(await page.locator('.ce-list li').count(), 1)
+
       await page.goto(origin + '/vendors')
       const row = page.getByRole('row', { name: /Peptide Pro/ })
       assert.equal(await row.getByRole('cell', { name: 'Vendor-stated' }).count(), 2)

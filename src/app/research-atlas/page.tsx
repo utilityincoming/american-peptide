@@ -61,6 +61,7 @@ export default function ResearchAtlas() {
           <div className="flex flex-wrap gap-x-4 text-sm font-medium text-accent">
             <Link className="inline-flex min-h-11 items-center hover:underline" href={galleryPath}>Gallery →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/questions">Research questions →</Link>
+            <Link className="inline-flex min-h-11 items-center hover:underline" href="/research/citations">Citation explorer →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href={mapHref(['anserine', 'balenine'])}>Compare maps →</Link>
             <a className="inline-flex min-h-11 items-center hover:underline" href="#connections">Connections ↓</a>
           </div>
