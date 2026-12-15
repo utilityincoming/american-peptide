@@ -14,8 +14,8 @@ it('labels every featured paper and leaves unselected or replacement papers uncl
   }
   expect(studyKinds('unknown')).toEqual([])
   expect(matches('study=unknown')).toHaveLength(100)
-  expect(matches('study=review').sort()).toEqual(['amylin', 'll-37'])
-  expect(matches('study=human')).toHaveLength(23)
+  expect(matches('study=review').sort()).toEqual(['amylin', 'desmopressin', 'histrelin', 'll-37'])
+  expect(matches('study=human')).toHaveLength(29)
   expect(matches('study=human&q=ghk-cu')).toEqual([])
   expect(matches('study=lab&q=ghk-cu')).toEqual(['ghk-cu'])
 })
@@ -23,7 +23,7 @@ it('labels every featured paper and leaves unselected or replacement papers uncl
 it('includes mixed studies in both groups without duplicating their maps', () => {
   const animal = matches('study=animal')
   const lab = matches('study=lab')
-  expect(animal).toHaveLength(11)
+  expect(animal).toHaveLength(13)
   expect(lab).toHaveLength(6)
   expect(animal.filter(slug => lab.includes(slug)).sort()).toEqual(['hexarelin', 'kpv'])
   expect(studyLabel(studyKinds('18061177'))).toBe('Animal + Laboratory')
@@ -43,7 +43,7 @@ it('keeps study design labels specific without repeating the model', () => {
 })
 
 it('keeps featured human trials separate from the monograph evidence floor', () => {
-  expect(entries.filter(m => m.kinds.length)).toHaveLength(40)
+  expect(entries.filter(m => m.kinds.length)).toHaveLength(50)
   expect(matches('study=human&floor=preclinical')).toContain('carbetocin')
   expect(matches('study=human&floor=clinical')).not.toContain('carbetocin')
 })
