@@ -213,7 +213,7 @@ try {
   await page.getByRole('button', { name: 'Reset filters' }).click()
   assert.equal(await page.locator('article [data-floor]').count(), 100)
   await page.getByRole('button', { name: /^Laboratory / }).click()
-  assert.equal(await page.locator('article').count(), 11)
+  assert.equal(await page.locator('article').count(), 14)
   const labCard = page.locator('article').filter({ hasText: 'Cultured fibroblasts and isolated skin' })
   await labCard.locator('a[href="https://pubmed.ncbi.nlm.nih.gov/37062921/"]').waitFor()
   await labCard.getByText('Study limit', { exact: true }).click()
