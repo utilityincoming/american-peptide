@@ -311,59 +311,66 @@
     ]
   },
   "pmids": {
-    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A37088017%20OR%20EXT_ID%3A38847075%20OR%20EXT_ID%3A30582380%20OR%20EXT_ID%3A30209440%20OR%20EXT_ID%3A27619395%20OR%20EXT_ID%3A27822010%20OR%20EXT_ID%3A28947880%29%20AND%20SRC%3AMED&format=json",
-    "retrieved": "2026-12-14",
-    "total": 7,
-    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2825014687+OR+37088017+OR+38847075+OR+30582380+OR+30209440+OR+27619395+OR+27822010+OR+28947880%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 8,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "25014687",
+        "title": "Lanreotide in metastatic enteropancreatic neuroendocrine tumors.",
+        "year": "2014",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "37088017",
         "title": "Targeting neuroendocrine tumors with octreotide and lanreotide: Key points for clinical practice from NET specialists.",
         "year": "2023",
         "journal": "Cancer Treat Rev",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "38847075",
         "title": "An update on the safety of lanreotide autogel for the treatment of patients with neuroendocrine tumors.",
         "year": "2024",
         "journal": "Expert Opin Drug Saf",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "30582380",
         "title": "The safety of lanreotide for neuroendocrine tumor.",
         "year": "2019",
         "journal": "Expert Opin Drug Saf",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "30209440",
         "title": "An update of lanreotide acetate for treatment of adults with carcinoid syndrome.",
         "year": "2018",
         "journal": "Drugs Today (Barc)",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "27619395",
         "title": "Lanreotide Depot: An Antineoplastic Treatment of Carcinoid or Neuroendocrine Tumors.",
         "year": "2016",
         "journal": "J Gastrointest Cancer",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "27822010",
         "title": "Clinical utility of lanreotide Autogel® in gastroenteropancreatic neuroendocrine tumors.",
         "year": "2016",
         "journal": "Drug Des Devel Ther",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "28947880",
         "title": "Current treatment options for gastroenteropancreatic neuroendocrine tumors with a focus on the role of lanreotide.",
         "year": "2017",
         "journal": "Contemp Oncol (Pozn)",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       }
     ]
   }

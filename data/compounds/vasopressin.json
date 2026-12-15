@@ -372,290 +372,290 @@
     ]
   },
   "pmids": {
-    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Vasopressin%22%5Btiab%5D+OR+%22Arginine+vasopressin%22%5Btiab%5D+OR+%22Antidiuretic+hormone%22%5Btiab%5D+OR+%22Vasostrict%22%5Btiab%5D+OR+%22Desmopressin+%28analog%29%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
-    "retrieved": "2026-12-10",
-    "total": 43272,
-    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2818305265+OR+29999710+OR+30000372+OR+30252325+OR+32809568+OR+28008190+OR+31312322+OR+11181969+OR+1609254+OR+40731360+OR+32073757+OR+36242751+OR+33156095+OR+26904464+OR+16580609+OR+37293495+OR+27156759+OR+34238460+OR+25805925+OR+21694950+OR+42919603+OR+41048428+OR+37440212+OR+27156762+OR+16713497+OR+28580075+OR+24239889+OR+25908038+OR+41076427+OR+21981960+OR+41210502+OR+19337422+OR+29125546+OR+22503803+OR+18777208+OR+23776817+OR+35740731+OR+14344233+OR+34020960+OR+15872203%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 40,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "18305265",
+        "title": "Vasopressin versus norepinephrine infusion in patients with septic shock.",
+        "year": "2008",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "29999710",
         "title": "Vasopressin.",
         "year": "2006",
         "journal": "Drugs and Lactation Database (LactMed®)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "30000372",
         "title": "Desmopressin.",
         "year": "2006",
         "journal": "Drugs and Lactation Database (LactMed®)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "30252325",
         "title": "Physiology, Vasopressin.",
         "year": "2023",
         "journal": "StatPearls",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "32809568",
         "title": "Anatomy, Neurohypophysis.",
         "year": "2026",
         "journal": "StatPearls",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "28008190",
         "title": "Central diabetes insipidus.",
         "year": "2016",
         "journal": "Nagoya journal of medical science",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "31312322",
         "title": "[Nephrogenic syndrome of inappropriate antidiuresis].",
         "year": "2019",
         "journal": "The Pan African medical journal",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "11181969",
         "title": "Nephrogenic diabetes insipidus.",
         "year": "2001",
         "journal": "Annual review of physiology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "1609254",
         "title": "Monosymptomatic bedwetting.",
         "year": "1992",
         "journal": "Scandinavian journal of urology and nephrology. Supplementum",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40731360",
         "title": "Vasopressin and its analogues in patients with septic shock: holy Grail or unfulfilled promise?",
         "year": "2025",
         "journal": "Critical care (London, England)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "32073757",
         "title": "Copeptin in anorexia nervosa.",
         "year": "2020",
         "journal": "Brain and behavior",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "36242751",
         "title": "The role of copeptin in kidney disease.",
         "year": "2023",
         "journal": "Endocrine",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "33156095",
         "title": "Hyponatremia in Cirrhosis: An Update.",
         "year": "2020",
         "journal": "The American journal of gastroenterology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "26904464",
         "title": "Diabetes insipidus: The other diabetes.",
         "year": "2016",
         "journal": "Indian journal of endocrinology and metabolism",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "16580609",
         "title": "Nephrogenic diabetes insipidus.",
         "year": "2006",
         "journal": "Advances in chronic kidney disease",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "37293495",
         "title": "V2 vasopressin receptor mutations: future personalized therapy based on individual molecular biology.",
         "year": "2023",
         "journal": "Frontiers in endocrinology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "27156759",
         "title": "Diabetes insipidus: Differential diagnosis and management.",
         "year": "2016",
         "journal": "Best practice & research. Clinical endocrinology & metabolism",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "34238460",
         "title": "Differential diagnosis of familial diabetes insipidus.",
         "year": "2021",
         "journal": "Handbook of clinical neurology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "25805925",
         "title": "Hyponatremia in cirrhosis: pathophysiology and management.",
         "year": "2015",
         "journal": "World journal of gastroenterology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "21694950",
         "title": "Tolvaptan, hyponatremia, and heart failure.",
         "year": "2011",
         "journal": "International journal of nephrology and renovascular disease",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42919603",
         "title": "Adipsic hypernatraemia without hypothalamic structural abnormality.",
         "year": "2026",
         "journal": "BMJ case reports",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41048428",
         "title": "The endocrine spectrum of Rathke cleft cysts.",
         "year": "2025",
         "journal": "Frontiers in endocrinology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "37440212",
         "title": "Many kinases for controlling the water channel aquaporin-2.",
         "year": "2024",
         "journal": "The Journal of physiology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "27156762",
         "title": "Genetic forms of neurohypophyseal diabetes insipidus.",
         "year": "2016",
         "journal": "Best practice & research. Clinical endocrinology & metabolism",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "16713497",
         "title": "Acquired nephrogenic diabetes insipidus.",
         "year": "2006",
         "journal": "Seminars in nephrology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "28580075",
         "title": "Role of vasopressin in current anesthetic practice.",
         "year": "2017",
         "journal": "Korean journal of anesthesiology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "24239889",
         "title": "Vasopressin receptors and pharmacological chaperones: from functional rescue to promising therapeutic strategies.",
         "year": "2014",
         "journal": "Pharmacological research",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "25908038",
         "title": "Hyponatremia in cancer patients.",
         "year": "2015",
         "journal": "Tumori",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41076427",
         "title": "New potential treatment options for syndrome of inappropriate antidiuresis.",
         "year": "2026",
         "journal": "Best practice & research. Clinical endocrinology & metabolism",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "21981960",
         "title": "Pediatric disorders of water balance.",
         "year": "2011",
         "journal": "Pediatric clinics of North America",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "41210502",
         "title": "Correction: Inflammation and vasopressin hypersecretion in aging.",
         "year": "2025",
         "journal": "Frontiers in endocrinology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "19337422",
         "title": "Tolvaptan and its potential in the treatment of hyponatremia.",
         "year": "2008",
         "journal": "Therapeutics and clinical risk management",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "29125546",
         "title": "Hereditary Nephrogenic Diabetes Insipidus: Pathophysiology and Possible Treatment. An Update.",
         "year": "2017",
         "journal": "International journal of molecular sciences",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "22503803",
         "title": "Physiopathology and diagnosis of nephrogenic diabetes insipidus.",
         "year": "2012",
         "journal": "Annales d'endocrinologie",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "18777208",
         "title": "Treatment options for hyponatremia in heart failure.",
         "year": "2009",
         "journal": "Heart failure reviews",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "23776817",
         "title": "Vaptans: A new option in the management of hyponatremia.",
         "year": "2012",
         "journal": "International journal of applied & basic medical research",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "35740731",
         "title": "Copeptin Release in Arterial Hypotension and Its Association with Severity of Disease in Critically Ill Children.",
         "year": "2022",
         "journal": "Children (Basel, Switzerland)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "14344233",
         "title": "ANTIDIURETIC HORMONE.",
         "year": "1965",
         "journal": "Federation proceedings",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "34020960",
         "title": "Cryo-electron microscopy structure of the antidiuretic hormone arginine-vasopressin V2 receptor signaling complex.",
         "year": "2021",
         "journal": "Science advances",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "15872203",
         "title": "Nephrogenic syndrome of inappropriate antidiuresis.",
         "year": "2005",
         "journal": "The New England journal of medicine",
-        "retrieved": "2026-12-10"
-      },
-      {
-        "pmid": "22744229",
-        "title": "Cell biology of vasopressin-regulated aquaporin-2 trafficking.",
-        "year": "2012",
-        "journal": "Pflugers Archiv : European journal of physiology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       }
     ]
   }

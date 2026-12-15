@@ -30,6 +30,15 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['exenatide', '28910237', 'Holman et al. · N Engl J Med · 2017', 'Randomized trial', '14,752 patients · Median follow-up of 3.2 years', 'clinical'],
+  ['octreotide', '19704057', 'Rinke et al. · J Clin Oncol · 2009', 'Randomized trial', '85 patients · Interim analysis', 'clinical'],
+  ['lanreotide', '25014687', 'Caplin et al. · N Engl J Med · 2014', 'Randomized trial', '204 patients · 96-week study', 'clinical'],
+  ['teriparatide', '11346808', 'Neer et al. · N Engl J Med · 2001', 'Randomized trial', '1,637 women · Median observation of 21 months', 'clinical'],
+  ['terlipressin', '33657294', 'Wong et al. · N Engl J Med · 2021', 'Randomized trial', '300 adults with cirrhosis', 'clinical'],
+  ['carbetocin', '29949473', 'Widmer et al. · N Engl J Med · 2018', 'Randomized trial', '29,645 women · 10 countries', 'preclinical'],
+  ['goserelin', '25738668', 'Moore et al. · N Engl J Med · 2015', 'Randomized trial', '257 women randomized · 135 with complete outcome data', 'clinical'],
+  ['vasopressin', '18305265', 'Russell et al. · N Engl J Med · 2008', 'Randomized trial', '778 patients · 28-day endpoint', 'clinical'],
+  ['angiotensin-ii', '28528561', 'Khanna et al. · N Engl J Med · 2017', 'Randomized trial', '344 randomized · 321 included in the analysis', 'clinical'],
   ['semax', '29798983', 'Gusev et al. · Zh Nevrol Psikhiatr Im S S Korsakova · 2018', 'Clinical study', '110 patients · Early or later rehabilitation', 'clinical'],
   ['selank', '26356395', 'Medvedev et al. · Zh Nevrol Psikhiatr Im S S Korsakova · 2015', 'Clinical comparison', '70 patients · Two treatment groups', 'clinical'],
   ['dsip', '265572', 'Schoenenberger and Monnier · Proc Natl Acad Sci U S A · 1977', 'Animal study', '58 rabbits including controls', 'preclinical'],
@@ -89,8 +98,8 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
-  it('covers all 496 distinct pairs', () => {
-    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(496)
+  it('covers all 820 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(820)
   })
 
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {

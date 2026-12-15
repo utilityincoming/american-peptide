@@ -15,7 +15,7 @@ it('labels every featured paper and leaves unselected or replacement papers uncl
   expect(studyKinds('unknown')).toEqual([])
   expect(matches('study=unknown')).toHaveLength(100)
   expect(matches('study=review').sort()).toEqual(['amylin', 'll-37'])
-  expect(matches('study=human')).toHaveLength(14)
+  expect(matches('study=human')).toHaveLength(23)
   expect(matches('study=human&q=ghk-cu')).toEqual([])
   expect(matches('study=lab&q=ghk-cu')).toEqual(['ghk-cu'])
 })
@@ -40,4 +40,10 @@ it('keeps study design labels specific without repeating the model', () => {
   expect(studyDesign('37062921', 'Lab study')).toBe('Laboratory study')
   expect(studyDesign('33567185', 'Randomized trial')).toBe('Human · Randomized trial')
   expect(studyDesign('18061177', 'Cells and mice')).toBe('Animal + Laboratory · Cells and mice')
+})
+
+it('keeps featured human trials separate from the monograph evidence floor', () => {
+  expect(entries.filter(m => m.kinds.length)).toHaveLength(40)
+  expect(matches('study=human&floor=preclinical')).toContain('carbetocin')
+  expect(matches('study=human&floor=clinical')).not.toContain('carbetocin')
 })
