@@ -10,7 +10,7 @@ import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,9 +91,15 @@ def refresh(report):
             flags.setdefault('Correction notice', None)
         pubdate, key = paper['pubdate'], paper['sortpubdate'][:10]
         if key > date.today().strftime('%Y/%m/%d') and paper.get('epubdate'):
-            key = datetime.strptime(paper['epubdate'], '%Y %b %d').strftime('%Y/%m/%d')
             pubdate = paper['epubdate'] + ' (online)'
-        entry = dict(date=pubdate, key=key, journal=paper['source'], types=types)
+        # PubMed's sort date may refer to a different edition or early online release.
+        # Zero components represent unknown precision and are never displayed.
+        if paper.get('doctype') == 'chapter':
+            pubdate += ' (book year)'
+        year, month, day = re.match(r'^(\d{4})(?: ([A-Z][a-z]{2})\b(?: (\d{1,2})\b)?)?', pubdate).groups()
+        months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+        key = f'{year}/{months.index(month) + 1 if month in months else 0:02}/{int(day or 0):02}'
+        entry = dict(date=pubdate, key=key, journal=paper['source'] or paper.get('booktitle', ''), types=types)
         if flags:
             entry['notices'] = flags
         if pmid in FEATURED.values():

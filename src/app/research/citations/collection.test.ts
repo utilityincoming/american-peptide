@@ -16,6 +16,8 @@ it('includes each featured paper once and excludes unconfirmed compound matches'
       ids.add(paper.pmid)
       expect(paper.date).toMatch(/^\d{4}/)
       expect(paper.key).toMatch(/^\d{4}\/\d{2}\/\d{2}$/)
+      expect(paper.key.slice(0, 4)).toBe(paper.date.slice(0, 4))
+      expect(paper.journal).toBeTruthy()
       expect(paper.title).toBeTruthy()
       expect(paper.types).not.toContain('Retracted Publication')
     }
