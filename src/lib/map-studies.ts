@@ -9,6 +9,15 @@ export type StudyKind = keyof typeof studyLabels
 
 // Classify the featured PMID, so a replacement paper never inherits a compound's label.
 const studies = new Map<string, StudyKind[]>([
+  ['28910237', ['human']], // exenatide
+  ['19704057', ['human']], // octreotide
+  ['25014687', ['human']], // lanreotide
+  ['11346808', ['human']], // teriparatide
+  ['33657294', ['human']], // terlipressin
+  ['29949473', ['human']], // carbetocin
+  ['25738668', ['human']], // goserelin
+  ['18305265', ['human']], // vasopressin
+  ['28528561', ['human']], // angiotensin-ii
   ['30919775', ['review']], // amylin
   ['14554208', ['animal']], // bpc-157
   ['34798060', ['human']], // cagrilintide

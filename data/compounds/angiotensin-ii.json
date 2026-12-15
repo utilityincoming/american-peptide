@@ -114,73 +114,80 @@
     ]
   },
   "pmids": {
-    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A41942842%20OR%20EXT_ID%3A43172595%20OR%20EXT_ID%3A43165026%20OR%20EXT_ID%3A42792698%20OR%20EXT_ID%3A43028189%20OR%20EXT_ID%3A43170156%20OR%20EXT_ID%3A42276941%20OR%20EXT_ID%3A42261794%20OR%20EXT_ID%3A42061711%29%20AND%20SRC%3AMED&format=json",
-    "retrieved": "2026-12-14",
-    "total": 9,
-    "selection": "Selected PubMed reviews indexed by Europe PMC. The featured review is listed first.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2828528561+OR+41942842+OR+43172595+OR+43165026+OR+42792698+OR+43028189+OR+43170156+OR+42276941+OR+42261794+OR+42061711%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 10,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "28528561",
+        "title": "Angiotensin II for the Treatment of Vasodilatory Shock.",
+        "year": "2017",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "41942842",
         "title": "An overview of reviews of Angiotensin II in distributive shock.",
         "year": "2026",
         "journal": "BMC Anesthesiol",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "43172595",
         "title": "Angiotensin II type 1 receptor PET imaging.",
         "year": "2026",
         "journal": "Pharmacol Res",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "43165026",
         "title": "Angiotensin II as upstream modulator of atherosclerosis and venous thromboembolism: mechanisms and therapeutic implications.",
         "year": "2026",
         "journal": "Mol Biol Rep",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42792698",
         "title": "Physical Exercise and Angiotensin II Receptors: A Systematic Review.",
         "year": "2026",
         "journal": "Biomedicines",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "43028189",
         "title": "Angiotensin II-Induced Cardiac Fibrosis: Genomic and Molecular Drivers, Emerging Biomarkers and Therapeutic Perspectives.",
         "year": "2026",
         "journal": "Int J Mol Sci",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "43170156",
         "title": "From neurohormonal stress to metabolic failure: Angiotensin II, PPARα and myocardial fatty acid metabolism in heart failure (Review).",
         "year": "2027",
         "journal": "Int J Mol Med",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42276941",
         "title": "Advances in Cardiovascular Pharmacotherapy. VIII. Angiotensin II in Vasodilatory Shock.",
         "year": "2026",
         "journal": "J Cardiothorac Vasc Anesth",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42261794",
         "title": "Role of Angiotensin II as a Vasoactive Agent to Treat Distributive Shock With a Focus on Preliminary Data in Pediatric-Aged Patients.",
         "year": "2026",
         "journal": "Paediatr Anaesth",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "42061711",
         "title": "Angiotensin II in the treatment of distributive shock and identification of clinical profiles with greater therapeutic benefit.",
         "year": "2026",
         "journal": "Rev Esp Anestesiol Reanim (Engl Ed)",
-        "retrieved": "2026-12-14"
+        "retrieved": "2026-12-15"
       }
     ]
   }

@@ -372,290 +372,290 @@
     ]
   },
   "pmids": {
-    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Exenatide%22%5Btiab%5D+OR+%22Byetta%22%5Btiab%5D+OR+%22Bydureon%22%5Btiab%5D+OR+%22Exendin-4%22%5Btiab%5D+OR+%22AC2993%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
-    "retrieved": "2026-12-10",
-    "total": 4970,
-    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+EXT_ID%3A%2828910237+OR+30000037+OR+16060703+OR+12808888+OR+17931093+OR+16341288+OR+23638493+OR+38691645+OR+38677445+OR+34084977+OR+36384763+OR+31770362+OR+31643819+OR+24039406+OR+40172827+OR+17128544+OR+40938528+OR+39430307+OR+22789767+OR+23869296+OR+40203970+OR+39777709+OR+20152707+OR+35584372+OR+28777758+OR+22553894+OR+22553890+OR+37192432+OR+19322980+OR+24693878+OR+18479081+OR+24144329+OR+23256660+OR+31770356+OR+34820702+OR+30974038+OR+38636665+OR+36757837+OR+20151774+OR+26926319%29&format=json&pageSize=40",
+    "retrieved": "2026-12-15",
+    "total": 40,
+    "selection": "Selected PubMed articles indexed by Europe PMC. The featured randomized trial is listed first.",
     "items": [
+      {
+        "pmid": "28910237",
+        "title": "Effects of Once-Weekly Exenatide on Cardiovascular Outcomes in Type 2 Diabetes.",
+        "year": "2017",
+        "journal": "N Engl J Med",
+        "retrieved": "2026-12-15"
+      },
       {
         "pmid": "30000037",
         "title": "Exenatide.",
         "year": "2006",
         "journal": "Drugs and Lactation Database (LactMed®)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "16060703",
         "title": "Exenatide.",
         "year": "2005",
         "journal": "Drugs",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "12808888",
         "title": "Exenatide. Amylin/Eli Lilly.",
         "year": "2003",
         "journal": "Current opinion in investigational drugs (London, England : 2000)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "17931093",
         "title": "Exenatide.",
         "year": "2007",
         "journal": "Expert opinion on pharmacotherapy",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "16341288",
         "title": "Exenatide.",
         "year": "2005",
         "journal": "Drugs of today (Barcelona, Spain : 1998)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "23638493",
         "title": "(18)F-Tetrazine-trans-cyclooctene-Cys(40)-exendin-4.",
         "year": "2004",
         "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "38691645",
         "title": "A new indication for semaglutide (Wegovy).",
         "year": "2024",
         "journal": "The Medical letter on drugs and therapeutics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "38677445",
         "title": "Glucagon-like peptide-1 class drugs show clear protective effects in Parkinson's and Alzheimer's disease clinical trials: A revolution in the making?",
         "year": "2024",
         "journal": "Neuropharmacology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "34084977",
         "title": "Exendin-4 for Parkinson's disease.",
         "year": "2021",
         "journal": "Brain circulation",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "36384763",
         "title": "Drugs for type 2 diabetes.",
         "year": "2022",
         "journal": "The Medical letter on drugs and therapeutics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "31770362",
         "title": "Drugs for type 2 diabetes.",
         "year": "2019",
         "journal": "The Medical letter on drugs and therapeutics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "31643819",
         "title": "Glucagon-Like Peptide-1 (GLP-1) Analogues.",
         "year": "2012",
         "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "24039406",
         "title": "Long-acting preparations of exenatide.",
         "year": "2013",
         "journal": "Drug design, development and therapy",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40172827",
         "title": "Are Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists Central Nervous System (CNS) Penetrant: A Narrative Review.",
         "year": "2025",
         "journal": "Neurology and therapy",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "17128544",
         "title": "Endocrinology update 2006.",
         "year": "2006",
         "journal": "Cleveland Clinic journal of medicine",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40938528",
         "title": "Incretin Hormones GLP-1 and GIP Normalize Energy Utilization and Reduce Inflammation in the Brain in Alzheimer's Disease and Parkinson's Disease: From Repurposed GLP-1 Receptor Agonists to Novel Dual GLP-1/GIP Receptor Agonists as Potential Disease-Modifying Therapies.",
         "year": "2025",
         "journal": "CNS drugs",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "39430307",
         "title": "Exenatide-Modified Deferoxamine-Based Nanoparticles Ameliorates Neurological Deficits in Parkinson's Disease Mice.",
         "year": "2024",
         "journal": "International journal of nanomedicine",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "22789767",
         "title": "Exenatide for once-weekly administration.",
         "year": "2012",
         "journal": "Drug and therapeutics bulletin",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "23869296",
         "title": "Glucagon-like peptide-1 analogues: An overview.",
         "year": "2013",
         "journal": "Indian journal of endocrinology and metabolism",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "40203970",
         "title": "A double-blind, placebo-controlled trial of exenatide for the treatment of olanzapine-related weight gain in obese and overweight adults.",
         "year": "2025",
         "journal": "Journal of affective disorders",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "39777709",
         "title": "Prognostic impact of glucagon-like peptide-1 receptor (GLP1R) expression on cancer survival and its implications for GLP-1R agonist therapy: an integrative analysis across multiple tumor types.",
         "year": "2025",
         "journal": "GeroScience",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "20152707",
         "title": "Exenatide and weight loss.",
         "year": "2010",
         "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "35584372",
         "title": "Therapeutic application of GLP-1 and GIP receptor agonists in Parkinson's disease.",
         "year": "2022",
         "journal": "Expert opinion on therapeutic targets",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "28777758",
         "title": "Is Exenatide a Treatment for Parkinson's Disease?",
         "year": "2017",
         "journal": "Journal of Parkinson's disease",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "22553894",
         "title": "(99m)Tc-Hydrazinonicotinamide-aminohexanoic acid-Lys(40)-exendin-4.",
         "year": "2004",
         "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "22553890",
         "title": "(68)Ga-1,4,7,10-Tetraazacyclododecane-N,N',N'',N'''-tetraacetic acid-aminohexanoic acid-Lys(40)-exendin-4.",
         "year": "2004",
         "journal": "Molecular Imaging and Contrast Agent Database (MICAD)",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "37192432",
         "title": "Glycosylation Improves the Proteolytic Stability of Exenatide.",
         "year": "2023",
         "journal": "Bioconjugate chemistry",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "19322980",
         "title": "Exenatide and acute pancreatitis.",
         "year": "2008",
         "journal": "The Journal of the Association of Physicians of India",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "24693878",
         "title": "Exenatide induces aortic vasodilation increasing hydrogen sulphide, carbon monoxide and nitric oxide production.",
         "year": "2014",
         "journal": "Cardiovascular diabetology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "18479081",
         "title": "[Exenatide (Byetta)].",
         "year": "2008",
         "journal": "Journal de pharmacie de Belgique",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "24144329",
         "title": "Bifunctional PEGylated exenatide-amylinomimetic hybrids to treat metabolic disorders: an example of long-acting dual hormonal therapeutics.",
         "year": "2013",
         "journal": "Journal of medicinal chemistry",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "23256660",
         "title": "Evolution of exenatide as a diabetes therapeutic.",
         "year": "2013",
         "journal": "Current diabetes reviews",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "31770356",
         "title": "Oral semaglutide (Rybelsus) for type 2 diabetes.",
         "year": "2019",
         "journal": "The Medical letter on drugs and therapeutics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "34820702",
         "title": "New possibilities for neuroprotection in neonatal hypoxic-ischemic encephalopathy.",
         "year": "2022",
         "journal": "European journal of pediatrics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "30974038",
         "title": "Exenatide modulates visual cortex responses.",
         "year": "2019",
         "journal": "Diabetes/metabolism research and reviews",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "38636665",
         "title": "Exenatide reduces atrial fibrillation susceptibility by inhibiting hKv1.5 and hNav1.5 channels.",
         "year": "2024",
         "journal": "The Journal of biological chemistry",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "36757837",
         "title": "In brief: Semaglutide (Wegovy) for weight loss in children.",
         "year": "2023",
         "journal": "The Medical letter on drugs and therapeutics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "20151774",
         "title": "Exenatide versus glibenclamide in patients with diabetes.",
         "year": "2010",
         "journal": "Diabetes technology & therapeutics",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       },
       {
         "pmid": "26926319",
         "title": "Exenatide Once Weekly: A Review of Pharmacology and Treatment Considerations in Type 2 Diabetes.",
         "year": "2016",
         "journal": "Clinical therapeutics",
-        "retrieved": "2026-12-10"
-      },
-      {
-        "pmid": "33953700",
-        "title": "Exenatide Attenuates Non-Alcoholic Steatohepatitis by Inhibiting the Pyroptosis Signaling Pathway.",
-        "year": "2021",
-        "journal": "Frontiers in endocrinology",
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-15"
       }
     ]
   }

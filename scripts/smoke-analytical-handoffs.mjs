@@ -198,7 +198,7 @@ try {
   assert.equal(await page.locator('article').count(), 6)
   await page.getByRole('button', { name: 'Compare GHK-Cu', exact: true }).press('Enter')
   await page.getByRole('button', { name: /^Human / }).click()
-  assert.equal(await page.locator('article').count(), 14)
+  assert.equal(await page.locator('article').count(), 23)
   await page.getByRole('button', { name: 'Compare Semaglutide', exact: true }).press('Enter')
   await follow(page.getByRole('link', { name: 'Compare maps' }))
   const papers = page.getByRole('region', { name: 'Study context' })
@@ -209,7 +209,7 @@ try {
   await follow(page.getByRole('link', { name: 'Back to results' }))
   await page.getByRole('button', { name: /^Human /, pressed: true }).waitFor()
   assert.equal(new URL(page.url()).searchParams.get('ids'), 'semaglutide,ghk-cu')
-  assert.equal(await page.locator('article').count(), 14)
+  assert.equal(await page.locator('article').count(), 23)
 
   await visit('/research-atlas/gallery?mass=small&sort=light')
   const gallery = page.getByRole('complementary', { name: 'Gallery comparison' })
