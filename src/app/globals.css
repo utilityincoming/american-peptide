@@ -3,6 +3,7 @@
 @import "../components/graphics/MapPalette.css";
 @import "./home.css";
 @import "./catalog/catalog.css";
+@import "./research/citations/explorer.css";
 
 /* Atlantic surfaces, scientific links and primary actions. */
 :root {
