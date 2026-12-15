@@ -5,7 +5,6 @@ import { ToolHeader } from '@/components/ReferenceHeader'
 import { track } from '@vercel/analytics'
 import { parseToolState, toolHref, type ToolState } from '@/lib/tool-handoff'
 import CitationExportBar from '@/components/CitationExportBar'
-import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
 import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 
@@ -300,8 +299,6 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
           <p className="mb-3 text-sm text-ink-muted">On a U-100 scale, divide units by 100 to get milliliters. For example, a 25-unit research sample occupies 0.25 mL. Its peptide mass depends on the solution concentration.</p>
           <SyringePrecisionSvg units={calc.unitsPerInjection} />
         </section>
-
-        <MindfulPartnerBridge variant="calculator" slug={compoundCtx?.slug} compoundName={compoundCtx?.name} vialSize={parseBenchNumber(vialMg)} />
 
         {/* ── Reference table ── */}
         <section className="mb-10 reference-card">
