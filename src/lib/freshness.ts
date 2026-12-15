@@ -9,6 +9,7 @@
 // break a page render or a production build; the section simply renders empty
 // and refills on the next revalidation.
 
+import { matchesCompound } from './literature-review'
 import type { Peptide } from './peptides'
 
 const REVALIDATE_SEC = 86400 // refresh at most once per day
@@ -130,5 +131,5 @@ async function recentArticles(query: string): Promise<RecentArticle[]> {
 export async function getLatestResearch(peptide: Peptide): Promise<LatestResearch> {
   const query = researchQuery(peptide)
   const [trials, articles] = await Promise.all([recentTrials(query), recentArticles(query)])
-  return { query, trials, articles, fetchedAt: new Date().toISOString() }
+  return { query, trials, articles: articles.filter(a => matchesCompound(peptide.slug, a.pmid)), fetchedAt: new Date().toISOString() }
 }

@@ -11,6 +11,7 @@
 // of the tokens, with the canonical URL and CC BY 4.0 attribution embedded in
 // every document — so content that travels keeps pointing home.
 
+import { publicationLabel } from './literature-review'
 import { AI_USE_LINE } from './ai-posture'
 import {
   PEPTIDES,
@@ -96,7 +97,7 @@ function latestResearchBlock(latest: LatestResearch): string[] {
   lines.push(
     '## Latest research',
     '',
-    `Recent trials and publications mentioning ${latest.query}, pulled automatically from ClinicalTrials.gov and PubMed (unfiltered search results, refreshed daily).`,
+    `Recent trials and publications mentioning ${latest.query}, pulled automatically from ClinicalTrials.gov and PubMed (search results refreshed daily).`,
     '',
   )
   if (latest.trials.length) {
@@ -110,7 +111,7 @@ function latestResearchBlock(latest: LatestResearch): string[] {
   if (latest.articles.length) {
     lines.push('### Recent publications', '')
     for (const a of latest.articles) {
-      const meta = [a.journal, a.date].filter(Boolean).join(', ')
+      const meta = [publicationLabel(a), a.journal, a.date].filter(Boolean).join(', ')
       lines.push(`- [${a.title}](${a.url})${meta ? ` — ${meta}` : ''} (PMID ${a.pmid})`)
     }
     lines.push('')

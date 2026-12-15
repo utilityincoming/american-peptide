@@ -61,7 +61,7 @@
     "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22GHK%22%5Btiab%5D+OR+%22Gly-His-Lys%22%5Btiab%5D+OR+%22copper-free+GHK%22%5Btiab%5D+OR+%22GHK+tripeptide%22%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
     "retrieved": "2026-12-10",
     "total": 340,
-    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "selection": "PubMed Best Match order, excluding PMID 38014118, which studied GHK-Cu.",
     "items": [
       {
         "pmid": "35083444",
@@ -159,13 +159,6 @@
         "title": "Effects of Gly-His-Lys-D-Ala Peptide on Skin Wound Regeneration Processes.",
         "year": "2024",
         "journal": "Bulletin of experimental biology and medicine",
-        "retrieved": "2026-12-10"
-      },
-      {
-        "pmid": "38014118",
-        "title": "Intranasal GHK peptide enhances resilience to cognitive decline in aging mice.",
-        "year": "2023",
-        "journal": "bioRxiv : the preprint server for biology",
         "retrieved": "2026-12-10"
       },
       {

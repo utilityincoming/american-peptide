@@ -30,6 +30,16 @@ const viewOf = (slug: string): CompoundView => presentCompound(getCompoundRecord
 // Pin the featured paper independently of the whole monograph's evidence floor.
 // Slug, PMID, citation, study design, population or model, evidence floor.
 const featuredStudies = [
+  ['adipotide', '22072637', 'Barnhart et al. · Sci Transl Med · 2011', 'Animal study', 'Obese monkeys · Imaging and metabolic measurements', 'preclinical'],
+  ['caerulein', '43165142', 'Hosomi et al. · J Biochem · 2026', 'Animal study', 'Mouse model · Pancreatic swelling and serum enzymes', 'preclinical'],
+  ['ghk', '37035833', 'Rosenfeld et al. · Aging Pathobiol Ther · 2023', 'Animal study', 'Sleep-deprived mice · Learning and hippocampal markers', 'preclinical'],
+  ['gonadorelin', '25890780', 'Picard-Hagen et al. · Theriogenology · 2015', 'Comparative study', '12 Holstein cattle · Four-period crossover study', 'clinical'],
+  ['leu-enkephalin', '1207728', 'Hughes et al. · Nature · 1975', 'Analytical study', 'Peptide sequencing and mass spectrometry', 'preclinical'],
+  ['met-enkephalin', '1901393', 'Tang · Neuroendocrinology · 1991', 'Literature review', 'Hypothalamus and pituitary · Experimental models', 'preclinical'],
+  ['somatostatin', '14507421', 'Møller et al. · Biochim Biophys Acta · 2003', 'Literature review', 'Somatostatin receptors · Pharmacology and anatomy', 'preclinical'],
+  ['thymogen', '1300740', 'Anisimov et al. · Vopr Onkol · 1992', 'Animal study', 'Female rats · Long-term radiation exposure model', 'clinical'],
+  ['vesugen', '39518916', 'Kraskovskaya et al. · Int J Mol Sci · 2024', 'Cell study', 'Induced neurons from skin cells of older donors', 'preclinical'],
+  ['vilon', '12420071', 'Khavinson et al. · Bull Exp Biol Med · 2002', 'Intestinal tissue study', 'Aged rats · Isolated segments of the small intestine', 'preclinical'],
   ['angiotensin-i', '42134073', 'Yin et al. · J Chromatogr B Analyt Technol Biomed Life Sci · 2026', 'Analytical study', 'Human plasma · Ten analytes', 'preclinical'],
   ['bradykinin', '41178473', 'Zhao et al. · Ann Med · 2025', 'Literature review', 'Cell signaling across different tissues', 'preclinical'],
   ['bronchogen', '21240358', 'Monaselidze et al. · Bull Exp Biol Med · 2011', 'Laboratory study', 'Isolated DNA from calf thymus and mouse liver', 'preclinical'],
@@ -138,8 +148,8 @@ describe('study comparisons', () => {
     featuredStudies.slice(index + 1).map(right => ({ left, right })),
   )
 
-  it('covers all 3,240 distinct pairs', () => {
-    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(3240)
+  it('covers all 4,095 distinct pairs', () => {
+    expect(new Set(pairs.map(({ left, right }) => [left[0], right[0]].sort().join(','))).size).toBe(4095)
   })
 
   it.each(pairs)('keeps the evidence in column order for $left.0 and $right.0', ({ left, right }) => {
