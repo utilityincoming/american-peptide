@@ -27,7 +27,7 @@ describe('connected citations', () => {
     for (const study of studies) {
       for (const slug of study.compounds) expect(PEPTIDES.some(p => p.slug === slug)).toBe(true)
     }
-    expect(studies.filter(s => s.comparator === 'Head-to-head').map(s => s.nct)).toEqual(['NCT05822830'])
+    expect(studies.filter(s => s.comparator === 'Head-to-head').map(s => s.nct)).toEqual(['NCT05822830', 'NCT03987919'])
   })
 
   it('ignores titles, notes, partial identifiers and secondary publications', () => {
@@ -62,7 +62,29 @@ describe('workspace evidence map', () => {
     const entries = studies.map(s => ({ kind: 'trial' as const, value: s.nct, title: s.name, note: '' }))
     const map = evidenceMap(entries)
     expect(evidenceMap(entries.reverse())).toEqual(map)
-    expect(map.trials.map(t => t.name)).toEqual(['STEP 1', 'SURMOUNT-5', 'SURMOUNT-1', 'Retatrutide phase 2', 'TRIUMPH-4'])
+    expect(map.trials.filter(t => ['33567185','40353578','35658024','37366315','43001755'].includes(t.pmid)).map(t => t.name)).toEqual(['STEP 1', 'SURMOUNT-5', 'SURMOUNT-1', 'Retatrutide phase 2', 'TRIUMPH-4'])
     expect(map.compounds).toEqual(['semaglutide', 'tirzepatide', 'retatrutide'])
+  })
+})
+
+describe('expanded study coverage', () => {
+  const entries = studies.map(s => ({ kind: 'article' as const, value: s.pmid, title: s.title, note: '' }))
+
+  it('pairs each registration with a unique primary paper', () => {
+    expect(new Set(studies.map(s => s.nct)).size).toBe(13)
+    expect(new Set(studies.map(s => s.pmid)).size).toBe(13)
+    for (const s of studies) {
+      expect(connectedStudy({ kind: 'trial', value: s.nct })).toBe(s)
+      if (s.secondary) expect(connectedStudy({ kind: 'article', value: s.secondary.pmid })).toBeUndefined()
+    }
+  })
+
+  it('combines filters and retains both arms of shared trials', () => {
+    const filters = { compound: 'tirzepatide', phase: '3', area: 'Diabetes' }
+    const result = evidenceMap(entries, filters)
+    expect(result.trials.map(t => t.name)).toEqual(['SURPASS-2'])
+    expect(result.compounds).toEqual(['semaglutide', 'tirzepatide'])
+    expect(evidenceMap(entries, { ...filters, phase: '2' }).trials).toEqual([])
+    expect(evidenceMap(entries, { ...filters, compound: 'retatrutide', phase: '2' }).trials[0].pmid).toBe('37385280')
   })
 })

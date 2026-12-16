@@ -1,3 +1,4 @@
+import StudyLinks from '@/components/StudyLinks'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { RESEARCH_AREAS, getAreasForPeptide } from '@/lib/research-areas'
 import ComparisonEvidence from '@/components/ComparisonEvidence'
@@ -242,6 +243,7 @@ export default async function ComparePage({ params }: RouteParams) {
               </div>
             </section>
 
+            {c.aSlug && c.bSlug && <StudyLinks slugs={[c.aSlug, c.bSlug]} />}
             {c.aSlug && c.bSlug && <ComparisonEvidence slugs={[c.aSlug, c.bSlug]} />}
 
             {c.incretinFigures && (
