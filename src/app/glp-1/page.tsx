@@ -1,4 +1,4 @@
-import { ESTIMAND_ROWS, strategyLabels } from '@/lib/estimands'
+import { analyses, ESTIMAND_ROWS, strategyLabels, trialCaption } from '@/lib/estimands'
 import { ReceptorComparison, ReceptorPanel } from '@/components/graphics/IncretinFigures'
 import { incretinFor } from '@/lib/incretins'
 import type { Metadata } from 'next'
@@ -68,8 +68,7 @@ const AGONISTS = [
     targets: 'GLP-1R',
     class: 'Mono-agonist',
     fda: true,
-    weightLoss: '~15%',
-    trial: 'STEP-1',
+    weightLoss: analyses.semaglutide,
     halfLife: '~168 h',
     accent: 'var(--hue-green)',
     highlight: false,
@@ -81,8 +80,7 @@ const AGONISTS = [
     targets: 'GIP/GLP-1R',
     class: 'Dual-agonist',
     fda: true,
-    weightLoss: '~22%',
-    trial: 'SURMOUNT-1',
+    weightLoss: analyses.tirzepatide,
     halfLife: '~120 h',
     accent: 'var(--accent-indigo)',
     highlight: true,
@@ -94,8 +92,7 @@ const AGONISTS = [
     targets: 'GIP/GLP-1R/GcgR',
     class: 'Triple-agonist',
     fda: false,
-    weightLoss: '~28%',
-    trial: 'TRIUMPH-1 (Phase 3)',
+    weightLoss: analyses.retatrutide,
     halfLife: '~168 h',
     accent: 'var(--hue-pink)',
     highlight: false,
@@ -526,10 +523,10 @@ export default function GLP1Page() {
                   <thead>
                     <tr className="border-b border-hairline text-left text-xs text-ink-subtle">
                       <th className="pb-3 pr-4 font-medium">Compound</th>
+                      <th className="pb-3 pr-4 font-medium">Weight loss</th>
                       <th className="pb-3 pr-4 font-medium">Targets</th>
                       <th className="pb-3 pr-4 font-medium">Class</th>
                       <th className="pb-3 pr-4 font-medium">FDA</th>
-                      <th className="pb-3 pr-4 font-medium">Peak weight↓</th>
                       <th className="pb-3 font-medium">t½</th>
                     </tr>
                   </thead>
@@ -559,6 +556,14 @@ export default function GLP1Page() {
                             </span>
                           </Link>
                         </td>
+                        <td className="py-3 pr-4 text-sm font-semibold text-ink/80">
+                          {typeof a.weightLoss === 'string' ? a.weightLoss : (
+                            <Link href={`/catalog/${a.slug}#estimands`} className="text-accent underline underline-offset-2">
+                              {Math.abs(a.weightLoss.rows[1].value).toFixed(1)}%
+                              <span className="block text-xs font-normal">{trialCaption(a.weightLoss)}</span>
+                            </Link>
+                          )}
+                        </td>
                         <td className="py-3 pr-4 font-mono text-xs text-ink/60">
                           {a.targets}
                         </td>
@@ -576,9 +581,6 @@ export default function GLP1Page() {
                             </span>
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-sm font-semibold text-ink/80">
-                          {a.weightLoss}
-                        </td>
                         <td className="py-3 text-xs text-ink-subtle">{a.halfLife}</td>
                       </tr>
                     ))}
@@ -586,9 +588,9 @@ export default function GLP1Page() {
                 </table>
               </div>
               <p className="mt-3 text-xs text-ink-subtle">
-                Weight-reduction figures are primary endpoint means from
-                pivotal trials; individual responses vary. Not a basis for
-                clinical decisions.
+                The linked figures include people who stopped treatment. Trials differ in
+                population, duration and analysis. These figures cannot rank treatments or
+                predict individual results. Not a basis for clinical decisions.
               </p>
             </section>
 
@@ -611,15 +613,15 @@ export default function GLP1Page() {
                   usually three to four percentage points.
                 </p>
                 <p>
-                  Retatrutide&rsquo;s Phase 3 TRIUMPH-1 trial is the clearest
-                  worked example. Across 2,339 adults with obesity or overweight
+                  This example uses TRIUMPH-1, a separate trial from the 68-week
+                  TRIUMPH-4 study linked above. Across 2,339 adults with obesity or overweight
                   without diabetes, randomised to 4 mg, 9 mg, 12 mg, or placebo
                   over 80 weeks, the two estimands report the same study
                   differently.
                 </p>
               </div>
 
-              <div className="mt-5 overflow-x-auto">
+              <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="TRIUMPH-1 estimates">
                 <table className="w-full min-w-[420px] text-sm">
                   <thead>
                     <tr className="border-b border-hairline text-left text-xs text-ink-subtle">

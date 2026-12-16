@@ -1,3 +1,4 @@
+import { molecularPortrait } from './MolecularPortrait'
 import StudyCorrection from '@/components/StudyCorrection'
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, ChartNoAxesColumn, Info, Microscope } from 'lucide-react'
@@ -664,6 +665,36 @@ export const introductions = new Map<string, Introduction>([
   }],
 ])
 
+// Use the same sentences for the monograph and the plain-text study summaries.
+type Result = [subject: string, observation: string]
+
+const studyResults = new Map<string, [Result, Result]>([
+  ['38382158', [
+    ['TB-500', 'did not significantly improve gap closure compared with the control.'],
+    ['Ac-LKKTE', 'was the only breakdown product that significantly improved closure.'],
+  ]],
+  ['40908429', [
+    ['Normal cells', 'showed longer telomeres and higher telomerase activity.'],
+    ['Breast cancer cell lines', 'also showed longer telomeres, linked to a different pathway called alternative lengthening of telomeres.'],
+  ]],
+  ['25738459', [
+    ['In aging mice,', 'MOTS-c prevented the decline in insulin sensitivity.'],
+    ['In mice fed a high-fat diet,', 'MOTS-c prevented insulin resistance and diet-induced obesity.'],
+  ]],
+  ['265572', [
+    ['Synthetic DSIP', 'significantly increased both delta waves and sleep spindles in rabbit brain recordings.'],
+    ['The eight other peptides', 'did not show the same significant increase in both patterns.'],
+  ]],
+  ['18061177', [
+    ['In cultured cells,', 'KPV reduced inflammatory signaling and the release of inflammatory proteins called cytokines.'],
+    ['In mice with colitis,', 'KPV reduced the expression of genes for inflammatory cytokines.'],
+  ]],
+])
+
+function resultSummary(pmid: string) {
+  return studyResults.get(pmid)!.map(row => row.join(' ')).join(' ')
+}
+
 // Key the interpretation to the publication so a changed PMID cannot inherit it.
 export const readings = new Map([
   ['22072637', {
@@ -1156,9 +1187,9 @@ export const readings = new Map([
   }],
   ['265572', {
     design: 'Animal study',
-    subject: 'Brain waves during sleep',
+    subject: 'Delta waves and sleep spindles',
     details: '58 rabbits including controls',
-    finding: 'Of nine peptides tested, only synthetic DSIP significantly increased both delta and spindle patterns in electrical recordings of brain activity.',
+    finding: resultSummary('265572'),
     limit: 'The study measured brain waves in rabbits. It did not evaluate sleep quality or insomnia in people.',
     citation: 'Schoenenberger and Monnier · Proc Natl Acad Sci U S A · 1977',
   }],
@@ -1223,22 +1254,22 @@ export const readings = new Map([
     subject: 'Collagen IV in skin samples',
     details: 'Cultured fibroblasts and isolated skin',
     finding: 'The strongest GHK-Cu and hyaluronic acid combination produced a 25.4-fold increase in the collagen IV signal in cells and a 2.03-fold increase in skin samples.',
-    limit: 'The figures describe a combination of ingredients. The study did not measure visible changes in people.',
+    limit: 'The study did not measure visible changes in people. These figures cannot establish the effect of GHK-Cu alone.',
     citation: 'Jiang et al. · J Cosmet Dermatol · 2023',
   }],
   ['38382158', {
     design: 'Lab study',
     subject: 'Wound closure in cultured cells',
     details: 'Fibroblasts · TB-500 and its breakdown products',
-    finding: 'Only one breakdown product, Ac-LKKTE, significantly improved wound closure compared with the control in a fibroblast assay. TB-500 itself showed no significant effect.',
-    limit: 'The researchers measured how cells closed a gap in culture. Healing in patients remains untested in this study.',
+    finding: resultSummary('38382158'),
+    limit: 'This cell experiment cannot establish whether TB-500 improves wound healing in people.',
     citation: 'Rahaman et al. · J Chromatogr B · 2024',
   }],
   ['25738459', {
     design: 'Mouse study',
     subject: 'Insulin sensitivity',
     details: 'Mice · Aging and high-fat diet models',
-    finding: 'In mice, MOTS-c prevented insulin resistance associated with aging or a high-fat diet. It also prevented diet-induced obesity in this experiment.',
+    finding: resultSummary('25738459'),
     limit: 'The study examined prevention in mice. It cannot establish whether MOTS-c reverses insulin resistance in people.',
     citation: 'Lee et al. · Cell Metab · 2015',
   }],
@@ -1246,7 +1277,7 @@ export const readings = new Map([
     design: 'Cell study',
     subject: 'Telomere length',
     details: 'Normal cells and breast cancer cell lines',
-    finding: 'Telomeres lengthened in both groups. The researchers linked this change to higher telomerase activity in normal cells and an alternative lengthening pathway in cancer cells.',
+    finding: resultSummary('40908429'),
     limit: 'Telomere length in cultured cells cannot show whether people live longer or whether long-term use is safe.',
     citation: 'Al-Dulaimi et al. · Biogerontology · 2025',
   }],
@@ -1262,7 +1293,7 @@ export const readings = new Map([
     design: 'Cells and mice',
     subject: 'Inflammatory signaling',
     details: 'Intestinal cells and two mouse models of colitis',
-    finding: 'KPV reduced inflammatory signaling in cultured cells. In mice with chemically induced colitis, the researchers also found lower expression of pro-inflammatory cytokines.',
+    finding: resultSummary('18061177'),
     limit: 'These experiments did not measure symptoms or remission in people with inflammatory bowel disease.',
     citation: 'Dalmasso et al. · Gastroenterology · 2008',
   }],
@@ -1302,7 +1333,7 @@ export const readings = new Map([
     design: 'Phase 3 trial',
     subject: 'SURMOUNT-1',
     details: '2,539 adults · 72 weeks',
-    finding: 'Mean weight change was −15.0%, −19.5% and −20.9% across the three tirzepatide groups versus −3.1% with placebo. The treatment-regimen estimand included people who stopped treatment.',
+    finding: 'Mean weight change was −15.0% at 5 mg, −19.5% at 10 mg and −20.9% at 15 mg with tirzepatide versus −3.1% with placebo. The treatment-regimen estimand included people who stopped treatment.',
     limit: 'Participants had obesity or overweight with a related condition. The trial excluded people with diabetes.',
     citation: 'Jastreboff et al. · N Engl J Med · 2022',
   }],
@@ -1310,7 +1341,7 @@ export const readings = new Map([
     design: 'Phase 3 trial',
     subject: 'TRIUMPH-4',
     details: '445 adults · 68 weeks',
-    finding: 'Mean weight change was −20.0% and −23.7% in the two retatrutide groups versus −4.6% with placebo. The treatment-policy analysis included treatment changes.',
+    finding: 'Mean weight change was −20.0% at 9 mg and −23.7% at 12 mg with retatrutide versus −4.6% with placebo. The treatment-policy analysis included treatment changes.',
     limit: 'Participants had painful knee osteoarthritis and a BMI of at least 27. The trial used a different analysis for pain.',
     citation: 'Schnitzer et al. · N Engl J Med · 2026',
   }],
@@ -1358,7 +1389,7 @@ export const readings = new Map([
     design: 'Randomized trial',
     subject: 'STEP 1',
     details: '1,961 adults · 68 weeks',
-    finding: 'Mean body weight changed by −14.9% with semaglutide and −2.4% with placebo. Both groups received lifestyle support.',
+    finding: 'Mean body weight changed by −14.9% with semaglutide 2.4 mg and −2.4% with placebo under the treatment-policy analysis. Both groups received lifestyle support.',
     limit: 'The trial enrolled adults with overweight or obesity and excluded people with diabetes.',
     citation: 'Wilding et al. · N Engl J Med · 2021',
   }],
@@ -1430,15 +1461,15 @@ const figureTitles = new Map([
 const studyMethods = new Map([
   ['33567185', 'Double-blind comparison with placebo in 1,961 adults over 68 weeks.'],
   ['14554208', 'Researchers compared tendon strength and limb function in treated and control groups.'],
-  ['37062921', 'Researchers tested GHK-Cu with hyaluronic acid in cultured fibroblasts, then in isolated skin.'],
+  ['37062921', 'Researchers measured collagen IV after testing GHK-Cu with hyaluronic acid in cells and isolated skin.'],
   ['14507421', 'The authors reviewed the pharmacology and distribution of five receptor subtypes.'],
   ['35658024', 'A randomized trial compared three tirzepatide groups with placebo in 2,539 adults over 72 weeks.'],
   ['43001755', 'TRIUMPH-4 compared retatrutide with placebo in 445 adults with painful knee osteoarthritis over 68 weeks.'],
-  ['38382158', 'Researchers compared TB-500 and its breakdown products in a wound closure assay using cultured fibroblasts.'],
+  ['38382158', 'Researchers compared TB-500 (Ac-LKKTETQ) and its breakdown products by measuring how quickly fibroblasts closed a gap in culture.'],
   ['25738459', 'Researchers assessed insulin sensitivity in mouse models of aging and high-fat feeding.'],
   ['40908429', 'Researchers compared telomere length and maintenance pathways in normal cells and breast cancer cell lines.'],
   ['29798983', 'Researchers compared patients with and without Semax during early or later rehabilitation after stroke. The study included 110 patients.'],
-  ['265572', 'Researchers compared electrical brain activity in 58 rabbits, including controls.'],
+  ['265572', 'Researchers tested nine peptides in a double-blind study of brain activity in 58 rabbits, including controls.'],
   ['26356395', 'Researchers compared 40 patients receiving Selank and phenazepam with 30 receiving phenazepam alone.'],
   ['9849822', 'Researchers measured growth hormone, ACTH and cortisol responses in pigs.'],
   ['18061177', 'Researchers studied inflammatory signaling in cultured cells and in two mouse models of colitis.'],
@@ -1474,23 +1505,28 @@ export function MonographTitle({ intro, record, view, facts, verification, child
       ))}
     </dl>
   )
+  const results = studyResults.get(intro.pmid)
   const methods = studyMethods.get(intro.pmid)
   const caption = reading && methods && figureTitles.get(slug)
+  const portrait = caption ? molecularPortrait(record, intro.pmid) : undefined
   const source = 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
   const map = <MonographMap slug={slug} captionId="map-notes" interactive={Boolean(caption)} caption={caption} />
   return (
     <div className="mx-auto max-w-6xl" data-reader={caption ? slug : undefined} data-reading={reading ? 'featured' : undefined}>
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div className="min-w-0">
-          <p className="atlantic-family">{intro.family}</p>
-          <h1>{view.name}</h1>
-          <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
-            <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
-              {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
-            </a>
+        <div className={portrait ? 'contents' : 'min-w-0'}>
+          <div className="min-w-0">
+            <p className="atlantic-family">{intro.family}</p>
+            <h1>{view.name}</h1>
+            <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
+              <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
+                {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
+              </a>
+            </div>
           </div>
+          {portrait?.picture}
           {caption && reading ? (
             <div className="study-reading" role="group" aria-label="Featured evidence">
               <div className="study-byline">
@@ -1506,7 +1542,10 @@ export function MonographTitle({ intro, record, view, facts, verification, child
                 <div>
                   <dt><ChartNoAxesColumn size={16} aria-hidden />Finding</dt>
                   <dd>
-                    {reading.finding}{' '}
+                    {portrait?.result}
+                    {results ? results.map(([subject, observation]) => (
+                      <span key={subject} className="study-result"><strong>{subject}</strong> {observation}</span>
+                    )) : portrait?.note ?? reading.finding}{' '}
                     <sup><a href={source} className="reader-ref" aria-label={'[1] Open cited paper on PubMed, PMID ' + intro.pmid}>[1]</a></sup>
                   </dd>
                 </div>
@@ -1517,10 +1556,11 @@ export function MonographTitle({ intro, record, view, facts, verification, child
               </dl>
               <div className="study-citation">
                 <span>[1] {reading.citation}</span>
-                <a href={source} title={paper?.title}>PMID {intro.pmid} <ArrowUpRight size={15} aria-hidden /></a>
+                <a href={source} title={paper?.title}>{(portrait || results) && 'PubMed · '}PMID {intro.pmid} <ArrowUpRight size={15} aria-hidden /></a>
               </div>
               <StudyCorrection pmid={intro.pmid} />
               <div className="journal-jumps">
+                {portrait?.compareEstimates && <a href="#estimands">Why estimates differ <ArrowDown size={15} aria-hidden /></a>}
                 <a className="study-more" href="#evidence">All research findings <ArrowDown size={15} aria-hidden /></a>
                 <a href="#references">References <ArrowDown size={15} aria-hidden /></a>
               </div>

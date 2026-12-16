@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { readings } from '@/app/catalog/[slug]/AtlanticHero'
 import type { Molecule } from '@/lib/map-summary'
 
-type Study = NonNullable<ReturnType<typeof readings.get>> & { pmid: string }
+type Study = NonNullable<ReturnType<typeof readings.get>> & { pmid: string; correction?: ReactNode }
 export type Papers = Partial<Record<string, Study>>
 
 export default function SelectedPapers({ pair, papers }: { pair: Molecule[]; papers: Papers }) {
@@ -33,6 +34,7 @@ export default function SelectedPapers({ pair, papers }: { pair: Molecule[]; pap
                   {study.details && <p className="mt-1 text-ink-muted">{study.details}</p>}
                   <p className="my-4 sm:text-base">{study.finding}</p>
                   <p className="mb-4 rounded-lg bg-wash p-3"><strong className="mr-1 text-accent">Study limit</strong> {study.limit}</p>
+                  {study.correction}
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 border-t border-hairline pt-3">
                     <span className="text-xs text-ink-muted">{study.citation}</span>
                     <a className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + study.pmid + '/'}>PMID {study.pmid} ↗</a>

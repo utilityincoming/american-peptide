@@ -4,6 +4,7 @@ import { mapPath } from '@/lib/map-comparison'
 import { mapEntries } from '@/lib/map-entries'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { introductions, readings } from '@/app/catalog/[slug]/AtlanticHero'
+import StudyCorrection from '@/components/StudyCorrection'
 import { studyDesign } from '@/lib/map-studies'
 import type { Papers } from './SelectedPapers'
 import PairExplorer from './PairExplorer'
@@ -26,7 +27,13 @@ export default function Page() {
   for (const { slug } of entries) {
     const pmid = introductions.get(slug)?.pmid
     const study = pmid && readings.get(pmid)
-    if (pmid && study) papers[slug] = { pmid, ...study, design: studyDesign(pmid, study.design) }
+    if (pmid && study) {
+      papers[slug] = {
+        pmid, ...study, design: studyDesign(pmid, study.design),
+        // Keep the correction index on the server when the reader switches maps.
+        correction: <StudyCorrection pmid={pmid} />,
+      }
+    }
   }
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Research atlas', path: '/research-atlas' },

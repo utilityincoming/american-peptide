@@ -1,3 +1,6 @@
+import { analyses, percent, trialCaption } from './estimands'
+import { getPubchemVerification } from './verification'
+
 // Programmatic comparison engine.
 //
 // Each "X vs Y" page is now data, not a bespoke 600-line file: the dynamic
@@ -29,6 +32,7 @@ export interface CompareProse {
 
 export interface CompareTrial {
   pmid?: string
+  estimatesHref?: string
   name: string
   arm: string
   n?: string
@@ -70,6 +74,51 @@ export interface Comparison {
   about?: { name: string; alternateName?: string }[]
 }
 
+// Keep the result beside the featured paper on the same analysis. The other
+// estimate uses its own placebo mean and answers a different question.
+function weightTrial(slug: string, name: string): CompareTrial {
+  const study = analyses[slug]
+  const [efficacy, featured] = study.rows
+  return {
+    name: study.trial,
+    arm: name + ' ' + study.dose,
+    n: String(study.participants),
+    duration: study.weeks + ' wk',
+    endpoint: 'Mean body-weight change (' + study.featuredAnalysis + ' estimand)',
+    result: percent(featured.value) + ' vs ' + percent(featured.placebo) + ' (placebo)',
+    note: 'Assuming continued treatment, the efficacy estimate was ' + percent(efficacy.value) + ' vs ' + percent(efficacy.placebo) + ' with placebo.',
+    pmid: study.pmid,
+    estimatesHref: '/catalog/' + slug + '#estimands',
+  }
+}
+
+function weightSummary(slug: string) {
+  const study = analyses[slug]
+  return percent(study.rows[1].value) + ' (' + trialCaption(study) + ')'
+}
+
+const retatrutidePhase2: CompareTrial = {
+  name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk',
+  endpoint: 'Least-squares mean body-weight change', result: '−24.2% vs −2.1% (placebo)',
+  note: 'The primary endpoint was at 24 weeks. These are the 48-week results.',
+  pmid: '37366315',
+}
+
+function verifiedMassRow(a: string, b: string): CompareRow {
+  function mass(slug: string) {
+    const weight = getPubchemVerification(slug)?.molecularWeight
+    return weight == null ? 'Unavailable' : weight + ' Da'
+  }
+  return { dim: 'Molecular weight', a: mass(a), b: mass(b) }
+}
+
+const tb500Findings = [
+  'TB-500 is an acetylated seven-residue fragment of thymosin β4',
+  'Full-length thymosin β4 contains 43 residues',
+  'The cell study tested the fragment and its breakdown products separately',
+  'Only the breakdown product Ac-LKKTE significantly improved gap closure',
+]
+
 export const COMPARISONS: Comparison[] = [
   {
     slug: 'semaglutide-vs-tirzepatide',
@@ -108,8 +157,8 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Half-life', a: '~168 h (once-weekly)', b: '~120 h (once-weekly)' },
       { dim: 'Approved: T2D', a: 'Yes (2017, Ozempic)', b: 'Yes (2022, Mounjaro)' },
       { dim: 'Approved: obesity', a: 'Yes (2021, Wegovy)', b: 'Yes (2023, Zepbound)' },
-      { dim: 'Peak weight ↓ (pivotal)', a: '~15% (STEP-1, 2.4 mg)', b: '~22% (SURMOUNT-1, 15 mg)' },
-      { dim: 'Head-to-head weight ↓', a: '13.7% (SURMOUNT-5)', b: '20.2% (SURMOUNT-5)' },
+      { dim: 'Mean weight change in separate trials', a: weightSummary('semaglutide'), b: weightSummary('tirzepatide') },
+      { dim: 'Mean weight change in the same trial', a: '−13.7% (SURMOUNT-5 · 72 weeks)', b: '−20.2% (SURMOUNT-5 · 72 weeks)' },
       { dim: 'CV outcome trial', a: 'SELECT (MACE reduction confirmed)', b: 'SURPASS-CVOT (noninferior; not superior)' },
     ],
     columnSections: [
@@ -140,8 +189,8 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     trials: [
-      { name: 'STEP-1', arm: 'Semaglutide 2.4 mg', n: '1961', duration: '68 wk', endpoint: 'Mean body-weight change (treatment-policy estimand)', result: '−14.9% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Wegovy' },
-      { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change (efficacy estimand)', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
+      weightTrial('semaglutide', 'Semaglutide'),
+      weightTrial('tirzepatide', 'Tirzepatide'),
       { name: 'SURMOUNT-5', arm: 'Tirzepatide vs semaglutide', n: '751', duration: '72 wk', endpoint: 'Mean body-weight change (modified treatment-regimen estimand)', result: '−20.2% vs −13.7%', note: 'Mean weight change was −20.2% with tirzepatide and −13.7% with semaglutide.', pmid: '40353578' },
       { name: 'SELECT', arm: 'Semaglutide 2.4 mg', n: '17604', duration: '39.8 months mean follow-up', endpoint: 'MACE (intention-to-treat hazard ratio estimand)', result: '20% relative reduction vs placebo', note: 'Established CV benefit in obesity without T2D' },
       {
@@ -173,8 +222,8 @@ export const COMPARISONS: Comparison[] = [
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'On weight reduction, tirzepatide’s dual GIP/GLP-1 agonism outperforms semaglutide’s GLP-1 mono-agonism in both pivotal trials and the direct SURMOUNT-5 head-to-head. Semaglutide has the more mature cardiovascular-outcome evidence (SELECT). These are population means from trial data, not predictions for any individual.',
-        'The trajectory continues with retatrutide (LY3437943), an investigational triple agonist that adds glucagon-receptor agonism and reported ~24% mean weight reduction in Phase 2 — exceeding both, but not FDA-approved.',
+        'In SURMOUNT-5, adults with obesity without diabetes had a greater mean weight reduction with tirzepatide than with semaglutide at 72 weeks. This direct comparison applies to the population and doses studied. Trial averages cannot predict individual results.',
+        'Retatrutide also activates the glucagon receptor. SURMOUNT-5 did not include retatrutide, and its separate placebo-controlled trials cannot establish how it compares with either drug.',
       ],
     },
     faqs: [
@@ -182,7 +231,7 @@ export const COMPARISONS: Comparison[] = [
       { q: 'Which produces more weight loss — semaglutide or tirzepatide?', a: 'In the SURMOUNT-5 direct head-to-head trial, mean weight loss at 72 weeks was 20.2% with tirzepatide and 13.7% with semaglutide under the modified treatment-regimen estimand (PMID 40353578). The difference was statistically significant on the primary endpoint. Individual responses vary, and these are population means — not predictions for any individual.' },
       { q: 'Are Ozempic and Mounjaro the same as Wegovy and Zepbound?', a: 'Ozempic and Wegovy are both semaglutide at different doses: Ozempic (≤2 mg) for type 2 diabetes; Wegovy (2.4 mg) for chronic weight management. Mounjaro (≤15 mg) is tirzepatide for type 2 diabetes and Zepbound is tirzepatide for weight management. The active compound is the same in each pair; dose, labeling, and FDA indication differ.' },
       { q: 'What does GIP add to GLP-1 agonism?', a: 'GIP provides a complementary insulinotropic signal through pancreatic GIPR and potentially an adipose-tissue signal through peripheral GIPR. In tirzepatide, co-activation of both receptor types is hypothesized to produce synergistic satiety and metabolic effects exceeding GLP-1 agonism alone — supported by the magnitude of weight loss in trials.' },
-      { q: 'How does retatrutide compare to both?', a: 'Retatrutide (LY3437943) adds glucagon-receptor agonism to the GIP/GLP-1 dual mechanism — a triple agonist. In Phase 2 trials it reported approximately 24% mean body-weight reduction at the highest dose, exceeding both semaglutide and tirzepatide data. It remains investigational and is not FDA-approved.' },
+      { q: 'How does retatrutide compare to both?', a: 'Retatrutide adds glucagon receptor activity to the GIP and GLP-1 targets of tirzepatide. It remains investigational. Its placebo-controlled studies cannot establish superiority over either drug.' },
     ],
     relatedAreas: ['weight-loss'],
     about: [
@@ -266,7 +315,7 @@ export const COMPARISONS: Comparison[] = [
     aName: 'BPC-157',
     bName: 'TB-500',
     aPill: 'Pentadecapeptide · tissue repair',
-    bPill: 'Tβ4 fragment · cell migration',
+    bPill: 'Thymosin β4 fragment · cell study',
     metaTitle:
       'BPC-157 vs TB-500 — Repair Pathways',
     metaDescription:
@@ -279,23 +328,23 @@ export const COMPARISONS: Comparison[] = [
       'peptide repair comparison',
     ],
     breadcrumb: { label: 'Healing & Repair', href: '/catalog/category/healing-repair' },
-    headline: 'two repair peptides, two different mechanisms',
+    headline: 'tendon injury in rats and gap closure in cells',
     intro: [
-      'BPC-157 and TB-500 are the two most-studied research peptides in the tissue-repair space, and are often discussed together — but they act through entirely different mechanisms. Neither is FDA-approved, and the human evidence base for both is limited.',
+      'The featured BPC-157 paper examined injured tendons in rats. The TB-500 paper tested whether cells closed a gap in culture. The distinction between TB-500 and its breakdown products matters when interpreting that experiment.',
     ],
     atAGlance: [
       { dim: 'Origin', a: 'Stable fragment of body-protection compound (gastric)', b: 'Synthetic fragment of thymosin β4' },
-      { dim: 'Chain length', a: '15 AA (pentadecapeptide)', b: '7 AA actin-binding motif (LKKTETQ)' },
-      { dim: 'Primary mechanism', a: 'Angiogenesis (VEGFR2) + cytoprotection', b: 'G-actin sequestration → cell migration' },
-      { dim: 'Signaling', a: 'Nitric-oxide & growth-factor modulation', b: 'Actin dynamics, downstream migration/angiogenesis' },
-      { dim: 'Most-studied for', a: 'Tendon/ligament & GI-tract repair', b: 'Cell migration, soft-tissue & cardiac repair (preclinical)' },
-      { dim: 'Evidence base', a: 'Largely rodent models; scant human data', b: 'Largely rodent models; scant human data' },
+      { dim: 'Chain length', a: '15 residues', b: '7 residues (Ac-LKKTETQ)' },
+      { dim: 'Featured model', a: 'Achilles tendon injury in rats', b: 'Cultured fibroblasts' },
+      { dim: 'Measured outcomes', a: 'Tendon strength and limb function', b: 'Gap closure in a cell layer' },
+      { dim: 'Study material', a: 'BPC-157', b: 'TB-500 and its breakdown products' },
+      { dim: 'Evidence base', a: 'Mostly animal studies and small uncontrolled human reports', b: 'Preclinical studies of the fragment and its metabolites' },
       { dim: 'FDA approval', a: 'None', b: 'None' },
       { dim: 'WADA status', a: 'Prohibited (S0/S2 context)', b: 'Prohibited (S2)' },
     ],
     columnSections: [
       {
-        title: 'How the repair mechanisms differ',
+        title: 'What researchers studied',
         columns: [
           {
             heading: 'BPC-157 — angiogenesis & cytoprotection',
@@ -308,38 +357,33 @@ export const COMPARISONS: Comparison[] = [
             ],
           },
           {
-            heading: 'TB-500 — actin regulation & migration',
+            heading: 'TB-500 — fragment and breakdown products',
             accent: 'b',
-            points: [
-              'Sequesters monomeric G-actin, regulating cytoskeletal dynamics',
-              'Promotes directed cell migration into injured tissue',
-              'Downstream angiogenesis and reduced inflammation reported',
-              'Derived from thymosin β4’s actin-binding domain',
-            ],
+            points: tb500Findings,
           },
         ],
       },
     ],
     proseSections: [
       {
-        title: 'Why they are often studied together',
+        title: 'What the two studies measured',
         paragraphs: [
-          'Because the two act on non-overlapping pathways — BPC-157 on angiogenesis and cytoprotection, TB-500 on actin-driven cell migration — repair-focused research protocols sometimes examine them in combination on the rationale that they address different stages of the repair cascade. This is a mechanistic rationale, not a proven clinical synergy: rigorous human combination data does not exist.',
-          'Both should be read as preclinical research compounds. The bulk of published evidence is from animal models, and neither has completed controlled human trials for any repair indication.',
+          'The BPC-157 researchers measured tendon strength and limb function after an Achilles tendon injury in rats (PMID 14554208). The experiment cannot establish whether people recover faster.',
+          'In a fibroblast assay, TB-500 itself did not significantly improve gap closure compared with the control. Only its breakdown product Ac-LKKTE did (PMID 38382158). Results for full-length thymosin β4 cannot establish the effects of this fragment.',
         ],
       },
     ],
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'These are complementary research tools, not interchangeable ones: BPC-157’s evidence centers on angiogenesis and GI/tendon cytoprotection, TB-500’s on actin regulation and cell migration. For both, the strongest data is preclinical, and human efficacy/safety for repair endpoints remains unestablished. Treat any comparison as a mechanistic contrast, not a clinical recommendation.',
+        'Neither paper tested the two compounds together. The results cannot establish a combined effect or show that either compound improves healing in people. This comparison is for research and education only.',
       ],
     },
     faqs: [
-      { q: 'What is the difference between BPC-157 and TB-500?', a: 'BPC-157 is a 15-amino-acid stable gastric peptide studied for angiogenesis (via VEGFR2) and cytoprotection, with a research focus on tendon, ligament, and GI repair. TB-500 is a synthetic fragment of thymosin β4 that sequesters G-actin and is studied for cell migration and cytoskeletal regulation. They act through different mechanisms.' },
-      { q: 'Are BPC-157 and TB-500 used together?', a: 'They are sometimes studied in combination because they target different parts of the repair process — BPC-157 on angiogenesis/cytoprotection and TB-500 on actin-driven cell migration. This is a mechanistic rationale; controlled human data on the combination does not exist. This page is a research reference, not a protocol.' },
-      { q: 'Is BPC-157 or TB-500 FDA-approved?', a: 'Neither is FDA-approved for any indication. Both are research compounds, and both are prohibited in sport by the World Anti-Doping Agency. Most published evidence for either is from animal models.' },
-      { q: 'Is TB-500 the same as thymosin β4?', a: 'TB-500 is a synthetic peptide based on thymosin β4 — typically representing the actin-binding region (the LKKTETQ motif) rather than the full 43-residue protein. Research framing should distinguish the marketed fragment from native thymosin β4.' },
+      { q: 'What is the difference between BPC-157 and TB-500?', a: 'BPC-157 is a 15-residue peptide studied in animal models of tissue injury. TB-500 is an acetylated fragment of thymosin β4. In the featured cell study only its breakdown product Ac-LKKTE significantly improved gap closure.' },
+      { q: 'Are BPC-157 and TB-500 used together?', a: 'Neither featured study tested the combination. Their findings cannot establish a benefit from combining the compounds. This page is a research reference, not a protocol.' },
+      { q: 'Is BPC-157 or TB-500 FDA-approved?', a: 'Neither is FDA-approved for any indication. Both are research compounds and prohibited in sport by the World Anti-Doping Agency.' },
+      { q: 'Is TB-500 the same as thymosin β4?', a: 'No. The TB-500 study tested the acetylated seven-residue fragment Ac-LKKTETQ. Full-length thymosin β4 has 43 residues. Studies of one cannot establish the effects of the other.' },
     ],
     relatedAreas: ['wound-healing'],
     about: [{ name: 'BPC-157' }, { name: 'TB-500', alternateName: 'Thymosin beta-4 fragment' }],
@@ -373,9 +417,9 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Agonism class', a: 'Triple agonist', b: 'Dual agonist ("twincretin")' },
       { dim: 'Developer', a: 'Eli Lilly (LY3437943)', b: 'Eli Lilly' },
       { dim: 'Approval status', a: 'Investigational (Phase 3 — TRIUMPH program)', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
-      { dim: 'Peak weight ↓ (trial)', a: '~24% (Phase 2, 48 wk, highest dose)', b: '~22.5% (SURMOUNT-1, 72 wk, 15 mg)' },
+      { dim: 'Mean weight change in separate trials', a: weightSummary('retatrutide'), b: weightSummary('tirzepatide') },
       { dim: 'Glucagon arm', a: 'Adds energy expenditure + hepatic lipolysis', b: 'None' },
-      { dim: 'Maturity of evidence', a: 'Phase 2 complete; Phase 3 ongoing', b: 'Multiple completed Phase 3 trials' },
+      { dim: 'Maturity of evidence', a: 'Phase 3 results reported in TRIUMPH-4', b: 'Multiple completed Phase 3 trials' },
     ],
     columnSections: [
       {
@@ -396,7 +440,7 @@ export const COMPARISONS: Comparison[] = [
             points: [
               'Increases energy expenditure beyond appetite suppression alone',
               'Promotes hepatic lipolysis — studied for liver-fat reduction',
-              'Proposed basis for the larger weight reduction seen in Phase 2',
+              'Researchers are studying how glucagon signaling affects energy expenditure',
               'Requires careful glycemic balancing against GLP-1/GIP insulinotropic effects',
             ],
           },
@@ -404,9 +448,9 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     trials: [
-      { name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk', endpoint: 'Mean body-weight change', result: '~24% vs ~2% (placebo)', note: 'Jastreboff et al., NEJM 2023; highest-dose arm' },
-      { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
-      { name: 'TRIUMPH-4', arm: 'Retatrutide 12 mg', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−28.7% vs −2.1% (placebo)', note: 'Efficacy estimand, NCT05931367. Treatment-policy analysis: −23.7% vs −4.6% (PMID 43001755).' },
+      retatrutidePhase2,
+      weightTrial('tirzepatide', 'Tirzepatide'),
+      weightTrial('retatrutide', 'Retatrutide'),
     ],
     verdict: {
       title: 'What the evidence supports',
@@ -415,8 +459,8 @@ export const COMPARISONS: Comparison[] = [
       ],
     },
     faqs: [
-      { q: 'What is the difference between retatrutide and tirzepatide?', a: 'Tirzepatide is a dual agonist of the GIP and GLP-1 receptors. Retatrutide is a triple agonist that adds glucagon-receptor agonism on top of GIP/GLP-1. The glucagon arm is associated with increased energy expenditure and hepatic lipolysis, and is the proposed basis for retatrutide’s larger weight-loss in Phase 2.' },
-      { q: 'Is retatrutide more effective than tirzepatide for weight loss?', a: 'In Phase 2, retatrutide reported ~24% mean body-weight reduction at the highest dose, exceeding tirzepatide’s pivotal SURMOUNT-1 result (~22.5%). However, these are separate trials at different durations and stages — not a head-to-head comparison. Individual responses vary.' },
+      { q: 'What is the difference between retatrutide and tirzepatide?', a: 'Tirzepatide activates the GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor. Separate placebo-controlled trials cannot isolate the contribution of that third receptor to weight change.' },
+      { q: 'Is retatrutide more effective than tirzepatide for weight loss?', a: 'TRIUMPH-4 and SURMOUNT-1 each compared one drug with placebo. TRIUMPH-4 enrolled adults with painful knee osteoarthritis and followed them for 68 weeks. SURMOUNT-1 followed a different population for 72 weeks. These trials cannot establish which drug causes more weight loss.' },
       { q: 'Is retatrutide FDA-approved?', a: 'No. Retatrutide (LY3437943) is investigational and in Phase 3 trials (the TRIUMPH program). Tirzepatide is FDA-approved as Mounjaro (type 2 diabetes, 2022) and Zepbound (chronic weight management, 2023).' },
       { q: 'What does glucagon-receptor agonism add?', a: 'Beyond the appetite suppression and glycemic control of GLP-1/GIP, glucagon-receptor agonism is studied for increased energy expenditure and hepatic lipolysis (liver-fat reduction). The trade-off is that glucagon can raise glucose, so a triple agonist must balance it against the insulinotropic GLP-1/GIP signals.' },
     ],
@@ -855,7 +899,7 @@ export const COMPARISONS: Comparison[] = [
     bSlug: 'mots-c',
     aName: 'Epitalon',
     bName: 'MOTS-c',
-    aPill: 'Pineal tetrapeptide · telomeres',
+    aPill: 'Synthetic tetrapeptide · telomeres',
     bPill: 'Mitochondrial peptide · metabolism',
     metaTitle:
       'Epitalon vs MOTS-c — Telomere vs Mito',
@@ -871,35 +915,34 @@ export const COMPARISONS: Comparison[] = [
     breadcrumb: { label: 'Longevity Peptides', href: '/longevity-peptides' },
     headline: 'telomere maintenance versus mitochondrial metabolism',
     intro: [
-      'Epitalon and MOTS-c are both studied under the longevity banner, but they act on entirely different aging mechanisms — telomere maintenance versus mitochondrial energy metabolism.',
+      'The featured Epitalon paper measured telomeres in cultured cells. The MOTS-c paper measured insulin sensitivity in mice. Neither study measured how long people lived.',
     ],
     atAGlance: [
-      { dim: 'Structure', a: 'Tetrapeptide (AEDG), pineal-derived', b: 'Mitochondrial-derived peptide (16 aa)' },
-      { dim: 'Primary mechanism', a: 'Reported telomerase induction and telomere lengthening (cell culture)', b: 'Mitochondrial / AMPK metabolic regulation' },
-      { dim: 'Longevity rationale', a: 'Replicative lifespan, circadian / pineal axis', b: 'Metabolic healthspan, exercise mimetic' },
-      { dim: 'Originating research', a: 'Khavinson group (St. Petersburg)', b: 'Mitochondrial-derived-peptide field (USC / Cohen lab)' },
+      { dim: 'Structure', a: 'Synthetic tetrapeptide (AEDG)', b: 'Mitochondrial peptide (16 residues)' },
+      { dim: 'Featured model', a: 'Normal cells and breast cancer cell lines', b: 'Aging and diet models in mice' },
+      { dim: 'Measured outcomes', a: 'Telomere length and maintenance pathways', b: 'Insulin sensitivity and diet-induced obesity' },
       { dim: 'Evidence stage', a: 'Preclinical (cell culture, rodent); no large human trials', b: 'Preclinical (largely rodent / cell)' },
       { dim: 'Status', a: 'Research compound', b: 'Research compound' },
     ],
     proseSections: [
       {
-        title: 'Two routes to the same banner',
+        title: 'What these studies tell us about aging',
         paragraphs: [
-          'Epitalon (AEDG), a pineal-derived tetrapeptide developed by Khavinson’s group, is studied for upregulating the telomerase catalytic subunit and lengthening telomeres. The 2003 fibroblast study (PMID 12937682) reported telomerase activity and about 33% longer mean telomeres; it did not show cells carried past the Hayflick limit. A 2025 cell-culture study from another laboratory (PMID 40908429) reported telomere lengthening via hTERT in normal lines and via ALT in breast-cancer lines. Its research rationale is telomere maintenance and the pineal / circadian axis; both rest on preclinical data.',
-          'MOTS-c is a mitochondrial-derived peptide studied for metabolic regulation — AMPK activation and an exercise-mimetic signal reported to shift insulin sensitivity and metabolic flexibility in animal models. So the two address aging from opposite ends: Epitalon at the replicative / telomere level, MOTS-c at the mitochondrial / metabolic level.',
+          'An early fibroblast study reported telomerase activity and longer telomeres (PMID 12937682). A later study linked lengthening to different pathways in normal cells and breast cancer cell lines (PMID 40908429). The journal replaced Figures 1–3 in a correction (PMID 41240216).',
+          'The MOTS-c researchers studied insulin sensitivity in mice as they aged and in mice fed a high-fat diet (PMID 25738459). Preventing insulin resistance in those models cannot establish whether the peptide treats metabolic disease in people.',
         ],
       },
     ],
     verdict: {
       title: 'What the comparison comes down to',
       paragraphs: [
-        'These are not substitutes — they target different aging mechanisms. Epitalon is studied for telomere maintenance (preclinical; its evidence is concentrated in a single research tradition, and there are no large human trials); MOTS-c’s is mitochondrial / metabolic regulation (largely preclinical). Both are research compounds, neither is FDA-approved. This page is a research and educational reference.',
+        'A change in telomere length or insulin sensitivity cannot establish a human lifespan benefit. Both compounds remain investigational and neither is FDA-approved. This page is a research and educational reference.',
       ],
     },
     faqs: [
-      { q: 'What is the difference between Epitalon and MOTS-c?', a: 'Epitalon (AEDG) is a pineal-derived tetrapeptide studied for telomerase upregulation and telomere length. MOTS-c is a mitochondrial-derived peptide studied for metabolic regulation via AMPK as an exercise-mimetic signal. They target different aging mechanisms.' },
-      { q: 'How strong is the evidence for each?', a: 'Epitalon’s research is preclinical (cell culture and rodent) and concentrated in the Khavinson tradition, with one independent in-vitro replication (PMID 40908429) and no large human trials; MOTS-c data is largely preclinical (rodent and cell). Both should be read as early-stage.' },
-      { q: 'Can they be studied together?', a: 'Because they act on different mechanisms — telomere maintenance versus mitochondrial metabolism — they are distinct research questions. No study has tested them together, and nothing here is guidance for combined use. Research use only.' },
+      { q: 'What is the difference between Epitalon and MOTS-c?', a: 'Epitalon is a synthetic tetrapeptide studied in telomere research. MOTS-c is a mitochondrial peptide studied in metabolic research.' },
+      { q: 'How strong is the evidence for each?', a: 'The featured studies used cultured cells for Epitalon and mice for MOTS-c. Neither study can tell us whether the compound extends human lifespan.' },
+      { q: 'Can they be studied together?', a: 'Neither featured paper evaluated the combination. Their results cannot establish a combined effect. Research use only.' },
       { q: 'Are they FDA-approved?', a: 'No. Both are research compounds and not FDA-approved. This page is a research and educational reference, not medical advice.' },
     ],
     relatedAreas: ['longevity-aging', 'mitochondrial'],
@@ -1012,10 +1055,10 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Agonism class', a: 'Triple agonist', b: 'Mono-agonist' },
       { dim: 'Developer', a: 'Eli Lilly (LY3437943)', b: 'Novo Nordisk' },
       { dim: 'Approval status', a: 'Investigational (Phase 3 — TRIUMPH)', b: 'FDA approved (2017 T2D · 2021 obesity)' },
-      { dim: 'Peak weight ↓ (trial)', a: '~24% (Phase 2, 48 wk, 12 mg)', b: '~15% (STEP-1, 68 wk, 2.4 mg)' },
+      { dim: 'Mean weight change in separate trials', a: weightSummary('retatrutide'), b: weightSummary('semaglutide') },
       { dim: 'Extra vs GLP-1', a: 'GIP (insulinotropic) + glucagon (energy expenditure, liver fat)', b: '—' },
       { dim: 'Dosing', a: 'Once weekly (trial)', b: 'Once weekly (or daily oral)' },
-      { dim: 'Maturity of evidence', a: 'Phase 2 complete; Phase 3 ongoing', b: 'Multiple completed Phase 3 + CV outcomes' },
+      { dim: 'Maturity of evidence', a: 'Phase 3 results reported in TRIUMPH-4', b: 'Multiple completed Phase 3 + CV outcomes' },
     ],
     columnSections: [
       {
@@ -1037,26 +1080,26 @@ export const COMPARISONS: Comparison[] = [
               'GIP: a complementary insulinotropic and adipose signal',
               'Glucagon: raises energy expenditure beyond appetite suppression',
               'Glucagon: promotes hepatic lipolysis — studied for liver-fat reduction',
-              'The proposed basis for the larger Phase 2 weight reduction',
+              'Researchers are studying how glucagon signaling affects energy expenditure',
             ],
           },
         ],
       },
     ],
     trials: [
-      { name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk', endpoint: 'Mean body-weight change', result: '~24% vs ~2% (placebo)', note: 'Jastreboff et al., NEJM 2023; highest-dose arm' },
-      { name: 'STEP-1', arm: 'Semaglutide 2.4 mg', n: '1961', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−14.9% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Wegovy' },
-      { name: 'TRIUMPH-4', arm: 'Retatrutide 12 mg', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−28.7% vs −2.1% (placebo)', note: 'Efficacy estimand, NCT05931367. Treatment-policy analysis: −23.7% vs −4.6% (PMID 43001755).' },
+      retatrutidePhase2,
+      weightTrial('semaglutide', 'Semaglutide'),
+      weightTrial('retatrutide', 'Retatrutide'),
     ],
     verdict: {
       title: 'What the evidence supports — and what it doesn’t',
       paragraphs: [
-        'TRIUMPH-4 compared retatrutide with placebo in adults with painful knee osteoarthritis. Its results cannot establish superiority over semaglutide in STEP-1. Semaglutide has FDA-approved indications. Retatrutide remains investigational. Trial averages cannot predict an individual response.',
+        'TRIUMPH-4 compared retatrutide with placebo in adults with painful knee osteoarthritis. Its results cannot establish superiority over semaglutide in STEP 1. Semaglutide has FDA-approved indications. Retatrutide remains investigational. Trial averages cannot predict an individual response.',
       ],
     },
     faqs: [
       { q: 'What is the difference between retatrutide and semaglutide?', a: 'Semaglutide activates only the GLP-1 receptor. Retatrutide activates three receptors — GIP, GLP-1, and glucagon. The added GIP and glucagon arms are associated with a complementary insulin signal, increased energy expenditure, and hepatic fat reduction, and are the proposed basis for retatrutide’s larger Phase 2 weight loss.' },
-      { q: 'Is retatrutide better than semaglutide for weight loss?', a: 'In Phase 2, retatrutide reported ~24% mean weight reduction at the highest dose versus semaglutide’s ~15% in STEP-1 — but across different trials, not a direct comparison. It is premature to call one superior on head-to-head evidence, because none exists yet.' },
+      { q: 'Is retatrutide better than semaglutide for weight loss?', a: 'TRIUMPH-4 and STEP 1 both measured weight change over 68 weeks. They enrolled different populations and compared each drug with placebo. The difference between trial averages cannot establish superiority.' },
       { q: 'Is retatrutide FDA-approved?', a: 'No. Retatrutide (LY3437943) is investigational and in Phase 3 (the TRIUMPH program). Semaglutide is FDA-approved as Ozempic, Rybelsus, and Wegovy.' },
       { q: 'What does the glucagon receptor add over GLP-1?', a: 'Beyond GLP-1’s appetite and glycemic effects, glucagon-receptor agonism is studied for increased energy expenditure and hepatic lipolysis (liver-fat reduction). The trade-off is that glucagon can raise glucose, so a triple agonist must balance it against the insulinotropic GLP-1/GIP signals.' },
     ],
@@ -1263,7 +1306,7 @@ export const COMPARISONS: Comparison[] = [
     bSlug: 'ghk-cu',
     aName: 'BPC-157',
     bName: 'GHK-Cu',
-    aPill: 'Gastric pentadecapeptide · systemic repair',
+    aPill: 'Pentadecapeptide · tissue injury models',
     bPill: 'Copper tripeptide · skin & ECM',
     metaTitle:
       'BPC-157 vs GHK-Cu — Repair vs Remodeling',
@@ -1278,9 +1321,9 @@ export const COMPARISONS: Comparison[] = [
     ],
     updated: '2026-09-01',
     breadcrumb: { label: 'Healing & Repair', href: '/catalog/category/healing-repair' },
-    headline: 'systemic repair versus skin & matrix remodeling',
+    headline: 'tendon injury models and skin research',
     intro: [
-      'BPC-157 and GHK-Cu are often grouped under “recovery” or “regeneration,” but they are quite different molecules doing different jobs in different tissue — a systemic injury-repair peptide versus a copper-carrying skin and matrix signal. Grouping them by outcome hides how little they share by mechanism.',
+      'What counts as evidence of repair? The featured BPC-157 study measured tendon strength and limb function in rats. The GHK-Cu study measured a collagen signal in cells and isolated skin. Neither measured recovery in people.',
     ],
     atAGlance: [
       { dim: 'Structure', a: '15-aa pentadecapeptide (gastric-derived)', b: 'Copper-bound tripeptide (Gly-His-Lys)' },
@@ -1288,13 +1331,13 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Target tissue', a: 'Tendon, ligament, muscle, GI tract (systemic)', b: 'Skin, extracellular matrix, hair follicle' },
       { dim: 'Typical route (research)', a: 'Injected / oral (systemic)', b: 'Topical / local (also injectable)' },
       { dim: 'Best-studied for', a: 'Musculoskeletal and gut repair', b: 'Collagen / elastin synthesis, wound healing, skin aging' },
-      { dim: 'Evidence base', a: 'Preclinical (largely rodent, one main group); no controlled human trials', b: 'Extensive dermatologic / cosmetic literature, incl. human topical data' },
+      { dim: 'Evidence base', a: 'Mostly animal studies and small uncontrolled human reports', b: 'Cell and skin models, plus human studies of topical formulations' },
       { dim: 'Status', a: 'Research compound — not FDA-approved', b: 'Cosmetic ingredient (Copper Tripeptide-1) / research' },
-      { dim: 'Molecular weight', a: '1419.5 Da', b: '401.9 Da' },
+      verifiedMassRow('bpc-157', 'ghk-cu'),
     ],
     columnSections: [
       {
-        title: 'Two different repair mechanisms',
+        title: 'Proposed mechanisms in experimental models',
         columns: [
           {
             heading: 'BPC-157 — perfusion-led',
@@ -1303,7 +1346,7 @@ export const COMPARISONS: Comparison[] = [
               'Attributed to VEGFR2–Akt–eNOS activation → nitric-oxide-dependent angiogenesis',
               'Studied for new-vessel formation in poorly vascularized tissue like tendon',
               'Cytoprotective effects prominent in gastrointestinal models',
-              'Acts systemically — the interest is injury repair, not cosmetics',
+              'Small human reports lack control groups, so they cannot establish benefit',
             ],
           },
           {
@@ -1323,21 +1366,21 @@ export const COMPARISONS: Comparison[] = [
       {
         title: 'Different molecules, different evidence',
         paragraphs: [
-          'BPC-157 is a 15-residue peptide derived from a protective protein in gastric juice, studied as a systemic pro-angiogenic and cytoprotective agent — its repair effects are attributed largely to the VEGFR2–Akt–eNOS pathway and nitric-oxide signaling, with the most-replicated results in tendon, ligament, and gastrointestinal models. The honest caveat is evidence quality: essentially all of it is preclinical, much from a single research group, with no controlled human trials.',
-          'GHK-Cu is a different kind of molecule and a different kind of literature. It is the copper complex of the tripeptide glycyl-histidyl-lysine, first isolated from human plasma in 1973, and it works by delivering copper and shifting the expression of extracellular-matrix and antioxidant genes. Its evidence is concentrated in dermatology and cosmetics — including human topical data — where it is a reference “copper peptide” (INCI Copper Tripeptide-1) for collagen support, wound healing, and skin aging. So the two overlap only at the vaguest level (“repair”): one is a systemic injury peptide with thin human data, the other a topical skin/matrix signal with a deeper cosmetic record.',
+          'In a rat model of Achilles tendon injury, researchers reported stronger tendons and better limb function with BPC-157 than in controls. The small human reports described in the monograph lack a control group. They cannot separate a treatment effect from recovery over time.',
+          'The GHK-Cu researchers tested combinations with hyaluronic acid in cultured fibroblasts and isolated skin. A larger collagen IV signal in those samples cannot tell us how skin looks or heals in people, or how much of the effect came from GHK-Cu alone.',
         ],
       },
     ],
     verdict: {
       title: 'What the comparison comes down to',
       paragraphs: [
-        'These are complementary tools for different questions, not substitutes. BPC-157 is studied for systemic tissue and gut repair through angiogenesis and nitric-oxide signaling, with a preclinical-only evidence base. GHK-Cu is the reference copper peptide for skin and extracellular-matrix remodeling, with a much deeper dermatologic and cosmetic literature. Neither is an FDA-approved drug — GHK-Cu is a cosmetic ingredient, BPC-157 a research compound — and grouping them as one “recovery” category obscures how differently they act. This page is a research and educational reference.',
+        'Tendon strength in rats and collagen IV in skin samples answer different research questions. These studies cannot establish a benefit in people or rank the two compounds. This page is a research and educational reference.',
       ],
     },
     faqs: [
-      { q: 'What is the difference between BPC-157 and GHK-Cu?', a: 'BPC-157 is a 15-amino-acid peptide studied for systemic tissue repair — tendon, ligament, and gut — through angiogenesis (the VEGFR2–Akt–eNOS pathway) and nitric-oxide signaling. GHK-Cu is a copper-bound tripeptide studied for skin and extracellular-matrix remodeling (collagen, elastin) and wound healing. Different structures, mechanisms, and target tissue.' },
+      { q: 'What is the difference between BPC-157 and GHK-Cu?', a: 'BPC-157 is a 15-amino-acid peptide studied in models of tissue injury. GHK-Cu is a copper-bound tripeptide studied in skin and extracellular matrix research.' },
       { q: 'Are BPC-157 and GHK-Cu used together?', a: 'Because they act on different tissue by different mechanisms, they are sometimes discussed together in “recovery” contexts, but there is no controlled human data on the combination. This page is a research reference, not a protocol.' },
-      { q: 'Which has stronger evidence?', a: 'They have different kinds of evidence. GHK-Cu has an extensive dermatologic and cosmetic literature, including human topical studies. BPC-157’s evidence is almost entirely preclinical (mostly rodent, much from a single group), with no controlled human trials. Neither is an approved drug.' },
+      { q: 'Which has stronger evidence?', a: 'The evidence depends on the outcome. Small uncontrolled reports of BPC-157 in people cannot establish a treatment effect. Studies of topical GHK-Cu formulations cannot answer whether either peptide improves tendon healing.' },
       { q: 'Is either FDA-approved?', a: 'No. BPC-157 is a research compound and is not FDA-approved for any use. GHK-Cu is used as a cosmetic ingredient (Copper Tripeptide-1), not an approved drug. This page is a research and educational reference.' },
     ],
     relatedAreas: ['wound-healing', 'skin-hair'],
@@ -1376,7 +1419,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Mechanism', a: 'Amylin (cagrilintide) + GLP-1 (semaglutide)', b: 'GIP + GLP-1 co-agonism' },
       { dim: 'Developer', a: 'Novo Nordisk', b: 'Eli Lilly' },
       { dim: 'Dosing', a: 'Once weekly (injectable)', b: 'Once weekly (injectable)' },
-      { dim: 'Peak weight ↓ (trial)', a: '~20.4% (REDEFINE 1, 68 wk; up to 22.7% w/ full adherence)', b: '~22.5% (SURMOUNT-1, 72 wk, 15 mg)' },
+      { dim: 'Mean weight change in separate trials', a: '−20.4% (REDEFINE 1 · 68 weeks)', b: weightSummary('tirzepatide') },
       { dim: 'Approval status', a: 'Investigational (Phase 3 REDEFINE)', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
       { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: '39-aa peptide, MW 4813.5' },
       { dim: 'Maturity of evidence', a: 'Phase 3 program reporting', b: 'Multiple completed Phase 3 + CV/OSA data' },
@@ -1385,25 +1428,25 @@ export const COMPARISONS: Comparison[] = [
       {
         title: 'Combine two, or engineer one',
         paragraphs: [
-          'Tirzepatide is a single 39-residue peptide designed to hit two incretin receptors at once — GIP and GLP-1 — and it is the approved benchmark, with ~22.5% mean weight loss in SURMOUNT-1 and a full Phase 3 record behind it. CagriSema takes the opposite route: instead of one multi-receptor molecule, Novo Nordisk combines two of its existing peptides in a single weekly injection — the amylin analog cagrilintide and the GLP-1 agonist semaglutide — pairing two different satiety systems.',
-          'In the Phase 3 REDEFINE 1 trial, CagriSema produced roughly 20.4% mean weight loss over 68 weeks (up to 22.7% under a full-adherence analysis) — clearly beating semaglutide alone (14.9%) and cagrilintide alone (11.5%), which is the proof that the amylin arm adds real effect. But it landed close to tirzepatide’s figure rather than above it, and below the ~25% the market had priced in. So the honest read is two comparably powerful approaches: an approved single molecule versus an investigational two-peptide combination.',
+          'Tirzepatide activates both GIP and GLP-1 receptors in one molecule. CagriSema combines two peptides, the amylin analog cagrilintide and the GLP-1 receptor agonist semaglutide.',
+          'REDEFINE 1 compared CagriSema with its individual components and placebo over 68 weeks. SURMOUNT-1 compared tirzepatide with placebo over 72 weeks. The treatment-policy and treatment-regimen estimates include participants who stopped treatment.',
         ],
       },
     ],
     trials: [
       { name: 'REDEFINE 1', arm: 'CagriSema vs sema 2.4 vs cagri 2.4', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change (obesity, no diabetes)', result: '−20.4% vs −14.9% (sema) vs −11.5% (cagri) vs −3.0% (placebo)', note: 'Treatment-policy estimand; up to −22.7% under full adherence' },
-      { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
+      weightTrial('tirzepatide', 'Tirzepatide'),
       { name: 'REDEFINE 2', arm: 'CagriSema (type 2 diabetes)', n: '1206', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−13.7% vs −3.4% (placebo)', note: 'Diabetes population — smaller loss, as expected for the class' },
     ],
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'These are two strong, comparably effective strategies rather than a clear winner. Tirzepatide is the FDA-approved single-molecule dual agonist with the deeper evidence base; CagriSema is the investigational two-peptide combination that clearly beats its own components but did not decisively exceed tirzepatide, and came in under lofty expectations. Note that REDEFINE and SURMOUNT are separate trials — this is a cross-trial comparison, not a head-to-head. These are population means, not predictions for any individual.',
+        'REDEFINE 1 found greater mean weight loss with CagriSema than with either component alone. It did not include a tirzepatide arm. Comparing its average with SURMOUNT-1 cannot establish equivalence or superiority, or predict an individual outcome.',
       ],
     },
     faqs: [
       { q: 'What is the difference between CagriSema and tirzepatide?', a: 'Tirzepatide is one synthetic molecule that activates two receptors (GIP and GLP-1). CagriSema is a fixed combination of two separate peptides — cagrilintide (an amylin analog) and semaglutide (a GLP-1 agonist). Both aim to exceed semaglutide’s weight loss, by different means: engineering one multi-receptor molecule versus combining two.' },
-      { q: 'Which produces more weight loss?', a: 'They are close. In REDEFINE 1, CagriSema reported ~20.4% mean weight loss over 68 weeks (up to 22.7% with full adherence); tirzepatide reported ~22.5% in SURMOUNT-1 over 72 weeks. These are different trials, not a head-to-head, so the numbers should not be read as a direct ranking.' },
+      { q: 'Which produces more weight loss?', a: 'REDEFINE 1 followed participants for 68 weeks and SURMOUNT-1 for 72 weeks. Neither trial directly compared CagriSema and tirzepatide, so these results cannot establish which produces greater weight loss.' },
       { q: 'Is CagriSema FDA-approved?', a: 'No. CagriSema is investigational and in the Phase 3 REDEFINE program. Tirzepatide is FDA-approved as Mounjaro (type 2 diabetes) and Zepbound (weight management).' },
       { q: 'Why did CagriSema “disappoint” if it beat semaglutide?', a: 'It clearly beat semaglutide and cagrilintide alone, confirming the combination works. The disappointment was relative to expectations — the market had anticipated ~25% weight loss, and ~20.4% fell short of that bar while still being a strong absolute result. This page is a research and educational reference.' },
     ],
@@ -1436,17 +1479,17 @@ export const COMPARISONS: Comparison[] = [
     breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
     headline: 'the combination versus the triple agonist',
     intro: [
-      'CagriSema and retatrutide are the two most-watched next-generation obesity candidates, and they represent opposite bets. Novo Nordisk combines two existing peptides (amylin plus GLP-1); Eli Lilly engineers a single molecule that hits three receptors (GIP, GLP-1, and glucagon). Both are investigational, and their reported numbers sit at the top of the field.',
+      'CagriSema combines two peptides that target amylin and GLP-1 receptors. Retatrutide is a single peptide that activates GIP, GLP-1 and glucagon receptors. The studies below measured weight change over different periods.',
     ],
     atAGlance: [
       { dim: 'Strategy', a: 'Combine two peptides', b: 'One molecule, three receptors' },
       { dim: 'Mechanism', a: 'Amylin (cagrilintide) + GLP-1 (semaglutide)', b: 'GIP + GLP-1 + glucagon' },
       { dim: 'Developer', a: 'Novo Nordisk', b: 'Eli Lilly (LY3437943)' },
-      { dim: 'Peak weight ↓ (trial)', a: '~20.4% (REDEFINE 1, 68 wk; up to 22.7% adherence)', b: '~24% (Phase 2, 48 wk, 12 mg)' },
+      { dim: 'Mean weight change in separate trials', a: '−20.4% (REDEFINE 1 · 68 weeks)', b: '−24.2% (Phase 2 · 12 mg · 48 weeks)' },
       { dim: 'Extra vs GLP-1', a: 'Amylin — a separate satiety pathway', b: 'GIP (insulinotropic) + glucagon (energy expenditure, liver fat)' },
       { dim: 'Approval status', a: 'Investigational (Phase 3 REDEFINE)', b: 'Investigational (Phase 3 TRIUMPH)' },
       { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: 'Single peptide, MW 4731.5' },
-      { dim: 'Maturity of evidence', a: 'Phase 3 reporting', b: 'Phase 2 complete; Phase 3 ongoing' },
+      { dim: 'Maturity of evidence', a: 'Phase 3 reporting', b: 'Phase 3 results reported in TRIUMPH-4' },
     ],
     columnSections: [
       {
@@ -1469,7 +1512,7 @@ export const COMPARISONS: Comparison[] = [
               'GIP: complementary insulinotropic and adipose signaling',
               'Glucagon: raises energy expenditure and mobilizes liver fat',
               'One engineered peptide activating all three receptors',
-              'Phase 2: ~24% over 48 weeks',
+              'The phase 2 obesity study measured weight change at 24 and 48 weeks',
             ],
           },
         ],
@@ -1477,18 +1520,18 @@ export const COMPARISONS: Comparison[] = [
     ],
     trials: [
       { name: 'REDEFINE 1', arm: 'CagriSema', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change (obesity)', result: '−20.4% vs −3.0% (placebo)', note: 'Beat semaglutide (−14.9%) and cagrilintide (−11.5%) alone' },
-      { name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk', endpoint: 'Mean body-weight change', result: '~24% vs ~2% (placebo)', note: 'Jastreboff et al., NEJM 2023; highest-dose arm' },
+      retatrutidePhase2,
       { name: 'Phase 3 programs', arm: 'REDEFINE (Novo) · TRIUMPH (Lilly)', duration: 'Ongoing', endpoint: 'Confirmatory efficacy/safety', result: 'Reporting — neither FDA-approved', note: 'Head-to-head trials between them have not been run' },
     ],
     verdict: {
       title: 'What the evidence supports — and what it doesn’t',
       paragraphs: [
-        'On the numbers reported so far, retatrutide’s ~24% (Phase 2, 48 weeks) edges CagriSema’s ~20.4% (Phase 3, 68 weeks) — but these are different trials at different stages, not a head-to-head, so the gap is suggestive at best. The more durable distinction is strategic: a two-peptide combination that can be built from proven parts versus a single triple-agonist molecule that adds glucagon-driven energy expenditure and liver-fat effects GLP-1/amylin do not. Both are investigational; neither is approved. Treat this as mechanism plus early data, not a ranking.',
+        'REDEFINE 1 compared CagriSema with its components and placebo. The phase 2 retatrutide study compared several doses with placebo. Neither study tested the two investigational compounds against each other.',
       ],
     },
     faqs: [
       { q: 'What is the difference between CagriSema and retatrutide?', a: 'CagriSema is a combination of two peptides — cagrilintide (amylin) and semaglutide (GLP-1). Retatrutide is a single molecule that activates three receptors — GIP, GLP-1, and glucagon. CagriSema adds a separate satiety pathway (amylin); retatrutide adds insulinotropic (GIP) and energy-expenditure/liver-fat (glucagon) mechanisms.' },
-      { q: 'Which causes more weight loss?', a: 'Reported figures put retatrutide at ~24% (Phase 2, 48 weeks) and CagriSema at ~20.4% (Phase 3 REDEFINE 1, 68 weeks). These come from separate trials at different stages, not a direct comparison — so it is premature to rank them.' },
+      { q: 'Which causes more weight loss?', a: 'REDEFINE 1 measured mean weight change at 68 weeks. The phase 2 retatrutide results shown here are from 48 weeks. Comparing those figures cannot establish which compound produces greater weight loss.' },
       { q: 'Are either approved?', a: 'No. Both are investigational and in Phase 3 — CagriSema in Novo Nordisk’s REDEFINE program, retatrutide in Eli Lilly’s TRIUMPH program. Neither is FDA-approved.' },
       { q: 'What does the glucagon arm give retatrutide that CagriSema lacks?', a: 'Glucagon-receptor agonism is studied for increased energy expenditure and hepatic (liver) fat reduction — effects that neither GLP-1 nor amylin provide directly. CagriSema’s advantage is being buildable from two already well-characterized peptides. This page is a research and educational reference.' },
     ],
@@ -1521,14 +1564,14 @@ export const COMPARISONS: Comparison[] = [
     breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
     headline: 'the glucagon dual versus the triple agonist',
     intro: [
-      'Survodutide and retatrutide share the receptor that sets them apart from semaglutide and tirzepatide — glucagon. Survodutide pairs glucagon with GLP-1 (a dual agonist); retatrutide adds GIP on top of both (a triple). Both are investigational, and the interesting question is what that third receptor actually buys — and where each one’s evidence is strongest.',
+      'Survodutide and retatrutide both activate glucagon and GLP-1 receptors. Retatrutide also activates the GIP receptor. The trials below measured different outcomes, including liver histology and body weight.',
     ],
     atAGlance: [
       { dim: 'Receptor targets', a: 'Glucagon-R + GLP-1R', b: 'GIP-R + GLP-1R + glucagon-R' },
       { dim: 'Agonism class', a: 'Dual agonist (glucagon/GLP-1)', b: 'Triple agonist' },
       { dim: 'Developer', a: 'Boehringer Ingelheim / Zealand (BI 456906)', b: 'Eli Lilly (LY3437943)' },
-      { dim: 'Distinctive program', a: 'MASH — FDA Breakthrough Therapy', b: 'Obesity — largest Phase 2 weight figure' },
-      { dim: 'Peak weight ↓ (trial)', a: 'Double-digit mean (Phase 2/3, dose-dependent)', b: '~24% (Phase 2, 48 wk, 12 mg)' },
+      { dim: 'Distinctive program', a: 'MASH — FDA Breakthrough Therapy', b: 'Obesity and knee osteoarthritis in TRIUMPH-4' },
+      { dim: 'Weight study', a: 'SYNCHRONIZE-1 · 76 weeks', b: 'Phase 2 · 48 weeks' },
       { dim: 'Shared glucagon rationale', a: 'Energy expenditure + hepatic-fat mobilization', b: 'Energy expenditure + hepatic-fat mobilization' },
       { dim: 'Extra receptor', a: '— (no GIP)', b: 'GIP — complementary insulinotropic/adipose signal' },
       { dim: 'Approval status', a: 'Investigational (Phase 3 SYNCHRONIZE)', b: 'Investigational (Phase 3 TRIUMPH)' },
@@ -1539,25 +1582,25 @@ export const COMPARISONS: Comparison[] = [
         title: 'What the third receptor adds',
         paragraphs: [
           'Both molecules recruit glucagon for the same reasons: on top of GLP-1’s appetite and glycemic effects, glucagon-receptor activation is studied for raising energy expenditure and mobilizing fat from the liver. That shared logic is why survodutide’s standout data is in the liver — in a Phase 2 MASH trial (NEJM 2024), 62% of patients on the 4.8 mg dose achieved MASH improvement without worsening fibrosis versus 14% on placebo, with fibrosis improvement up to ~52% — earning it FDA Breakthrough Therapy designation for MASH.',
-          'Retatrutide keeps the glucagon and GLP-1 arms and adds a third receptor, GIP, which contributes a complementary insulinotropic and adipose signal. Its headline is weight: ~24% mean reduction at the highest Phase 2 dose, the largest reported for the incretin class. So the practical contrast is emphasis — survodutide is the glucagon/GLP-1 dual with the strongest liver-disease evidence, retatrutide the triple with the largest weight figure. Whether the added GIP is worth the extra complexity is exactly what the two Phase 3 programs are meant to answer.',
+          'The retatrutide phase 2 obesity trial measured weight change. The survodutide MASH trial assessed liver tissue. Neither study can isolate the effect of adding GIP receptor activity.',
         ],
       },
     ],
     trials: [
       { name: 'Survodutide MASH Phase 2', arm: 'Survodutide 4.8 mg', n: '293', duration: '48 wk', endpoint: 'MASH improvement, no worsening fibrosis', result: '62% vs 14% (placebo)', note: 'NEJM 2024; fibrosis improvement up to ~52% vs ~26%' },
-      { name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk', endpoint: 'Mean body-weight change', result: '~24% vs ~2% (placebo)', note: 'Jastreboff et al., NEJM 2023; highest-dose arm' },
+      retatrutidePhase2,
       { name: 'SYNCHRONIZE-1', arm: 'Survodutide (up to 6 mg)', duration: '76 wk', endpoint: 'Mean body-weight change (obesity, no diabetes)', result: 'Up to −16.6% vs −3.2% (placebo)', note: 'Phase 3, efficacy estimand; reported 2026. Neither drug is FDA-approved and no head-to-head between them has been run' },
     ],
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'These are close cousins that emphasize different endpoints. Survodutide, the glucagon/GLP-1 dual, has the strongest liver-disease signal — its MASH data is what earned Breakthrough designation. Retatrutide, the triple, adds GIP and reports the largest weight reduction in the class. Both are investigational, both rely on the glucagon arm for energy expenditure and liver fat, and there is no head-to-head trial between them — so the comparison is one of mechanism and program focus, not a settled ranking. These are population means, not individual predictions.',
+        'Changes in liver histology and body weight answer different questions. The separate obesity trials also differ in duration and participants. Their group averages cannot rank these compounds or predict individual outcomes.',
       ],
     },
     faqs: [
       { q: 'What is the difference between survodutide and retatrutide?', a: 'Survodutide is a glucagon/GLP-1 dual agonist; retatrutide adds a third receptor, GIP, making it a GIP/GLP-1/glucagon triple agonist. Both use the glucagon arm for energy expenditure and liver-fat reduction. Survodutide’s strongest data is in MASH (fatty liver disease); retatrutide’s is the largest weight loss reported for the class.' },
       { q: 'Which is better for fatty liver (MASH)?', a: 'Survodutide has the more advanced dedicated liver program — in a Phase 2 MASH trial (NEJM 2024) 62% on the 4.8 mg dose achieved MASH improvement without worsening fibrosis versus 14% on placebo, and it holds FDA Breakthrough Therapy designation for MASH. Retatrutide is also studied for hepatic fat but is framed primarily around weight.' },
-      { q: 'Which causes more weight loss?', a: 'Retatrutide reported ~24% mean weight loss at the highest Phase 2 dose, the largest for the incretin class. Survodutide has reported double-digit mean reductions. These come from separate trials, not a head-to-head, and both are still in Phase 3.' },
+      { q: 'Which causes more weight loss?', a: 'SYNCHRONIZE-1 and the phase 2 retatrutide study measured weight change in separate populations over different periods. Neither trial directly compared these two compounds.' },
       { q: 'Are either FDA-approved?', a: 'No. Both are investigational — survodutide (Boehringer Ingelheim / Zealand) in the SYNCHRONIZE program and retatrutide (Eli Lilly) in TRIUMPH. Neither is FDA-approved. This page is a research and educational reference.' },
     ],
     relatedAreas: ['weight-loss'],
@@ -1597,7 +1640,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Molecular basis', a: 'Oxyntomodulin-based (natural dual hormone)', b: 'Chimeric GIP/GLP-1, de novo design' },
       { dim: 'Developer', a: 'Eli Lilly / Innovent (IBI362)', b: 'Eli Lilly' },
       { dim: 'Approval status', a: 'Approved in China (NMPA, 2025); not FDA-approved', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
-      { dim: 'Peak weight ↓ (trial)', a: '~14.8% (GLORY-1, 6 mg, 48 wk; ~20% at 9 mg)', b: '~22.5% (SURMOUNT-1, 15 mg, 72 wk)' },
+      { dim: 'Mean weight change in separate trials', a: '−14.8% (GLORY-1 · 6 mg · 48 weeks)', b: weightSummary('tirzepatide') },
       { dim: 'Pivotal trial', a: 'GLORY-1 (Chinese adults)', b: 'SURMOUNT-1' },
       { dim: 'Molecular weight', a: '4476 Da', b: '4813.5 Da' },
     ],
@@ -1605,25 +1648,25 @@ export const COMPARISONS: Comparison[] = [
       {
         title: 'Glucagon or GIP — the partner matters',
         paragraphs: [
-          'Both drugs keep GLP-1 and add a second incretin-family receptor, but they choose differently. Tirzepatide pairs GLP-1 with GIP — a complementary insulinotropic and adipose signal — in a de-novo chimeric molecule, and in SURMOUNT-1 it reached ~22.5% mean weight loss, the benchmark for an approved agent. Mazdutide pairs GLP-1 with glucagon, and it is built on oxyntomodulin, the natural gut hormone that already activates both of those receptors on its own; the glucagon arm is studied for extra energy expenditure and liver-fat reduction rather than the insulin-side effect GIP contributes.',
+          'Tirzepatide pairs GLP-1 receptor activity with GIP receptor activity. Mazdutide is an oxyntomodulin analog that activates the GLP-1 and glucagon receptors. Researchers are studying how glucagon signaling affects energy expenditure and liver fat.',
           'The other real difference is where they are approved. Tirzepatide is FDA-approved in the United States. Mazdutide was approved first by China’s NMPA in 2025 — the first glucagon/GLP-1 dual agonist to reach any market — on the strength of the Phase 3 GLORY-1 trial, where the 6 mg dose produced ~14.8% mean weight loss over 48 weeks in Chinese adults (higher doses reached about 20%). It is not FDA-approved, and a head-to-head Phase 3 against semaglutide (GLORY-3) is underway, but none exists against tirzepatide.',
         ],
       },
     ],
     trials: [
       { name: 'GLORY-1', arm: 'Mazdutide 6 mg (and 4 mg)', n: '610', duration: '48 wk', endpoint: 'Mean body-weight change (Chinese adults)', result: '−14.8% (6 mg) · −12.0% (4 mg) vs −0.5% (placebo)', note: 'Basis for China NMPA approval; ~20% reported at 9 mg' },
-      { name: 'SURMOUNT-1', arm: 'Tirzepatide 15 mg', n: '2539', duration: '72 wk', endpoint: 'Mean body-weight change', result: '−22.5% vs −2.4% (placebo)', note: 'Pivotal obesity trial for Zepbound' },
+      weightTrial('tirzepatide', 'Tirzepatide'),
     ],
     verdict: {
       title: 'What the comparison comes down to',
       paragraphs: [
-        'Same class, different partner receptor and different market. Tirzepatide’s GIP pairing and de-novo design underpin the larger reported weight loss and its FDA approval; mazdutide’s glucagon pairing, built from oxyntomodulin, brings an energy-expenditure and liver-fat emphasis and made it the first glucagon/GLP-1 dual approved anywhere — in China. The trial figures come from separate studies in different populations, not a head-to-head, so they are not directly comparable. Neither the numbers nor the approvals make one universally superior; they answer somewhat different questions. This page is a research and educational reference.',
+        'GLORY-1 and SURMOUNT-1 followed different populations for different lengths of time. These studies cannot isolate the effect of choosing one receptor combination over the other. This page is a research and educational reference.',
       ],
     },
     faqs: [
       { q: 'What is the difference between mazdutide and tirzepatide?', a: 'Both are dual agonists that keep GLP-1 and add a second receptor — but mazdutide adds glucagon (for energy expenditure and liver-fat effects) while tirzepatide adds GIP (an insulinotropic and adipose signal). Mazdutide is built on the natural hormone oxyntomodulin; tirzepatide is a de-novo chimeric peptide.' },
       { q: 'Is mazdutide FDA-approved?', a: 'No. Mazdutide was approved by China’s NMPA in 2025 — first for weight management, then type 2 diabetes — making it the first glucagon/GLP-1 dual agonist approved anywhere. It is not FDA-approved; outside China it remains investigational. Tirzepatide is FDA-approved (Mounjaro, Zepbound).' },
-      { q: 'Which produces more weight loss?', a: 'Tirzepatide reported ~22.5% in SURMOUNT-1 (15 mg, 72 weeks). Mazdutide reported ~14.8% at 6 mg over 48 weeks in GLORY-1, with about 20% at the higher 9 mg dose. These are separate trials in different populations, not a head-to-head, so they are not directly comparable.' },
+      { q: 'Which produces more weight loss?', a: 'GLORY-1 followed participants for 48 weeks and SURMOUNT-1 for 72 weeks. The studies enrolled different populations and did not compare mazdutide directly with tirzepatide.' },
       { q: 'Why choose glucagon over GIP as the second receptor?', a: 'It is a design trade-off, not a settled answer. Glucagon agonism adds energy expenditure and liver-fat mobilization; GIP adds an insulinotropic and adipose signal. The two Phase 3 programs — and eventual head-to-head trials — are what will clarify which pairing wins for which endpoint. This page is a research and educational reference.' },
     ],
     relatedAreas: ['weight-loss'],
@@ -2202,7 +2245,7 @@ export const COMPARISONS: Comparison[] = [
     bSlug: 'ghk-cu',
     aName: 'TB-500',
     bName: 'GHK-Cu',
-    aPill: 'Tβ4 fragment · cell migration',
+    aPill: 'Thymosin β4 fragment · cell study',
     bPill: 'Copper tripeptide · ECM',
     metaTitle:
       'TB-500 vs GHK-Cu — Repair vs ECM Remodeling',
@@ -2217,42 +2260,36 @@ export const COMPARISONS: Comparison[] = [
     ],
     updated: '2026-09-01',
     breadcrumb: { label: 'Healing & Repair', href: '/catalog/category/healing-repair' },
-    headline: 'move the cells versus remodel the matrix',
+    headline: 'gap closure and collagen IV in laboratory studies',
     intro: [
-      'TB-500 and GHK-Cu both get filed under “repair,” but they do different jobs in different tissue. TB-500 mobilizes cells to a wound by regulating actin; GHK-Cu delivers copper and reshapes the extracellular matrix, mostly in skin. Together with BPC-157, they form a trio of repair peptides that are frequently grouped and rarely distinguished.',
+      'The TB-500 study measured how cells closed a gap in culture. The GHK-Cu study measured a collagen signal in cells and skin samples. Both studies require a close look at which substances the researchers tested.',
     ],
     atAGlance: [
-      { dim: 'Structure', a: 'Synthetic fragment of thymosin β4 (LKKTETQ motif)', b: 'Copper-bound tripeptide (Gly-His-Lys)' },
-      { dim: 'Primary mechanism', a: 'G-actin sequestration → directed cell migration', b: 'Copper delivery + ECM-remodeling gene modulation' },
-      { dim: 'Target tissue', a: 'Soft tissue, cardiac, dermal (systemic)', b: 'Skin, extracellular matrix, hair follicle' },
-      { dim: 'Best-studied for', a: 'Cell migration, wound and cardiac repair', b: 'Collagen / elastin synthesis, skin aging, wound healing' },
-      { dim: 'Typical route (research)', a: 'Injected (systemic)', b: 'Topical / local (also injectable)' },
-      { dim: 'Evidence base', a: 'Preclinical; much derived from thymosin β4 itself', b: 'Extensive dermatologic / cosmetic literature, incl. human topical data' },
+      { dim: 'Structure', a: 'Acetylated thymosin β4 fragment (Ac-LKKTETQ)', b: 'Copper-bound tripeptide (Gly-His-Lys)' },
+      { dim: 'Study material', a: 'TB-500 and its breakdown products', b: 'GHK-Cu with hyaluronic acid' },
+      { dim: 'Featured model', a: 'Cultured fibroblasts', b: 'Cultured fibroblasts and isolated skin' },
+      { dim: 'Measured outcome', a: 'Gap closure in a cell layer', b: 'Collagen IV signal' },
+      { dim: 'Study limit', a: 'Cannot establish healing in patients', b: 'Cannot isolate the effect of GHK-Cu' },
       { dim: 'Status', a: 'Research compound — WADA-prohibited; not FDA-approved', b: 'Cosmetic ingredient (Copper Tripeptide-1) / research' },
-      { dim: 'Molecular weight', a: '~4900 Da (peptide fragment)', b: '401.9 Da' },
+      verifiedMassRow('tb-500', 'ghk-cu'),
     ],
     columnSections: [
       {
-        title: 'Two different repair jobs',
+        title: 'Which substance produced the finding?',
         columns: [
           {
-            heading: 'TB-500 — cell migration',
+            heading: 'TB-500 — fragment and breakdown products',
             accent: 'a',
-            points: [
-              'Reproduces part of thymosin β4’s actin-binding activity',
-              'Sequesters monomeric G-actin, regulating the cytoskeleton',
-              'Promotes directed migration of cells into injured tissue',
-              'Studied in soft-tissue, cardiac, and dermal repair models',
-            ],
+            points: tb500Findings,
           },
           {
             heading: 'GHK-Cu — matrix remodeling',
             accent: 'b',
             points: [
-              'Carries copper(II), a cofactor for matrix-remodeling enzymes',
-              'Modulates collagen, elastin, and glycosaminoglycan synthesis',
-              'The reference “copper peptide” for facial-skin remodeling',
-              'Backed by a substantial dermatologic and cosmetic literature',
+              'GHK-Cu is a tripeptide bound to copper(II)',
+              'The featured study tested GHK-Cu with hyaluronic acid',
+              'Researchers measured collagen IV in cultured cells and isolated skin',
+              'The experiment did not measure visible skin changes in people',
             ],
           },
         ],
@@ -2262,21 +2299,21 @@ export const COMPARISONS: Comparison[] = [
       {
         title: 'Different mechanisms, different evidence',
         paragraphs: [
-          'TB-500 corresponds to the actin-binding region of thymosin β4, a protein involved in cell migration and tissue repair. By sequestering monomeric G-actin it influences the cytoskeletal dynamics that let cells mobilize toward an injury, with research interest in soft-tissue, cardiac, and dermal repair. Its evidence is largely preclinical — and much of it derives from thymosin β4 as a whole rather than the TB-500 fragment specifically — and it is a research compound, prohibited in sport and not FDA-approved.',
-          'GHK-Cu comes at repair from the matrix side. It is the copper complex of the tripeptide glycyl-histidyl-lysine, first isolated from human plasma in 1973, and it works by delivering copper — a cofactor for matrix-remodeling and antioxidant enzymes — while shifting the expression of extracellular-matrix genes. Its literature is concentrated in dermatology and cosmetics, including human topical data, where it is the reference copper peptide for collagen support and skin aging. So the two overlap only in the loose category of “repair”: TB-500 is a systemic, migration-driving research peptide; GHK-Cu is a mostly topical, matrix-remodeling copper peptide with a deeper cosmetic record.',
+          'The TB-500 study distinguished the acetylated fragment from the smaller molecules formed when it breaks down (PMID 38382158). TB-500 itself did not significantly improve gap closure compared with the control. Evidence about the full protein cannot resolve what the fragment does.',
+          'The GHK-Cu researchers tested combinations with hyaluronic acid (PMID 37062921). A stronger collagen IV signal in the laboratory cannot establish the effect of GHK-Cu alone or predict how a wound heals in a person.',
         ],
       },
     ],
     verdict: {
       title: 'What the comparison comes down to',
       paragraphs: [
-        'Complementary, not interchangeable. TB-500 is studied for mobilizing cells into injured tissue via actin regulation, with a preclinical evidence base and a WADA prohibition; GHK-Cu is the reference copper peptide for skin and extracellular-matrix remodeling, with a broader dermatologic literature. Neither is an FDA-approved drug — GHK-Cu is a cosmetic ingredient, TB-500 a research compound. Grouping them (and BPC-157) as one “recovery” category obscures how differently they act. This page is a research and educational reference.',
+        'These studies cannot rank the two compounds for wound healing. Neither is an FDA-approved drug. TB-500 is prohibited in sport, and GHK-Cu is used as a cosmetic ingredient. This page is a research and educational reference.',
       ],
     },
     faqs: [
-      { q: 'What is the difference between TB-500 and GHK-Cu?', a: 'TB-500 is a synthetic fragment of thymosin β4 that promotes cell migration by regulating actin, studied for soft-tissue and cardiac repair. GHK-Cu is a copper-bound tripeptide that delivers copper and remodels the extracellular matrix, mainly in skin. Different structures, mechanisms, and target tissue.' },
-      { q: 'Are they used together?', a: 'They are sometimes grouped in “recovery” contexts (often with BPC-157), but because they act on different mechanisms and tissue there is no controlled human data on the combination. This page is a research reference, not a protocol.' },
-      { q: 'Which has stronger evidence?', a: 'GHK-Cu has the deeper literature, especially in dermatology and cosmetics, including human topical studies. TB-500’s evidence is preclinical, and much of it derives from thymosin β4 rather than the fragment itself.' },
+      { q: 'What is the difference between TB-500 and GHK-Cu?', a: 'TB-500 is an acetylated fragment of thymosin β4. GHK-Cu is a copper-bound tripeptide. Their featured studies measured different outcomes in different laboratory models.' },
+      { q: 'Are they used together?', a: 'The featured studies did not test TB-500 together with GHK-Cu. They provide no evidence of a combined benefit. This page is a research reference, not a protocol.' },
+      { q: 'Which has stronger evidence?', a: 'That depends on the question. The TB-500 paper distinguished a breakdown product from the original fragment. The GHK-Cu paper studied a combination with hyaluronic acid. Neither study measured patient recovery.' },
       { q: 'Is either FDA-approved?', a: 'No. TB-500 is a research compound and is prohibited in sport; GHK-Cu is used as a cosmetic ingredient (Copper Tripeptide-1), not an approved drug. This page is a research and educational reference.' },
     ],
     relatedAreas: ['wound-healing', 'skin-hair'],

@@ -1,3 +1,4 @@
+import StudyCorrection from '@/components/StudyCorrection'
 import { readFileSync } from 'node:fs'
 import { introductions, readings } from '@/app/catalog/[slug]/AtlanticHero'
 import { join } from 'node:path'
@@ -46,6 +47,7 @@ export default function StudyPair({ slugs }: { slugs: string[] }) {
                 <strong className="mb-1 block text-accent">Study limit</strong>{study.limit}
               </p>
               <footer className="p-3 text-xs text-ink-muted sm:p-5">
+                <StudyCorrection pmid={papers[i]} />
                 {study.citation}
                 <a className="mt-2 block text-sm font-semibold text-accent hover:underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + papers[i] + '/'}>PMID {papers[i]} ↗</a>
               </footer>
