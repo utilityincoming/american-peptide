@@ -3,13 +3,14 @@ import { comparisonHref } from '@/lib/comparison-ids'
 import { entryHref, type LibraryEntry } from '@/lib/research-library'
 
 interface Props {
+  fromMap: boolean
   study: Study
   entries: LibraryEntry[]
   names: Record<string, string>
   select: (study: Study) => void
 }
 
-export default function CitationReader({ study, entries, names, select }: Props) {
+export default function CitationReader({ fromMap, study, entries, names, select }: Props) {
   const others = savedStudies(entries).filter(s => s !== study)
   const retatrutide = study.compounds.includes('retatrutide')
   const comparisons = new Set(entries.flatMap(entry => {
@@ -28,7 +29,7 @@ export default function CitationReader({ study, entries, names, select }: Props)
   return (
     <>
       <form method="dialog" className="flex items-center justify-between border-b border-hairline pb-3">
-        <button>← Back to library</button>
+        <button>← Back to {fromMap ? 'evidence map' : 'library'}</button>
         <span className="text-sm text-ink-muted">Saved citation</span>
       </form>
       <div className="grid gap-8 py-7 md:grid-cols-[1.7fr_1fr]">

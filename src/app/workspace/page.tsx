@@ -1,7 +1,17 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { Lock } from 'lucide-react'
 import { PEPTIDES } from '@/lib/peptides'
+import { studyCompounds } from '@/lib/connected-citations'
 import ResearchLibrary from './ResearchLibrary'
 import './workspace.css'
+
+// Send the same small set of maps to every browser. Fetching individual
+// images for mapped studies would disclose which compounds are saved.
+const thumbnails = Object.fromEntries(studyCompounds.map(slug => {
+  const svg = readFileSync(join(process.cwd(), 'public/graphics/atlas', slug + '-thumb.svg'))
+  return [slug, 'data:image/svg+xml;base64,' + svg.toString('base64')]
+}))
 
 export default function WorkspacePage() {
   return (
@@ -31,7 +41,7 @@ export default function WorkspacePage() {
           ))}
         </svg>
       </section>
-      <ResearchLibrary names={Object.fromEntries(PEPTIDES.map(p => [p.slug, p.name]))} />
+      <ResearchLibrary thumbnails={thumbnails} names={Object.fromEntries(PEPTIDES.map(p => [p.slug, p.name]))} />
     </div>
   )
 }

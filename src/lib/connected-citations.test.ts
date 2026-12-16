@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { connectedStudy, savedStudies, studies } from './connected-citations'
+import { connectedStudy, evidenceMap, savedStudies, studies } from './connected-citations'
 import { analyses } from './estimands'
 import { PEPTIDES } from './peptides'
 
@@ -35,5 +35,34 @@ describe('connected citations', () => {
     expect(connectedStudy({ kind: 'trial', value: '33567185' })).toBeUndefined()
     expect(connectedStudy({ kind: 'article', value: '335671850' })).toBeUndefined()
     expect(savedStudies([{ kind: 'note', title: 'STEP 1', note: 'NCT03548935', value: '33567185' }])).toEqual([])
+  })
+})
+
+describe('workspace evidence map', () => {
+  it('only includes supported saved studies, with one node per registration', () => {
+    const paper = { kind: 'article' as const, value: '40353578', title: 'Saved article', note: '' }
+    const { trials, compounds } = evidenceMap([
+      paper,
+      { ...paper, kind: 'trial', value: 'NCT05822830' },
+      { ...paper, note: 'Another version' },
+      { ...paper, kind: 'comparison', value: 'retatrutide,semaglutide' },
+    ])
+    expect(trials.map(t => t.name)).toEqual(['SURMOUNT-5'])
+    expect(compounds).toEqual(['semaglutide', 'tirzepatide'])
+  })
+
+  it('leaves the map empty for unrelated publications and notes', () => {
+    expect(evidenceMap([
+      { kind: 'article', value: '38858523', title: 'Retatrutide', note: '' },
+      { kind: 'note', value: '', title: 'STEP 1', note: '33567185' },
+    ])).toEqual({ trials: [], compounds: [] })
+  })
+
+  it('keeps the active comparison between its two compounds’ placebo trials in any save order', () => {
+    const entries = studies.map(s => ({ kind: 'trial' as const, value: s.nct, title: s.name, note: '' }))
+    const map = evidenceMap(entries)
+    expect(evidenceMap(entries.reverse())).toEqual(map)
+    expect(map.trials.map(t => t.name)).toEqual(['STEP 1', 'SURMOUNT-5', 'SURMOUNT-1', 'Retatrutide phase 2', 'TRIUMPH-4'])
+    expect(map.compounds).toEqual(['semaglutide', 'tirzepatide', 'retatrutide'])
   })
 })
