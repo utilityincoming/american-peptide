@@ -11,7 +11,6 @@ import HomeMolecules from '@/components/HomeMolecules'
 import { AtlasIndex } from '@/components/HomeAtlas'
 import { introductions, readings } from './catalog/[slug]/AtlanticHero'
 import { topics } from './research-atlas/questions/topics'
-import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import { AgentQuestion } from '@/components/AgentQuestion'
@@ -184,37 +183,37 @@ export default async function HomePage() {
         <AtlasFamilies />
         <AtlasIndex entries={homeAtlas} />
 
-        <section id="agent" aria-labelledby="agent-title" className="grid scroll-mt-24 gap-8 border-y border-hairline bg-wash p-5 sm:p-8 lg:grid-cols-[1.35fr_1fr]">
-          <div className="min-w-0">
-            <h2 id="agent-title" className="text-3xl font-medium tracking-tight">Ask the Peptide Agent</h2>
-            <p className="mt-5 max-w-xl font-[family-name:var(--font-spectral)] text-lg leading-relaxed text-ink-muted md:text-xl">
-              The Peptide Agent searches PubMed, PubChem, UniProt, and ClinicalTrials.gov, and cites every record it uses.
+        <section id="agent" aria-labelledby="agent-title" className="agent-panel scroll-mt-24 border-y border-hairline">
+          <div className="agent-copy">
+            <h2 id="agent-title" className="text-balance text-3xl font-medium tracking-tight sm:text-4xl">Ask the Peptide Agent</h2>
+            <p className="mt-3 max-w-lg text-pretty text-base leading-relaxed text-ink-muted">
+              Search PubMed, PubChem, UniProt and ClinicalTrials.gov. The Agent cites every record it uses.
             </p>
             <form action="/research" method="get" role="search" aria-label="Ask the Peptide Agent"
-              className="mt-8 flex max-w-2xl items-center gap-2 rounded-sm border border-hairline-strong bg-panel p-1.5 focus-within:border-accent">
+              className="mt-5 flex max-w-2xl items-center gap-2 rounded-sm border border-hairline-strong bg-panel p-1.5 focus-within:border-accent">
               <label htmlFor="home-ask" className="sr-only">Your research question</label>
               <input id="home-ask" name="q" type="text" required maxLength={500} autoComplete="off"
                 placeholder="Ask a question…"
-                className="min-h-11 min-w-0 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-ink-subtle focus:outline-none" />
-              <button type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm bg-action px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90">
-                Ask <ArrowRight aria-hidden="true" className="size-4" />
+                className="min-h-11 min-w-0 flex-1 bg-transparent px-2 sm:px-4 text-base text-ink placeholder:text-ink-subtle focus:outline-none" />
+              <button type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm bg-action px-3 sm:px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90">
+                Ask <ArrowRight aria-hidden="true" className="hidden size-4 min-[360px]:block" />
               </button>
             </form>
             <ul aria-label="Example questions" className="mt-3 grid">
               {examples.map((q) => (
                 <li key={q}>
                   <AgentQuestion question={q}
-                    className="inline-flex min-h-9 items-center text-sm text-accent underline-offset-4 hover:underline">
+                    className="inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline">
                     {q}
                   </AgentQuestion>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-ink-muted">
+            <p className="mt-5 text-sm text-balance text-ink-muted">
               5 free questions a day · <Link href="/research/pass" className="font-semibold text-accent underline-offset-4 hover:underline">Research Pass</Link> for unlimited
             </p>
           </div>
-          <AtlanticCoast />
+          <div aria-hidden="true" data-atlantic-coast="" />
         </section>
 
         <nav aria-labelledby="home-evidence">

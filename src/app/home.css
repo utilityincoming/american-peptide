@@ -113,3 +113,79 @@ html:not(.light) .question-grid .text-micro span { color: #ffad89; }
   .question-links { flex-direction: column; }
   .question-links a + a { border-top: 1px solid var(--hairline); }
 }
+
+.home .agent-panel {
+  --sky: #042237;
+  --question: #8aebd7;
+  --beacon: url('/signal-dark-1152.avif');
+  position: relative;
+  isolation: isolate;
+  background: var(--sky);
+  padding: 2rem;
+  margin-top: 2.25rem;
+}
+
+html.light .home .agent-panel {
+  --sky: #e6f6ee;
+  --question: #005d60;
+  --beacon: url('/signal-light-1152.avif');
+}
+
+.home .agent-panel button[name="q"], .home .agent-panel a {
+  color: var(--question);
+}
+
+.home .agent-copy {
+  width: 50%;
+  overflow-wrap: anywhere;
+}
+
+.home .agent-copy :is(button, a):focus-visible {
+  outline: 2px solid var(--question);
+  outline-offset: 3px;
+}
+
+/* Keep the slot sized independently of the image. Putting the background on
+   the child lets browsers skip its fetch while the panel is far offscreen. */
+.home [data-atlantic-coast] {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 39%;
+  pointer-events: none;
+  content-visibility: auto;
+}
+
+.home [data-atlantic-coast]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--beacon) 65% center / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent 18%, #000 45%);
+}
+
+@media (max-width: 55rem) {
+  .home .agent-panel { padding: 1.5rem 1.25rem 0; }
+  .home .agent-copy { width: 100%; }
+  .home [data-atlantic-coast] {
+    position: relative;
+    inset: auto;
+    margin: 0 -1.25rem;
+    height: clamp(12rem, 54vw, 23rem);
+  }
+  .home [data-atlantic-coast]::before {
+    background-position: center 36%;
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .home .agent-panel { --beacon: url('/signal-dark-768.avif'); }
+  html.light .home .agent-panel { --beacon: url('/signal-light-768.avif'); }
+}
+
+@media print, (forced-colors: active) {
+  .home [data-atlantic-coast] { display: none; }
+  .home .agent-copy { width: 100%; }
+  .home .agent-panel { padding-bottom: 1.5rem; }
+  .home .agent-copy :is(button, a):focus-visible { outline-color: Highlight; }
+}

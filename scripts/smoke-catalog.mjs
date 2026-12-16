@@ -54,6 +54,43 @@ if (process.env.NEXT_PUBLIC_PLATFORM === 'android') {
   process.exit(0)
 }
 
+// The Agent is well below the fold. Only request the active artwork when
+// the reader approaches the panel, and keep the form stable through a swap.
+async function checkAgentArtwork(page, width) {
+  const images = []
+  const collect = request => {
+    const path = new URL(request.url()).pathname
+    if (path.startsWith('/signal-')) images.push(path)
+  }
+  page.on('request', collect)
+  await page.goto(origin + '/')
+  const panel = page.locator('#agent')
+  const coast = panel.locator('[data-atlantic-coast]')
+  await page.evaluate(() => document.fonts.ready)
+  assert.deepEqual(images, [], 'offscreen artwork fetched on initial load')
+  const light = await page.locator('html').evaluate(el => el.classList.contains('light'))
+  const themes = light ? ['light', 'dark'] : ['dark', 'light']
+  const expected = []
+  const initial = await panel.boundingBox()
+  for (const theme of themes) {
+    const path = `/signal-${theme}-${width <= 640 ? 768 : 1152}.avif`
+    const loaded = page.waitForResponse(response => response.url() === origin + path)
+    if (expected.length) {
+      await page.getByRole('button', { name: `Switch to ${theme} mode` }).click()
+    } else {
+      await coast.scrollIntoViewIfNeeded()
+    }
+    const response = await loaded
+    assert.equal(response.status(), 200)
+    assert.equal(response.headers()['content-type'], 'image/avif')
+    assert((await response.body()).length < 150_000, path + ' exceeds the artwork budget')
+    expected.push(path)
+    assert.deepEqual(images, expected)
+    assert.equal((await panel.boundingBox()).height, initial.height)
+  }
+  page.off('request', collect)
+}
+
 // Read the server response without hydration so a client-only fallback cannot
 // mask a missing table, citation or figure. Check layout once fonts settle.
 async function checkMonographs() {
@@ -266,9 +303,10 @@ async function checkMonographs() {
   await visit('/')
   assert.equal(await page.locator('[aria-labelledby="atlas-title"] li').count(), 20)
   assert.equal(await page.locator('form[action="/catalog"] input[name="q"]').count(), 1)
-  const coast = page.locator('main svg[data-atlantic-coast][aria-hidden="true"]')
+  const coast = page.locator('main [data-atlantic-coast][aria-hidden="true"]')
   assert(await coast.isVisible())
-  assert.equal(await coast.locator('use').count() > 0, true)
+  assert.equal(await page.locator('#agent a[href^="/research?"]').count(), 0)
+  assert.equal(await page.locator('#agent button[name="q"]').count(), 3)
   const share = await fetch(origin + '/opengraph-image')
   assert.equal(share.headers.get('content-type'), 'image/png')
   const image = Buffer.from(await share.arrayBuffer())
@@ -651,7 +689,7 @@ try {
         assert.equal(await atom.getAttribute('aria-pressed'), 'false')
         await assertNoOverflow(page, '/catalog/' + slug)
       }
-      await page.goto(origin + '/')
+      await checkAgentArtwork(page, viewport.width)
       const gallery = page.getByRole('figure', { name: 'Molecular structures' })
       await gallery.getByRole('link', { name: 'Glutathione', exact: true }).waitFor()
       await gallery.getByRole('button', { name: 'Next structure' }).click()
