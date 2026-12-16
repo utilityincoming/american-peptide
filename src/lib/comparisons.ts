@@ -1,5 +1,5 @@
 import { analyses, percent, trialCaption } from './estimands'
-import { getPubchemVerification } from './verification'
+import { getPeptideBySlug } from './peptides'
 
 // Programmatic comparison engine.
 //
@@ -104,12 +104,14 @@ const retatrutidePhase2: CompareTrial = {
   pmid: '37366315',
 }
 
-function verifiedMassRow(a: string, b: string): CompareRow {
-  function mass(slug: string) {
-    const weight = getPubchemVerification(slug)?.molecularWeight
-    return weight == null ? 'Unavailable' : weight + ' Da'
-  }
-  return { dim: 'Molecular weight', a: mass(a), b: mass(b) }
+// A PubChem deposit may describe a different charge state from the monograph.
+function catalogMass(slug: string) {
+  const weight = getPeptideBySlug(slug)?.molecularWeight
+  return weight == null ? 'Unavailable' : weight + ' Da'
+}
+
+function massRow(a: string, b: string): CompareRow {
+  return { dim: 'Molecular weight', a: catalogMass(a), b: catalogMass(b) }
 }
 
 const tb500Findings = [
@@ -989,7 +991,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approved: T2D', a: 'Yes (Ozempic 2017; oral Rybelsus 2019)', b: 'Yes (Victoza 2010)' },
       { dim: 'Approved: obesity', a: 'Yes (Wegovy 2021, 2.4 mg)', b: 'Yes (Saxenda 2014, 3.0 mg)' },
       { dim: 'CV outcome trial', a: 'SUSTAIN-6 · SELECT (MACE reduction)', b: 'LEADER (MACE reduction)' },
-      { dim: 'Molecular weight', a: '4113.6 Da', b: '3751.2 Da' },
+      massRow('semaglutide', 'liraglutide'),
     ],
     proseSections: [
       {
@@ -1143,7 +1145,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Selectivity', a: 'Ghrelin-receptor agonist; can raise appetite, cortisol, glucose', b: 'Highly selective — minimal cortisol / prolactin' },
       { dim: 'Appetite effect', a: 'Increased (ghrelin mimetic)', b: 'Minimal' },
       { dim: 'Origin', a: 'Merck (MK-0677), 1990s', b: 'Characterized by Raun et al., 1998' },
-      { dim: 'Molecular weight', a: '528.7 Da', b: '711.9 Da' },
+      massRow('mk-677', 'ipamorelin'),
       { dim: 'FDA approval', a: 'None (reached late-stage trials)', b: 'None' },
       { dim: 'WADA status', a: 'Prohibited (S2)', b: 'Prohibited (S2)' },
     ],
@@ -1208,7 +1210,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approval status', a: 'FDA approved (Egrifta, 2010)', b: 'None — research compound' },
       { dim: 'Approved indication', a: 'Excess visceral fat in HIV-associated lipodystrophy', b: '—' },
       { dim: 'Evidence base', a: 'Completed Phase 3 trials', b: 'Human PK plus preclinical / anecdotal' },
-      { dim: 'Molecular weight', a: '5135.9 Da', b: '~3.6 kDa (with DAC)' },
+      { dim: 'Molecular weight', a: catalogMass('tesamorelin'), b: catalogMass('cjc-1295-with-dac') + ' (with DAC)' },
       { dim: 'Commonly paired with', a: 'Studied as monotherapy (approved)', b: 'A GHRP (e.g. ipamorelin)' },
     ],
     proseSections: [
@@ -1333,7 +1335,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Best-studied for', a: 'Musculoskeletal and gut repair', b: 'Collagen / elastin synthesis, wound healing, skin aging' },
       { dim: 'Evidence base', a: 'Mostly animal studies and small uncontrolled human reports', b: 'Cell and skin models, plus human studies of topical formulations' },
       { dim: 'Status', a: 'Research compound — not FDA-approved', b: 'Cosmetic ingredient (Copper Tripeptide-1) / research' },
-      verifiedMassRow('bpc-157', 'ghk-cu'),
+      massRow('bpc-157', 'ghk-cu'),
     ],
     columnSections: [
       {
@@ -1421,7 +1423,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Dosing', a: 'Once weekly (injectable)', b: 'Once weekly (injectable)' },
       { dim: 'Mean weight change in separate trials', a: '−20.4% (REDEFINE 1 · 68 weeks)', b: weightSummary('tirzepatide') },
       { dim: 'Approval status', a: 'Investigational (Phase 3 REDEFINE)', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
-      { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: '39-aa peptide, MW 4813.5' },
+      { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: '39-aa peptide, ' + catalogMass('tirzepatide') },
       { dim: 'Maturity of evidence', a: 'Phase 3 program reporting', b: 'Multiple completed Phase 3 + CV/OSA data' },
     ],
     proseSections: [
@@ -1488,7 +1490,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Mean weight change in separate trials', a: '−20.4% (REDEFINE 1 · 68 weeks)', b: '−24.2% (Phase 2 · 12 mg · 48 weeks)' },
       { dim: 'Extra vs GLP-1', a: 'Amylin — a separate satiety pathway', b: 'GIP (insulinotropic) + glucagon (energy expenditure, liver fat)' },
       { dim: 'Approval status', a: 'Investigational (Phase 3 REDEFINE)', b: 'Investigational (Phase 3 TRIUMPH)' },
-      { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: 'Single peptide, MW 4731.5' },
+      { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: 'Single peptide, ' + catalogMass('retatrutide') },
       { dim: 'Maturity of evidence', a: 'Phase 3 reporting', b: 'Phase 3 results reported in TRIUMPH-4' },
     ],
     columnSections: [
@@ -1575,7 +1577,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Shared glucagon rationale', a: 'Energy expenditure + hepatic-fat mobilization', b: 'Energy expenditure + hepatic-fat mobilization' },
       { dim: 'Extra receptor', a: '— (no GIP)', b: 'GIP — complementary insulinotropic/adipose signal' },
       { dim: 'Approval status', a: 'Investigational (Phase 3 SYNCHRONIZE)', b: 'Investigational (Phase 3 TRIUMPH)' },
-      { dim: 'Molecular weight', a: '4232 Da', b: '4731.5 Da' },
+      massRow('survodutide', 'retatrutide'),
     ],
     proseSections: [
       {
@@ -1642,7 +1644,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approval status', a: 'Approved in China (NMPA, 2025); not FDA-approved', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
       { dim: 'Mean weight change in separate trials', a: '−14.8% (GLORY-1 · 6 mg · 48 weeks)', b: weightSummary('tirzepatide') },
       { dim: 'Pivotal trial', a: 'GLORY-1 (Chinese adults)', b: 'SURMOUNT-1' },
-      { dim: 'Molecular weight', a: '4476 Da', b: '4813.5 Da' },
+      massRow('mazdutide', 'tirzepatide'),
     ],
     proseSections: [
       {
@@ -1709,7 +1711,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Regulatory status', a: 'Approved in Japan as a GH-deficiency diagnostic (pralmorelin)', b: 'None — research compound' },
       { dim: 'Historical role', a: 'Refined successor', b: 'The probe that led to cloning GHS-R1a (1996) and discovering ghrelin (1999)' },
       { dim: 'Chain', a: '6 aa (hexapeptide)', b: '6 aa (hexapeptide)' },
-      { dim: 'Molecular weight', a: '818.0 Da', b: '873.0 Da' },
+      massRow('ghrp-2', 'ghrp-6'),
       { dim: 'FDA approval', a: 'None (US)', b: 'None' },
     ],
     proseSections: [
@@ -1895,7 +1897,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Approval status', a: 'Investigational (Phase 3 SYNCHRONIZE)', b: 'Approved in China; investigational elsewhere' },
       { dim: 'Weight data', a: 'Double-digit mean (Phase 2/3)', b: '~14.8% (GLORY-1, 6 mg, 48 wk; ~20% at 9 mg)' },
       { dim: 'Lead emphasis', a: 'Liver (MASH) + obesity', b: 'Obesity + type 2 diabetes' },
-      { dim: 'Molecular weight', a: '4232 Da', b: '4476 Da' },
+      massRow('survodutide', 'mazdutide'),
       { dim: 'FDA approval', a: 'None', b: 'None (US)' },
     ],
     proseSections: [
@@ -1962,7 +1964,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Appetite', a: 'Minimal', b: 'Mild (much less than GHRP-6)' },
       { dim: 'Regulatory status', a: 'None — research compound', b: 'Approved in Japan as a GH-deficiency diagnostic (pralmorelin)' },
       { dim: 'Characterizing work', a: 'Raun et al., 1998', b: 'Second-generation GHRP (from GHRP-6)' },
-      { dim: 'Molecular weight', a: '711.9 Da', b: '818.0 Da' },
+      massRow('ipamorelin', 'ghrp-2'),
       { dim: 'FDA approval', a: 'None', b: 'None (US)' },
     ],
     proseSections: [
@@ -2025,7 +2027,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'FDA approval', a: 'Approved 2010 (Egrifta) — current', b: 'Approved 1990 (Geref) — discontinued commercially' },
       { dim: 'Approved use', a: 'Excess visceral fat in HIV-associated lipodystrophy', b: 'GH-deficiency evaluation / pediatric GH deficiency (historical)' },
       { dim: 'Status today', a: 'Marketed drug', b: 'Referenced as a research compound' },
-      { dim: 'Molecular weight', a: '5135.9 Da', b: '3358 Da' },
+      massRow('tesamorelin', 'sermorelin'),
     ],
     proseSections: [
       {
@@ -2087,7 +2089,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Evidence', a: 'Modest, surface-level; marketing outruns data', b: '12-week split-face RCT (Robinson et al., 2005)' },
       { dim: 'Contains copper?', a: 'No', b: 'No (contrast with GHK-Cu / AHK-Cu)' },
       { dim: 'Use', a: 'Topical cosmetic ingredient', b: 'Topical cosmetic ingredient' },
-      { dim: 'Molecular weight', a: '887.0 Da', b: '802.0 Da' },
+      massRow('argireline', 'matrixyl'),
     ],
     proseSections: [
       {
@@ -2210,7 +2212,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Target', a: 'Dynamic expression lines', b: 'Dynamic expression lines' },
       { dim: 'Comparative evidence', a: 'Limited — potency edge not well substantiated', b: 'Modest, surface-level effects' },
       { dim: 'Use', a: 'Topical cosmetic ingredient', b: 'Topical cosmetic ingredient' },
-      { dim: 'Molecular weight', a: '1075.2 Da', b: '887.0 Da' },
+      massRow('snap-8', 'argireline'),
     ],
     proseSections: [
       {
@@ -2271,7 +2273,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Measured outcome', a: 'Gap closure in a cell layer', b: 'Collagen IV signal' },
       { dim: 'Study limit', a: 'Cannot establish healing in patients', b: 'Cannot isolate the effect of GHK-Cu' },
       { dim: 'Status', a: 'Research compound — WADA-prohibited; not FDA-approved', b: 'Cosmetic ingredient (Copper Tripeptide-1) / research' },
-      verifiedMassRow('tb-500', 'ghk-cu'),
+      massRow('tb-500', 'ghk-cu'),
     ],
     columnSections: [
       {
@@ -2355,7 +2357,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Delivery sensitivity', a: 'Long half-life (glycosylation) — steady LH-like signal', b: 'Pulsatile stimulates; continuous desensitizes and suppresses' },
       { dim: 'Half-life', a: 'Long (~day-scale)', b: 'Minutes (native peptide)' },
       { dim: 'FDA status', a: 'Approved (Ovidrel / Pregnyl / Novarel)', b: 'Historically approved (Lutrepulse, Factrel) — discontinued in US' },
-      { dim: 'Molecular identity', a: 'Glycoprotein, ~36–40 kDa (no single formula)', b: 'Decapeptide, MW 1182.3' },
+      { dim: 'Molecular identity', a: 'Glycoprotein, ~36–40 kDa (no single formula)', b: 'Decapeptide, ' + catalogMass('gonadorelin') },
     ],
     proseSections: [
       {
@@ -2417,7 +2419,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Grey-market use', a: 'Antioxidant, detox, and skin-lightening (weak evidence)', b: 'Energy, longevity, “anti-aging” IVs' },
       { dim: 'Research focus', a: 'Oxidative stress, detoxification, skin', b: 'Mitochondrial energy, sirtuin longevity signaling, aging' },
       { dim: 'Status', a: 'Supplement / reagent — not FDA-approved for these uses', b: 'Research reagent / investigational — not FDA-approved' },
-      { dim: 'Molecular weight', a: '307.3 Da', b: '663.4 Da' },
+      massRow('glutathione', 'nad-plus'),
     ],
     proseSections: [
       {

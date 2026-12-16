@@ -5,30 +5,31 @@
 // field in plain English, grades the COA against a transparency checklist (the
 // seed of "the American Peptide Standard"), flags the gaps that gray-market
 // COAs hide, and — when it recognizes the peptide — cross-checks the claimed
-// chemistry against our verified catalog data.
+// chemistry against our catalog data.
 //
 // Pure functions, rule-based: no LLM, no network, no credits. The explanations
 // ARE the product — COA literacy for researchers who reconstitute and inject.
 
+import { catalogVerification } from './catalog-verification'
 import type { Peptide } from './peptides'
 import type { SyntheticFeature } from './peptide-taxonomy'
 
 /** The catalog fields COA grading reads: names for detection, mass/formula/sequence for identity, features for implied tests. */
 export type CoaPeptide = Pick<
   Peptide,
-  'slug' | 'name' | 'aliases' | 'molecularWeight' | 'molecularFormula' | 'sequence' | 'syntheticFeatures'
+  'slug' | 'name' | 'aliases' | 'pubchemCid' | 'molecularWeight' | 'molecularFormula' | 'sequence' | 'syntheticFeatures'
 >
 
 export function toCoaPeptide(p: Peptide): CoaPeptide {
   const out: CoaPeptide = { slug: p.slug, name: p.name }
   if (p.aliases?.length) out.aliases = p.aliases
+  if (p.pubchemCid !== undefined) out.pubchemCid = p.pubchemCid
   if (p.molecularWeight !== undefined) out.molecularWeight = p.molecularWeight
   if (p.molecularFormula !== undefined) out.molecularFormula = p.molecularFormula
   if (p.sequence !== undefined) out.sequence = p.sequence
   if (p.syntheticFeatures?.length) out.syntheticFeatures = p.syntheticFeatures
   return out
 }
-import { getPubchemVerification } from './verification'
 
 export type FieldStatus = 'good' | 'warn' | 'missing' | 'info'
 
@@ -129,7 +130,7 @@ export const ACETATE_OFFSET_DA = 60.05 // Acetic acid (CH3COOH) salt adduct
 export const TFA_OFFSET_DA = 114.02 // Trifluoroacetic acid (CF3COOH) salt adduct
 export const CU_COMPLEX_OFFSET_DA = 61.53 // Cu(II) coordination net shift: +Cu (63.546) − 2H (2.016)
 export const GHK_FREE_LIGAND_MW_DA = 340.38 // Bare GHK tripeptide (C14H24N6O4)
-export const GHK_CU_COMPLEX_MW_DA = 400.9 // Verified PubChem GHK-Cu complex (CID 139035031)
+export const GHK_CU_COMPLEX_MW_DA = 401.91 // Neutral complex (C14H22CuN6O4)
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100
@@ -139,12 +140,12 @@ function round2(n: number): number {
  * Deterministic salt- and adduct-aware MS cross-check.
  *
  * Compares an observed mass-spec peak (or stated MW) against the compound's
- * verified reference MW plus common analytical/formulation offsets:
+ * reference MW plus common analytical/formulation offsets:
  *   • Free base (M)
  *   • Protonated ESI adducts: [M+H]+ ((M + 1.0078)/1) and [M+2H]2+ ((M + 2.0156)/2)
  *   • Acetate salt (+60.05 Da) and TFA salt (+114.02 Da)
  *   • Cu2+ complexation for GHK-Cu / GHK (and copper peptides): matches both the
- *     Cu2+-coordinated complex (~400.9–401.9 Da) and the bare GHK ligand (~340.38 Da,
+ *     Cu2+-coordinated complex (401.91 Da) and the bare GHK ligand (~340.38 Da,
  *     often observed when ESI acid mobile phase dissociates Cu2+).
  */
 export function matchObservedMass(
@@ -194,7 +195,7 @@ export function matchObservedMass(
       toleranceDa: baseTol,
       priority: 1,
       buildNote: (obs, exp) =>
-        `Matches verified free-base reference mass (${round2(exp)} Da; observed ${round2(obs)} Da) — consistent with the expected peptide identity.`,
+        `Matches the free-base reference mass (${round2(exp)} Da; observed ${round2(obs)} Da) — consistent with the expected peptide identity.`,
     },
     {
       kind: 'm_plus_h',
@@ -234,11 +235,9 @@ export function matchObservedMass(
     },
   ]
 
-  // Copper-complex special cases: GHK-Cu (reference ~400.9–401.9 Da) and bare GHK (~340.38 Da)
+  // Copper-complex special cases: GHK-Cu (reference 401.91 Da) and bare GHK (~340.38 Da)
   if (slug === 'ghk-cu' || isCopperComplex) {
-    const cuComplexMass = slug === 'ghk-cu' ? GHK_CU_COMPLEX_MW_DA : referenceMw
-    // Remove generic free_base and m_plus_h on the copper complex so 400.9–402.9 Da
-    // reports cleanly as cu_complex rather than tying with [M+H]+ of the anionic PubChem record.
+    // Use the neutral catalog complex as the reference for each copper peptide.
     for (let i = candidates.length - 1; i >= 0; i--) {
       if (candidates[i].kind === 'free_base' || candidates[i].kind === 'm_plus_h') {
         candidates.splice(i, 1)
@@ -246,12 +245,12 @@ export function matchObservedMass(
     }
     candidates.unshift({
       kind: 'cu_complex',
-      speciesLabel: 'Cu2+ coordination complex ([M+Cu−2H] / GHK-Cu)',
-      expectedMass: cuComplexMass,
+      speciesLabel: 'Cu2+ coordination complex ([M+Cu−2H])',
+      expectedMass: referenceMw,
       toleranceDa: 2.5,
       priority: 0,
       buildNote: (obs) =>
-        `Matches the Cu2+-coordinated copper-peptide complex (expected ~${round2(cuComplexMass)}–402.9 Da; observed ${round2(obs)} Da) — confirms copper-bound complex mass.`,
+        `The observed mass of ${round2(obs)} Da is within tolerance of the Cu2+-coordinated complex (${round2(referenceMw)} Da). Mass alone cannot establish the chemical form.`,
     })
     const apoMass =
       slug === 'ghk-cu' ? GHK_FREE_LIGAND_MW_DA : round2(referenceMw - CU_COMPLEX_OFFSET_DA)
@@ -310,7 +309,7 @@ export function matchObservedMass(
     expectedMass: round2(referenceMw),
     deltaDa: delta,
     toleranceDa: round2(baseTol),
-    note: `Does not match the verified reference mass (${round2(referenceMw)} Da; Δ ${sign} Da) or standard adduct/salt offsets ([M+H]+, [M+2H]2+, acetate +60.05 Da, TFA +114.02 Da${
+    note: `Does not match the reference mass (${round2(referenceMw)} Da; Δ ${sign} Da) or standard adduct/salt offsets ([M+H]+, [M+2H]2+, acetate +60.05 Da, TFA +114.02 Da${
       isCopperComplex || slug === 'ghk' ? ', Cu2+ complex' : ''
     }) — verify product identity.`,
   }
@@ -507,9 +506,9 @@ function detectClaimedSequence(text: string): string | null {
 
 function buildCatalogChecks(text: string, peptide: CoaPeptide): CatalogCheck[] {
   const checks: CatalogCheck[] = []
-  const verified = getPubchemVerification(peptide.slug)
-  const refMW = verified?.molecularWeight ?? peptide.molecularWeight ?? null
-  const refFormula = verified?.molecularFormula ?? peptide.molecularFormula ?? null
+  const verified = catalogVerification(peptide)
+  const refMW = peptide.molecularWeight ?? verified?.molecularWeight ?? null
+  const refFormula = peptide.molecularFormula ?? verified?.molecularFormula ?? null
 
   const claimedMW = detectClaimedMW(text)
   if (claimedMW != null && refMW != null) {
@@ -869,7 +868,7 @@ export function analyzeCoaWith(rawText: string, catalog: readonly CoaPeptide[]):
       ? {
           slug: peptide.slug,
           name: peptide.name,
-          verifiedInCatalog: Boolean(getPubchemVerification(peptide.slug)),
+          verifiedInCatalog: Boolean(catalogVerification(peptide)),
         }
       : null,
     fields,

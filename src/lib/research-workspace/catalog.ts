@@ -8,7 +8,7 @@ import {
 import { gravy, peptideMass } from '@/lib/amino-acids'
 import type { Peptide } from '@/lib/peptides'
 import { CATEGORIES } from '@/lib/peptide-taxonomy'
-import { getPubchemVerification } from '@/lib/verification'
+import { catalogVerification } from '@/lib/catalog-verification'
 import type { CompareRow } from './types'
 
 const CATEGORY_LABEL = new Map(CATEGORIES.map((c) => [c.id, c.label]))
@@ -55,7 +55,7 @@ export function toCompareRow(peptide: Peptide): CompareRow {
     pubchemCid: peptide.pubchemCid ?? null,
     uniprotId: peptide.uniprotId ?? null,
     researchAreas: peptide.researchAreas ?? [],
-    verifiedOn: getPubchemVerification(peptide.slug)?.checkedAt ?? null,
+    verifiedOn: catalogVerification(peptide)?.checkedAt ?? null,
   }
 }
 

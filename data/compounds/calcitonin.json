@@ -3,22 +3,22 @@
   "name": "Calcitonin (salmon)",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C145H240N44O48S2",
+    "source": "pubchem:16220016"
   },
   "molecularWeight": {
     "value": 3431.9,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "pubchem:16220016"
   },
   "cas": {
     "value": "47931-85-1",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "No registry cross-reference available to corroborate it."
+    "source": "pubchem:16220016#xrefs-RN",
+    "note": "PubChem also lists 135506-95-5, 256-342-8, 9007-12-9."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16220016,
+    "source": "pubchem:16220016"
   },
   "sequence": {
     "value": "CSNLSTCVLGKLSQELHKLQTYPRTNTGSGTP",

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, BadgeCheck, Layers } from 'lucide-react'
 import { getPeptideBySlug, PEPTIDES } from '@/lib/peptides'
-import { PUBCHEM_VERIFIED } from '@/lib/verification'
+import { catalogVerification } from '@/lib/catalog-verification'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { hasSourcingPage } from '@/lib/vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
@@ -38,7 +38,7 @@ export async function generateMetadata({
   if (!p) return {}
   return {
     title: fitTitle(`${p.name} — Sources by Evidence Tier`),
-    description: `Where to source ${p.name}, ranked by the provenance tier of each vendor's purity claim — a third-party COA outranks a vendor-reported number — with PubChem-verified chemistry and COA freshness. A trust layer, not a store.`,
+    description: `Where to source ${p.name}, ranked by the provenance tier of each vendor's purity claim — a third-party COA outranks a vendor-reported number — with chemistry references where available and COA freshness. A trust layer, not a store.`,
     alternates: { canonical: `${SITE}/sources/${slug}` },
     openGraph: {
       images: [SITE_SHARE_IMAGE],
@@ -59,7 +59,7 @@ export default async function SourcesPage({
   const peptide = getPeptideBySlug(slug)
   if (!peptide) notFound()
 
-  const verification = PUBCHEM_VERIFIED[slug]
+  const verification = catalogVerification(peptide)
   const reconciliation = reconcileCompoundSources(slug)
   const identityClaims = reconciliation.identityClaims
   // The sourcing floor is the weakest LOAD-BEARING claim — the vendor purities,

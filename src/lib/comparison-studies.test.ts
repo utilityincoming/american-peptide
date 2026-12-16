@@ -92,8 +92,8 @@ it.each([
 })
 
 it.each([
-  ['tb-500-vs-ghk-cu', '889 Da', '400.9 Da'],
-  ['bpc-157-vs-ghk-cu', '1419.5 Da', '400.9 Da'],
+  ['tb-500-vs-ghk-cu', '889 Da', '401.91 Da'],
+  ['bpc-157-vs-ghk-cu', '1419.5 Da', '401.91 Da'],
 ])('keeps %s molecular weights aligned with the catalog forms', (slug, a, b) => {
   const page = getComparison(slug)!
   expect(page.atAGlance.find(row => row.dim === 'Molecular weight')).toMatchObject({ a, b })
@@ -105,4 +105,15 @@ it.each(['tb-500-vs-ghk-cu', 'bpc-157-vs-tb-500'])('distinguishes the fragment a
   expect(text).toContain('38382158')
   expect(text).toContain('TB-500 itself did not significantly improve gap closure')
   expect(text).toContain('Ac-LKKTE')
+})
+
+it('uses the monograph form for both columns of every molecular weight row', () => {
+  for (const page of COMPARISONS) {
+    const row = page.atAGlance.find(item => item.dim === 'Molecular weight')
+    if (!row) continue
+    for (const [slug, cell] of [[page.aSlug!, row.a], [page.bSlug!, row.b]]) {
+      const weight = getCompoundRecord(slug)!.molecularWeight
+      expect('value' in weight && weight.value + ' Da', page.slug).toBe(cell.replace(' (with DAC)', ''))
+    }
+  }
 })

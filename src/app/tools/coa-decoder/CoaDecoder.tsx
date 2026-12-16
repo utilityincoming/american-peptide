@@ -102,7 +102,7 @@ function reportToText(r: CoaReport): string {
   for (const f of r.fields)
     lines.push(`  [${f.status === 'good' ? 'x' : ' '}] ${f.label}${f.value ? `: ${f.value}` : ''}`)
   if (r.catalogChecks.length) {
-    lines.push('', 'Identity cross-check vs verified reference:')
+    lines.push('', 'Identity cross-check against the catalog')
     for (const c of r.catalogChecks) {
       const species = c.msMatch?.speciesLabel ? ` [${c.msMatch.speciesLabel}]` : ''
       lines.push(`  ${c.label}: COA ${c.claimed} vs ${c.reference} — ${c.verdict}${species}`)
@@ -301,7 +301,7 @@ export default function CoaDecoder({
       <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-8 sm:pt-10">
         <ReferenceHeader label={<><Link href="/tools" className="hover:underline">Research tools</Link> / COA Decoder</>}
           title="Decode & grade a COA">
-          Paste a certificate of analysis to review each field, score transparency and cross-check recognized peptides against verified chemistry.
+          Paste a certificate of analysis to review each field, score transparency and cross-check recognized peptides against catalog references.
         </ReferenceHeader>
         <p className="reference-panel flex items-center gap-3">
           <Lock aria-hidden className="size-4 shrink-0 text-accent" />

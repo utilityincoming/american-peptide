@@ -67,6 +67,7 @@ import { monographDescription, monographTitle, fitTitle } from '@/lib/page-meta'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { IS_APP_BUILD } from '@/lib/platform'
 import { getPubchemVerification } from '@/lib/verification'
+import { catalogVerification } from '@/lib/catalog-verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import { catalogClaims, isLoadBearing, reconPresetFor, publishedPresetClaims } from '@/lib/evidence/from-catalog'
 import { certificateStatus, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
@@ -194,7 +195,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   // The copper complexes have neutral catalog formulas and charged PubChem forms.
   const differentForm = registry?.molecularFormula && peptide.molecularFormula &&
     registry.molecularFormula !== peptide.molecularFormula
-  const verification = differentForm ? undefined : registry
+  const verification = catalogVerification(peptide)
   const mwClaim = molecularWeightClaim(verification)
   const mfClaim = molecularFormulaClaim(verification)
 
@@ -532,7 +533,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                 </dl>
               )}
-              {registry && (
+              {registry && (verification || differentForm) && (
                 <div className="mt-5 border-t border-hairline pt-4">
                   <div className="mb-2 flex items-center gap-2">
                     {!differentForm && <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={2} />}

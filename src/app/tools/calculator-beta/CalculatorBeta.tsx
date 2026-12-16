@@ -29,7 +29,7 @@ import PkCalculators from '@/components/PkCalculators'
 import OfflineStatus from '@/components/OfflineStatus'
 import { refLookup, type PeptideRef } from '@/lib/peptide-ref'
 import type { BlendPeptide } from '@/lib/blend-screen-core'
-import { getPubchemVerification } from '@/lib/verification'
+import { catalogVerification } from '@/lib/catalog-verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import PresetReview from '@/components/PresetReview'
 import { publishedPresetClaims } from '@/lib/evidence/recon-preset-claims'
@@ -387,7 +387,7 @@ export default function CalculatorBeta({
               <PeptidePicker loaded={loaded} onSelect={loadPreset} onClear={clearLoaded} />
               {(loaded || hydratedPeptide) && (() => {
                 const activeSlug = loaded?.slug ?? hydratedPeptide?.slug ?? ''
-                const verification = activeSlug ? getPubchemVerification(activeSlug) : undefined
+                const verification = catalogVerification(getPeptideBySlug(activeSlug))
                 const mwClaim = molecularWeightClaim(verification)
                 const mfClaim = molecularFormulaClaim(verification)
                 const presetClaim = loaded ? publishedPresetClaims(loaded)[0] : null

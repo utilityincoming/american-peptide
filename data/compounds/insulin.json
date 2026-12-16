@@ -4,27 +4,25 @@
   "lastVerified": "2026-12-10",
   "molecularFormula": {
     "value": "C257H383N65O77S6",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "pubchem:118984375"
   },
   "molecularWeight": {
     "value": 5808,
     "unit": "g/mol",
-    "source": "computed:average-mass(molecularFormula)",
-    "note": "Average mass of C257H383N65O77S6 with IUPAC standard atomic weights."
+    "source": "pubchem:118984375"
   },
   "cas": {
     "value": "11061-68-0",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "No registry cross-reference available to corroborate it."
+    "source": "pubchem:118984375#xrefs-RN",
+    "note": "PubChem also lists 234-279-7."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 118984375,
+    "source": "pubchem:118984375"
   },
   "sequence": {
-    "value": "A",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "Not yet verified against a primary source."
+    "unavailable": true,
+    "reason": "Human insulin has two chains. This field represents a single chain, so the A and B chains are described separately in the catalog."
   },
   "approvalStatus": {
     "value": "fda-approved",
@@ -76,345 +74,323 @@
     "reason": "No 503A compounding review on file."
   },
   "trials": {
-    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Insulin+OR+human+OR+%22Recombinant+human+insulin%22+OR+rhInsulin+OR+%22regular+insulin%22+OR+Humulin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
-    "retrieved": "2026-12-10",
-    "matched": 2920,
-    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.term=AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22human+insulin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22insulin+human%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22regular+human+insulin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22human+regular+insulin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22recombinant+human+insulin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22regular+insulin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22humulin+r%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-16",
+    "matched": 89,
+    "selection": "Exact intervention name or listed brand or salt, highest phase first and then descending NCT ID, capped at 25.",
     "items": [
       {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "nctId": "NCT06939959",
+        "title": "Topical Insulin for Ocular Surface Interface in Dry Eye Disease",
         "phases": [
           "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Dry Eye",
+          "Insulin Sensitivity"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT04834362",
+        "title": "Insulin for Hyperglycemia in Stroke Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hyperglycemia",
+          "Stroke, Acute"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT02556918",
+        "title": "Sitagliptin for Hyperglycemia in Patients With T2DM Undergoing Cardiac Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hyperglycemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT02443402",
+        "title": "Sitagliptin in Non-Diabetic Patients Undergoing Cardiac Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Coronary Artery Disease"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT02278913",
+        "title": "Basal Bolus Versus Human Insulin in Hospitalized Patients With Diabetes in Paraguay",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hyperglycemia",
+          "Diabetes"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT02216799",
+        "title": "Glargine Insulin vs.Continuous Regular Insulin in Diabetic Surgical Patients Receiving Parenteral Nutrition (GLUCOSE-in-PN)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetic Patients With Gastrointestinal Cancer Undergoing Surgery and Receiving Parenteral Nutrition"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT02165566",
+        "title": "Humalog or Humulin for Intensive Insulin Therapy in Intensive Care Unit",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hyperglycemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01971047",
+        "title": "Safety and Efficacy Study of Correcting Hyperglycemia in Patients With Diabetes Having Out-patient Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "WITHDRAWN",
+        "conditions": [
+          "Type 1 Diabetes",
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01500850",
+        "title": "Establishing Cardiovascular Biomarkers to Define Preferred Lantus® Use",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Insulin-requiring Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01467141",
+        "title": "Safety and Efficacy of Insulin Aspart in Children With Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes",
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01417897",
+        "title": "Human Insulin Analogs: Evaluation of Inflammatory mRNA Expression of Macrophages and Endothelial Function of Short-acting Insulin - HERMES Pilot Study",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01151176",
+        "title": "Feasible Insulin Algorithm for Glycemic Control in Patients With Acute Coronary Syndrome",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "SUSPENDED",
+        "conditions": [
+          "Acute Coronary Syndrome"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01143948",
+        "title": "Various Insulin Regimens for Diabetic Inpatients With Cirrhosis Trial",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Liver Cirrhosis"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01122979",
+        "title": "Evaluation of the Safety and Efficacy of Insulin Glargine + Glulisine or Insulin Regular + NPH Insulin (Isophane Insulin) Use in Type 2 Diabetes Mellitus Patients With Moderate Renal Failure.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01013402",
+        "title": "Investigating the Accuracy of the Home Glucose Monitors in Hypoglycemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Hypoglycemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00676819",
+        "title": "Comparison of the Pharmacodynamics and Pharmacokinetics of Insulin Aspart and Human Insulin in Elderly People With Type 2 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00596687",
+        "title": "Basal Bolus Insulin Versus SSRI in Type 2 Diabetes Undergoing General Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Type 2 Diabetes",
+          "Inpatient Hyperglycemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00523393",
+        "title": "Prospective Influence of Bedtime Insulin Glargine on Mobilization and Function of Endothelial Progenitor Cells",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "UNKNOWN",
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00513201",
+        "title": "Lyspro Insulin vs Regular Insulin in Cirrhotic Patients",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes Mellitus",
+          "Cirrhosis"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00365170",
+        "title": "Efficacy and Safety of Insulin Aspart vs. Human Insulin During Pregnancy by Women With Type 1 Diabetes",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes",
+          "Diabetes Mellitus, Type 1"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT06931041",
+        "title": "Comparing Efficacy of Autologous Serum Eye Drops With and Without Insulin in Autoimmune Dry Eye.",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Dry Eye",
+          "Sjogren Syndrome"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT05159453",
+        "title": "Dose Response Study of Transdermal Human Insulin in Patients",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
         ],
         "status": "NOT_YET_RECRUITING",
         "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
+          "Glucose, High Blood"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "nctId": "NCT02607943",
+        "title": "Insulin Glargine Versus Regular Insulin Based Regimens in Glycemic Control After Acute Stroke",
         "phases": [
-          "PHASE4"
+          "PHASE3"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "UNKNOWN",
         "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
+          "Acute Stroke",
+          "Hyperglycemia"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "nctId": "NCT01136746",
+        "title": "Hospital Management of Hyperglycemia Study of Insulin Glargine Plus Insulin Lispro Versus Human Regular Insulin",
         "phases": [
-          "PHASE4"
+          "PHASE3"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "TERMINATED",
         "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
+          "Hyperglycemia"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
+        "nctId": "NCT00849576",
+        "title": "Effect of Treatment With Insulin VIAjectTM Compared to Regular Human Insulin and Insulin Lispro on Mealtime Blood Vessel Stress in Patients With Type 2 Diabetes Mellitus.",
         "phases": [
-          "PHASE4"
+          "PHASE3"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
+          "Type 2 Diabetes"
         ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07854522",
-        "title": "A Study of QL1706 Combined With OH2 Injection in Perioperative Treatment of Stage III Resectable Acral Melanoma",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Melanoma",
-          "Acral Melanoma"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07494084",
-        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Shift Work Schedule",
-          "Circadian Rhythm",
-          "Insulin Resistance",
-          "Circadian Misalignment"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07494084",
-        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Shift Work Schedule",
-          "Circadian Rhythm",
-          "Insulin Resistance",
-          "Circadian Misalignment"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07494084",
-        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Shift Work Schedule",
-          "Circadian Rhythm",
-          "Insulin Resistance",
-          "Circadian Misalignment"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07494084",
-        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Shift Work Schedule",
-          "Circadian Rhythm",
-          "Insulin Resistance",
-          "Circadian Misalignment"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07494084",
-        "title": "Sleep Loss and Circadian Misalignment - Mechanisms of Insulin Resistance",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Shift Work Schedule",
-          "Circadian Rhythm",
-          "Insulin Resistance",
-          "Circadian Misalignment"
-        ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       }
     ]
   },

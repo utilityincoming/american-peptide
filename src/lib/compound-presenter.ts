@@ -5,8 +5,8 @@
 // byte-identical across every slug.
 //
 // Rules carried here:
-//   - An Unavailable field displays as UNAVAILABLE_TEXT, gets a numbered
-//     footnote with its reason, and is left out of JSON-LD entirely.
+//   - Unavailable fields use UNAVAILABLE_TEXT (or the known chain count for
+//     insulin), give the reason in a footnote and stay out of JSON-LD.
 //   - A conflict between sources is shown as a footnote, never resolved here.
 //   - Trial data is a dated registry snapshot; the NCT entry is the authority.
 //   - Literature sits at compound level, unbadged: no PMID is attached to a
@@ -189,7 +189,11 @@ export function presentCompound(record: CompoundRecord): CompoundView {
       mono: true,
       href: (f: { value: string }) => `https://www.uniprot.org/uniprotkb/${f.value}`,
     })
-  row('sequence', 'Sequence', record.sequence, (f: { value: string }) => f.value, { mono: true })
+  if (record.slug === 'insulin' && isUnavailable(record.sequence)) {
+    spec.push({ key: 'sequence', label: 'Sequence', display: 'Two chains (A and B)', unavailable: true, mono: false, footnote: note(record.sequence.reason) })
+  } else {
+    row('sequence', 'Sequence', record.sequence, (f: { value: string }) => f.value, { mono: true })
+  }
   if (!isUnavailable(record.sequence) && record.sequence.modifications) {
     const m = record.sequence.modifications
     spec.push({ key: 'nTerm', label: 'N-terminus', display: m.nTerm, value: m.nTerm, unavailable: false, mono: false })
