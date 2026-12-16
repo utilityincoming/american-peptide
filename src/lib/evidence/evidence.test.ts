@@ -190,7 +190,7 @@ describe('catalog bridge', () => {
     expect(bpcSummary.referenceCount).toBe(2)
     expect(bpcSummary.communityCount).toBe(1)
 
-    // GHK-Cu & AHK-Cu: REF chemistry (2) + PRE research (1) + optional COMM reference amount (1)
+    // The charged PubChem deposits do not verify the neutral copper complexes.
     const ghkFloor = computeEvidenceFloor(catalogClaims({ slug: 'ghk-cu' }), isLoadBearing)
     expect(ghkFloor?.floor).toBe('preclinical')
     const ahkFloor = computeEvidenceFloor(catalogClaims({ slug: 'ahk-cu' }), isLoadBearing)
@@ -236,12 +236,22 @@ describe('catalog bridge', () => {
 })
 
 describe('generalized GHK-Cu compound source reconciliation', () => {
+  it.each(['insulin', 'matrixyl', 'calcitonin'])('uses the matched catalog form for %s identity claims', (slug) => {
+    expect(monographEvidenceSummary({ slug }).referenceCount).toBe(2)
+    expect(reconcileCompoundSources(slug).identityClaims).toHaveLength(2)
+  })
+
+  it.each(['ghk-cu', 'ahk-cu', 'thymulin', 'thymosin-beta-4', 'foxo4-dri'])('withholds identity claims for unmatched PubChem records (%s)', (slug) => {
+    expect(monographEvidenceSummary({ slug }).referenceCount).toBe(0)
+    expect(reconcileCompoundSources(slug).identityClaims).toEqual([])
+  })
+
   it('reconciles GHK-Cu across 3P and VEN vendor tiers without treating vendor statements as dated evidence', () => {
     const ghk = reconcileCompoundSources('ghk-cu')
     expect(ghk.isReconciled).toBe(true)
     expect(ghk.hasSourcingPage).toBe(true)
-    expect(ghk.identityTier).toBe('reference')
-    expect(ghk.identityClaims.length).toBeGreaterThanOrEqual(2)
+    expect(ghk.identityTier).toBeNull()
+    expect(ghk.identityClaims).toEqual([])
     expect(ghk.topSourceTier).toBe('third_party')
     expect(ghk.sourcingFloor).toBeNull()
     expect(ghk.tierCounts).toEqual({
@@ -496,7 +506,7 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
     expect(report.summary.floorChecksFailed).toBe(0)
     expect(report.summary.normativeViolations).toBe(0)
     expect(report.ghkCuReconciliation.slug).toBe('ghk-cu')
-    expect(report.ghkCuReconciliation.identityTier).toBe('reference')
+    expect(report.ghkCuReconciliation.identityTier).toBeNull()
     expect(report.ghkCuReconciliation.computedFloor).toBeNull()
     expect(report.summary.eligibleClaims).toBe(report.summary.totalClaimsAudited
       - report.reviewQueue.presets.length - report.reviewQueue.certificates.length)

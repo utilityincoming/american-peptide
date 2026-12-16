@@ -14,7 +14,8 @@ import {
 } from 'lucide-react'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import { breadcrumbJsonLd } from '@/lib/schema'
-import { CATALOG_COUNT } from '@/lib/peptides'
+import { CATALOG_COUNT, LISTED_PEPTIDES } from '@/lib/peptides'
+import { catalogVerification } from '@/lib/catalog-verification'
 import { PUBCHEM_VERIFIED } from '@/lib/verification'
 import { VENDORS, VENDOR_TIERS, TRUST_WEIGHTS, type VendorTier } from '@/lib/vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
@@ -30,7 +31,7 @@ import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
-const VERIFIED_COUNT = Object.keys(PUBCHEM_VERIFIED).length
+const VERIFIED_COUNT = LISTED_PEPTIDES.filter(catalogVerification).length
 const ACTIVE_VENDOR_COUNT = VENDORS.filter((v) => v.affiliate?.active).length
 // Most recent PubChem cross-check date across the manifest.
 const LAST_CHECKED = Object.values(PUBCHEM_VERIFIED)
@@ -78,7 +79,7 @@ const PILLARS = [
     icon: <Microscope className="h-4 w-4" />,
     color: 'var(--hue-green)',
     label: 'Chemistry, cross-referenced',
-    desc: `Every catalog entry's formula and molecular weight is checked against its PubChem reference record. Only confident matches carry a "verified" badge.`,
+    desc: `We compare catalog chemistry with PubChem. The verified count covers listed entries with matching identifiers and compatible formulas.`,
     stat: `${VERIFIED_COUNT} / ${CATALOG_COUNT} entries confirmed`,
   },
   {
@@ -211,13 +212,10 @@ export default function MethodologyPage() {
                 , the NIH&rsquo;s open chemistry database.
               </p>
               <p>
-                A match only counts when it is unambiguous. A curated PubChem CID
-                is authoritative; name-resolved entries additionally have to
-                contain nitrogen and match the catalog molecular weight within
-                tolerance. Anything short of a confident match gets no badge —
-                so the on-page &ldquo;Chemistry verified&rdquo; claim stays
-                honest by construction, and the compound&rsquo;s CID and check
-                date are shown so you can confirm it yourself.
+                A name search can return a different chemical form. We show the
+                &ldquo;Chemistry verified&rdquo; badge only when the PubChem record
+                matches the catalog identifier and agrees with any formula on file.
+                The record link and check date let you review the match yourself.
               </p>
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">

@@ -83,6 +83,12 @@ const PUBCHEM: Record<string, PubChemEntry> = pubchemCache as Record<
   PubChemEntry
 >
 
+// The canonical sequence field represents one chain. Never take a chain
+// label or a prefix of descriptive text as a complete sequence.
+export function singleChainSequence(sequence?: string) {
+  return sequence?.trim().match(/^([A-Z]{2,})(?:\s*\(.*\))?$/)?.[1]
+}
+
 function enrich(seed: Peptide): Peptide {
   const hit = PUBCHEM[seed.slug]
   const profile = SYNTHESIS_PROFILES[seed.slug]
@@ -1145,6 +1151,7 @@ const SEED_PEPTIDES: Peptide[] = [
     molecularWeight: 5808,
     molecularFormula: 'C257H383N65O77S6',
     cas: '11061-68-0',
+    pubchemCid: 118984375,
     fdaApproved: true,
     storage:
       'Unopened insulin is refrigerated (2–8 °C); in-use vials/pens are typically kept at room temperature for a limited number of days per the product label. It must not be frozen — freezing denatures the protein and destroys activity — and should be protected from heat and direct light.',
@@ -1550,8 +1557,10 @@ const SEED_PEPTIDES: Peptide[] = [
       },
     ],
     sequence: 'KTTKS',
-    molecularWeight: 802.0,
+    molecularWeight: 802.1,
+    molecularFormula: 'C39H75N7O10',
     cas: '214047-00-4',
+    pubchemCid: 9897237,
     storage:
       'Store the lyophilized peptide frozen and protected from light; in cosmetic formulation, follow the product’s stability guidance.',
     handling:
@@ -5305,7 +5314,9 @@ const SEED_PEPTIDES: Peptide[] = [
     ],
     sequence: 'CSNLSTCVLGKLSQELHKLQTYPRTNTGSGTP (1–7 disulfide, C-terminal amide; salmon)',
     molecularWeight: 3431.9,
+    molecularFormula: 'C145H240N44O48S2',
     cas: '47931-85-1',
+    pubchemCid: 16220016,
     fdaApproved: true,
     synthesisNotes:
       'A 32-residue chain with an N-terminal 1–7 disulfide ring and a C-terminal amide — long by solid-phase standards and prone to on-resin aggregation, so it demands careful coupling, pseudoproline/backbone-protection strategy, and a controlled oxidation step to set the disulfide cleanly. Notably the manufacturing target is the salmon sequence, not the human one, because it binds the human receptor far more potently: a case where pharmacology, not species, dictates what you synthesize. Purity is dominated by deletion sequences and disulfide isomers.',

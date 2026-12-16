@@ -43,360 +43,324 @@
     "reason": "No 503A compounding review on file."
   },
   "trials": {
-    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=EPO+OR+Erythropoietin+OR+%22Epoetin+alfa%22+OR+Epogen+OR+Procrit+OR+%22recombinant+human+erythropoietin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
-    "retrieved": "2026-12-10",
-    "matched": 8300,
-    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.term=AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22erythropoietin%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22epoetin+alfa%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22epogen%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22procrit%22+OR+AREA%5BInterventionName%5DCOVERAGE%5BFullMatch%5D%22recombinant+human+erythropoietin%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
+    "retrieved": "2026-12-16",
+    "matched": 266,
+    "selection": "Exact intervention name or listed brand or salt, highest phase first and then descending NCT ID, capped at 25.",
     "items": [
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT06178835",
+        "title": "EPO for Postop Delirium in Elderly Patients",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Postoperative Delirium"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT05734716",
+        "title": "Colorado-Oregon Altitude Study",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Acute Mountain Sickness"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT05325073",
+        "title": "Erythropoietin Therapy to Induce Regulatory T Cells in Liver Transplant Recipients",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Liver Transplant Rejection"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT05300477",
+        "title": "Pharmacological Countermeasures for High Altitude",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "ACTIVE_NOT_RECRUITING",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Hypobaric Hypoxia"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT05078138",
+        "title": "Impact of Erythropoietin on Hematological Adaptations and Physical Performance",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Exercise-Induced Anemia",
+          "Physical Performance"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT04959578",
+        "title": "Comparison of Darbepoetin Alpha and Recombinant Human Erythropoietin for Treatment of Anemia in Children With Chronic Kidney Disease",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Anemia of Chronic Kidney Disease"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT04134026",
+        "title": "Evaluate the Efficacy and Safety of HIF-PHI for the Treatment of Anemia and Risks of Cardiovascular and Cerebrovascular Events in ESRD Newly Initiated Dialysis Patients",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "UNKNOWN",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Anemia in Incident Dialysis Patients"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT03776851",
+        "title": "Erythropoietin in Hemolytic Uremic Syndrome",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
+          "Hemolytic-Uremic Syndrome",
+          "Anemia"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
+        "nctId": "NCT03010579",
+        "title": "Erythropoietin in the Treatment of Anemia After Autologous Hematopoietic Stem Cell Transplantation",
         "phases": [
           "PHASE4"
         ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07162090",
-        "title": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitors on Sarcopenia in Hemodialysis Patients",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "NOT_YET_RECRUITING",
-        "conditions": [
-          "Sarcopenia",
-          "Anemia Associated With Chronic Kidney Disease (CKD)",
-          "Dialysis Patients"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT06670963",
-        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
-        "phases": [
-          "PHASE4"
-        ],
-        "status": "RECRUITING",
+        "status": "UNKNOWN",
         "conditions": [
           "Anemia",
-          "Sepsis",
-          "Septic Shock"
+          "Lymphoma",
+          "Hematopoietic Stem Cell Transplantation"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT06670963",
-        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "nctId": "NCT03004209",
+        "title": "Effect of Erythropoietin in Refractory Autoimmune Encephalitis Patients",
         "phases": [
           "PHASE4"
         ],
-        "status": "RECRUITING",
+        "status": "WITHDRAWN",
         "conditions": [
-          "Anemia",
-          "Sepsis",
-          "Septic Shock"
+          "Autoimmune Encephalitis"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT06670963",
-        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "nctId": "NCT02817555",
+        "title": "Cost Comparison Study of Darbepoetin Versus Epoetin Therapy to Treat Anemia in Hemodialysis Patients",
         "phases": [
           "PHASE4"
         ],
-        "status": "RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
           "Anemia",
-          "Sepsis",
-          "Septic Shock"
+          "Chronic Kidney Disease"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT06670963",
-        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "nctId": "NCT02253654",
+        "title": "Evaluation of Two Epoetin Alfa Dosing Strategies in Subjects With Chronic Kidney Disease Receiving Hemodialysis",
         "phases": [
           "PHASE4"
         ],
-        "status": "RECRUITING",
+        "status": "COMPLETED",
         "conditions": [
+          "Renal Insufficiency, Chronic",
           "Anemia",
-          "Sepsis",
-          "Septic Shock"
+          "Renal Dialysis",
+          "Erythrocyte Transfusion"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       },
       {
-        "nctId": "NCT06670963",
-        "title": "Use of Epoetin Alfa and Iron Derisomaltose in Treatment of Anemia in Patients With Sepsis or Septic Shock: a Randomized Controlled Trial",
+        "nctId": "NCT02036073",
+        "title": "Effect of Erythropoietin on Preterm Brain Injury",
         "phases": [
           "PHASE4"
         ],
-        "status": "RECRUITING",
+        "status": "COMPLETED",
+        "conditions": [
+          "Premature Birth"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01737879",
+        "title": "Evaluation of the Conversion From Peginesatide to Epoetin Alfa in Patients Receiving Hemodialysis",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Anemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01665781",
+        "title": "Erythropoietin in the Prevention of Acute Mountain Sickness",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Acute Mountain Sickness"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01392612",
+        "title": "Erythropoietin and Platelet Activation Markers",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Thrombosis",
+          "Hypertension"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01374373",
+        "title": "Epoetin Alfa (Hemax®) Phase IV Study in Chemotherapy Induced Anemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Antineoplastic Chemotherapy Induced Anemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT01369732",
+        "title": "Prevention of Acute Kidney Injury by Erythropoietin in Thoracic Aorta Surgery With Hypothermic Cardiac Arrest",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Dissection of Thoracic Aorta"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00998088",
+        "title": "Blood Management in Orthopedic Surgery",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Osteoarthritis"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00773513",
+        "title": "A Study to Assess All-Cause Mortality and Cardiovascular Morbidity in Participants With Chronic Kidney Disease (CKD) on Dialysis and Those Not on Renal Replacement Therapy Receiving Methoxy Polyethylene Glycol-Epoetin Beta (Mircera) or Reference Erythropoietin Stimulating Agents (ESAs)",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chronic Renal Anemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00626574",
+        "title": "Treating Patients With Aneurysmal SubArachnoid Hemorrhage (SAH) With Epoetin Alfa",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Subarachnoid Hemorrhage"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00535925",
+        "title": "Nephropathy In Type 2 Diabetes and Cardio-renal Events",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetic Nephropathy"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00524407",
+        "title": "Effect of Epoetin Alfa on Hemoglobin, Symptom Distress, and Quality of Life in Patients Receiving Chemotherapy",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Chemotherapy",
+          "Anemia",
+          "Cancer"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00495378",
+        "title": "RAPID-2. A Study to Evaluate the Effectiveness of Alternate Dosing of PROCRIT (Epoetin Alfa) in Maintaining Hemoglobin Levels in Patients With Chemotherapy Related Anemia",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
+        "conditions": [
+          "Chemotherapy",
+          "Cancer",
+          "Anemia"
+        ],
+        "retrieved": "2026-12-16"
+      },
+      {
+        "nctId": "NCT00495365",
+        "title": "A Dose Conversion Study of Epoetin Alfa in Subjects With the Anemia of Chronic Kidney Disease.",
+        "phases": [
+          "PHASE4"
+        ],
+        "status": "TERMINATED",
         "conditions": [
           "Anemia",
-          "Sepsis",
-          "Septic Shock"
+          "Chronic Renal Insufficiency"
         ],
-        "retrieved": "2026-12-10"
+        "retrieved": "2026-12-16"
       }
     ]
   },

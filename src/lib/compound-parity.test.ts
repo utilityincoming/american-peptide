@@ -9,7 +9,7 @@ import { COMPOUND_RECORDS, getCompoundRecord } from './compound-records'
 import { presentCompound, compoundEntityInput, UNAVAILABLE_TEXT, type CompoundView } from './compound-presenter'
 import { molecularEntityJsonLd } from './schema'
 import { isUnavailable } from './compound-record'
-import { getPeptideBySlug, LISTED_PEPTIDES } from './peptides'
+import { getPeptideBySlug, LISTED_PEPTIDES, singleChainSequence } from './peptides'
 import { discoveryRecord } from './discovery-record'
 import { mapEntries } from './map-entries'
 import { monographEvidenceSummary } from './evidence/from-catalog'
@@ -228,6 +228,15 @@ describe('record coverage', () => {
 // record. This holds the two to the same values, so a correction made in one
 // place fails CI until it is made in the other.
 describe('peptides.ts ↔ data/compounds drift guard', () => {
+  it('keeps a labeled chain out of the single-chain field', () => {
+    expect(singleChainSequence(getPeptideBySlug('insulin')!.sequence)).toBeUndefined()
+    expect(singleChainSequence('ABC chain: DEF')).toBeUndefined()
+    expect(singleChainSequence('KE')).toBe('KE')
+    expect(singleChainSequence('GHK (copper complex)')).toBe('GHK')
+    expect(getCompoundRecord('insulin')!.sequence).toMatchObject({ unavailable: true })
+    expect(viewOf('insulin').spec.find(row => row.key === 'sequence')?.display).toBe('Two chains (A and B)')
+  })
+
   const val = (f: unknown) => (isUnavailable(f) ? undefined : (f as { value: unknown } | undefined)?.value)
   for (const slug of ALL_SLUGS) {
     it(slug, () => {
@@ -238,7 +247,7 @@ describe('peptides.ts ↔ data/compounds drift guard', () => {
       expect(val(r.cas), 'cas').toBe(p.cas)
       expect(val(r.pubchemCid), 'pubchemCid').toBe(p.pubchemCid)
       expect(val(r.uniprotId), 'uniprotId').toBe(p.uniprotId)
-      expect(val(r.sequence), 'sequence').toBe(p.sequence?.trim().match(/^[A-Z]+(?=\s|\(|$)/)?.[0])
+      expect(val(r.sequence), 'sequence').toBe(singleChainSequence(p.sequence))
       // fdaApproved means an approved product is on the market; approved-then-discontinued is false.
       if (p.researchReference) {
         expect(p.unlisted).toBe(true)
@@ -302,6 +311,13 @@ describe('JSON ↔ .md ↔ JSON-LD byte identity (all slugs, over the .md HTTP h
       expect(md).toContain('License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)')
       expect(md).toContain('Commercial Status: Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.')
     })
+  }
+})
+
+it('keeps a single entry per registry study in each compound snapshot', () => {
+  for (const { slug, trials } of COMPOUND_RECORDS.values()) {
+    expect(new Set(trials.items.map(item => item.nctId)).size, slug).toBe(trials.items.length)
+    expect(trials.matched, slug).toBeGreaterThanOrEqual(trials.items.length)
   }
 })
 

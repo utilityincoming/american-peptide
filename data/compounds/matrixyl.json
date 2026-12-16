@@ -3,22 +3,22 @@
   "name": "Matrixyl (Palmitoyl Pentapeptide-4)",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C39H75N7O10",
+    "source": "pubchem:9897237"
   },
   "molecularWeight": {
-    "value": 802,
+    "value": 802.1,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "pubchem:9897237"
   },
   "cas": {
     "value": "214047-00-4",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "No registry cross-reference available to corroborate it."
+    "source": "pubchem:9897237#xrefs-RN",
+    "note": "PubChem also lists 606-757-9."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 9897237,
+    "source": "pubchem:9897237"
   },
   "sequence": {
     "value": "KTTKS",

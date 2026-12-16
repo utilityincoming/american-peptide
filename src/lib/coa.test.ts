@@ -118,7 +118,7 @@ describe('matchObservedMass — salt-aware and adduct-aware MS cross-check', () 
   })
 
   it('matches GHK-Cu Cu2+ coordination complex and dissociated apo GHK tripeptide', () => {
-    // GHK-Cu complex (~400.9–401.9 Da)
+    // Neutral GHK-Cu complex (401.91 Da)
     const complex = matchObservedMass(401.9, GHK_CU_COMPLEX_MW_DA, {
       slug: 'ghk-cu',
       syntheticFeatures: ['Copper complex'],
@@ -141,7 +141,7 @@ describe('matchObservedMass — salt-aware and adduct-aware MS cross-check', () 
     const mismatch = matchObservedMass(1850.0, bpcRef, { slug: 'bpc-157' })
     expect(mismatch.matched).toBe(false)
     expect(mismatch.kind).toBe('mismatch')
-    expect(mismatch.note).toMatch(/Does not match the verified reference mass/)
+    expect(mismatch.note).toMatch(/Does not match the reference mass/)
     expect(mismatch.note).toMatch(/TFA \+114\.02 Da/)
   })
 
@@ -170,5 +170,27 @@ describe('matchObservedMass — salt-aware and adduct-aware MS cross-check', () 
     const ghkMwCheck = quickReport.catalogChecks.find((c) => c.field === 'molecularWeight')!
     expect(ghkMwCheck.verdict).toBe('match')
     expect(ghkMwCheck.msMatch?.kind).toBe('cu_apo_ligand')
+  })
+})
+
+describe('catalog form in certificate checks', () => {
+  it.each([
+    ['GHK-Cu', '401.91', 'C14H22CuN6O4'],
+    ['AHK-Cu', '415.9', 'C15H24CuN6O4'],
+  ])('checks %s against the neutral complex', (name, mass, formula) => {
+    const report = analyzeCoa(`Product: ${name}\nMolecular weight: ${mass} Da\nFormula: ${formula}`)
+    expect(report.detectedPeptide?.verifiedInCatalog).toBe(false)
+    const mw = report.catalogChecks.find(check => check.field === 'molecularWeight')!
+    expect(mw.reference).toBe(mass + ' Da')
+    expect(mw.msMatch?.expectedMass).toBe(Number(mass))
+    expect(mw.note).toContain('Mass alone cannot establish the chemical form')
+    expect(report.catalogChecks.find(check => check.field === 'molecularFormula')).toMatchObject({
+      reference: formula, verdict: 'match',
+    })
+  })
+
+  it('keeps the neutral GHK-Cu mass aligned with the ligand and the catalog', () => {
+    expect(GHK_CU_COMPLEX_MW_DA).toBeCloseTo(GHK_FREE_LIGAND_MW_DA + 61.53)
+    expect(GHK_CU_COMPLEX_MW_DA).toBe(401.91)
   })
 })

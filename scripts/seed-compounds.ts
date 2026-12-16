@@ -60,7 +60,7 @@ const OUT = path.join(ROOT, 'data', 'compounds')
 })()
 
 const { matchesCompound, reviewedPmids } = await import('../src/lib/literature-review')
-const { PEPTIDES } = await import('../src/lib/peptides')
+const { PEPTIDES, singleChainSequence } = await import('../src/lib/peptides')
 const { regulatoryFor, REGULATORY_REVIEWED } = await import('../src/lib/regulatory-503a')
 
 // ── CLI ──────────────────────────────────────────────────────────────────────
@@ -196,7 +196,7 @@ async function build(p: Peptide) {
     if (!pc) flag('pubchemCid', `CID ${cid} not found on PubChem`)
   }
   const pcs = cid ? `pubchem:${cid}` : ''
-  const seq = p.sequence?.trim().match(/^[A-Z]+(?=\s|\(|$)/)?.[0] ?? null
+  const seq = singleChainSequence(p.sequence) ?? null
   const seqAnnotation = p.sequence?.match(/\(([^)]*)\)\s*$/)?.[1]
 
   // Molecular formula
@@ -287,6 +287,8 @@ async function build(p: Peptide) {
     else if (uni)
       sequence = { value: seq, source: uni, note: `Residues ${at + 1}–${at + seq.length} of the UniProt sequence; terminal state not verified.${annotation}` }
     else sequence = { value: seq, source: REPO, note: `Not yet verified against a primary source.${annotation}` }
+  } else if (p.slug === 'insulin') {
+    sequence = unavailable('Human insulin has two chains. This field represents a single chain, so the A and B chains are described separately in the catalog.')
   } else
     sequence = unavailable(
       p.sequence ? 'The catalog sequence is not in plain one-letter notation (cyclic, non-standard or descriptive); not yet transcribed with modifications.' : 'No residue sequence on file from a primary source.',
@@ -338,8 +340,10 @@ async function build(p: Peptide) {
 
   // Trials: ClinicalTrials.gov by intervention, filtered to the compound.
   const ts = terms(p)
-  // Broad terms also return GLP-1 drugs and GnRH agonists unrelated to the named intervention.
+  // Use exact names where broad terms also match unrelated interventions.
   const exactNames: Record<string, string[]> = {
+    insulin: ['human insulin', 'insulin human', 'regular human insulin', 'human regular insulin', 'recombinant human insulin', 'regular insulin', 'humulin r'],
+    epo: ['erythropoietin', 'epoetin alfa', 'epogen', 'procrit', 'recombinant human erythropoietin'],
     glucagon: ['glucagon', 'glucagen', 'baqsimi', 'gvoke'],
     gonadorelin: ['gonadorelin', 'gonadorelin acetate', 'gonadorelin hydrochloride', 'factrel'],
   }

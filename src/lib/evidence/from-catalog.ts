@@ -1,6 +1,6 @@
 import { getPeptideBySlug, type Peptide } from '@/lib/peptides'
 import { getPk, halfLifeMidpoint } from '@/lib/pharmacokinetics'
-import { getPubchemVerification } from '@/lib/verification'
+import { catalogVerification } from '@/lib/catalog-verification'
 import { molecularFormulaClaim, molecularWeightClaim } from './index'
 import {
   SCHEMA_VERSION,
@@ -38,7 +38,7 @@ import { reconPresetFor, publishedPresetClaims } from './recon-preset-claims'
 
 /** Identity claims (molecular weight, formula) for a verified compound. */
 export function identityClaims(peptide: Pick<Peptide, 'slug'>): Claim[] {
-  const rec = getPubchemVerification(peptide.slug)
+  const rec = catalogVerification(getPeptideBySlug(peptide.slug))
   const out: Claim[] = []
   const mw = molecularWeightClaim(rec)
   const mf = molecularFormulaClaim(rec)
@@ -202,7 +202,7 @@ export function primaryResearchClaims(
       ? peptideOrSlug
       : getPeptideBySlug(peptideOrSlug.slug)
   const slug = peptideOrSlug.slug
-  const ver = getPubchemVerification(slug)
+  const ver = catalogVerification(full)
   const retrievedAt = ver?.checkedAt ?? CATALOG_RESEARCH_CURATED_AT
   const { tier, method } = resolvePrimaryResearchTier(full ?? peptideOrSlug)
 

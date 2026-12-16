@@ -8,8 +8,7 @@ import {
   vendorTier,
   type VendorTierMeta,
 } from '@/lib/vendors'
-import { getPubchemVerification } from '@/lib/verification'
-import { molecularFormulaClaim, molecularWeightClaim } from './index'
+import { identityClaims } from './from-catalog'
 import {
   SCHEMA_VERSION,
   SCOPE_NOTES,
@@ -148,14 +147,7 @@ export function reconcileCompoundSources(
   options?: { vendors?: Vendor[]; now?: number },
 ): CompoundSourceReconciliation {
   const now = options?.now ?? Date.now()
-  const verification = getPubchemVerification(slug)
-  const idClaims: Claim[] = []
-  if (verification) {
-    const mw = molecularWeightClaim(verification)
-    const mf = molecularFormulaClaim(verification)
-    if (mw) idClaims.push(mw)
-    if (mf) idClaims.push(mf)
-  }
+  const idClaims = identityClaims({ slug })
 
   const rawVendors = options?.vendors ?? getVendorsForPeptide(slug)
   const spotlight = getSpotlightVendor(slug)

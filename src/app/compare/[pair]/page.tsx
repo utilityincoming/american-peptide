@@ -13,6 +13,7 @@ import { ArrowRight, ShieldCheck, FlaskConical } from 'lucide-react'
 import { COMPARISONS, getComparison } from '@/lib/comparisons'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { getPubchemVerification } from '@/lib/verification'
+import { catalogVerification } from '@/lib/catalog-verification'
 import EvidenceContext from '@/components/EvidenceContext'
 import AgentPrompt from '@/components/AgentPrompt'
 import LastUpdated from '@/components/LastUpdated'
@@ -64,6 +65,9 @@ function VerifiedLine({ slug, name }: { slug?: string; name: string }) {
   const v = getPubchemVerification(slug)
   const peptide = getPeptideBySlug(slug)
   if (!v && !peptide) return null
+  const differentForm = v?.molecularFormula && peptide?.molecularFormula &&
+    v.molecularFormula !== peptide.molecularFormula
+  const verified = catalogVerification(peptide)
   return (
     <div className="flex items-start gap-2 text-[13px] leading-relaxed text-ink-subtle">
       <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" strokeWidth={1.75} />
@@ -71,7 +75,7 @@ function VerifiedLine({ slug, name }: { slug?: string; name: string }) {
         <span className="text-ink/75">{name}</span>
         {peptide?.molecularFormula ? <> · {peptide.molecularFormula}</> : null}
         {peptide?.molecularWeight ? <> · {peptide.molecularWeight.toLocaleString()} Da</> : null}
-        {v ? (
+        {v && (verified || differentForm) ? (
           <>
             {' · '}
             <a
@@ -80,7 +84,8 @@ function VerifiedLine({ slug, name }: { slug?: string; name: string }) {
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-accent hover:underline"
             >
-              <ShieldCheck className="h-3 w-3" /> verified · PubChem CID {v.cid}
+              {verified && <><ShieldCheck className="h-3 w-3" /> verified · </>}
+              PubChem CID {v.cid}{differentForm && ' (different form)'}
             </a>
           </>
         ) : null}
