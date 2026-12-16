@@ -1,3 +1,4 @@
+import { AA_BY_CODE } from '@/lib/amino-acids'
 import { isUnavailable, type CompoundRecord } from '@/lib/compound-record'
 import { analyses, percent } from '@/lib/estimands'
 import { incretinFor } from '@/lib/incretins'
@@ -127,6 +128,43 @@ function Sequence({ sequence, copper }: { sequence: string, copper: boolean }) {
   )
 }
 
+const sequencePapers = new Map([
+  ['epitalon', '40908429'],
+  ['semax', '29798983'],
+  ['selank', '26356395'],
+  ['dsip', '265572'],
+  ['mots-c', '25738459'],
+])
+
+function ResidueGuide({ sequence }: { sequence: string }) {
+  const codes = Array.from(sequence)
+  const columns = codes.length > 9 ? 8 : codes.length
+  const step = Math.min(106, 420 / (columns - 1))
+  const radius = Math.min(32, step * .36)
+  const split = codes.length > columns
+  return (
+    <figure className="portrait-plate" data-portrait="residues">
+      <svg viewBox="0 0 490 224" role="img" aria-label={'Amino acids from N to C, ' + codes.map(code => AA_BY_CODE[code].name).join(', ')}>
+        <path d={waves} stroke="var(--accent)" opacity=".15" fill="none" />
+        {codes.map((code, i) => {
+          const column = i % columns
+          const x = 245 + (column - (columns - 1) / 2) * step
+          const y = split ? (i < columns ? 52 : 162) : 108 - 22 * Math.sin(column * 2 * Math.PI / (columns - 1))
+          return (
+            <g key={i} transform={`translate(${x} ${y})`}>
+              <text y={-radius - 14} fontSize="17" fill="var(--reader-muted)">{i + 1}</text>
+              <circle r={radius} stroke="var(--reader-key)" strokeWidth="1.6" fill="var(--reader-map)" />
+              <text fill="var(--reader-key)" fontSize="24">{code}</text>
+              <text y={radius + 17} fontSize="19" fill="currentColor">{AA_BY_CODE[code].three}</text>
+            </g>
+          )
+        })}
+      </svg>
+      <figcaption>{codes.length} residues from N to C. {split ? 'Read each row left to right, starting at the top.' : 'Numbers show sequence position. The curve does not represent folding.'}</figcaption>
+    </figure>
+  )
+}
+
 export function molecularPortrait({ slug, name, sequence }: CompoundRecord, pmid: string) {
   const incretin = incretinFor(slug)
   const trial = trials[pmid]
@@ -142,6 +180,9 @@ export function molecularPortrait({ slug, name, sequence }: CompoundRecord, pmid
     }
   }
   if (isUnavailable(sequence)) return
+  if (sequencePapers.get(slug) === pmid && /^[ACDEFGHIKLMNPQRSTVWY]{4,16}$/.test(sequence.value)) {
+    return { picture: <ResidueGuide sequence={sequence.value} /> }
+  }
   if (slug === 'bpc-157' && pmid === '14554208') {
     return {
       picture: <Sequence sequence={sequence.value} copper={false} />,
