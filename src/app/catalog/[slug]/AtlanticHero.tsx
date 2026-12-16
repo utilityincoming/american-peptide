@@ -1,3 +1,4 @@
+import { molecularPortrait } from './MolecularPortrait'
 import StudyCorrection from '@/components/StudyCorrection'
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, ChartNoAxesColumn, Info, Microscope } from 'lucide-react'
@@ -1476,21 +1477,25 @@ export function MonographTitle({ intro, record, view, facts, verification, child
   )
   const methods = studyMethods.get(intro.pmid)
   const caption = reading && methods && figureTitles.get(slug)
+  const portrait = caption ? molecularPortrait(record, intro.pmid) : undefined
   const source = 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
   const map = <MonographMap slug={slug} captionId="map-notes" interactive={Boolean(caption)} caption={caption} />
   return (
     <div className="mx-auto max-w-6xl" data-reader={caption ? slug : undefined} data-reading={reading ? 'featured' : undefined}>
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div className="min-w-0">
-          <p className="atlantic-family">{intro.family}</p>
-          <h1>{view.name}</h1>
-          <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
-            <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
-              {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
-            </a>
+        <div className={portrait ? 'contents' : 'min-w-0'}>
+          <div className="min-w-0">
+            <p className="atlantic-family">{intro.family}</p>
+            <h1>{view.name}</h1>
+            <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
+              <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
+                {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
+              </a>
+            </div>
           </div>
+          {portrait?.picture}
           {caption && reading ? (
             <div className="study-reading" role="group" aria-label="Featured evidence">
               <div className="study-byline">
@@ -1506,7 +1511,8 @@ export function MonographTitle({ intro, record, view, facts, verification, child
                 <div>
                   <dt><ChartNoAxesColumn size={16} aria-hidden />Finding</dt>
                   <dd>
-                    {reading.finding}{' '}
+                    {portrait?.result}
+                    {portrait?.note ?? reading.finding}{' '}
                     <sup><a href={source} className="reader-ref" aria-label={'[1] Open cited paper on PubMed, PMID ' + intro.pmid}>[1]</a></sup>
                   </dd>
                 </div>
