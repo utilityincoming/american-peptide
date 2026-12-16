@@ -7,6 +7,7 @@ import { entryHref, updateLibrary, type LibraryEntry } from '@/lib/research-libr
 import { readWorkspace, subscribeWorkspace, workspaceSnapshot } from '@/lib/workspace-backup'
 import CompoundRow from './CompoundRow'
 import { connectedStudy, type Study } from '@/lib/connected-citations'
+import EvidenceMap from './EvidenceMap'
 import CitationReader from './CitationReader'
 import Backup from './Backup'
 
@@ -20,7 +21,12 @@ const kinds = {
 } as const
 const field = 'w-full rounded-lg border border-hairline-strong bg-surface p-3 text-base text-ink'
 
-export default function ResearchLibrary({ names }: { names: Record<string, string> }) {
+interface Props {
+  names: Record<string, string>
+  thumbnails: Record<string, string>
+}
+
+export default function ResearchLibrary({ names, thumbnails }: Props) {
   const reader = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<Study | null>(null)
   useLayoutEffect(() => {
@@ -33,7 +39,7 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
   }, [selected])
 
   const raw = useSyncExternalStore(subscribeWorkspace, workspaceSnapshot, () => '')
-  const [tab, setTab] = useState<typeof tabs[number]>('All')
+  const [tab, setTab] = useState<typeof tabs[number] | 'Evidence map'>('All')
   const [message, setMessage] = useState('')
   if (raw === '') return <p className="directory-inset py-8" role="status">Loading library…</p>
   if (raw === null) return <p className="directory-inset py-8" role="alert">Browser storage is unavailable. Enable local storage to access your workspace.</p>
@@ -50,7 +56,7 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
     Compounds: watchlist.length, Designs: designs.length, Comparisons: 0, Citations: 0, Notes: 0, Reports: 0,
   }
   for (const entry of entries) counts[kinds[entry.kind][0]]++
-  const active = counts[tab] ? tab : 'All'
+  const active = tab === 'Evidence map' || counts[tab] ? tab : 'All'
 
   // Keep unsaved textarea drafts mounted when another item is added or filtered.
   const occurrences = new Map<string, number>()
@@ -103,9 +109,18 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
             {label} <small>{counts[label]}</small>
           </button>
         ) : null)}
+        <button className="sm:ml-auto" aria-pressed={active === 'Evidence map'} onClick={() => setTab('Evidence map')}>
+          Evidence map
+        </button>
       </nav>
       <p role="status" className="text-sm text-ink-muted">{message}</p>
-      {counts.All === 0 && (
+      {active === 'Evidence map' && (
+        <EvidenceMap entries={entries} names={names} thumbnails={thumbnails} explore={setSelected}
+          save={study => apply(list => list.some(item => connectedStudy(item) === study) ? list : [
+            { kind: 'article', title: study.title, value: study.pmid, note: '' }, ...list,
+          ], study.name + ' saved in your library.')} />
+      )}
+      {counts.All === 0 && active === 'All' && (
         <div className="py-8">
           <h3 className="font-serif text-2xl">Start with a compound</h3>
           <p className="my-3 max-w-xl text-ink-muted">Use the star in the catalog to follow a compound, or save a pair from the comparison page.</p>
@@ -171,7 +186,7 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
         </div>
       ))}
       <dialog ref={reader} className="citation-reader" aria-labelledby="citation-title" onClose={() => setSelected(null)}>
-        {selected && <CitationReader study={selected} entries={entries} names={names} select={setSelected} />}
+        {selected && <CitationReader study={selected} entries={entries} names={names} select={setSelected} fromMap={active === 'Evidence map'} />}
       </dialog>
     </section>
   )
