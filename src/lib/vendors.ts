@@ -267,8 +267,8 @@ export const VENDORS: Vendor[] = [
     name: 'Amino Club',
     url: 'https://aminoclub.com',
     sourceReview: {
-      checkedAt: '2026-12-14',
-      finding: 'The public page required researcher verification. We could not confirm the stated purity.',
+      checkedAt: '2026-12-16',
+      finding: 'The homepage redirected to an age verification page. We could not confirm the stated purity.',
     },
     blurb:
       'Our lead sourcing partner: a US research-peptide distributor where every batch ships a lot-matched third-party COA (MZ Biolabs / Janoshik) at ≥99% HPLC purity, backed by free reshipment for packages lost in transit.',
@@ -315,8 +315,8 @@ export const VENDORS: Vendor[] = [
     name: 'ABSIM Peptides',
     url: 'https://absimpeptides.com',
     sourceReview: {
-      checkedAt: '2026-12-14',
-      finding: 'The storefront and 19 product links returned HTTP 403 during our check. Their availability remains unconfirmed.',
+      checkedAt: '2026-12-16',
+      finding: 'The storefront returned HTTP 403. We could not verify current certificates.',
     },
     blurb:
       'US research-peptide supplier publishing a certificate of analysis on every product listing; cGMP-compliant manufacturing, free US shipping over $200.',
@@ -401,8 +401,8 @@ export const VENDORS: Vendor[] = [
     name: 'Paramount Peptides',
     url: 'https://paramountpeptides.com',
     sourceReview: {
-      checkedAt: '2026-12-14',
-      finding: 'The homepage states at least 99% purity by HPLC. This statement does not establish the purity of a particular lot.',
+      checkedAt: '2026-12-16',
+      finding: 'The site offers a certificate lookup by product or batch. A homepage purity claim cannot verify a specific lot.',
     },
     blurb:
       'US research-peptide supplier — "Real Science. Real Standards." — stocking a broad catalog across the recovery, GH-axis, nootropic, and longevity classes, with independent third-party HPLC testing on every batch, ≥99% purity, and COAs searchable by product or batch number.',
@@ -461,7 +461,7 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/paramount-peptides',
-      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5&campaign=ampep',
+      url: 'https://paramount-online.com/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5&campaign=ampep',
       // Deep links for the three incretins — our highest-intent traffic. REAL
       // product URLs from Paramount's own product sitemap (2026-11-11), each
       // identity-checked against the CAS number printed on the page (910463-68-2 /
@@ -469,9 +469,9 @@ export const VENDORS: Vendor[] = [
       // names. Other compounds come in several sizes/forms with no canonical
       // page, so they stay on the homepage link until Paramount names one.
       productUrls: withCampaignMap({
-        'semaglutide': 'https://paramountpeptides.com/product/glp-1-s/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-        'tirzepatide': 'https://paramountpeptides.com/product/glp-2-t/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-        'retatrutide': 'https://paramountpeptides.com/product/glp-3-r/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'semaglutide': 'https://paramount-online.com/product/glp-1-s/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'tirzepatide': 'https://paramount-online.com/product/glp-2-t/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'retatrutide': 'https://paramount-online.com/product/glp-3-r/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
       }, 'campaign'),
       // Paramount's affiliate dashboard (2026-12-10) lists two coupons:
       // `fv-americanpeptide` (0% off) and `americanpeptide5` (5% off). Both
@@ -500,8 +500,8 @@ export const VENDORS: Vendor[] = [
     name: 'Peptide Pro',
     url: 'https://peptidepro.io',
     sourceReview: {
-      checkedAt: '2026-12-14',
-      finding: 'The homepage describes HPLC testing. A testing method alone cannot establish the purity of a particular lot.',
+      checkedAt: '2026-12-16',
+      finding: 'The site lists product certificates and says it emails a certificate with each order. Check that its lot number matches the sample.',
     },
     blurb:
       'For researchers 21+ only. Peptide Pro reports independent testing for each lot. Reshipment requires paid package protection.',
@@ -539,8 +539,8 @@ export const VENDORS: Vendor[] = [
     name: 'BioLongevity Labs',
     url: 'https://biolongevitylabs.com',
     sourceReview: {
-      checkedAt: '2026-12-14',
-      finding: 'The homepage describes third-party testing. We have no lot report on file.',
+      checkedAt: '2026-12-16',
+      finding: 'The public certificate library lists reports by batch. We have no matching lot report on file.',
     },
     blurb: 'American Peptide referral partner.',
     peptides: [],

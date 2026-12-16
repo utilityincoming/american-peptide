@@ -1,3 +1,4 @@
+import StudyCorrection from '@/components/StudyCorrection'
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, ChartNoAxesColumn, Info, Microscope } from 'lucide-react'
 import { EvidenceFloor } from '@/components/evidence'
@@ -1518,6 +1519,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
                 <span>[1] {reading.citation}</span>
                 <a href={source} title={paper?.title}>PMID {intro.pmid} <ArrowUpRight size={15} aria-hidden /></a>
               </div>
+              <StudyCorrection pmid={intro.pmid} />
               <div className="journal-jumps">
                 <a className="study-more" href="#evidence">All research findings <ArrowDown size={15} aria-hidden /></a>
                 <a href="#references">References <ArrowDown size={15} aria-hidden /></a>
@@ -1541,6 +1543,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
                   PMID {intro.pmid} ↗
                 </a>
               </div>
+              <StudyCorrection pmid={intro.pmid} />
               <a className="study-more" href="#evidence">All research findings ↓</a>
             </div>
           ) : identity}

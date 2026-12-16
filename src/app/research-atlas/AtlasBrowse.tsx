@@ -64,7 +64,7 @@ export default function AtlasBrowse() {
               const matches = galleryMatches(entries, galleryView(query, RESEARCH_AREAS))
               if (!matches.length) return null
               // Prefer smaller structures that remain legible at thumbnail size.
-              const sample = matches.find(entry => entry.mass < 1200) ?? matches[0]
+              const sample = matches.find(entry => entry.mass < 1200) ?? matches.reduce((a, b) => a.mass < b.mass ? a : b)
               const layout = mapLayout(readFileSync(join(process.cwd(), 'public', sample.path + '-map.svg'), 'utf8'))
               return (
                 <Link key={query} data-atlas-route={query} href={galleryPath + '?' + query} prefetch={false}
@@ -73,7 +73,7 @@ export default function AtlasBrowse() {
                     <svg aria-hidden="true" viewBox="0 0 480 280" className="mx-auto block w-full max-w-xs">
                       <g transform={`translate(240 140) scale(${layout.fit / layout.unit})`}><MapGraph layout={layout} /></g>
                     </svg>
-                    <div className="text-center text-xs font-medium text-ink-muted">{sample.name}</div>
+                    <div className="px-1 text-center text-xs font-medium text-ink-muted">{sample.name} · {Math.round(sample.mass).toLocaleString('en-US')} Da</div>
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:p-5">
                     <h3 className="font-serif text-lg font-semibold leading-tight tracking-tight wrap-anywhere group-hover:text-accent sm:text-xl">{label}</h3>

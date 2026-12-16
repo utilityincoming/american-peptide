@@ -112,6 +112,15 @@ def refresh(report):
                 entry.setdefault('held', []).append(slug)
             report.append([slug, pmid, reason, ', '.join(flags), ', '.join(types), title])
         output[pmid] = entry
+    # A linked erratum must point back to the exact original, even when the
+    # notice title is generic (e.g. Department of Error).
+    corrections = {pmid: item.get('notices', {}).get('Correction') for pmid, item in output.items()}
+    notices = list(dict.fromkeys(value for value in corrections.values() if value))
+    for notice, _, article in records(notices):
+        originals = {node.findtext('PMID') for node in article.findall('.//CommentsCorrections[@RefType="ErratumFor"]')}
+        for pmid, linked in corrections.items():
+            if linked == notice and pmid not in originals:
+                raise ValueError(f'Correction {notice} does not identify original PMID {pmid}')
     return output
 
 
