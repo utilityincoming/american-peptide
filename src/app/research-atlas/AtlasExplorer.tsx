@@ -1,5 +1,6 @@
 'use client'
 
+import StudyCorrection from '@/components/StudyCorrection'
 import Image from 'next/image'
 import Link from 'next/link'
 import { pushAtlasView, useAtlasSearch } from './use-atlas-search'
@@ -168,6 +169,7 @@ export default function AtlasExplorer({ entries, areas }: { entries: Entry[]; ar
             <p className="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">{active.setting} · Publication · {active.year}</p>
             <p className="text-sm leading-relaxed">{active.context}</p>
             <a href={'https://pubmed.ncbi.nlm.nih.gov/' + active.pmid + '/'} aria-label={'PMID ' + active.pmid + ', ' + active.title} title={active.title} className="mt-1 inline-flex min-h-10 items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline">PMID {active.pmid}<ArrowUpRight size={15} /></a>
+            <StudyCorrection pmid={active.pmid} />
           </div>
           <div className="mb-5 text-xs leading-relaxed text-ink-muted">
             <p>Record verified <time dateTime={active.verified}>{active.verified}</time></p>

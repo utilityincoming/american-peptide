@@ -50,7 +50,8 @@
 .map {
   border-bottom: 1px solid var(--hairline);
   padding-block: .4rem .75rem;
-  background: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px) 50% 50% / 15px 15px var(--wash);
+  --bond: #9ab6c7;
+  background: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px) 50% 50% / 15px 15px color-mix(in srgb, var(--hue-mint) 4%, var(--panel));
 }
 
 @media (min-width: 768px) {
@@ -63,4 +64,87 @@
   .results:last-child { grid-template-columns: 1fr; }
   .results:last-child a { display: grid; grid-template-columns: 42% 1fr; }
   .results:last-child .map { border: 0; }
+}
+
+.chart {
+  --chart-sky: #041f32;
+  --chart-art: url('/atlas-chart-dark-768.avif');
+  background: var(--chart-sky);
+  margin-bottom: 2rem;
+  border: 1px solid var(--hairline);
+  border-radius: .875rem;
+  overflow: hidden;
+  padding: 0 2rem .6rem;
+}
+:global(html.light) .chart {
+  --chart-sky: #eaf5ea;
+  --chart-art: url('/atlas-chart-light-768.avif');
+}
+.intro {
+  position: relative;
+  isolation: isolate;
+  padding: 2rem 43% 1.5rem 0;
+  min-height: 14rem;
+}
+.intro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -2rem 0 auto;
+  width: min(50%, 25rem);
+  background: var(--chart-art) 62% 47% / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 38%), linear-gradient(to top, transparent, black 17%);
+  mask-composite: intersect;
+}
+.chart label {
+  display: grid;
+  min-width: 0;
+  gap: .35rem;
+  font-size: .825rem;
+  font-weight: 600;
+}
+.chart :is(input, select) {
+  width: 100%;
+  border: 1px solid var(--hairline-strong);
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.chart :is(input, select, button, a, summary):focus-visible,
+.browse a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:global(html.light) .map { --bond: #486a7c; }
+.map svg path { vector-effect: non-scaling-stroke; stroke-width: 1.25; }
+
+@media (max-width: 767px) {
+  .chart { padding: 0 1rem .5rem; margin-bottom: 1.25rem; }
+  .intro { padding: 1.25rem 0; min-height: 0; }
+  .intro h1 { max-width: 68%; min-height: 4.5rem; text-wrap: balance; }
+  .intro p:first-child { max-width: 65%; font-size: .68rem; }
+  .intro p:last-child { margin-top: 1rem; font-size: .94rem; }
+  .intro::after {
+    inset: 0 -1rem auto auto;
+    width: min(44%, 12rem);
+    height: 7.5rem;
+    background-size: cover;
+    background-position: 58% center;
+    mask-image: linear-gradient(to right, transparent 6%, black 35%), linear-gradient(to top, transparent, black 25%);
+  }
+  .chart form { gap: .65rem; }
+  .chart label { font-size: .78rem; }
+  .chart nav { column-gap: .85rem; }
+}
+@media (max-width: 480px) {
+  .chart { --chart-art: url('/atlas-chart-dark-384.avif'); }
+  :global(html.light) .chart { --chart-art: url('/atlas-chart-light-384.avif'); }
+}
+@media (max-width: 360px) {
+  .chart form > div { gap: 0; }
+  .chart button { padding-inline: .35rem; }
+}
+@media print, (forced-colors: active) {
+  .intro::after { display: none; }
+  .intro { padding-right: 0; min-height: 0; }
 }

@@ -1,3 +1,4 @@
+import { correctionReview } from '@/lib/correction-reviews'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Search, X } from 'lucide-react'
@@ -33,11 +34,15 @@ function label(types: string[]) {
 
 function Notices({ paper }: { paper: Collection['papers'][number] }) {
   if (!paper.notices) return null
+  const review = correctionReview(paper.pmid)
   return (
     <p className="ce-notice">
       {Object.entries(paper.notices).map(([label, id]) => id
         ? <a key={label} href={pubmed(id)}>{label} · PMID {id} ↗</a>
-        : <strong key={label}>{label}</strong>)}
+        : label === 'Correction' && review?.href
+          ? <a key={label} href={review.href}>Publisher correction ↗</a>
+          : <strong key={label}>{label}</strong>)}
+      {review && <span className="block font-normal text-ink-muted">{review.summary}</span>}
     </p>
   )
 }
@@ -131,7 +136,7 @@ export default function CitationExplorer({ record, options, onSelect }: {
           <details className="ce-about">
             <summary>About these citations</summary>
             <p>Catalog snapshot from {record.retrieved}. We screen titles and abstracts for compound names and aliases. We withheld {record.held} uncertain matches. A listing does not establish that a paper supports a specific claim.</p>
-            <p>Publication dates and types come from PubMed. Types are grouped for browsing. Other includes papers with no specific study design indexed. The featured paper is counted once. Corrections link to the corresponding PubMed notice.</p>
+            <p>Publication dates and types come from PubMed. Types are grouped for browsing. Other includes papers with no specific study design indexed. The featured paper is counted once. Correction notes distinguish publisher details from changes that could not be verified.</p>
           </details>
         </section>
         <aside id="featured-paper" aria-label="Featured paper">

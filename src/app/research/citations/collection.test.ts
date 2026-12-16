@@ -1,3 +1,4 @@
+import { correctionReview, reviewedCorrections } from '@/lib/correction-reviews'
 import { expect, it } from 'vitest'
 import selected from './featured.json'
 import snapshot from './index.json'
@@ -30,4 +31,17 @@ it('includes each featured paper once and excludes unconfirmed compound matches'
   expect(collection('ghk-cu').papers.find(p => p.pmid === '38014118')?.types).toContain('Preprint')
   expect(collection('kpv').papers.find(p => p.pmid === '42585803')?.date).toBe('2026 Aug 9 (online)')
   expect(collection('invalid').slug).toBe('semaglutide')
+})
+
+it('requires review when PubMed adds, replaces or removes a correction', () => {
+  const indexed = Object.entries(snapshot).flatMap(([pmid, entry]) =>
+    'notices' in entry && 'Correction' in entry.notices ? [[pmid, entry.notices.Correction]] : [])
+  expect(indexed).toEqual(reviewedCorrections)
+  expect(correctionReview('25104110')?.href).toBe('https://doi.org/10.1017/erm.2014.16')
+  expect(correctionReview('1475566')?.href).toBeUndefined()
+  for (const [pmid] of indexed) {
+    const review = correctionReview(pmid!)
+    expect(review?.summary).toBeTruthy()
+    if (review?.scope === 'publisher') expect(review.href).toBeTruthy()
+  }
 })
