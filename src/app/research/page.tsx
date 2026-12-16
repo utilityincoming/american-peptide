@@ -15,7 +15,6 @@ import {
   parseChatReplyMeta,
 } from '@/lib/pass-flow'
 import { fetchPassSummary, requestCheckoutUrl } from '@/lib/pass-client'
-import { getWatchlist } from '@/lib/workspace'
 import { ensureResearchAck } from '@/lib/research-ack'
 
 type Role = 'user' | 'assistant'
@@ -138,11 +137,6 @@ export default function ResearchPage() {
         if (raw) {
           const parsed = JSON.parse(raw)
           if (parsed && typeof parsed === 'object') Object.assign(profile, parsed)
-        }
-        const watched = getWatchlist()
-        if (watched.length) {
-          const existing = Array.isArray(profile.compounds) ? profile.compounds : []
-          profile.compounds = [...existing, ...watched]
         }
         if (Object.keys(profile).length) context.profile = profile
       } catch {
