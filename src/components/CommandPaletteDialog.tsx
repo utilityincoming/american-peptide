@@ -417,7 +417,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           }
         }
       }}
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh] pb-8"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-2 pt-3 pb-4 sm:px-4 sm:pt-[8vh]"
     >
       <button
         type="button"
@@ -427,8 +427,9 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
         className="absolute inset-0 bg-surface-deep/75 backdrop-blur-sm"
       />
 
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-hairline bg-panel shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center gap-3 border-b border-hairline px-4 py-3">
+      <div className="relative flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-hairline bg-surface sm:max-h-[84dvh] shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+        <div className="directory-label search-heading">Search the library</div>
+        <div className="flex items-center gap-3 border-b-2 border-hairline bg-wash px-4 pb-3 focus-within:border-[var(--crest-wave)]">
           <Search className="h-4 w-4 shrink-0 text-ink-subtle" />
           <input
             ref={inputRef}
@@ -436,7 +437,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
             placeholder="Search names, mechanisms, questions or motifs…"
-            className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent font-serif text-2xl text-ink placeholder:text-ink-subtle focus:outline-none sm:text-3xl"
             role="combobox"
             aria-expanded="true"
             aria-autocomplete="list"
@@ -451,18 +452,18 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           {query && (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => { setQuery(''); inputRef.current?.focus() }}
               aria-label="Clear search"
-              className="rounded-md p-1 text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
+              className="min-h-11 text-sm text-[var(--crest-wave)] hover:underline"
             >
-              <X className="h-3.5 w-3.5" />
+              Clear
             </button>
           )}
           <button
             type="button"
             onClick={() => onClose()}
             aria-label="Close search"
-            className="rounded-md p-1 text-ink-muted transition-colors hover:bg-fill-strong hover:text-ink"
+            className="absolute top-1 right-3 grid size-11 place-items-center rounded-md text-ink hover:bg-fill-strong"
           >
             <X className="h-4 w-4" />
           </button>
@@ -483,7 +484,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
           id="cmd-results"
           role="listbox"
           aria-label="Search results"
-          className="max-h-[60vh] overflow-y-auto px-2 py-2"
+          className="max-h-[73dvh] overflow-y-auto overscroll-contain px-2 sm:max-h-[60dvh] sm:px-4"
         >
           {flat.length === 0 && search === undefined ? null : flat.length === 0 ? (
             <div className="px-3 py-10 text-center text-sm text-ink-subtle">
@@ -496,7 +497,7 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
               const startIndex = flat.indexOf(g.items[0])
               return (
                 <div key={g.title} className="mb-1">
-                  <div className="flex items-center gap-2 px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                  <div className="flex items-center gap-2 px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-widest text-[var(--crest-wave)]">
                     <g.Icon className="h-3 w-3 text-accent" />
                     {g.title}
                   </div>
@@ -515,26 +516,26 @@ export default function CommandPaletteDialog({ onClose }: { onClose: () => void 
                         onMouseEnter={() => setSelected(idx)}
                         onClick={() => choose(item)}
                         className={
-                          'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ' +
+                          'flex w-full items-center gap-3 border-t border-hairline px-3 py-3 text-left transition-colors ' +
                           (active
-                            ? 'bg-accent/[0.10] text-ink'
+                            ? 'bg-panel text-ink shadow-[inset_3px_0_var(--crest-coral)]'
                             : 'text-ink/80 hover:bg-fill-strong')
                         }
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-baseline gap-2">
-                            <span className="truncate text-sm font-medium">
+                          <div className="items-baseline gap-2 sm:flex">
+                            <span className="block max-w-full shrink-0 truncate font-serif text-xl text-ink">
                               {item.label}
                             </span>
                             {item.hint && (
-                              <span className="truncate text-[11px] text-ink-subtle">
+                              <span className="block truncate text-[11px] text-ink-subtle">
                                 {item.hint}
                               </span>
                             )}
                           </div>
                           <MotifSnippet hit={item.hit} />
                           {item.subtitle && (
-                            <p className="mt-0.5 line-clamp-1 text-xs text-ink-subtle">
+                            <p className="mt-0.5 line-clamp-2 text-sm leading-relaxed text-ink-muted">
                               {item.subtitle}
                             </p>
                           )}

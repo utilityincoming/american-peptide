@@ -1,3 +1,5 @@
+import PairPicker from './PairPicker'
+import DirectoryArt from '@/components/DirectoryArt'
 import DiscoveryControls from '@/components/DiscoveryControls'
 import { discoveryKeys, discoveryQuery, discoveryValues, matchesDiscovery } from '@/lib/catalog-discovery'
 import { discoveryRecord } from '@/lib/discovery-record'
@@ -122,7 +124,7 @@ export default async function ComparePage({ searchParams }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
+      <header className="flex items-center gap-2 border-b border-hairline directory-inset py-3">
         <Link
           href={catalog}
           className="text-sm text-ink-subtle transition-colors hover:text-ink"
@@ -133,34 +135,27 @@ export default async function ComparePage({ searchParams }: Props) {
         <span className="truncate text-sm font-medium">{COMPARE.label}</span>
       </header>
 
-      <section className="atlantic-band border-b border-hairline px-6 py-10 md:px-10">
-        <div className={!pair && peptides.length === 2 ? 'mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[3fr_2fr]' : 'mx-auto max-w-6xl'}>
-          <div>
-            <h1 className="reference-heading mb-3">
-              {pair ? pair.map(entry => entry.name).join(' vs ') : COMPARE.label}
+      <section className="directory-band comparison-intro">
+        {peptides.length < 2 && <DirectoryArt variant="compare" />}
+        <div className={!pair && peptides.length === 2 ? 'grid items-center gap-5 md:grid-cols-[3fr_2fr]' : ''}>
+          <div className={peptides.length < 2 ? 'md:max-w-[64%]' : ''}>
+            <p className="directory-label">{peptides.length < 2 ? 'Comparison workspace' : 'Catalog comparison'}</p>
+            <h1 className="wrap-anywhere">
+              {pair ? <>{pair[0].name} <em className="text-[.75em] text-[var(--crest-coral)]">vs</em> {pair[1].name}</> : COMPARE.label}
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-ink-muted">
-              Side-by-side reference for sequence, molecular weight, mechanism,
-              synthesis difficulty, and approval status. Add or remove peptides
-              from the{' '}
-              <Link
-                href={catalog}
-                className="text-accent underline underline-offset-2"
-              >
-                catalog
-              </Link>
-              .
-            </p>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm text-accent">
-              {peptides.length >= 2 && (
-                <SaveResearch
-                  kind="comparison"
-                  title={peptides.map((p) => p.name).join(' vs ')}
-                  value={peptides.map((p) => p.slug).join(',')}
-                />
-              )}
+            {peptides.length < 2 && (
+              <p className="leading-relaxed text-ink-muted">
+                Choose two catalog entries to compare their structures, evidence and approval status.
+              </p>
+            )}
+            <div className="comparison-links">
               {peptides.length >= 2 && (
                 <>
+                  <SaveResearch
+                    kind="comparison"
+                    title={peptides.map((p) => p.name).join(' vs ')}
+                    value={peptides.map((p) => p.slug).join(',')}
+                  />
                   <Link href="#comparison-evidence">Evidence and US status</Link>
                   <Link href="#find-compounds">Find another compound</Link>
                 </>
@@ -168,8 +163,16 @@ export default async function ComparePage({ searchParams }: Props) {
               {selectedSlugs.length === 2 && selectedSlugs.every(slug => mapSlugs.has(slug)) && (
                 <Link href={mapHref(selectedSlugs)}>Compare molecular maps</Link>
               )}
-              <Link href="#comparison-guides">Comparison Guides</Link>
-              <Link href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
+              <details className="open:basis-full">
+                <summary className="min-h-11 cursor-pointer content-center">More options</summary>
+                <p className="mb-3 max-w-2xl leading-relaxed text-ink-muted">
+                  Side-by-side reference for sequence, molecular weight, mechanism,
+                  synthesis difficulty, and approval status. Add or remove peptides
+                  from the <Link className="underline" href={catalog}>catalog</Link>.
+                </p>
+                <Link className="mr-5 inline-flex min-h-11" href="#comparison-guides">Comparison Guides</Link>
+                <Link className="inline-flex min-h-11" href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
+              </details>
             </div>
           </div>
           {!pair && peptides.length === 2 && <ComparisonVials compounds={peptides} />}
@@ -177,38 +180,25 @@ export default async function ComparePage({ searchParams }: Props) {
       </section>
 
       {peptides.length < 2 ? (
-        <EmptyState count={peptides.length} />
+        <section className="directory-inset py-6 md:py-8">
+          <h2 className="font-serif text-3xl tracking-tight">Choose a pair</h2>
+          <PairPicker
+            key={selectedSlugs[0] ?? 'empty'}
+            initial={selectedSlugs[0]}
+            choices={LISTED_PEPTIDES.concat(peptides.filter(p => !LISTED_PEPTIDES.includes(p)))
+              .map(({ slug, name }) => ({ slug, name }))
+              .sort((a, b) => a.name.localeCompare(b.name))}
+            discovery={discovery}
+          />
+          <Link href={catalog} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-accent">
+            <ArrowLeft className="size-4" /> Back to catalog
+          </Link>
+        </section>
       ) : (
         <ComparisonGrid discovery={discovery} peptides={peptides} pair={pair} />
       )}
       <ComparisonGuides />
     </div>
-  )
-}
-
-function EmptyState({ count }: { count: number }) {
-  return (
-    <section className="px-6 py-16 md:px-10">
-      <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-hairline-strong bg-fill px-6 py-12 text-center">
-        <p className="mb-2 text-sm text-ink/70">
-          {count === 0
-            ? 'No peptides selected for comparison yet.'
-            : 'Select at least one more peptide to compare.'}
-        </p>
-        <p className="mb-6 text-xs text-ink-subtle">
-          On the catalog page, tap{' '}
-          <span className="font-medium text-ink/65">+ Compare</span> on any
-          peptide card to add it.
-        </p>
-        <Link
-          href="/catalog"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:border-accent/50 hover:bg-accent/20"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to catalog
-        </Link>
-      </div>
-    </section>
   )
 }
 
@@ -400,7 +390,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
 
   return (
     <>
-      <section className="px-6 py-10 md:px-10">
+      <section className="directory-inset py-5">
         <div className="mx-auto max-w-6xl">
           {pair && <AtlasComparison pair={pair} suffix={suffix} />}
           <ComparisonEvidence slugs={peptides.map(p => p.slug)} />

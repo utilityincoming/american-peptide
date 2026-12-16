@@ -1,3 +1,4 @@
+import DirectoryArt from '@/components/DirectoryArt'
 import { DESIGN_LAB, PEPTIDE_FORGE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -92,35 +93,19 @@ export default function CompoundsPage() {
       />
 
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-            <CompoundSearchIcon className="h-3 w-3" />
-            Peptide reference &amp; compound lookup
-          </div>
-          <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            Every peptide, one lookup —{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
-              verified first.
-            </span>
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            Start with our verified monographs — {CATALOG_COUNT}{' '}
-            research peptides with mechanism, sequence, structure, and the
-            research
-            context our team has reviewed. Need something beyond the catalog?
-            Search PubChem&apos;s full chemical database further down the page.
+      <section className="directory-band lookup-band">
+        <DirectoryArt variant="lookup" />
+        <div className="max-w-2xl md:w-[64%]">
+          <p className="directory-label">Compound lookup</p>
+          <h1>Find a peptide</h1>
+          <p className="leading-relaxed text-ink-muted">
+            Search the catalog by name, alias or sequence. For a broader chemical search, use PubChem.
           </p>
-
+          <form action="/catalog" role="search" aria-label="Compound lookup" className="mt-5 flex items-center gap-1 rounded-xl border border-ink-subtle bg-surface p-1.5">
+            <input name="q" type="search" required aria-label="Search the catalog" placeholder="Name or sequence"
+              className="h-11 min-w-0 flex-1 px-1 text-base placeholder:text-ink-subtle sm:px-3" />
+            <button className="h-12 rounded-md bg-[var(--crest-wave)] px-2 text-sm font-semibold text-surface sm:px-6 sm:text-base">Search →</button>
+          </form>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/catalog"
@@ -140,7 +125,35 @@ export default function CompoundsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
+      <div className="directory-inset py-8">
+        {/* ── Featured monographs ── */}
+        <section className="mb-10">
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">
+                Featured monographs
+              </h2>
+              <p className="mt-1 text-sm text-ink-subtle">
+                Verified reference entries — reviewed, sourced, and cross-checked
+                against known chemistry.
+              </p>
+            </div>
+            <Link
+              href="/catalog"
+              className="hidden shrink-0 items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-[#D2FBE6] sm:inline-flex"
+            >
+              All {CATALOG_COUNT}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((p) => (
+              <MonographCard key={p.slug} peptide={p} />
+            ))}
+          </div>
+        </section>
+
         {/* ── Interactive tools ── */}
         <div className="mb-12 grid gap-4 sm:grid-cols-2">
           <Link
@@ -185,34 +198,6 @@ export default function CompoundsPage() {
             <ArrowRight className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
-
-        {/* ── Featured monographs ── */}
-        <section className="mb-14">
-          <div className="mb-5 flex items-end justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-bold tracking-tight md:text-2xl">
-                Featured monographs
-              </h2>
-              <p className="mt-1 text-sm text-ink-subtle">
-                Verified reference entries — reviewed, sourced, and cross-checked
-                against known chemistry.
-              </p>
-            </div>
-            <Link
-              href="/catalog"
-              className="hidden shrink-0 items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-[#D2FBE6] sm:inline-flex"
-            >
-              All {CATALOG_COUNT}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((p) => (
-              <MonographCard key={p.slug} peptide={p} />
-            ))}
-          </div>
-        </section>
 
         {/* ── Full directory by category ── */}
         <section className="mb-16">
@@ -295,13 +280,13 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
   return (
     <Link
       href={`/catalog/${peptide.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-fill p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/25 hover:bg-fill-strong hover:shadow-[0_18px_50px_-12px_rgba(126,224,181,0.14)]"
+      className="group relative flex h-full flex-col overflow-hidden border-t border-hairline py-4 hover:border-accent"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7EE0B5]/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate text-base font-semibold tracking-tight">
+          <h3 className="truncate font-serif text-2xl tracking-tight">
             {peptide.name}
           </h3>
           {peptide.aliases?.[0] && (
@@ -317,7 +302,7 @@ function MonographCard({ peptide }: { peptide: Peptide }) {
         )}
       </div>
 
-      <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink-subtle">
+      <p className="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-muted">
         {peptide.shortDescription}
       </p>
 

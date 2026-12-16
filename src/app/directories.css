@@ -100,3 +100,37 @@ html.light .directory-band {
 @media (forced-colors: active), print {
   .directory-band::before, .directory-art { display: none; }
 }
+
+.directory-label.search-heading {
+  min-height: 52px;
+  margin: 0;
+  padding: 0 56px 0 20px;
+  background: var(--wash) url('/atlantic-contours.svg') right center / 50% auto no-repeat;
+}
+.directory-band.comparison-intro { padding-block: 24px 12px; }
+.comparison-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 16px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+  color: var(--crest-wave);
+  font-size: .875rem;
+}
+.comparison-links > a, .comparison-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-align: left;
+}
+.comparison-links :is(a, button, summary):hover { text-decoration: underline; }
+@media (max-width: 767px) {
+  .comparison-intro .directory-art { display: none; }
+  .lookup-band .directory-art { width: 24%; top: 54px; }
+  .lookup-band h1 { max-width: 76%; font-size: 8.4vw; }
+  .comparison-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .comparison-links details[open] { grid-column: 1 / -1; }
+  .comparison-links, .comparison-links button { font-size: .8125rem; }
+}

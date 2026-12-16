@@ -44,8 +44,8 @@ export default function AtlasComparison({ pair, suffix = '' }: { pair: [HomeEntr
       </div>
       <div className="grid grid-cols-2 gap-px border-y border-hairline bg-hairline">
         {pair.map(entry => (
-          <article key={entry.slug} className="row-span-5 grid min-w-0 grid-cols-1 grid-rows-subgrid bg-panel text-sm wrap-anywhere">
-            <h3 className="border-t-[3px] border-[#75e2e6] bg-[#0c2942] px-2 py-3 font-serif text-base font-medium text-[#fffdf7] sm:px-6 sm:text-2xl">
+          <article key={entry.slug} className="group row-span-5 grid min-w-0 grid-cols-1 grid-rows-subgrid bg-panel text-sm wrap-anywhere">
+            <h3 className="border-t-[3px] border-[var(--crest-wave)] bg-panel group-even:border-[var(--crest-coral)] px-2 py-3 font-serif text-base font-medium text-ink sm:px-6 sm:text-2xl">
               <Link href={`/catalog/${entry.slug}`} className="hover:underline">{entry.name}</Link>
             </h3>
             <a className="grid place-items-center bg-[#fffcf4]" href={`${atlasPath(entry.slug)}/${entry.slug}-map.svg`}>

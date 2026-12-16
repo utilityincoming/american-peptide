@@ -4,7 +4,7 @@ const ink = 'var(--ink)'
 const paper = 'var(--crest-paper)'
 
 /** Decorative engravings, independent of compound data and evidence tiers. */
-export default function DirectoryArt({ variant }: { variant: 'catalog' | 'sources' | 'tools' }) {
+export default function DirectoryArt({ variant }: { variant: 'catalog' | 'sources' | 'tools' | 'lookup' | 'compare' }) {
   return (
     <svg className="directory-art" aria-hidden="true" viewBox="0 0 400 224" fill="none" stroke={wave} strokeLinecap="round" strokeLinejoin="round">
       <circle cx="200" cy="112" r="97" opacity=".42" />
@@ -13,24 +13,36 @@ export default function DirectoryArt({ variant }: { variant: 'catalog' | 'source
       {Array.from({ length: 12 }, (_, i) => (
         <path key={i} d="M200 6v12" transform={`rotate(${30 * i} 200 112)`} opacity=".7" />
       ))}
-      {variant === 'sources' ? <Records /> : <Tide tools={variant === 'tools'} />}
+      {variant === 'sources' && <Records />}
+      {variant === 'lookup' && <Records lensOnly />}
+      {variant === 'compare' && (
+        <>
+          <circle cx="158" cy="112" r="72" strokeWidth="2" />
+          <circle cx="242" cy="112" r="72" stroke={coral} strokeWidth="2" />
+          <path d="M120 112h160M200 22v180" stroke={ink} strokeDasharray="3 5" />
+          <circle cx="158" cy="112" r="7" fill={wave} />
+          <circle cx="242" cy="112" r="7" stroke={coral} fill={coral} />
+        </>
+      )}
+      {(variant === 'tools' || variant === 'catalog') && <Tide tools={variant === 'tools'} />}
     </svg>
   )
 }
 
-function Records() {
+function Records({ lensOnly = false }) {
   return (
     <>
       {Array.from({ length: 12 }, (_, i) => (
         <path key={i} d="M8 125C110 85 198 187 292 117Q347 76 392 84" transform={`translate(0 ${i * 4})`} opacity=".8" />
       ))}
-      <g transform="rotate(-9 196 110)" fill={paper} strokeWidth="2">
+      {!lensOnly && <g transform="rotate(-9 196 110)" fill={paper} strokeWidth="2">
         <rect x="120" y="54" width="105" height="135" rx="5" />
         <rect x="132" y="44" width="105" height="135" rx="5" />
         <rect x="144" y="34" width="105" height="135" rx="5" stroke={ink} />
         <path d="M161 56h41" stroke={coral} strokeWidth="4" />
         <path d="M161 76h71m-71 12h71m-71 12h71m-71 12h71m-71 12h71m-71 12h38" strokeWidth="1.6" />
-      </g>
+      </g>}
+      <g transform={lensOnly ? 'translate(-130 -56) scale(1.4)' : undefined}>
       <path d="M264 144l37 37" stroke={ink} strokeWidth="11" />
       <circle cx="236" cy="116" r="45" fill={paper} stroke={ink} strokeWidth="3" />
       <circle cx="236" cy="116" r="38" opacity=".62" />
@@ -39,6 +51,7 @@ function Records() {
       {[[213, 124], [228, 109], [242, 123], [260, 103]].map(([x, y]) => (
         <circle key={x} cx={x} cy={y} r="4" fill={coral} stroke="none" />
       ))}
+      </g>
     </>
   )
 }
