@@ -1,13 +1,9 @@
 .citations {
-  --ce-fg:#edf4f7; --ce-sub:#b2c7d5; --ce-teal:#8ce5d3; --ce-line:#304c60;
-  --ce-panel:#10283c; --ce-accent:#91cfff; --ce-canvas:#17374c; --ce-warn:#ffbe97;
+  --ce-fg:var(--atlantic-ink); --ce-sub:var(--atlantic-muted); --ce-teal:var(--atlantic-tide); --ce-line:var(--atlantic-line);
+  --ce-panel:var(--atlantic-panel); --ce-accent:var(--atlantic-accent); --ce-canvas:var(--atlantic-canvas); --ce-warn:var(--atlantic-warn);
   --ce-serif:var(--font-spectral,Georgia), Georgia, serif;
   color:var(--ce-fg); max-width:1184px; margin:auto; padding:44px 28px 56px;
   font:400 1rem/1.52 var(--font-geist-sans,system-ui),sans-serif;
-}
-.light .citations {
-  --ce-fg:#112f47; --ce-sub:#465f71; --ce-teal:#006859; --ce-line:#ccd9da;
-  --ce-panel:#fff; --ce-accent:#185b90; --ce-canvas:#eaf3f2; --ce-warn:#963e23;
 }
 .citations :is(select,button,summary) { cursor:pointer }
 .citations :is(a,button,summary,select):focus-visible { outline:3px solid var(--ce-accent); outline-offset:2px }

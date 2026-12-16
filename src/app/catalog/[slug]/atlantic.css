@@ -48,13 +48,13 @@
 .monograph .atlantic-hero h1 {
   margin-block: .75rem;
   color: inherit;
-  font-size: clamp(2.5rem, 12vw, 5rem);
+  font-size: clamp(2rem, 8vw, 3.25rem);
   line-height: 1.1;
   letter-spacing: -.035em;
 }
-.atlantic-tier > span { background: #a6eddb; border-color: transparent; padding-inline: .5rem; }
-.atlantic-tier[data-floor="preclinical"] > span { background: #ffdbad; }
-.atlantic-tier > span > span { color: #103848; }
+.atlantic-tier > span { background: color-mix(in srgb, var(--hue-mint) 55%, white); border-color: transparent; padding-inline: .5rem; }
+.atlantic-tier[data-floor="preclinical"] > span { background: color-mix(in srgb, var(--accent-amber) 42%, white); }
+.atlantic-tier > span > span { color: var(--mast); }
 .atlantic-hero figure[aria-describedby="map-notes"] {
   background: var(--panel);
   margin: 0 auto;
@@ -64,14 +64,9 @@
 }
 /* The screen map and its legend share element colors. Download files retain their own palette. */
 .monograph-map {
-  --map-paper: #0d273c;
-  --map-label: #c5ddec;
-  --map-dot: #b6e5fc19;
-}
-.light .monograph-map {
-  --map-paper: #f8faf8;
-  --map-label: #3d596c;
-  --map-dot: #14496314;
+  --map-paper: var(--atlantic-paper);
+  --map-label: var(--atlantic-muted);
+  --map-dot: color-mix(in srgb, var(--atlantic-accent) 12%, transparent);
 }
 .monograph-map > a, .monograph-map .map-legend {
   background-color: var(--map-paper);
@@ -114,7 +109,7 @@
 .atlantic-footer > details { margin-top: 1rem; }
 @media (width >= 64rem) {
   .atlantic-actions { gap: 2rem; }
-  .monograph .atlantic-hero h1 { font-size: clamp(3.5rem, 5.6vw, 5rem); }
+  .monograph .atlantic-hero h1 { font-size: clamp(2.5rem, 4vw, 3.25rem); }
   .atlantic-notes { grid-template-columns: 1fr 1.25fr 1fr; padding: 1.25rem 0; }
   .atlantic-notes > div { padding: 0 1.5rem; }
   .atlantic-notes > div + div { border-top: none; border-left: 1px solid var(--hairline); }
@@ -124,7 +119,7 @@
 
 /* Evidence-first introductions */
 .monograph [data-reading] h1 {
-  font-size: clamp(2.5rem, 5.1vw, 4.25rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
   margin-block: .55rem;
 }
 [data-reading] .atlantic-summary { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.55; }
@@ -176,8 +171,8 @@
   background: color-mix(in srgb, var(--accent-terra) 8%, var(--panel));
   font-size: .95rem;
 }
-.study-limit strong { margin-right: .25rem; color: #ffb789; }
-.light .study-limit strong { color: var(--accent-terra); }
+.study-limit strong { margin-right: .25rem; color: var(--atlantic-warn); }
+html.light .study-limit strong { color: var(--accent-terra); }
 .study-citation { border-top: 1px solid var(--hairline); padding-top: .75rem; margin-top: .85rem; color: var(--ink-muted); }
 .study-citation a, .study-more { font-size: .9rem; color: var(--accent); font-weight: 600; text-underline-offset: .2rem; }
 .study-citation a { text-decoration: underline; }
@@ -272,7 +267,7 @@ html.light .monograph > .atlantic-hero:has([data-reader]) {
 [data-reader] .atlantic-family { color: var(--reader-key); font-weight: 650; letter-spacing: .12em; }
 [data-reader] .atlantic-family::before { background: var(--reader-limit); flex-basis: 1.5rem; }
 .monograph .atlantic-hero [data-reader] h1 {
-  font: 600 clamp(2.65rem, 4.65vw, 4.625rem)/1.03 var(--font-spectral), Georgia, serif;
+  font: 600 clamp(2.25rem, 4vw, 3.25rem)/1.03 var(--font-spectral), Georgia, serif;
   letter-spacing: -.045em;
   margin: .6rem 0 .4rem;
 }
