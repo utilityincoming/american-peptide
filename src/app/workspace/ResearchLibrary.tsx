@@ -1,11 +1,13 @@
 'use client'
 
-import { useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { ArrowLeftRight, BookOpen, FileText, FlaskRound, NotebookPen } from 'lucide-react'
 import { entryHref, updateLibrary, type LibraryEntry } from '@/lib/research-library'
 import { readWorkspace, subscribeWorkspace, workspaceSnapshot } from '@/lib/workspace-backup'
 import CompoundRow from './CompoundRow'
+import { connectedStudy, type Study } from '@/lib/connected-citations'
+import CitationReader from './CitationReader'
 import Backup from './Backup'
 
 const tabs = ['All', 'Compounds', 'Comparisons', 'Citations', 'Notes', 'Reports', 'Designs'] as const
@@ -19,6 +21,17 @@ const kinds = {
 const field = 'w-full rounded-lg border border-hairline-strong bg-surface p-3 text-base text-ink'
 
 export default function ResearchLibrary({ names }: { names: Record<string, string> }) {
+  const reader = useRef<HTMLDialogElement>(null)
+  const [selected, setSelected] = useState<Study | null>(null)
+  useLayoutEffect(() => {
+    if (!selected) return
+    const dialog = reader.current
+    if (!dialog) return
+    if (!dialog.open) dialog.showModal()
+    dialog.querySelector('button')?.focus()
+    dialog.scrollTop = 0
+  }, [selected])
+
   const raw = useSyncExternalStore(subscribeWorkspace, workspaceSnapshot, () => '')
   const [tab, setTab] = useState<typeof tabs[number]>('All')
   const [message, setMessage] = useState('')
@@ -110,6 +123,7 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
         ))}
       </div>
       {entries.map((entry, index) => {
+        const study = connectedStudy(entry)
         const href = entryHref(entry)
         const key = JSON.stringify(entry)
         const [group, label, Icon] = kinds[entry.kind]
@@ -118,7 +132,8 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
             <Icon className="library-icon" aria-hidden="true" />
             {href ? <a className="library-title" href={href} rel="noreferrer">{entry.title}</a>
               : <span className="library-title">{entry.title}</span>}
-            <span className="library-type">{label}</span>
+            {study ? <button className="text-left" aria-haspopup="dialog" aria-label={`Explore ${study.name}`} onClick={() => setSelected(study)}>Explore →</button>
+              : <span className="library-type">{label}</span>}
             <details>
               <summary>{entry.kind === 'report' ? 'View report' : 'Notes'}</summary>
               {entry.kind === 'report' && <pre className="my-3 whitespace-pre-wrap">{entry.value}</pre>}
@@ -155,6 +170,9 @@ export default function ResearchLibrary({ names }: { names: Record<string, strin
           <Link prefetch={false} className="library-action" href={`/tools/design-lab?s=${encodeURIComponent(d.seq)}`}>Open</Link>
         </div>
       ))}
+      <dialog ref={reader} className="citation-reader" aria-labelledby="citation-title" onClose={() => setSelected(null)}>
+        {selected && <CitationReader study={selected} entries={entries} names={names} select={setSelected} />}
+      </dialog>
     </section>
   )
 }

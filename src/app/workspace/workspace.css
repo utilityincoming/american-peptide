@@ -77,3 +77,17 @@
   .saved-workspace .library-type { grid-column: 2; font-size: .625rem; }
   .saved-workspace .library-row details[open] { grid-column: 1 / -1; }
 }
+.saved-workspace .citation-reader {
+  margin: auto;
+  width: min(64rem, 96vw);
+  max-height: 90dvh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.saved-workspace .citation-reader::backdrop { background: rgb(3 16 28 / .72); }
+.saved-workspace .citation-reader a { color: var(--crest-wave); font-size: .9375rem; }
+.saved-workspace .citation-reader div > a { display: block; padding: 12px 0; }
