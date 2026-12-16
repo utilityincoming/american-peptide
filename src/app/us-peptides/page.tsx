@@ -13,6 +13,7 @@ import {
   Scale,
   Activity,
 } from 'lucide-react'
+import { currentPurity } from '@/lib/evidence/from-vendors'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import {
   vendorsRanked,
@@ -333,7 +334,8 @@ export default function MadeInUsaPage() {
                             if (t.coaOnFile) signals.push('COA on file')
                             if (t.thirdPartyTested) signals.push('Independent HPLC/MS')
                             if (t.perBatchTesting) signals.push('Per-batch, lot-matched')
-                            if (t.purityPct) signals.push(`Stated purity ≥ ${t.purityPct}%`)
+                            const purity = currentPurity(v)
+                            if (purity != null) signals.push(`Stated purity ${purity}% · ${t.coaDate}`)
                             if (t.reshipPolicy) signals.push('Reship on loss')
                             if (t.refundPolicy) signals.push('Refund policy')
                             return (

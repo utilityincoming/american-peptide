@@ -5,7 +5,7 @@ import {
   shipsToLabel,
   vendorHref,
 } from '@/lib/vendors'
-import { certificateStatus, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
+import { certificateStatus, currentPurity, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge } from '@/components/evidence'
 
 /**
@@ -44,7 +44,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
 
             <div className="space-y-3">
               {sources.map(({ vendor: v, claim, trustScore: score, featured }) => {
-                const hasPct = typeof claim.value === 'number'
+                const purity = currentPurity(v)
                 const t = v.trust
                 const signals: string[] = []
                 if (t.thirdPartyTested) signals.push('Independent HPLC/MS')
@@ -84,20 +84,20 @@ export default function SourceComparison({ slug }: { slug: string }) {
                       </div>
                     </div>
 
-                    {/* The purity claim, tiered by the vendor's transparency band */}
+                    {/* A website review or a single lot cannot establish vendor-wide purity. */}
                     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-hairline pt-3">
                       <span className="text-[11px] uppercase tracking-wide text-ink-subtle">
-                        Listed purity
+                        Purity evidence
                       </span>
-                      <span className="text-sm font-medium text-ink/85">
-                        {hasPct ? `${claim.value}%` : 'Not stated'}
-                      </span>
-                      {claim.provenance.retrieved_at ? (
-                        <TierBadge claim={claim} showDate />
+                      {purity != null ? (
+                        <>
+                          <span className="text-sm font-medium text-ink/85">{purity}%</span>
+                          <TierBadge claim={claim} showDate />
+                        </>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-ink-subtle">
+                        <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
                           <Info className="h-3 w-3 shrink-0" strokeWidth={2} />
-                          {certificateStatus(v)}. {hasPct && 'Vendor statement only. '}Check the dated report for the specific lot.
+                          {claim.provenance.retrieved_at ? 'Certificate needs review' : certificateStatus(v)}. Check the dated report for the specific lot.
                         </span>
                       )}
                     </div>

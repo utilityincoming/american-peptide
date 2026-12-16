@@ -198,6 +198,8 @@ export interface CompoundGapEntry {
   priorityScore: number
 }
 
+type AuditFinding = SchemaIssue & { scope: 'publication' | 'withdrawn' | 'certificate' }
+
 export interface AuditReport {
   schemaVersion: string
   schemaPath: string
@@ -244,7 +246,7 @@ export interface AuditReport {
     computedFloor: Tier | null
     floorMatchesWeakestLoadBearing: boolean
   }
-  issues: SchemaIssue[]
+  issues: AuditFinding[]
   compoundGaps: CompoundGapEntry[]
 }
 
@@ -532,7 +534,10 @@ export function verifyFloorNeverExceedsWeakest(
 /** Run the complete read-only evidence audit across the repository. */
 export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   const auditedClaims: AuditedClaimRecord[] = []
-  const issues: SchemaIssue[] = []
+  const issues: AuditFinding[] = []
+  function record(issue: SchemaIssue, scope: AuditFinding['scope'] = 'publication') {
+    issues.push({ ...issue, scope })
+  }
 
   // 1. Collect all catalog identity and primary research claims
   for (const peptide of PEPTIDES) {
@@ -602,7 +607,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   let eligibleFindings = 0
   let schemaValidClaims = 0
   let schemaInvalidClaims = 0
-  issues.push(...publicationLeaks)
+  for (const leak of publicationLeaks) record(leak)
   let normativeViolations = publicationLeaks.length
   let staleWindowWarnings = 0
   const staleWindowSources = new Set<string>()
@@ -616,7 +621,8 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     // Preserve the full raw audit while checking the subset eligible for publication.
     const withdrawn = item.surface === 'recon-preset' && item.claim.estimate_kind === 'commercial'
     const undated = item.surface === 'vendor-purity' && !item.claim.provenance.retrieved_at
-    if (!withdrawn && !undated) {
+    const scope = withdrawn ? 'withdrawn' : undated ? 'certificate' : 'publication'
+    if (scope === 'publication') {
       eligibleClaims++
       if (schemaErrs.length || normErrs.length) eligibleFindings++
     }
@@ -624,13 +630,13 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
       schemaValidClaims++
     } else {
       schemaInvalidClaims++
-      issues.push(...schemaErrs)
+      for (const err of schemaErrs) record(err, scope)
     }
 
     for (const ne of normErrs) {
       if (ne.severity === 'error') {
         normativeViolations++
-        issues.push(ne)
+        record(ne, scope)
       } else if (ne.rule === 'verification-window') {
         if (ne.message.startsWith('Missing provenance.retrieved_at')) {
           missingTimestampCount++
@@ -639,7 +645,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
           staleWindowSources.add(ne.sourceId)
           staleWindowsByField.set(ne.field, (staleWindowsByField.get(ne.field) ?? 0) + 1)
         }
-        issues.push(ne)
+        record(ne, scope)
       }
     }
   }
@@ -658,7 +664,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     if (mCheck.passed) floorChecksPassed++
     else {
       floorChecksFailed++
-      if (mCheck.issue) issues.push(mCheck.issue)
+      if (mCheck.issue) record(mCheck.issue)
     }
 
     if (hasSourcingPage(peptide.slug)) {
@@ -671,7 +677,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
       if (sCheck.passed) floorChecksPassed++
       else {
         floorChecksFailed++
-        if (sCheck.issue) issues.push(sCheck.issue)
+        if (sCheck.issue) record(sCheck.issue)
       }
     }
   }
@@ -808,7 +814,7 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   }
 }
 
-function formatTerminalReport(report: AuditReport, topN: number): string {
+export function formatTerminalReport(report: AuditReport, topN: number): string {
   const s = report.summary
   const lines: string[] = []
 
@@ -817,20 +823,34 @@ function formatTerminalReport(report: AuditReport, topN: number): string {
   lines.push('═══════════════════════════════════════════════════════════════════════════')
   lines.push(`  Schema:             ${report.schemaPath}`)
   lines.push(`  Catalog compounds:  ${s.totalCatalogCompounds} total (${s.listedCatalogCompounds} listed)`)
-  lines.push(`  Raw claims audited: ${s.totalClaimsAudited} (${s.schemaValidClaims} schema-valid, ${s.schemaInvalidClaims} schema-invalid)`)
-  lines.push(`  Publication check:  ${s.eligibleFindings} claim(s) with findings among ${s.eligibleClaims} eligible claims`)
+  lines.push('')
+  lines.push('── Publication checks ─────────────────────────────────────────────────────')
+  lines.push(`  Eligible claims:    ${s.eligibleClaims} checked, ${s.eligibleFindings} with findings`)
   lines.push(`  Floor invariants:   ${s.floorChecksPassed} passed, ${s.floorChecksFailed} failed`)
-  lines.push(`  Normative errors:   ${s.normativeViolations} scope-note / floor violations`)
+  lines.push(`  Blocking errors:    ${s.normativeViolations} scope or publication violations across all records`)
+  for (const issue of report.issues) {
+    // Scope errors still block publication even when their source is under review.
+    if (issue.scope !== 'publication' && issue.rule !== 'scope-note') continue
+    const mark = issue.severity === 'error' ? '✗' : '⚠'
+    lines.push(`  ${mark} [${issue.rule}] ${issue.sourceId} (${issue.field}): ${issue.message}`)
+  }
+
+  const { presets, certificates } = report.reviewQueue
+  const overdue = presets.filter(item => item.freshness === 'stale').length
+  lines.push('')
+  lines.push('── Review queue · excluded from published evidence ───────────────────────')
+  lines.push(`  Calculator history: ${presets.length} withdrawn supply claims across ${new Set(presets.map(p => p.slug)).size} presets (${overdue} overdue)`)
+  lines.push(`  Certificate gaps:   ${certificates.length} vendors without eligible dated evidence`)
+  for (const item of certificates) lines.push(`    • ${item.vendor} — ${item.status}`)
+  lines.push('')
+  lines.push('── Raw audit · includes review queue ───────────────────────────────────────')
+  lines.push(`  Claims audited:     ${s.totalClaimsAudited} (${s.schemaValidClaims} schema-valid, ${s.schemaInvalidClaims} schema-invalid)`)
   lines.push(`  Window findings:    ${s.staleWindowWarnings} overdue claim(s) across ${s.staleWindowSourceCount} source record(s)`)
   for (const [field, count] of Object.entries(s.staleWindowsByField)) {
     lines.push(`    • ${field}: ${count} overdue claim(s)`)
   }
   lines.push(`  Missing dates:      ${s.missingTimestampCount} source records`)
-  const { presets, certificates } = report.reviewQueue
-  const overdue = presets.filter(item => item.freshness === 'stale').length
-  lines.push(`  Example inputs:     ${presets.length} withdrawn supply claims (${overdue} overdue)`)
-  lines.push(`  Certificate gaps:   ${certificates.length} outside dated evidence`)
-  for (const item of certificates) lines.push(`    • ${item.vendor} — ${item.status}`)
+  lines.push('  Use --json for all findings by scope and the full review queue.')
   lines.push('')
   lines.push('── Coverage Summary (REF & 3P) ────────────────────────────────────────────')
   lines.push(`  REF (PubChem MW + Formula): ${s.refCompleteCount}/${s.totalCatalogCompounds} complete (${s.refMissingCount} missing REF)`)
@@ -838,41 +858,18 @@ function formatTerminalReport(report: AuditReport, topN: number): string {
   lines.push(`  3P (incl. broad catalog):   ${s.broad3pCoveredCount}/${s.totalCatalogCompounds} compounds (${s.no3pCoverageCount} with zero 3P)`)
   lines.push(`  Ranked /sources/[slug]:     ${s.sourcingPagesCount} compounds (≥2 vendors)`)
   lines.push('')
-  lines.push('── GHK-Cu Source Reconciliation Baseline (/sources/ghk-cu) ────────────────')
+  lines.push('── GHK-Cu raw vendor records (/sources/ghk-cu) ────────────────')
   lines.push(`  Identity tier:      ${report.ghkCuReconciliation.identityTier ? TIERS[report.ghkCuReconciliation.identityTier].short : 'NONE'} (excluded from sourcing floor per §3)`)
   for (const vc of report.ghkCuReconciliation.vendorClaims) {
     const val = typeof vc.value === 'number' ? `${vc.value}%` : vc.value
-    const dt = vc.retrievedAt
-      ? vc.retrievedAt
-      : vc.perBatchTesting
-        ? 'per-lot COA (no static site date)'
-        : 'UNDATED static COA'
-    lines.push(`  • ${vc.vendorName.padEnd(20)} [${vc.shortTier.padEnd(4)}] purity=${String(val).padEnd(11)} date=${dt}`)
+    const dt = vc.retrievedAt ?? certificates.find(c => c.vendor === vc.vendorId)?.status ?? 'No date'
+    lines.push(`  • ${vc.vendorName.padEnd(20)} [${vc.shortTier.padEnd(4)}] raw purity=${String(val).padEnd(11)} date=${dt}`)
   }
   lines.push(
     `  Displayed floor:    ${report.ghkCuReconciliation.computedFloor ?? 'no dated claims'} (${
       report.ghkCuReconciliation.floorMatchesWeakestLoadBearing ? '✓ matches weakest load-bearing claim' : '✗ VIOLATION'
     })`,
   )
-
-  if (report.issues.length > 0) {
-    lines.push('')
-    lines.push('── Schema & Normative Findings ────────────────────────────────────────────')
-    const errors = report.issues.filter((i) => i.severity === 'error')
-    const warnings = report.issues.filter((i) => i.severity === 'warning')
-    for (const issue of errors) {
-      lines.push(`  ✗ [${issue.rule}] ${issue.sourceId} (${issue.field}): ${issue.message}`)
-    }
-    const cappedWarnings = warnings.slice(0, 12)
-    for (const issue of cappedWarnings) {
-      lines.push(`  ⚠ [${issue.rule}] ${issue.sourceId} (${issue.field}): ${issue.message}`)
-    }
-    if (warnings.length > cappedWarnings.length) {
-      lines.push(
-        `  …and ${warnings.length - cappedWarnings.length} more window warning(s) (pass --json for full list)`,
-      )
-    }
-  }
 
   lines.push('')
   lines.push(`── Top ${topN} Catalog Compounds by Missing REF / 3P Coverage ──────────────────`)

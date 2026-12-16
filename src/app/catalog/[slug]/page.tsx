@@ -70,7 +70,7 @@ import { getPubchemVerification } from '@/lib/verification'
 import { catalogVerification } from '@/lib/catalog-verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import { catalogClaims, isLoadBearing, reconPresetFor, publishedPresetClaims } from '@/lib/evidence/from-catalog'
-import { certificateStatus, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
+import { certificateStatus, currentPurity, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import { publicationLabel } from '@/lib/literature-review'
 import { getLatestResearch } from '@/lib/freshness'
@@ -1347,6 +1347,7 @@ function VendorCard({
   badge?: 'best' | 'featured'
 }) {
   const t = vendor.trust
+  const purity = currentPurity(vendor)
   const hasAbsimListing =
     vendor.id === 'absim-peptides' &&
     Boolean(vendor.affiliate?.active && vendor.affiliate.productUrls?.[slug])
@@ -1354,8 +1355,8 @@ function VendorCard({
     { label: 'Independent third-party testing (HPLC/MS)', ok: t.thirdPartyTested },
     { label: 'Per-batch / lot-level testing', ok: t.perBatchTesting },
     {
-      label: t.purityPct ? `Stated purity ≥ ${t.purityPct}%` : 'Stated purity',
-      ok: Boolean(t.purityPct),
+      label: purity != null ? `Stated purity ${purity}%` : 'No current vendor-wide purity evidence',
+      ok: purity != null,
     },
     { label: 'COA available to customers', ok: t.coaOnFile },
     { label: 'Reship on carrier loss', ok: t.reshipPolicy },
@@ -1371,8 +1372,8 @@ function VendorCard({
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span className="text-body font-semibold">{vendor.name}</span>
-          {claim.provenance.retrieved_at ? <TierBadge claim={claim} showDate /> : (
-            <span className="text-small text-ink-muted">{certificateStatus(vendor)} · Vendor statement only</span>
+          {purity != null ? <TierBadge claim={claim} showDate /> : (
+            <span className="text-small text-ink-muted">{claim.provenance.retrieved_at ? 'Certificate needs review' : certificateStatus(vendor)}</span>
           )}
           {badge === 'best' && (
             <span className="rounded-sm border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-micro font-semibold uppercase tracking-wide text-accent">

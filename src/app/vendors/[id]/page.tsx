@@ -93,6 +93,7 @@ export default async function VendorReviewPage({
   const { id } = await params
   const v = getVendor(id)
   if (!v) notFound()
+  const purity = currentPurity(v)
   const certificate = certificateStatus(v)
 
   const score = trustScore(v)
@@ -206,9 +207,9 @@ export default async function VendorReviewPage({
               <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
                 <Truck className="h-3 w-3" /> {shipsToLabel(v)}
               </span>
-              {currentPurity(v) != null && (
+              {purity != null && (
                 <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
-                  <FlaskConical className="h-3 w-3" /> {v.trust.purityPct}% stated purity
+                  <FlaskConical className="h-3 w-3" /> {purity}% stated purity
                 </span>
               )}
             </div>
