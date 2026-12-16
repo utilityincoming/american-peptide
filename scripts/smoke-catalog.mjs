@@ -802,8 +802,8 @@ try {
 
       await page.goto(origin + '/catalog/compare?ids=bpc-157&floor=clinical')
       await assertNoOverflow(page, '/catalog/compare')
-      const first = page.getByLabel('First compound', { exact: true })
-      const second = page.getByLabel('Second compound', { exact: true })
+      const first = page.getByRole('combobox', { name: 'First compound', exact: true })
+      const second = page.getByRole('combobox', { name: 'Second compound', exact: true })
       assert.equal(await first.inputValue(), 'bpc-157')
       await second.selectOption('bpc-157')
       const submit = page.locator('form[action="/catalog/compare"] button')
