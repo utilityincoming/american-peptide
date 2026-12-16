@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import Image from 'next/image'
+import LocalImage from '@/components/LocalImage'
 import Link from 'next/link'
 import { Maximize2 } from 'lucide-react'
 import { mapLayout } from '@/lib/map-layout'
@@ -99,7 +99,7 @@ export function RelatedStructures({ slug }: { slug: string }) {
           const entry = mapEntry(id)
           return (
             <div key={id} className="flex items-center gap-3 rounded-md border border-hairline bg-panel p-2 hover:border-accent">
-              <Image unoptimized src={entry.path + '-thumb.svg'} width={56} height={56} alt="" className="shrink-0 rounded-sm" />
+              <LocalImage src={entry.path + '-thumb.svg'} width={56} height={56} alt="" className="shrink-0 rounded-sm" />
               <div className="min-w-0 wrap-anywhere">
                 <Link className="font-semibold hover:underline" href={'/catalog/' + id}>{entry.name}</Link>
                 <p className="text-xs text-ink-muted">{label}</p>

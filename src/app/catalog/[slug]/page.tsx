@@ -639,6 +639,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <EvidenceLine record={evidenceSnapshot(record)} />
                 {atlasSlug && <Link className="reference-link mt-3" href={'/research-atlas?compound=' + atlasSlug}>Explore {peptide.name} in the atlas</Link>}
                 <p className="mt-2 text-sm text-ink-muted">Counts cover the saved records only. Registration and phase do not establish efficacy.</p>
+                {peptide.slug === 'bpc-157' && (
+                  <Link className="reference-link mt-3" href="/bpc-157">BPC-157 guide to mechanism and evidence</Link>
+                )}
+                {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
+                  <Link className="reference-link mt-3" href="/thymosin-beta-4">How thymosin β4 differs from the TB-500 fragment</Link>
+                )}
                 {hasMap && <RelatedStructures slug={peptide.slug} />}
               </div>
               <CompoundDossier view={view} compare={compareRows} embedded />
