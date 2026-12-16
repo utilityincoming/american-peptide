@@ -461,7 +461,7 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/paramount-peptides',
-      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5&campaign=ampep',
+      url: 'https://paramount-online.com/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5&campaign=ampep',
       // Deep links for the three incretins — our highest-intent traffic. REAL
       // product URLs from Paramount's own product sitemap (2026-11-11), each
       // identity-checked against the CAS number printed on the page (910463-68-2 /
@@ -469,9 +469,9 @@ export const VENDORS: Vendor[] = [
       // names. Other compounds come in several sizes/forms with no canonical
       // page, so they stay on the homepage link until Paramount names one.
       productUrls: withCampaignMap({
-        'semaglutide': 'https://paramountpeptides.com/product/glp-1-s/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-        'tirzepatide': 'https://paramountpeptides.com/product/glp-2-t/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-        'retatrutide': 'https://paramountpeptides.com/product/glp-3-r/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'semaglutide': 'https://paramount-online.com/product/glp-1-s/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'tirzepatide': 'https://paramount-online.com/product/glp-2-t/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
+        'retatrutide': 'https://paramount-online.com/product/glp-3-r/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
       }, 'campaign'),
       // Paramount's affiliate dashboard (2026-12-10) lists two coupons:
       // `fv-americanpeptide` (0% off) and `americanpeptide5` (5% off). Both
