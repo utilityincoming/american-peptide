@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="American Peptide">
-  <rect width="32" height="32" fill="#121C18"/>
-  <path transform="translate(2.4 2.4) scale(.85)" d="M8 21 16 11l8 10" fill="none" stroke="#7EE0B5" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="translate(2.4 2.4) scale(.85)" fill="#7EE0B5">
-    <circle cx="8" cy="21" r="2.7"/>
-    <circle cx="16" cy="11" r="2.7"/>
-    <circle cx="24" cy="21" r="2.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="American Peptide" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="64" height="64" fill="#0b1e30"/>
+  <g transform="translate(10.56 10.56) scale(.67)">
+    <path d="M8.5 52.5L32 9.5L55.5 52.5" stroke="#ff9b83" stroke-width="4.4"/>
+    <circle cx="8.5" cy="52.5" r="5.75" fill="#ff9b83"/>
+    <circle cx="32" cy="9.5" r="5.75" fill="#ff9b83"/>
+    <circle cx="55.5" cy="52.5" r="5.75" fill="#ff9b83"/>
+    <path d="M18.5 47.5C26 24 33.5 47 42 36.5C37 54.5 27 35.5 18.5 47.5Z" fill="#86e3cf"/>
   </g>
 </svg>

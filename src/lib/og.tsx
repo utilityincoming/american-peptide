@@ -1,5 +1,6 @@
 import { SequenceWave } from '@/components/graphics/SequenceWave'
 import type { ReactElement } from 'react'
+import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 
 // Shared Open Graph image layout (1200×630) for AmericanPeptide.com. Satori-safe:
@@ -112,35 +113,21 @@ function Molecule({
   )
 }
 
-// The small brand chip: teal rounded square + a dark 3-residue molecule. Matches
-// src/components/BrandMark.tsx and the favicon.
-function BrandChip() {
+// Outlined Spectral wordmark keeps the social cards independent of web fonts.
+let crest: string | undefined
+
+export function ShareWordmark() {
+  crest ??= readFileSync(`${process.cwd()}/src/lib/american-peptide.svg`, 'base64')
   return (
     <div
       style={{
-        display: 'flex',
-        width: 54,
-        height: 54,
-        borderRadius: 14,
-        backgroundColor: BRAND,
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: 351,
+        height: 58,
+        backgroundImage: `url(data:image/svg+xml;base64,${crest})`,
+        backgroundSize: 'contain',
+        backgroundRepeat: 'no-repeat',
       }}
-    >
-      <svg width={34} height={34} viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-        <polyline
-          points="8,21 16,11 24,21"
-          fill="none"
-          stroke="#0E1512"
-          strokeWidth={3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="8" cy="21" r="2.7" fill="#0E1512" />
-        <circle cx="16" cy="11" r="2.7" fill="#0E1512" />
-        <circle cx="24" cy="21" r="2.7" fill="#0E1512" />
-      </svg>
-    </div>
+    />
   )
 }
 
@@ -226,14 +213,7 @@ export function ogImage({
         </div>
       )}
 
-      {/* Wordmark */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-        <BrandChip />
-        <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em' }}>
-          <span>American</span>
-          <span style={{ color: '#F4F8F6' }}>Peptide</span>
-        </div>
-      </div>
+      <ShareWordmark />
 
       {/* Body */}
       <div style={{ display: 'flex', flexDirection: 'column' }}>
