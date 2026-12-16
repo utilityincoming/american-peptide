@@ -75,22 +75,31 @@ it.each(atlasSlugs)('keeps the structure, legend and diagram sources consistent 
     const svg = read(kind)
     expect(svg).toContain('Not to scale')
     expect(svg).toContain('Research use only')
-    const atoms = svg.match(/<g data-atoms="\d+">(.+?)<\/g>/)?.[1] ?? ''
-    const circles = [...atoms.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="(#[a-f0-9]+)"/g)]
-    expect(circles.length).toBe(elements.reduce((sum, [, , n]) => sum + Number(n || 1), 0))
-    for (const [, element, n] of elements) {
-      expect(circles.filter(circle => circle[3] === palette[element])).toHaveLength(Number(n || 1))
-    }
+    const atoms = svg.match(/<g data-atoms="\d+"(?: data-schematic="true")?>(.+?)<\/g>/)?.[1] ?? ''
+    const circles = [...atoms.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="(#[a-f0-9]+)"/g)]
+    const heavy = elements.reduce((sum, [, , n]) => sum + Number(n || 1), 0)
     const positions = circles.map(circle => circle[1] + ' ' + circle[2])
     expect(new Set(positions).size).toBe(positions.length)
-    const atomsByColor = circles.map(circle => Object.keys(palette).find(key => palette[key] === circle[3]))
-    const edges = [...atoms.matchAll(/<path d="([^"]+)"/g)].map(([, path]) =>
-      [...path.matchAll(/M([\d.]+ [\d.]+)L([\d.]+ [\d.]+)/g)].map(([, from, to]) =>
-        [positions.indexOf(from), positions.indexOf(to)].sort((a, b) => a - b).join('-')
-      ).sort().join(',')
-    )
-    const graph = [atomsByColor.join(','), edges[0], edges[1] ?? ''].join('|')
-    expect(createHash('sha256').update(graph).digest('hex')).toBe(connectivity[slug])
+    if (svg.includes('data-schematic="true"')) {
+      expect(kind).toBe('thumb')
+      expect(circles.length).toBeGreaterThan(3)
+      expect(circles.length).toBeLessThan(heavy)
+      expect(Math.min(...circles.map(circle => Number(circle[3])))).toBeGreaterThanOrEqual(2)
+      expect(svg).toContain('Thumbnail schematic of the same layout')
+    } else {
+      expect(circles.length).toBe(heavy)
+      for (const [, element, n] of elements) {
+        expect(circles.filter(circle => circle[4] === palette[element])).toHaveLength(Number(n || 1))
+      }
+      const atomsByColor = circles.map(circle => Object.keys(palette).find(key => palette[key] === circle[4]))
+      const edges = [...atoms.matchAll(/<path d="([^"]+)"/g)].map(([, path]) =>
+        [...path.matchAll(/M([\d.]+ [\d.]+)L([\d.]+ [\d.]+)/g)].map(([, from, to]) =>
+          [positions.indexOf(from), positions.indexOf(to)].sort((a, b) => a - b).join('-')
+        ).sort().join(',')
+      )
+      const graph = [atomsByColor.join(','), edges[0], edges[1] ?? ''].join('|')
+      expect(createHash('sha256').update(graph).digest('hex')).toBe(connectivity[slug])
+    }
     const xs = circles.map(circle => Number(circle[1]))
     const ys = circles.map(circle => Number(circle[2]))
     expect(xs[0]).toBeLessThanOrEqual(xs.reduce((sum, x) => sum + x, 0) / xs.length + 0.01)

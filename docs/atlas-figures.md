@@ -57,6 +57,8 @@ For an independent connectivity check, read the V2000 atom and bond blocks direc
 
 For the standalone NAD+ monograph, use CID 5892 and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --monograph-only`. This map depicts the nadide record, including both phosphorus atoms. It is outside the Atlas comparison set.
 
+Thumbnails whose heavy-atom radius would fall below 0.72 in the 100×100 plate are a coarse schematic of that same fitted layout: fewer marks, at least 2.15 units across, with the full atom count kept on `data-atoms`. The 420×540 map remains the deposit. Connectivity hashes cover full plates only.
+
 The comparison view at `/research-atlas/compare` combines 20 existing illustrated records with the 80 structure-only entries in `src/lib/atlas-expansion.ts`. For the latter, use the same PubChem input format and run `node --experimental-strip-types scripts/atlas-maps.mjs /path/to/files --expanded`. The thumbnails and downloadable SVGs use the existing map generator. No new receptor or pathway assignments are implied.
 
 The highest registered phase filter uses the saved ClinicalTrials.gov records. It describes the available study records, not evidence quality, efficacy or approval. Mass bars share one linear scale. The molecular maps are independently fitted to their frames.
