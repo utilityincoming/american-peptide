@@ -116,10 +116,10 @@ export default function Gallery({ entries, areas }: {
           return (
             <article key={m.slug} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border bg-panel shadow-xs hover:border-accent ${picked ? 'border-accent ring-1 ring-accent' : 'border-hairline'}`}>
               <div className="flex flex-wrap px-4 py-3 items-center justify-between gap-2">
-                <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link href={'/catalog/' + m.slug} className="hover:underline">{m.name}</Link></h2>
+                <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link prefetch={false} href={'/catalog/' + m.slug} className="hover:underline">{m.name}</Link></h2>
                 <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
               </div>
-              <MapPreview entry={m} eager={index < 3} onOpen={() => setDetail(m)} />
+              <MapPreview entry={m} eager={index === 0} onOpen={() => setDetail(m)} />
               <div className="flex flex-1 flex-col p-4">
                 <CatalogFloor floor={m.floor} />
                 {m.paper && (
@@ -157,12 +157,12 @@ export default function Gallery({ entries, areas }: {
         </div>
       </nav>
       {selected.length > 0 && (
-        <aside aria-label="Gallery comparison" className="sticky bottom-[var(--research-banner-height,0px)] z-30 mx-auto mt-5 flex max-h-[45dvh] max-w-3xl flex-wrap items-center gap-2 overflow-auto rounded-lg border border-hairline-strong bg-panel p-3 shadow-lg">
-          <span role="status" className="text-sm font-semibold">{selected.length === 1 ? 'Choose a second map' : '2 maps selected'}</span>
+        <aside aria-label="Gallery comparison" className="sticky bottom-[var(--research-banner-height,0px)] z-30 mx-auto mt-5 flex max-h-[45dvh] max-w-3xl items-center gap-1 overflow-auto rounded-lg border border-hairline-strong bg-panel p-1.5 shadow-lg sm:gap-2 sm:p-3">
+          <span role="status" className={selected.length === 2 ? 'sr-only sm:not-sr-only' : 'shrink-0 pl-1 text-sm font-semibold'}>{selected.length === 1 ? 'Choose a second map' : '2 maps selected'}</span>
           {selected.map(m => (
-            <button key={m.slug} className="reference-link min-w-0" aria-label={'Remove ' + m.name} onClick={() => toggle(m.slug)}><span className="truncate">{m.name}</span> <X className="shrink-0" size={14} /></button>
+            <button key={m.slug} className="reference-link min-w-0 flex-1 gap-1 px-1 sm:px-3" title={m.name} aria-label={'Remove ' + m.name} onClick={() => toggle(m.slug)}><span className="wrap-anywhere">{m.name}</span> <X className="shrink-0" size={14} /></button>
           ))}
-          {selected.length === 2 && <Link href={galleryComparisonHref(view)} className="reference-button ml-auto">Compare maps →</Link>}
+          {selected.length === 2 && <Link href={galleryComparisonHref(view)} className="reference-button shrink-0 px-2 sm:px-4"><span>Compare<span className="sr-only sm:not-sr-only"> maps</span> →</span></Link>}
         </aside>
       )}
       {detail && <LazyMapViewer entry={detail} onClose={() => setDetail(null)} />}

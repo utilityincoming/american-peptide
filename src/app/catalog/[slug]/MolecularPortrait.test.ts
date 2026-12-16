@@ -42,12 +42,29 @@ it('distinguishes qualitative animal findings from the two combination assays', 
   expect(skin.note).toContain('GHK-Cu and hyaluronic acid')
 })
 
+const sequences = [
+  ['epitalon', 'AEDG'],
+  ['semax', 'MEHFPGP'],
+  ['selank', 'TKPRPGP'],
+  ['dsip', 'WAGGDASGE'],
+  ['mots-c', 'MRWQEMGYIFYPRKLR'],
+]
+
+it.each(sequences)('numbers %s residues in source order without replacing the study finding', (slug, expected) => {
+  const { picture, result, note } = portrait(slug)
+  const labels = Array.from(picture.matchAll(/<text [^>]*>([^<]+)<\/text>/g), match => match[1])
+  expect(labels.filter((_, i) => i % 3 === 0)).toEqual(Array.from(expected, (_, i) => String(i + 1)))
+  expect(labels.filter((_, i) => i % 3 === 1).join('')).toBe(expected)
+  expect(result).toBe('')
+  expect(note).toBeUndefined()
+})
+
 it('omits the illustration if the featured citation changes or belongs to another compound', () => {
   for (const [slug, intro] of introductions) {
     const record = getCompoundRecord(slug)!
     expect(molecularPortrait(record, 'unknown')).toBeUndefined()
     expect(Boolean(molecularPortrait(record, intro.pmid))).toBe(
-      ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157', 'ghk-cu'].includes(slug),
+      ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157', 'ghk-cu', ...sequences.map(([id]) => id)].includes(slug),
     )
   }
 })
