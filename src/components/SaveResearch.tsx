@@ -22,7 +22,7 @@ export default function SaveResearch({ studyName, ...item }: Omit<LibraryEntry, 
       <button type="button" onClick={save} className="min-h-9 text-accent hover:underline">
         {studyName ? <>Save study<span className="sr-only"> · {studyName}</span></> : <>Save {item.kind} to workspace</>}
       </button>
-      <span role="status" className="text-ink-subtle">{message}</span>
+      <span role="status" className="text-ink-muted">{message}</span>
       {message === 'Saved' && !studyName && <Link href="/workspace#library" className="underline">View library</Link>}
     </span>
   )
