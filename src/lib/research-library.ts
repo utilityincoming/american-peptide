@@ -7,10 +7,10 @@ export interface LibraryEntry {
   note: string
 }
 
-const KEY = 'amp-research-library-v1'
+export const LIBRARY_KEY = 'amp-research-library-v1'
 const EVENT = 'amp-library-change'
 
-export function entryHref({ kind, value }: LibraryEntry) {
+export function entryHref({ kind, value }: Pick<LibraryEntry, 'kind' | 'value'>) {
   if (kind === 'article' && /^\d{1,10}$/.test(value)) return 'https://pubmed.ncbi.nlm.nih.gov/' + value + '/'
   if (kind === 'trial' && /^NCT\d{8}$/.test(value)) return 'https://clinicaltrials.gov/study/' + value
   if (kind === 'comparison') {
@@ -37,20 +37,18 @@ export function parseLibrary(raw: string): LibraryEntry[] {
 }
 
 export function mergeLibrary(current: LibraryEntry[], incoming: LibraryEntry[]) {
-  const unique = new Map([...current, ...incoming].map((item) => [JSON.stringify([item.kind, item.title, item.value, item.note]), item]))
-  return [...unique.values()]
+  const key = (entry: LibraryEntry) => JSON.stringify([entry.kind, entry.title, entry.value, entry.note])
+  const known = new Set(current.map(key))
+  const merged = [...current]
+  for (const item of incoming) {
+    if (!known.has(key(item))) merged.push(item)
+    known.add(key(item))
+  }
+  return merged
 }
 
 export function libraryJson(entries: LibraryEntry[]) {
   return JSON.stringify({ version: 1, entries })
-}
-
-export function snapshot() {
-  try {
-    return localStorage.getItem(KEY) ?? ''
-  } catch {
-    return ''
-  }
 }
 
 export function subscribe(refresh: () => void) {
@@ -63,10 +61,10 @@ export function subscribe(refresh: () => void) {
 }
 
 export function updateLibrary(change: (entries: LibraryEntry[]) => LibraryEntry[]) {
-  const raw = localStorage.getItem(KEY)
+  const raw = localStorage.getItem(LIBRARY_KEY)
   const next = libraryJson(change(raw === null ? [] : parseLibrary(raw)))
   if (new Blob([next]).size > 2000000) throw new Error('Library full')
   parseLibrary(next)
-  localStorage.setItem(KEY, next)
+  localStorage.setItem(LIBRARY_KEY, next)
   window.dispatchEvent(new Event(EVENT))
 }
