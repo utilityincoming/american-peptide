@@ -1,3 +1,4 @@
+import StudyNotes from './StudyNotes'
 import { savedStudies, type Study } from '@/lib/connected-citations'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { entryHref, type LibraryEntry } from '@/lib/research-library'
@@ -36,18 +37,13 @@ export default function CitationReader({ fromMap, study, entries, names, select 
         <div>
           <p className="directory-label">{study.name} · {study.comparator}</p>
           <h2 id="citation-title" className="my-4 font-serif text-3xl leading-tight tracking-tight md:text-4xl">{study.title}</h2>
-          <p className="text-sm text-ink-muted">New England Journal of Medicine · {study.year}</p>
+          <p className="text-sm text-ink-muted">{study.journal} · {study.year} · Phase {study.phase} · {study.area}</p>
           <p className="mt-5 font-serif text-xl">{study.context}</p>
           <div className="flex flex-wrap gap-x-5">
             <a href={entryHref({ kind: 'article', value: study.pmid })} rel="noreferrer">PubMed · {study.pmid}</a>
             <a href={entryHref({ kind: 'trial', value: study.nct })} rel="noreferrer">{study.nct}</a>
           </div>
-          <p className="mt-3 border-l-2 border-[var(--crest-coral)] bg-wash p-4 text-sm leading-relaxed">
-            {retatrutide ? 'Neither retatrutide study directly compared retatrutide with semaglutide or tirzepatide.'
-              : study.comparator === 'Head-to-head' ? 'Check the population, doses and endpoint definition before interpreting the difference in weight change.'
-                : <>STEP 1 and SURMOUNT-1 enrolled different participants. For a direct comparison, see{' '}
-                  <a href="https://pubmed.ncbi.nlm.nih.gov/40353578/" rel="noreferrer">SURMOUNT-5</a>.</>}
-          </p>
+          <StudyNotes study={study} />
         </div>
         <div>
           <h3 className="font-serif text-2xl">Monographs</h3>

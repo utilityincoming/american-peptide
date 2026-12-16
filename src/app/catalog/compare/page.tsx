@@ -1,3 +1,4 @@
+import StudyLinks from '@/components/StudyLinks'
 import PairPicker from './PairPicker'
 import DirectoryArt from '@/components/DirectoryArt'
 import DiscoveryControls from '@/components/DiscoveryControls'
@@ -394,6 +395,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
         <div className="mx-auto max-w-6xl">
           {pair && <AtlasComparison pair={pair} suffix={suffix} />}
           <ComparisonEvidence slugs={peptides.map(p => p.slug)} />
+          <StudyLinks slugs={selected} />
           <h2 className="mt-10 mb-2 font-serif text-2xl font-semibold">Molecular profiles</h2>
           <p className="mb-3 text-xs text-ink-muted">Mass uses a logarithmic scale from 150 to 150,000 Da. Length is relative to the longest selected sequence. Hydropathy spans −4.5 to +4.5 across each listed backbone.</p>
           <ComparisonProfiles peptides={peptides.map(p => ({ ...p, floor: candidates.find(item => item.slug === p.slug)?.floor }))} />

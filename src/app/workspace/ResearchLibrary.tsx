@@ -40,6 +40,18 @@ export default function ResearchLibrary({ names, thumbnails }: Props) {
 
   const raw = useSyncExternalStore(subscribeWorkspace, workspaceSnapshot, () => '')
   const [tab, setTab] = useState<typeof tabs[number] | 'Evidence map'>('All')
+  const ready = Boolean(raw)
+  useLayoutEffect(() => {
+    function openMap() {
+      if (location.hash === '#evidence-map') {
+        setTab('Evidence map')
+        document.getElementById('library')?.scrollIntoView()
+      }
+    }
+    openMap()
+    window.addEventListener('hashchange', openMap)
+    return () => window.removeEventListener('hashchange', openMap)
+  }, [ready])
   const [message, setMessage] = useState('')
   if (raw === '') return <p className="directory-inset py-8" role="status">Loading library…</p>
   if (raw === null) return <p className="directory-inset py-8" role="alert">Browser storage is unavailable. Enable local storage to access your workspace.</p>
@@ -109,7 +121,7 @@ export default function ResearchLibrary({ names, thumbnails }: Props) {
             {label} <small>{counts[label]}</small>
           </button>
         ) : null)}
-        <button className="sm:ml-auto" aria-pressed={active === 'Evidence map'} onClick={() => setTab('Evidence map')}>
+        <button id="evidence-map" className="scroll-mt-24 sm:ml-auto" aria-pressed={active === 'Evidence map'} onClick={() => setTab('Evidence map')}>
           Evidence map
         </button>
       </nav>

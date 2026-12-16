@@ -1,3 +1,4 @@
+import StudyLinks from '@/components/StudyLinks'
 import { MonographTitle, introductions } from './AtlanticHero'
 import { MapCollections, MonographMap, RelatedStructures } from '@/components/graphics/MonographMap'
 import { formulaParts } from '@/lib/chemical-formula'
@@ -687,6 +688,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     ))}
                   </ul>
                 )}
+                <StudyLinks slugs={[peptide.slug]} />
               </Block>
             )}
 
