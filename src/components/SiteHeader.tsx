@@ -80,7 +80,7 @@ export default function SiteHeader() {
       className="site-shell sticky top-0 z-40 border-b border-hairline bg-surface"
     >
       <div className="site-shell-container flex items-center justify-between py-3">
-        <BrandMark className={pathname === '/' ? 'atlantic-brand shrink-0' : 'atlantic-brand shrink-0 [&>span]:sr-only md:[&>span]:not-sr-only'} />
+        <BrandMark className={pathname === '/' ? 'shrink-0' : 'shrink-0 [&>span]:sr-only md:[&>span]:not-sr-only'} />
 
         <div className="flex items-center gap-2">
           <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">

@@ -1,11 +1,13 @@
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
+import { BrandGlyph } from '@/components/BrandMark'
 import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
 
 const style = `
 body{max-width:780px;margin:4% auto;padding:0 4%;font:15px/1.55 system-ui;color:#102e4b}
 .title,h2{font-family:Georgia,serif;line-height:1.2}
-.brand{border-bottom:3px solid #00617c;padding-bottom:10px;font-weight:bold}
+.brand svg{width:30px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;border-bottom:3px solid #00617c;padding-bottom:10px;font-weight:bold}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:4%}
 article{min-width:0;overflow-wrap:anywhere}
 img{width:100%;height:160px;background:#fffcf4}
@@ -22,7 +24,7 @@ function sheetMarkup(pair: Molecule[], href: string) {
   try {
     flushSync(() => root.render(
       <>
-        <div className="brand">American Peptide · Research atlas</div>
+        <div className="brand"><BrandGlyph />American Peptide · Research atlas</div>
         <div className="title" style={{ fontSize: 30, marginBlock: 16 }}>Molecular comparison</div>
         <div className="columns">
           {pair.map((m, i) => (

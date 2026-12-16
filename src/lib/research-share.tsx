@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { loadOgFonts, OG_SIZE } from '@/lib/og'
+import { loadOgFonts, OG_SIZE, ShareWordmark } from '@/lib/og'
 
 export async function researchShareCard(title: string, description: string, count: string) {
   const mint = '#86e6c2'
@@ -7,15 +7,7 @@ export async function researchShareCard(title: string, description: string, coun
   return new ImageResponse(
     <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', ...OG_SIZE,
       background: '#0b2135', color: '#fffcf4', padding: '64px 74px', fontFamily: 'Space Grotesk' }}>
-      <div style={{ display: 'flex', alignItems: 'center', fontSize: 36, fontWeight: 700 }}>
-        <svg width="64" height="52" viewBox="0 0 64 52">
-          <path d="M6 39L25 13L44 39" stroke={mint} strokeWidth="5" fill="none" />
-          <circle cx="6" cy="39" r="6" fill="#fa8d7e" />
-          <circle cx="25" cy="13" r="6" fill={mint} />
-          <circle cx="44" cy="39" r="6" fill="#fa8d7e" />
-        </svg>
-        AmericanPeptide
-      </div>
+      <ShareWordmark />
       <div style={{ display: 'flex', flexDirection: 'column', width: 645 }}>
         <span style={{ color: mint, fontSize: 24, letterSpacing: 4 }}>{count}</span>
         <span style={{ fontWeight: 700, fontSize: 80, lineHeight: 1.1, margin: '16px 0 22px' }}>{title}</span>

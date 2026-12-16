@@ -111,37 +111,11 @@ export function AtlasIndex({ entries }: Props) {
     setSelected(selected.filter(id => id !== slug))
   }
   const visible = entries.filter(entry => matches(entry.setting, filter))
-  return (
-    <section id="atlas" aria-labelledby="atlas-title" className="scroll-mt-24">
-      <p className="text-micro text-action">Selected papers · {entries.length} compounds</p>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="atlas-title" className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
-        <Link className="reference-link" href="/research-atlas#connections">Explore connections in the atlas →</Link>
-      </div>
-      <p className="mt-3 max-w-3xl text-ink-muted">
-        Filter by study setting or publication type. Select two compounds to compare them side by side.
-      </p>
-      <details className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
-        <summary className="cursor-pointer py-2 font-medium text-accent">How to read the atlas</summary>
-        <p>Maps show heavy atoms at independent scales. Established describes a known molecular interaction.
-          Proposed marks a hypothesis. Unresolved means the pathway remains unclear. None establishes clinical benefit.</p>
-        <p className="mt-2">Each label describes one paper. Animal + lab appears in both filters.
-          Related only flags evidence for a different form. Reviews and commentary discuss earlier work.</p>
-      </details>
-      <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-1.5 sm:gap-2">
-        {filters.map(label => (
-          <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
-            className="min-h-11 rounded-sm border border-hairline-strong px-3 sm:px-4 text-sm font-medium hover:underline aria-pressed:bg-ink aria-pressed:text-surface">
-            {label}
-          </button>
-        ))}
-        <span className="ml-auto text-sm tabular-nums text-ink-muted" role="status">{visible.length} of {entries.length} compounds</span>
-      </div>
-      <div aria-hidden="true" className="hidden grid-cols-[1.35fr_1fr_1fr_0.8fr] gap-x-5 border-t-2 border-accent bg-wash px-4 py-3 text-micro text-ink-muted lg:grid">
-        <span>Compound</span><span>Selected paper</span><span>Mechanism</span><span>Record verified</span>
-      </div>
+  const previewSize = 6
+  function records(rows: HomeEntry[]) {
+    return (
       <ul className="divide-y divide-hairline border-y border-hairline">
-        {visible.map(({ slug, name, setting, paper, context, status, mechanism, verified }) => (
+        {rows.map(({ slug, name, setting, paper, context, status, mechanism, verified }) => (
           <li key={slug} className="relative grid scroll-mb-44 items-start gap-x-5 gap-y-2 py-4 hover:bg-wash md:grid-cols-[1.2fr_1fr_1fr] lg:px-4 lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
             <Link href={`/catalog/${slug}`} className="flex items-center gap-3 pr-12 font-serif text-xl font-medium hover:underline md:pr-0">
               <Image unoptimized src={thumbnail(slug)} alt="" width={56} height={56} className="shrink-0 rounded-sm border border-hairline" />
@@ -178,6 +152,49 @@ export function AtlasIndex({ entries }: Props) {
           </li>
         ))}
       </ul>
+    )
+  }
+  return (
+    <section id="atlas" aria-labelledby="atlas-title" className="scroll-mt-24">
+      <p className="text-micro text-action">Selected papers · {entries.length} compounds</p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="atlas-title" className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Explore the evidence</h2>
+        <Link className="reference-link" href="/research-atlas#connections">Explore connections in the atlas →</Link>
+      </div>
+      <p className="mt-3 max-w-3xl text-ink-muted">
+        Filter by study setting or publication type. Select two compounds to compare them side by side.
+      </p>
+      <details className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <summary className="cursor-pointer py-2 font-medium text-accent">How to read the atlas</summary>
+        <p>Maps show heavy atoms at independent scales. Established describes a known molecular interaction.
+          Proposed marks a hypothesis. Unresolved means the pathway remains unclear. None establishes clinical benefit.</p>
+        <p className="mt-2">Each label describes one paper. Animal + lab appears in both filters.
+          Related only flags evidence for a different form. Reviews and commentary discuss earlier work.</p>
+      </details>
+      <div role="group" aria-label="Filter featured papers" className="my-5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+        {filters.map(label => (
+          <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
+            className="min-h-11 rounded-sm border border-hairline-strong px-3 sm:px-4 text-sm font-medium hover:underline aria-pressed:bg-ink aria-pressed:text-surface">
+            {label}
+          </button>
+        ))}
+        <span className="ml-auto text-sm tabular-nums text-ink-muted" role="status">{visible.length} of {entries.length} compounds</span>
+      </div>
+      <div aria-hidden="true" className="hidden grid-cols-[1.35fr_1fr_1fr_0.8fr] gap-x-5 border-t-2 border-accent bg-wash px-4 py-3 text-micro text-ink-muted lg:grid">
+        <span>Compound</span><span>Selected paper</span><span>Mechanism</span><span>Record verified</span>
+      </div>
+      {filter === 'All' && visible.length > previewSize ? (
+        <>
+          {records(visible.slice(0, previewSize))}
+          <details className="mt-2">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-accent hover:underline">
+              <span className="atlas-more">Show all {visible.length} compounds ↓</span>
+              <span className="atlas-less">Show fewer compounds ↑</span>
+            </summary>
+            {records(visible.slice(previewSize))}
+          </details>
+        </>
+      ) : records(visible)}
       <p role="status" className="sr-only">{pair.map(entry => entry.name).join(' and ')} · {pair.length} of 2 selected</p>
       {pair.length > 0 && (
         <aside aria-label="Atlas comparison" className="sticky bottom-[var(--research-banner-height,0px)] z-30 flex max-h-[45dvh] flex-wrap items-center gap-x-4 overflow-auto border-t-2 border-accent bg-panel px-3 py-2 shadow-lg sm:px-5">

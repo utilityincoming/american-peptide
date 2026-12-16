@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="site-shell-container">
         <div className="grid grid-cols-[1fr_1.3fr] gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-[2.75fr_0.85fr_1.3fr_0.8fr] lg:gap-x-10">
           <div className="col-span-full lg:col-span-1">
-            <BrandMark className="min-h-11 w-fit [&>span]:text-lg" />
+            <BrandMark className="min-h-11 w-fit" />
             <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-muted">
               Explore peptide science through cited references, research tools, and AI-assisted
               summaries. Check summaries against the original sources and validate computational
