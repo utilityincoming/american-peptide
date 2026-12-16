@@ -221,7 +221,7 @@ export default async function ComparePage({ params }: RouteParams) {
             {/* At a glance */}
             <section>
               <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">At a glance</h2>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="At a glance">
                 <table className="w-full min-w-[480px] text-sm">
                   <ComparisonHeader a={c.aName} b={c.bName} />
                   <tbody className="divide-y divide-hairline">
@@ -303,13 +303,18 @@ export default async function ComparePage({ params }: RouteParams) {
                         <span className="text-sm font-semibold text-ink/85">{t.name}</span>
                         <span className="text-xs text-ink-subtle">{t.arm}</span>
                       </div>
-                      {!c.incretinFigures && <p className="text-sm text-ink/70">{t.result}</p>}
+                      {!c.incretinFigures && !t.pmid && <p className="text-sm text-ink/70">{t.result}</p>}
                       <p className="mt-1 text-xs text-ink-subtle">
                         {[t.endpoint, t.n ? `n=${t.n}` : null, t.duration].filter(Boolean).join(' · ')}
-                        {c.incretinFigures && <span className="text-sm text-ink/70"> — {t.result}</span>}
+                        {(c.incretinFigures || t.pmid) && <span className="text-sm text-ink/70"> — {t.result}</span>}
                         {t.pmid && <a className="ml-2 text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/`}>PMID {t.pmid}</a>}
-                        {t.note && (c.incretinFigures ? <span className="mt-1 block">{t.note}</span> : ` — ${t.note}`)}
+                        {t.note && (c.incretinFigures || t.pmid ? <span className="mt-1 block">{t.note}</span> : ` — ${t.note}`)}
                       </p>
+                      {t.estimatesHref && (
+                        <Link href={t.estimatesHref} className="mt-2 inline-block text-sm text-accent underline underline-offset-2">
+                          Why estimates differ in {t.name}
+                        </Link>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -335,7 +340,7 @@ export default async function ComparePage({ params }: RouteParams) {
                     })}
                   </div>
                 )}
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={tbl.title}>
                   <table className="w-full min-w-[480px] text-sm">
                     <ComparisonHeader a={c.aName} b={c.bName} />
                     <tbody className="divide-y divide-hairline">

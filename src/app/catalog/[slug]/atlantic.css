@@ -382,6 +382,8 @@ html.light .monograph > .atlantic-hero:has([data-reader]) {
   font-weight: 620;
 }
 .journal-reading dd { line-height: 1.55; font-size: 1.02rem; }
+.journal-reading .study-result strong { color: var(--reader-key); font-weight: 650; }
+.journal-reading .study-result:first-child { display: block; margin-bottom: .5rem; }
 .journal-reading > div:first-child dd { color: var(--reader-muted); font-size: 1rem; }
 [data-reader] .journal-reading .study-limit {
   margin: .1rem 0 0;

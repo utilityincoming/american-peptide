@@ -4,19 +4,19 @@ import { incretinFor } from '@/lib/incretins'
 
 type Arm = [label: string, change: number]
 
-// Arm means for the featured paper's analysis. The efficacy comparisons
-// elsewhere on the page use different means, including for placebo.
-const trials: Record<string, { arms: Arm[], note: string }> = {
+// Only the additional trial arms live here. The highlighted dose and its
+// placebo come from the same analysis as the explanation further down.
+const trials: Record<string, { otherArms: Arm[], note: string }> = {
   '33567185': {
-    arms: [['2.4 mg', -14.9], ['Placebo', -2.4]],
+    otherArms: [],
     note: 'The treatment-policy analysis included people who stopped treatment. Both groups received lifestyle support.',
   },
   '35658024': {
-    arms: [['5 mg', -15], ['10 mg', -19.5], ['15 mg', -20.9], ['Placebo', -3.1]],
+    otherArms: [['5 mg', -15], ['10 mg', -19.5]],
     note: 'The treatment-regimen estimand included people who stopped treatment.',
   },
   '43001755': {
-    arms: [['9 mg', -20], ['12 mg', -23.7], ['Placebo', -4.6]],
+    otherArms: [['9 mg', -20]],
     note: 'The treatment-policy analysis included treatment changes.',
   },
 }
@@ -127,10 +127,14 @@ function Sequence({ sequence, copper }: { sequence: string, copper: boolean }) {
 export function molecularPortrait({ slug, name, sequence }: CompoundRecord, pmid: string) {
   const incretin = incretinFor(slug)
   const trial = trials[pmid]
-  if (incretin && trial && analyses[slug]?.pmid === pmid) {
+  const study = analyses[slug]
+  if (incretin && trial && study?.pmid === pmid) {
+    const [, featured] = study.rows
+    const arms: Arm[] = [...trial.otherArms, [study.dose, featured.value], ['Placebo', featured.placebo]]
     return {
       picture: <Receptors name={name} targets={incretin.targets} />,
-      result: <WeightChange arms={trial.arms} weeks={analyses[slug].weeks} />,
+      result: <WeightChange arms={arms} weeks={study.weeks} />,
+      compareEstimates: true,
       note: trial.note,
     }
   }
@@ -140,7 +144,7 @@ export function molecularPortrait({ slug, name, sequence }: CompoundRecord, pmid
       picture: <Sequence sequence={sequence.value} copper={false} />,
       result: (
         <div className="portrait-outcomes">
-          <p><strong>Tendon strength</strong>Healing tendons tolerated a higher load before failure.</p>
+          <p><strong>Tendon strength</strong>Tendons in treated rats withstood more force before breaking than tendons in control rats.</p>
           <p><strong>Limb function</strong>Treated rats had better limb function than controls.</p>
         </div>
       ),
@@ -156,7 +160,7 @@ export function molecularPortrait({ slug, name, sequence }: CompoundRecord, pmid
           <p><strong>2.03×</strong>Isolated skin</p>
         </div>
       ),
-      note: 'These fold increases in the collagen IV signal were reported for the strongest combination of GHK-Cu and hyaluronic acid.',
+      note: 'The researchers tested the strongest combination of GHK-Cu and hyaluronic acid from the cell study on isolated skin.',
     }
   }
 }

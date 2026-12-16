@@ -228,9 +228,17 @@ export function comparisonMarkdown(c: Comparison): string {
 
   if (c.trials?.length) {
     lines.push('## Key trials', '')
-    lines.push('| Trial | Arm | Result |', '| --- | --- | --- |')
+    lines.push('| Trial | Arm | Endpoint | Result | Notes |', '| --- | --- | --- | --- | --- |')
     lines.push(
-      ...c.trials.map((t) => `| ${t.name} | ${t.arm} | ${t.result} |`),
+      ...c.trials.map((t) => {
+        const trial = [t.name, t.n && 'n=' + t.n, t.duration].filter(Boolean).join(' · ')
+        const notes = [
+          t.note,
+          t.pmid && `[PMID ${t.pmid}](https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/)`,
+          t.estimatesHref && `[Why estimates differ](${API_SITE}${t.estimatesHref})`,
+        ].filter(Boolean).join(' ')
+        return `| ${trial} | ${t.arm} | ${t.endpoint ?? ''} | ${t.result} | ${notes} |`
+      }),
       '',
     )
   }

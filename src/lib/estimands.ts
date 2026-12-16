@@ -19,10 +19,16 @@ export interface TrialAnalysis {
   trial: string
   dose: string
   weeks: number
+  participants: number
+  featuredAnalysis: 'treatment-policy' | 'treatment-regimen'
   pmid: string
   nct: string
   unit: 'mean change from baseline'
-  rows: { strategy: keyof typeof strategyLabels; value: number }[]
+  // Each estimate needs the placebo mean from the same analysis.
+  rows: [
+    { strategy: 'efficacy', value: number, placebo: number },
+    { strategy: 'treatment-regimen', value: number, placebo: number },
+  ]
 }
 
 export const supplementalResults: Record<string, { label: string; href: string }> = {
@@ -34,23 +40,24 @@ export const estimandHeading = 'Two ways to read the same trial'
 export const analyses: Record<string, TrialAnalysis> = {
   semaglutide: {
     trial: 'STEP 1', dose: '2.4 mg', weeks: 68, pmid: '33567185', nct: 'NCT03548935',
+    participants: 1961, featuredAnalysis: 'treatment-policy',
     unit: 'mean change from baseline',
     // Trial product and treatment policy arm means, reported together in PMC8089593.
-    rows: [{ strategy: 'efficacy', value: -16.9 }, { strategy: 'treatment-regimen', value: -14.9 }],
+    rows: [{ strategy: 'efficacy', value: -16.9, placebo: -2.4 }, { strategy: 'treatment-regimen', value: -14.9, placebo: -2.4 }],
   },
   tirzepatide: {
     trial: 'SURMOUNT-1', dose: '15 mg', weeks: 72, pmid: '35658024', nct: 'NCT04184622',
+    participants: 2539, featuredAnalysis: 'treatment-regimen',
     unit: 'mean change from baseline',
-    rows: [{ strategy: 'efficacy', value: -22.5 }, { strategy: 'treatment-regimen', value: -20.9 }],
+    rows: [{ strategy: 'efficacy', value: -22.5, placebo: -2.4 }, { strategy: 'treatment-regimen', value: -20.9, placebo: -3.1 }],
   },
   retatrutide: {
     trial: 'TRIUMPH-4', dose: '12 mg', weeks: 68, pmid: '43001755', nct: 'NCT05931367',
+    participants: 445, featuredAnalysis: 'treatment-policy',
     unit: 'mean change from baseline',
-    rows: [{ strategy: 'efficacy', value: -28.7 }, { strategy: 'treatment-regimen', value: -23.7 }],
+    rows: [{ strategy: 'efficacy', value: -28.7, placebo: -2.1 }, { strategy: 'treatment-regimen', value: -23.7, placebo: -4.6 }],
   },
 }
-
-export const interpretation = 'An estimand defines the question a trial is trying to answer. The first row estimates what would happen if participants continued their assigned treatment. The second includes the effects of stopping or changing treatment. Both rows describe the same trial population.'
 
 export type TrialCompound = typeof incretins[number]
 
@@ -58,7 +65,7 @@ export function trialCaption(study: TrialAnalysis) {
   return study.trial + ' · ' + study.dose + ' · ' + study.weeks + ' weeks'
 }
 
-// The registered placebo value belongs to one analysis, not both.
+// The three-panel chart shows one placebo bar, labelled with its analysis.
 export function trialRows(compound: TrialCompound) {
   return [
     ...analyses[compound.slug].rows.map(({ strategy, value }) => ({ label: strategyLabels[strategy], value })),

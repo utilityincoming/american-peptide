@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { estimandHeading, interpretation, analyses, percent, supplementalResults, trialCaption, trialRows, type TrialCompound } from '@/lib/estimands'
+import { estimandHeading, analyses, percent, supplementalResults, trialCaption, trialRows, type TrialCompound } from '@/lib/estimands'
 
 export function TrialTable({ compound }: { compound: TrialCompound }) {
   const study = analyses[compound.slug]
@@ -24,12 +24,20 @@ export function TrialTable({ compound }: { compound: TrialCompound }) {
 
 export default function EstimandTable({ compound }: { compound: TrialCompound }) {
   const study = analyses[compound.slug]
+  const [efficacy, featured] = study.rows
   const supplement = supplementalResults[study.nct]
   return (
     <section id="estimands" className="my-6 space-y-3 text-small">
       <h2 className="text-h2">{estimandHeading}</h2>
+      <p>An estimand defines the effect a study aims to measure. Here the two analyses handle treatment changes differently.</p>
       <TrialTable compound={compound} />
-      <p>{interpretation} <Link href="/glp-1#estimands" className="text-accent underline">How to read these estimates</Link></p>
+      <div className="space-y-2 border-l-2 border-accent pl-4">
+        <p><strong>Efficacy estimate.</strong> If participants had continued their assigned treatment, the estimated
+          changes were {percent(efficacy.value)} with {compound.name} and {percent(efficacy.placebo)} with placebo.</p>
+        <p><strong>Featured estimate.</strong> The second row shows the {study.featuredAnalysis} analysis, which accounts for stopping or changing treatment.
+          Mean weight change was {percent(featured.value)} with {compound.name} and {percent(featured.placebo)} with placebo.</p>
+      </div>
+      <Link href="/glp-1#estimands" className="inline-block text-accent underline">How to read these estimates</Link>
       <p className="text-small text-ink-muted">
         <a className="underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + study.pmid + '/'}>PMID {study.pmid}</a>
         {' · '}

@@ -1,5 +1,7 @@
+import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
+import EstimandTable from '@/components/EstimandTable'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { analyses, percent } from '@/lib/estimands'
 import { incretins } from '@/lib/incretins'
@@ -47,5 +49,17 @@ it('omits the illustration if the featured citation changes or belongs to anothe
     expect(Boolean(molecularPortrait(record, intro.pmid))).toBe(
       ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157', 'ghk-cu'].includes(slug),
     )
+  }
+})
+
+it.each(incretins)('keeps $slug placebo values paired with their analysis', compound => {
+  const trial = analyses[compound.slug]
+  const [efficacy, featured] = trial.rows
+  const { result } = portrait(compound.slug)
+  const html = renderToStaticMarkup(createElement(EstimandTable, { compound }))
+  expect(trial.rows.find(row => row.strategy === compound.strategy)?.placebo).toBe(compound.placebo)
+  expect(result).toContain('<strong>' + percent(featured.placebo) + '</strong></li></ul>')
+  for (const row of [efficacy, featured]) {
+    expect(html).toContain(percent(row.value) + ' with ' + compound.name + ' and ' + percent(row.placebo) + ' with placebo')
   }
 })
