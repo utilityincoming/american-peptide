@@ -495,10 +495,8 @@ try {
       assert.equal(new URL(page.url()).searchParams.has('study'), false)
       const research = page.getByRole('button', { name: 'Explore the research' })
       const floor = page.getByRole('combobox', { name: 'Evidence floor' })
-      if (viewport.width < 768) {
-        assert.equal(await floor.isVisible(), false)
-        await research.press('Enter')
-      }
+      assert.equal(await floor.isVisible(), false)
+      await research.press('Enter')
       for (const [tier, slug] of [['clinical', 'semax'], ['preclinical', 'dsip']]) {
         await floor.selectOption(tier)
         await page.locator('#result-' + slug).waitFor()

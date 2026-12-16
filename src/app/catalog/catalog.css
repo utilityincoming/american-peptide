@@ -46,11 +46,8 @@ html.light .catalog-library .atlantic-band {
   border-radius: 12px;
 }
 .catalog-map {
-  background: #e7f3f1;
-  filter: invert(1) hue-rotate(180deg) brightness(1.25);
-  mix-blend-mode: screen;
+  background: var(--atlantic-paper);
 }
-html.light .catalog-map { filter: none; mix-blend-mode: normal; }
 .catalog-evidence { overflow-wrap: anywhere; }
 .catalog-evidence time:first-child { color: var(--ink); font-weight: 600; }
 .catalog-evidence > div { font-size: .8125rem; line-height: 1.5; }

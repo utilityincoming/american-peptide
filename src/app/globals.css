@@ -694,6 +694,30 @@ body {
   :where(html.light) :is(.text-ink\/60, .text-ink\/65) { color: var(--ink-subtle); }
 }
 
+/* Shared by the homepage plate, monograph maps, and the citation explorer. */
+:root {
+  --atlantic-ink: #edf4f7;
+  --atlantic-muted: #b2c7d5;
+  --atlantic-tide: #8ce5d3;
+  --atlantic-line: #304c60;
+  --atlantic-panel: #10283c;
+  --atlantic-canvas: #17374c;
+  --atlantic-paper: #0d273c;
+  --atlantic-accent: #91cfff;
+  --atlantic-warn: #ffbe97;
+}
+html.light {
+  --atlantic-ink: #112f47;
+  --atlantic-muted: #465f71;
+  --atlantic-tide: #006859;
+  --atlantic-line: #ccd9da;
+  --atlantic-panel: #fff;
+  --atlantic-canvas: #e7f3f1;
+  --atlantic-paper: #f8faf8;
+  --atlantic-accent: #185b90;
+  --atlantic-warn: #963e23;
+}
+
 /* Atlantic reading surfaces share the monograph palette. */
 .atlantic-band {
   color: var(--ink);

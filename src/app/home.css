@@ -47,8 +47,10 @@ html.light .home .atlantic-band {
   --bond: #95bfc9;
   --dot: #afdcff2b;
   min-width: 0;
-  background: #1c4055;
-  border: 1px solid #719aaa61;
+  --tide: var(--atlantic-tide);
+  background: var(--atlantic-canvas);
+  color: var(--atlantic-ink);
+  border: 1px solid var(--atlantic-line);
   border-radius: 20px;
   padding: 14px 22px 4px;
   box-shadow: 0 10px 35px #001f3312;
@@ -61,14 +63,15 @@ html.light .atlas-plate {
   --atom-s: #b27a00;
   --bond: #7795a1;
   --dot: #2d657928;
-  background: #e7f3f1;
-  border-color: #c9dfdf;
 }
 .atlas-plate .home-map {
   height: clamp(175px, 17vw, 240px);
   background: radial-gradient(var(--dot) 1px, transparent 1.25px) center / 17px 17px;
 }
-html:not(.light) .atlas-plate img { mix-blend-mode:screen; filter:hue-rotate(180deg) invert(1); }
+.atlas-plate .atlas-control,
+.atlas-plate .atlas-enlarge { border-color: var(--atlantic-line); color: var(--atlantic-ink); }
+.atlas-plate .atlas-choice { color: var(--atlantic-muted); }
+.atlas-plate .atlas-choice[aria-pressed="true"] { border-color: var(--atlantic-tide); color: var(--atlantic-tide); }
 .atlas-plate .text-micro, .atlas-plate a[href^="https"], .atlas-plate button[aria-pressed="true"] { color: var(--tide); }
 .atlas-plate p, .atlas-plate button[aria-pressed="false"] { color: var(--ink-muted); }
 .atlas-plate figcaption, .atlas-plate button[aria-haspopup], .atlas-plate figcaption button { border-color: var(--hairline); }

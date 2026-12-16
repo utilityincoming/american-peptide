@@ -18,7 +18,7 @@ function thumbnail(slug: HomeEntry['slug']) {
   return `${atlasPath(slug)}/${slug}-thumb.svg`
 }
 
-const control = 'inline-flex size-11 items-center justify-center rounded-full border border-[#78a5b8] hover:bg-white/10'
+const control = 'atlas-control inline-flex size-11 items-center justify-center rounded-full border hover:bg-white/10'
 
 type GalleryEntry = MapIdentity & {
   drawing: React.ReactNode
@@ -38,9 +38,9 @@ export function AtlasGallery({ entries }: { entries: GalleryEntry[] }) {
   return (
     <figure aria-label="Molecular structures" className="atlas-plate">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-micro text-[#9ce4d4]">Molecular atlas · {index + 1} / {entries.length}</span>
+        <span className="text-micro">Molecular atlas · {index + 1} / {entries.length}</span>
         <button aria-haspopup="dialog" onClick={() => setLarge(true)}
-          className="min-h-11 rounded-lg border border-[#548098] bg-[#153e58] px-3 text-sm font-semibold hover:underline">
+          className="atlas-enlarge min-h-11 rounded-lg border px-3 text-sm font-semibold hover:underline">
           Enlarge +
         </button>
       </div>
@@ -60,18 +60,18 @@ export function AtlasGallery({ entries }: { entries: GalleryEntry[] }) {
               </button>
             ))}
           </div>
-          <p role="status" className="text-xs text-[#c7dee8]">
+          <p role="status" className="text-xs">
             {active ? active.count + ' ' + active.label.toLowerCase() + (active.count === 1 ? ' atom' : ' atoms') + ' highlighted'
               : entry.slug === 'ghk-cu' ? 'Dashed lines show copper–nitrogen contacts.' : 'Bond order and stereochemistry omitted.'}
           </p>
         </div>
       )}
       {large && <LazyMapViewer entry={entry} onClose={() => setLarge(false)} />}
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-y border-[#507186] py-3">
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-y py-3">
         <div aria-live="polite" className="min-w-0 flex-1">
           <Link href={'/catalog/' + entry.slug} className="font-serif text-2xl wrap-anywhere hover:underline lg:text-3xl">{entry.name}</Link>
-          <p className="text-sm text-[#c7dee8]">{entry.slug === 'ghk-cu' ? 'Anion map · Neutral mass' : 'Heavy atoms'} · {entry.mass} Da</p>
-          <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid} className="text-xs text-[#95e3e7] hover:underline">PubChem CID {entry.cid}</a>
+          <p className="text-sm">{entry.slug === 'ghk-cu' ? 'Anion map · Neutral mass' : 'Heavy atoms'} · {entry.mass} Da</p>
+          <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid} className="text-xs hover:underline">PubChem CID {entry.cid}</a>
         </div>
         <div className="flex gap-1">
           <button aria-label="Previous structure" className={control} onClick={() => select((index + entries.length - 1) % entries.length)}>
@@ -85,7 +85,7 @@ export function AtlasGallery({ entries }: { entries: GalleryEntry[] }) {
       <div className="flex flex-wrap justify-between gap-x-2">
         {entries.map((item, i) => item.drawing && (
           <button key={item.slug} aria-pressed={index === i} onClick={() => select(i)}
-            className="min-h-11 border-t-2 border-transparent text-xs font-semibold text-[#cbe1ee] hover:underline aria-pressed:border-[#97efd4] aria-pressed:text-[#97efd4] sm:text-sm">
+            className="atlas-choice min-h-11 border-t-2 border-transparent text-xs font-semibold hover:underline sm:text-sm">
             {item.name}
           </button>
         ))}

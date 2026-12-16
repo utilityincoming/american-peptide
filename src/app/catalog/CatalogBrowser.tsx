@@ -9,7 +9,8 @@ import MotifSnippet from '@/components/MotifSnippet'
 import { MAX_COMPARE } from '@/lib/comparison-ids'
 import WatchButton from '@/components/WatchButton'
 import CatalogFloor from '@/components/CatalogFloor'
-import { catalogStructure } from '@/lib/peptide-visuals'
+import { catalogStructure, structureGlyph } from '@/lib/peptide-visuals'
+import StructureMotifIcon from '@/components/StructureMotifIcon'
 import Link from '@/components/HoverPrefetchLink'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
@@ -158,7 +159,9 @@ export default function CatalogBrowser({
   // Advanced filters stay closed until asked; a deep link that sets one opens them.
   const advancedCount = [feature, difficulty, params.get('minDa'), params.get('maxDa'), params.get('sequence'), params.get('exact')]
     .filter(Boolean).length
-  const [researchOpen, setResearchOpen] = useState(false)
+  const researchActive = [evidence, phase, floor, area, mechanism, term, approval].some(Boolean)
+  const [researchOverride, setResearchOverride] = useState<boolean | null>(null)
+  const researchOpen = researchOverride ?? researchActive
   const [filtersOverride, setFiltersOverride] = useState<boolean | null>(null)
   const filtersOpen = filtersOverride ?? advancedCount > 0
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
@@ -421,14 +424,14 @@ export default function CatalogBrowser({
             type="button"
             aria-expanded={researchOpen}
             aria-controls="research-filters"
-            onClick={() => setResearchOpen(!researchOpen)}
-            className="mb-2 flex min-h-11 w-full items-center justify-between text-sm font-medium text-accent md:hidden"
+            onClick={() => setResearchOverride(!researchOpen)}
+            className="mb-2 flex min-h-11 w-full items-center justify-between text-sm font-medium text-accent"
           >
             Explore the research <span aria-hidden="true">{researchOpen ? '−' : '+'}</span>
           </button>
-          <section id="research-filters" aria-labelledby="discovery-title" className={`reference-panel mb-4 sm:px-5 ${researchOpen ? '' : 'hidden md:block'}`}>
+          <section id="research-filters" aria-labelledby="discovery-title" className={`reference-panel mb-4 sm:px-5 ${researchOpen ? '' : 'hidden'}`}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 id="discovery-title" className="sr-only font-serif text-xl font-medium text-ink md:not-sr-only">Explore the research</h2>
+              <h2 id="discovery-title" className="font-serif text-xl font-medium text-ink">Explore the research</h2>
               {shared && <Link href={'/research-atlas/gallery' + shared} className="text-sm font-medium text-accent underline underline-offset-4">View maps by area, tier and mass</Link>}
               {area && <Link href={`/research-areas/${area.slug}`} className="text-sm font-medium text-accent underline underline-offset-4">Read the area guide</Link>}
             </div>
@@ -650,11 +653,20 @@ function resultLinkProps(slug: string, href: string) {
   return { id, href, onNavigate: () => history.replaceState({ ...history.state, catalogFocus: id }, '') }
 }
 
+function classLabel(peptide: CatalogCard) {
+  const { classification, motif } = catalogStructure(peptide)
+  if (motif === 'antibody' && classification !== 'conjugate') return 'Antibody'
+  if (!classification) return null
+  const label = classification.replace('-', ' ')
+  return label.charAt(0).toUpperCase() + label.slice(1)
+}
+
 function metaLine(peptide: CatalogCard): string {
   const { count } = catalogStructure(peptide)
   return [
     peptide.molecularWeight != null ? `${peptide.molecularWeight.toLocaleString('en-US', { maximumFractionDigits: 2 })} Da` : null,
     count ? `${count} aa` : null,
+    classLabel(peptide),
   ].filter(Boolean).join(' · ')
 }
 
@@ -688,14 +700,24 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
   )
 }
 
-function CatalogThumbnail({ slug }: { slug: string }) {
-  if (mapSlugs.has(slug)) {
-    return <Image unoptimized src={`${mapBase(slug)}-thumb.svg`} width={52} height={52} alt="" className="catalog-map size-12 shrink-0 rounded-lg border border-hairline sm:size-[52px]" />
-  }
-  return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8 shrink-0" style={{ color: vialColor(slug) }}>
+function CatalogThumbnail({ peptide }: { peptide: CatalogCard }) {
+  const glyph = structureGlyph(peptide)
+  const art = mapSlugs.has(peptide.slug) ? (
+    <Image unoptimized src={`${mapBase(peptide.slug)}-thumb.svg`} width={52} height={52} alt="" className="catalog-map size-12 rounded-lg border border-hairline sm:size-[52px]" />
+  ) : (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8" style={{ color: vialColor(peptide.slug) }}>
       <use href="#catalog-vial" />
     </svg>
+  )
+  return (
+    <span className="relative inline-flex shrink-0">
+      {art}
+      {glyph && (
+        <span className="absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-full border border-hairline bg-panel text-accent [&_svg]:size-3.5">
+          <StructureMotifIcon glyph={glyph} />
+        </span>
+      )}
+    </span>
   )
 }
 
@@ -722,7 +744,7 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
       (selected ? 'border-accent bg-accent/5' : 'border-hairline bg-panel hover:border-accent')
     }>
       <div className="flex items-start gap-3">
-        <CatalogThumbnail slug={peptide.slug} />
+        <CatalogThumbnail peptide={peptide} />
         <div className="min-w-0 flex-1 wrap-anywhere">
           <h3 className="font-serif text-2xl leading-tight font-semibold">
             <Link
@@ -773,7 +795,7 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
           aria-describedby={hit ? `motif-${peptide.slug}` : undefined}
           className="inline-flex min-h-6 items-center gap-2 font-semibold text-ink hover:text-accent hover:underline"
         >
-          {mapSlugs.has(peptide.slug) && <CatalogThumbnail slug={peptide.slug} />}
+          <CatalogThumbnail peptide={peptide} />
           {peptide.name}
         </Link>
         <CatalogFloor floor={peptide.floor} />

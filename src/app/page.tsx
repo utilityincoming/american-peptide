@@ -264,6 +264,7 @@ export default async function HomePage() {
             <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
               See how supplier listings are assessed against published lab evidence, including sequence traceability and testing.
             </p>
+            <SourcingStandardPreview />
             <Link href="/us-peptides" className={`${textLink} mt-2`}>Explore the standard <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </section>
 
@@ -281,5 +282,25 @@ export default async function HomePage() {
         </p>
       </div>
     </div>
+  )
+}
+
+function SourcingStandardPreview() {
+  const filled = [true, true, true, false, false]
+  return (
+    <figure className="mt-4 w-40">
+      <figcaption className="mb-2 flex justify-between text-[10px] font-medium text-ink-muted">
+        <span>3P verified</span>
+        <span>VEN stated</span>
+      </figcaption>
+      <svg viewBox="0 0 160 28" role="img" className="h-7 w-full text-accent"
+        aria-label="Verification bar. Solid segments are third-party 3P evidence. Outlined segments are vendor-stated VEN claims.">
+        <title>3P versus VEN verification</title>
+        {filled.map((solid, i) => (
+          <rect key={i} x={4 + i * 32} y="4" width="26" height="20" rx="3"
+            fill={solid ? 'currentColor' : 'none'} stroke="currentColor" />
+        ))}
+      </svg>
+    </figure>
   )
 }
