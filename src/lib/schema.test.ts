@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import schemaPolicy from './schema-policy.json'
 import {
-  buildAgentHandoffUrl,
+  buildAgentHandoff,
   buildCalculatorHandoffUrl,
   buildCorrectionHandoffUrl,
   datasetJsonLd,
@@ -143,17 +143,15 @@ describe('stateless tool handoffs & zero-PII correction URLs', () => {
   })
 
   it('builds Peptide Agent handoff scoped with verified PubChem CID, UniProt, and NCT IDs', () => {
-    const url = buildAgentHandoffUrl({
+    const handoff = buildAgentHandoff({
       slug: 'semaglutide',
       name: 'Semaglutide',
       pubchemCid: 56843331,
       uniprotId: 'P01275',
       nctIds: ['NCT05567796', 'NCT06123456'],
     })
-    const parsed = new URL(url, 'https://americanpeptide.com')
-    expect(parsed.pathname).toBe('/research')
-    expect(parsed.searchParams.get('ctx')).toBe('compound:semaglutide')
-    expect(parsed.searchParams.get('q')).toBe(
+    expect(handoff.context).toBe('compound:semaglutide')
+    expect(handoff.question).toBe(
       'Semaglutide (PubChem CID 56843331 · UniProt P01275 · NCT NCT05567796, NCT06123456)',
     )
   })

@@ -18,12 +18,13 @@ import PartnerExit from '@/components/PartnerExit'
 import { RecordCompound } from '@/components/RecentPartnerAccess'
 import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import type { Metadata } from 'next'
+import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from 'next/link'
 import citationPapers from '@/app/research/citations/featured.json'
 import { notFound } from 'next/navigation'
 import {
   breadcrumbJsonLd,
-  buildAgentHandoffUrl,
+  buildAgentHandoff,
   buildCorrectionHandoffUrl,
   datasetJsonLd,
   faqPageJsonLd,
@@ -269,7 +270,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     compound: peptide.slug, mw: peptide.molecularWeight, seq: catalogSequence(peptide.sequence),
   }
   const calcHandoffHref = toolHref('calculator', { ...analyticalState, vial: preset?.vialMg }, preset)
-  const agentHandoffHref = buildAgentHandoffUrl({
+  const agentHandoff = buildAgentHandoff({
     slug: peptide.slug,
     name: peptide.name,
     pubchemCid: peptide.pubchemCid,
@@ -588,14 +589,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 )}
-                <Link
-                  href={agentHandoffHref}
+                <AgentQuestion
+                  {...agentHandoff}
                   className="group inline-flex items-center gap-1.5 text-small font-medium text-accent transition-colors hover:underline"
                 >
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   Research {peptide.name} in Peptide Agent
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </Link>
+                </AgentQuestion>
                 <Link
                   href={`https://github.com/utilityincoming/american-peptide/issues/new?template=citation-correction.yml&slug=${encodeURIComponent(peptide.slug)}`}
                   className="group inline-flex items-center gap-1.5 text-small text-ink-faint transition-colors hover:text-accent"

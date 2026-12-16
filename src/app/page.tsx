@@ -14,6 +14,7 @@ import { topics } from './research-atlas/questions/topics'
 import AtlanticCoast from '@/components/graphics/AtlanticCoast'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
+import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from '@/components/HoverPrefetchLink'
 import { ArrowRight } from 'lucide-react'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
@@ -202,10 +203,10 @@ export default async function HomePage() {
             <ul aria-label="Example questions" className="mt-3 grid">
               {examples.map((q) => (
                 <li key={q}>
-                  <Link href={`/research?q=${encodeURIComponent(q)}`}
+                  <AgentQuestion question={q}
                     className="inline-flex min-h-9 items-center text-sm text-accent underline-offset-4 hover:underline">
                     {q}
-                  </Link>
+                  </AgentQuestion>
                 </li>
               ))}
             </ul>

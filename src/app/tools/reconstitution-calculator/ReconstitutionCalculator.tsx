@@ -10,6 +10,7 @@ import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
+import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from 'next/link'
 import { AlertTriangle, ArrowRight, Link2, ClipboardCopy, Sparkles } from 'lucide-react'
 import OfflineStatus from '@/components/OfflineStatus'
@@ -101,9 +102,6 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
   const agentQuestion = compoundCtx
     ? `How stable is ${compoundCtx.name} after reconstitution, and how should the solution be stored?`
     : 'How stable are research peptides after reconstitution with bacteriostatic water, and how should they be stored?'
-  const agentHandoffHref = `/research?q=${encodeURIComponent(agentQuestion)}${
-    compoundCtx ? `&ctx=${encodeURIComponent(`compound:${compoundCtx.slug}`)}` : ''
-  }`
   useEffect(() => {
     if (dirty.current) window.history.replaceState(null, '', `?${query}${window.location.hash}`)
   }, [query])
@@ -277,10 +275,11 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
         {/* Hand-off to the Peptide Agent: the follow-up question people have
             once the numbers are done. One click asks it, scoped to the compound
             when the calculator was opened from a monograph. */}
-        <Link
-          href={agentHandoffHref}
+        <AgentQuestion
+          question={agentQuestion}
+          context={compoundCtx ? `compound:${compoundCtx.slug}` : undefined}
           onClick={() => track('calculator_agent_handoff', { compound: compoundCtx?.slug ?? 'none' })}
-          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent/[0.06] px-4 py-3 text-sm transition-colors hover:border-accent/40"
+          className="mb-6 flex w-full items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent/[0.06] px-4 py-3 text-sm transition-colors hover:border-accent/40"
         >
           <span className="flex items-start gap-2.5">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -290,7 +289,7 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
             </span>
           </span>
           <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-        </Link>
+        </AgentQuestion>
 
         <section className="bench-panel mb-6 p-4 sm:p-6">
           <h2 className="mb-4 reference-label">

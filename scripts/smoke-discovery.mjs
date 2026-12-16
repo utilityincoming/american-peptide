@@ -231,6 +231,9 @@ async function apexPages() {
       for (const [, href] of r.body.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)) {
         if (!href || !URL.canParse(href, loc)) continue
         const target = new URL(href, loc)
+        if (target.hostname === APEX && target.pathname === '/research' && target.search) {
+          fail(path, 'links to a robots-blocked Agent query instead of submitting a form')
+        }
         if (target.hostname === APEX && target.pathname !== url.pathname) inbound.add(target.pathname)
         if (target.hostname === APEX && UNLISTED.has(norm(target.pathname))) {
           fail(path, 'links to unlisted utility ' + href)

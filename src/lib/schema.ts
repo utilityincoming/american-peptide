@@ -225,17 +225,17 @@ export function buildCalculatorHandoffUrl(opts: {
 }
 
 /**
- * Build a stateless Peptide Agent handoff URL (?q=<compound_name> scoped with
+ * Build a stateless Peptide Agent handoff (compound name scoped with
  * verified identifiers: PubChem CID, UniProt ID, and NCT IDs).
  */
-export function buildAgentHandoffUrl(opts: {
+export function buildAgentHandoff(opts: {
   slug: string
   name: string
   question?: string
   pubchemCid?: number
   uniprotId?: string
   nctIds?: string[]
-}): string {
+}) {
   const ids: string[] = []
   if (opts.pubchemCid) ids.push(`PubChem CID ${opts.pubchemCid}`)
   if (opts.uniprotId) ids.push(`UniProt ${opts.uniprotId}`)
@@ -249,10 +249,7 @@ export function buildAgentHandoffUrl(opts: {
       ? opts.question
       : `${opts.question} ${idScope}`
     : `${opts.name}${idScope}`
-  const sp = new URLSearchParams()
-  sp.set('q', q)
-  sp.set('ctx', `compound:${opts.slug}`)
-  return `/research?${sp.toString()}`
+  return { question: q, context: `compound:${opts.slug}` }
 }
 
 /**
