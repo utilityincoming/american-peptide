@@ -447,8 +447,10 @@ html.light .monograph > .atlantic-hero:has([data-reader]) {
 
 .portrait-plate {
   align-self: center;
-  background: radial-gradient(circle, var(--reader-rule) .65px, transparent .9px) 0 0 / 18px 18px,
-    linear-gradient(125deg, var(--reader-map), transparent);
+  background:
+    radial-gradient(ellipse at 15% 35%, color-mix(in srgb, var(--reader-key) 12%, transparent), transparent 57%),
+    radial-gradient(ellipse at 92% 45%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 50%),
+    var(--reader-map);
   border: 1px solid var(--reader-rule);
   border-radius: .375rem;
   margin: 0;
