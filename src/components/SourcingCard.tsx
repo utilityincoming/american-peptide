@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Building2, Check, Info, ShieldCheck } from 'lucide-react'
+import { currentPurity } from '@/lib/evidence/from-vendors'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import SpotlightComparison from '@/components/SpotlightComparison'
 import {
@@ -71,7 +72,8 @@ export default function SourcingCard({
   const signals: string[] = []
   if (t.thirdPartyTested) signals.push('Independent HPLC/MS testing')
   if (t.perBatchTesting) signals.push('Per-batch (lot-level) COA')
-  if (t.purityPct) signals.push(`Stated purity ≥ ${t.purityPct}%`)
+  const purity = currentPurity(best)
+  if (purity != null) signals.push(`Stated purity ${purity}% · ${t.coaDate}`)
   if (t.refundPolicy) signals.push('Published refund policy')
 
   // Where "compare the sources" actually leads. This used to point at the

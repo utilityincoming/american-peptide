@@ -198,6 +198,7 @@ export default function VendorsIndexPage() {
                 const score = trustScore(v)
                 const tier = vendorTier(v)
                 const tierMeta = VENDOR_TIERS.find((t) => t.id === tier)!
+                const purity = currentPurity(v)
                 const featured = canSpotlight(v) && (v.spotlight?.length ?? 0) > 0
                 return (
                   <Link
@@ -233,9 +234,9 @@ export default function VendorsIndexPage() {
                         <span className="inline-flex items-center gap-1">
                           <Truck className="h-2.5 w-2.5" /> {shipsToLabel(v)}
                         </span>
-                        {currentPurity(v) != null && (
+                        {purity != null && (
                           <span className="inline-flex items-center gap-1">
-                            <FlaskConical className="h-2.5 w-2.5" /> {v.trust.purityPct}%
+                            <FlaskConical className="h-2.5 w-2.5" /> {purity}%
                           </span>
                         )}
                       </div>

@@ -1,3 +1,7 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import SourceComparison from '@/components/SourceComparison'
+import SourcingCard from '@/components/SourcingCard'
 import { describe, it, expect } from 'vitest'
 import {
   SCHEMA_VERSION,
@@ -29,6 +33,7 @@ import { VENDORS, type Vendor } from '@/lib/vendors'
 import { RECON_PRESETS, RECON_PRESETS_CURATED_AT } from '@/lib/reconstitution-presets'
 import {
   checkNormativeClaimRules,
+  formatTerminalReport,
   runEvidenceAudit,
   validateAgainstJsonSchema,
   verifyFloorNeverExceedsWeakest,
@@ -480,6 +485,35 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
       expect(reviewQueue.presets.filter(item => item.slug === slug && item.freshness === 'stale')
         .map(item => item.field)).toEqual(['common_vial_strength', 'typical_reconstitution_volume'])
       expect(catalogClaims({ slug }).filter(isCommunityContextClaim).map(c => c.field)).toEqual(['reference_amount'])
+    }
+  })
+
+  it('separates historical and certificate findings without dropping raw records', () => {
+    const report = runEvidenceAudit(Date.parse(RECON_PRESETS_CURATED_AT) + 35 * DAY)
+    const { issues, reviewQueue, summary } = report
+    const withdrawn = issues.filter(i => i.scope === 'withdrawn' && i.rule === 'verification-window')
+    expect(withdrawn).toHaveLength(reviewQueue.presets.length)
+    expect(issues.filter(i => i.scope === 'certificate' && i.rule === 'json-schema'))
+      .toHaveLength(reviewQueue.certificates.length)
+    expect(issues.filter(i => i.scope === 'publication')).toEqual([])
+    const output = formatTerminalReport(report, 1)
+    const [active, review] = output.split('── Review queue')
+    expect(active).toContain(`${summary.eligibleClaims} checked, 0 with findings`)
+    expect(active).not.toMatch(/withdrawn|overdue|missing dates/i)
+    expect(review).toContain(`${reviewQueue.presets.length} withdrawn supply claims`)
+    expect(review).toContain('Lot-specific certificate')
+  })
+
+  it('withholds unsupported numeric purity on source comparisons and class cards', () => {
+    const comparison = renderToStaticMarkup(createElement(SourceComparison, { slug: 'ghk-cu' }))
+    const card = renderToStaticMarkup(createElement(SourcingCard, { slugs: ['ghk-cu'] }))
+    expect(comparison).toContain('Lot-specific certificate')
+    expect(comparison).toContain('Undated certificate')
+    expect(comparison).toContain('Website check')
+    expect(card).toContain('Independent HPLC/MS testing')
+    for (const html of [comparison, card]) {
+      const text = html.replace(/<[^>]+>/g, ' ')
+      expect(text).not.toMatch(/(?:Listed purity|Stated purity|Purity evidence)\s*≥?\s*\d+(?:\.\d+)?\s*%/i)
     }
   })
 
