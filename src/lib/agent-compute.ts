@@ -29,6 +29,7 @@ import {
 } from '@/lib/pharmacokinetics'
 import { reconstitute, solveWaterForDraw } from '@/lib/reconstitution'
 import { getVendorsForPeptide, hasSourcingPage, trustScore, vendorTier } from '@/lib/vendors'
+import { currentPurity } from '@/lib/evidence/from-vendors'
 import { API_SITE } from '@/lib/catalog-api'
 
 /** Canonical /methods scope note required on every calculator tool output. */
@@ -646,7 +647,7 @@ export function computeVendorRank(input: Record<string, unknown>): string {
     name: v.name,
     trustScore: trustScore(v),
     tier: vendorTier(v),
-    purityPct: v.trust.purityPct ?? null,
+    purityPct: currentPurity(v) ?? null,
     coaOnFile: v.trust.coaOnFile,
     thirdPartyTested: v.trust.thirdPartyTested,
     perBatchTesting: v.trust.perBatchTesting,

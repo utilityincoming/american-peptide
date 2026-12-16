@@ -3,22 +3,24 @@
   "name": "Thymosin β4",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C212H350N56O78S",
+    "source": "pubchem:16132341",
+    "note": "Timbetasin is the full-length, N-acetylated 43-residue peptide. UniProt P62328 identifies the mature chain as residues 2–44."
   },
   "molecularWeight": {
     "value": 4963.5,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "computed:average-mass(pubchem:16132341)",
+    "note": "Average mass calculated from the molecular formula. PubChem reports 4963."
   },
   "cas": {
     "value": "77591-33-4",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "No registry cross-reference available to corroborate it."
+    "source": "pubchem:16132341#xrefs-RN",
+    "note": "PubChem also lists 1198780-38-9."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 16132341,
+    "source": "pubchem:16132341"
   },
   "uniprotId": {
     "value": "P62328",
@@ -26,8 +28,13 @@
   },
   "sequence": {
     "value": "SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES",
-    "source": "uniprot:P62328",
-    "note": "Residues 2–44 of the UniProt sequence; terminal state not verified."
+    "modifications": {
+      "nTerm": "acetyl (Ac-)",
+      "cTerm": "free acid (-OH)"
+    },
+    "source": "pubchem:16132341",
+    "corroboratedBy": "uniprot:P62328",
+    "note": "UniProt identifies N-acetylserine at residue 2 of the precursor."
   },
   "approvalStatus": {
     "value": "not-approved",

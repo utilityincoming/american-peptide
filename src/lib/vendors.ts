@@ -271,7 +271,7 @@ export const VENDORS: Vendor[] = [
       finding: 'The homepage redirected to an age verification page. We could not confirm the stated purity.',
     },
     blurb:
-      'Our lead sourcing partner: a US research-peptide distributor where every batch ships a lot-matched third-party COA (MZ Biolabs / Janoshik) at ≥99% HPLC purity, backed by free reshipment for packages lost in transit.',
+      'Our lead sourcing partner is a US research-peptide distributor. It lists MZ Biolabs and Janoshik as testing labs. Check the certificate for the specific lot under review.',
     peptides: 'all',
     shipsTo: ['us'],
     trust: {
@@ -405,7 +405,7 @@ export const VENDORS: Vendor[] = [
       finding: 'The site offers a certificate lookup by product or batch. A homepage purity claim cannot verify a specific lot.',
     },
     blurb:
-      'US research-peptide supplier — "Real Science. Real Standards." — stocking a broad catalog across the recovery, GH-axis, nootropic, and longevity classes, with independent third-party HPLC testing on every batch, ≥99% purity, and COAs searchable by product or batch number.',
+      'This US research-peptide supplier offers a certificate lookup by product or batch number. Check the batch number and assay date on the report.',
     // Re-listed on a LIMITED, ALIGNED basis (2026-11-20). The earlier de-listing
     // (#185) was a single flag; this restores Paramount to the user-facing sourcing
     // layer but deliberately does NOT re-surface it across its whole ~40-compound

@@ -228,6 +228,15 @@ describe('record coverage', () => {
 // record. This holds the two to the same values, so a correction made in one
 // place fails CI until it is made in the other.
 describe('peptides.ts ↔ data/compounds drift guard', () => {
+  it.each([
+    ['thymulin', 3085284, 'C33H54N12O15', 858.9],
+    ['thymosin-beta-4', 16132341, 'C212H350N56O78S', 4963.5],
+    ['foxo4-dri', 167312269, 'C228H388N86O64', 5358.15],
+  ] as const)('pins the reviewed molecular form for %s', (slug, pubchemCid, molecularFormula, molecularWeight) => {
+    expect(getPeptideBySlug(slug)).toMatchObject({ pubchemCid, molecularFormula, molecularWeight })
+    expect(getCompoundRecord(slug)!.molecularFormula).toMatchObject({ source: 'pubchem:' + pubchemCid })
+  })
+
   it('keeps a labeled chain out of the single-chain field', () => {
     expect(singleChainSequence(getPeptideBySlug('insulin')!.sequence)).toBeUndefined()
     expect(singleChainSequence('ABC chain: DEF')).toBeUndefined()

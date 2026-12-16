@@ -3,26 +3,32 @@
   "name": "Thymulin",
   "lastVerified": "2026-12-10",
   "molecularFormula": {
-    "unavailable": true,
-    "reason": "No molecular formula on file from a verified source."
+    "value": "C33H54N12O15",
+    "source": "pubchem:3085284",
+    "note": "Nonathymulin is the zinc-free peptide with N-terminal pyroglutamate. The formula and mass exclude zinc."
   },
   "molecularWeight": {
-    "value": 857.9,
+    "value": 858.9,
     "unit": "g/mol",
-    "source": "repo:src/lib/peptides.ts"
+    "source": "pubchem:3085284"
   },
   "cas": {
-    "unavailable": true,
-    "reason": "No CAS registry number on file from a verified source."
+    "value": "63958-90-7",
+    "source": "pubchem:3085284#xrefs-RN",
+    "note": "PubChem also lists 63340-72-7, 79621-14-0."
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 3085284,
+    "source": "pubchem:3085284"
   },
   "sequence": {
     "value": "EAKSQGGSN",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "Not yet verified against a primary source."
+    "source": "pubchem:3085284",
+    "note": "E denotes the cyclized N-terminal residue in this sequence.",
+    "modifications": {
+      "nTerm": "pyroglutamate (pGlu)",
+      "cTerm": "free acid (-OH)"
+    }
   },
   "approvalStatus": {
     "value": "not-approved",

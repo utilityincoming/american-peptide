@@ -12,6 +12,7 @@ import {
   shipsToLabel,
   VENDOR_TIERS,
 } from '@/lib/vendors'
+import { currentPurity } from '@/lib/evidence/from-vendors'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
@@ -232,9 +233,9 @@ export default function VendorsIndexPage() {
                         <span className="inline-flex items-center gap-1">
                           <Truck className="h-2.5 w-2.5" /> {shipsToLabel(v)}
                         </span>
-                        {v.trust.purityPct && (
+                        {currentPurity(v) != null && (
                           <span className="inline-flex items-center gap-1">
-                            <FlaskConical className="h-2.5 w-2.5" /> ≥{v.trust.purityPct}%
+                            <FlaskConical className="h-2.5 w-2.5" /> {v.trust.purityPct}%
                           </span>
                         )}
                       </div>
