@@ -77,7 +77,7 @@
   padding: 0 2rem .6rem;
 }
 :global(html.light) .chart {
-  --chart-sky: #eaf5ea;
+  --chart-sky: #edf6f3;
   --chart-art: url('/atlas-chart-light-768.avif');
 }
 .intro {
@@ -86,12 +86,21 @@
   padding: 2rem 43% 1.5rem 0;
   min-height: 14rem;
 }
+.intro::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 32%;
+  background: url('/atlantic-contours.svg') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent 8%, black 49%, transparent 100%);
+  opacity: .55;
+}
 .intro::after {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0 -2rem 0 auto;
-  width: min(50%, 25rem);
+  width: min(54%, 30rem);
   background: var(--chart-art) 62% 47% / cover no-repeat;
   mask-image: linear-gradient(to right, transparent, black 38%), linear-gradient(to top, transparent, black 17%);
   mask-composite: intersect;
@@ -124,6 +133,7 @@
   .intro h1 { max-width: 68%; min-height: 4.5rem; text-wrap: balance; }
   .intro p:first-child { max-width: 65%; font-size: .68rem; }
   .intro p:last-child { margin-top: 1rem; font-size: .94rem; }
+  .intro::before { inset: 0 -1rem auto 26%; height: 8rem; opacity: .28; }
   .intro::after {
     inset: 0 -1rem auto auto;
     width: min(44%, 12rem);
@@ -145,6 +155,6 @@
   .chart button { padding-inline: .35rem; }
 }
 @media print, (forced-colors: active) {
-  .intro::after { display: none; }
+  .intro::before, .intro::after { display: none; }
   .intro { padding-right: 0; min-height: 0; }
 }

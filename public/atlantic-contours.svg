@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="none" fill="none">
+  <style>@media (max-aspect-ratio: 1/1) { svg { opacity: .45 } }</style>
+  <defs>
+    <path id="line" d="M-180 240L-20 236C128 232 173 139 313 151S464 213 561 149 628 34 753 28 854 2 940-46"/>
+    <g id="bank" stroke="#389c99" stroke-width="1.2">
+      <use href="#line"/>
+      <use href="#line" transform="translate(3 6)"/>
+      <use href="#line" transform="translate(7 12)"/>
+      <use href="#line" transform="translate(12 18)"/>
+      <use href="#line" transform="translate(18 24)"/>
+    </g>
+  </defs>
+  <use href="#bank" transform="translate(-42 -43) scale(1.07 1.04)" opacity=".38"/>
+  <use href="#bank" transform="translate(-19 -15) scale(1.05 1.02)" opacity=".56"/>
+  <use href="#bank" transform="translate(13 16) scale(1.03 1)" opacity=".55"/>
+  <use href="#line" stroke="#df8860" stroke-width="1.6" opacity=".75" transform="translate(40 48)"/>
+  <use href="#bank" transform="translate(49 62) scale(.99 .96)" opacity=".45"/>
+  <use href="#bank" transform="translate(88 106) scale(.96 .9)" opacity=".44"/>
+  <use href="#bank" transform="translate(131 154) scale(.94 .84)" opacity=".3"/>
+</svg>

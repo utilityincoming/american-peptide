@@ -47,8 +47,9 @@ function Seal({ x, y, label, tone, radius = 32 }: {
 }) {
   return (
     <g transform={`translate(${x} ${y})`} stroke={tone}>
-      <circle r={radius + 6} fill="none" opacity=".45" strokeDasharray="1 4" />
+      <circle r={radius + 6} fill="none" opacity=".68" strokeDasharray="1 3" strokeWidth="3" />
       <circle r={radius} fill="var(--reader-map)" strokeWidth="1.5" />
+      <circle r={radius - 4} fill={tone} fillOpacity=".08" strokeOpacity=".28" />
       <text y="1" fill={tone} stroke="none" fontSize={label.length > 4 ? 16 : 19}>{label}</text>
     </g>
   )
@@ -59,6 +60,8 @@ function Receptors({ name, targets }: { name: string, targets: string[] }) {
   return (
     <figure className="portrait-plate" data-portrait="receptors">
       <svg viewBox="11 -6 454 252" role="img" aria-label={name + ' activates ' + targets.join(', ')}>
+        <text x="98" y="20" fill="currentColor" fontSize="15" letterSpacing="2">AGONIST</text>
+        <text x="98" y="220" fill={tones[0]} fontSize="16">{targets.length === 1 ? '1 receptor' : targets.length + ' receptors'}</text>
         {targets.map((target, i) => {
           const y = positions[i]
           const start = 120 + (i - (targets.length - 1) / 2) * 30
@@ -91,7 +94,7 @@ function Sequence({ sequence, copper }: { sequence: string, copper: boolean }) {
   return (
     <figure className="portrait-plate" data-portrait="sequence">
       <svg viewBox="0 0 490 214" role="img" aria-label={copper ? 'Glycine, histidine and lysine form GHK, which binds copper(II).' : 'Amino acid sequence from N to C, ' + sequence.split('').join(' ')}>
-        <path d={waves} stroke="var(--accent)" strokeWidth="1.15" opacity=".36" fill="none" />
+        <path d={waves} stroke="var(--accent)" strokeWidth="1.15" opacity=".25" fill="none" />
         {copper ? (
           <>
             <path d="M76 108H296" stroke="currentColor" strokeWidth="4" />
@@ -110,8 +113,8 @@ function Sequence({ sequence, copper }: { sequence: string, copper: boolean }) {
             {Array.from(sequence, (letter, i) => (
               <g key={i} transform={`translate(${28 + 31 * i} ${107 - 50 * Math.sin(i * Math.PI / 7)})`}
                 color={letter === 'P' ? tones[2] : tones[0]}>
-                <circle r="14" stroke="currentColor" strokeWidth="2" fill="var(--reader-map)" />
-                <text y="1" fill="currentColor" fontSize="19">{letter}</text>
+                <circle r="14" stroke="currentColor" strokeWidth="2" fill={letter === 'P' ? 'currentColor' : 'var(--reader-map)'} />
+                <text y="1" fill={letter === 'P' ? 'var(--reader-map)' : 'currentColor'} fontSize="19">{letter}</text>
               </g>
             ))}
           </>
