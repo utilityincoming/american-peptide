@@ -5,7 +5,7 @@
   "molecularFormula": {
     "value": "C228H388N86O64",
     "source": "pubchem:167312269",
-    "note": "PubChem lists this formula for FOXO4-DRI (the record title names the TFA salt form; the formula is the free peptide)."
+    "note": "The reference is the free peptide. PubChem includes a TFA salt synonym, but the deposited structure contains no trifluoroacetate."
   },
   "molecularWeight": {
     "value": 5358.15,
@@ -15,12 +15,11 @@
   },
   "cas": {
     "value": "2460055-10-9",
-    "source": "repo:src/lib/peptides.ts",
-    "note": "No registry cross-reference available to corroborate it."
+    "source": "pubchem:167312269#xrefs-RN"
   },
   "pubchemCid": {
-    "unavailable": true,
-    "reason": "No PubChem compound record on file."
+    "value": 167312269,
+    "source": "pubchem:167312269"
   },
   "sequence": {
     "unavailable": true,

@@ -18,7 +18,7 @@ import {
   reconPresetClaims,
   reconPresetFor,
 } from '@/lib/evidence/from-catalog'
-import { reconcileCompoundSources, vendorPurityClaim } from '@/lib/evidence/from-vendors'
+import { currentPurity, reconcileCompoundSources, vendorPurityClaim } from '@/lib/evidence/from-vendors'
 import {
   RESEARCH_AREAS,
   computeAreaRelevanceScore,
@@ -236,12 +236,12 @@ describe('catalog bridge', () => {
 })
 
 describe('generalized GHK-Cu compound source reconciliation', () => {
-  it.each(['insulin', 'matrixyl', 'calcitonin'])('uses the matched catalog form for %s identity claims', (slug) => {
+  it.each(['insulin', 'matrixyl', 'calcitonin', 'thymulin', 'thymosin-beta-4', 'foxo4-dri'])('uses the matched catalog form for %s identity claims', (slug) => {
     expect(monographEvidenceSummary({ slug }).referenceCount).toBe(2)
     expect(reconcileCompoundSources(slug).identityClaims).toHaveLength(2)
   })
 
-  it.each(['ghk-cu', 'ahk-cu', 'thymulin', 'thymosin-beta-4', 'foxo4-dri'])('withholds identity claims for unmatched PubChem records (%s)', (slug) => {
+  it.each(['ghk-cu', 'ahk-cu'])('withholds identity claims for unmatched PubChem records (%s)', (slug) => {
     expect(monographEvidenceSummary({ slug }).referenceCount).toBe(0)
     expect(reconcileCompoundSources(slug).identityClaims).toEqual([])
   })
@@ -341,7 +341,12 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     })
     expect(custom.purityClaims).toEqual([])
     mockVendors[1].trust.coaDate = '2026-11-01'
-    const dated = reconcileCompoundSources('ghk-cu', { vendors: mockVendors })
+    const now = Date.parse('2026-11-02')
+    const dated = reconcileCompoundSources('ghk-cu', { vendors: mockVendors, now })
+    expect(currentPurity(mockVendors[1], now)).toBe(mockVendors[1].trust.purityPct)
+    const later = Date.parse('2027-05-05')
+    expect(currentPurity(mockVendors[1], later)).toBeUndefined()
+    expect(reconcileCompoundSources('ghk-cu', { vendors: mockVendors, now: later }).purityClaims).toEqual([])
     expect(dated.sourcingFloor?.floor).toBe('vendor_reported')
     expect(dated.purityClaims).toHaveLength(1)
     expect(validateClaim(dated.purityClaims[0])).toEqual([])
@@ -488,6 +493,11 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
 
   it('accounts for vendors without assigning a lot date to a whole catalog', () => {
     const { reviewQueue } = runEvidenceAudit()
+    for (const { vendor: id } of reviewQueue.certificates) {
+      const vendor = VENDORS.find(v => v.id === id)!
+      expect(currentPurity(vendor), id).toBeUndefined()
+      expect(vendor.blurb, id).not.toMatch(/\d(?:[.,]\d+)?\s*%\s*(?:HPLC\s+)?purity/i)
+    }
     expect(reviewQueue.certificates).toEqual([
       { vendor: 'amino-club', status: 'Lot-specific certificate' },
       { vendor: 'absim-peptides', status: 'Undated certificate' },

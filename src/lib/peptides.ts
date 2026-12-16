@@ -1355,7 +1355,9 @@ const SEED_PEPTIDES: Peptide[] = [
     sequence: 'SDKPDMAEIEKFDKSKLKKTETQEKNPLPSKETIEQEKQAGES',
     uniprotId: 'P62328',
     cas: '77591-33-4',
+    pubchemCid: 16132341,
     molecularWeight: 4963.5,
+    molecularFormula: 'C212H350N56O78S',
     synthesisNotes:
       'Forty-three linear residues, N-terminally acetylated, no disulfides and no unnatural amino acids. Length is the problem: each extra cycle adds deletion sequences that preparative HPLC has to clear. Lots sold as “TB-500” are often this full chain or the heptapeptide — the certificate should state which sequence was made.',
     storage:
@@ -3161,6 +3163,7 @@ const SEED_PEPTIDES: Peptide[] = [
     molecularWeight: 5358.15,
     molecularFormula: 'C228H388N86O64',
     cas: '2460055-10-9',
+    pubchemCid: 167312269,
   },
   {
     slug: 'thymalin',
@@ -6334,8 +6337,11 @@ const SEED_PEPTIDES: Peptide[] = [
       { q: 'How does it relate to the other thymic peptides?', a: 'It is one of several thymic immune peptides in this catalog, alongside thymalin, thymosin alpha-1, and thymosin β4, each studied as an immune-research tool.' },
       { q: 'Is it approved?', a: 'No — it is a research peptide, not FDA-approved. This page is a research and educational reference.' },
     ],
-    sequence: 'EAKSQGGSN',
-    molecularWeight: 857.9,
+    sequence: 'EAKSQGGSN (N-terminal pyroglutamate, zinc-free peptide)',
+    molecularWeight: 858.9,
+    molecularFormula: 'C33H54N12O15',
+    cas: '63958-90-7',
+    pubchemCid: 3085284,
     storage:
       'Store lyophilized, frozen, and protected from light; keep reconstituted peptide refrigerated for short-term use. Because activity depends on zinc coordination, a correctly stored peptide can still be biologically inactive without zinc.',
     handling:

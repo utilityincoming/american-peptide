@@ -128,7 +128,7 @@ const {
   primaryResearchClaims,
   reconPresetClaims,
 } = await import('../src/lib/evidence/from-catalog')
-const { certificateStatus, reconcileCompoundSources, vendorPurityClaim } = await import(
+const { certificateStatus, currentPurity, reconcileCompoundSources, vendorPurityClaim } = await import(
   '../src/lib/evidence/from-vendors'
 )
 
@@ -552,11 +552,20 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
     }
   }
 
+  // A withdrawn field must never reach a published surface, even if freshly dated.
+  const publicationLeaks: SchemaIssue[] = []
   // Retain every historical field in the review queue, separate from published evidence.
   const reviewQueue: AuditReport['reviewQueue'] = { presets: [], certificates: [] }
   for (const preset of RECON_PRESETS) {
+    const published = catalogClaims({ slug: preset.slug })
     for (const c of reconPresetClaims(preset, now)) {
       if (c.estimate_kind === 'commercial') {
+        if (published.some(item => item.field === c.field)) {
+          publicationLeaks.push({
+            sourceId: `preset:${preset.slug}`, field: c.field, rule: 'scope-note', severity: 'error',
+            message: 'A calculator example was published as a supply claim.',
+          })
+        }
         reviewQueue.presets.push({
           slug: preset.slug, field: c.field, reviewed: c.provenance.retrieved_at, freshness: c.freshness,
         })
@@ -573,6 +582,12 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   for (const vendor of VENDORS) {
     const status = certificateStatus(vendor, now)
     if (status !== 'Dated certificate') {
+      if (currentPurity(vendor, now) != null) {
+        publicationLeaks.push({
+          sourceId: `vendor:${vendor.id}`, field: 'listed_purity', rule: 'scope-note', severity: 'error',
+          message: 'A numeric purity claim was published without dated evidence.',
+        })
+      }
       reviewQueue.certificates.push({ vendor: vendor.id, status })
     }
     auditedClaims.push({
@@ -587,7 +602,8 @@ export function runEvidenceAudit(now: number = Date.now()): AuditReport {
   let eligibleFindings = 0
   let schemaValidClaims = 0
   let schemaInvalidClaims = 0
-  let normativeViolations = 0
+  issues.push(...publicationLeaks)
+  let normativeViolations = publicationLeaks.length
   let staleWindowWarnings = 0
   const staleWindowSources = new Set<string>()
   const staleWindowsByField = new Map<string, number>()

@@ -52,6 +52,14 @@ export function certificateStatus({ trust }: Vendor, now = Date.now()) {
   return 'Dated certificate'
 }
 
+// Only current, dated reports can support numeric claims outside the raw audit.
+export function currentPurity(vendor: Vendor, now = Date.now()) {
+  const claim = vendorPurityClaim(vendor, now)
+  return claim.provenance.retrieved_at && freshnessFor(claim, now) === 'current'
+    ? vendor.trust.purityPct
+    : undefined
+}
+
 /**
  * The purity claim a vendor backs, tiered by its transparency band. `value` is
  * the stated purity percent, or 'not stated' when the vendor publishes none.
@@ -187,7 +195,9 @@ export function reconcileCompoundSources(
   }).filter((g) => g.sources.length > 0)
 
   // Keep vendor statements visible, but only dated evidence can support the floor.
-  const purityClaims = sources.map(s => s.claim).filter(claim => claim.provenance.retrieved_at)
+  const purityClaims = sources
+    .filter(s => s.claim.provenance.retrieved_at && s.freshness === 'current')
+    .map(s => s.claim)
   const sourcingFloor = computeEvidenceFloor(purityClaims)
   const topSourceTier = sources.length > 0 ? sources[0].tier : null
 

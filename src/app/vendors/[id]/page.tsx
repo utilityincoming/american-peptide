@@ -1,5 +1,5 @@
 import { ReviewPartnerLink } from '@/components/ReviewPartnerLink'
-import { certificateStatus } from '@/lib/evidence/from-vendors'
+import { certificateStatus, currentPurity } from '@/lib/evidence/from-vendors'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -206,9 +206,9 @@ export default async function VendorReviewPage({
               <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
                 <Truck className="h-3 w-3" /> {shipsToLabel(v)}
               </span>
-              {v.trust.purityPct && (
+              {currentPurity(v) != null && (
                 <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
-                  <FlaskConical className="h-3 w-3" /> ≥{v.trust.purityPct}% stated purity
+                  <FlaskConical className="h-3 w-3" /> {v.trust.purityPct}% stated purity
                 </span>
               )}
             </div>

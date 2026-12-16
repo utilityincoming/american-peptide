@@ -255,6 +255,13 @@ async function build(p: Peptide) {
       rn.length ? `PubChem deposit field lists ${rn.join(', ')} (${pcs}); not adopted until verified against a registry.` : undefined,
     )
 
+  // Preserve which form the catalog describes when the deposit has related names.
+  if (pc?.MolecularFormula === p.molecularFormula && p.molecularFormula) {
+    if (cid === 3085284) Object.assign(molecularFormula, { note: 'Nonathymulin is the zinc-free peptide with N-terminal pyroglutamate. The formula and mass exclude zinc.' })
+    if (cid === 167312269) Object.assign(molecularFormula, { note: 'The reference is the free peptide. PubChem includes a TFA salt synonym, but the deposited structure contains no trifluoroacetate.' })
+    if (cid === 16132341) Object.assign(molecularFormula, { note: 'Timbetasin is the full-length, N-acetylated 43-residue peptide. UniProt P62328 identifies the mature chain as residues 2–44.' })
+  }
+
   const pubchemCid = cid && pc ? { value: cid, source: pcs } : cid ? { value: cid, source: REPO, note: 'PubChem did not return this CID.' } : unavailable('No PubChem compound record on file.')
 
   // UniProt and sequence
@@ -276,7 +283,14 @@ async function build(p: Peptide) {
     const at = uniprotSeq ? uniprotSeq.indexOf(seq) : -1
     const uni = at >= 0 ? `uniprot:${p.uniprotId}` : null
     const annotation = seqAnnotation ? ` Catalog annotation: ${seqAnnotation}.` : ''
-    if (t)
+    if (cid === 3085284 && seq === 'EAKSQGGSN' && pc?.MolecularFormula === 'C33H54N12O15')
+      sequence = {
+        value: seq,
+        source: pcs,
+        modifications: { nTerm: 'pyroglutamate (pGlu)', cTerm: 'free acid (-OH)' },
+        note: 'E denotes the cyclized N-terminal residue in this sequence.',
+      }
+    else if (t)
       sequence = {
         value: seq,
         modifications: { nTerm: t.nTerm, cTerm: t.cTerm },
