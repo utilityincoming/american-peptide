@@ -2,6 +2,7 @@
 @import "./catalog/[slug]/atlantic.css";
 @import "../components/graphics/MapPalette.css";
 @import "./home.css";
+@import "./directories.css";
 @import "./catalog/catalog.css";
 @import "./research/citations/explorer.css";
 

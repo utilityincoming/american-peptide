@@ -1,0 +1,102 @@
+.directory-inset, .directory-band {
+  --inset: max(5%, 50% - 36rem);
+  padding-inline: var(--inset);
+}
+.directory-band {
+  --crest-paper: #10283b;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 36px;
+  color: var(--ink);
+  background: linear-gradient(125deg, #10263c, #123448);
+  border-bottom: 1px solid var(--hairline);
+}
+html.light .directory-band {
+  --crest-paper: #fffdf7;
+  background: linear-gradient(120deg, #fffdf7 25%, #f1f8f6);
+}
+.directory-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/atlantic-contours.svg') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(95deg, transparent 48%, black 90%);
+  opacity: .27;
+}
+.directory-art {
+  position: absolute;
+  top: 50%;
+  right: var(--inset);
+  width: min(32%, 400px);
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.directory-label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 13px;
+  color: var(--crest-wave);
+  font: 600 .75rem/1.5 var(--font-mono), monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.directory-label::before {
+  content: '';
+  flex: none;
+  width: 28px;
+  height: 2px;
+  background: var(--crest-coral);
+}
+.directory-band h1 {
+  font: 500 clamp(2rem, 4.3vw, 3.7rem)/1.07 var(--font-spectral), Georgia, serif;
+  letter-spacing: -.05em;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+.directory-band h1:has(span) { font-size: clamp(2rem, 3.72vw, 3.35rem); }
+.directory-band .reference-button { background: var(--crest-wave); color: var(--crest-paper); }
+.directory-band .reference-button:hover { background: var(--ink); }
+.catalog-library .directory-band { padding-block: 28px 10px; }
+.catalog-library .directory-art { top: 40%; width: min(28%, 340px); }
+
+.tool-index .reference-label {
+  position: absolute;
+  inset: 28px 0 auto;
+  align-items: flex-start;
+  color: var(--crest-wave);
+  pointer-events: none;
+}
+.tool-index h2 {
+  font-size: clamp(1.3125rem, 2vw, 1.6875rem);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+.tool-index h2 a { min-height: 0; }
+.tool-index p { font-size: .9375rem; line-height: 1.5; }
+
+@media (max-width: 767px) {
+  .directory-band, .directory-inset { --inset: 1.1rem; }
+  .directory-band { padding-block: 26px; font-size: .9375rem; }
+  .directory-band::before {
+    mask-image: radial-gradient(ellipse 45% 6rem at top right, black, transparent), linear-gradient(to top, black, transparent 26px);
+    opacity: .46;
+  }
+  .directory-label { font-size: .625rem; gap: 8px; letter-spacing: .04em; }
+  .directory-label::before { width: 18px; }
+  .directory-band h1 { font-size: clamp(2rem, 10vw, 2.875rem); }
+  .directory-band h1:has(span) { font-size: clamp(1.75rem, 8.6vw, 2.625rem); }
+  .directory-art { top: 80px; width: 36%; }
+  .directory-band:has(h1 span) .directory-art { display: none; }
+  .catalog-library .directory-band { padding-block: 20px 5px; }
+  .catalog-library .directory-art { top: 80px; width: 29%; right: 3%; }
+  .catalog-library .directory-band h1 { max-width: 70%; font-size: clamp(1.75rem, 8.7vw, 2.75rem); }
+  .tool-index .reference-label { top: 23px; }
+  .tool-index p { font-size: .875rem; }
+}
+@media (forced-colors: active), print {
+  .directory-band::before, .directory-art { display: none; }
+}

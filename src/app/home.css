@@ -129,7 +129,7 @@ html.light .home-research {
   --sun: #b44632;
   --plate: url('/graphics/research/pressure-light.svg');
 }
-html.light body:has(.home) header.site-shell {
+html.light body:has(.home, .directory-band) header.site-shell {
   --crest-coral: #bb442f;
   --crest-wave: #00675f;
   --surface: #fffdf7;

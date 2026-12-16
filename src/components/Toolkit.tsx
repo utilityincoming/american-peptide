@@ -1,4 +1,4 @@
-import ReferenceHeader from './ReferenceHeader'
+import DirectoryArt from './DirectoryArt'
 import { COMPARE, DESIGN_LAB, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import Link from '@/components/HoverPrefetchLink'
 import { ArrowRight } from 'lucide-react'
@@ -87,21 +87,28 @@ export default function Toolkit({
   return (
     <section className={className}>
       {big ? (
-        <ReferenceHeader label={`Research tools / ${tools.length} utilities`} title={title}
-          actions={<Link className="reference-button" href="/research-atlas">Explore atlas <ArrowRight size={16} /></Link>}>
-          {subtitle}
-        </ReferenceHeader>
+        <header className="directory-band">
+          <DirectoryArt variant="tools" />
+          <div className="max-w-[60%]">
+            <p className="directory-label">Research tools / {tools.length} utilities</p>
+            <h1>{title}</h1>
+            <p className="leading-relaxed text-ink-muted">{subtitle}</p>
+            <Link className="reference-button mt-5" href="/research-atlas">Explore atlas <ArrowRight size={16} /></Link>
+          </div>
+        </header>
       ) : (
         <>
           <Heading className="font-serif text-2xl font-semibold">{title}</Heading>
           {subtitle && <p className="mt-2 max-w-prose text-base leading-relaxed text-ink-muted">{subtitle}</p>}
         </>
       )}
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={big ? 'directory-inset tool-index grid gap-x-12 md:mt-3 md:grid-cols-2' : 'mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'}>
         {tools.map((t, index) => (
-          <li key={t.href} className="group relative border-t-2 border-accent bg-wash px-5 py-4 hover:bg-fill">
+          <li key={t.href} className={big
+            ? 'group relative border-b border-hairline py-4 pr-5 pl-10 hover:border-[var(--crest-wave)] hover:bg-fill md:py-5 md:pl-13'
+            : 'group relative border-t-2 border-accent bg-wash px-5 py-4 hover:bg-fill'}>
             <div className="reference-label flex items-center justify-between">
-              <span>{String(index + 1).padStart(2, '0')}{t.badge && ' · ' + t.badge}</span>
+              <span>{String(index + 1).padStart(2, '0')}{t.badge && (big ? <small className="mt-1 block text-[var(--crest-coral)]">{t.badge}</small> : ' · ' + t.badge)}</span>
               <ArrowRight aria-hidden className="size-4" />
             </div>
             <ItemHeading className="font-serif text-xl font-semibold">
