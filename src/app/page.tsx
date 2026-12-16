@@ -10,7 +10,7 @@ import HomeSearch from '@/components/HomeSearch'
 import HomeMolecules from '@/components/HomeMolecules'
 import { AtlasIndex } from '@/components/HomeAtlas'
 import { introductions, readings } from './catalog/[slug]/AtlanticHero'
-import { topics } from './research-atlas/questions/topics'
+import HomeResearch from './HomeResearch'
 import { DESIGN_LAB, HOME_META, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
 import { AgentQuestion } from '@/components/AgentQuestion'
@@ -127,38 +127,7 @@ export default async function HomePage() {
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
-        <section aria-labelledby="home-questions">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="home-questions" className="font-serif text-3xl">Research questions</h2>
-            <Link href="/research-atlas/questions" className={textLink}>All questions <ArrowRight aria-hidden className="size-4" /></Link>
-          </div>
-          <div className="question-grid">
-            {topics.map(({ key, label, question, pair, context }, index) => (
-              <article key={key}>
-                <p className="text-micro text-accent"><span>0{index + 1}</span> {label}</p>
-                <h3 className="font-serif text-2xl leading-tight">
-                  <Link href={'/research-atlas/questions?topic=' + key + '&view=findings'}>{question}</Link>
-                </h3>
-                <p className="text-sm text-ink-muted">{pair.map(paper => paper.entry.name).join(' · ')}</p>
-                <details>
-                  <summary>Study context</summary>
-                  <p>{context}</p>
-                  <div className="flex flex-wrap gap-x-4">
-                    {pair.map(({ entry, pmid }) => (
-                      <a key={pmid} href={'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'}>{entry.name} ↗</a>
-                    ))}
-                  </div>
-                </details>
-                <div className="question-links">
-                  {['Findings', 'Mechanisms', 'Structures'].map(view => (
-                    <Link key={view} href={'/research-atlas/questions?topic=' + key + '&view=' + view.toLowerCase()}
-                      aria-label={view + ' for ' + label.toLowerCase()}>{view}</Link>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <HomeResearch />
 
         <div className="grid gap-8 border-y border-hairline py-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
           <article className="space-y-3">
