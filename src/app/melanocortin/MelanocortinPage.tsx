@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
+import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -313,15 +314,13 @@ function DrugCard({ drug }: { drug: Drug }) {
               </>
             )}
           </button>
-          <Link
-            href={`/research?q=${encodeURIComponent(
-              `Tell me about ${drug.name} (${drug.brand}) as a melanocortin receptor agonist — mechanism, clinical data, and development history`,
-            )}`}
+          <AgentQuestion
+            question={`Tell me about ${drug.name} (${drug.brand}) as a melanocortin receptor agonist — mechanism, clinical data, and development history`}
             className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-80"
             style={{ backgroundColor: `color-mix(in srgb, ${drug.accent} 8%, transparent)`, color: drug.accent }}
           >
             Ask AI <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          </AgentQuestion>
         </div>
       </div>
     </div>
@@ -407,20 +406,23 @@ function ToolCard({
   title,
   description,
   href,
+  question,
   cta,
   accent = false,
 }: {
   icon: React.ReactNode
   title: string
   description: string
-  href: string
   cta: string
   accent?: boolean
-}) {
+} & ({ href: string; question?: never } | { question: string; href?: never })) {
+  const action = <>{cta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></>
+  const actionClass = `flex items-center gap-1.5 text-sm font-medium transition-colors after:absolute after:inset-0 ${
+    accent ? 'text-accent' : 'text-ink-subtle group-hover:text-ink/70'
+  }`
   return (
-    <Link
-      href={href}
-      className={`group flex flex-col rounded-2xl border p-6 transition-all duration-200 ${
+    <div
+      className={`group relative flex flex-col rounded-2xl border p-6 transition-all duration-200 ${
         accent
           ? 'border-accent/25 bg-accent/[0.05] hover:border-accent/40 hover:bg-accent/[0.08]'
           : 'border-hairline bg-fill hover:border-hairline-strong hover:bg-fill'
@@ -435,15 +437,12 @@ function ToolCard({
       </div>
       <h3 className="mb-1.5 font-semibold text-ink">{title}</h3>
       <p className="mb-4 flex-1 text-sm leading-relaxed text-ink-subtle">{description}</p>
-      <div
-        className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
-          accent ? 'text-accent' : 'text-ink-subtle group-hover:text-ink/70'
-        }`}
-      >
-        {cta}
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-      </div>
-    </Link>
+      {question !== undefined ? (
+        <AgentQuestion question={question} className={actionClass}>{action}</AgentQuestion>
+      ) : (
+        <Link href={href} className={actionClass}>{action}</Link>
+      )}
+    </div>
   )
 }
 
@@ -648,7 +647,7 @@ export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) 
               icon={<FlaskConical className="h-5 w-5" />}
               title="Search PubChem"
               description="Browse melanocortin compound structures, properties, and bioactivity data"
-              href="/research?q=Search+PubChem+for+melanocortin+peptide+agonist+compounds+and+their+chemical+properties"
+              question="Search PubChem for melanocortin peptide agonist compounds and their chemical properties"
               cta="Search compounds"
             />
             <ToolCard
@@ -662,7 +661,7 @@ export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) 
               icon={<MessageSquare className="h-5 w-5" />}
               title="Ask the AI Agent"
               description="Deep-dive into melanocortin receptor biology with the Peptide Agent"
-              href="/research?q=Give+me+a+comprehensive+overview+of+the+melanocortin+system%2C+its+five+receptor+subtypes%2C+and+the+therapeutic+applications+of+MC+receptor+agonists"
+              question="Give me a comprehensive overview of the melanocortin system, its five receptor subtypes, and the therapeutic applications of MC receptor agonists"
               cta="Open Peptide Agent"
               accent
             />

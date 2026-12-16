@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { AgentQuestion } from '@/components/AgentQuestion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 
 interface PopularQuestion {
@@ -44,14 +44,14 @@ export default function DynamicFaqs() {
       </h3>
       <div className="flex flex-col gap-2">
         {questions.map((q) => (
-          <Link
+          <AgentQuestion
             key={q.text}
-            href={`/research?q=${encodeURIComponent(q.text)}`}
-            className="group flex items-center justify-between gap-3 rounded-xl border border-hairline bg-fill px-4 py-3 text-sm text-ink/70 transition-colors hover:border-accent/25 hover:bg-fill-strong hover:text-ink"
+            question={q.text}
+            className="group flex w-full items-center justify-between gap-3 rounded-xl border border-hairline bg-fill px-4 py-3 text-sm text-ink/70 transition-colors hover:border-accent/25 hover:bg-fill-strong hover:text-ink"
           >
             <span>{q.text}</span>
             <ArrowRight className="h-4 w-4 shrink-0 text-accent opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-          </Link>
+          </AgentQuestion>
         ))}
       </div>
       <p className="mt-2 text-[11px] text-ink-subtle">
