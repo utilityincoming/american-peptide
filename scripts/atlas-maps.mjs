@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { atlasPath, atlasSlugs } from '../src/lib/atlas-figures.ts'
+import { plateSchematic, schematicMarkup, THUMB_DUST_RADIUS } from '../src/lib/thumb-schematic.ts'
 
 const colors = {
   C: ['Carbon', '#0c2942'], N: ['Nitrogen', '#00769a'], O: ['Oxygen', '#c4344a'],
@@ -97,6 +98,16 @@ function draw({ points, bonds, coordination }, thumb) {
   const path = links => links.filter(([i, j]) => positions.has(i) && positions.has(j))
     .map(([i, j]) => 'M' + positions.get(i) + 'L' + positions.get(j)).join('')
   const dashed = coordination.length ? `<path d="${path(coordination)}" stroke="#b36319" stroke-dasharray="3 3" stroke-width="2"/>` : ''
+  if (thumb && radius < THUMB_DUST_RADIUS) {
+    const placed = [...positions.entries()].map(([id, spot]) => {
+      const [x, y] = spot.split(' ').map(Number)
+      const atom = points.find(point => point.id === id)
+      return { id, x, y, fill: colors[atom.element][1] }
+    })
+    const lookup = new Map(placed.map((atom, index) => [atom.id, index]))
+    const plate = plateSchematic(placed, bonds.map(([a, b]) => [lookup.get(a), lookup.get(b)]).filter(edge => edge[0] >= 0 && edge[1] >= 0))
+    if (plate) return schematicMarkup(plate.atoms, plate.bonds, points.length) + annotation
+  }
   return `<g data-atoms="${points.length}"><path d="${path(bonds)}" stroke="#486c82" stroke-width="${Math.max(thumb ? 0.3 : 0.85, radius * 0.5).toFixed(2)}"/>${dashed}${circles.join('')}</g>${annotation}`
 }
 
@@ -111,14 +122,17 @@ for (const slug of slugs) {
   const legend = Object.entries(colors).filter(([e]) => model.points.some(atom => atom.element === e))
     .map(([, [label, color]], i) => `<circle cx="${29 + i * 95}" cy="402" r="4" fill="${color}"/><text x="${39 + i * 95}" y="407" font-size="14">${label}</text>`).join('')
   const note = slug === 'ghk-cu' ? 'Anion map · Neutral mass · Dashed Cu–N contacts' : 'Heavy atoms · Bond order and stereochemistry omitted'
+  const thumbNote = note + ' · Thumbnail schematic of the same layout'
   for (const thumb of [false, true]) {
     const w = thumb ? 100 : 420
     const h = thumb ? 100 : 540
+    const body = draw(model, thumb)
+    const caption = body.includes('data-schematic') ? thumbNote : note
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">
 <title>${record.name} · Molecular map</title>
-<metadata>AmericanPeptide.com · Research use only · ${source} · ${note} · Not to scale</metadata>
+<metadata>AmericanPeptide.com · Research use only · ${source} · ${caption} · Not to scale</metadata>
 <rect width="${w}" height="${h}" fill="#fffcf4"/>
-${draw(model, thumb)}
+${body}
 ${thumb ? '' : `<g font-family="Arial, sans-serif" fill="#0c2942">
 <g font-size="13" font-weight="700" fill="#006988"><text x="23" y="32">AMERICAN PEPTIDE</text><text x="397" y="32" text-anchor="end">01 / STRUCTURE</text></g>
 <path d="M23 47H397M23 424H397M23 479H397" stroke="#81aab9"/>

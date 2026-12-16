@@ -47,7 +47,7 @@ export function AtlasGallery({ entries }: { entries: GalleryEntry[] }) {
       <div data-highlight={active?.symbol} className="home-map">
         {entry.drawing ?? (
           <Image unoptimized loading="eager" src={entry.path + '-thumb.svg'} width={340} height={340}
-            alt={entry.name + ' heavy atom connectivity'} className="h-full w-full object-contain" />
+            alt={entry.name + ' molecular map'} className="h-full w-full object-contain" />
         )}
       </div>
       {entry.drawing && (
