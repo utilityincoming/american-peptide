@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import SourcesHeader from '../SourcesHeader'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, BadgeCheck, Layers } from 'lucide-react'
+import { ArrowRight, BadgeCheck } from 'lucide-react'
 import { getPeptideBySlug, PEPTIDES } from '@/lib/peptides'
 import { catalogVerification } from '@/lib/catalog-verification'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
@@ -104,7 +105,7 @@ export default async function SourcesPage({
       />
 
       {/* Breadcrumb */}
-      <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
+      <header className="flex flex-wrap items-center gap-2 border-b border-hairline directory-inset py-3">
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
@@ -119,51 +120,17 @@ export default async function SourcesPage({
         <span className="truncate text-sm font-medium">Sources</span>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-14 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.08) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-            <Layers className="h-3 w-3" />
-            Where to source · ranked by evidence tier
-          </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            {peptide.name} sources,
-            <br />
-            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
-              tiered by what backs the claim
-            </span>
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            AmericanPeptide sells nothing. We rank vendors by the documentation they publish. A website check
-            records what we could confirm on that date. Only a dated certificate
-            matching the lot can support a purity claim for that lot. See{' '}
-            <Link href="/methodology" className="text-accent underline underline-offset-2">
-              the Standard
-            </Link>
-            .
-          </p>
-          <p className="mt-3 text-sm text-ink-muted">
-            {floor ? 'Only dated vendor claims contribute to the evidence floor.' : 'No dated vendor-wide purity evidence is on file.'}
-            {' '}Check each lot against its own dated certificate.
-          </p>
-          {floor && (
-            <div className="mt-6">
-              <EvidenceFloor floor={floor} />
-            </div>
-          )}
-        </div>
-      </section>
+      <SourcesHeader
+        name={peptide.name}
+        note={<>
+          {floor ? 'Only dated vendor claims contribute to the evidence floor.' : 'No dated vendor-wide purity evidence is on file.'}
+          {' '}Check each lot against its own dated certificate.
+        </>}
+      >
+        {floor && <div className="mt-6"><EvidenceFloor floor={floor} /></div>}
+      </SourcesHeader>
 
-      <div className="mx-auto max-w-4xl space-y-12 px-6 py-12 md:px-10">
+      <div className="mx-auto max-w-5xl px-[5%] space-y-12 py-6 md:py-8">
         {/* Verified chemistry — reference tier (real data) */}
         {verification && identityClaims.length > 0 && (
           <section className="rounded-xl border border-hairline bg-fill p-5">
@@ -219,11 +186,10 @@ export default async function SourcesPage({
         {/* The ranked comparison */}
         <section>
           <div className="mb-5">
-            <h2 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-              <Layers className="h-3.5 w-3.5 text-accent" />
+            <h2 className="mb-2 font-serif text-[1.75rem] leading-tight tracking-tight">
               Every source, in tier order
             </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle">
+            <p className="max-w-2xl text-[15px] leading-relaxed text-ink-muted">
               Ranked by the tier of each vendor&rsquo;s purity claim, strongest
               first; within a tier, by transparency score. We show every source and
               do not average purities across vendors — a median across a

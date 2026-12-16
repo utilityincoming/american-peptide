@@ -45,7 +45,7 @@ import { catalogEntryHref } from '@/lib/catalog-return'
 
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
-const introLink = 'inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:text-accent sm:text-sm hover:underline'
+const introLink = 'inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ink underline-offset-4 hover:text-accent sm:text-sm hover:underline'
 export type CatalogCard = BaseCard & DiscoveryFields & {
   evidence: EvidenceSnapshot
   paper: { pmid: string; design: string; kinds: StudyKind[] } | null
@@ -117,6 +117,7 @@ export default function CatalogBrowser({
   listedSlugs,
   studyOptions,
   stats,
+  artwork,
   referenceUrls,
   partnerExit,
 }: {
@@ -127,6 +128,7 @@ export default function CatalogBrowser({
   listedSlugs: string[]
   studyOptions: [StudyKind, string][]
   stats: CatalogStats
+  artwork: ReactNode
   /** Routes the "use offline" control asks the service worker to cache. */
   referenceUrls: string[]
   /** Server-rendered partner footer, passed through so vendor data stays off the client. */
@@ -277,14 +279,13 @@ export default function CatalogBrowser({
 
   return (
     <div className="catalog-library min-h-screen bg-surface text-ink">
-      <section className="atlantic-band border-b border-hairline px-4 md:px-10">
-        <div className="mx-auto grid max-w-6xl gap-y-4 pt-6 pb-3 sm:pt-9 sm:pb-5 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-8">
-          <div>
-            <p className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-[var(--hue-mint)] uppercase before:h-0.5 before:w-7 before:bg-[#fc9675]">Research library</p>
-            <h1 className="font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
-              Research peptide catalog
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-muted sm:text-base">
+      <section className="directory-band">
+        {artwork}
+        <div className="flex flex-col gap-3">
+          <div className="md:max-w-[64%]">
+            <p className="directory-label">Research library</p>
+            <h1>Research peptide catalog</h1>
+            <p className="leading-relaxed text-pretty text-ink-muted">
               Find molecular maps, compare compounds and follow the evidence to its source.
             </p>
           </div>
@@ -294,13 +295,13 @@ export default function CatalogBrowser({
               [stats.categoryCount, 'categories'],
               [stats.fdaApprovedCount, 'FDA-approved'],
             ] as const).map(([value, label]) => (
-              <div key={label} className="flex flex-col px-3 first:pl-0 last:pr-0 sm:px-6">
+              <div key={label} className="flex flex-col px-3 first:pl-0 last:pr-0 sm:flex-row sm:items-baseline sm:gap-2 sm:px-5">
                 <dt className="order-last text-xs text-ink-muted sm:text-sm">{label}</dt>
-                <dd className="font-serif text-2xl leading-none font-semibold text-[var(--hue-mint)] tabular-nums sm:text-4xl">{value}</dd>
+                <dd className="font-serif text-[1.75rem] leading-none text-[var(--crest-wave)] tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>
-          <nav aria-label="Catalog tools" className="grid grid-cols-[auto_1fr] gap-x-4 border-t border-hairline pt-1 sm:flex sm:flex-wrap sm:gap-x-7 lg:col-span-2">
+          <nav aria-label="Catalog tools" className="grid grid-cols-[1fr_1.5fr] gap-x-2 border-t border-hairline pt-1 sm:flex sm:flex-wrap sm:gap-x-4 lg:mt-1.5 lg:justify-between">
             <Link href={'/catalog/compare' + shared} className={introLink}>Compare <ArrowRight aria-hidden="true" className="hidden size-4 sm:block" /></Link>
             <Link href="/research-atlas" className={introLink}>Research atlas</Link>
             <Link href="/research-atlas/collections" className={introLink}>Atlas collections</Link>

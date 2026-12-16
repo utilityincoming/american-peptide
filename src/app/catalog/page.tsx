@@ -13,6 +13,7 @@ import {
 import { mapSlugs } from '@/lib/map-comparison'
 import { introductions, readings } from './[slug]/AtlanticHero'
 import { studyDesign, studyKinds, studyLabels, type StudyKind } from '@/lib/map-studies'
+import DirectoryArt from '@/components/DirectoryArt'
 import CatalogBrowser from './CatalogBrowser'
 
 // The full catalog module (~600 KB of monographs) stays on the server: the
@@ -48,6 +49,7 @@ export default function CatalogPage() {
         areas={AREAS}
         listedSlugs={LISTED_SLUGS}
         stats={stats}
+        artwork={<DirectoryArt variant="catalog" />}
         referenceUrls={REFERENCE_URLS}
         partnerExit={<PartnerExit />}
       />

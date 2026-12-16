@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import SourcesHeader from './SourcesHeader'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Layers, ShieldCheck } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { hasSourcingPage, SOURCING_PAGE_MIN_VENDORS } from '@/lib/vendors'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
@@ -104,7 +105,7 @@ export default function SourcesIndexPage() {
       />
 
       {/* Breadcrumb */}
-      <header className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
+      <header className="flex flex-wrap items-center gap-2 border-b border-hairline directory-inset py-3">
         <Link href="/" className="text-sm text-ink-subtle transition-colors hover:text-ink">
           Home
         </Link>
@@ -112,74 +113,36 @@ export default function SourcesIndexPage() {
         <span className="truncate text-sm font-medium">Sources</span>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-14 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.08) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-            <Layers className="h-3 w-3" />
-            The sourcing index · ranked by evidence tier
-          </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            Every source we rank,
-            <br />
-            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
-              and what stands behind it
-            </span>
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
-            AmericanPeptide sells nothing. We rank vendors by the documentation they publish. A website check
-            records what we could confirm on that date. Only a dated certificate
-            matching the lot can support a purity claim for that lot. See{' '}
-            <Link href="/methodology" className="text-accent hover:underline">
-              the Standard
-            </Link>
-            .
-          </p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-fill px-3 py-1 text-[11px] text-ink-subtle">
-            <ShieldCheck className="h-3 w-3 text-accent" />
-            {entries.length} compound{entries.length === 1 ? '' : 's'} with a
-            ranked field of sources
-          </p>
-        </div>
-      </section>
+      <SourcesHeader note={`${entries.length} compound${entries.length === 1 ? '' : 's'} with a ranked field of sources`} />
 
-      <div className="mx-auto max-w-4xl space-y-12 px-6 py-12 md:px-10">
+      <div className="directory-inset space-y-12 py-6 md:py-8">
         {sections.map(({ id, label, blurb, items }) => (
           <section key={id}>
             <div className="mb-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+              <h2 className="font-serif text-[1.75rem] leading-tight tracking-tight">
                 {label}
               </h2>
               {blurb && (
-                <p className="mt-1 text-xs leading-relaxed text-ink-subtle">{blurb}</p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">{blurb}</p>
               )}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-x-10 sm:grid-cols-2">
               {items.map(({ peptide, vendorCount, floor }) => (
                 <Link
                   key={peptide.slug}
                   href={`/sources/${peptide.slug}`}
-                  className="group flex flex-col justify-between gap-3 rounded-xl border border-hairline bg-fill p-4 transition-colors hover:border-accent/30"
+                  className="group flex flex-col justify-between gap-3 border-t border-hairline py-4 transition-colors hover:border-[var(--crest-wave)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <span className="text-sm font-semibold text-ink/85 transition-colors group-hover:text-accent">
+                      <span className="font-serif text-2xl leading-tight tracking-tight wrap-anywhere transition-colors group-hover:text-accent">
                         {peptide.name}
                       </span>
-                      <span className="shrink-0 text-[11px] tabular-nums text-ink-subtle">
+                      <span className="shrink-0 text-[13px] tabular-nums text-[var(--crest-wave)]">
                         {vendorCount} sources
                       </span>
                     </div>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-subtle">
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted">
                       {peptide.shortDescription}
                     </p>
                   </div>
