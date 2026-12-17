@@ -5,6 +5,8 @@ import { galleryPath } from '@/lib/map-gallery'
 import { mapEntry } from '@/lib/map-entries'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import Comparison from './Comparison'
+import AtlasTrail from '../../AtlasTrail'
+import { returnHref } from '@/lib/return-trail'
 
 const guides = [
   {
@@ -122,8 +124,8 @@ export default async function Page(props: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="grid items-center gap-6 pb-8 lg:grid-cols-2 lg:gap-12">
         <div>
-          <Link className="reference-label hover:underline" href="/research-atlas/collections">← Atlas collections</Link>
-          <Link className="ml-3 text-sm text-accent hover:underline" href={galleryPath + '?collection=' + key}>View in gallery →</Link>
+          <AtlasTrail items={[{ name: 'Atlas collections', href: '/research-atlas/collections' }, { name: title }]} />
+          <Link className="inline-flex min-h-11 items-center text-sm text-accent hover:underline" href={galleryPath + '?collection=' + key}>View in gallery →</Link>
           <h1 className="reference-heading my-4">{title}</h1>
           <p className="text-lg text-ink-muted">{description}</p>
         </div>
@@ -133,14 +135,14 @@ export default async function Page(props: Props) {
           <tbody>
             {entries.map(entry => (
               <tr key={entry.slug} className="border-t border-hairline">
-                <th className="py-2 pr-2"><Link className="text-accent hover:underline" href={'/catalog/' + entry.slug}>{entry.name}</Link></th>
+                <th className="py-2 pr-2"><Link className="inline-flex min-h-11 items-center text-accent hover:underline" href={returnHref('/catalog/' + entry.slug, path)}>{entry.name}</Link></th>
                 <td>{entry.profile}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <Comparison key={key} entries={entries} initial={initial} />
+      <Comparison key={key} entries={entries} initial={initial} path={path} />
       <div className="grid gap-6 border-t border-hairline py-7 md:grid-cols-2">
         <section>
           <h2 className="font-serif text-2xl">{heading}</h2>

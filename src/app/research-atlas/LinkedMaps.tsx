@@ -159,7 +159,7 @@ export default function LinkedMaps({ entries, pair, onChange }: Props) {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-2 border-t border-hairline px-3 text-xs sm:px-5 sm:text-sm">
                 <strong>{entry.mass} Da</strong>
-                <a className="py-3 text-accent hover:underline" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid}>CID {entry.cid} ↗</a>
+                <a className="inline-flex min-h-11 items-center text-accent hover:underline" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid}>CID {entry.cid} ↗</a>
                 <a className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline" href={entry.path + '-map.svg'} download aria-label={'Save SVG for ' + entry.name}><Download size={15} /> SVG</a>
               </div>
             </div>

@@ -9,7 +9,7 @@ export default function MapSources({ entry }: { entry: Molecule }) {
       <p>Record verified <time dateTime={verified}>{verified}</time></p>
       {overdue.length > 0 && <p className="font-medium text-action">{overdue.join(' and ')} review overdue</p>}
       <details>
-        <summary className="cursor-pointer py-2 font-semibold text-accent hover:underline">
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent hover:underline">
           Sources and dates<span className="sr-only"> for {name}</span>
         </summary>
         <div className="space-y-1 border-t border-hairline pt-2">
@@ -17,8 +17,8 @@ export default function MapSources({ entry }: { entry: Molecule }) {
           <p>PubMed retrieved <time dateTime={pubmed}>{pubmed}</time></p>
           <p>ClinicalTrials.gov retrieved <time dateTime={registry}>{registry}</time></p>
           {!evidence.citations && !evidence.studies && <p>No saved citations or studies in these snapshots.</p>}
-          <a className="block py-1 text-accent underline" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid}>PubChem CID {cid} ↗</a>
-          <Link className="block py-1 font-semibold text-accent hover:underline" href={'/catalog/' + slug + '#compound-sources'}>
+          <a className="flex min-h-11 items-center text-accent underline" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid}>PubChem CID {cid} ↗</a>
+          <Link className="flex min-h-11 items-center font-semibold text-accent hover:underline" href={'/catalog/' + slug + '#compound-sources'}>
             View {name} sources →
           </Link>
         </div>

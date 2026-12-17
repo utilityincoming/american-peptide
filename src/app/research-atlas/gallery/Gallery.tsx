@@ -10,12 +10,13 @@ import WatchButton from '@/components/WatchButton'
 import { floorGuide, masses, structureQuery } from '@/lib/catalog-discovery'
 import CatalogFloor from '@/components/CatalogFloor'
 import CopyComparison from '@/components/CopyComparison'
-import { galleryComparisonHref, galleryHref, galleryMatches, galleryView, orders } from '@/lib/map-gallery'
+import { galleryComparisonHref, galleryHref, galleryMatches, galleryPath, galleryView, orders } from '@/lib/map-gallery'
 import { studyLabel, studyLabels, type StudyKind } from '@/lib/map-studies'
 import { collections } from '@/lib/map-guides'
 import { atoms, type Molecule } from '@/lib/map-summary'
 import MapSources from '../MapSources'
-import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
+import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
+import { returnHref } from '@/lib/return-trail'
 
 const control = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
@@ -23,7 +24,9 @@ export default function Gallery({ entries, areas }: {
   entries: (Molecule & { areas: string[]; kinds: StudyKind[]; paper: { pmid: string; subject: string; details?: string; limit: string } | null })[]
   areas: { slug: string; label: string }[]
 }) {
-  const view = galleryView(useAtlasSearch(), areas)
+  const search = useAtlasSearch()
+  const view = galleryView(search, areas)
+  useScrollMemory()
   const shared = structureQuery(view.area, view.floor, view.mass)
   const href = galleryHref(view)
   const collection = collections.find(group => group.key === view.collection)
@@ -100,7 +103,7 @@ export default function Gallery({ entries, areas }: {
         <strong role="status">{collection && collection.label + ' · '}{matches.length} of {collection?.members.length ?? entries.length} maps</strong>
         <span className="text-ink-muted">Independent scales · Research use only</span>
         <details className="w-full text-sm leading-relaxed">
-          <summary className="cursor-pointer py-2 font-medium text-accent">How to read maps and evidence</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium text-accent">How to read maps and evidence</summary>
           <div className="flex flex-wrap gap-3 rounded-md bg-[#fffcf4] px-3 py-2 text-xs text-[#103848]">
             {atoms.map(([symbol, label, color]) => (
               <span key={symbol} className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full ring-1 ring-hairline-strong" style={{ backgroundColor: color }} />{label}</span>
@@ -116,7 +119,7 @@ export default function Gallery({ entries, areas }: {
           return (
             <article key={m.slug} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border bg-panel shadow-xs hover:border-accent ${picked ? 'border-accent ring-1 ring-accent' : 'border-hairline'}`}>
               <div className="flex flex-wrap px-4 py-3 items-center justify-between gap-2">
-                <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link prefetch={false} href={'/catalog/' + m.slug} className="hover:underline">{m.name}</Link></h2>
+                <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link prefetch={false} href={returnHref('/catalog/' + m.slug, galleryPath + search)} className="inline-flex min-h-11 items-center hover:underline">{m.name}</Link></h2>
                 <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
               </div>
               <MapPreview entry={m} eager={index === 0} onOpen={() => setDetail(m)} />
@@ -130,7 +133,7 @@ export default function Gallery({ entries, areas }: {
                     </a>
                     {m.paper.details && <p className="mt-1 text-ink-muted">{m.paper.details}</p>}
                     <details className="mt-1">
-                      <summary className="cursor-pointer py-2 font-medium text-accent">Study limit</summary>
+                      <summary className="flex min-h-11 cursor-pointer items-center font-medium text-accent">Study limit</summary>
                       <p>{m.paper.limit}</p>
                     </details>
                   </div>
@@ -152,8 +155,8 @@ export default function Gallery({ entries, areas }: {
       <nav aria-label="Atlas collections" className="my-5 flex flex-wrap justify-between gap-3">
         <Link className="reference-link" href="/research-atlas/collections">All collections →</Link>
         <div className="flex flex-wrap gap-x-4 font-medium text-accent">
-          <Link className="py-2 hover:underline" href={'/catalog' + shared}>{shared ? 'Catalog by area, tier and mass' : 'Browse catalog'} →</Link>
-          <Link className="py-2 hover:underline" href="/workspace">Saved workspace →</Link>
+          <Link className="inline-flex min-h-11 items-center hover:underline" href={'/catalog' + shared}>{shared ? 'Catalog by area, tier and mass' : 'Browse catalog'} →</Link>
+          <Link className="inline-flex min-h-11 items-center hover:underline" href="/workspace">Saved workspace →</Link>
         </div>
       </nav>
       {selected.length > 0 && (

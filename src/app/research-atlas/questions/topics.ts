@@ -1,11 +1,15 @@
 import { introductions, readings } from '@/app/catalog/[slug]/AtlanticHero'
 import { mapEntry } from '@/lib/map-entries'
+import { networkHref, networkId, networkStudies } from '@/lib/network-studies'
 
 function paper(slug: string, receptor: string, mechanism: string) {
   const pmid = introductions.get(slug)?.pmid
   const study = pmid && readings.get(pmid)
   if (!pmid || !study) throw new Error('Missing featured paper for ' + slug)
-  return { entry: mapEntry(slug), receptor, mechanism, pmid, study }
+  // Further verified records for the same compound, beyond the single featured paper.
+  const network = networkStudies.filter(record => record.compounds.includes(slug) && record.pmid !== pmid)
+    .map(record => ({ name: record.name, kind: record.kind, href: networkHref(networkId(record)) }))
+  return { entry: mapEntry(slug), receptor, mechanism, pmid, study, network }
 }
 
 export const topics = [

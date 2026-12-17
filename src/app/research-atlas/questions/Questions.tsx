@@ -8,16 +8,19 @@ import LazyMapViewer from '@/components/graphics/LazyMapViewer'
 import { mapHref } from '@/lib/map-comparison'
 import type { Molecule } from '@/lib/map-summary'
 import MapPreview from '../MapPreview'
-import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
+import { returnHref } from '@/lib/return-trail'
+import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
 import type { topics as researchTopics } from './topics'
 
 const views = ['Findings', 'Mechanisms', 'Structures']
 
 export default function Questions({ topics }: { topics: typeof researchTopics }) {
-  const params = new URLSearchParams(useAtlasSearch())
+  const search = useAtlasSearch()
+  const params = new URLSearchParams(search)
   const topic = topics.find(t => t.key === params.get('topic')) ?? topics[0]
   const view = views.find(label => label.toLowerCase() === params.get('view')) ?? views[0]
   const [detail, setDetail] = useState<Molecule | null>(null)
+  useScrollMemory()
 
   function href(key: string, label: string) {
     return '/research-atlas/questions?topic=' + key + '&view=' + label.toLowerCase()
@@ -48,7 +51,7 @@ export default function Questions({ topics }: { topics: typeof researchTopics })
       </div>
       <p className="mt-3 mb-5 max-w-prose leading-relaxed text-ink-muted">{topic.context}</p>
       <div className="grid gap-5 md:grid-cols-2">
-        {topic.pair.map(({ entry, pmid, study, receptor, mechanism }) => (
+        {topic.pair.map(({ entry, pmid, study, receptor, mechanism, network }) => (
           <article key={entry.slug} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-hairline bg-panel shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
               <h3 className="font-serif text-2xl font-semibold">{entry.name}</h3>
@@ -77,12 +80,26 @@ export default function Questions({ topics }: { topics: typeof researchTopics })
               <p className="mt-auto border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink-muted">
                 <strong className="block text-ink">Study limit</strong>{study.limit}
               </p>
+              {network.length > 0 && (
+                <div className="text-sm">
+                  <p className="text-ink-muted">More verified records for {entry.name}. Each studied its own population.</p>
+                  <ul className="flex flex-wrap gap-x-4">
+                    {network.map(record => (
+                      <li key={record.href}>
+                        <Link className="inline-flex min-h-11 items-center text-accent hover:underline" href={record.href}>
+                          {record.name} {record.kind === 'review' ? '(review)' : ''} →
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
             <div className="border-t border-hairline px-5 pt-3 pb-1 text-sm">
               <p className="text-ink-muted">{study.citation}</p>
               <div className="flex flex-wrap justify-between gap-x-3 font-semibold text-accent">
                 <a className="inline-flex min-h-11 items-center hover:underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'}>PMID {pmid} ↗</a>
-                <Link className="inline-flex min-h-11 items-center hover:underline" href={'/catalog/' + entry.slug}>{entry.name} →</Link>
+                <Link className="inline-flex min-h-11 items-center hover:underline" href={returnHref('/catalog/' + entry.slug, '/research-atlas/questions' + search)}>{entry.name} →</Link>
               </div>
             </div>
           </article>

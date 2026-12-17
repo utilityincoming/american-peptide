@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { returnHref } from '@/lib/return-trail'
 import type { readings } from '@/app/catalog/[slug]/AtlanticHero'
 import type { Molecule } from '@/lib/map-summary'
 
 type Study = NonNullable<ReturnType<typeof readings.get>> & { pmid: string; correction?: ReactNode }
 export type Papers = Partial<Record<string, Study>>
 
-export default function SelectedPapers({ pair, papers }: { pair: Molecule[]; papers: Papers }) {
+export default function SelectedPapers({ pair, papers, from }: { pair: Molecule[]; papers: Papers; from?: string }) {
   const count = pair.filter(m => papers[m.slug]).length
   if (!count) return null
   return (
-    <section id="selected-papers" aria-labelledby="papers-title" className="mt-8 scroll-mt-24">
+    <section id="selected-papers" aria-labelledby="papers-title" className="mt-8 scroll-mt-32">
       <h2 id="papers-title" className="font-serif text-3xl font-semibold">Study context</h2>
       <p className="mt-2 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
         {count === 2
@@ -43,7 +44,7 @@ export default function SelectedPapers({ pair, papers }: { pair: Molecule[]; pap
               ) : (
                 <>
                   <p className="text-ink-muted">No paper has been selected for this summary. The monograph lists the available sources.</p>
-                  <Link className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent hover:underline" href={'/catalog/' + slug + '#compound-sources'}>View {name} sources →</Link>
+                  <Link className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent hover:underline" href={returnHref('/catalog/' + slug + '#compound-sources', from ?? '')}>View {name} sources →</Link>
                 </>
               )}
             </article>

@@ -1,4 +1,4 @@
-import { networkStudies } from './network-studies'
+import { networkTrials } from './network-studies'
 import type { LibraryEntry } from './research-library'
 
 // Reviewed against protocolSection.referencesModule.references in each
@@ -237,7 +237,9 @@ export const incretinStudies = [
 ]
 
 export type Study = typeof incretinStudies[number]
-export const studies: Study[] = [...incretinStudies, ...networkStudies]
+// Reviews and pre-registration papers stay in the research network only:
+// saved-study matching needs both a publication and a registration.
+export const studies: Study[] = [...incretinStudies, ...networkTrials]
 
 export function connectedStudy({ kind, value }: Pick<LibraryEntry, 'kind' | 'value'>) {
   return studies.find(s => (kind === 'article' && s.pmid === value) || (kind === 'trial' && s.nct === value))

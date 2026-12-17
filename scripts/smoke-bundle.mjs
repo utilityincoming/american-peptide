@@ -46,6 +46,9 @@ const BUDGETS = {
   '/catalog/[slug]': 185,
   '/research': 175,
   '/research-workspace': 165,
+  // Atlas 3.9: sticky jump-to navigation with scroll-spy, URL-held library filters and
+  // return links to monographs put the comparison ~2 KB over the default (172 KB).
+  '/research-atlas/compare': 175,
   '/melanocortin': 170,
   '/tools/design-lab': 175,
   '/tools/coa-decoder': 195,
