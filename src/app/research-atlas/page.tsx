@@ -85,6 +85,7 @@ export default function ResearchAtlas() {
           <nav aria-label="Atlas shortcuts" className="mt-1 flex flex-wrap gap-x-5 border-t border-hairline pt-1 text-sm font-medium text-accent">
             <Link className="inline-flex min-h-11 items-center hover:underline" href={galleryPath}>Gallery →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/questions">Research questions →</Link>
+            <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/timeline" prefetch={false}>Research timeline →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research/citations">Citation explorer →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href={mapHref(['anserine', 'balenine'])}>Compare maps →</Link>
             <a className="inline-flex min-h-11 items-center hover:underline" href="#connections">Connections ↓</a>
