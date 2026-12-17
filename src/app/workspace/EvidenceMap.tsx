@@ -1,6 +1,6 @@
 import StudyNotes from './StudyNotes'
 import { useState } from 'react'
-import Image from 'next/image'
+import LocalImage from '@/components/LocalImage'
 import { evidenceMap, matchesStudy, studies, studyCompounds, type Study } from '@/lib/connected-citations'
 import { entryHref, type LibraryEntry } from '@/lib/research-library'
 
@@ -68,7 +68,7 @@ export default function EvidenceMap({ entries, names, thumbnails, explore, save 
             <div className="map-stack">
               {compounds.map(slug => (
                 <a key={slug} href={'/catalog/' + slug} className="map-compound" data-active={current.compounds.includes(slug)}>
-                  <Image src={thumbnails[slug]} unoptimized alt="" width={54} height={54} />
+                  <LocalImage src={thumbnails[slug]} alt="" width={54} height={54} />
                   {names[slug]}
                 </a>
               ))}

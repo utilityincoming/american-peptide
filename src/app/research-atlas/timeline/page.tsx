@@ -26,6 +26,9 @@ export default function Page() {
       <Link href="/research-atlas" className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">← Research atlas</Link>
       <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
       <p className="mt-2 text-ink-muted">Follow {trials.length} selected incretin trials from first enrollment to the published paper.</p>
+      <Link href="/research-atlas/network" prefetch={false} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">
+        Explore bone health and neuroendocrine trials →
+      </Link>
       <Timeline />
       <p className="mt-6 border-t border-hairline pt-4 text-sm leading-relaxed text-ink-muted">
         Bars show actual start and primary completion dates from ClinicalTrials.gov. Diamonds mark the year in the paper’s citation, centered within that year. Citation dates follow PubMed and may differ from first online publication. Secondary analyses link to the same trial and do not increase the trial count. Bar length does not measure effectiveness.

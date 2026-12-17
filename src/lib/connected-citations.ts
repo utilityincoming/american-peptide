@@ -1,9 +1,10 @@
+import { networkStudies } from './network-studies'
 import type { LibraryEntry } from './research-library'
 
 // Reviewed against protocolSection.referencesModule.references in each
 // https://clinicaltrials.gov/api/v2/studies/{nct} record. Only the selected
 // publication is mapped. A registry may also list secondary analyses.
-export const studies = [
+export const incretinStudies = [
   {
     name: 'STEP 1', pmid: '33567185', nct: 'NCT03548935', year: 2021,
     title: 'Once-Weekly Semaglutide in Adults with Overweight or Obesity',
@@ -235,7 +236,8 @@ export const studies = [
   },
 ]
 
-export type Study = typeof studies[number]
+export type Study = typeof incretinStudies[number]
+export const studies: Study[] = [...incretinStudies, ...networkStudies]
 
 export function connectedStudy({ kind, value }: Pick<LibraryEntry, 'kind' | 'value'>) {
   return studies.find(s => (kind === 'article' && s.pmid === value) || (kind === 'trial' && s.nct === value))
