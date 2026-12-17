@@ -25,15 +25,19 @@ const geistSans = Geist({
   subsets: ['latin'],
 })
 
+// Mono sets small labels (CIDs, formulas) and the display face is used on /press only, so
+// neither is preloaded: each loads when a page uses it, with a size-matched fallback.
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  preload: false,
 })
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
   subsets: ['latin'],
   weight: ['500', '600', '700'],
+  preload: false,
 })
 
 // "Survey" display face — a humanist serif for the document-of-record feel.
