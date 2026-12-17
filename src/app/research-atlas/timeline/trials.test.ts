@@ -3,13 +3,17 @@ import { compareTrials, comparisonFrom, compounds, trials, yearPosition } from '
 
 describe('Atlas trial chronology', () => {
   it('keeps the reviewed registry records distinct and ordered', () => {
-    expect(trials).toHaveLength(13)
+    expect(trials).toHaveLength(28)
     expect(new Set(trials.map(t => t.nct)).size).toBe(trials.length)
     const starts = trials.map(t => t.start)
     expect(starts).toEqual([...starts].sort())
     for (const t of trials) {
       expect(yearPosition(t.start)).toBeLessThan(yearPosition(t.primary))
       expect(yearPosition(t.primary)).toBeLessThan(t.year + 1)
+      expect(t.citation.startsWith(String(t.year) + ' ')).toBe(true)
+      expect(t.endpoint.trim()).not.toBe('')
+      expect(t.context.trim()).not.toBe('')
+      expect(t.limitation.trim()).not.toBe('')
       expect(t.pmid).toMatch(/^\d+$/)
     }
   })
@@ -26,8 +30,8 @@ describe('Atlas evidence comparison', () => {
   it('groups direct comparisons once and keeps each group chronological', () => {
     const { shared, first, second } = compareTrials('semaglutide', 'tirzepatide', '')
     expect(shared.map(t => t.name)).toEqual(['SURPASS-2', 'SURMOUNT-5'])
-    expect(first).toHaveLength(5)
-    expect(second).toHaveLength(3)
+    expect(first).toHaveLength(11)
+    expect(second).toHaveLength(10)
     expect(compareTrials('tirzepatide', 'semaglutide', '')).toEqual({ shared, first: second, second: first })
   })
 

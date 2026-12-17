@@ -27,7 +27,7 @@ function StudyDetails({ trial, compare }: { trial: Trial; compare: boolean }) {
     <>
       <p className={label}>{trial.name} · Phase {trial.phase} · {trial.comparator}</p>
       <h2 className="mt-3 font-serif text-2xl leading-tight tracking-tight sm:text-3xl">{trial.title}</h2>
-      <p className="mt-2 text-sm text-ink-muted">{trial.journal} · {trial.year}</p>
+      <p className="mt-2 text-sm text-ink-muted">Primary paper · {trial.journal} · {trial.citation}</p>
       <div className="flex flex-wrap gap-x-4">
         {trial.compounds.map(slug => (
           <Link key={slug} href={'/catalog/' + slug} className="inline-flex min-h-11 items-center gap-2 text-sm text-accent capitalize hover:underline">
@@ -45,7 +45,16 @@ function StudyDetails({ trial, compare }: { trial: Trial; compare: boolean }) {
         ))}
       </div>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted" aria-live="polite">{milestones[stage][2]}</p>
-      <p className="my-4 leading-relaxed">{trial.context}</p>
+      <dl className="my-4 space-y-3">
+        <div>
+          <dt className={label}>Study population</dt>
+          <dd className="mt-1 leading-relaxed">{trial.context}</dd>
+        </div>
+        <div>
+          <dt className={label}>Primary outcomes</dt>
+          <dd className="mt-1 leading-relaxed">{trial.endpoint}</dd>
+        </div>
+      </dl>
       <div className="mb-2 border-l-2 border-[var(--crest-coral)] pl-3">
         <h3 className={label}>Reading the results</h3>
         <p className="mt-1 leading-relaxed text-ink-muted">{trial.limitation}</p>
@@ -76,13 +85,14 @@ export default function Timeline() {
     const chosen = active === t
     return (
       <button type="button" key={t.nct} ref={chosen ? current : undefined} aria-pressed={chosen}
-        aria-description={'Phase ' + t.phase + ', ' + t.start + ' to ' + t.primary + ', citation year ' + t.year}
+        aria-describedby={'dates-' + t.nct}
         className={row + ' cursor-pointer hover:bg-fill aria-pressed:bg-fill aria-pressed:text-accent ' +
           (!pair && !expanded && (index < offset || index >= offset + 5) ? 'hidden lg:grid' : 'grid')}
         onClick={() => {
           setSelected(t.nct)
           if (window.matchMedia('(width < 64rem)').matches) detail.current?.focus()
         }}>
+        <span hidden id={'dates-' + t.nct}>Phase {t.phase}, {t.start} to {t.primary}, citation year {t.year}</span>
         <span className="flex flex-wrap items-center justify-between gap-x-1 pr-2">
           {t.name}
           {pair && !t.name.endsWith('phase ' + t.phase) && <span aria-hidden="true" className="text-xs text-ink-muted">P{t.phase}</span>}

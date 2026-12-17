@@ -67,12 +67,56 @@ describe('workspace evidence map', () => {
   })
 })
 
+// Reviewed ClinicalTrials.gov references matched to PubMed by PMID and DOI.
+// Trial name, registry ID, primary PMID, linked secondary PMID (if present).
+const reviewed = [
+  ['STEP 1', 'NCT03548935', '33567185', ''],
+  ['STEP 2', 'NCT03552757', '33667417', ''],
+  ['STEP 3', 'NCT03611582', '33625476', ''],
+  ['SELECT', 'NCT03574597', '37952131', '38796653'],
+  ['FLOW', 'NCT03819153', '38785209', ''],
+  ['SURMOUNT-5', 'NCT05822830', '40353578', ''],
+  ['SURPASS-2', 'NCT03987919', '34170647', ''],
+  ['SURMOUNT-1', 'NCT04184622', '35658024', ''],
+  ['SURMOUNT-2', 'NCT04657003', '37385275', ''],
+  ['SUMMIT', 'NCT04847557', '39555826', '39551891'],
+  ['Retatrutide phase 2', 'NCT04881760', '37366315', ''],
+  ['Retatrutide T2D', 'NCT04867785', '37385280', ''],
+  ['TRIUMPH-4', 'NCT05931367', '43001755', ''],
+  ['STEP 4', 'NCT03548987', '33755728', ''],
+  ['STEP 5', 'NCT03693430', '36216945', ''],
+  ['STEP 8', 'NCT04074161', '35015037', ''],
+  ['STEP TEENS', 'NCT04102189', '36322838', ''],
+  ['STEP-HFpEF', 'NCT04788511', '37622681', ''],
+  ['STEP-HFpEF DM', 'NCT04916470', '38587233', ''],
+  ['SURPASS-1', 'NCT03954834', '34186022', ''],
+  ['SURPASS-3', 'NCT03882970', '34370970', '35468325'],
+  ['SURPASS-4', 'NCT03730662', '34672967', '36152639'],
+  ['SURPASS-5', 'NCT04039503', '35133415', ''],
+  ['SURPASS-6', 'NCT04537923', '37786396', ''],
+  ['SURMOUNT-3', 'NCT04657016', '37840095', ''],
+  ['SURMOUNT-4', 'NCT04660643', '38078870', '41284285'],
+  ['TRANSCEND-T2D-1', 'NCT06354660', '42250575', ''],
+  ['TRIUMPH-1', 'NCT05929066', '42814954', ''],
+] as const
+
 describe('expanded study coverage', () => {
   const entries = studies.map(s => ({ kind: 'article' as const, value: s.pmid, title: s.title, note: '' }))
 
+  it.each(reviewed)('keeps the reviewed paper roles for %s', (name, nct, pmid, secondary) => {
+    const study = connectedStudy({ kind: 'trial', value: nct })
+    expect(study).toMatchObject({ name, pmid })
+    expect(study?.secondary?.pmid ?? '').toBe(secondary)
+  })
+
+  it('never counts a linked secondary publication twice', () => {
+    const ids = studies.flatMap(s => s.secondary ? [s.pmid, s.secondary.pmid] : [s.pmid])
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
   it('pairs each registration with a unique primary paper', () => {
-    expect(new Set(studies.map(s => s.nct)).size).toBe(13)
-    expect(new Set(studies.map(s => s.pmid)).size).toBe(13)
+    expect(new Set(studies.map(s => s.nct)).size).toBe(28)
+    expect(new Set(studies.map(s => s.pmid)).size).toBe(28)
     for (const s of studies) {
       expect(connectedStudy({ kind: 'trial', value: s.nct })).toBe(s)
       if (s.secondary) expect(connectedStudy({ kind: 'article', value: s.secondary.pmid })).toBeUndefined()
@@ -82,7 +126,7 @@ describe('expanded study coverage', () => {
   it('combines filters and retains both arms of shared trials', () => {
     const filters = { compound: 'tirzepatide', phase: '3', area: 'Diabetes' }
     const result = evidenceMap(entries, filters)
-    expect(result.trials.map(t => t.name)).toEqual(['SURPASS-2'])
+    expect(result.trials.map(t => t.name)).toEqual(['SURPASS-2', 'SURPASS-1', 'SURPASS-3', 'SURPASS-4', 'SURPASS-5', 'SURPASS-6'])
     expect(result.compounds).toEqual(['semaglutide', 'tirzepatide'])
     expect(evidenceMap(entries, { ...filters, phase: '2' }).trials).toEqual([])
     expect(evidenceMap(entries, { ...filters, compound: 'retatrutide', phase: '2' }).trials[0].pmid).toBe('37385280')
