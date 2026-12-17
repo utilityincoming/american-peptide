@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 
 function subscribe(update: () => void) {
   window.addEventListener('popstate', update)
@@ -26,7 +26,18 @@ export function pushAtlasView(href: string, replace = false) {
 let documentEntryUsed = false
 const scrollKey = () => 'atlas-scroll:' + location.pathname + location.search
 
-export function useScrollMemory() {
+function restore() {
+  let stored: string | null = null
+  try { stored = sessionStorage.getItem(scrollKey()) } catch { /* storage unavailable */ }
+  if (stored === null || location.hash) return
+  const y = Number(stored)
+  if (Number.isFinite(y) && y > 0) requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }))
+}
+
+// `ready` is false while a view is still rendering rows in the background (the gallery
+// paints its first cards, then the rest); the restore waits so the page is tall enough.
+export function useScrollMemory(ready = true) {
+  const pending = useRef(false)
   useEffect(() => {
     let frame = 0
     const save = () => {
@@ -34,13 +45,6 @@ export function useScrollMemory() {
       frame = requestAnimationFrame(() => {
         try { sessionStorage.setItem(scrollKey(), String(Math.round(scrollY))) } catch { /* storage unavailable */ }
       })
-    }
-    const restore = () => {
-      let stored: string | null = null
-      try { stored = sessionStorage.getItem(scrollKey()) } catch { /* storage unavailable */ }
-      if (stored === null || location.hash) return
-      const y = Number(stored)
-      if (Number.isFinite(y) && y > 0) requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }))
     }
     // A click that leaves this view marks it, so a client-side Back (which remounts the
     // view without a navigation entry of its own) restores, while a fresh visit does not.
@@ -59,7 +63,7 @@ export function useScrollMemory() {
     } catch { /* storage unavailable */ }
     const restoredLoad = !documentEntryUsed && (entry?.type === 'back_forward' || entry?.type === 'reload')
     documentEntryUsed = true
-    if (returning || restoredLoad) restore()
+    if (returning || restoredLoad) pending.current = true
     document.addEventListener('click', leave, true)
     const onShow = (event: PageTransitionEvent) => { if (event.persisted) restore() }
     window.addEventListener('scroll', save, { passive: true })
@@ -73,4 +77,9 @@ export function useScrollMemory() {
       document.removeEventListener('click', leave, true)
     }
   }, [])
+  useEffect(() => {
+    if (!ready || !pending.current) return
+    pending.current = false
+    restore()
+  }, [ready])
 }
