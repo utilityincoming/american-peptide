@@ -30,3 +30,31 @@ export function yearPosition(date: string) {
   const start = Date.UTC(year, 0)
   return year + (Date.parse(date) - start) / (Date.UTC(year + 1, 0) - start)
 }
+
+export const compounds = [...new Set(trials.flatMap(t => t.compounds))]
+export const phases = [...new Set(trials.map(t => t.phase))].sort()
+
+export function comparisonFrom(search: string) {
+  const params = new URLSearchParams(search)
+  const pair = params.get('compare')?.split(',')
+  if (!pair || pair.length !== 2 || pair[0] === pair[1] || !pair.every(c => compounds.includes(c))) return null
+
+  const [left, right] = pair
+  const phase = params.get('phase') ?? ''
+  return { left, right, phase: phases.includes(phase) ? phase : '' }
+}
+
+export function compareTrials(left: string, right: string, phase: string) {
+  const shared: Trial[] = []
+  const first: Trial[] = []
+  const second: Trial[] = []
+  for (const trial of trials) {
+    if (phase && trial.phase !== phase) continue
+    const a = trial.compounds.includes(left)
+    const b = trial.compounds.includes(right)
+    if (a && b) shared.push(trial)
+    else if (a) first.push(trial)
+    else if (b) second.push(trial)
+  }
+  return { shared, first, second }
+}
