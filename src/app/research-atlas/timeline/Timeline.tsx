@@ -1,0 +1,152 @@
+'use client'
+
+import Link from 'next/link'
+import { useRef, useState } from 'react'
+import Sources from './Sources'
+import { trials, yearPosition, type Trial } from './trials'
+
+const first = Number(trials[0].start.slice(0, 4))
+const last = Math.max(...trials.map(t => t.year))
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i)
+const compounds = [...new Set(trials.flatMap(t => t.compounds))]
+const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const position = (year: number) => (year - first) * 100 / years.length + '%'
+const row = 'min-h-11 w-full grid-cols-[40%_1fr] items-center border-b border-hairline px-2 text-left text-sm sm:grid-cols-[32%_1fr]'
+const label = 'text-xs font-semibold uppercase tracking-wide text-ink-muted'
+
+function StudyDetails({ trial }: { trial: Trial }) {
+  const [stage, setStage] = useState(1)
+  const milestones = [
+    ['Study start', date.format(Date.parse(trial.start)), 'The first participant enrolled in the study.'],
+    ['Primary completion', date.format(Date.parse(trial.primary)), 'Researchers collected the final data for the primary outcome. Follow-up may have continued.'],
+    ['Citation year', trial.year, 'The diamond marks the citation year. It does not indicate the exact publication date.'],
+  ] as const
+  return (
+    <>
+      <p className={label}>{trial.name} · Phase {trial.phase} · {trial.comparator}</p>
+      <h2 className="mt-3 font-serif text-2xl leading-tight tracking-tight sm:text-3xl">{trial.title}</h2>
+      <p className="mt-2 text-sm text-ink-muted">{trial.journal} · {trial.year}</p>
+      <div className="flex flex-wrap gap-x-4">
+        {trial.compounds.map(slug => (
+          <Link key={slug} href={'/catalog/' + slug} className="inline-flex min-h-11 items-center text-sm text-accent capitalize hover:underline">{slug} →</Link>
+        ))}
+      </div>
+      <div role="group" aria-label="Study milestones" className="mt-3 grid grid-cols-[1fr_1.3fr_1fr]">
+        {milestones.map(([key, value], i) => (
+          <button key={key} type="button" aria-pressed={i === stage} onClick={() => setStage(i)}
+            className="cursor-pointer border-b-2 border-hairline py-2 text-sm hover:bg-fill aria-pressed:border-accent aria-pressed:bg-fill aria-pressed:text-accent">
+            <span className="block text-xs font-medium">{key}</span>{value}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted" aria-live="polite">{milestones[stage][2]}</p>
+      <p className="my-4 leading-relaxed">{trial.context}</p>
+      <div className="mb-2 border-l-2 border-[var(--crest-coral)] pl-3">
+        <h3 className={label}>Reading the results</h3>
+        <p className="mt-1 leading-relaxed text-ink-muted">{trial.limitation}</p>
+      </div>
+      <Sources trial={trial} />
+    </>
+  )
+}
+
+export default function Timeline() {
+  const [compound, setCompound] = useState('')
+  const [year, setYear] = useState('')
+  const [secondary, setSecondary] = useState(false)
+  const [selected, setSelected] = useState('NCT05822830')
+  const [expanded, setExpanded] = useState(false)
+  const detail = useRef<HTMLElement>(null)
+  const current = useRef<HTMLButtonElement>(null)
+  const rows = trials.filter(t => (!compound || t.compounds.includes(compound)) &&
+    (!year || t.year === Number(year)) && (!secondary || t.secondary))
+  const active = rows.find(t => t.nct === selected) ?? rows[0]
+  const offset = Math.max(0, Math.min(rows.indexOf(active) - 2, rows.length - 5))
+
+  return (
+    <>
+      <div className="my-5 flex flex-wrap items-center justify-between gap-x-3 border-y border-hairline text-sm">
+        <div role="group" aria-label="Compound" className="flex w-full flex-wrap justify-between gap-x-2 sm:w-auto sm:gap-x-5">
+          {['', ...compounds].map(slug => (
+            <button type="button" key={slug} aria-pressed={compound === slug} onClick={() => setCompound(slug)}
+              className="min-h-11 cursor-pointer border-b-2 border-transparent capitalize hover:underline aria-pressed:border-[var(--crest-coral)] aria-pressed:text-accent">
+              {slug || 'All'}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 py-1">
+          <select className="min-h-11 rounded-md border border-hairline bg-panel px-2" aria-label="Citation year" value={year} onChange={e => setYear(e.target.value)}>
+            <option value="">All years</option>
+            {years.filter(y => trials.some(t => t.year === y)).reverse().map(y => <option key={y}>{y}</option>)}
+          </select>
+          <label className="flex min-h-11 cursor-pointer items-center gap-2">
+            <input type="checkbox" checked={secondary} onChange={e => setSecondary(e.target.checked)} />
+            Linked secondary analysis
+          </label>
+        </div>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+        <section aria-label="Trial chronology">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm">
+            <strong role="status">{rows.length} {rows.length === 1 ? 'trial' : 'trials'}</strong>
+            {rows.length > 5 && (
+              <button type="button" aria-expanded={expanded} aria-controls="trial-list" onClick={() => setExpanded(!expanded)} className="min-h-11 text-accent lg:hidden">
+                {expanded ? 'Collapse list' : 'Expand list'}
+              </button>
+            )}
+            <div className="flex w-full flex-wrap items-center gap-x-2 text-xs text-ink-muted sm:w-auto">
+              <span className="h-1 w-5 rounded-full bg-[var(--crest-wave)]" />Start to primary completion
+              <span className="ml-1 size-2 rotate-45 bg-[var(--crest-coral)]" />Citation year
+            </div>
+          </div>
+          <div className={'grid ' + row} aria-hidden="true">
+            <span className={label}>Trial</span>
+            <div className="relative flex items-center text-xs text-ink-muted">
+              {years.map((y, i) => i % 2 === 0 && <span key={y} className="absolute -translate-x-1/2" style={{ left: position(y + .5) }}>{y}</span>)}
+            </div>
+          </div>
+          <div id="trial-list">
+            {rows.map((t, index) => {
+              const start = yearPosition(t.start)
+              const end = yearPosition(t.primary)
+              const chosen = active === t
+              return (
+                <button type="button" key={t.nct} ref={chosen ? current : undefined} aria-pressed={chosen}
+                  aria-label={t.name + ', ' + t.start + ' to ' + t.primary + ', citation year ' + t.year}
+                  className={row + ' cursor-pointer hover:bg-fill aria-pressed:bg-fill aria-pressed:text-accent ' +
+                    (!expanded && (index < offset || index >= offset + 5) ? 'hidden lg:grid' : 'grid')}
+                  onClick={() => {
+                    setSelected(t.nct)
+                    if (window.matchMedia('(width < 64rem)').matches) detail.current?.focus()
+                  }}>
+                  {t.name}
+                  <span className="relative flex h-full items-center" aria-hidden="true">
+                    {years.map(y => <span key={y} className="absolute h-full border-l border-hairline" style={{ left: position(y + .5) }} />)}
+                    <span className="absolute h-1.5 rounded-full bg-[var(--crest-wave)]" style={{ left: position(start), width: (end - start) * 100 / years.length + '%' }} />
+                    <span className="absolute size-2.5 -translate-x-1/2 rotate-45 bg-[var(--crest-coral)]" style={{ left: position(t.year + .5) }} />
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+          {!active && (
+            <div className="py-4">
+              <p>No trials match these filters.</p>
+              <button type="button" className="min-h-11 cursor-pointer text-accent" onClick={() => {
+                setCompound('')
+                setYear('')
+                setSecondary(false)
+              }}>Show all trials</button>
+            </div>
+          )}
+        </section>
+        {active && (
+          <article ref={detail} tabIndex={-1} className="min-w-0 scroll-mt-20 border-t-2 border-[var(--crest-wave)] pt-4">
+            <StudyDetails trial={active} />
+            <button type="button" className="min-h-11 text-accent lg:hidden" onClick={() => current.current?.focus()}>↑ Back to trials</button>
+          </article>
+        )}
+      </div>
+    </>
+  )
+}
