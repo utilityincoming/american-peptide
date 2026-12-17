@@ -9,7 +9,7 @@ export default function TrustSignalMatrix({ vendor, children }: { vendor: Vendor
   const lab = vendor.trust.namedLab
   rows.push({ label: 'Named laboratory', status: lab ?? 'Undocumented', filled: lab ? 14 : 0 })
   return <details className="group/checks mb-2 tabular-nums rounded-md border border-hairline px-3 py-2">
-    <summary className="cursor-pointer text-small font-semibold">
+    <summary className="cursor-pointer py-3 text-small font-semibold">
       <span className="group-open/checks:hidden">Show all {rows.length} checks</span>
       <span className="hidden group-open/checks:inline">Compact summary</span>
       <span className="sr-only"> for {vendor.name}</span>

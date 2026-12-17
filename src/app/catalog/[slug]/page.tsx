@@ -403,7 +403,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       <section className={intro ? 'hero-band atlantic-band atlantic-hero' : incretin ? 'hero-band bg-wash' : 'hero-band'}>
         <MonographTitle intro={intro} record={record} view={view} facts={keyFacts} verification={verifiedStamp}>
           {incretin && (
-            <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-small text-ink-muted">
+            <nav aria-label="Breadcrumb" className="mb-1 flex flex-wrap items-center gap-x-2 text-small text-ink-muted [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
               <Link href="/">Home</Link> / <Link href={parent.path}>{parent.name}</Link> /
               <span aria-current="page">{peptide.name}</span>
             </nav>
@@ -412,7 +412,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             <div className="min-w-0 wrap-anywhere">
               <p className="mb-2 flex flex-wrap gap-x-3 text-micro text-ink-muted">
                 {peptide.categories.map((cat) => (
-                  <Link key={cat} href={`/catalog/category/${cat}`} data-science-category={cat} className="hover:text-accent hover:underline">
+                  <Link key={cat} href={`/catalog/category/${cat}`} data-science-category={cat} className="relative after:absolute after:inset-x-0 after:-inset-y-3.5 after:content-[''] hover:text-accent hover:underline">
                     {CATEGORIES.find((c) => c.id === cat)?.label ?? cat}
                   </Link>
                 ))}
@@ -460,7 +460,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </dl>
               {incretin && art && (
                 <details className="mt-3 text-small">
-                  <summary className="cursor-pointer text-accent">Ideal helical projection</summary>
+                  <summary className="cursor-pointer py-3 text-accent">Ideal helical projection</summary>
                   <HelixHero sequence={art.seed} name={peptide.name} mass={keyFacts[0][1]} length={keyFacts[1][1]} />
                 </details>
               )}
@@ -567,14 +567,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       href={`https://pubchem.ncbi.nlm.nih.gov/compound/${registry.cid}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-small font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-11 items-center gap-1 text-small font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Verify on PubChem · CID {registry.cid}
                       <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
                     </a>
                     <Link
                       href="/methodology"
-                      className="inline-flex items-center gap-1 text-small text-ink-faint transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1 text-small text-ink-faint transition-colors hover:text-accent"
                     >
                       How we verify
                       <ArrowRight className="h-3 w-3" />
@@ -588,7 +588,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 {!preset && (
                   <Link
                     href={calcHandoffHref}
-                    className="group inline-flex items-center gap-1.5 text-small font-medium text-accent transition-colors hover:underline"
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-accent transition-colors hover:underline"
                   >
                     <Syringe className="h-3.5 w-3.5 shrink-0" />
                     Open in reconstitution calculator
@@ -597,7 +597,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 )}
                 <AgentQuestion
                   {...agentHandoff}
-                  className="group inline-flex items-center gap-1.5 text-small font-medium text-accent transition-colors hover:underline"
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-accent transition-colors hover:underline"
                 >
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   Research {peptide.name} in Peptide Agent
@@ -605,12 +605,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 </AgentQuestion>
                 <Link
                   href={`https://github.com/utilityincoming/american-peptide/issues/new?template=citation-correction.yml&slug=${encodeURIComponent(peptide.slug)}`}
-                  className="group inline-flex items-center gap-1.5 text-small text-ink-faint transition-colors hover:text-accent"
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-small text-ink-faint transition-colors hover:text-accent"
                 >
                   <Flag className="h-3.5 w-3.5 shrink-0 text-ink-faint group-hover:text-accent" />
                   Suggest correction on GitHub
                 </Link>
-                <Link href={correctionHref} className="text-small text-ink-muted underline">
+                <Link href={correctionHref} className="inline-flex min-h-11 items-center text-small text-ink-muted underline">
                   Use the contact form
                 </Link>
               </div>
@@ -723,7 +723,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </p>
               {(peptide.synthesisDifficulty ||
                 (peptide.syntheticFeatures && peptide.syntheticFeatures.length > 0)) && (
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small text-ink-muted">
+                <p className="mt-3 flex flex-wrap items-center gap-x-4 text-small text-ink-muted [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
                   {peptide.synthesisDifficulty && (
                     <span title="Relative difficulty of synthesizing and purifying to a genuine spec">
                       {SYNTHESIS_DIFFICULTY_LABEL[peptide.synthesisDifficulty]} synthesis
@@ -780,9 +780,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                     return (
                       <li key={area} className="border-t border-hairline py-2.5 text-small text-ink">
                         {specific ? (
-                          <Link href={specific[0]} className="text-accent underline-offset-4 hover:underline">{specific[1]}</Link>
+                          <Link href={specific[0]} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">{specific[1]}</Link>
                         ) : guide ? (
-                          <Link href={`/research-areas/${guide.slug}`} className="text-accent underline-offset-4 hover:underline">
+                          <Link href={`/research-areas/${guide.slug}`} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">
                             {area} research
                           </Link>
                         ) : (
@@ -887,7 +887,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   Record the diluent volume and confirm the final solution volume in milliliters.
                   Divide mass by final volume to obtain concentration in mg/mL.
                 </p>
-                <Link href={calcHandoffHref} className="text-small text-accent underline">
+                <Link href={calcHandoffHref} className="inline-flex min-h-11 items-center text-small text-accent underline">
                   Open the {peptide.name.toLowerCase()} reconstitution calculator
                 </Link>
               </Block>
@@ -911,9 +911,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                         {f.a}
                       </p>
                       {f.sources && (
-                        <div className="flex flex-wrap gap-x-4 gap-y-2 pb-4 text-small">
+                        <div className="flex flex-wrap gap-x-4 pb-4 text-small">
                           {f.sources.map(source => (
-                            <a key={source.href} href={source.href} className="text-accent underline underline-offset-4">
+                            <a key={source.href} href={source.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
                               {source.label}
                             </a>
                           ))}
@@ -956,7 +956,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {(incretin || related.length > 0) && (
               <Block id="related" title="Related peptides">
                 {incretin && (
-                  <div className="flex flex-wrap gap-3 text-small text-accent underline">
+                  <div className="flex flex-wrap gap-x-3 text-small text-accent underline [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
                     <Link href="/glp-1">All GLP-1 compounds</Link>
                     {[...incretins.map(item => item.slug), ...relatedMetabolicSlugs]
                       .filter(slug => slug !== peptide.slug)
@@ -1034,7 +1034,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                   <Link
                     href={calcHandoffHref}
-                    className="group mt-4 inline-flex items-center gap-1.5 text-small font-medium text-accent"
+                    className="group mt-4 inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-accent"
                   >
                     Open in the reconstitution calculator
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -1114,7 +1114,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       href={r.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-8 items-center gap-1.5 text-small text-ink transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-small text-ink transition-colors hover:text-accent"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-accent" />
                       {r.label}
@@ -1144,7 +1144,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
         </div>
         <CitationExportBar snapshot={{ title: peptide.name, path: `/catalog/${peptide.slug}`, references: [...references, ...latest.trials.map(t => ({ label: t.title, href: t.url })), ...latest.articles.map(a => ({ label: a.title, href: a.url }))], summary: { sequence: peptide.sequence, molecularWeightDa: peptide.molecularWeight, verification } }} />
         {incretin && (
-          <nav aria-label="Programmatic access" className="my-5 flex flex-wrap gap-x-4 gap-y-2 text-small">
+          <nav aria-label="Programmatic access" className="my-5 flex flex-wrap gap-x-4 text-small [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
             {referenceEndpoints.map(({ href, label }) => (
               <a key={href} className="text-accent underline" href={href}>{label}</a>
             ))}

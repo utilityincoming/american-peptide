@@ -23,7 +23,7 @@ export default function StudyLinks({ slugs }: { slugs: string[] }) {
         {related.map(study => (
           <div key={study.nct} className="flex flex-wrap items-center justify-between gap-x-5 border-t border-hairline py-2">
             <div>
-              <a className="text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${study.pmid}/`}>{study.name} · PMID {study.pmid}</a>
+              <a className="inline-flex min-h-11 items-center text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${study.pmid}/`}>{study.name} · PMID {study.pmid}</a>
               <p className="text-ink-muted">{study.area} · Phase {study.phase} · {study.comparator}</p>
             </div>
             <SaveResearch kind="article" title={study.title} value={study.pmid} studyName={study.name} />

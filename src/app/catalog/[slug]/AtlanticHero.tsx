@@ -1521,7 +1521,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
             <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
               <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
-              <a href="#specification" className="rounded-sm border border-current/50 px-2 py-1 hover:underline">
+              <a href="#specification" className="relative rounded-sm border border-current/50 px-2 py-1 after:absolute after:inset-x-0 after:-inset-y-3.5 after:content-[''] hover:underline">
                 {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}
               </a>
             </div>
@@ -1595,7 +1595,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           <div>
             <p className="text-micro text-accent">Evidence · {intro.study}</p>
             <p>{intro.evidence}</p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <div className="flex flex-wrap gap-x-4 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
               <a href={source} title={paper?.title}>
                 PubMed{paper?.year && ' · ' + paper.year} · PMID {intro.pmid} ↗
               </a>
@@ -1612,7 +1612,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
               <a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks">compounding safety review ↗</a>.
             </p>
           )}
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <div className="flex flex-wrap gap-x-4 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
             {approval?.source?.href && <a href={approval.source.href}>Drugs@FDA ↗</a>}
             {policy?.source?.href && <a href={policy.source.href}>{policy.source.label === 'FDA drug shortages' ? policy.source.label : policy.label + ' source'} ↗</a>}
           </div>
@@ -1630,7 +1630,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
       <div className="atlantic-footer">
         {verification}
         <details>
-          <summary className="cursor-pointer text-sm text-accent">Aliases, evidence breakdown &amp; related research</summary>
+          <summary className="cursor-pointer py-3 text-sm text-accent">Aliases, evidence breakdown &amp; related research</summary>
           <div className="mt-4 rounded-md bg-surface p-4 text-ink sm:p-6">
             <p className="mb-4 text-sm">The evidence floor shows the lowest level of evidence supporting the main research findings. It excludes chemical identity and community presets.</p>
             {children}

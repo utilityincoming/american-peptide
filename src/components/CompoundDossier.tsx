@@ -61,7 +61,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
                   <th scope="row" className="py-2 pr-4 font-medium text-ink-muted">{r.label}</th>
                   <td className={`py-2 pr-4 ${r.unavailable ? 'italic text-ink-muted' : 'text-ink'} ${r.mono ? 'break-all font-mono' : ''}`}>
                     {r.href ? (
-                      <a href={r.href} className="text-accent underline underline-offset-2" rel="noopener">{r.display}</a>
+                      <a href={r.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2" rel="noopener">{r.display}</a>
                     ) : (
                       r.display
                     )}
@@ -69,7 +69,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
                   </td>
                   <td className="py-2 text-small text-ink-muted">
                     {r.source?.href ? (
-                      <a href={r.source.href} className="underline underline-offset-2 hover:text-accent" rel="noopener">{r.source.label}</a>
+                      <a href={r.source.href} className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-accent" rel="noopener">{r.source.label}</a>
                     ) : (
                       r.source?.label ?? ''
                     )}
@@ -118,7 +118,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
               attached to specific claims, so no validation tier is shown.
             </p>
             <details>
-              <summary className="cursor-pointer text-small text-accent">Show {view.literature.items.length} PubMed records</summary>
+              <summary className="cursor-pointer py-3 text-small text-accent">Show {view.literature.items.length} PubMed records</summary>
               <ul className="mt-2 space-y-1 text-small">
                 {view.literature.items.map((a) => (
                   <li key={a.pmid}>
@@ -152,13 +152,13 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
                   {compare.map((c) => (
                     <tr key={c.slug} className="border-b border-hairline">
                       <th scope="row" className="py-2 pr-4 font-medium">
-                        <Link href={`/catalog/${c.slug}`} className="text-accent underline underline-offset-2">{c.name}</Link>
+                        <Link href={`/catalog/${c.slug}`} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">{c.name}</Link>
                       </th>
                       <td className="break-all py-2 pr-4 font-mono text-ink">{c.formula}</td>
                       <td className="py-2 pr-4 text-ink">{c.weight}</td>
                       <td className="py-2 pr-4 text-ink">{c.approval}</td>
                       <td className="py-2">
-                        <Link href={c.href} className="text-accent underline underline-offset-2">
+                        <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
                           Compare {view.name} with {c.name}
                         </Link>
                       </td>

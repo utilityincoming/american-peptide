@@ -33,7 +33,7 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
 
       <SynthesisPipelineSvg peptide={peptide} />
 
-      <details><summary className="mb-4 cursor-pointer text-small font-medium">Stage details and references</summary><ol className="relative space-y-5 border-l border-hairline pl-6">
+      <details><summary className="mb-4 cursor-pointer py-3 text-small font-medium">Stage details and references</summary><ol className="relative space-y-5 border-l border-hairline pl-6">
         {story.beats.map((beat, i) => {
           const Icon = ICONS[beat.icon] ?? Cpu
           return (
@@ -43,7 +43,7 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
               </span>
               <Link
                 href={`/synthesis#${beat.stage}`}
-                className="group inline-flex items-center gap-1.5 text-small font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+                className="group inline-flex min-h-11 items-center gap-1.5 text-small font-semibold tracking-tight text-ink transition-colors hover:text-accent"
               >
                 {beat.title}
                 <ArrowRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -58,7 +58,7 @@ export default function PeptideStory({ peptide }: { peptide: Peptide }) {
 
       <Link
         href="/synthesis"
-        className="group mt-6 inline-flex items-center gap-1.5 text-small font-medium text-accent"
+        className="group mt-6 inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-accent"
       >
         Walk the full synthesis pipeline
         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -8,7 +8,7 @@ import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
 
 function CatalogReturnLink({ href }: { href: string }) {
-  return <Link href={href} className="text-accent underline underline-offset-4">{href === '/catalog' ? 'Browse catalog' : 'Back to results'}</Link>
+  return <Link href={href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{href === '/catalog' ? 'Browse catalog' : 'Back to results'}</Link>
 }
 
 function FilteredReturnLink({ slug }: { slug: string }) {
@@ -25,10 +25,10 @@ export default function MonographCatalogActions({ slug }: { slug: string }) {
       <FilteredReturnLink slug={slug} />
     </Suspense>
     <button type="button" aria-pressed={included} disabled={full}
-      className="rounded-md border border-hairline-strong px-3 py-1.5 text-ink aria-pressed:border-accent disabled:text-ink-muted"
+      className="min-h-11 rounded-md border border-hairline-strong px-3 py-1.5 text-ink aria-pressed:border-accent disabled:text-ink-muted"
       onClick={() => setSelected(included ? selected.filter(id => id !== slug) : [...selected, slug])}>
       {included ? 'Remove from comparison' : full ? 'Comparison full (4)' : 'Add to comparison'}
     </button>
-    {selected.length >= 2 && <Link className="font-medium text-accent underline" href={comparisonHref(selected)}>Compare {selected.length} compounds</Link>}
+    {selected.length >= 2 && <Link className="inline-flex min-h-11 items-center font-medium text-accent underline" href={comparisonHref(selected)}>Compare {selected.length} compounds</Link>}
   </nav>
 }

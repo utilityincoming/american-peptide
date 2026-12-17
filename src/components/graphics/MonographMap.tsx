@@ -30,7 +30,7 @@ export function MonographMap({ slug, captionId, interactive, caption }: { slug: 
         <div className="map-palette monograph-map overflow-hidden rounded-md border border-hairline">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-panel px-3 py-2 sm:px-4 sm:py-3">
             <span className="text-micro text-ink-muted">{caption && <b className="journal-index">Fig. 1</b>} Molecular map</span>
-            <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
+            <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="inline-flex min-h-11 items-center text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
           </div>
           <MapZoom entry={{ slug, name, path, formula, mass, cid }} elements={elements}>
             <svg className="block w-full" viewBox="0 0 480 280" role="img"
@@ -101,9 +101,9 @@ export function RelatedStructures({ slug }: { slug: string }) {
             <div key={id} className="flex items-center gap-3 rounded-md border border-hairline bg-panel p-2 hover:border-accent">
               <LocalImage src={entry.path + '-thumb.svg'} width={56} height={56} alt="" className="shrink-0 rounded-sm" />
               <div className="min-w-0 wrap-anywhere">
-                <Link className="font-semibold hover:underline" href={'/catalog/' + id}>{entry.name}</Link>
+                <Link className="inline-flex min-h-11 items-center font-semibold hover:underline" href={'/catalog/' + id}>{entry.name}</Link>
                 <p className="text-xs text-ink-muted">{label}</p>
-                <Link href={mapHref([slug, id])} className="inline-flex min-h-8 items-center text-sm font-medium text-accent hover:underline">
+                <Link href={mapHref([slug, id])} className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">
                   Compare maps<span className="sr-only"> with {entry.name}</span> →
                 </Link>
               </div>

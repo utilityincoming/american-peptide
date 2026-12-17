@@ -67,7 +67,7 @@ function PartnerCard({ variant, slug, compoundName, vialSize, ruled }: Props) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         {ruled ? <strong className="text-small font-semibold uppercase tracking-[0.14em]">Partner · Amino Club</strong> : <strong>Amino Club</strong>}
         <details className="text-small text-ink-muted">
-          <summary className="cursor-pointer underline">Partner disclosure</summary>
+          <summary className="cursor-pointer py-3 underline">Partner disclosure</summary>
           <p className="mt-1 max-w-xs">American Peptide may earn a commission when you use this link or code.</p>
         </details>
       </div>
@@ -75,11 +75,11 @@ function PartnerCard({ variant, slug, compoundName, vialSize, ruled }: Props) {
         : variant === 'calculator' && vialSize ? `Working with a ${vialSize} mg vial? Check available sizes and the lot-specific COA at Amino Club.`
         : 'Match the vial lot to its third-party certificate and review the reported purity before sourcing.'}</p>
       <div className={ruled ? 'flex flex-col items-start' : 'flex flex-wrap items-center gap-3'}>
-        {online ? <a className={ruled ? 'inline-flex min-h-8 items-center font-semibold text-accent underline' : 'font-semibold text-accent underline'} href={handoffUrl(variant, slug)}
+        {online ? <a className={ruled ? 'inline-flex min-h-11 items-center font-semibold text-accent underline' : 'font-semibold text-accent underline'} href={handoffUrl(variant, slug)}
           target="_blank" rel="sponsored noopener noreferrer" onClick={() => trackHandoff('partner_redirect_clicked', variant, slug)}>
           {action} <span aria-hidden="true">↗</span>
         </a> : <span>Offline. Reconnect to open Amino Club.</span>}
-        <button type="button" onClick={copy} className={ruled ? 'min-h-8 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'rounded-sm border border-hairline px-3 py-1.5'}>
+        <button type="button" onClick={copy} className={ruled ? 'min-h-11 text-left underline decoration-hairline underline-offset-4 hover:decoration-current' : 'min-h-11 rounded-sm border border-hairline px-3 py-1.5'}>
           Copy code: <span className="select-all font-scientific">{partnerCode}</span>
         </button>
         <span role="status" className="text-small">{notice}</span>

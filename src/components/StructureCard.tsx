@@ -99,7 +99,7 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
       <div className="relative isolate grid min-h-44 place-items-center px-3 py-2">
         {schematic ? <div className="w-full pt-9">{specimen()}</div> : specimen()}
         {(hasImage || (schematic && validCid)) && (
-          <button ref={trigger} type="button" className="scientific-badge absolute right-2 top-2 min-h-8 bg-panel text-accent"
+          <button ref={trigger} type="button" className="scientific-badge absolute right-2 top-2 min-h-11 bg-panel text-accent"
             aria-label={`Zoom 2D structure of ${name}`} aria-haspopup="dialog" {...{ commandfor: dialogId, command: 'show-modal' }}
             onClick={event => { event.preventDefault(); dialog.current?.showModal() }}>
             <Maximize2 aria-hidden="true" focusable="false" className="h-3.5 w-3.5" /> Zoom
@@ -125,7 +125,7 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
         </dl>
         {validCid && (
           <a href={`${PUBCHEM}/compound/${validCid}`} target="_blank" rel="noopener noreferrer"
-            className="scientific-badge mt-3 min-h-8 text-accent underline underline-offset-2" aria-label={`View NIH PubChem compound CID ${validCid}`}>
+            className="scientific-badge mt-3 min-h-11 text-accent underline underline-offset-2" aria-label={`View NIH PubChem compound CID ${validCid}`}>
             CID {validCid} <ArrowUpRight aria-hidden="true" focusable="false" className="h-3.5 w-3.5" />
           </a>
         )}
@@ -136,7 +136,7 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
           className="fixed inset-0 m-auto max-h-[90dvh] w-[min(92vw,680px)] overflow-auto rounded-md border border-hairline bg-panel p-4 text-ink backdrop:bg-black/65">
           <div className="mb-3 flex items-start justify-between gap-3">
             <h3 className="text-h3 font-semibold" id={heading}>{name} · 2D structure</h3>
-            <button type="button" className="scientific-badge min-h-8 shrink-0" {...{ commandfor: dialogId, command: 'close' }} onClick={event => { event.preventDefault(); dialog.current?.close() }}>
+            <button type="button" className="scientific-badge min-h-11 shrink-0" {...{ commandfor: dialogId, command: 'close' }} onClick={event => { event.preventDefault(); dialog.current?.close() }}>
               <X aria-hidden="true" focusable="false" className="h-4 w-4" /> Close
             </button>
           </div>

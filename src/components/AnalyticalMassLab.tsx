@@ -58,7 +58,7 @@ export default function AnalyticalMassLab({
       ? 12 + (480 * q.peak) / model.ions[0].mz
       : null
   const unit = q.neutral ? 'Da' : 'm/z'
-  const field = 'rounded border border-hairline-strong bg-panel px-2 py-1 text-ink'
+  const field = 'min-h-11 min-w-11 rounded border border-hairline-strong bg-panel px-2 py-1 text-ink'
   const label = custom ? q.handoff.compound ?? 'Entered sequence' : (name ?? 'Sequence')
   return (
     <section
@@ -67,7 +67,7 @@ export default function AnalyticalMassLab({
       aria-label="Analytical mass lab"
     >
       <Heading className="text-h3 font-semibold">Analytical mass lab</Heading>
-      <nav aria-label="Analytical tools" className="flex flex-wrap gap-4 text-accent underline">
+      <nav aria-label="Analytical tools" className="flex flex-wrap gap-x-4 text-accent underline [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
         {!editable && <a href={toolHref('coa', state)}>Verify in COA Decoder</a>}
         {model && <a href={toolHref('forge', state)}>Open in PeptideForge</a>}
         <a href={toolHref('calculator', state)}>Open in Calculator</a>
@@ -197,7 +197,7 @@ export default function AnalyticalMassLab({
               </button>
             ))}
           </div>
-          <label className="block">
+          <label className="flex min-h-11 items-center gap-2">
             <input type="checkbox" checked={deletions} onChange={(e) => setDeletions(e.target.checked)} />{' '}
             Show single-residue deletion candidates
           </label>
@@ -242,7 +242,7 @@ export default function AnalyticalMassLab({
 
           {deletions && peaks.length > 0 && (
             <details>
-              <summary className="cursor-pointer">Deletion assignments at {q.z}+</summary>
+              <summary className="cursor-pointer py-3">Deletion assignments at {q.z}+</summary>
               <ul className="mt-2 grid gap-1">
                 {peaks.map(peak => (
                   <li key={peak.loss} className="flex flex-wrap items-center gap-1 border-t border-hairline py-1">
@@ -266,7 +266,7 @@ export default function AnalyticalMassLab({
       ) : (
         <p>Mass predictions require a fully identified standard backbone.</p>
       )}
-      <label className="block">
+      <label className="flex min-h-11 items-center gap-2">
         <input type="checkbox" checked={adjust} onChange={(e) => setAdjust(e.target.checked)} /> Estimate
         purity-adjusted active mass
       </label>
