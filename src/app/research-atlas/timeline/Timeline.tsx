@@ -76,7 +76,7 @@ export default function Timeline() {
     const chosen = active === t
     return (
       <button type="button" key={t.nct} ref={chosen ? current : undefined} aria-pressed={chosen}
-        aria-label={t.name + ', phase ' + t.phase + ', ' + t.start + ' to ' + t.primary + ', citation year ' + t.year}
+        aria-description={'Phase ' + t.phase + ', ' + t.start + ' to ' + t.primary + ', citation year ' + t.year}
         className={row + ' cursor-pointer hover:bg-fill aria-pressed:bg-fill aria-pressed:text-accent ' +
           (!pair && !expanded && (index < offset || index >= offset + 5) ? 'hidden lg:grid' : 'grid')}
         onClick={() => {

@@ -205,7 +205,7 @@ try {
 
   await page.getByRole('button', { name: 'Compare compounds', exact: true }).click()
   await chronology.getByText('10 trials · 2 shared').waitFor()
-  assert.equal(await chronology.getByRole('button', { name: /^SURMOUNT-5,/ }).count(), 1)
+  assert.equal(await chronology.getByRole('button', { name: /^SURMOUNT-5$/ }).count(), 1)
   await page.getByLabel('Trial phase').selectOption('2')
   await page.getByRole('button', { name: 'Show all phases' }).click()
   await page.getByLabel('Second compound').selectOption('retatrutide')
