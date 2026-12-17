@@ -17,9 +17,11 @@ import { atoms, type Molecule } from '@/lib/map-summary'
 import MapSources from '../MapSources'
 import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
 import { returnHref } from '@/lib/return-trail'
+import { useHydrated } from '@/lib/use-hydrated'
 
 // Server HTML and the hydration pass carry the first cards only; the rest render in a
 // background pass right after, so a phone is not hydrating 100 cards before it can respond.
+// A client-side mount (Back from a monograph) has nothing to hydrate and renders them all.
 const firstPaint = 12
 
 const control = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
@@ -30,7 +32,7 @@ export default function Gallery({ entries, areas }: {
 }) {
   const search = useAtlasSearch()
   const view = galleryView(search, areas)
-  const complete = useDeferredValue(true, false)
+  const complete = useDeferredValue(true, useHydrated())
   useScrollMemory(complete)
   const shared = structureQuery(view.area, view.floor, view.mass)
   const href = galleryHref(view)
