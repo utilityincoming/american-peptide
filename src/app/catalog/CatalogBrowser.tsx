@@ -741,7 +741,7 @@ function PeptideItem({ href, hit, peptide, selected, disableAdd, onToggle }: Row
           {peptide.paper && (
             <>
               {' · '}
-              <a className="relative z-10 hover:underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + peptide.paper.pmid + '/'}>
+              <a className="relative z-10 underline underline-offset-2" href={'https://pubmed.ncbi.nlm.nih.gov/' + peptide.paper.pmid + '/'}>
                 {peptide.paper.design} ↗
               </a>
             </>

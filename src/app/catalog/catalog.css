@@ -127,7 +127,11 @@ html.light .catalog-library .directory-band {
   line-height: 1.45;
   color: var(--ink-muted);
 }
-.catalog-evidence-line a { color: var(--crest-wave); }
+.catalog-evidence-line a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .catalog-map {
   background: var(--atlantic-paper);
 }
