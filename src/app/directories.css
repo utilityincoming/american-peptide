@@ -59,8 +59,6 @@ html.light .directory-band {
 .directory-band h1:has(span) { font-size: clamp(2rem, 3.72vw, 3.35rem); }
 .directory-band .reference-button { background: var(--crest-wave); color: var(--crest-paper); }
 .directory-band .reference-button:hover { background: var(--ink); }
-.catalog-library .directory-band { padding-block: 28px 10px; }
-.catalog-library .directory-art { top: 40%; width: min(28%, 340px); }
 
 .tool-index .reference-label {
   position: absolute;
@@ -91,9 +89,6 @@ html.light .directory-band {
   .directory-band h1:has(span) { font-size: clamp(1.75rem, 8.6vw, 2.625rem); }
   .directory-art { top: 80px; width: 36%; }
   .directory-band:has(h1 span) .directory-art { display: none; }
-  .catalog-library .directory-band { padding-block: 20px 5px; }
-  .catalog-library .directory-art { top: 80px; width: 29%; right: 3%; }
-  .catalog-library .directory-band h1 { max-width: 70%; font-size: clamp(1.75rem, 8.7vw, 2.75rem); }
   .tool-index .reference-label { top: 23px; }
   .tool-index p { font-size: .875rem; }
 }
