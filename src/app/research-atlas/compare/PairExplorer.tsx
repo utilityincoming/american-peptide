@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight, Search } from 'lucide-react'
@@ -9,8 +8,10 @@ import CatalogFloor from '@/components/CatalogFloor'
 import AtlasHeader, { FloorOptions } from '../AtlasHeader'
 import CopyComparison from '@/components/CopyComparison'
 import { galleryComparisonHref, galleryHref, galleryPath, galleryView } from '@/lib/map-gallery'
-import { mapHref, mapPair } from '@/lib/map-comparison'
-import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
+import { mapHref, mapPair, mapPath } from '@/lib/map-comparison'
+import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
+import { returnHref } from '@/lib/return-trail'
+import JumpRail from '@/components/MonographJumpRail'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { mapSummary, phase, type Molecule } from '@/lib/map-summary'
 import { relatedMaps } from '@/lib/map-guides'
@@ -20,6 +21,13 @@ import SelectedPapers, { type Papers } from './SelectedPapers'
 import ComparisonSheet from './ComparisonSheet'
 
 const lanes = ['A', 'B']
+// Library state lives in the URL beside the pair, so Back, reload and a shared link all
+// restore it. The gallery hand-off already uses q and floor, hence the lib- prefix.
+const libraryKeys = ['lane', 'lib-q', 'lib-floor', 'lib-phase'] as const
+const sections = [
+  { id: 'maps', label: 'Maps' }, { id: 'selected-papers', label: 'Study context' },
+  { id: 'related', label: 'Related' }, { id: 'library', label: 'Structure library' },
+]
 const select = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
 export default function PairExplorer({ entries, areas, papers }: {
@@ -32,10 +40,26 @@ export default function PairExplorer({ entries, areas, papers }: {
   const ids = mapPair(params.get('ids'))
   const gallery = params.get('from') === 'gallery' ? { ...galleryView(search, areas), ids } : null
   const href = mapHref(ids)
-  const [lane, setLane] = useState(1)
-  const [floor, setFloor] = useState('')
-  const [filter, setFilter] = useState('')
-  const [query, setQuery] = useState('')
+  const lane = params.get('lane') === 'a' ? 0 : 1
+  const floor = params.get('lib-floor') ?? ''
+  const filter = params.get('lib-phase') ?? ''
+  const query = params.get('lib-q') ?? ''
+  const here = mapPath + search
+  useScrollMemory()
+
+  function keepLibrary(next: string, changes: Partial<Record<typeof libraryKeys[number], string>> = {}) {
+    const url = new URL(next, location.origin)
+    for (const key of libraryKeys) {
+      const value = key in changes ? changes[key] : params.get(key)
+      if (value) url.searchParams.set(key, value)
+      else url.searchParams.delete(key)
+    }
+    return url.pathname + url.search
+  }
+
+  function setLibrary(changes: Partial<Record<typeof libraryKeys[number], string>>) {
+    pushAtlasView(keepLibrary(here, changes), true)
+  }
   const pair = ids.map(id => entries.find(entry => entry.slug === id)!)
   const matches = entries.filter(m => (!floor || m.floor === floor) && (!filter || m.evidence.stage === filter)
     && (m.name + ' ' + m.slug).toLowerCase().includes(query.trim().toLowerCase()))
@@ -45,8 +69,13 @@ export default function PairExplorer({ entries, areas, papers }: {
     .slice(0, 2)
     .map(({ label, id }) => ({ label, first: m, second: entries.find(entry => entry.slug === id)!, lane: 1 - i })))
 
+  const hasPapers = pair.some(m => papers[m.slug])
+  const hasRelated = suggestions.length > 0
+  const jump = sections.filter(({ id }) =>
+    (id !== 'selected-papers' || hasPapers) && (id !== 'related' || hasRelated))
+
   function changePair(next: string[]) {
-    pushAtlasView(gallery ? galleryComparisonHref({ ...gallery, ids: next }) : mapHref(next))
+    pushAtlasView(keepLibrary(gallery ? galleryComparisonHref({ ...gallery, ids: next }) : mapHref(next)))
   }
 
   function choose(i: number, slug: string) {
@@ -66,13 +95,18 @@ export default function PairExplorer({ entries, areas, papers }: {
           <Link className="reference-button" href={comparisonHref(ids)}>Compare evidence <ArrowUpRight size={17} /></Link>
         </div>
       </AtlasHeader>
-      <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-24 overflow-clip rounded-xl border border-hairline-strong">
+      <div className="sticky top-[var(--app-header-h,61px)] z-20 -mx-4 mb-3 flex h-12 items-center justify-between gap-3 border-b border-hairline bg-surface px-4 sm:-mx-8 sm:px-8">
+        <span className="min-w-0 truncate font-serif text-base lg:shrink-0">{pair[0].name} vs {pair[1].name}</span>
+        <div className="lg:hidden"><JumpRail sections={jump} compact label="On this comparison" summary="Jump to" /></div>
+        <div className="hidden min-w-0 lg:block"><JumpRail sections={jump} inline label="On this comparison" /></div>
+      </div>
+      <section id="maps" tabIndex={-1} aria-label="Molecular maps" className="scroll-mt-32 overflow-clip rounded-xl border border-hairline-strong">
         <LinkedMaps entries={entries} pair={pair} onChange={changePair} />
-        <div className="sticky top-[var(--app-header-h,61px)] z-10 grid grid-cols-2 divide-x divide-hairline bg-panel text-ink">
+        <div className="sticky top-[calc(var(--app-header-h,61px)+3rem)] z-10 grid grid-cols-2 divide-x divide-hairline bg-panel text-ink">
           {pair.map((m, i) => (
             <h2 key={m.slug} className="flex min-w-0 items-center gap-2 px-3 py-3 font-serif text-lg font-semibold wrap-anywhere sm:px-6 sm:text-2xl">
               <span className="font-sans text-xs text-[var(--hue-mint)]">{lanes[i]}</span>
-              <Link href={'/catalog/' + m.slug} className="hover:underline">{m.name} <ArrowUpRight aria-hidden className="inline size-4" /></Link>
+              <Link href={returnHref('/catalog/' + m.slug, here)} className="inline-flex min-h-11 items-center gap-1 hover:underline">{m.name} <ArrowUpRight aria-hidden className="inline size-4" /></Link>
             </h2>
           ))}
         </div>
@@ -108,10 +142,10 @@ export default function PairExplorer({ entries, areas, papers }: {
         </div>
       </section>
 
-      <SelectedPapers pair={pair} papers={papers} />
+      <SelectedPapers pair={pair} papers={papers} from={here} />
 
       {suggestions.length > 0 && (
-        <section aria-label="Related comparisons" className="mt-6">
+        <section id="related" aria-label="Related comparisons" className="mt-6 scroll-mt-32">
           <h2 className="font-serif text-2xl font-semibold">Related comparisons</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {suggestions.map(({ first, second, label, lane }) => (
@@ -128,24 +162,24 @@ export default function PairExplorer({ entries, areas, papers }: {
       )}
 
 
-      <section aria-label="Structure library" className="mt-9">
+      <section id="library" aria-label="Structure library" className="mt-9 scroll-mt-32">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-serif text-3xl font-semibold">Structure library</h2>
           <Link href={gallery ? galleryHref(gallery) : galleryPath} className="reference-link">Molecular gallery</Link>
-          <div className="flex items-center gap-2 text-sm">Replace {lanes.map((label, i) => <button key={label} aria-pressed={lane === i} onClick={() => setLane(i)} className="reference-link aria-pressed:bg-ink aria-pressed:text-surface">Map {label}</button>)}</div>
+          <div className="flex items-center gap-2 text-sm">Replace {lanes.map((label, i) => <button key={label} aria-pressed={lane === i} onClick={() => setLibrary({ lane: i ? '' : 'a' })} className="reference-link min-h-11 aria-pressed:bg-ink aria-pressed:text-surface">Map {label}</button>)}</div>
         </div>
         <div className="my-4 flex flex-wrap items-center gap-3">
-          <label className={select + ' flex min-w-0 flex-auto items-center gap-2'}><Search size={18} /><input aria-label="Search structures" type="search" placeholder="Find a compound" className="min-h-11 min-w-0 flex-1" value={query} onChange={e => setQuery(e.target.value)} /></label>
-          <select aria-label="Evidence floor" className={select} value={floor} onChange={e => setFloor(e.target.value)}>
+          <label className={select + ' flex min-w-0 flex-auto items-center gap-2'}><Search size={18} /><input aria-label="Search structures" type="search" placeholder="Find a compound" className="min-h-11 min-w-0 flex-1" value={query} maxLength={100} onChange={e => setLibrary({ 'lib-q': e.target.value })} /></label>
+          <select aria-label="Evidence floor" className={select} value={floor} onChange={e => setLibrary({ 'lib-floor': e.target.value })}>
             <FloorOptions />
           </select>
-          <select aria-label="Highest registered phase" className={select} value={filter} onChange={e => setFilter(e.target.value)}>
+          <select aria-label="Highest registered phase" className={select} value={filter} onChange={e => setLibrary({ 'lib-phase': e.target.value })}>
             <option value="">All study phases</option>
             {stages.map(([key, label]) => <option key={key} value={key}>{label} ({entries.filter(m => m.evidence.stage === key).length})</option>)}
           </select>
           <span role="status" className="text-sm text-ink-muted">{matches.length} of {entries.length}</span>
         </div>
-        {!matches.length && <button className="reference-link" onClick={() => { setFilter(''); setFloor(''); setQuery('') }}>Clear filters</button>}
+        {!matches.length && <button className="reference-link" onClick={() => setLibrary({ 'lib-q': '', 'lib-floor': '', 'lib-phase': '' })}>Clear filters</button>}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {matches.map(m => (
             <button key={m.slug} disabled={ids.includes(m.slug)} onClick={() => {

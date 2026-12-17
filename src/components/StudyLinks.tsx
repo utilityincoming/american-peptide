@@ -1,17 +1,20 @@
-import { networkHref, networkStudies } from '@/lib/network-studies'
+import { networkHref, networkId, networkStudies } from '@/lib/network-studies'
 import { studies } from '@/lib/connected-citations'
 import SaveResearch from './SaveResearch'
 
 export default function StudyLinks({ slugs }: { slugs: string[] }) {
   const related = studies.filter(study => study.compounds.some(slug => slugs.includes(slug)))
-  if (!related.length) return null
+  const network = networkStudies.filter(t => t.compounds.some(slug => slugs.includes(slug)))
+  if (!related.length && !network.length) return null
 
-  const network = networkStudies.filter(t => related.some(s => s.nct === t.nct))
   return (
     <>
       {network.map(t => (
-        <a key={t.nct} href={networkHref(t.nct)} className="reference-link mr-4">{t.name} trial timeline →</a>
+        <a key={networkId(t)} href={networkHref(networkId(t))} className="reference-link mr-4">
+          {t.name} {t.kind === 'review' ? 'review' : 'trial'} in the research network →
+        </a>
       ))}
+      {related.length > 0 && (
       <details className="my-5 border-y border-hairline py-2 text-sm">
         <summary className="min-h-11 cursor-pointer content-center font-medium text-accent">
           Save studies to your evidence map · {related.length}
@@ -28,6 +31,7 @@ export default function StudyLinks({ slugs }: { slugs: string[] }) {
         ))}
         <a className="inline-flex min-h-11 items-center text-accent" href="/workspace#evidence-map">Open evidence map →</a>
       </details>
+      )}
     </>
   )
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { connectedStudy, evidenceMap, savedStudies, studies } from './connected-citations'
 import { analyses } from './estimands'
 import { PEPTIDES } from './peptides'
+import { networkId, networkStudies } from './network-studies'
 
 describe('connected citations', () => {
   it.each([
@@ -63,7 +64,7 @@ describe('workspace evidence map', () => {
     const map = evidenceMap(entries)
     expect(evidenceMap(entries.reverse())).toEqual(map)
     expect(map.trials.filter(t => ['33567185','40353578','35658024','37366315','43001755'].includes(t.pmid)).map(t => t.name)).toEqual(['STEP 1', 'SURMOUNT-5', 'SURMOUNT-1', 'Retatrutide phase 2', 'TRIUMPH-4'])
-    expect(map.compounds).toEqual(['semaglutide', 'tirzepatide', 'retatrutide', 'teriparatide', 'lanreotide', 'octreotide'])
+    expect(map.compounds).toEqual(['semaglutide', 'tirzepatide', 'retatrutide', 'teriparatide', 'octreotide', 'lanreotide', 'angiotensin-ii', 'terlipressin', 'degarelix', 'leuprolide'])
   })
 })
 
@@ -100,8 +101,13 @@ const reviewed = [
   ['TRIUMPH-1', 'NCT05929066', '42814954', ''],
   ['ACTIVE', 'NCT01343004', '27533157', ''],
   ['VERO', 'NCT01709110', '29129436', ''],
+  ['PROMID', 'NCT00171873', '19704057', ''],
   ['CLARINET', 'NCT00353496', '25014687', ''],
   ['NETTER-1', 'NCT01578239', '28076709', ''],
+  ['ATHOS-3', 'NCT02338843', '28528561', ''],
+  ['CONFIRM', 'NCT02770716', '33657294', ''],
+  ['CS21', 'NCT00295750', '19035858', ''],
+  ['PRONOUNCE', 'NCT02663908', '34459214', ''],
 ] as const
 
 describe('expanded study coverage', () => {
@@ -142,5 +148,26 @@ describe('expanded study coverage', () => {
     expect(result.compounds).toEqual(['semaglutide', 'tirzepatide'])
     expect(evidenceMap(entries, { ...filters, phase: '2' }).trials).toEqual([])
     expect(evidenceMap(entries, { ...filters, compound: 'retatrutide', phase: '2' }).trials[0].pmid).toBe('37385280')
+  })
+})
+
+describe('research network records', () => {
+  it('carries the Atlas 3.9 record fields on every entry', () => {
+    for (const record of networkStudies) {
+      expect(['Human', 'Review']).toContain(record.setting)
+      expect(['Established', 'Proposed', 'Unresolved']).toContain(record.status)
+      expect(record.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(record.context.length).toBeGreaterThan(20)
+      expect(record.pmid).toMatch(/^\d{6,9}$/)
+      if (record.nct) expect(record.nct).toMatch(/^NCT\d{8}$/)
+      for (const slug of record.compounds) expect(PEPTIDES.some(p => p.slug === slug)).toBe(true)
+    }
+    expect(new Set(networkStudies.map(networkId)).size).toBe(networkStudies.length)
+  })
+
+  it('keeps reviews and pre-registration papers out of saved-study matching', () => {
+    const outside = networkStudies.filter(record => !record.nct).map(record => record.pmid)
+    expect(outside).toEqual(['11346808', '29801010', '34350976'])
+    for (const pmid of outside) expect(connectedStudy({ kind: 'article', value: pmid })).toBeUndefined()
   })
 })

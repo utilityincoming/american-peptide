@@ -1,4 +1,5 @@
 import StudyLinks from '@/components/StudyLinks'
+import ReturnTrail from '@/components/atlas/ReturnTrail'
 import { MonographTitle, introductions } from './AtlanticHero'
 import { MapCollections, MonographMap, RelatedStructures } from '@/components/graphics/MonographMap'
 import { formulaParts } from '@/lib/chemical-formula'
@@ -378,6 +379,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
         />
       )}
+
+      {/* ── Return to the atlas view the reader came from (client, ?from=) ── */}
+      <ReturnTrail name={peptide.name} />
 
       {/* ── Breadcrumb ── */}
       <header className={intro ? 'atlantic-actions' : 'flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6'}>

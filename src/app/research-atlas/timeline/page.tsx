@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import AtlasTrail from '../AtlasTrail'
 import Link from 'next/link'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import Sources from './Sources'
@@ -23,7 +24,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-8 sm:py-9">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <Link href="/research-atlas" className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">← Research atlas</Link>
+      <AtlasTrail items={[{ name: 'Research timeline' }]} />
       <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
       <p className="mt-2 text-ink-muted">Follow {trials.length} selected incretin trials from first enrollment to the published paper.</p>
       <Link href="/research-atlas/network" prefetch={false} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">

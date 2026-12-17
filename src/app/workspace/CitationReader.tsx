@@ -1,4 +1,4 @@
-import { networkStudies } from '@/lib/network-studies'
+import { networkTrials } from '@/lib/network-studies'
 import StudyNotes from './StudyNotes'
 import { savedStudies, type Study } from '@/lib/connected-citations'
 import { comparisonHref } from '@/lib/comparison-ids'
@@ -22,7 +22,7 @@ export default function CitationReader({ fromMap, study, entries, names, select 
       ? [entry.value] : []
   }))
 
-  const network = networkStudies.some(s => s.nct === study.nct)
+  const network = networkTrials.some(s => s.nct === study.nct)
   const group = retatrutide ? ['retatrutide', 'semaglutide', 'tirzepatide'] : ['semaglutide', 'tirzepatide']
   const alreadySaved = [...comparisons].some(value => {
     const ids = value.split(',')

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { mapEntries } from '@/lib/map-entries'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import CollectionBrowser from './CollectionBrowser'
+import AtlasTrail from '../AtlasTrail'
 
 const path = '/research-atlas/collections'
 const title = 'Atlas collections'
@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <Link className="reference-label hover:underline" href="/research-atlas">← Research atlas</Link>
+      <AtlasTrail items={[{ name: title }]} />
       <h1 className="reference-heading my-4">{title}</h1>
       <p className="max-w-2xl text-lg text-ink-muted">{description}</p>
       <CollectionBrowser names={Object.fromEntries(mapEntries().map(m => [m.slug, m.name]))} />
