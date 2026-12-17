@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e7eef2"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#101820"/>
+  <text x="80" y="140" fill="#101820" font-family="Georgia, Palatino, serif" font-size="28">AmericanPeptide</text>
+  <text x="80" y="250" fill="#101820" font-family="Georgia, Palatino, serif" font-size="64">Every claim carries its source.</text>
+  <text x="80" y="330" fill="#101820" font-family="Georgia, Palatino, serif" font-size="26">The Cited US Peptide Reference</text>
+  <rect x="80" y="400" width="16" height="16" fill="#143d66"/>
+  <text x="108" y="414" fill="#101820" font-family="Georgia, Palatino, serif" font-size="22">1  Provenance tier, never commission.</text>
+  <text x="80" y="540" fill="#101820" font-family="ui-monospace, Menlo, monospace" font-size="18">OG specimen · 1200×630 · gazette</text>
+</svg>
