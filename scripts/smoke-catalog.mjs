@@ -534,7 +534,7 @@ try {
       const papers = page.getByRole('combobox', { name: 'Featured paper', exact: true })
       await papers.selectOption('lab')
       await search.fill('GHK-Cu')
-      const copper = page.locator('.catalog-card').filter({ has: page.locator('#result-ghk-cu') })
+      const copper = page.locator('.catalog-entry').filter({ has: page.locator('#result-ghk-cu') })
       await copper.locator('a[href="https://pubmed.ncbi.nlm.nih.gov/37062921/"]').waitFor()
       assert.equal(new URL(page.url()).searchParams.get('study'), 'lab')
       await papers.selectOption('human')

@@ -128,24 +128,12 @@ html.light .catalog-library .directory-band {
   color: var(--ink-muted);
 }
 .catalog-evidence-line a { color: var(--crest-wave); }
-.catalog-card h3 {
-  font-weight: 500;
-  letter-spacing: -.025em;
-}
-.catalog-card .catalog-map {
-  width: clamp(74px, 8vw, 96px);
-  height: auto;
-  border-radius: 12px;
-}
 .catalog-map {
   background: var(--atlantic-paper);
 }
 .catalog-evidence { overflow-wrap: anywhere; }
 .catalog-evidence time:first-child { color: var(--ink); font-weight: 600; }
 .catalog-evidence > div { font-size: .8125rem; line-height: 1.5; }
-.catalog-card:has(button[aria-label^="Compare "][aria-pressed="true"]) {
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
 @media (max-width: 639px) {
   .catalog-bar-field:first-child { flex-basis: 100%; max-width: 100%; }
   .catalog-crest { width: 2.5rem; }
