@@ -36,7 +36,7 @@ export default function SequencePropertyStrip({ grid, sequence, cTerm, structure
     return (
       <div className="bench-well p-4 text-small text-ink-muted">
         <p>No linear unmodified sequence available.</p>
-        {structureHref && <a className="mt-1 inline-block text-accent underline underline-offset-4" href={structureHref}>View molecular structure &amp; formula</a>}
+        {structureHref && <a className="mt-1 inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={structureHref}>View molecular structure &amp; formula</a>}
         {sequence?.trim() && <code className="mt-2 block break-words font-scientific text-small">{sequence}</code>}
       </div>
     )
@@ -88,7 +88,7 @@ export default function SequencePropertyStrip({ grid, sequence, cTerm, structure
       <div role="group" aria-label="Residue coloring" className="mb-3 flex flex-wrap gap-1">
         {(['Sequence', 'Chemistry', 'Hydropathy'] as const).map(option =>
           <button type="button" key={option} aria-pressed={mode === option} onClick={() => setMode(option)}
-            className="rounded-md border border-hairline px-2 py-1 text-small text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
+            className="min-h-11 rounded-md border border-hairline px-3 py-1 text-small text-ink aria-pressed:border-accent aria-pressed:font-bold">{option}</button>)}
       </div>
       <div className={map ? 'grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]' : 'contents'}>
         <div ref={strip} className={map ? 'residue-strip sequence-grid' : 'min-w-0 residue-strip flex flex-wrap gap-1.5'} role="group" aria-label={chain.nonlinear ? 'Listed backbone residues' : 'Primary sequence, N to C'} aria-describedby={id}>
@@ -153,7 +153,7 @@ export default function SequencePropertyStrip({ grid, sequence, cTerm, structure
         </p>
       )}
       <details className="mt-3 text-small text-ink-muted">
-        <summary className="w-fit cursor-pointer underline underline-offset-2">Residue class legend</summary>
+        <summary className="w-fit cursor-pointer py-3 underline underline-offset-2">Residue class legend</summary>
         <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
           {Object.entries(residueClasses).map(([category, group]) => (
             <li key={category} data-residue={category} className="flex gap-1.5">
@@ -164,15 +164,15 @@ export default function SequencePropertyStrip({ grid, sequence, cTerm, structure
         </ul>
       </details>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(chain.rawCopy, 'Sequence')}>
+        <button type="button" className="scientific-badge min-h-11 text-accent" onClick={() => void copy(chain.rawCopy, 'Sequence')}>
           <Copy className="h-3.5 w-3.5" aria-hidden="true" />{chain.rawCopyLabel}
         </button>
-        <button type="button" className="scientific-badge min-h-8 text-accent" onClick={async () => {
+        <button type="button" className="scientific-badge min-h-11 text-accent" onClick={async () => {
           const { downloadSequence } = await import('./graphics/sequence-export')
           if (strip.current) downloadSequence(strip.current, chain.rawCopy + ' · ' + mode)
         }}>Export SVG</button>
         {threeCopy && (
-          <button type="button" className="scientific-badge min-h-8 text-accent" onClick={() => void copy(threeCopy, '3-letter sequence')}>
+          <button type="button" className="scientific-badge min-h-11 text-accent" onClick={() => void copy(threeCopy, '3-letter sequence')}>
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />Copy 3-letter sequence
           </button>
         )}

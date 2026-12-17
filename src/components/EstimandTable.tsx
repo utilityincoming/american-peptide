@@ -37,13 +37,13 @@ export default function EstimandTable({ compound }: { compound: TrialCompound })
         <p><strong>Featured estimate.</strong> The second row shows the {study.featuredAnalysis} analysis, which accounts for stopping or changing treatment.
           Mean weight change was {percent(featured.value)} with {compound.name} and {percent(featured.placebo)} with placebo.</p>
       </div>
-      <Link href="/glp-1#estimands" className="inline-block text-accent underline">How to read these estimates</Link>
+      <Link href="/glp-1#estimands" className="inline-flex min-h-11 items-center text-accent underline">How to read these estimates</Link>
       <p className="text-small text-ink-muted">
-        <a className="underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + study.pmid + '/'}>PMID {study.pmid}</a>
+        <a className="inline-flex min-h-11 items-center underline" href={'https://pubmed.ncbi.nlm.nih.gov/' + study.pmid + '/'}>PMID {study.pmid}</a>
         {' · '}
-        <a className="underline" href={'https://clinicaltrials.gov/study/' + study.nct + '?tab=results'}>{study.nct}</a>
+        <a className="inline-flex min-h-11 items-center underline" href={'https://clinicaltrials.gov/study/' + study.nct + '?tab=results'}>{study.nct}</a>
         {supplement && (
-          <a className="ml-2 underline" href={supplement.href}>{supplement.label}</a>
+          <a className="ml-2 inline-flex min-h-11 items-center underline" href={supplement.href}>{supplement.label}</a>
         )}
       </p>
     </section>

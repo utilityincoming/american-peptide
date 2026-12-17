@@ -25,7 +25,7 @@ export default function IncretinOverview({ current }: { current: typeof incretin
                 const other = item === current ? peers[0] : current
                 const href = curatedPairHref([item.slug, other.slug])
                 const cell = (text: string) => href ? (
-                  <Link className={link} href={href}>{text}<span className="sr-only"> — compare {item.name} with {other.name}</span></Link>
+                  <Link className={link + ' inline-flex min-h-11 items-center'} href={href}>{text}<span className="sr-only"> — compare {item.name} with {other.name}</span></Link>
                 ) : text
                 return (
                   <tr key={item.slug} className="border-t border-hairline align-top">

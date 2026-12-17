@@ -15,7 +15,7 @@ export default function CitationExportBar({ snapshot }: { snapshot: CitationSnap
   }
   return <section aria-label="Citation and snapshot exports" className="bench-well my-4 flex flex-wrap items-center gap-3 p-3 text-sm text-ink tabular-nums">
     {([['bib','BibTeX'],['json','JSON Summary'],['url','Shareable Link']] as const).map(([key,label]) =>
-      <button key={key} className="underline" onClick={() => copy(key,label)}>Copy {label}</button>)}
+      <button key={key} className="min-h-11 underline" onClick={() => copy(key,label)}>Copy {label}</button>)}
     <span role="status">{status}</span>
     {fallback && <textarea aria-label="Export text" className="w-full bg-panel" readOnly value={fallback} onFocus={e => e.target.select()} />}
   </section>

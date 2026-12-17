@@ -80,7 +80,7 @@ export default function MassSpecVerificationSvg({ model, ion, peaks, inspection,
           {model.ions[0].mz.toFixed(2)} m/z
         </text>
       </svg>
-      <button type="button" className="text-xs text-accent underline" onClick={() => ref.current && downloadSvg(ref.current, 'mass-spectrum.svg')}>Export SVG</button>
+      <button type="button" className="min-h-11 text-xs text-accent underline" onClick={() => ref.current && downloadSvg(ref.current, 'mass-spectrum.svg')}>Export SVG</button>
     </figure>
   )
 }

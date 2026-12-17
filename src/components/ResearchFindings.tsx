@@ -108,19 +108,21 @@ const comparisons: Record<string, [string, string][]> = {
 }
 
 const link = 'text-accent underline underline-offset-4 wrap-anywhere'
+// Links set on their own row (not inside a sentence) get a 44px target.
+const rowLink = link + ' inline-flex min-h-11 items-center'
 
-function PubMedLink({ pmid }: { pmid: string }) {
-  return <a className={link} href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>
+function PubMedLink({ pmid, row = false }: { pmid: string; row?: boolean }) {
+  return <a className={row ? rowLink : link} href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>
 }
 
 function StudyLinks({ name, pmid, inline }: { name: string; pmid: string; inline: boolean }) {
   const { doi, nct } = publications[pmid] ?? {}
   return (
-    <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-small">
+    <p className="mt-2 flex flex-wrap items-center gap-x-4 text-small">
       {name && <span className="font-medium text-ink-muted">{name}</span>}
-      {!inline && <PubMedLink pmid={pmid} />}
-      {doi && <a className={link} href={`https://doi.org/${doi}`}>DOI {doi}</a>}
-      {nct && <a className={link} href={`https://clinicaltrials.gov/study/${nct}`}>{nct}</a>}
+      {!inline && <PubMedLink pmid={pmid} row />}
+      {doi && <a className={rowLink} href={`https://doi.org/${doi}`}>DOI {doi}</a>}
+      {nct && <a className={rowLink} href={`https://clinicaltrials.gov/study/${nct}`}>{nct}</a>}
     </p>
   )
 }
@@ -135,10 +137,10 @@ export default function ResearchFindings({ compound, findings, approval, compoun
   const review = regulatoryFor(compound.slug)
   return (
     <>
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t-2 border-ink bg-wash px-4 py-3 text-small">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-ink bg-wash px-4 py-3 text-small">
         <span className="text-micro text-ink-muted">US regulatory status</span>
         <strong>{compound.status}</strong>
-        {approval?.href && <a className={link} href={approval.href}>{approval.label}</a>}
+        {approval?.href && <a className={rowLink} href={approval.href}>{approval.label}</a>}
       </div>
       {!compounding?.href && (compound.slug === 'selank' || compound.slug === 'cerebrolysin') && (
         <p className="border-b border-hairline px-4 py-3 text-small">
@@ -156,8 +158,8 @@ export default function ResearchFindings({ compound, findings, approval, compoun
           )}
           <p className="mt-1">{review?.detail}</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            {compounding.href !== FDA_CAT2.url && <a className={link} href={compounding.href}>{compounding.label}</a>}
-            <a className={link} href={FDA_CAT2.url}>FDA safety concerns</a>
+            {compounding.href !== FDA_CAT2.url && <a className={rowLink} href={compounding.href}>{compounding.label}</a>}
+            <a className={rowLink} href={FDA_CAT2.url}>FDA safety concerns</a>
           </div>
         </div>
       )}
@@ -192,13 +194,13 @@ export default function ResearchFindings({ compound, findings, approval, compoun
               {studies?.map(([name, id]) => <StudyLinks key={id} name={name} pmid={id} inline={description.includes(`PMID ${id}`)} />)}
               {comparison && (
                 <p className="mt-2 flex flex-wrap gap-x-4 text-small">
-                  {comparison.map(([slug, name]) => <Link key={slug} className={link} href={`/catalog/${slug}`}>{name} monograph</Link>)}
+                  {comparison.map(([slug, name]) => <Link key={slug} className={rowLink} href={`/catalog/${slug}`}>{name} monograph</Link>)}
                 </p>
               )}
               {labeling && (
                 <p className="mt-2 flex flex-wrap gap-x-4 text-small">
-                  <a className={link} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637">Ozempic · FDA labeling</a>
-                  <a className={link} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051">Rybelsus · FDA labeling</a>
+                  <a className={rowLink} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637">Ozempic · FDA labeling</a>
+                  <a className={rowLink} href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051">Rybelsus · FDA labeling</a>
                 </p>
               )}
             </li>

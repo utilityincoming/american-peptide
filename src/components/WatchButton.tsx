@@ -48,7 +48,7 @@ export default function WatchButton({ slug, compactName }: { slug: string; compa
         onClick={toggle}
         aria-pressed={watched}
         className={
-          'inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-small font-medium transition-colors ' +
+          'inline-flex min-h-11 items-center gap-1.5 rounded-md border px-4 py-2 text-small font-medium transition-colors ' +
           (watched
             ? 'border-accent/40 bg-accent/[0.10] text-accent'
             : 'border-hairline-strong text-ink-muted hover:border-ink/25 hover:text-ink')

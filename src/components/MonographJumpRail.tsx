@@ -62,7 +62,7 @@ export default function MonographJumpRail({ sections, compact, inline, label = '
               <li key={id}>
                 <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}
                   onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}
-                  className="block rounded-sm px-3 py-2.5 text-sm hover:bg-wash aria-[current=location]:font-semibold aria-[current=location]:text-accent">
+                  className="flex min-h-11 items-center rounded-sm px-3 py-2.5 text-sm hover:bg-wash aria-[current=location]:font-semibold aria-[current=location]:text-accent">
                   {label}
                 </a>
               </li>
@@ -98,7 +98,7 @@ export default function MonographJumpRail({ sections, compact, inline, label = '
         {sections.map(({ id, label }) => (
           <li key={id} className="shrink-0">
             <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}
-              className="block whitespace-nowrap px-2.5 py-2 text-small text-ink-muted hover:text-ink lg:border-l-2 lg:border-hairline lg:py-1.5 lg:pl-3 aria-[current=location]:font-semibold aria-[current=location]:text-accent lg:aria-[current=location]:border-accent">
+              className="flex min-h-11 items-center whitespace-nowrap px-2.5 text-small text-ink-muted hover:text-ink lg:block lg:min-h-0 lg:border-l-2 lg:border-hairline lg:py-1.5 lg:pl-3 aria-[current=location]:font-semibold aria-[current=location]:text-accent lg:aria-[current=location]:border-accent">
               {label}
             </a>
           </li>
