@@ -44,6 +44,7 @@ const PAGES = [
   '/catalog/angiotensin-ii', '/catalog/desmopressin', '/catalog/octreotide', '/catalog/histrelin',
   '/research-atlas/collections', '/research-atlas/collections/incretins', '/research-atlas/collections/amylin',
   '/research-atlas', '/research-atlas/compare', '/research-atlas/gallery', '/research-atlas/questions', '/research-atlas/timeline', '/research-areas', '/research-areas/bioregulators',
+  '/research-atlas/timeline?compare=semaglutide,tirzepatide',
   '/vendors', '/vendors/paramount-peptides', '/us-peptides',
   '/tools', '/tools/design-lab', '/tools/reconstitution-calculator', '/tools/coa-decoder',
   '/tools/calculator-beta', '/tools/blend-calculator',
