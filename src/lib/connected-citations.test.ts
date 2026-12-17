@@ -63,7 +63,7 @@ describe('workspace evidence map', () => {
     const map = evidenceMap(entries)
     expect(evidenceMap(entries.reverse())).toEqual(map)
     expect(map.trials.filter(t => ['33567185','40353578','35658024','37366315','43001755'].includes(t.pmid)).map(t => t.name)).toEqual(['STEP 1', 'SURMOUNT-5', 'SURMOUNT-1', 'Retatrutide phase 2', 'TRIUMPH-4'])
-    expect(map.compounds).toEqual(['semaglutide', 'tirzepatide', 'retatrutide'])
+    expect(map.compounds).toEqual(['semaglutide', 'tirzepatide', 'retatrutide', 'teriparatide', 'lanreotide', 'octreotide'])
   })
 })
 
@@ -98,6 +98,10 @@ const reviewed = [
   ['SURMOUNT-4', 'NCT04660643', '38078870', '41284285'],
   ['TRANSCEND-T2D-1', 'NCT06354660', '42250575', ''],
   ['TRIUMPH-1', 'NCT05929066', '42814954', ''],
+  ['ACTIVE', 'NCT01343004', '27533157', ''],
+  ['VERO', 'NCT01709110', '29129436', ''],
+  ['CLARINET', 'NCT00353496', '25014687', ''],
+  ['NETTER-1', 'NCT01578239', '28076709', ''],
 ] as const
 
 describe('expanded study coverage', () => {
@@ -115,12 +119,20 @@ describe('expanded study coverage', () => {
   })
 
   it('pairs each registration with a unique primary paper', () => {
-    expect(new Set(studies.map(s => s.nct)).size).toBe(28)
-    expect(new Set(studies.map(s => s.pmid)).size).toBe(28)
+    expect(new Set(studies.map(s => s.nct)).size).toBe(reviewed.length)
+    expect(new Set(studies.map(s => s.pmid)).size).toBe(reviewed.length)
     for (const s of studies) {
       expect(connectedStudy({ kind: 'trial', value: s.nct })).toBe(s)
       if (s.secondary) expect(connectedStudy({ kind: 'article', value: s.secondary.pmid })).toBeUndefined()
     }
+  })
+
+  it('keeps distinct studies of the same compound and deduplicates registry saves', () => {
+    const map = evidenceMap([...entries, { kind: 'trial', value: 'NCT01343004', title: 'ACTIVE', note: '' }],
+      { compound: 'teriparatide', area: 'Bone health', phase: '' })
+    expect(map.trials.map(t => t.name)).toEqual(['ACTIVE', 'VERO'])
+    expect(map.compounds).toEqual(['teriparatide'])
+    expect(evidenceMap(entries, { compound: '', area: 'Bone health', phase: '4' }).trials.map(t => t.name)).toEqual(['VERO'])
   })
 
   it('combines filters and retains both arms of shared trials', () => {

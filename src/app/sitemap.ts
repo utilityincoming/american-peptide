@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/research-atlas/gallery', priority: 0.7 },
     { path: '/research-atlas/questions', priority: 0.7 },
     { path: '/research-atlas/timeline', priority: 0.7 },
+    { path: '/research-atlas/network', priority: 0.7 },
     { path: '/research-atlas/collections', priority: 0.7 },
     { path: '/research-atlas/collections/incretins', priority: 0.7 },
     { path: '/research-atlas/collections/gnrh', priority: 0.7 },

@@ -1,4 +1,4 @@
-import { studies } from '@/lib/connected-citations'
+import { incretinStudies } from '@/lib/connected-citations'
 
 // ClinicalTrials.gov protocolSection.statusModule, ACTUAL dates only.
 // Keep the citation year on the linked paper, separate from registry dates.
@@ -118,7 +118,7 @@ const records: Record<string, { start: string; primary: string; citation: string
   },
 }
 
-export const trials = studies.map(study => ({
+export const trials = incretinStudies.map(study => ({
   ...study, ...records[study.nct],
 })).sort((a, b) => a.start.localeCompare(b.start))
 

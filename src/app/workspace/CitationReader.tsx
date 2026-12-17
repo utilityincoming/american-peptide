@@ -1,3 +1,4 @@
+import { networkStudies } from '@/lib/network-studies'
 import StudyNotes from './StudyNotes'
 import { savedStudies, type Study } from '@/lib/connected-citations'
 import { comparisonHref } from '@/lib/comparison-ids'
@@ -21,6 +22,7 @@ export default function CitationReader({ fromMap, study, entries, names, select 
       ? [entry.value] : []
   }))
 
+  const network = networkStudies.some(s => s.nct === study.nct)
   const group = retatrutide ? ['retatrutide', 'semaglutide', 'tirzepatide'] : ['semaglutide', 'tirzepatide']
   const alreadySaved = [...comparisons].some(value => {
     const ids = value.split(',')
@@ -48,12 +50,12 @@ export default function CitationReader({ fromMap, study, entries, names, select 
         <div>
           <h3 className="font-serif text-2xl">Monographs</h3>
           {study.compounds.map(slug => <a key={slug} href={'/catalog/' + slug}>{names[slug]} →</a>)}
-          <h3 className="mt-5 font-serif text-2xl">Catalog comparisons</h3>
-          <p className="text-sm text-ink-muted">Pairs in the catalog may come from separate studies.</p>
+          {!network && <h3 className="mt-5 font-serif text-2xl">Catalog comparisons</h3>}
+          {!network && <p className="text-sm text-ink-muted">Pairs in the catalog may come from separate studies.</p>}
           {[...comparisons].map(value => (
             <a key={value} href={comparisonHref(value.split(','))}>Saved · {value.split(',').map(id => names[id]).join(' vs ')} →</a>
           ))}
-          {!alreadySaved && <a href={comparisonHref(group)}>
+          {!network && !alreadySaved && <a href={comparisonHref(group)}>
             {retatrutide ? 'Compare all three compounds' : 'Compare semaglutide and tirzepatide'} →
           </a>}
         </div>
