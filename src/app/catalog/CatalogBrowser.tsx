@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import LocalImage from '@/components/LocalImage'
 import type { StudyKind } from '@/lib/map-studies'
 import { mapBase, mapSlugs } from '@/lib/map-comparison'
 import { vialColor } from '@/lib/vial-color'
@@ -704,7 +704,7 @@ function CompareToggle({ peptide, selected, disableAdd, onToggle }: Omit<RowProp
 function CatalogThumbnail({ peptide }: { peptide: CatalogCard }) {
   const glyph = structureGlyph(peptide)
   const art = mapSlugs.has(peptide.slug) ? (
-    <Image unoptimized src={`${mapBase(peptide.slug)}-thumb.svg`} width={52} height={52} alt="" className="catalog-map size-12 rounded-lg border border-hairline sm:size-[52px]" />
+    <LocalImage src={`${mapBase(peptide.slug)}-thumb.svg`} width={52} height={52} alt="" className="catalog-map size-12 rounded-lg border border-hairline sm:size-[52px]" />
   ) : (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 32 44" className="h-11 w-8" style={{ color: vialColor(peptide.slug) }}>
       <use href="#catalog-vial" />

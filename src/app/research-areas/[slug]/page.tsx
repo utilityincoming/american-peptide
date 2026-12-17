@@ -161,6 +161,11 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                     {i === 0 ? <GlossaryText text={para} /> : para}
                   </p>
                 ))}
+                {area.slug === 'immune-inflammation' && (
+                  <Link className="inline-block text-accent underline underline-offset-4" href="/immune-peptides">
+                    Immune peptide guide to thymosin α1, LL-37 and thymosin β4
+                  </Link>
+                )}
               </div>
             </div>
 

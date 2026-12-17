@@ -1,10 +1,14 @@
 'use client'
 
 import SequenceLengthBar, { type Specimen } from './SequenceLengthBar'
-import Image from 'next/image'
+import dynamic from 'next/dynamic'
+import LocalImage from './LocalImage'
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Maximize2, X } from 'lucide-react'
 import { formulaParts } from '@/lib/chemical-formula'
+
+// Only live compound searches need the remote image proxy.
+const RemoteImage = dynamic(() => import('next/image'))
 
 const PUBCHEM = 'https://pubchem.ncbi.nlm.nih.gov'
 
@@ -48,16 +52,20 @@ export default function CompoundStructureCard({ peptide, compact, inlineOnly, ci
     if (large && diagram) return diagram
     if (preview) return preview
     if (hasImage) {
+      const Image = inlineOnly || apelin ? LocalImage : RemoteImage
       const size = large ? 600 : 256
       return (
         <span className={`inline-flex rounded-md bg-white p-2 ring-1 ring-black/15 ${compact ? 'w-full' : large ? 'max-w-[min(65vh,600px)]' : 'max-w-56'}`}>
           <Image
             src={src}
-            unoptimized={inlineOnly || apelin}
             alt={apelin ? 'Native Apelin-13 with N-terminal glutamine and a free C-terminal phenylalanine' : `PubChem 2D structure of ${name}`}
             width={size}
             height={size}
             className={`mx-auto aspect-square w-full bg-white object-contain ${compact ? 'h-20' : ''}`}
+            // A local image can fail before hydration attaches onError.
+            ref={image => {
+              if (image?.complete && !image.naturalWidth) setFailedCid(validCid)
+            }}
             onError={() => setFailedCid(validCid)}
             loading="lazy"
           />

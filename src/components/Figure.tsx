@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { getImageProps } from 'next/image'
+import LocalImage from './LocalImage'
 
 const subjects = { vial: 'Research vial', cake: 'Lyophilized cake', coa: 'Redacted batch COA' }
 type Photo = { src: string; strength: string }
@@ -13,7 +14,7 @@ export default function Figure({ name, subject, photo }: {
     ? `${name} ${photo.strength} research vial, lyophilized powder, batch COA on request`
     : `${name} ${label.toLowerCase()}`
   return <figure data-figure={subject} className="mt-3 min-w-0">
-    {photo ? <Image src={photo.src} width={800} height={600} alt={alt} className="aspect-[4/3] w-full rounded-md object-contain"/>
+    {photo ? <LocalImage {...getImageProps({ src: photo.src, width: 800, height: 600, alt }).props} width={800} height={600} alt={alt} className="aspect-[4/3] w-full rounded-md object-contain"/>
       : <>
           <svg role="img" aria-label={illustration} viewBox="0 0 160 120" width="160" height="120" className="h-auto w-full rounded-md border border-hairline bg-panel"
             stroke="var(--gfx-muted)" strokeWidth="2" fill="none">

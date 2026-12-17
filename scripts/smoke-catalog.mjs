@@ -474,6 +474,16 @@ async function checkMonographs() {
       assert(await columns.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), path)
     }
   }
+  // These three guides previously linked only to each other.
+  for (const [source, guide] of [
+    ['/catalog/bpc-157', '/bpc-157'],
+    ['/catalog/tb-500', '/thymosin-beta-4'],
+    ['/catalog/thymosin-beta-4', '/thymosin-beta-4'],
+    ['/research-areas/immune-inflammation', '/immune-peptides'],
+  ]) {
+    await page.goto(origin + source)
+    assert(await page.locator(`main a[href="${guide}"]`).first().isVisible(), source + ' guide link')
+  }
   await visit('/glp-1')
   await checkFigure('receptors')
   await page.goto(origin + '/glp-1#compounding-503a')
@@ -818,6 +828,12 @@ try {
       assert.equal(await row.getByRole('cell', { name: 'Vendor-stated' }).count(), 2)
       assert(await row.getByRole('cell', { name: 'Affiliate', exact: true }).isVisible())
       await assertNoOverflow(page, '/vendors')
+      // A missing pinned diagram must leave the fallback without a broken zoom control.
+      await page.route('**/structures/*.png', route => route.abort())
+      await page.goto(origin + '/catalog/5-amino-1mq')
+      await page.evaluate(() => document.querySelector('img[src^="/structures/"]')?.scrollIntoView())
+      await page.getByRole('button', { name: /Zoom 2D/ }).waitFor({ state: 'detached' })
+      assert.equal(await page.locator('img[src^="/structures/"]').count(), 0)
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
       await context.close()

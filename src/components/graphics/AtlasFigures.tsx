@@ -1,6 +1,6 @@
 import { incretinFor } from '@/lib/incretins'
 import { ReceptorPanel } from './IncretinFigures'
-import Image from 'next/image'
+import LocalImage from '@/components/LocalImage'
 import type { CompoundRecord } from '@/lib/compound-record'
 import { presentCompound } from '@/lib/compound-presenter'
 import { atlasPath, diagramSources, type AtlasSlug } from '@/lib/atlas-figures'
@@ -59,7 +59,7 @@ export function AtlasMechanism({ slug, name }: { slug: AtlasSlug; name: string }
         {incretin ? (
           <div className="bg-panel p-2"><ReceptorPanel compound={incretin} /></div>
         ) : (
-          <Image unoptimized src={`${folder}/${slug}-${asset}.svg`}
+          <LocalImage src={`${folder}/${slug}-${asset}.svg`}
             width={420} height={540}
             className="h-auto w-full"
             alt={`${name} · ${description}`} />

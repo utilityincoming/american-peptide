@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { SequenceWave } from './SequenceWave'
 
 export function GlassArt({ sequence }: { sequence?: string }) {
@@ -6,8 +5,7 @@ export function GlassArt({ sequence }: { sequence?: string }) {
     <div aria-hidden="true" className={`relative overflow-hidden rounded-2xl bg-surface-deep ${sequence
       ? 'mb-4 h-32'
       : 'h-40 sm:h-56 lg:h-auto lg:self-stretch'}`}>
-      <Image src="/glass-chain.jpg" alt="" fill unoptimized loading="eager"
-        className={sequence ? 'object-cover' : 'object-cover object-[62%_center]'} />
+      <div className={`absolute inset-0 bg-[url('/glass-chain.jpg')] bg-cover ${sequence ? 'bg-center' : 'bg-[62%_center]'}`} />
       <div className={sequence
         ? 'absolute inset-0 bg-linear-to-r from-black/90 via-black/60 to-transparent'
         : 'absolute inset-0 bg-linear-to-r from-black/90 via-black/60 to-transparent lg:bg-linear-to-t lg:via-transparent'} />
