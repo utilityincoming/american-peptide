@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRef } from 'react'
 import LocalImage from '@/components/LocalImage'
 import SaveResearch from '@/components/SaveResearch'
-import { networkId, networkPath, networkStudies, type NetworkRecord } from '@/lib/network-studies'
+import { networkId, networkPath, networkStudies, outcomeLabel, type NetworkRecord } from '@/lib/network-studies'
 import { returnHref } from '@/lib/return-trail'
 import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
 
@@ -138,10 +138,18 @@ export default function Network() {
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-b border-hairline py-3 text-sm">
             <div><dt className={label}>Study setting</dt><dd>{active.setting}</dd></div>
             <div><dt className={label}>Record verified</dt><dd><time dateTime={active.verified}>{day.format(Date.parse(active.verified))}</time></dd></div>
-            <div className="col-span-2"><dt className={label}>Mechanism · {slug}</dt><dd>{active.mechanism} · <span className="text-ink-muted">{active.status}</span></dd></div>
+            <div className="col-span-2"><dt className={label}>Mechanism · {active.mechanism.compound}</dt><dd>{active.mechanism.label} · <span className="text-ink-muted">{active.mechanism.status}</span></dd></div>
           </dl>
           <h3 className={label + ' mt-4'}>Study context</h3>
           <p className="mt-1 mb-4 text-ink-muted">{active.context}</p>
+          <figure className="mb-4 border-y border-hairline py-3">
+            <figcaption className={label}>Result · {outcomeLabel[active.outcome.result]}</figcaption>
+            <p className="mt-1 text-sm">{active.outcome.comparison}</p>
+            <blockquote cite={'https://pubmed.ncbi.nlm.nih.gov/' + active.pmid + '/'} className="mt-2 font-serif text-lg leading-snug">
+              “{active.outcome.quote}”
+            </blockquote>
+            <p className="mt-1 text-xs text-ink-muted">Authors’ words, PMID {active.pmid} abstract. A met endpoint applies to this comparison and population only.</p>
+          </figure>
           <h3 className={label}>{active.kind === 'review' ? 'Outcomes pooled' : 'Primary outcome'}</h3>
           <p className="mt-1">{active.endpoint}</p>
           <div className="my-4 border-l-2 border-[var(--crest-coral)] pl-3">

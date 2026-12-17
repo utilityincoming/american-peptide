@@ -155,7 +155,13 @@ describe('research network records', () => {
   it('carries the Atlas 3.9 record fields on every entry', () => {
     for (const record of networkStudies) {
       expect(['Human', 'Review']).toContain(record.setting)
-      expect(['Established', 'Proposed', 'Unresolved']).toContain(record.status)
+      expect(['Established', 'Proposed', 'Unresolved']).toContain(record.mechanism.status)
+      // A mechanism label names the one compound it describes, and that compound is in the record.
+      expect(record.compounds).toContain(record.mechanism.compound)
+      expect(record.outcome.quote.length).toBeGreaterThan(40)
+      expect(record.outcome.comparison.length).toBeGreaterThan(10)
+      if (record.kind === 'review') expect(record.outcome.result).toBe('pooled')
+      else expect(record.outcome.result).not.toBe('pooled')
       expect(record.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(record.context.length).toBeGreaterThan(20)
       expect(record.pmid).toMatch(/^\d{6,9}$/)
@@ -163,6 +169,15 @@ describe('research network records', () => {
       for (const slug of record.compounds) expect(PEPTIDES.some(p => p.slug === slug)).toBe(true)
     }
     expect(new Set(networkStudies.map(networkId)).size).toBe(networkStudies.length)
+  })
+
+  it('never lets a two-compound record describe its comparator with the treatment mechanism', () => {
+    const shared = networkStudies.filter(record => record.compounds.length > 1)
+    expect(shared.map(record => [record.name, record.mechanism.compound])).toEqual([['CS21', 'degarelix'], ['PRONOUNCE', 'degarelix']])
+  })
+
+  it('names the comparison where the mapped compound was the comparator', () => {
+    expect(networkStudies.find(record => record.name === 'NETTER-1')?.outcome.comparison).toMatch(/Octreotide was the comparator/)
   })
 
   it('keeps reviews and pre-registration papers out of saved-study matching', () => {

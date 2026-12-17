@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useDeferredValue, useState } from 'react'
 import MapPreview from '../MapPreview'
 import LazyMapViewer from '@/components/graphics/LazyMapViewer'
 import Link from 'next/link'
@@ -17,6 +17,12 @@ import { atoms, type Molecule } from '@/lib/map-summary'
 import MapSources from '../MapSources'
 import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
 import { returnHref } from '@/lib/return-trail'
+import { useHydrated } from '@/lib/use-hydrated'
+
+// Server HTML and the hydration pass carry the first cards only; the rest render in a
+// background pass right after, so a phone is not hydrating 100 cards before it can respond.
+// A client-side mount (Back from a monograph) has nothing to hydrate and renders them all.
+const firstPaint = 12
 
 const control = 'min-h-11 min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-sm text-ink'
 
@@ -26,12 +32,14 @@ export default function Gallery({ entries, areas }: {
 }) {
   const search = useAtlasSearch()
   const view = galleryView(search, areas)
-  useScrollMemory()
+  const complete = useDeferredValue(true, useHydrated())
+  useScrollMemory(complete)
   const shared = structureQuery(view.area, view.floor, view.mass)
   const href = galleryHref(view)
   const collection = collections.find(group => group.key === view.collection)
   const available = galleryMatches(entries, { ...view, study: '' })
   const matches = view.study ? galleryMatches(entries, view) : available
+  const shown = complete ? matches : matches.slice(0, firstPaint)
   const [expanded, setExpanded] = useState<boolean | null>(null)
   const active = [view.area, view.mass, view.collection, view.sort, view.floor].filter(Boolean).length
   const showMore = expanded ?? Boolean(active)
@@ -114,10 +122,10 @@ export default function Gallery({ entries, areas }: {
       </div>
       {!matches.length && <p>No matching structures. Try another search or reset the filters.</p>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {matches.map((m, index) => {
+        {shown.map((m, index) => {
           const picked = view.ids.includes(m.slug)
           return (
-            <article key={m.slug} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border bg-panel shadow-xs hover:border-accent ${picked ? 'border-accent ring-1 ring-accent' : 'border-hairline'}`}>
+            <article key={m.slug} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border bg-panel shadow-xs [contain-intrinsic-size:auto_46rem] [content-visibility:auto] hover:border-accent ${picked ? 'border-accent ring-1 ring-accent' : 'border-hairline'}`}>
               <div className="flex flex-wrap px-4 py-3 items-center justify-between gap-2">
                 <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link prefetch={false} href={returnHref('/catalog/' + m.slug, galleryPath + search)} className="inline-flex min-h-11 items-center hover:underline">{m.name}</Link></h2>
                 <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
@@ -152,6 +160,11 @@ export default function Gallery({ entries, areas }: {
           )
         })}
       </div>
+      {matches.length > firstPaint && (
+        <noscript>
+          <p className="mt-4 text-sm text-ink-muted">Showing {firstPaint} of {matches.length} maps without JavaScript. <Link className="font-medium text-accent underline" href="/catalog">Browse every compound in the catalog</Link>.</p>
+        </noscript>
+      )}
       <nav aria-label="Atlas collections" className="my-5 flex flex-wrap justify-between gap-3">
         <Link className="reference-link" href="/research-atlas/collections">All collections →</Link>
         <div className="flex flex-wrap gap-x-4 font-medium text-accent">
