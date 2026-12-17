@@ -193,6 +193,7 @@ try {
   const chronology = page.getByRole('region', { name: 'Trial chronology' })
   await chronology.getByRole('button', { name: 'Expand list' }).click()
   assert.equal(await chronology.locator('#trial-list button:visible').count(), 28)
+  assert.equal(await chronology.getByRole('button', { name: 'SURPASS-4', description: /Phase 3, .*citation year 2021/ }).count(), 1)
   await chronology.getByRole('button', { name: 'SURPASS-4', exact: true }).click()
   await page.locator('article a[href*="34672967"]').waitFor()
   await page.locator('article a[href*="36152639"]').waitFor()
