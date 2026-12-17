@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="journal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AmericanPeptide — The Cited US Peptide Reference</title>
+  <meta name="description" content="Peptide evidence, vendor claims, and purity reports in one cited record.">
+  <meta name="theme-color" content="#6e2b2b">
+  <link rel="icon" type="image/png" sizes="16x16" href="marks/favicon-journal.png">
+  <link rel="icon" type="image/svg+xml" href="marks/favicon-journal.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600&family=Literata:opsz,wght@7..72,450;7..72,650&family=Newsreader:ital,opsz,wght@0,6..72,520;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;600&family=Schibsted+Grotesk:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,450;8..60,600&display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<p class="pick">Pick the Journal when the first reader is a researcher moving from a paper to a record.</p>
+<header class="site-nav">
+  <a class="wordmark" href="#top">AmericanPeptide</a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#record">Record</a></li>
+      <li><a href="#instruments">Instruments</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#press">Press</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="#ask">Ask the agent</a>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Every claim carries its source.<sup><a href="#fn-1">1</a></sup></h1>
+      <p class="deck">Peptide evidence, vendor claims, and purity reports in one cited record — readable by you and by your agent.<sup><a href="#fn-2">2</a></sup></p>
+      <form class="ask" id="ask" action="" method="get">
+        <label for="q">Ask a peptide question</label>
+        <input id="q" name="q" type="search" required maxlength="240" placeholder="BPC-157 angiogenesis?">
+        <label class="toggle"><input type="checkbox" name="sources" value="only" checked> sources only</label>
+        <button type="submit">Ask</button>
+        <p class="held" role="status"></p>
+      </form>
+    </div>
+    <figure class="specimen">
+      <header>
+        <h2>BPC-157</h2>
+        <span class="chip" data-tier="ven">Vendor-reported<sup><a href="#fn-3">3</a></sup></span>
+      </header>
+      <p class="seq">GEPPPGKPADDAGLV<sup><a href="#fn-4">4</a></sup></p>
+      <ul class="meta">
+        <li>15 residues</li>
+        <li>1,419.5 Da<sup><a href="#fn-4">4</a></sup></li>
+        <li>Catalog cites 5<sup><a href="#fn-5">5</a></sup></li>
+      </ul>
+      <figcaption>Specimen AP-REC-BPC157. Sequence and mass from the catalog record. The chip is the purity claim, not the peptide.</figcaption>
+    </figure>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-title">
+    <h2 id="trust-title">What backs the claim</h2>
+    <ol class="scale">
+      <li>
+        <strong>Community</strong>
+        <p>A forum repost or unsourced repeat. No document on the record.<sup><a href="#fn-6">6</a></sup></p>
+      </li>
+      <li>
+        <strong>Vendor-reported</strong>
+        <p>The seller’s own page or certificate. Not matched to the lot by a third party.<sup><a href="#fn-3">3</a></sup></p>
+      </li>
+      <li>
+        <strong>Third-party</strong>
+        <p>An outside laboratory assay that can be matched to the lot.<sup><a href="#fn-7">7</a></sup></p>
+      </li>
+      <li>
+        <strong>Reference</strong>
+        <p>A public registry: PubChem, UniProt, PubMed, or ClinicalTrials.gov.<sup><a href="#fn-8">8</a></sup></p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" id="record">
+    <h2>How the record is built</h2>
+    <ol class="ledger-steps">
+      <li><span><strong>Designed.</strong> Sequence, mass, and identifiers are taken from the public registries and written onto the catalog record.<sup><a href="#fn-8">8</a></sup></span></li>
+      <li><span><strong>Synthesized.</strong> Chain length and manufacturing notes sit next to the sequence, so a short cheap chain is visible as a short cheap chain.<sup><a href="#fn-4">4</a></sup></span></li>
+      <li><span><strong>Proven.</strong> Each sentence is filed at a provenance tier. A vendor is ranked on that tier, never on a commission.<sup><a href="#fn-9">9</a></sup></span></li>
+    </ol>
+  </section>
+
+  <section class="block" id="instruments">
+    <h2>Bench instruments, not brochures.</h2>
+    <table class="tools">
+      <thead>
+        <tr><th>Instrument</th><th>Function</th><th>Input</th><th>Output</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Research agent</td><td>Answers from the public record, with citations.</td><td>A question</td><td>A cited note</td></tr>
+        <tr><td>Reconstitution calculator</td><td>Dilution math for a stated vial.</td><td>Mass and volume</td><td>Concentration and syringe units</td></tr>
+        <tr><td>COA decoder</td><td>Reads a certificate and grades what it actually shows.</td><td>Certificate text</td><td>Score, grade, and flags</td></tr>
+        <tr><td>Sequence design lab</td><td>Holds a chain on the bench for annotation.</td><td>A sequence</td><td>An annotated chain</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="sources">
+    <h2>Sources</h2>
+    <table class="directory">
+      <thead>
+        <tr>
+          <th aria-sort="none"><button class="sort" type="button">Peptide</button></th>
+          <th aria-sort="none"><button class="sort" type="button">Tier</button></th>
+          <th aria-sort="none"><button class="sort" type="button">Catalog cites</button></th>
+          <th aria-sort="none"><button class="sort" type="button">Last verified</button><sup><a href="#fn-10">10</a></sup></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Semaglutide</td>
+          <td data-sort="reference"><span class="chip" data-tier="ref">Reference</span></td>
+          <td data-sort="5">5</td>
+          <td data-sort="">—</td>
+        </tr>
+        <tr>
+          <td>Tirzepatide</td>
+          <td data-sort="reference"><span class="chip" data-tier="ref">Reference</span></td>
+          <td data-sort="5">5</td>
+          <td data-sort="">—</td>
+        </tr>
+        <tr>
+          <td>BPC-157</td>
+          <td data-sort="vendor-reported"><span class="chip" data-tier="ven">Vendor-reported</span></td>
+          <td data-sort="5">5</td>
+          <td data-sort="">—</td>
+        </tr>
+        <tr>
+          <td>TB-500</td>
+          <td data-sort="vendor-reported"><span class="chip" data-tier="ven">Vendor-reported</span></td>
+          <td data-sort="5">5</td>
+          <td data-sort="">—</td>
+        </tr>
+        <tr>
+          <td>Thymosin β4</td>
+          <td data-sort="reference"><span class="chip" data-tier="ref">Reference</span></td>
+          <td data-sort="5">5</td>
+          <td data-sort="">—</td>
+        </tr>
+        <tr>
+          <td>GHK-Cu</td>
+          <td data-sort="vendor-reported"><span class="chip" data-tier="ven">Vendor-reported</span></td>
+          <td data-sort="6">6</td>
+          <td data-sort="">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Catalog cites are the count of key-research entries on each peptide’s record in this repository.<sup><a href="#fn-5">5</a></sup> No row is marked third-party: that chip waits on a lot-matched outside assay. Identity for semaglutide (CAS 910463-68-2), tirzepatide (CAS 2023788-19-2), and thymosin β4 (CAS 77591-33-4) is reference.<sup><a href="#fn-8">8</a></sup></p>
+  </section>
+
+  <section class="block" id="agents">
+    <h2>Built to be read by machines.</h2>
+    <div class="code">
+      <pre>https://americanpeptide.com/api/mcp</pre>
+      <button class="copy" type="button">Copy</button>
+    </div>
+    <p class="note">Streamable HTTP. Public tools need no key. Each result carries a canonical URL, an attribution line, and the research-use limit.<sup><a href="#fn-11">11</a></sup></p>
+  </section>
+
+  <section class="block" id="press">
+    <h2>Citable by design.</h2>
+    <div class="press-grid">
+      <div>
+        <p class="note">AmericanPeptide.com is an independent research reference for peptide science. Every claim is traced to its source. The catalog is open under CC BY 4.0. It is not a store, and it does not rank vendors by commission.<sup><a href="#fn-9">9</a></sup> <sup><a href="#fn-12">12</a></sup></p>
+        <ul class="downloads">
+          <li><a href="marks/og-journal.svg" download>Open Graph specimen, 1200×630</a></li>
+          <li><a href="marks/favicon-journal.svg" download>Mark, SVG</a></li>
+          <li><a href="marks/favicon-journal.png" download>Mark, 16×16 PNG</a></li>
+          <li><a href="index.html">The other two registers</a></li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <img src="marks/og-journal.svg" width="560" height="294" alt="Open Graph specimen for the journal register: the headline on the paper color.">
+          <figcaption>Specimen OG-JRN-1200. Open Graph image, 1200×630. Wordmark set in the display face on the page; this file uses a serif fallback so the specimen stands alone.</figcaption>
+        </figure>
+        <figure>
+          <div class="favicon-row">
+            <img src="marks/favicon-journal.png" width="16" height="16" alt="Favicon at 16 pixels">
+            <img src="marks/favicon-journal-64.png" width="64" height="64" alt="The same favicon enlarged 4× from the 16-pixel master">
+          </div>
+          <figcaption>Specimen MK-JRN-16. The mark at 16px, and the same pixels at 4×. A border, two rules, one footnote square.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="footnotes" aria-labelledby="fn-title">
+    <h2 id="fn-title">Sources</h2>
+    <ol>
+      <li class="chip-row" id="fn-1"><a href="#hero-title">1</a><span>Claim-level evidence schema, v0.1.1. A tier describes provenance, not confidence. Nothing ships as a bare number.</span></li>
+      <li class="chip-row" id="fn-2"><a href="#hero-title">2</a><span>Public datasets on the record: PubChem, UniProt, PubMed, ClinicalTrials.gov.</span></li>
+      <li class="chip-row" id="fn-3"><a href="#trust-title">3</a><span>Tier <code>vendor_reported</code>, short VEN. The seller’s document. Weight 20 in the schema.</span></li>
+      <li class="chip-row" id="fn-4"><a href="#hero-title">4</a><span>Catalog record BPC-157. Sequence GEPPPGKPADDAGLV. Mass 1,419.5 Da. 15 residues.</span></li>
+      <li class="chip-row" id="fn-5"><a href="#sources">5</a><span>Count of <code>keyResearch</code> entries on the catalog record in this repository: 5, except GHK-Cu at 6. Not a count of vendor certificates.</span></li>
+      <li class="chip-row" id="fn-6"><a href="#trust-title">6</a><span>Tier <code>community</code>, short COMM. Weight 10. The ruler’s lowest tick.</span></li>
+      <li class="chip-row" id="fn-7"><a href="#trust-title">7</a><span>Tier <code>third_party</code>, short 3P. An outside assay. Weight 30. A documented vendor publishes a third-party, per-batch COA.</span></li>
+      <li class="chip-row" id="fn-8"><a href="#trust-title">8</a><span>Tier <code>reference</code>, short REF. Registry identity. Weight 60. The schema also carries <code>clinical</code> (50) and <code>preclinical</code> (40); they are on the live record and off this four-tick ruler.</span></li>
+      <li class="chip-row" id="fn-9"><a href="#record">9</a><span>Vendor placement is <code>trustScore</code> inside the tier. Commission does not change the tier. Paid prominence, where it exists, is labeled and cannot lift an unvetted vendor.</span></li>
+      <li class="chip-row" id="fn-10"><a href="#sources">10</a><span>Last verified is blank. The live field is <code>provenance.retrieved_at</code>. This specimen does not invent a date.</span></li>
+      <li class="chip-row" id="fn-11"><a href="#agents">11</a><span>MCP server <code>american-peptide</code> 1.0.0. Endpoint <code>/api/mcp</code>. Card at <code>/.well-known/mcp/server-card.json</code>.</span></li>
+      <li class="chip-row" id="fn-12"><a href="#press">12</a><span>Catalog license CC BY 4.0, as published on the MCP server card.</span></li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <p class="disclaimer">Research use only. Not for human or veterinary use.</p>
+  <ul class="foot-links">
+    <li><a href="#sources">Directory</a></li>
+    <li><a href="#changelog">Changelog</a></li>
+    <li><a href="#fn-12">License</a></li>
+  </ul>
+  <p class="tagline" id="changelog">The Cited US Peptide Reference. Specimen changelog: evidence schema v0.1.1, MCP server 1.0.0, these three registers.</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
