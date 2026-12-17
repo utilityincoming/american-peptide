@@ -138,7 +138,7 @@ export default function Network() {
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-b border-hairline py-3 text-sm">
             <div><dt className={label}>Study setting</dt><dd>{active.setting}</dd></div>
             <div><dt className={label}>Record verified</dt><dd><time dateTime={active.verified}>{day.format(Date.parse(active.verified))}</time></dd></div>
-            <div className="col-span-2"><dt className={label}>Mechanism</dt><dd>{active.mechanism} · <span className="text-ink-muted">{active.status}</span></dd></div>
+            <div className="col-span-2"><dt className={label}>Mechanism · {slug}</dt><dd>{active.mechanism} · <span className="text-ink-muted">{active.status}</span></dd></div>
           </dl>
           <h3 className={label + ' mt-4'}>Study context</h3>
           <p className="mt-1 mb-4 text-ink-muted">{active.context}</p>
