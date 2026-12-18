@@ -22,9 +22,9 @@ const SITE = 'https://americanpeptide.com'
 const PATH = '/us-peptides'
 
 export const metadata: Metadata = {
-  title: 'Where to Buy Quality US Research Peptides',
+  title: 'Where to Buy Quality US Research Peptides — 2 Suppliers Scored',
   description:
-    'Where to buy quality research peptides in the USA: a transparent 100-point standard scoring US suppliers on third-party COAs and testing, never commission.',
+    'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'USA peptide manufacturer',

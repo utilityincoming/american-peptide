@@ -1,5 +1,6 @@
 import { certificateStatus } from '@/lib/evidence/from-vendors'
-import { reviewedMonth } from '@/lib/vendor-editorial'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, reviewedMonth } from '@/lib/vendor-editorial'
+import { shippingLabel } from '@/components/VendorDirectory'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -24,7 +25,6 @@ import {
 } from '@/lib/vendors'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
-import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -48,7 +48,9 @@ export async function generateMetadata({
   const score = trustScore(v)
   const path = `/vendors/${v.id}`
   return {
-    title: fitTitle(`${v.name} Review — Trust Score ${score}/100`),
+    // Every profile keeps its score in the title, even past the 60-character
+    // SERP budget fitTitle enforces elsewhere, so profiles read alike.
+    title: `${v.name} Review — Trust Score ${score}/100`,
     description: `An independent review of ${v.name}, scored ${score}/100 on published lab evidence and policies.`,
     alternates: { canonical: `${SITE}${path}` },
     keywords: [
@@ -188,10 +190,10 @@ export default async function VendorReviewPage({
               {verdictLead}
             </p>
             <p className="mt-4 text-sm text-ink-subtle">
-              Ships to US · <strong className="font-semibold text-ink">{score}/100</strong> · {tierMeta.label}
+              {shippingLabel(v)} · <strong className="font-semibold text-ink">{score}/100</strong> · {tierMeta.label}
             </p>
             <p className="mt-2 text-xs text-ink-subtle">
-              Reviewed by [editorial lead] · Last reviewed {reviewed}
+              Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
             </p>
           </div>
 

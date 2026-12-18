@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import VendorsPage from './page'
-import VendorReviewPage from './[id]/page'
-import UsPeptidesPage from '../us-peptides/page'
+import VendorReviewPage, { generateMetadata } from './[id]/page'
+import UsPeptidesPage, { metadata as usMetadata } from '../us-peptides/page'
+import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
-import { TRUST_WEIGHTS } from '@/lib/vendors'
+import SourcePage from '../sources/[slug]/page'
+import { PEPTIDES } from '@/lib/peptides'
+import { TRUST_WEIGHTS, VENDORS, hasSourcingPage } from '@/lib/vendors'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD } from '@/lib/vendor-editorial'
 
 const pages = async () => {
   const review = async (id: string) =>
@@ -58,5 +62,68 @@ describe('commission-free vendor pages', () => {
     expect(weights).toBe(100)
     expect(rendered.us).toContain('>0<')
     expect(rendered.us).toContain('>100<')
+  })
+
+  it('renders the directory heading once (item 1)', async () => {
+    const { vendors, us } = await pages()
+    for (const html of [vendors, us]) {
+      expect(html.match(/Vendor testing, coverage and COA access/g)).toHaveLength(1)
+    }
+  })
+
+  it('renders the reviewer byline from one source, with no brackets (item 2)', async () => {
+    const { vendors, paramount, absim } = await pages()
+    for (const html of [vendors, paramount, absim]) {
+      expect(html).toContain(`Reviewed by ${EDITORIAL_LEAD}, ${EDITORIAL_CREDENTIAL}`)
+      const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ')
+      expect(text).not.toMatch(/\[[^\]]*\]/)
+    }
+  })
+
+  it('keeps the score suffix in every profile title (item 5)', async () => {
+    for (const [id, title] of [
+      ['paramount-peptides', 'Paramount Peptides Review — Trust Score 70/100'],
+      ['absim-peptides', 'ABSIM Peptides Review — Trust Score 40/100'],
+    ]) {
+      expect((await generateMetadata({ params: Promise.resolve({ id }) })).title).toBe(title)
+    }
+  })
+
+  it('reads the profile meta line from the vendor shipping field (item 6)', async () => {
+    const { paramount, absim } = await pages()
+    const meta = (html: string) => html.match(/<p class="mt-4 text-sm text-ink-subtle">(.*?)<\/p>/)?.[1].replace(/<[^>]*>/g, '')
+    expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Independently documented')
+    expect(meta(absim)).toBe('Ships to US · 40/100 · Vendor-claimed testing')
+  })
+
+  it('sets the /us-peptides title and description (item 7)', () => {
+    expect(SUBPAGE_TITLE_TEMPLATE.replace('%s', String(usMetadata.title))).toBe(
+      'Where to Buy Quality US Research Peptides — 2 Suppliers Scored | AmericanPeptide',
+    )
+    expect(usMetadata.description).toBe(
+      'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
+    )
+  })
+
+  it('gives every outbound vendor link rel="noopener" and nothing else (item 8)', async () => {
+    const rendered = await pages()
+    const sourcing = await Promise.all(
+      PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map(async (p) =>
+        renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: p.slug }) })),
+      ),
+    )
+    expect(sourcing).toHaveLength(7)
+    const hosts = VENDORS.map((v) => new URL(v.url).hostname)
+    let checked = 0
+    for (const html of [...Object.values(rendered), ...sourcing]) {
+      for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
+        const href = new URL(tag.match(/href="([^"]*)"/)![1].replace(/&amp;/g, '&'))
+        if (!hosts.includes(href.hostname)) continue
+        checked++
+        if (tag.includes('target="_blank"')) expect(tag).toMatch(/ rel="noopener"/)
+        expect(tag).not.toMatch(/nofollow|sponsored|noreferrer/)
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
   })
 })

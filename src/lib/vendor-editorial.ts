@@ -9,6 +9,11 @@ export const EDITORIAL_BODIES: Record<string, string> = {
     'Publishes a certificate of analysis on every product listing; cGMP-compliant manufacturing stated. Scores here on paperwork and a refund policy alone — testing is claimed but not independently documented, and there is no reship policy. Returns accepted within 7 days with photos. Checkout requires an account. Ships to US.',
 }
 
+// Reviewer byline on /vendors and each vendor profile. No named reviewer or
+// credential is on record yet; replace these once there is one.
+export const EDITORIAL_LEAD = 'Editorial team'
+export const EDITORIAL_CREDENTIAL = 'Research reference'
+
 export const COA_LOOKUP: Record<string, string> = {
   'paramount-peptides': 'By product or batch number',
   'absim-peptides': 'On each product listing',
