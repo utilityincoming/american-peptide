@@ -24,6 +24,14 @@ const pages = async () => {
   }
 }
 
+// Each rendered outbound block: the vendor its first link points at, its hrefs,
+// and whether it carries the COA link.
+const outboundBlocks = (html: string) =>
+  [...html.matchAll(/<section[^>]*>(?:(?!<\/section>)[\s\S])*?This link leaves AmericanPeptide[\s\S]*?<\/section>/g)].map(([block]) => ({
+    hrefs: [...block.matchAll(/href="([^"]*)"/g)].map((m) => m[1]),
+    coa: block.includes('Check their COA page'),
+  }))
+
 describe('commission-free vendor pages', () => {
   it('keeps the directory, profiles, and methodology free of affiliate CTAs', async () => {
     const rendered = await pages()
@@ -53,6 +61,9 @@ describe('commission-free vendor pages', () => {
     expect(rendered.vendors).toContain('max-w-[320px]')
     expect(rendered.paramount).toContain('Visit Paramount Peptides')
     expect(rendered.paramount).toContain('Check their COA page')
+    expect(rendered.paramount).toContain('href="https://paramountpeptides.com/coa/"')
+    expect(rendered.absim).toContain('Visit ABSIM Peptides')
+    expect(rendered.absim).not.toContain('Check their COA page')
     expect(rendered.absim).toContain('scores 40 of 100')
     expect(rendered.vendors).toContain('>17<')
     expect(rendered.vendors).toContain('>19<')
@@ -140,11 +151,45 @@ describe('commission-free vendor pages', () => {
         expect(text, `${slug} ${v.id}`).toContain(`Visit ${v.name} ↗`)
       }
       expect(text.match(/This link leaves AmericanPeptide/g)?.length, slug).toBeGreaterThan(0)
-      expect(text.match(/Check their COA page/g)?.length, slug).toBe(text.match(/This link leaves AmericanPeptide/g)?.length)
+      const blocks = outboundBlocks(html)
+      expect(blocks.length, slug).toBe(text.match(/This link leaves AmericanPeptide/g)?.length)
+      expect(text.match(/Check their COA page/g)?.length ?? 0, slug).toBe(blocks.filter((b) => b.coa).length)
       if (text.includes('Paramount Peptides')) expect(text, slug).toContain('US and Puerto Rico only.')
       if (text.includes('ABSIM Peptides')) expect(text, slug).toContain('Ships to US')
     }
     const { vendors } = await pages()
     expect(vendors.replace(/<[^>]*>/g, '')).toContain('Peptide vendor reviews')
+  })
+
+  it('renders a COA button only for a vendor with its own coaUrl, never a duplicate href (item A)', async () => {
+    const rendered = await pages()
+    const sourcing = await Promise.all(
+      PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map(async (p) => ({
+        slug: p.slug,
+        html: renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: p.slug }) })),
+      })),
+    )
+    const pagesWithBlocks = [
+      { slug: 'paramount-profile', html: rendered.paramount },
+      { slug: 'absim-profile', html: rendered.absim },
+      ...sourcing,
+    ]
+    let blocksSeen = 0
+    for (const { slug, html } of pagesWithBlocks) {
+      const blocks = outboundBlocks(html)
+      expect(blocks.length, slug).toBeGreaterThan(0)
+      for (const block of blocks) {
+        blocksSeen++
+        expect(new Set(block.hrefs).size, `${slug} ${block.hrefs}`).toBe(block.hrefs.length)
+        const vendor = VENDORS.find((v) => v.url === block.hrefs[0])!
+        expect(vendor, slug).toBeDefined()
+        expect(block.coa, `${slug} ${vendor.id}`).toBe(Boolean(vendor.coaUrl))
+        expect(block.hrefs, `${slug} ${vendor.id}`).toEqual(vendor.coaUrl ? [vendor.url, vendor.coaUrl] : [vendor.url])
+      }
+      // One block per vendor row: no vendor's block renders twice on a page.
+      const firstHrefs = blocks.map((b) => b.hrefs[0])
+      expect(new Set(firstHrefs).size, slug).toBe(firstHrefs.length)
+    }
+    expect(blocksSeen).toBeGreaterThan(7)
   })
 })
