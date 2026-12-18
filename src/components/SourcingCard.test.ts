@@ -1,0 +1,33 @@
+import { describe, it, expect } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import SourcingCard from './SourcingCard'
+import VendorOutbound from './VendorOutbound'
+import { getVendorsForPeptide, trustScore } from '@/lib/vendors'
+
+// The theme pages' "Where to source" card uses the same outbound block as the
+// vendor profiles and /sources rows (VendorOutbound): a leaving-site note, a
+// plain link to the vendor's site, the COA link when the vendor publishes one,
+// rel="noopener" only, and no shop or affiliate copy.
+
+const bestFor = (slugs: string[]) =>
+  slugs.flatMap((s) => getVendorsForPeptide(s)).sort((a, b) => trustScore(b) - trustScore(a))[0]
+
+describe('SourcingCard', () => {
+  it.each([
+    [['bpc-157', 'tb-500', 'ghk-cu']], // /bpc-157
+    [['selank', 'semax', 'dsip']], // /cognitive-peptides
+    [['pt-141', 'melanotan-1']], // /melanocortin
+  ])('renders the profile outbound block for %j', (slugs) => {
+    const html = renderToStaticMarkup(createElement(SourcingCard, { slugs }))
+    const best = bestFor(slugs)
+    expect(best).toBeDefined()
+    expect(html).toContain(renderToStaticMarkup(createElement(VendorOutbound, { vendor: best })))
+
+    const text = html.replace(/<[^>]*>/g, '')
+    expect(text).not.toMatch(/\bShop\b|affiliate|sponsored|coupon|Featured|Referral code/i)
+    for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
+      expect(tag).toMatch(/ rel="noopener"/)
+    }
+  })
+})

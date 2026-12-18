@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Building2, Check, Info, ShieldCheck } from 'l
 import { currentPurity } from '@/lib/evidence/from-vendors'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import SpotlightComparison from '@/components/SpotlightComparison'
+import VendorOutbound from '@/components/VendorOutbound'
 import {
   getSpotlightVendor,
   getVendorsForPeptide,
@@ -10,7 +11,6 @@ import {
   trustScore,
   isAffiliate,
   vendorHref,
-  vendorRel,
   vendorTier,
   VENDOR_TIERS,
   type Vendor,
@@ -154,16 +154,7 @@ export default function SourcingCard({
         )
       )}
 
-      <a
-        href={vendorHref(best)}
-        target="_blank"
-        rel={vendorRel(best)}
-        className="flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-on-hue transition-opacity hover:opacity-90"
-        style={{ backgroundColor: accent }}
-      >
-        Visit {best.name}
-        <ArrowUpRight className="h-4 w-4" />
-      </a>
+      <VendorOutbound vendor={best} />
 
       {best.affiliate?.code &&
         (featured && best.affiliate?.offer ? (
