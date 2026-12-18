@@ -31,8 +31,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
           Coverage counts public catalog entries with a source card. A match does not guarantee stock.
         </p>
         <div className="overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
-          <table className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
-            <caption className="sr-only">Vendor testing, coverage and COA access</caption>
+          <table aria-labelledby="vendor-comparison" className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
             <colgroup>
               <col />
               <col />
