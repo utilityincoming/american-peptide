@@ -16,6 +16,7 @@ import {
 import LastUpdated from '@/components/LastUpdated'
 import { freshnessProps } from '@/lib/schema'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
 
 const SITE = 'https://americanpeptide.com'
 const UPDATED = '2026-09-13'
@@ -312,9 +313,7 @@ export default function MusclePreservationPage() {
             keep the muscle: the activin/myostatin axis, and the antibodies
             being tested on top of the incretins.
           </p>
-          <p className="mt-3 text-xs text-ink-subtle">
-            Research reference only. Not medical advice, dosing guidance, or an offer for sale.
-          </p>
+          <ThemeByline page="muscle-preservation" />
           <LastUpdated date={UPDATED} className="mt-4 text-[11px] text-ink-subtle" />
         </div>
       </section>
@@ -620,16 +619,9 @@ export default function MusclePreservationPage() {
               </div>
             </section>
 
-            <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-              <p className="text-xs leading-relaxed text-ink-subtle">
-                <strong className="text-ink/60">Research reference only.</strong>{' '}
-                Except for garetosmab (approved for FOP only), none of the agents
-                on this page are FDA-approved, and none is approved to preserve
-                muscle during weight loss. Nothing here is medical advice, dosing
-                guidance, or an offer for sale.
-              </p>
-            </section>
+            <ThemeDisclaimer
+              note="Except for garetosmab (approved for FOP only), none of the agents on this page are FDA-approved, and none is approved to preserve muscle during weight loss."
+            />
           </div>
 
           {/* ── Aside ── */}

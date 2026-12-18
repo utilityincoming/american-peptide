@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AlertCircle, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -192,7 +193,7 @@ export default function LongevityPage() {
             mitochondrial signaling (MOTS-c, SS-31), NAD⁺ economy (NAD⁺, 5-amino-1MQ),
             and pineal biology (Epitalon). Unrelated mechanisms grouped by shared research context.
           </p>
-          <p className="mt-3 text-xs text-ink/60">Research reference only. Not medical advice.</p>
+          <ThemeByline page="longevity-peptides" />
         </div>
       </section>
 
@@ -255,14 +256,9 @@ export default function LongevityPage() {
               </div>
             </section>
 
-            <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-              <p className="text-xs leading-relaxed text-ink-subtle">
-                <strong className="text-ink/60">Research reference only.</strong> None of these compounds are FDA-approved for anti-aging indications.
-                Evidence quality varies — SS-31 has clinical-trial data; Epitalon has concentrated preclinical data with limited independent replication.
-                Nothing here constitutes medical advice.
-              </p>
-            </section>
+            <ThemeDisclaimer
+              note="None of these compounds are FDA-approved for anti-aging indications. Evidence quality varies — SS-31 has clinical-trial data; Epitalon has concentrated preclinical data with limited independent replication."
+            />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">

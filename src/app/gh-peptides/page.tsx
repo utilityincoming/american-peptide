@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AlertCircle, ArrowRight, ChevronRight, TrendingUp, Zap } from 'lucide-react'
+import { ArrowRight, ChevronRight, TrendingUp, Zap } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
 
 import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -265,7 +266,7 @@ export default function GHPeptidesPage() {
             synergistically. This page covers the two classes, their compounds, and why
             the combination approach is studied.
           </p>
-          <p className="mt-3 text-xs text-ink/60">Research reference only. Not medical advice or dosing guidance.</p>
+          <ThemeByline page="gh-peptides" />
         </div>
       </section>
 
@@ -398,14 +399,9 @@ export default function GHPeptidesPage() {
               </div>
             </section>
 
-            <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-              <p className="text-xs leading-relaxed text-ink-subtle">
-                <strong className="text-ink/60">Research reference only.</strong> Except for tesamorelin (Egrifta, specific indication only),
-                none of the compounds on this page are FDA-approved. Nothing here constitutes medical advice,
-                dosing guidance, or an offer for sale.
-              </p>
-            </section>
+            <ThemeDisclaimer
+              note="Except for tesamorelin (Egrifta, specific indication only), none of the compounds on this page are FDA-approved."
+            />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
