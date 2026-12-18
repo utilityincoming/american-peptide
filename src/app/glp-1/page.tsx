@@ -268,7 +268,8 @@ const AGONISTS = [
   },
 ]
 
-const FAQS = [
+// An answer may link one phrase of its text; the JSON-LD keeps the plain text.
+const FAQS: { q: string; a: string; link?: { text: string; href: string } }[] = [
   {
     q: 'What is a GLP-1 receptor agonist?',
     a: 'A GLP-1 receptor agonist is a synthetic peptide engineered to mimic and prolong the action of glucagon-like peptide-1 — a gut hormone released after meals. By binding the GLP-1 receptor in the pancreas, brain, and gut, these compounds promote glucose-dependent insulin secretion, slow gastric emptying, and suppress appetite. Fatty-acid acylation and DPP-4-resistant amino-acid substitutions extend half-life from minutes to days or weeks, enabling once-weekly subcutaneous dosing.',
@@ -291,7 +292,8 @@ const FAQS = [
   },
   {
     q: 'Where can I track GLP-1 clinical trials in real time?',
-    a: 'The ClinicalPulse tool on this platform searches ClinicalTrials.gov in real time for trials involving GLP-1 agonists, amylin analogs, and related metabolic peptides. Filter by phase, recruiting status, and compound name to track the latest completed and active studies.',
+    a: 'The Clinical Trials tool on this platform searches ClinicalTrials.gov in real time for trials involving GLP-1 agonists, amylin analogs, and related metabolic peptides. Filter by phase, recruiting status, and compound name to track the latest completed and active studies.',
+    link: { text: 'Clinical Trials tool', href: '/trials' },
   },
   {
     q: 'Why do two sources quote different weight-loss numbers for the same trial?',
@@ -312,6 +314,20 @@ const FAQS = [
 ]
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
+
+function FaqAnswer({ faq }: { faq: (typeof FAQS)[number] }) {
+  const at = faq.link ? faq.a.indexOf(faq.link.text) : -1
+  if (!faq.link || at < 0) return faq.a
+  return (
+    <>
+      {faq.a.slice(0, at)}
+      <Link href={faq.link.href} className="text-accent underline underline-offset-2">
+        {faq.link.text}
+      </Link>
+      {faq.a.slice(at + faq.link.text.length)}
+    </>
+  )
+}
 
 export default function GLP1Page() {
   const articleLd = {
@@ -746,7 +762,7 @@ export default function GLP1Page() {
                       {faq.q}
                     </p>
                     <p className="text-sm leading-relaxed text-ink-subtle">
-                      {faq.a}
+                      <FaqAnswer faq={faq} />
                     </p>
                   </div>
                 ))}
