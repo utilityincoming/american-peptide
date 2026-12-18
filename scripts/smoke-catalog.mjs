@@ -507,17 +507,6 @@ try {
         new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
       )
 
-      // Capture the real response without letting Chromium follow it to the vendor.
-      // Headless Chromium's UA is (rightly) classed as a bot, which /go answers
-      // without a redirect; send a desktop browser UA to check the human path.
-      await context.route('**/go/absim-peptides*', async (route) => {
-        const headers = { ...route.request().headers(), 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' }
-        const response = await route.fetch({ maxRedirects: 0, headers })
-        await route.fulfill({
-          json: { status: response.status(), location: response.headers().location },
-        })
-      })
-
       const page = await context.newPage()
       await page.goto(origin + '/catalog')
       await page.getByRole('button', { name: 'I understand', exact: true }).click()

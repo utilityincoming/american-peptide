@@ -1,18 +1,33 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { NextRequest } from 'next/server'
-import { POST } from './route'
-import { getReferralStats } from '@/lib/referrals'
 
 // No vendor has a live affiliate deal any more (see src/lib/vendors.ts), so the
 // reporting path is exercised against a copy of the data with amino-club switched on.
-vi.mock('@/lib/vendors', async (orig) => {
-  const real = await orig<typeof import('@/lib/vendors')>()
-  return {
-    ...real,
-    VENDORS: real.VENDORS.map((v) =>
-      v.id === 'amino-club' ? { ...v, affiliate: { active: true, trackedPath: '/go/amino-club', url: v.url } } : v,
-    ),
-  }
+// The suite runs with isolate: false, so the mock is applied before a fresh
+// import of the route rather than hoisted (a hoisted vi.mock is ignored when an
+// earlier file in the same worker already loaded @/lib/vendors).
+
+let POST: typeof import('./route').POST
+let getReferralStats: typeof import('@/lib/referrals').getReferralStats
+
+beforeAll(async () => {
+  vi.resetModules()
+  vi.doMock('@/lib/vendors', async (orig) => {
+    const real = await orig<typeof import('@/lib/vendors')>()
+    return {
+      ...real,
+      VENDORS: real.VENDORS.map((v) =>
+        v.id === 'amino-club' ? { ...v, affiliate: { active: true, trackedPath: '/go/amino-club', url: v.url } } : v,
+      ),
+    }
+  })
+  ;({ POST } = await import('./route'))
+  ;({ getReferralStats } = await import('@/lib/referrals'))
+})
+
+afterAll(() => {
+  vi.doUnmock('@/lib/vendors')
+  vi.resetModules()
 })
 
 // No ADMIN_SECRET in the test env and NODE_ENV !== 'production', so
