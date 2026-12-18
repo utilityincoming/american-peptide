@@ -1,5 +1,4 @@
 import Link from '@/components/HoverPrefetchLink'
-import { IS_APP_BUILD } from '@/lib/platform'
 import { BrandMark } from './BrandMark'
 
 const GROUPS = [
@@ -8,8 +7,6 @@ const GROUPS = [
     links: [
       { href: '/', label: 'Home' },
       { href: '/catalog', label: 'Catalog' },
-      // The Play/TWA build ships no affiliate layer. /sources stays contextual.
-      ...(IS_APP_BUILD ? [] : [{ href: '/us-peptides', label: 'Buy Peptides' }]),
     ],
   },
   {
