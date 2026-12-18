@@ -240,7 +240,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'chemistry',
     short: 'The free-amino end of a peptide chain.',
     definition:
-      'The N-terminus is the end of a peptide chain bearing a free amino group. By convention it is the start of a written sequence and the first residue synthesized in many chemical methods.',
+      'The N-terminus is the end of a peptide chain bearing a free amino group. By convention it is the start of a written sequence. Ribosomes build chains from the N-terminus onward, while solid-phase synthesis runs the other way, so the N-terminal residue is the last one coupled.',
     aliases: ['amino terminus', 'n-term'],
     relatedTerms: ['c-terminus', 'sequence', 'peptide-bond'],
   },
@@ -517,7 +517,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'identifiers',
     short: 'The count of each atom type in a molecule.',
     definition:
-      'A molecular formula lists the number of each type of atom in a molecule — for example, the formula of semaglutide is C₁₅₇H₂₃₅N₄₁O₄₇. It is a compact identifier complementary to molecular weight and sequence.',
+      'A molecular formula lists the number of each type of atom in a molecule — for example, the formula of semaglutide is C₁₈₇H₂₉₁N₄₅O₅₉. It is a compact identifier complementary to molecular weight and sequence.',
     relatedTerms: ['molecular-weight', 'pubchem-cid'],
   },
 
@@ -580,7 +580,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'chemistry',
     short: 'Solid-phase peptide synthesis — the primary method for manufacturing research peptides.',
     definition:
-      'SPPS (solid-phase peptide synthesis) is the standard technique for manufacturing peptides in research and pharmaceutical production. Amino acids are added one at a time to a growing chain anchored to a resin bead, with protecting groups removed after each coupling step. The method enables the synthesis of any defined sequence but introduces deletion and truncation impurities that must be removed by HPLC purification. Virtually all research peptides — including BPC-157, semaglutide, and BPC-157 — are produced by SPPS.',
+      'SPPS (solid-phase peptide synthesis) is the standard technique for manufacturing peptides in research and pharmaceutical production. Amino acids are added one at a time to a growing chain anchored to a resin bead, with protecting groups removed after each coupling step. The method enables the synthesis of any defined sequence but introduces deletion and truncation impurities that must be removed by HPLC purification. Most research peptides — including BPC-157 and TB-500 — are produced by SPPS; some approved analogs, such as semaglutide and liraglutide, instead start from a recombinantly expressed backbone that is then chemically modified.',
     aliases: ['solid-phase peptide synthesis', 'solid phase synthesis'],
     relatedTerms: ['peptide-bond', 'sequence', 'coa'],
     relatedAreas: ['wound-healing', 'weight-loss'],
@@ -1134,7 +1134,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'identifiers',
     short: "Listed on the World Anti-Doping Agency's prohibited substance list for competitive sports.",
     definition:
-      'The World Anti-Doping Agency (WADA) publishes an annual Prohibited List of substances banned in competitive sport. GH secretagogues (CJC-1295, ipamorelin, hexarelin), TB-500, and several longevity-associated peptides are prohibited under the "Peptide Hormones, Growth Factors, Related Substances" category. Research-use compounds remain unaffected, but athletes must check WADA status independently.',
+      'The World Anti-Doping Agency (WADA) publishes an annual Prohibited List of substances banned in competitive sport. GH secretagogues (CJC-1295, ipamorelin, hexarelin), TB-500, and several longevity-associated peptides are prohibited under the "Peptide Hormones, Growth Factors, Related Substances" category. The list applies to athletes regardless of how a product is labelled, so a “research use only” label does not exempt a compound.',
     aliases: ['WADA list', 'anti-doping', 'prohibited list'],
     relatedTerms: ['fda-approved', 'research-use-only'],
     relatedAreas: ['growth-hormone-axis'],
