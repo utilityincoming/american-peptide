@@ -74,14 +74,9 @@ try {
   await spectrum.getByRole('button', { name: /^V15 deletion/ }).press('Enter')
   assert.equal(await ribbon.getByRole('button').nth(14).getAttribute('aria-pressed'), 'true')
 
-  const checks = page.locator('details').filter({ has: page.locator('summary').filter({ hasText: 'Show all 6 checks' }) }).first()
-  const toggle = checks.locator('summary')
-  await toggle.press('Enter')
-  assert.match(await toggle.innerText(), /Compact summary/)
-  assert.equal(await checks.locator('dt').count(), 6)
-  await toggle.press('Space')
-  assert.equal(await checks.getAttribute('open'), null)
-  assert.equal(await page.getByText(/^Solid segments are verified 3P signals/).count(), 1)
+  // The monograph lists no suppliers: the vendor checks live on /sources and /vendors.
+  assert.equal(await page.locator('#sources').count(), 0)
+  assert.equal(await page.getByText('Show all 6 checks').count(), 0)
 
   await visit('/catalog/compare?ids=bpc-157,epitalon')
   await follow(page.getByRole('navigation', { name: 'BPC-157 tools' }).getByRole('link', { name: 'COA Decoder' }))

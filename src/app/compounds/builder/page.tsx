@@ -493,7 +493,7 @@ export default function PeptideForgePage() {
                 <p className="mt-1 max-w-md text-sm text-ink-subtle">
                   {seq.length >= 2
                     ? `Your ${stats.length}-mer (~${(spectrum?.average ?? stats.mass).toFixed(0)} Da) is a learning estimate. Browse the catalog for fully characterized peptides — chemistry, research context, and independently trust-ranked sources.`
-                    : 'Build a sequence to see its mass and properties, then browse the catalog for fully characterized peptides and where to source them.'}
+                    : 'Build a sequence to see its mass and properties, then browse the catalog for fully characterized peptides.'}
                 </p>
               </div>
               <Link
