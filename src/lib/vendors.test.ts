@@ -12,6 +12,7 @@ import {
   isAffiliate,
   shipsToLabel,
   vendorsByTier,
+  vendorsRanked,
   coveredByBroadCatalog,
   type Vendor,
 } from '@/lib/vendors'
@@ -77,10 +78,11 @@ describe('trustScore', () => {
   })
 })
 
-it('limits Peptide Pro to matched listings and identifies vendor-stated testing', () => {
+it('keeps Peptide Pro out of the editorial directory and identifies vendor-stated testing', () => {
   const vendor = VENDORS.find((v) => v.id === 'peptide-pro')!
   expect(vendor.peptides).toHaveLength(18)
-  expect(getVendorsForPeptide('bpc-157')).toContain(vendor)
+  expect(vendor.directoryListed).toBe(false)
+  expect(getVendorsForPeptide('bpc-157')).not.toContain(vendor)
   for (const slug of ['5-amino-1mq', 'bpc-157-tb-500', 'pinealon', 'selank', 'tb-500', 'vip']) {
     expect(getVendorsForPeptide(slug)).not.toContain(vendor)
   }
@@ -144,6 +146,13 @@ describe('shipsToLabel', () => {
     expect(shipsToLabel(mkVendor({ shipsTo: ['us', 'ca'] }))).toBe('Ships to US, Canada')
     expect(shipsToLabel(mkVendor({ shipsTo: [] }))).toBe('')
   })
+})
+
+it('ranks the editorial directory by score, strongest first', () => {
+  expect(vendorsRanked().map((v) => [v.id, trustScore(v)])).toEqual([
+    ['paramount-peptides', 70],
+    ['absim-peptides', 40],
+  ])
 })
 
 describe('vendorsByTier', () => {

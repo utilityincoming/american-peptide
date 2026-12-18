@@ -309,6 +309,8 @@ export const VENDORS: Vendor[] = [
     },
     notes:
       'COAs are independently verifiable via the Janoshik / MZ Biolabs report number on each certificate — confirm the report for your specific lot. The merchant offers a one-time replacement for documented transit damage and excludes research panel invoices from refunds.',
+    // Editorial directory and /sources count only the two scored suppliers.
+    directoryListed: false,
   },
   {
     id: 'absim-peptides',
@@ -533,6 +535,7 @@ export const VENDORS: Vendor[] = [
     },
     notes:
       'Peptide Pro says it emails a lot-specific certificate with each order. Its FAQ and testing page give different purity thresholds. Check the report for your lot. Only protected shipments qualify for replacement, and losses must be reported within seven days.',
+    directoryListed: false,
   },
   {
     id: 'biolongevity-labs',

@@ -667,9 +667,7 @@ try {
       await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
       await page.getByText(/See the Certificate of Analysis tab on the ABSIM listing/).waitFor()
-      const pro = page.getByRole('link', { name: 'Shop Peptide Pro', exact: true })
-      assert.equal(await pro.getAttribute('href'), '/go/peptide-pro?p=bpc-157')
-      assert.match(await pro.getAttribute('rel'), /sponsored nofollow/)
+      assert.equal(await page.getByRole('link', { name: 'Shop Peptide Pro', exact: true }).count(), 0)
       assert(await page.getByText('Affiliate disclosure.', { exact: true }).first().isVisible())
       await assertNoOverflow(page, '/catalog/bpc-157')
       const [listing] = await Promise.all([
@@ -820,9 +818,11 @@ try {
       await page.waitForURL(origin + '/catalog/compare?ids=bpc-157,semaglutide&floor=clinical')
 
       await page.goto(origin + '/vendors')
-      const row = page.getByRole('row', { name: /Peptide Pro/ })
+      const row = page.getByRole('row', { name: /Paramount Peptides/ })
       assert.equal(await row.getByRole('cell', { name: 'Vendor-stated' }).count(), 2)
-      assert(await row.getByRole('cell', { name: 'Affiliate', exact: true }).isVisible())
+      assert(await row.getByRole('cell', { name: 'By product or batch number' }).isVisible())
+      assert.equal(await page.getByRole('row', { name: /Peptide Pro|Amino Club/ }).count(), 0)
+      assert.equal(await page.getByRole('link', { name: 'Read review →' }).count(), 2)
       await assertNoOverflow(page, '/vendors')
       // A missing pinned diagram must leave the fallback without a broken zoom control.
       await page.route('**/structures/*.png', route => route.abort())

@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import VendorsPage from './page'
+import VendorReviewPage from './[id]/page'
+import UsPeptidesPage from '../us-peptides/page'
+import MethodologyPage from '../methodology/page'
+import SourcesPage from '../sources/page'
+import { TRUST_WEIGHTS } from '@/lib/vendors'
+
+const pages = async () => {
+  const review = async (id: string) =>
+    renderToStaticMarkup(await VendorReviewPage({ params: Promise.resolve({ id }) }))
+  return {
+    vendors: renderToStaticMarkup(VendorsPage()),
+    paramount: await review('paramount-peptides'),
+    absim: await review('absim-peptides'),
+    us: renderToStaticMarkup(UsPeptidesPage()),
+    methodology: renderToStaticMarkup(MethodologyPage()),
+    sources: renderToStaticMarkup(SourcesPage()),
+  }
+}
+
+describe('commission-free vendor pages', () => {
+  it('keeps the directory, profiles, and methodology free of affiliate CTAs', async () => {
+    const rendered = await pages()
+    const html = Object.values(rendered).join('\n')
+    expect(html).not.toMatch(/affiliate|coupon|discount|Shop /i)
+    expect(html).not.toMatch(/rel="[^"]*nofollow|rel="[^"]*sponsored/)
+    const outbound = [...html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)].map((m) => m[0])
+    for (const tag of outbound) {
+      if (tag.includes('paramount') || tag.includes('absim')) {
+        expect(tag).toMatch(/rel="noopener"/)
+        expect(tag).not.toMatch(/nofollow|sponsored|noreferrer/)
+      }
+    }
+    expect(rendered.vendors).toContain('Independent reviews · 2 scored')
+    expect(rendered.vendors).toContain('70/100 · Paramount Peptides · Independently documented')
+    expect(rendered.vendors).toContain('40/100 · ABSIM Peptides · Vendor-claimed testing')
+    expect(rendered.vendors.match(/On independence\./g)).toHaveLength(1)
+    expect(rendered.us).toContain('2 US suppliers scored')
+    expect(rendered.us).not.toContain('Amino Club')
+    expect(rendered.us).not.toContain('Peptide Pro')
+    expect(rendered.methodology).not.toMatch(/\d+ vendors currently/)
+    expect(rendered.methodology).toContain('Commission / payment')
+    expect(rendered.methodology).toContain('No supplier on the site carries a commission')
+    expect(rendered.methodology).not.toContain('Featured partner')
+    expect(rendered.sources).toContain('href="/catalog"')
+    expect(rendered.sources).not.toContain('leaderboard')
+    expect(rendered.vendors).toContain('max-w-[320px]')
+    expect(rendered.paramount).toContain('Visit Paramount Peptides')
+    expect(rendered.paramount).toContain('Check their COA page')
+    expect(rendered.absim).toContain('scores 40 of 100')
+    expect(rendered.vendors).toContain('>17<')
+    expect(rendered.vendors).toContain('>19<')
+    expect(rendered.vendors).toContain('title="US and Puerto Rico only."')
+    expect(rendered.us).toContain('Commission / payment weighs 0')
+    const weights = Object.values(TRUST_WEIGHTS).reduce((sum, n) => sum + n, 0)
+    expect(weights).toBe(100)
+    expect(rendered.us).toContain('>0<')
+    expect(rendered.us).toContain('>100<')
+  })
+})

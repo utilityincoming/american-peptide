@@ -260,7 +260,7 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     expect(ghk.topSourceTier).toBe('third_party')
     expect(ghk.sourcingFloor).toBeNull()
     expect(ghk.tierCounts).toEqual({
-      third_party: 3,
+      third_party: 1,
       vendor_reported: 1,
     })
   })
@@ -270,7 +270,7 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     const cagri = reconcileCompoundSources('cagrilintide')
     expect(cagri.isReconciled).toBe(true)
     expect(cagri.sourcingFloor).toBeNull()
-    expect(cagri.tierCounts).toEqual({ third_party: 3 })
+    expect(cagri.tierCounts).toEqual({ third_party: 1 })
 
     // Unreconciled reference-only compound (e.g. insulin / secretin) stays cleanly unpopulated
     const secretin = reconcileCompoundSources('secretin')

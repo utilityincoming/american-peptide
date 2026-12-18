@@ -11,6 +11,13 @@ export default function SourcesHeader({ name, note, children }: {
     <section className="directory-band">
       <DirectoryArt variant="sources" />
       <div className="md:max-w-[64%]">
+        {!name && (
+          <p className="mb-3 text-sm">
+            <Link href="/catalog" className="text-[var(--crest-wave)] underline underline-offset-2">
+              The full catalog
+            </Link>
+          </p>
+        )}
         <p className="directory-label">{name ? 'Where to source' : 'The sourcing index'} · ranked by evidence tier</p>
         <h1 className="wrap-anywhere">
           {name ? name + ' sources,' : 'Every source we rank,'}{' '}
