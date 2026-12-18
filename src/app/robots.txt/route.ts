@@ -23,7 +23,10 @@ export const dynamic = 'force-dynamic'
 
 // /research?q=… auto-asks the agent on load (a paid model run), so crawlers are
 // kept off the parameterized form; the bare /research page stays crawlable.
+// /go/* are outbound affiliate redirects: a crawler following one only inflates
+// a partner's visit count, so well-behaved bots are told to stay off them.
 const RULES = `Allow: /
+Disallow: /go/
 Disallow: /research?
 Disallow: /api/chat
 Disallow: /api/analyze-peptide`
