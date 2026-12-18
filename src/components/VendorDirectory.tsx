@@ -15,7 +15,7 @@ function catalogEntries(v: Vendor): number {
   return LISTED_PEPTIDES.filter((p) => getVendorsForPeptide(p.slug).includes(v)).length
 }
 
-function shippingLabel(v: Vendor): string {
+export function shippingLabel(v: Vendor): string {
   return v.shippingRestrictions || shipsToLabel(v) || 'Undocumented'
 }
 

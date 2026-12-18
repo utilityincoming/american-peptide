@@ -85,4 +85,11 @@ describe('commission-free vendor pages', () => {
       expect((await generateMetadata({ params: Promise.resolve({ id }) })).title).toBe(title)
     }
   })
+
+  it('reads the profile meta line from the vendor shipping field (item 6)', async () => {
+    const { paramount, absim } = await pages()
+    const meta = (html: string) => html.match(/<p class="mt-4 text-sm text-ink-subtle">(.*?)<\/p>/)?.[1].replace(/<[^>]*>/g, '')
+    expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Independently documented')
+    expect(meta(absim)).toBe('Ships to US · 40/100 · Vendor-claimed testing')
+  })
 })
