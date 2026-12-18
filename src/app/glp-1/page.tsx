@@ -391,7 +391,7 @@ export default function GLP1Page() {
         <div className="relative mx-auto max-w-4xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
             <Activity className="h-3 w-3" />
-            Research reference · 8 compounds
+            Research reference · {AGONISTS.length} compounds
           </div>
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             GLP-1 &amp; Incretin Peptide{' '}

@@ -256,7 +256,7 @@ export default function GHPeptidesPage() {
             Growth Hormone
             <br />
             <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
-              Secretagogue Research
+              Secretagogue Research Guide
             </span>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
