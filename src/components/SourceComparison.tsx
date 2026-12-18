@@ -1,11 +1,8 @@
-import { ArrowUpRight, Check, Info } from 'lucide-react'
+import { Check, Info } from 'lucide-react'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
-import {
-  isAffiliate,
-  vendorRel,
-  shipsToLabel,
-  vendorHref,
-} from '@/lib/vendors'
+import { isAffiliate } from '@/lib/vendors'
+import { shippingLabel } from '@/components/VendorDirectory'
+import VendorOutbound from '@/components/VendorOutbound'
 import { certificateStatus, currentPurity, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge } from '@/components/evidence'
 
@@ -53,7 +50,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                 if (t.reshipPolicy) signals.push('Reship on loss')
                 if (t.refundPolicy) signals.push('Refund policy')
                 const affiliate = isAffiliate(v)
-                const ships = shipsToLabel(v)
+                const ships = shippingLabel(v)
 
                 return (
                   <div
@@ -131,36 +128,28 @@ export default function SourceComparison({ slug }: { slug: string }) {
                       </p>
                     )}
 
-                    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                      <a
-                        href={vendorHref(v, slug)}
-                        target="_blank"
-                        rel={vendorRel(v)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-hairline-strong bg-fill-strong px-3 py-1.5 text-xs font-medium text-ink/80 transition-colors hover:border-accent/40 hover:text-accent"
-                      >
-                        Shop {v.name}
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                      {affiliate && v.affiliate?.offer && (
-                        <span className="text-[11px] text-ink-subtle">
-                          {v.affiliate.offer}
-                          {v.affiliate.code && (
-                            <>
-                              {' '}
-                              Code{' '}
-                              <span className="font-mono font-semibold text-ink/75">
-                                {v.affiliate.code}
-                              </span>
-                            </>
-                          )}
-                        </span>
-                      )}
-                      {affiliate && (
+                    <VendorOutbound vendor={v} className="mt-3" />
+                    {affiliate && (
+                      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        {v.affiliate?.offer && (
+                          <span className="text-[11px] text-ink-subtle">
+                            {v.affiliate.offer}
+                            {v.affiliate.code && (
+                              <>
+                                {' '}
+                                Code{' '}
+                                <span className="font-mono font-semibold text-ink/75">
+                                  {v.affiliate.code}
+                                </span>
+                              </>
+                            )}
+                          </span>
+                        )}
                         <span className="text-[10px] uppercase tracking-wide text-ink-subtle">
                           Affiliate link
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 )
               })}
@@ -169,7 +158,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
         )
       })}
 
-      <AffiliateDisclosure />
+      {reconciliation.sources.some((s) => isAffiliate(s.vendor)) && <AffiliateDisclosure />}
     </div>
   )
 }
