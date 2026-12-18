@@ -34,12 +34,8 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  Check,
   Flag,
   FlaskConical,
-  HelpCircle,
-  Info,
   Newspaper,
   ShieldCheck,
   Sparkles,
@@ -65,12 +61,10 @@ import { curatedPairHref, comparisonsFor } from '@/lib/comparisons'
 import GlossaryText from '@/components/GlossaryText'
 import { monographDescription, monographTitle, fitTitle } from '@/lib/page-meta'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
-import { IS_APP_BUILD } from '@/lib/platform'
 import { getPubchemVerification } from '@/lib/verification'
 import { catalogVerification } from '@/lib/catalog-verification'
 import { molecularWeightClaim, molecularFormulaClaim } from '@/lib/evidence'
 import { catalogClaims, isLoadBearing, reconPresetFor, publishedPresetClaims } from '@/lib/evidence/from-catalog'
-import { certificateStatus, currentPurity, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import { publicationLabel } from '@/lib/literature-review'
 import { getLatestResearch } from '@/lib/freshness'
@@ -78,16 +72,13 @@ import AgentPrompt from '@/components/AgentPrompt'
 import PathwayDiagram from '@/components/PathwayDiagram'
 import PeptideStory from '@/components/PeptideStory'
 import MonographJumpRail from '@/components/MonographJumpRail'
-import TrustSignalMatrix from '@/components/TrustSignalMatrix'
 import WatchButton from '@/components/WatchButton'
-import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import LastUpdated from '@/components/LastUpdated'
 import { ResidueInspectionProvider } from '@/components/ResidueInspection'
 import SequencePropertyStrip from '@/components/SequencePropertyStrip'
 import MonographCatalogActions from '@/components/MonographCatalogActions'
 import AnalyticalMassLab from '@/components/AnalyticalMassLab'
 import CompoundStructureCard from '@/components/StructurePreview'
-import VendorSignalBar from '@/components/VendorSignalBar'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import CompoundDossier, { type CompareRow } from '@/components/CompoundDossier'
 import EvidenceLine from '@/components/EvidenceLine'
@@ -96,12 +87,6 @@ import { staleFields } from '@/lib/compound-record'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { presentCompound, compoundEntityInput, TRIAL_COUNT_LABEL } from '@/lib/compound-presenter'
 import { comparisonHref } from '@/lib/comparison-ids'
-import {
-  isAffiliate,
-  vendorHref,
-  vendorRel,
-  type Vendor,
-} from '@/lib/vendors'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -317,7 +302,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const sections = incretin ? [
     { id: 'identity', label: 'Sequence, structure & mass' },
     { id: 'how-it-compares', label: 'How it compares' },
-    { id: 'source-overview', label: 'Where to source · Research use only' },
     { id: 'overview', label: 'Overview' },
     { id: 'specification', label: 'Specification' },
     { id: 'mechanism', label: 'Mechanism' },
@@ -330,7 +314,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { id: 'reconstitution', label: peptide.name + ' reconstitution' },
     { id: 'questions', label: 'Frequently asked questions' },
     { id: 'related', label: 'Related peptides' },
-    ...(!IS_APP_BUILD ? [{ id: 'sources', label: 'Where to source' }] : []),
     { id: 'references', label: 'Further reading' },
   ] : [
     { id: 'identity', label: 'Sequence & mass' },
@@ -340,7 +323,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),
     { id: 'production', label: 'Production' },
     ...(peptide.faqs?.length ? [{ id: 'questions', label: 'Questions' }] : []),
-    { id: 'sources', label: peptide.researchReference ? 'Product records' : 'Sourcing' },
+    ...(peptide.researchReference ? [{ id: 'sources', label: 'Product records' }] : []),
     { id: 'references', label: 'References' },
   ]
 
@@ -1043,56 +1026,26 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               )
             })()}
 
-            {/* Sources panel — live trust-ranked vendors via generalized reconciliation helper, else status */}
-            <div id="sources" className="monograph-section">
-              {(() => {
-                if (peptide.researchReference) {
-                  const code = peptide.slug === 'carbetocin' ? '98638' : peptide.slug === 'buserelin' ? '43417' : null
-                  return (
-                    <div className="space-y-3 rounded-md border border-hairline bg-fill p-5 text-small">
-                      <h3 className="font-semibold">Product records · Research reference only</h3>
-                      <p>US approval remains unresolved. An exact ingredient or brand search cannot rule out other names or formulations.</p>
-                      <a className="block text-accent underline" href="https://www.accessdata.fda.gov/scripts/cder/daf/">Search Drugs@FDA</a>
-                      {code && (
-                        <a className="block text-accent underline" href={'https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=' + code}>
-                          Health Canada · {peptide.slug === 'carbetocin' ? 'Duratocin (DIN 02496526)' : 'Suprefact (DIN 02225166)'}
-                        </a>
-                      )}
-                    </div>
-                  )
-                }
-                const reconciliation = reconcileCompoundSources(peptide.slug)
-                // No vendors means two different things. On the Play build it's
-                // the whole directory being hidden; on the web it's a compound the
-                // peptide market doesn't supply. Same emptiness, opposite reasons.
-                if (!reconciliation.isReconciled)
-                  return IS_APP_BUILD ? (
-                    <ReferenceEdition />
-                  ) : (
-                    <ReferenceCompoundPanel peptide={peptide} />
-                  )
-                return (
-                  <div className="space-y-4">
-                    <SourcesPanel slug={peptide.slug} />
-                    {incretin && <div className="grid grid-cols-2 gap-2">
-                      <Figure name={peptide.name} subject="vial" />
-                      <Figure name={peptide.name} subject="coa" />
-                    </div>}
-                    {/* Deep link to the tiered sourcing aggregator — only where it
-                        exists, gated by the same rule /sources generates from. */}
-                    {reconciliation.hasSourcingPage && (
-                      <Link
-                        href={`/sources/${peptide.slug}`}
-                        className="group inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-accent"
-                      >
-                        All sources by evidence tier
-                        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                      </Link>
+            {/* Regulatory product records for research-reference compounds. A
+                catalog monograph carries no supplier listings: sourcing lives
+                in the vendor directory (/us-peptides, /vendors, /sources). */}
+            {peptide.researchReference && (() => {
+              const code = peptide.slug === 'carbetocin' ? '98638' : peptide.slug === 'buserelin' ? '43417' : null
+              return (
+                <div id="sources" className="monograph-section">
+                  <div className="space-y-3 rounded-md border border-hairline bg-fill p-5 text-small">
+                    <h3 className="font-semibold">Product records · Research reference only</h3>
+                    <p>US approval remains unresolved. An exact ingredient or brand search cannot rule out other names or formulations.</p>
+                    <a className="block text-accent underline" href="https://www.accessdata.fda.gov/scripts/cder/daf/">Search Drugs@FDA</a>
+                    {code && (
+                      <a className="block text-accent underline" href={'https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=' + code}>
+                        Health Canada · {peptide.slug === 'carbetocin' ? 'Duratocin (DIN 02496526)' : 'Suprefact (DIN 02225166)'}
+                      </a>
                     )}
                   </div>
-                )
-              })()}
-            </div>
+                </div>
+              )
+            })()}
 
             {/* Further reading — generated authoritative sources */}
             <div id="references" className="monograph-section">
@@ -1199,283 +1152,6 @@ function Row({
       >
         {value}
       </dd>
-    </div>
-  )
-}
-
-// Reference-only fallback for the Play (TWA) build, where IS_APP_BUILD hides
-// every outbound vendor link. Its copy points the reader to the web, so it must
-// never render ON the web — a compound with no vendors there is a different
-// situation entirely, handled by ReferenceCompoundPanel below. The trust-ranked
-// affiliate directory is the sourcing layer; this platform never sells peptides.
-function ReferenceEdition() {
-  return (
-    <div className="overflow-hidden rounded-md border border-hairline bg-fill p-5">
-      <div className="mb-2 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md border border-hairline-strong bg-fill-strong text-ink-faint">
-          <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
-        </div>
-        <h3 className="text-small font-semibold">Reference edition</h3>
-      </div>
-      <p className="text-small text-ink-faint">
-        This edition is a research reference only — no supplier listings or
-        pricing. AmericanPeptide never sells peptides; sourcing is handled on the
-        web through an independently trust-ranked vendor directory.
-      </p>
-    </div>
-  )
-}
-
-// Shown on the web for a compound the research-peptide market doesn't supply:
-// a recombinant biologic, a monoclonal antibody, or an endogenous hormone the
-// catalog documents for reference. Saying so plainly is the point — the failure
-// mode this replaces was a broad-catalog vendor being credited with stocking
-// secretin. An empty sourcing panel would read as "we haven't found sources
-// yet"; this says there are none to find, and why.
-function ReferenceCompoundPanel({ peptide }: { peptide: Peptide }) {
-  const isHormone = peptide.categories.includes('peptide-hormone')
-  const features = peptide.syntheticFeatures ?? []
-  const route = features.includes('Monoclonal antibody')
-    ? 'a monoclonal antibody grown in mammalian cell culture'
-    : features.includes('Recombinant protein')
-      ? 'a recombinant protein expressed in living cells, not assembled by peptide synthesis'
-      : null
-
-  return (
-    <div className="overflow-hidden rounded-md border border-hairline bg-fill p-5">
-      <div className="mb-2 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md border border-hairline-strong bg-fill-strong text-ink-faint">
-          <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
-        </div>
-        <h3 className="text-small font-semibold">Reference entry — no sources listed</h3>
-      </div>
-      <p className="text-small text-ink-faint">
-        {peptide.name} is documented here for its chemistry and history, not as
-        something to source.{' '}
-        {route
-          ? `It is ${route}, so it does not come from the research-peptide market at all.`
-          : isHormone
-            ? 'It is a native hormone the catalog carries as a reference point for the analogs engineered from it.'
-            : ''}{' '}
-        None of the vendors we track has published a claim to carry it, and we
-        will not infer one from a broad &ldquo;full catalog&rdquo; statement —{' '}
-        <Link href="/methodology" className="text-accent underline underline-offset-2">
-          the Standard
-        </Link>{' '}
-        applies to availability the same way it applies to purity.
-      </p>
-    </div>
-  )
-}
-
-function SourcesPanel({ slug }: { slug: string }) {
-  // Reconciles vendor transparency bands onto the evidence-tier scale (3P / VEN / COMM)
-  // via the generalized GHK-Cu reconciliation helper. A paid featured partner is
-  // NOT pulled out or pinned above the tiers — it ranks in its honest tier like
-  // any other vendor, carrying only a quiet inline "Featured partner · paid" badge.
-  const reconciliation = reconcileCompoundSources(slug)
-
-  const CAP = 8
-  const shown = reconciliation.sources.slice(0, CAP)
-  const hidden = reconciliation.sources.length - shown.length
-  const shownIds = new Set(shown.map((s) => s.vendor.id))
-  const groups = reconciliation.groups
-    .map((g) => ({
-      ...g,
-      sources: g.sources.filter((s) => shownIds.has(s.vendor.id)),
-    }))
-    .filter((g) => g.sources.length > 0)
-
-  return (
-    <div>
-      <div className="mb-3 flex items-baseline gap-2 pb-2">
-        <h2 className="text-h2">Where to source</h2>
-        <span className="ml-auto text-small text-ink-muted">Ranked by trust</span>
-      </div>
-
-      {groups.length > 0 && <p className="mb-3 border-b border-hairline pb-3 text-small text-ink-muted">Solid segments are verified 3P signals. Hatched segments are unverified VEN claims. Outlines indicate undocumented checks.</p>}
-      <div className="space-y-5">
-        {groups.map((group, gi) => (
-          <div key={group.band.id}>
-            <div className="mb-1 flex flex-wrap items-center gap-2">
-              <h3 className="font-sans text-small font-semibold uppercase tracking-widest text-ink">
-                {group.band.label}
-              </h3>
-              <span className="text-small text-ink-muted">{group.sources.length}</span>
-            </div>
-            <p className="mb-2 text-small text-ink-muted">
-              {group.band.blurb}
-            </p>
-            <div>
-              {group.sources.map((src, j) => (
-                <VendorCard
-                  key={src.vendor.id}
-                  vendor={src.vendor}
-                  claim={src.claim}
-                  score={src.trustScore}
-                  slug={slug}
-                  badge={
-                    src.featured
-                      ? 'featured'
-                      : gi === 0 && j === 0
-                        ? 'best'
-                        : undefined
-                  }
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {hidden > 0 && (
-        <p className="mt-3 text-small text-ink-muted">
-          +{hidden} more vendor{hidden > 1 ? 's' : ''} not shown.
-        </p>
-      )}
-
-      {shown.some((s) => isAffiliate(s.vendor)) && <AffiliateDisclosure className="mt-4" />}
-    </div>
-  )
-}
-
-function VendorCard({
-  vendor,
-  claim,
-  score,
-  slug,
-  badge,
-}: {
-  vendor: Vendor
-  claim: ReturnType<typeof reconcileCompoundSources>['sources'][number]['claim']
-  score: number
-  /** The compound being viewed — routes the outbound to its product deep link. */
-  slug: string
-  /** 'best' = top of the trust ranking. 'featured' = paid placement, disclosed as such. */
-  badge?: 'best' | 'featured'
-}) {
-  const t = vendor.trust
-  const purity = currentPurity(vendor)
-  const hasAbsimListing =
-    vendor.id === 'absim-peptides' &&
-    Boolean(vendor.affiliate?.active && vendor.affiliate.productUrls?.[slug])
-  const signals: { label: string; ok: boolean }[] = [
-    { label: 'Independent third-party testing (HPLC/MS)', ok: t.thirdPartyTested },
-    { label: 'Per-batch / lot-level testing', ok: t.perBatchTesting },
-    {
-      label: purity != null ? `Stated purity ${purity}%` : 'No current vendor-wide purity evidence',
-      ok: purity != null,
-    },
-    { label: 'COA available to customers', ok: t.coaOnFile },
-    { label: 'Reship on carrier loss', ok: t.reshipPolicy },
-    { label: 'Published refund policy', ok: t.refundPolicy },
-  ]
-
-  return (
-    <div className="mb-4 rounded-md border border-hairline bg-panel p-4">
-      <div className="mb-3 flex items-start gap-2">
-        <span className="font-scientific text-small font-semibold">{score}/100</span>
-        <VendorSignalBar vendor={vendor} />
-      </div>
-      <div className="mb-1 flex flex-wrap items-center gap-2">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="text-body font-semibold">{vendor.name}</span>
-          {purity != null ? <TierBadge claim={claim} showDate /> : (
-            <span className="text-small text-ink-muted">{claim.provenance.retrieved_at ? 'Certificate needs review' : certificateStatus(vendor)}</span>
-          )}
-          {badge === 'best' && (
-            <span className="rounded-sm border border-accent/25 bg-accent/[0.08] px-1.5 py-0.5 text-micro font-semibold uppercase tracking-wide text-accent">
-              Best trust
-            </span>
-          )}
-          {badge === 'featured' && (
-            <span className="rounded-sm bg-fill text-ink-muted px-1.5 py-0.5 text-micro font-semibold uppercase tracking-wide">
-              Featured partner · paid
-            </span>
-          )}
-        </div>
-      </div>
-      {vendor.sourceReview ? (
-        <p className="mb-2 text-small text-ink-muted">
-          Website check · <time dateTime={vendor.sourceReview.checkedAt}>{vendor.sourceReview.checkedAt}</time>.{' '}
-          {vendor.sourceReview.finding}
-        </p>
-      ) : (
-        <p className="mb-2 line-clamp-1 text-small text-ink-muted">{vendor.blurb}</p>
-      )}
-
-      {badge === 'featured' && vendor.affiliate?.offer && (
-        <p className="text-ink mb-2 text-small font-semibold">
-          {vendor.affiliate.offer}
-        </p>
-      )}
-
-      {badge === 'featured' && vendor.spotlightNote && (
-        <p className="mb-2 text-small text-ink-muted">
-          {vendor.spotlightNote}
-        </p>
-      )}
-
-      <TrustSignalMatrix vendor={vendor}>
-        <ul className="mb-3 space-y-1.5 text-small">
-          {signals.map((s) => (
-            <li key={s.label} className="flex items-start gap-2">
-              {s.ok ? (
-                <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={2.5} />
-              ) : (
-                <HelpCircle className="mt-0.5 h-3 w-3 shrink-0 text-ink-faint" />
-              )}
-              <span className={s.ok ? 'text-ink' : 'text-ink-muted'}>{s.label}</span>
-            </li>
-          ))}
-        </ul>
-      </TrustSignalMatrix>
-
-      <a
-        href={vendorHref(vendor, slug)}
-        aria-describedby={hasAbsimListing ? 'absim-listing-details' : undefined}
-        target="_blank"
-        rel={vendorRel(vendor)}
-        className="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-accent underline-offset-4 hover:underline"
-      >
-        {hasAbsimListing ? 'View listing at ABSIM' : `Shop ${vendor.name}`}
-        <ArrowUpRight className="h-3.5 w-3.5" />
-      </a>
-
-      {hasAbsimListing && (
-        <p id="absim-listing-details" className="text-small text-ink-muted">
-          See the Certificate of Analysis tab on the ABSIM listing. We may earn a
-          commission if you purchase through this link.
-        </p>
-      )}
-
-      {vendor.affiliate?.code &&
-        (badge === 'featured' && vendor.affiliate?.offer ? (
-          // Discount case: the offer above is pure benefit; this line carries the
-          // redemption mechanics so a reader knows it will actually land — the
-          // referral param applies it automatically, the code is the fallback.
-          <p className="mt-1 text-small text-ink-muted">
-            Discount applies automatically — or enter{' '}
-            <span className="font-mono font-semibold text-ink">
-              {vendor.affiliate.code}
-            </span>{' '}
-            at checkout.
-          </p>
-        ) : (
-          <p className="mt-1 text-small text-ink-muted">
-            Referral code{' '}
-            <span className="font-mono font-semibold text-ink">
-              {vendor.affiliate.code}
-            </span>
-          </p>
-        ))}
-
-      {vendor.notes && (
-        <p className="caution-ink mt-2 flex items-start gap-1.5 text-small">
-          <Info className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
-          <span>{vendor.notes}</span>
-        </p>
-      )}
     </div>
   )
 }

@@ -409,10 +409,10 @@ async function checkMonographs() {
     assert.equal(await table.locator('tbody tr').count(), await panel.locator('[data-row]').count())
     assert.deepEqual(await chartTable.locator('tbody tr').allTextContents(), await table.locator('tbody tr').allTextContents())
     assert.deepEqual(await panel.locator('[data-row] text:last-of-type').allTextContents(), values)
-    const sourcing = page.locator('p').filter({ has: page.locator('a[href="/tools/coa-decoder"]') })
-    // The incretins have one scored supplier (Paramount), and a /sources page
-    // needs two (SOURCING_PAGE_MIN_VENDORS), so there is no ranking to link to.
-    assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 0, slug + ' source link')
+    // Catalog monographs carry no sourcing: no "Where to source" block, no
+    // sources panel, no /sources link. Sourcing lives in the vendor directory.
+    assert.equal(await page.locator('#source-overview, #sources').count(), 0, slug + ' sourcing section')
+    assert.equal(await page.locator('main a[href^="/sources/"]').count(), 0, slug + ' source link')
     assert.match(await page.title(), /^[A-Za-z]+ \(.+\) — Trial data$/)
     assert.equal(await page.locator('#estimands h2').textContent(), 'Two ways to read the same trial')
     assert.equal(await page.locator('#evidence #estimands').count(), 0)
@@ -660,13 +660,11 @@ try {
       await page.goto(origin + '/catalog/bpc-157')
       await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
-      // No commissions: the source link is the vendor's plain homepage, never a
-      // /go referral, and the page carries no affiliate disclosure or paid badge.
-      const shop = page.getByRole('link', { name: 'Shop ABSIM Peptides', exact: true })
-      await shop.waitFor()
-      assert.equal(await shop.getAttribute('href'), 'https://absimpeptides.com')
-      assert.doesNotMatch(await shop.getAttribute('rel'), /sponsored/)
-      assert.equal(await page.getByRole('link', { name: 'Shop Peptide Pro', exact: true }).count(), 0)
+      // A catalog monograph lists no suppliers: no vendor links, no "Shop"
+      // buttons, no sourcing section, no affiliate disclosure or paid badge.
+      assert.equal(await page.locator('#sources').count(), 0)
+      assert.equal(await page.locator('main a[href*="absimpeptides.com"], main a[href*="paramountpeptides.com"]').count(), 0)
+      assert.equal(await page.getByRole('link', { name: /^Shop / }).count(), 0)
       assert.equal(await page.locator('a[href*="/go/"], a[href*="ref=americanpeptide"]').count(), 0)
       assert.equal(await page.getByText('Affiliate disclosure.', { exact: true }).count(), 0)
       assert.equal(await page.getByText(/Featured partner/).count(), 0)
