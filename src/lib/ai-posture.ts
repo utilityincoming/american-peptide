@@ -58,4 +58,4 @@ export const CONTENT_SIGNAL_LINES = [
 export const CRAWL_CLOSED_API_PATHS = ['/api/catalog', '/api/mcp'] as const
 
 /** The line llms.txt carries about AI use. Mirrors the Content-Signal above. */
-export const AI_USE_LINE = `AI use: search indexing and answer-time retrieval are permitted site-wide under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}. Model training is partial (ai-train=partial): permitted on the catalog chemistry, not on the sourcing layer (${TRAINING_CLOSED_PATHS.join(', ')}).`
+export const AI_USE_LINE = `AI use: search indexing and answer-time retrieval are permitted site-wide under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}. Model training is permitted on the catalog chemistry (ai-train=yes), not on the sourcing layer (ai-train=no on ${TRAINING_CLOSED_PATHS.join(', ')}).`

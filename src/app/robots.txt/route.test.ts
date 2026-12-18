@@ -108,12 +108,13 @@ describe('robots.txt', () => {
 
   it('carries the CC BY 4.0 and AI-use lines in llms.txt and llms-full.txt', () => {
     expect(AI_USE_LINE).toBe(
-      'AI use: search indexing and answer-time retrieval are permitted site-wide under CC BY 4.0, with attribution to AmericanPeptide.com. Model training is partial (ai-train=partial): permitted on the catalog chemistry, not on the sourcing layer (/vendors, /sources, /us-peptides, /methodology).',
+      'AI use: search indexing and answer-time retrieval are permitted site-wide under CC BY 4.0, with attribution to AmericanPeptide.com. Model training is permitted on the catalog chemistry (ai-train=yes), not on the sourcing layer (ai-train=no on /vendors, /sources, /us-peptides, /methodology).',
     )
     for (const md of [llmsIndexMarkdown(), llmsFullMarkdown()]) {
       expect(md).toContain('CC BY 4.0')
       expect(md).toContain(AI_USE_LINE)
       expect(md).not.toContain('model training are all permitted')
+      expect(md).not.toContain('ai-train=partial')
     }
   })
 })
