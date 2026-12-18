@@ -126,4 +126,25 @@ describe('commission-free vendor pages', () => {
     }
     expect(checked).toBeGreaterThan(0)
   })
+
+  it('gives the sourcing pages the profile outbound block and no affiliate copy', async () => {
+    const slugs = PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map((p) => p.slug)
+    expect(slugs.sort()).toEqual(['bpc-157', 'epitalon', 'ghk-cu', 'ipamorelin', 'mots-c', 'tb-500', 'tesamorelin'])
+    for (const slug of slugs) {
+      const html = renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug }) }))
+      const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, '')
+      expect(text, slug).not.toMatch(/\bShop\b|Affiliate disclosure|affiliate|sponsored|coupon|paid partner/i)
+      expect(text, slug).toContain('Each vendor sits at its honest tier, strongest evidence first, and nothing is pinned above its band.')
+      expect(text, slug).toMatch(/ sources, tiered by what backs the claim/)
+      for (const v of VENDORS.filter((x) => html.includes(`>${x.name}<`))) {
+        expect(text, `${slug} ${v.id}`).toContain(`Visit ${v.name} ↗`)
+      }
+      expect(text.match(/This link leaves AmericanPeptide/g)?.length, slug).toBeGreaterThan(0)
+      expect(text.match(/Check their COA page/g)?.length, slug).toBe(text.match(/This link leaves AmericanPeptide/g)?.length)
+      if (text.includes('Paramount Peptides')) expect(text, slug).toContain('US and Puerto Rico only.')
+      if (text.includes('ABSIM Peptides')) expect(text, slug).toContain('Ships to US')
+    }
+    const { vendors } = await pages()
+    expect(vendors.replace(/<[^>]*>/g, '')).toContain('Peptide vendor reviews')
+  })
 })

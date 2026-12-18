@@ -20,7 +20,7 @@ export default function SourcesHeader({ name, note, children }: {
         )}
         <p className="directory-label">{name ? 'Where to source' : 'The sourcing index'} · ranked by evidence tier</p>
         <h1 className="wrap-anywhere">
-          {name ? name + ' sources,' : 'Every source we rank,'}{' '}
+          {name ? name + ' sources, ' : 'Every source we rank, '}
           <span className="block text-balance text-[var(--crest-wave)]">
             {name ? 'tiered by what backs the claim' : 'and what stands behind it'}
           </span>

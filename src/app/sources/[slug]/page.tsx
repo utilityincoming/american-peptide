@@ -196,8 +196,8 @@ export default async function SourcesPage({
               first; within a tier, by transparency score. We show every source and
               do not average purities across vendors — a median across a
               third-party COA and a self-reported number is a figure belonging to
-              neither. The paid partner, where present, is disclosed at its honest
-              tier, not pinned above it.
+              neither. Each vendor sits at its honest tier, strongest evidence first,
+              and nothing is pinned above its band.
             </p>
           </div>
           <SourceComparison slug={slug} />

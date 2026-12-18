@@ -1,6 +1,7 @@
 import { certificateStatus } from '@/lib/evidence/from-vendors'
 import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, reviewedMonth } from '@/lib/vendor-editorial'
 import { shippingLabel } from '@/components/VendorDirectory'
+import VendorOutbound from '@/components/VendorOutbound'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -9,7 +10,6 @@ import {
   Check,
   Minus,
   Info,
-  ArrowUpRight,
   ArrowRight,
   Package,
 } from 'lucide-react'
@@ -93,7 +93,6 @@ export default async function VendorReviewPage({
   const tier = vendorTier(v)
   const tierMeta = VENDOR_TIERS.find((t) => t.id === tier)!
   const signals = trustSignals(v)
-  const href = v.url
   const reviewed = reviewedMonth(v.sourceReview?.checkedAt)
 
   // Data-driven verdict — composed from what the vendor actually earns, so a new
@@ -317,26 +316,7 @@ export default async function VendorReviewPage({
         </p>
 
         {/* CTA */}
-        <section className="rounded-2xl border border-hairline bg-fill p-6 text-center">
-          <p className="mx-auto mb-4 max-w-md text-xs leading-relaxed text-ink-subtle">
-            This link leaves AmericanPeptide for the supplier&rsquo;s own site. Always
-            request and match the third-party COA for your specific lot before any use.
-          </p>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
-          >
-            Visit {v.name} ↗
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-          <p className="mt-4">
-            <a href={href} target="_blank" rel="noopener" className="text-sm font-medium text-accent underline underline-offset-2">
-              Check their COA page
-            </a>
-          </p>
-        </section>
+        <VendorOutbound vendor={v} />
 
         {/* What they carry */}
         <section>

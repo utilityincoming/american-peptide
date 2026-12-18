@@ -90,7 +90,7 @@ export default function VendorsIndexPage() {
             Independent reviews · {vendors.length} scored
           </div>
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            Peptide vendor{' '}
+            {'Peptide vendor '}
             <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               reviews
             </span>
