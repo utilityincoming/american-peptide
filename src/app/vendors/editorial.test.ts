@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import VendorsPage from './page'
 import VendorReviewPage, { generateMetadata } from './[id]/page'
-import UsPeptidesPage from '../us-peptides/page'
+import UsPeptidesPage, { metadata as usMetadata } from '../us-peptides/page'
+import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
 import { TRUST_WEIGHTS } from '@/lib/vendors'
@@ -91,5 +92,14 @@ describe('commission-free vendor pages', () => {
     const meta = (html: string) => html.match(/<p class="mt-4 text-sm text-ink-subtle">(.*?)<\/p>/)?.[1].replace(/<[^>]*>/g, '')
     expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Independently documented')
     expect(meta(absim)).toBe('Ships to US · 40/100 · Vendor-claimed testing')
+  })
+
+  it('sets the /us-peptides title and description (item 7)', () => {
+    expect(SUBPAGE_TITLE_TEMPLATE.replace('%s', String(usMetadata.title))).toBe(
+      'Where to Buy Quality US Research Peptides — 2 Suppliers Scored | AmericanPeptide',
+    )
+    expect(usMetadata.description).toBe(
+      'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
+    )
   })
 })
