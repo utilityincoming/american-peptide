@@ -19,6 +19,7 @@ import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import { siteGraphJsonLd } from '@/lib/schema'
 import { THEME_INIT_SCRIPT } from '@/lib/theme-init-script'
 import { SPLASH_DEVICES, splashAsset } from '@/lib/ios-splash'
+import { IS_APP_BUILD } from '@/lib/platform'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -98,7 +99,10 @@ export const metadata: Metadata = {
   // previews and full-length snippets so monographs and tools can win rich
   // results. Pages that opt out (workspace, beta tools) replace this whole
   // object with `{ index: false, follow: false }`, so those stay excluded.
-  robots: {
+  // The Android build (served on app.americanpeptide.com) is never indexed:
+  // next.config.ts sends `X-Robots-Tag: noindex` there, and the meta tag says
+  // the same so crawlers never see "index" and "noindex" on one page.
+  robots: IS_APP_BUILD ? { index: false, follow: true } : {
     index: true,
     follow: true,
     googleBot: {
