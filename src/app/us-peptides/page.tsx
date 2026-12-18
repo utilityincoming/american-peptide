@@ -127,7 +127,7 @@ const FAQS = [
   },
   {
     q: 'Does AmericanPeptide sell peptides?',
-    a: 'Not from the listings themselves. There is no commission, no placement fee, and no sponsored slot on this page. The reference is funded by [revenue line — leave placeholder], so the only thing a supplier can change is the evidence it publishes.',
+    a: 'No. AmericanPeptide.com does not sell peptides or take orders. There is no commission, no placement fee, and no sponsored slot on this page, so the only thing a supplier can change is the evidence it publishes.',
   },
   {
     q: 'Is it legal to buy research peptides?',
