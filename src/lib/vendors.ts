@@ -97,6 +97,13 @@ export interface Vendor {
   peptides: string[] | 'all'
   shipsTo: ShipRegion[]
   shippingRestrictions?: string
+  /**
+   * The vendor's own certificate-lookup page, when it publishes one single URL
+   * for finding a COA (by product, lot or batch). Leave unset when certificates
+   * live only on each product listing: the outbound block then shows just the
+   * homepage link, never a second button pointing at the same place.
+   */
+  coaUrl?: string
   trust: VendorTrust
   affiliate?: VendorAffiliate
   /**
@@ -353,6 +360,9 @@ export const VENDORS: Vendor[] = [
     //   hormone/sexual:  pt-141, melanotan-2, kisspeptin-10, gonadorelin
     shipsTo: ['us'],
     shippingRestrictions: 'US and Puerto Rico only.',
+    // "Certificate of Analysis Lookup": search by lot number or product name.
+    // Confirmed on the vendor's own site 2026-12-18.
+    coaUrl: 'https://paramountpeptides.com/coa/',
     trust: {
       // Set only from Paramount's own published claims (homepage + searchable
       // test-results / guarantee copy). Not independently confirmed.

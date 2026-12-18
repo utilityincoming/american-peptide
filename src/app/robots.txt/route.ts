@@ -8,12 +8,18 @@
 // stay out — and must NOT be handed the .com sitemap from the .net host.
 //
 // On the canonical .com domain (and anywhere else: previews, localhost) this
-// serves the normal allow-all policy that points at the .com sitemap.
+// serves the canonical policy (training split, see below) and the .com sitemap.
 //
 // This replaces the former static public/robots.txt. The middleware matcher
 // excludes robots.txt, so this route is reached unredirected on every host.
 
-import { AI_CRAWLERS, CONTENT_SIGNAL_LINE } from '@/lib/ai-posture'
+import {
+  AI_RETRIEVAL_CRAWLERS,
+  AI_TRAINING_CRAWLERS,
+  CONTENT_SIGNAL_LINE,
+  CRAWL_CLOSED_API_PATHS,
+  TRAINING_CLOSED_PATHS,
+} from '@/lib/ai-posture'
 
 const CANONICAL_ORIGIN = 'https://americanpeptide.com'
 const REDIRECT_HOST = 'americanpeptide.net'
@@ -31,16 +37,35 @@ Disallow: /research?
 Disallow: /api/chat
 Disallow: /api/analyze-peptide`
 
-// AI crawlers are named in their own group with the same rules, so the posture
-// is explicit per agent (src/lib/ai-posture.ts). A named group replaces `*` for
-// that agent, which is why the rules are repeated rather than inherited.
-const CANONICAL_ROBOTS = `# Data is CC BY 4.0: search indexing, AI answer-time retrieval (RAG/agents)
-# and AI training are all permitted, with attribution to AmericanPeptide.com.
+// The bulk catalog API and the MCP server are for agents a person points at
+// them, not for crawling; listed first in every group.
+const API_RULES = CRAWL_CLOSED_API_PATHS.map((path) => `Disallow: ${path}`).join('\n')
+
+const TRAINING_RULES = TRAINING_CLOSED_PATHS.map((path) => `Disallow: ${path}`).join('\n')
+
+const group = (agents: readonly string[], ...rules: string[]) =>
+  [...agents.map((ua) => `User-agent: ${ua}`), API_RULES, RULES, ...rules, CONTENT_SIGNAL_LINE].join('\n')
+
+// AI crawlers are named in their own groups so the posture is explicit per
+// agent (src/lib/ai-posture.ts). A named group replaces `*` for that agent,
+// which is why the shared rules are repeated rather than inherited.
+const CANONICAL_ROBOTS = `# Data is CC BY 4.0, with attribution to AmericanPeptide.com. Search indexing
+# and AI answer-time retrieval (RAG/agents) are permitted site-wide.
+# Training is partial (ai-train=partial): open on the catalog chemistry, which
+# is commodity reference data, and closed on the sourcing layer (/vendors,
+# /sources, /us-peptides, /methodology), where the vendor scores and editorial
+# judgment live. Training crawlers carry those Disallows; retrieval and search
+# agents keep Allow: / across the site.
 # Content Signals: https://contentsignals.org/
-${AI_CRAWLERS.map((ua) => `User-agent: ${ua}`).join('\n')}
-${RULES}
+
+# Training crawlers
+${group(AI_TRAINING_CRAWLERS, TRAINING_RULES)}
+
+# Retrieval and search crawlers
+${group(AI_RETRIEVAL_CRAWLERS)}
 
 User-agent: *
+${API_RULES}
 ${RULES}
 ${CONTENT_SIGNAL_LINE}
 

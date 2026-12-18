@@ -13,6 +13,7 @@
 
 import { publicationLabel } from './literature-review'
 import { AI_USE_LINE } from './ai-posture'
+import { hasSourcingPage, vendorsRanked } from './vendors'
 import {
   PEPTIDES,
   LISTED_PEPTIDES,
@@ -254,6 +255,9 @@ export function comparisonMarkdown(c: Comparison): string {
 // ── /llms.txt — curated index ────────────────────────────────────────────────
 
 export function llmsIndexMarkdown(): string {
+  const suppliers = vendorsRanked().length
+  const supplierCount = `${COUNT_WORDS[suppliers] ?? suppliers} ${suppliers === 1 ? 'supplier' : 'suppliers'}`
+  const sourceSlugs = suppliers ? PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map((p) => p.slug) : []
   const lines: string[] = []
 
   lines.push(
@@ -300,7 +304,7 @@ export function llmsIndexMarkdown(): string {
   lines.push(
     '## Guides & reference',
     '',
-    `- [US sourcing standard](${API_SITE}/us-peptides): how to source US-made research peptides — a transparent 100-point trust standard and every US supplier scored against it on published third-party COAs and independent testing.`,
+    `- [US sourcing standard](${API_SITE}/us-peptides): how to source US-made research peptides — the public 100-point standard and the ${supplierCount} scored against it on published third-party COAs and independent testing.`,
     `- [GLP-1 & metabolic peptides](${API_SITE}/glp-1): the incretin class — semaglutide, tirzepatide, retatrutide.`,
     `- [BPC-157](${API_SITE}/bpc-157): deep dive on the most-discussed healing peptide.`,
     `- [Thymosin β4](${API_SITE}/thymosin-beta-4): actin sequestration, Ac-SDKP, and how TB-500 differs.`,
@@ -315,6 +319,21 @@ export function llmsIndexMarkdown(): string {
     `- [Glossary](${API_SITE}/glossary): ${GLOSSARY.length} defined terms across dosing, chemistry, biology, identifiers, and research.`,
     '',
   )
+
+  // Sourcing: the vendor count and the per-compound source pages are derived
+  // from the vendor records (the same gates as /vendors and /sources), so a
+  // vendor or source page added there appears here with no hand edit.
+  if (sourceSlugs.length) {
+    lines.push(
+      '## Sourcing',
+      '',
+      `- [Vendor directory](${API_SITE}/vendors): independent reviews of US research-peptide vendors, scored on published evidence. No commissions, no paid placement.`,
+      `- [US sourcing standard](${API_SITE}/us-peptides): the public 100-point standard and the ${supplierCount} scored against it.`,
+      `- [Source index](${API_SITE}/sources): compounds with a ranked field of sources, tiered by evidence.`,
+      `- Per-compound source pages at ${API_SITE}/sources/{slug}: ${sourceSlugs.join(', ')}.`,
+      '',
+    )
+  }
 
   lines.push(
     '## API & data',
@@ -343,6 +362,8 @@ export function llmsIndexMarkdown(): string {
   lines.push(attributionFooter(API_SITE))
   return lines.join('\n')
 }
+
+const COUNT_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
 // ── Site-index digest (for the research agent's internal-linking) ────────────
 
