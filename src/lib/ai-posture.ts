@@ -38,5 +38,5 @@ export const TRAINING_CLOSED_PATHS = ['/vendors', '/sources', '/us-peptides', '/
 /** Machine endpoints no crawler should fetch: the bulk catalog API and the MCP server. */
 export const CRAWL_CLOSED_API_PATHS = ['/api/catalog', '/api/mcp'] as const
 
-/** The line llms.txt carries about AI use. */
-export const AI_USE_LINE = `AI use: search indexing, answer-time retrieval and model training are all permitted under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}.`
+/** The line llms.txt carries about AI use. Mirrors the Content-Signal above. */
+export const AI_USE_LINE = `AI use: search indexing and answer-time retrieval are permitted site-wide under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}. Model training is partial (ai-train=partial): permitted on the catalog chemistry, not on the sourcing layer (${TRAINING_CLOSED_PATHS.join(', ')}).`
