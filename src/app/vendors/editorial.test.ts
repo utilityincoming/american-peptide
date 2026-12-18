@@ -6,7 +6,9 @@ import UsPeptidesPage, { metadata as usMetadata } from '../us-peptides/page'
 import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
-import { TRUST_WEIGHTS } from '@/lib/vendors'
+import SourcePage from '../sources/[slug]/page'
+import { PEPTIDES } from '@/lib/peptides'
+import { TRUST_WEIGHTS, VENDORS, hasSourcingPage } from '@/lib/vendors'
 import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD } from '@/lib/vendor-editorial'
 
 const pages = async () => {
@@ -101,5 +103,27 @@ describe('commission-free vendor pages', () => {
     expect(usMetadata.description).toBe(
       'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
     )
+  })
+
+  it('gives every outbound vendor link rel="noopener" and nothing else (item 8)', async () => {
+    const rendered = await pages()
+    const sourcing = await Promise.all(
+      PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map(async (p) =>
+        renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: p.slug }) })),
+      ),
+    )
+    expect(sourcing).toHaveLength(7)
+    const hosts = VENDORS.map((v) => new URL(v.url).hostname)
+    let checked = 0
+    for (const html of [...Object.values(rendered), ...sourcing]) {
+      for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
+        const href = new URL(tag.match(/href="([^"]*)"/)![1].replace(/&amp;/g, '&'))
+        if (!hosts.includes(href.hostname)) continue
+        checked++
+        if (tag.includes('target="_blank"')) expect(tag).toMatch(/ rel="noopener"/)
+        expect(tag).not.toMatch(/nofollow|sponsored|noreferrer/)
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
   })
 })
