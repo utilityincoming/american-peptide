@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import VendorsPage from './page'
-import VendorReviewPage from './[id]/page'
+import VendorReviewPage, { generateMetadata } from './[id]/page'
 import UsPeptidesPage from '../us-peptides/page'
 import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
@@ -74,6 +74,15 @@ describe('commission-free vendor pages', () => {
       expect(html).toContain(`Reviewed by ${EDITORIAL_LEAD}, ${EDITORIAL_CREDENTIAL}`)
       const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ')
       expect(text).not.toMatch(/\[[^\]]*\]/)
+    }
+  })
+
+  it('keeps the score suffix in every profile title (item 5)', async () => {
+    for (const [id, title] of [
+      ['paramount-peptides', 'Paramount Peptides Review — Trust Score 70/100'],
+      ['absim-peptides', 'ABSIM Peptides Review — Trust Score 40/100'],
+    ]) {
+      expect((await generateMetadata({ params: Promise.resolve({ id }) })).title).toBe(title)
     }
   })
 })

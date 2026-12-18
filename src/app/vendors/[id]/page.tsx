@@ -24,7 +24,6 @@ import {
 } from '@/lib/vendors'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
-import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -48,7 +47,9 @@ export async function generateMetadata({
   const score = trustScore(v)
   const path = `/vendors/${v.id}`
   return {
-    title: fitTitle(`${v.name} Review — Trust Score ${score}/100`),
+    // Every profile keeps its score in the title, even past the 60-character
+    // SERP budget fitTitle enforces elsewhere, so profiles read alike.
+    title: `${v.name} Review — Trust Score ${score}/100`,
     description: `An independent review of ${v.name}, scored ${score}/100 on published lab evidence and policies.`,
     alternates: { canonical: `${SITE}${path}` },
     keywords: [
