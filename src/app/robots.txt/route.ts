@@ -16,7 +16,7 @@
 import {
   AI_RETRIEVAL_CRAWLERS,
   AI_TRAINING_CRAWLERS,
-  CONTENT_SIGNAL_LINE,
+  CONTENT_SIGNAL_LINES,
   CRAWL_CLOSED_API_PATHS,
   TRAINING_CLOSED_PATHS,
 } from '@/lib/ai-posture'
@@ -27,35 +27,40 @@ const REDIRECT_HOST = 'americanpeptide.net'
 // Served per-request: the body depends on the Host header.
 export const dynamic = 'force-dynamic'
 
-// /research?q=… auto-asks the agent on load (a paid model run), so crawlers are
-// kept off the parameterized form; the bare /research page stays crawlable.
+// Every group reads as a baseline plus exceptions: Allow: / first, then the
+// Disallows, then the Content-Signal lines.
+//
+// The bulk catalog API and the MCP server are for agents a person points at
+// them, not for crawling.
 // /go/* are outbound affiliate redirects: a crawler following one only inflates
 // a partner's visit count, so well-behaved bots are told to stay off them.
-const RULES = `Allow: /
-Disallow: /go/
-Disallow: /research?
-Disallow: /api/chat
-Disallow: /api/analyze-peptide`
+// /research?q=… auto-asks the agent on load (a paid model run), so crawlers are
+// kept off the parameterized form; the bare /research page stays crawlable.
+const RULES = [
+  'Allow: /',
+  ...CRAWL_CLOSED_API_PATHS.map((path) => `Disallow: ${path}`),
+  'Disallow: /go/',
+  'Disallow: /research?',
+  'Disallow: /api/chat',
+  'Disallow: /api/analyze-peptide',
+]
 
-// The bulk catalog API and the MCP server are for agents a person points at
-// them, not for crawling; listed first in every group.
-const API_RULES = CRAWL_CLOSED_API_PATHS.map((path) => `Disallow: ${path}`).join('\n')
+const TRAINING_RULES = TRAINING_CLOSED_PATHS.map((path) => `Disallow: ${path}`)
 
-const TRAINING_RULES = TRAINING_CLOSED_PATHS.map((path) => `Disallow: ${path}`).join('\n')
-
-const group = (agents: readonly string[], ...rules: string[]) =>
-  [...agents.map((ua) => `User-agent: ${ua}`), API_RULES, RULES, ...rules, CONTENT_SIGNAL_LINE].join('\n')
+const group = (agents: readonly string[], extra: readonly string[] = []) =>
+  [...agents.map((ua) => `User-agent: ${ua}`), ...RULES, ...extra, ...CONTENT_SIGNAL_LINES].join('\n')
 
 // AI crawlers are named in their own groups so the posture is explicit per
 // agent (src/lib/ai-posture.ts). A named group replaces `*` for that agent,
 // which is why the shared rules are repeated rather than inherited.
 const CANONICAL_ROBOTS = `# Data is CC BY 4.0, with attribution to AmericanPeptide.com. Search indexing
 # and AI answer-time retrieval (RAG/agents) are permitted site-wide.
-# Training is partial (ai-train=partial): open on the catalog chemistry, which
-# is commodity reference data, and closed on the sourcing layer (/vendors,
-# /sources, /us-peptides, /methodology), where the vendor scores and editorial
-# judgment live. Training crawlers carry those Disallows; retrieval and search
-# agents keep Allow: / across the site.
+# Training is open on the catalog chemistry, which is commodity reference
+# data, and closed on the sourcing layer (/vendors, /sources, /us-peptides,
+# /methodology), where the vendor scores and editorial judgment live. Training
+# crawlers carry those Disallows; retrieval and search agents keep Allow: /
+# across the site. Every group, * included, states the split as Content
+# Signals: ai-train=yes site-wide, ai-train=no on each sourcing path.
 # Content Signals: https://contentsignals.org/
 
 # Training crawlers
@@ -64,10 +69,7 @@ ${group(AI_TRAINING_CRAWLERS, TRAINING_RULES)}
 # Retrieval and search crawlers
 ${group(AI_RETRIEVAL_CRAWLERS)}
 
-User-agent: *
-${API_RULES}
-${RULES}
-${CONTENT_SIGNAL_LINE}
+${group(['*'])}
 
 Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml
 

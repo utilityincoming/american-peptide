@@ -10,12 +10,20 @@
 
 import { API_ATTRIBUTION, API_LICENSE } from './catalog-api'
 
-/** Content Signals (https://contentsignals.org/) for robots.txt. */
-export const CONTENT_SIGNAL = { search: 'yes', 'ai-input': 'yes', 'ai-train': 'partial' } as const
+/**
+ * Content Signals (https://contentsignals.org/) for robots.txt. The spec
+ * defines only yes and no, so training is stated per path: yes site-wide,
+ * no on each sourcing path (TRAINING_CLOSED_PATHS, below).
+ */
+export const CONTENT_SIGNAL = { search: 'yes', 'ai-input': 'yes', 'ai-train': 'yes' } as const
 
-export const CONTENT_SIGNAL_LINE = `Content-Signal: ${Object.entries(CONTENT_SIGNAL)
-  .map(([k, v]) => `${k}=${v}`)
-  .join(', ')}`
+/** The signal for each sourcing path: retrieval yes, training no. */
+export const TRAINING_CLOSED_SIGNAL = { ...CONTENT_SIGNAL, 'ai-train': 'no' } as const
+
+const signal = (values: Record<string, string>) =>
+  Object.entries(values).map(([k, v]) => `${k}=${v}`).join(', ')
+
+export const CONTENT_SIGNAL_LINE = `Content-Signal: ${signal(CONTENT_SIGNAL)}`
 
 /** Crawlers (or opt-out tokens) that collect pages for model training. */
 export const AI_TRAINING_CRAWLERS = [
@@ -35,8 +43,19 @@ export const AI_CRAWLERS = [...AI_TRAINING_CRAWLERS, ...AI_RETRIEVAL_CRAWLERS] a
 /** The sourcing layer: closed to training crawlers, open to everything else. */
 export const TRAINING_CLOSED_PATHS = ['/vendors', '/sources', '/us-peptides', '/methodology'] as const
 
+/**
+ * Every Content-Signal line a robots.txt group carries: the site-wide signal,
+ * then a path-scoped ai-train=no for each sourcing path. These are what tell
+ * a bot that robots.txt does not name to retrieve the sourcing layer but not
+ * train on it, without a Disallow that would also stop Googlebot.
+ */
+export const CONTENT_SIGNAL_LINES = [
+  CONTENT_SIGNAL_LINE,
+  ...TRAINING_CLOSED_PATHS.map((path) => `Content-Signal: ${path} ${signal(TRAINING_CLOSED_SIGNAL)}`),
+] as const
+
 /** Machine endpoints no crawler should fetch: the bulk catalog API and the MCP server. */
 export const CRAWL_CLOSED_API_PATHS = ['/api/catalog', '/api/mcp'] as const
 
 /** The line llms.txt carries about AI use. Mirrors the Content-Signal above. */
-export const AI_USE_LINE = `AI use: search indexing and answer-time retrieval are permitted site-wide under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}. Model training is partial (ai-train=partial): permitted on the catalog chemistry, not on the sourcing layer (${TRAINING_CLOSED_PATHS.join(', ')}).`
+export const AI_USE_LINE = `AI use: search indexing and answer-time retrieval are permitted site-wide under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}. Model training is permitted on the catalog chemistry (ai-train=yes), not on the sourcing layer (ai-train=no on ${TRAINING_CLOSED_PATHS.join(', ')}).`
