@@ -396,10 +396,6 @@ try {
       ['carbetocin', 'buserelin'].includes(slug) ? 1 : 0)
     assert.equal(await page.locator('main a[href^="/go/"], main a[href^="/buy"]').count(), 0)
   }
-  await visit('/buy?compound=carbetocin')
-  const recent = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-recent-compounds') ?? '[]'))
-  assert(!recent.some(slug => references.includes(slug)))
-  assert.equal(await page.getByText('Saved compound link', { exact: true }).count(), 0)
   console.log('Analytical handoffs passed on ' + origin)
 } finally {
   await browser.close()

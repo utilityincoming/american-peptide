@@ -35,7 +35,7 @@ const PAGES = [
   '/catalog', '/catalog/bpc-157', '/catalog/ghk-cu', '/catalog/semaglutide', '/catalog/igf-1',
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
   '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
-  '/glossary', '/glossary/dose-response', '/sources', '/sources/thymosin-alpha-1',
+  '/glossary', '/glossary/dose-response', '/sources', '/sources/bpc-157',
   '/research-atlas/collections/gnrh', '/research-atlas/collections/vasopressin', '/research-atlas/collections/somatostatin',
   '/research-atlas/compare?ids=anserine,balenine', '/catalog/secretin-16129665', '/catalog/sincalide',
   '/research-atlas/collections/angiotensins', '/research-atlas/collections/gnrh-antagonists',
@@ -53,7 +53,7 @@ const PAGES = [
   '/tools/tracker', '/tools/lab',
   '/learn', '/learn/evidence-hierarchy', '/synthesis', '/methodology',
   '/bpc-157', '/glp-1', '/melanocortin', '/muscle-preservation', '/immune-peptides',
-  '/about', '/about/contact', '/developers', '/press', '/buy',
+  '/about', '/about/contact', '/developers', '/press',
 ]
 const args = process.argv.slice(2)
 const pages = args.includes('--crawl') ? await crawl() : args.length ? args : PAGES

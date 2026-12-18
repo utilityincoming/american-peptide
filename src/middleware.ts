@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { redirect as partnerRedirect } from '../edge/redirect'
 import { IS_APP_BUILD } from './lib/platform'
 import { isNoncePath, newNonce, nonceCsp } from './lib/csp'
 import { THEME_INIT_SCRIPT_HASH } from './lib/theme-init-script'
@@ -18,8 +17,10 @@ function withNonceCsp(req: NextRequest): NextResponse {
   return res
 }
 
-// americanpeptide.net handles partner handoffs and /go referral links.
-// Other paths consolidate onto the editorial domain.
+// americanpeptide.net keeps /go (which falls back to /catalog now that no vendor
+// has an active affiliate deal). Its old partner-handoff paths (/p/<slug>, /store,
+// /coa) land on the matching editorial page; everything else consolidates onto
+// the editorial domain.
 // SAFE TO SHIP BEFORE DNS: the host check never matches on americanpeptide.com
 // or on Vercel preview hosts, so this is a no-op everywhere until .net is
 // attached to this project and its links are activated (see lib/redirect-origin).
@@ -154,9 +155,10 @@ export function middleware(req: NextRequest) {
 
   if (host === OUTBOUND_HOST || host === `www.${OUTBOUND_HOST}`) {
     if (pathname === '/go' || pathname.startsWith('/go/')) return NextResponse.next()
-    if (!IS_APP_BUILD && (pathname === '/' || pathname === '/store' || pathname === '/coa' || pathname.startsWith('/p/'))) {
-      return partnerRedirect(req)
-    }
+    const handoff = /^\/p\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1]
+    if (handoff) return NextResponse.redirect(`${CANONICAL_ORIGIN}/catalog/${handoff}`, 308)
+    if (pathname === '/store') return NextResponse.redirect(`${CANONICAL_ORIGIN}/vendors`, 308)
+    if (pathname === '/coa') return NextResponse.redirect(`${CANONICAL_ORIGIN}/tools/coa-decoder`, 308)
   }
 
   // Everything else consolidates to the canonical domain, preserving the path

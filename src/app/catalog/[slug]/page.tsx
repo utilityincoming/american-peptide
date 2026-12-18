@@ -17,8 +17,6 @@ import ResearchFindings, { hasEvidenceNotes } from '@/components/ResearchFinding
 import CitationExportBar from '@/components/CitationExportBar'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import PartnerExit from '@/components/PartnerExit'
-import { RecordCompound } from '@/components/RecentPartnerAccess'
-import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import type { Metadata } from 'next'
 import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from 'next/link'
@@ -99,7 +97,9 @@ import { getCompoundRecord } from '@/lib/compound-records'
 import { presentCompound, compoundEntityInput, TRIAL_COUNT_LABEL } from '@/lib/compound-presenter'
 import { comparisonHref } from '@/lib/comparison-ids'
 import {
+  isAffiliate,
   vendorHref,
+  vendorRel,
   type Vendor,
 } from '@/lib/vendors'
 
@@ -1074,7 +1074,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 return (
                   <div className="space-y-4">
                     <SourcesPanel slug={peptide.slug} />
-                    <MindfulPartnerBridge ruled variant="monograph" slug={peptide.slug} compoundName={peptide.name} />
                     {incretin && <div className="grid grid-cols-2 gap-2">
                       <Figure name={peptide.name} subject="vial" />
                       <Figure name={peptide.name} subject="coa" />
@@ -1151,10 +1150,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </nav>
         )}
         {!peptide.researchReference && (
-          <>
-            <RecordCompound slug={peptide.slug} />
-            <PartnerExit slug={peptide.slug} compoundName={peptide.name} />
-          </>
+          <PartnerExit />
         )}
       </section>
     </div>
@@ -1338,7 +1334,7 @@ function SourcesPanel({ slug }: { slug: string }) {
         </p>
       )}
 
-      <AffiliateDisclosure className="mt-4" />
+      {shown.some((s) => isAffiliate(s.vendor)) && <AffiliateDisclosure className="mt-4" />}
     </div>
   )
 }
@@ -1439,7 +1435,7 @@ function VendorCard({
         href={vendorHref(vendor, slug)}
         aria-describedby={hasAbsimListing ? 'absim-listing-details' : undefined}
         target="_blank"
-        rel="sponsored nofollow noopener"
+        rel={vendorRel(vendor)}
         className="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-accent underline-offset-4 hover:underline"
       >
         {hasAbsimListing ? 'View listing at ABSIM' : `Shop ${vendor.name}`}

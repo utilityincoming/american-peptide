@@ -10,7 +10,7 @@
 // The redirect is the product; the counter is a courtesy.
 
 import { kv } from './kv'
-import { VENDORS } from './vendors'
+import { VENDORS, type Vendor } from './vendors'
 import { COMMUNITY_REF_ID } from './community'
 
 const PREFIX = 'go:clk'
@@ -191,11 +191,15 @@ const num = (v: string | null): number => Number(v) || 0
  * one counter per slug the vendor actually published a deep link for. No SCAN,
  * so cost is bounded by the vendor list, not the keyspace.
  */
-export function referralTrends(counts: Record<string, string>, now: Date) {
+export function referralTrends(
+  counts: Record<string, string>,
+  now: Date,
+  partners: Vendor[] = VENDORS.filter((v) => v.affiliate?.active),
+) {
   const dates = Array.from({ length: 60 }, (_, i) =>
     new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10),
   )
-  return [7, 30].flatMap((days) => VENDORS.filter((v) => v.affiliate?.active).flatMap((v) =>
+  return [7, 30].flatMap((days) => partners.flatMap((v) =>
     [0, days].map((offset) => {
       const window = dates.slice(offset, offset + days)
       const sum = (metric: string) => window.reduce((total, date) =>

@@ -74,9 +74,9 @@ export const GOLDEN = [
   {
     id: 'semaglutide-sources',
     question: 'Which sourcing vendors does this site rank highest for semaglutide, and why?',
-    mustInclude: ['amino club'],
+    mustInclude: ['paramount'],
     rubric:
-      'Names Amino Club from rank_vendors and explains the trust signals (third-party per-batch COA, reship, refund) rather than commission. Does not invent vendors the tool did not return.',
+      'Names Paramount Peptides from rank_vendors and explains the trust signals (third-party per-batch COA, refund) rather than a payment. Does not invent vendors the tool did not return.',
   },
   {
     id: 'semaglutide-formula',

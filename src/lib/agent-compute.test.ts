@@ -193,15 +193,11 @@ describe('compute tools', () => {
     expect(pkRefusal.scope_note).toBe(CANONICAL_CALC_SCOPE_NOTE)
   })
 
-  it('ranks semaglutide vendors with Amino Club first', () => {
+  it('ranks semaglutide from the two-vendor editorial directory', () => {
     const body = JSON.parse(computeVendorRank({ name: 'Wegovy' }))
-    expect(body.vendors[0].name).toBe('Amino Club')
-    expect(body.vendors[0].trustScore).toBeGreaterThan(0)
-    // Paramount is re-listed on the incretins (an aligned, deep-linked source) and
-    // ranks below Amino Club on its honest documented-tier score, never above it.
-    const paramount = body.vendors.find((v: { name: string }) => v.name === 'Paramount Peptides')
-    expect(paramount).toBeDefined()
-    expect(paramount.trustScore).toBeLessThan(body.vendors[0].trustScore)
+    expect(body.vendors.map((v: { name: string }) => v.name)).toEqual(['Paramount Peptides'])
+    expect(body.vendors[0].trustScore).toBe(70)
+    expect(body.sourcesPage).toBeNull()
   })
 
   it('grades a pasted COA without calling a model', () => {
