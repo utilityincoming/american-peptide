@@ -12,6 +12,7 @@ import {
 } from '@/lib/peptides'
 import { RESEARCH_AREAS_MAPPED_COUNT, RESEARCH_AREAS, getPeptidesForArea } from '@/lib/research-areas'
 import { llmsFullMarkdown, llmsIndexMarkdown } from '@/lib/llms'
+import { hasSourcingPage, vendorsRanked } from '@/lib/vendors'
 
 // Catalog counts have one source: the constants in src/lib/peptides.ts (and
 // RESEARCH_AREAS_MAPPED_COUNT, derived from the same records). Pages, metadata
@@ -65,6 +66,22 @@ describe('catalog counts', () => {
   it('renders the live count in llms.txt and llms-full.txt', () => {
     expect(llmsIndexMarkdown()).toContain(`catalog of ${CATALOG_COUNT} research peptides`)
     expect(llmsFullMarkdown()).toContain(`${CATALOG_COUNT} research peptides`)
+  })
+
+  it('lists the sourcing layer in llms.txt, derived from the vendor records', () => {
+    const md = llmsIndexMarkdown()
+    const sourced = PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map((p) => p.slug)
+    const scored = vendorsRanked().length
+    expect(sourced).toEqual(['bpc-157', 'tb-500', 'ghk-cu', 'ipamorelin', 'tesamorelin', 'mots-c', 'epitalon'])
+    expect(scored).toBe(2)
+    const section = md.slice(md.indexOf('## Sourcing'), md.indexOf('## API & data'))
+    expect(md.indexOf('## Guides & reference')).toBeLessThan(md.indexOf('## Sourcing'))
+    expect(section).toContain('[Vendor directory](https://americanpeptide.com/vendors): independent reviews of US research-peptide vendors, scored on published evidence. No commissions, no paid placement.')
+    expect(section).toContain('[US sourcing standard](https://americanpeptide.com/us-peptides): the public 100-point standard and the two suppliers scored against it.')
+    expect(section).toContain('[Source index](https://americanpeptide.com/sources): compounds with a ranked field of sources, tiered by evidence.')
+    expect(section).toContain(`Per-compound source pages at https://americanpeptide.com/sources/{slug}: ${sourced.join(', ')}.`)
+    expect(md).not.toContain('every US supplier scored against it')
+    expect(md).toContain('the public 100-point standard and the two suppliers scored against it on published third-party COAs')
   })
 
   it('has no catalog count typed into copy as a literal', () => {
