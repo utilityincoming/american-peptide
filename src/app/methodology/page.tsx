@@ -12,12 +12,11 @@ import {
   Scale,
   ShieldCheck,
 } from 'lucide-react'
-import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import { CATALOG_COUNT, LISTED_PEPTIDES } from '@/lib/peptides'
 import { catalogVerification } from '@/lib/catalog-verification'
 import { PUBCHEM_VERIFIED } from '@/lib/verification'
-import { VENDORS, VENDOR_TIERS, TRUST_WEIGHTS, type VendorTier } from '@/lib/vendors'
+import { VENDOR_TIERS, TRUST_WEIGHTS, type VendorTier } from '@/lib/vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import {
   molecularWeightClaim,
@@ -32,7 +31,6 @@ import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 const SITE = 'https://americanpeptide.com'
 
 const VERIFIED_COUNT = LISTED_PEPTIDES.filter(catalogVerification).length
-const ACTIVE_VENDOR_COUNT = VENDORS.filter((v) => v.affiliate?.active).length
 // Most recent PubChem cross-check date across the manifest.
 const LAST_CHECKED = Object.values(PUBCHEM_VERIFIED)
   .map((v) => v.checkedAt)
@@ -86,7 +84,7 @@ const PILLARS = [
     icon: <Scale className="h-4 w-4" />,
     color: 'var(--accent-indigo)',
     label: 'Sources ranked by trust',
-    desc: 'Where-to-source listings are ordered by verifiable transparency signals — third-party COAs, per-batch testing, published policies — never by commission. A paid Featured partner slot can sit above that ranking; it is labeled as paid and scored like everyone else.',
+    desc: 'Where-to-source listings are ordered by verifiable transparency signals — third-party COAs, per-batch testing, published policies.',
     stat: 'Scores are never for sale',
   },
   {
@@ -307,38 +305,9 @@ export default function MethodologyPage() {
             </div>
 
             <p className="mt-6 text-sm leading-relaxed text-ink/65">
-              Add a vendor and it self-files into the right band from its own
-              signals — there is no manual ordering, and no amount of commission
-              moves a score. {ACTIVE_VENDOR_COUNT} vendor
-              {ACTIVE_VENDOR_COUNT === 1 ? '' : 's'} currently carry a disclosed
-              affiliate relationship; each is marked, each outbound link uses{' '}
-              <code className="rounded bg-fill-strong px-1 py-0.5 font-mono text-[11px] text-ink/70">
-                rel=&quot;sponsored nofollow&quot;
-              </code>
-              , and the score is computed the same way whether we earn a
-              commission or not.
+              No supplier on the site carries a commission, there is no paid
+              placement, and the score is computed identically for everyone.
             </p>
-
-            <p className="mt-4 text-sm leading-relaxed text-ink/65">
-              One kind of placement sits <em>above</em> the ranking rather than
-              inside it. A vendor we work with directly can hold a{' '}
-              <span className="font-medium text-ink/80">Featured partner</span>{' '}
-              slot on the compounds they stock — always labeled as paid, always
-              carrying its own unedited score and tier, and never eligible at all
-              if its published signals put it in the bottom band. It buys
-              position, not standing.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-ink/65">
-              We keep that slot because the most useful diligence is the part a
-              checkbox column structurally cannot hold: whether we know the
-              operators by name, whether someone accountable answers when an
-              order goes wrong, whether the business clears card payments — which
-              means a processor underwrote it and the buyer keeps their
-              chargeback rights. Those are real signals about how a company
-              behaves. They simply aren&rsquo;t machine-readable, so they sit
-              beside the score, in writing, instead of quietly inside it.
-            </p>
-            <AffiliateDisclosure className="mt-4" />
           </section>
 
           {/* ── Claim-tier provenance scale ── */}
@@ -382,7 +351,7 @@ export default function MethodologyPage() {
                 },
                 {
                   h: 'Not a store',
-                  b: 'We hold no inventory and process no orders. Sourcing links are external editorial references, disclosed as affiliate where applicable.',
+                  b: 'We hold no inventory and process no orders. Sourcing links are external editorial references.',
                 },
                 {
                   h: 'Not medical advice',

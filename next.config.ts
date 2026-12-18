@@ -50,6 +50,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/glossary/gravymode', destination: '/glossary/gravimetric-analysis', permanent: true },
       { source: '/calculator', destination: '/tools/reconstitution-calculator', permanent: true },
+      { source: '/buy', destination: '/vendors', permanent: true },
       { source: '/catalog/apelin', destination: '/catalog/apelin-13', permanent: true },
       { source: '/catalog/apelin.md', destination: '/catalog/apelin-13.md', permanent: true },
       {

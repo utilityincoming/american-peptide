@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, Info } from 'lucide-react'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import {
   isAffiliate,
+  vendorRel,
   shipsToLabel,
   vendorHref,
 } from '@/lib/vendors'
@@ -134,7 +135,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                       <a
                         href={vendorHref(v, slug)}
                         target="_blank"
-                        rel="sponsored nofollow noopener"
+                        rel={vendorRel(v)}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-hairline-strong bg-fill-strong px-3 py-1.5 text-xs font-medium text-ink/80 transition-colors hover:border-accent/40 hover:text-accent"
                       >
                         Shop {v.name}

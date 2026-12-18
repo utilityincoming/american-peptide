@@ -318,7 +318,7 @@ describe('JSON ↔ .md ↔ JSON-LD byte identity (all slugs, over the .md HTTP h
       for (const a of record.pmids.items) expect(md).toContain(`PMID [${a.pmid}](https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/)`)
       expect(md).toContain(`Canonical: https://americanpeptide.com/catalog/${slug}\n`)
       expect(md).toContain('License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)')
-      expect(md).toContain('Commercial Status: Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.')
+      expect(md).toContain('Commercial Status: Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links carry no commission.')
     })
   }
 })

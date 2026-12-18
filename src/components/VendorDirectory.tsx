@@ -1,0 +1,105 @@
+import Link from 'next/link'
+import { LISTED_PEPTIDES } from '@/lib/peptides'
+import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
+import {
+  getVendorsForPeptide,
+  shipsToLabel,
+  signalEvidence,
+  trustScore,
+  vendorTier,
+  VENDOR_TIERS,
+  type Vendor,
+} from '@/lib/vendors'
+
+function catalogEntries(v: Vendor): number {
+  return LISTED_PEPTIDES.filter((p) => getVendorsForPeptide(p.slug).includes(v)).length
+}
+
+function shippingLabel(v: Vendor): string {
+  return v.shippingRestrictions || shipsToLabel(v) || 'Undocumented'
+}
+
+/** Compare table and per-vendor blocks shared by /vendors and /us-peptides. */
+export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
+  return (
+    <>
+      <section className="mb-8">
+        <h2 id="vendor-comparison" className="mb-2 text-xl font-semibold">
+          Compare vendors
+        </h2>
+        <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
+          Coverage counts public catalog entries with a source card. A match does not guarantee stock.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
+          <table className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
+            <caption className="sr-only">Vendor testing, coverage and COA access</caption>
+            <colgroup>
+              <col />
+              <col />
+              <col />
+              <col />
+              <col />
+              <col className="w-[320px]" />
+              <col />
+            </colgroup>
+            <thead className="bg-fill text-ink-subtle">
+              <tr>
+                {['Vendor', 'Score', 'Independent testing', 'Batch COAs', 'Catalog entries', 'Shipping', 'COA lookup'].map((label) => (
+                  <th key={label} scope="col" className="p-3 font-medium">{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {vendors.map((v) => {
+                const shipping = shippingLabel(v)
+                return (
+                  <tr key={v.id} className="border-t border-hairline align-top">
+                    <th scope="row" className="p-3 font-semibold">
+                      <Link href={`/vendors/${v.id}`} className="text-accent hover:underline">
+                        {v.name}
+                      </Link>
+                    </th>
+                    <td className="p-3 tabular-nums">{trustScore(v)}/100</td>
+                    <td className="p-3">{signalEvidence(v, 'thirdPartyTested')}</td>
+                    <td className="p-3">
+                      {v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented'}
+                    </td>
+                    <td className="p-3 tabular-nums">{catalogEntries(v)}</td>
+                    <td className="w-[320px] max-w-[320px] p-3">
+                      <span className="block max-w-[320px] truncate" title={shipping}>{shipping}</span>
+                    </td>
+                    <td className="p-3">{COA_LOOKUP[v.id] ?? '[COA lookup]'}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-4 text-xl font-semibold">Vendor testing, coverage and COA access</h2>
+        <div className="space-y-8">
+          {vendors.map((v) => {
+            const tier = VENDOR_TIERS.find((t) => t.id === vendorTier(v))
+            return (
+              <article key={v.id}>
+                <p className="text-sm font-semibold text-ink">
+                  {trustScore(v)}/100 · {v.name} · {tier?.label}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-subtle">
+                  {EDITORIAL_BODIES[v.id] ?? '[editorial body]'}
+                </p>
+                <p className="mt-2">
+                  <Link href={`/vendors/${v.id}`} className="text-sm font-medium text-accent underline underline-offset-2">
+                    Read review →
+                  </Link>
+                </p>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+    </>
+  )
+}
