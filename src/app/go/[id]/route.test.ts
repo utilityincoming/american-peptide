@@ -18,6 +18,10 @@ vi.mock('next/server', async (orig) => ({
 }))
 
 const ORIGIN = 'https://americanpeptide.com'
+const BROWSER = 'Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+let GET: typeof import('./route').GET
+let VENDORS: typeof import('@/lib/vendors').VENDORS
+let COMMUNITY: typeof import('@/lib/community')
 
 type Route = typeof import('./route')
 
@@ -36,6 +40,8 @@ async function load(fixture?: import('@/lib/vendors').Vendor[]): Promise<Route> 
 
 async function go(route: Route, id: string, query = '') {
   const res = await route.GET(new Request(`${ORIGIN}/go/${id}${query}`), { params: Promise.resolve({ id }) })
+async function go(id: string, query = '') {
+  const res = await GET(new Request(`${ORIGIN}/go/${id}${query}`, { headers: { 'user-agent': BROWSER } }), { params: Promise.resolve({ id }) })
   return { status: res.status, location: res.headers.get('location') }
 }
 
@@ -100,5 +106,33 @@ describe('/go/<id> redirect safety (fixture partner)', () => {
       const r = await go(route, partner.id, `?p=${encodeURIComponent(p)}`)
       expect(r.location, p).toBe(new URL(partner.affiliate.url).href)
     }
+  })
+})
+
+describe('/go/<partner> for non-human clients', () => {
+  const asBot = (id: string, headers: Record<string, string>) =>
+    GET(new Request(`${ORIGIN}/go/${id}`, { headers }), { params: Promise.resolve({ id }) })
+
+  it('does not redirect crawlers, headless browsers or prefetches', async () => {
+    const v = active()[0]
+    for (const headers of <Record<string, string>[]>[
+      { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 HeadlessChrome/131.0 Safari/537.36' },
+      { 'user-agent': 'Googlebot/2.1' },
+      { 'user-agent': 'Mozilla/5.0 Chrome/131.0', 'sec-purpose': 'prefetch' },
+      {},
+    ]) {
+      const res = await asBot(v.id, headers)
+      expect(res.status).toBe(200)
+      expect(res.headers.get('location')).toBeNull()
+      expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow')
+      expect(await res.text()).toContain('rel="sponsored nofollow noopener"')
+    }
+  })
+
+  it('still redirects a real browser', async () => {
+    const v = active()[0]
+    const res = await asBot(v.id, { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' })
+    expect(res.status).toBe(302)
+    expect(res.headers.get('location')).toBe(href(v.affiliate!.url!))
   })
 })
