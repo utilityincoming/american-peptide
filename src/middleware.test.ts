@@ -52,15 +52,14 @@ describe('middleware host canonicalization', () => {
     expect(res.headers.get('location')).toBe('https://americanpeptide.com/catalog/ghk-cu')
   })
 
-  it.each(['resource-hub', 'recent', 'agent'])('forwards %s handoffs directly from .net', surface => {
-    const res = middleware(request(
-      'https://americanpeptide.net/p/epitalon?code=wrong&utm_medium=' + surface, 'americanpeptide.net',
-    ))
-    expect(res.status).toBe(302)
-    expect(res.headers.get('cache-control')).toBe('no-store')
-    expect(res.headers.get('location')).toBe(
-      'https://www.aminoclub.com/us/products/epithalon?code=AMERICANPEPTIDE&utm_source=americanpeptide&utm_medium=' + surface + '&utm_campaign=epitalon',
-    )
+  it.each([
+    ['/p/epitalon?code=AMERICANPEPTIDE&utm_medium=monograph', 'https://americanpeptide.com/catalog/epitalon'],
+    ['/store?code=AMERICANPEPTIDE', 'https://americanpeptide.com/vendors'],
+    ['/coa', 'https://americanpeptide.com/tools/coa-decoder'],
+  ])('sends the retired partner handoff %s to the editorial page, never to a vendor', (path, dest) => {
+    const res = middleware(request('https://americanpeptide.net' + path, 'americanpeptide.net'))
+    expect(res.status).toBe(308)
+    expect(res.headers.get('location')).toBe(dest)
   })
 
   it('lets the /go chokepoint through on the .net host', () => {

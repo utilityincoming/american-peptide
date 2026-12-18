@@ -260,7 +260,7 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     expect(ghk.topSourceTier).toBe('third_party')
     expect(ghk.sourcingFloor).toBeNull()
     expect(ghk.tierCounts).toEqual({
-      third_party: 3,
+      third_party: 1,
       vendor_reported: 1,
     })
   })
@@ -270,7 +270,7 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     const cagri = reconcileCompoundSources('cagrilintide')
     expect(cagri.isReconciled).toBe(true)
     expect(cagri.sourcingFloor).toBeNull()
-    expect(cagri.tierCounts).toEqual({ third_party: 3 })
+    expect(cagri.tierCounts).toEqual({ third_party: 1 })
 
     // Unreconciled reference-only compound (e.g. insulin / secretin) stays cleanly unpopulated
     const secretin = reconcileCompoundSources('secretin')
@@ -537,7 +537,6 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
       { vendor: 'absim-peptides', status: 'Undated certificate' },
       { vendor: 'paramount-peptides', status: 'Lot-specific certificate' },
       { vendor: 'peptide-pro', status: 'Lot-specific certificate' },
-      { vendor: 'biolongevity-labs', status: 'No certificate on file' },
     ])
     const vendor = VENDORS.find(v => v.trust.perBatchTesting)!
     const claim = vendorPurityClaim({ ...vendor, trust: { ...vendor.trust, coaDate: '2026-11-01' } })

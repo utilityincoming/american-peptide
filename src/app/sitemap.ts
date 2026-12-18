@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
 import { getCompoundRecord } from '@/lib/compound-records'
-import { GLOSSARY } from '@/lib/glossary'
+import { INDEXABLE_GLOSSARY } from '@/lib/glossary-usage'
 import { COMPARISONS } from '@/lib/comparisons'
 import { hasSourcingPage, vendorsRanked } from '@/lib/vendors'
 
@@ -19,7 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/vendors', priority: 0.8 },
     // Partner resource hub (#319): indexable and linked from the footer, listed
     // here so the sitemap matches what the site serves for crawling.
-    { path: '/buy', priority: 0.6 },
     { path: '/methodology', priority: 0.9 },
     // ── GLP-1 / Metabolic cluster ─────────────────────────
     { path: '/glp-1', priority: 0.9 },
@@ -123,7 +122,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(a.updated ? { lastModified: new Date(a.updated) } : {}),
   }))
 
-  const glossaryRoutes = GLOSSARY.map((t) => ({
+  // Only terms with a written explainer; the rest are noindex (glossary-usage.ts).
+  const glossaryRoutes = INDEXABLE_GLOSSARY.map((t) => ({
     url: `${SITE}/glossary/${t.slug}`,
     changeFrequency: 'monthly' as const,
     priority: 0.4,

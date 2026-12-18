@@ -1,5 +1,7 @@
-import { ReviewPartnerLink } from '@/components/ReviewPartnerLink'
-import { certificateStatus, currentPurity } from '@/lib/evidence/from-vendors'
+import { certificateStatus } from '@/lib/evidence/from-vendors'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, reviewedMonth } from '@/lib/vendor-editorial'
+import { shippingLabel } from '@/components/VendorDirectory'
+import VendorOutbound from '@/components/VendorOutbound'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -8,31 +10,21 @@ import {
   Check,
   Minus,
   Info,
-  ArrowUpRight,
   ArrowRight,
-  Truck,
-  FlaskConical,
-  Star,
   Package,
 } from 'lucide-react'
-import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import {
   getVendor,
   vendorsRanked,
   trustScore,
   vendorTier,
   trustSignals,
-  vendorHref,
-  isAffiliate,
-  canSpotlight,
-  shipsToLabel,
   hasSourcingPage,
   VENDOR_TIERS,
   type Vendor,
 } from '@/lib/vendors'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
-import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -56,8 +48,10 @@ export async function generateMetadata({
   const score = trustScore(v)
   const path = `/vendors/${v.id}`
   return {
-    title: fitTitle(`${v.name} Review — Trust Score ${score}/100`),
-    description: `An independent review of ${v.name}, scored ${score}/100 on our transparency Standard — third-party COAs, per-batch testing, purity, and shipping and refund policies. Ranked on published evidence, never on commission.`,
+    // Every profile keeps its score in the title, even past the 60-character
+    // SERP budget fitTitle enforces elsewhere, so profiles read alike.
+    title: `${v.name} Review — Trust Score ${score}/100`,
+    description: `An independent review of ${v.name}, scored ${score}/100 on published lab evidence and policies.`,
     alternates: { canonical: `${SITE}${path}` },
     keywords: [
       `${v.name} review`,
@@ -71,7 +65,7 @@ export async function generateMetadata({
     openGraph: {
       images: [SITE_SHARE_IMAGE],
       title: `${v.name} Review — Scored ${score}/100 on the Standard`,
-      description: `Independent, evidence-based review of ${v.name}: COAs, testing, purity, and policies — never ranked by commission.`,
+      description: `An independent review of ${v.name}, scored ${score}/100 on published lab evidence and policies.`,
       url: `${SITE}${path}`,
       type: 'article',
     },
@@ -93,17 +87,13 @@ export default async function VendorReviewPage({
   const { id } = await params
   const v = getVendor(id)
   if (!v) notFound()
-  const purity = currentPurity(v)
   const certificate = certificateStatus(v)
 
   const score = trustScore(v)
   const tier = vendorTier(v)
   const tierMeta = VENDOR_TIERS.find((t) => t.id === tier)!
   const signals = trustSignals(v)
-  const affiliate = isAffiliate(v)
-  const featured = canSpotlight(v) && (v.spotlight?.length ?? 0) > 0
-  const href = vendorHref(v)
-  const VendorLink = v.id === 'amino-club' ? ReviewPartnerLink : 'a'
+  const reviewed = reviewedMonth(v.sourceReview?.checkedAt)
 
   // Data-driven verdict — composed from what the vendor actually earns, so a new
   // vendor gets an honest summary without hand-written prose. The per-vendor
@@ -191,28 +181,19 @@ export default async function VendorReviewPage({
                 <ShieldCheck className="h-3 w-3" />
                 Independent review
               </span>
-              {featured && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/[0.08] px-3 py-1 text-[11px] font-medium text-amber-300">
-                  <Star className="h-3 w-3" /> Featured partner · paid placement
-                </span>
-              )}
             </div>
             <h1 className="mb-3 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
               {v.name} review
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-ink-subtle md:text-base">
-              {v.blurb}
+              {verdictLead}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-ink-subtle">
-              <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
-                <Truck className="h-3 w-3" /> {shipsToLabel(v)}
-              </span>
-              {purity != null && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong px-2.5 py-0.5">
-                  <FlaskConical className="h-3 w-3" /> {purity}% stated purity
-                </span>
-              )}
-            </div>
+            <p className="mt-4 text-sm text-ink-subtle">
+              {shippingLabel(v)} · <strong className="font-semibold text-ink">{score}/100</strong> · {tierMeta.label}
+            </p>
+            <p className="mt-2 text-xs text-ink-subtle">
+              Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
+            </p>
           </div>
 
           {/* Score badge */}
@@ -243,28 +224,6 @@ export default async function VendorReviewPage({
             </p>
           )}
         </section>
-
-        {/* Featured (paid) disclosure — labeled, honest tier still shown above */}
-        {featured && v.spotlightNote && (
-          <section className="rounded-xl border border-amber-400/25 bg-amber-400/[0.05] p-5">
-            <div className="mb-2 flex items-center gap-2">
-              <Star className="h-3.5 w-3.5 text-amber-300" />
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-                Why they hold the featured slot
-              </h2>
-            </div>
-            <p className="text-sm leading-relaxed text-ink/65">{v.spotlightNote}</p>
-            <p className="mt-3 text-[11px] leading-relaxed text-ink-subtle">
-              This is a paid placement. It buys position, not a better score — the{' '}
-              {score}/100 above is earned from published evidence exactly like every
-              other vendor&rsquo;s, and it never moves the ranking on{' '}
-              <Link href="/us-peptides" className="text-accent underline underline-offset-2">
-                the directory
-              </Link>
-              .
-            </p>
-          </section>
-        )}
 
         {/* Scorecard */}
         <section>
@@ -341,21 +300,6 @@ export default async function VendorReviewPage({
           </div>
         </section>
 
-        {/* Offer */}
-        {affiliate && v.affiliate?.offer && (
-          <section className="rounded-xl border border-amber-400/30 bg-amber-400/[0.08] p-5">
-            <p className="text-sm font-semibold text-amber-300">
-              {v.affiliate.offer}
-              {v.affiliate.code && (
-                <span className="ml-1 font-normal text-amber-300">
-                  Code <span className="font-mono font-semibold">{v.affiliate.code}</span> at
-                  checkout.
-                </span>
-              )}
-            </p>
-          </section>
-        )}
-
         <p className="reference-panel mb-4">
           {v.sourceReview && (
             <span className="mb-2 block">
@@ -372,25 +316,7 @@ export default async function VendorReviewPage({
         </p>
 
         {/* CTA */}
-        <section className="rounded-2xl border border-hairline bg-fill p-6 text-center">
-          <p className="mb-1 text-sm font-semibold text-ink/85">Shop {v.name}</p>
-          <p className="mx-auto mb-4 max-w-md text-xs leading-relaxed text-ink-subtle">
-            You leave AmericanPeptide for the vendor&rsquo;s own site. Always request
-            and match the third-party COA for your specific lot before any use.
-          </p>
-          <VendorLink
-            href={href}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
-          >
-            Shop {v.name}
-            <ArrowUpRight className="h-4 w-4" />
-          </VendorLink>
-          {affiliate && (
-            <AffiliateDisclosure className="mx-auto mt-4 max-w-lg !text-[11px]" />
-          )}
-        </section>
+        <VendorOutbound vendor={v} />
 
         {/* What they carry */}
         <section>
@@ -478,14 +404,9 @@ export default async function VendorReviewPage({
         <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">
           <strong className="text-ink/60">Research reference only.</strong>{' '}
           AmericanPeptide.com is not a store, a manufacturer, or a medical provider.
-          This review scores an independent third-party vendor on the transparency
-          signals it publishes; the score is never affected by commission
-          {affiliate ? ', and some outbound links are affiliate links, disclosed above' : ''}.
-          Trust flags are set only from the vendor&rsquo;s own published claims and
-          independently verifiable third-party report numbers, not from personal
-          inspection. Nothing here is medical, legal, or purchasing advice, or an
-          offer for sale. Compounds referenced are framed for laboratory research;
-          several are not approved for human use.
+          No commission and no paid placement; the score is earned from published
+          signals only. Trust flags are set from the vendor&rsquo;s own published
+          claims and verifiable report numbers, not from personal inspection.
         </section>
       </div>
     </div>

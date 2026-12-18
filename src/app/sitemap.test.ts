@@ -21,9 +21,6 @@ describe('sitemap', () => {
     }
   })
 
-  it('declares the partner resource hub', () => {
-    expect(urlSet.has(`${SITE}/buy`)).toBe(true)
-  })
 
   it('declares the catalog comparator landing surface', () => {
     expect(urlSet.has(`${SITE}/catalog/compare`)).toBe(true)
@@ -94,4 +91,14 @@ it('prioritizes the three reviewed monographs and preserves the comparator', () 
     if (entry.url.startsWith(SITE + '/compare/')) expect(entry).toMatchObject({ priority: 0.7, changeFrequency: 'weekly' })
     if (entry.url.startsWith(SITE + '/glossary/')) expect(entry).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' })
   }
+})
+
+it('omits /buy, which permanently redirects to /vendors', () => {
+  expect(urls.filter((u) => u === `${SITE}/buy` || u.startsWith(`${SITE}/buy/`))).toEqual([])
+})
+
+it('lists exactly the seven ranked /sources pages', () => {
+  expect(urls.filter((u) => u.startsWith(`${SITE}/sources/`)).sort()).toEqual(
+    ['bpc-157', 'epitalon', 'ghk-cu', 'ipamorelin', 'mots-c', 'tb-500', 'tesamorelin'].map((s) => `${SITE}/sources/${s}`),
+  )
 })

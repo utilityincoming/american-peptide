@@ -8,7 +8,9 @@ import {
   getVendorsForPeptide,
   hasSourcingPage,
   trustScore,
+  isAffiliate,
   vendorHref,
+  vendorRel,
   vendorTier,
   VENDOR_TIERS,
   type Vendor,
@@ -155,7 +157,7 @@ export default function SourcingCard({
       <a
         href={vendorHref(best)}
         target="_blank"
-        rel="sponsored nofollow noopener"
+        rel={vendorRel(best)}
         className="flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-on-hue transition-opacity hover:opacity-90"
         style={{ backgroundColor: accent }}
       >
@@ -238,7 +240,7 @@ export default function SourcingCard({
         </p>
       )}
 
-      <AffiliateDisclosure className="mt-3" />
+      {(isAffiliate(best) || spotlight) && <AffiliateDisclosure className="mt-3" />}
     </div>
   )
 }

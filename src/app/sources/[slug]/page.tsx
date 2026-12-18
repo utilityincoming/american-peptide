@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import SourcesHeader from '../SourcesHeader'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { ArrowRight, BadgeCheck } from 'lucide-react'
 import { getPeptideBySlug, PEPTIDES } from '@/lib/peptides'
 import { catalogVerification } from '@/lib/catalog-verification'
@@ -14,16 +14,17 @@ import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
-// A sourcing page earns its place only where there's a real field to rank — a
-// compound at least two vendors carry. amino-club (peptides: 'all') covers the
-// research-peptide catalog but NOT the reference entries biologics, antibodies,
-// and native hormones (see coveredByBroadCatalog), so the threshold selects the
-// compounds a second vendor also stocks (today, the ABSIM catalog).
-// Single-vendor compounds would render a one-row "ranking", so they 404
-// (dynamicParams=false) rather than ship thin sourcing pages. The
-// /sources index, the sitemap, and the monograph's "Sources by evidence tier"
-// link all gate on the same hasSourcingPage(), so no link points at a 404.
-export const dynamicParams = false
+// A sourcing page earns its place only where at least two directory vendors
+// carry the compound. The directory is Paramount Peptides and ABSIM Peptides,
+// so a compound either of them does not list has no page.
+// Only those pages are prerendered. Any other catalog compound is answered on
+// demand with a permanent (308) redirect to its monograph: many such URLs were
+// indexed while the directory was wider, and a redirect hands their search
+// standing to the monograph instead of dropping it on a 404. Slugs outside the
+// catalog still 404. The /sources index, the sitemap, and the monograph's
+// "Sources by evidence tier" link all gate on the same hasSourcingPage(), so
+// nothing on the site links to a redirect.
+export const dynamicParams = true
 
 export function generateStaticParams() {
   return PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map((p) => ({ slug: p.slug }))
@@ -36,7 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const p = getPeptideBySlug(slug)
-  if (!p) return {}
+  if (!p || !hasSourcingPage(slug)) return {}
   return {
     title: fitTitle(`${p.name} — Sources by Evidence Tier`),
     description: `Where to source ${p.name}, ranked by the provenance tier of each vendor's purity claim — a third-party COA outranks a vendor-reported number — with chemistry references where available and COA freshness. A trust layer, not a store.`,
@@ -59,6 +60,7 @@ export default async function SourcesPage({
   const { slug } = await params
   const peptide = getPeptideBySlug(slug)
   if (!peptide) notFound()
+  if (!hasSourcingPage(slug)) permanentRedirect(`/catalog/${slug}`)
 
   const verification = catalogVerification(peptide)
   const reconciliation = reconcileCompoundSources(slug)
@@ -194,8 +196,8 @@ export default async function SourcesPage({
               first; within a tier, by transparency score. We show every source and
               do not average purities across vendors — a median across a
               third-party COA and a self-reported number is a figure belonging to
-              neither. The paid partner, where present, is disclosed at its honest
-              tier, not pinned above it.
+              neither. Each vendor sits at its honest tier, strongest evidence first,
+              and nothing is pinned above its band.
             </p>
           </div>
           <SourceComparison slug={slug} />

@@ -1,0 +1,38 @@
+// Reader-facing copy for the commission-free directory. Scores, tiers, and
+// shipping still come from the vendor record. These strings are the findings
+// the directory prints beside that arithmetic.
+
+export const EDITORIAL_BODIES: Record<string, string> = {
+  'paramount-peptides':
+    'Offers certificate lookup by product or batch number. Check the batch number and assay date on the report. Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated, but the lab is not named on public pages.',
+  'absim-peptides':
+    'Publishes a certificate of analysis on every product listing; cGMP-compliant manufacturing stated. Scores here on paperwork and a refund policy alone — testing is claimed but not independently documented, and there is no reship policy. Returns accepted within 7 days with photos. Checkout requires an account. Ships to US.',
+}
+
+// Reviewer byline on /vendors and each vendor profile. No named reviewer or
+// credential is on record yet; replace these once there is one.
+export const EDITORIAL_LEAD = 'Editorial team'
+export const EDITORIAL_CREDENTIAL = 'Research reference'
+
+export const COA_LOOKUP: Record<string, string> = {
+  'paramount-peptides': 'By product or batch number',
+  'absim-peptides': 'On each product listing',
+}
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+]
+
+/** "{month YYYY}" from an ISO date already on the vendor record. Missing dates stay a placeholder. */
+export function reviewedMonth(iso: string | undefined): string {
+  const match = iso ? /^(\d{4})-(\d{2})-\d{2}$/.exec(iso) : null
+  if (!match) return '[date]'
+  const month = MONTHS[Number(match[2]) - 1]
+  return month ? `${month} ${match[1]}` : '[date]'
+}
+
+export function latestReviewedMonth(dates: (string | undefined)[]): string {
+  const valid = dates.filter((d): d is string => Boolean(d)).sort()
+  return reviewedMonth(valid.at(-1))
+}

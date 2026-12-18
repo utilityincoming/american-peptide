@@ -22,7 +22,7 @@ export const UNAVAILABLE_TEXT = 'Not publicly disclosed'
 export const TRIAL_COUNT_LABEL = 'Trials listed'
 export const NO_TRIALS_TEXT = 'No registered trials found'
 export const COMMERCIAL_STATUS =
-  'Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links may be affiliate links.'
+  'Reference only — AmericanPeptide.com does not sell peptides; outbound vendor links carry no commission.'
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/'
 export const TRIAL_SNAPSHOT_NOTE =
   'ClinicalTrials.gov changes daily. This is a dated snapshot; each NCT entry links to the registry, which is the authority.'

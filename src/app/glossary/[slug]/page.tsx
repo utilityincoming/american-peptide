@@ -11,6 +11,11 @@ import {
   getGlossaryTerm,
   resolveRelatedTerms,
 } from '@/lib/glossary'
+import {
+  getCatalogUsages,
+  getExtendedParagraphs,
+  isGlossaryTermIndexable,
+} from '@/lib/glossary-usage'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { fitTitle } from '@/lib/page-meta'
 
@@ -38,6 +43,9 @@ export async function generateMetadata({
     description: term.short,
     alternates: { canonical: url },
     openGraph: { images: [SITE_SHARE_IMAGE], title, description: term.short, url, type: 'article' },
+    // A term with no written explainer yet is a two-sentence page: keep it
+    // reachable but out of the index (and the sitemap) until it is expanded.
+    ...(isGlossaryTermIndexable(term) ? {} : { robots: { index: false, follow: true } }),
   }
 }
 
@@ -49,6 +57,8 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
   const url = `${SITE}/glossary/${term.slug}`
   const categoryMeta = GLOSSARY_CATEGORY_BY_ID[term.category]
   const relatedTerms = resolveRelatedTerms(term)
+  const extended = getExtendedParagraphs(term)
+  const usages = getCatalogUsages(term)
 
   // Resolve cross-links defensively — unknown slugs simply drop out.
   const relatedPeptides = (term.relatedPeptides ?? [])
@@ -141,23 +151,67 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
             <Link className="mt-4 inline-block text-accent underline" href={term.tool.href}>{term.tool.label}</Link>
           )}
 
+          {extended.length > 0 && (
+            <div className="mt-10">
+              <h2 className="mb-3 text-xl font-semibold tracking-tight">
+                {term.term} in more depth
+              </h2>
+              <div className="space-y-4 text-base leading-relaxed text-ink-muted">
+                {extended.map((p) => (
+                  <p key={p.slice(0, 32)}>{p}</p>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {usages.length > 0 && (
+            <div className="mt-10">
+              <h2 className="mb-1 text-xl font-semibold tracking-tight">
+                In the catalog
+              </h2>
+              <p className="mb-4 text-sm text-ink-subtle">
+                How {term.term} comes up in compound monographs.
+              </p>
+              <ul className="space-y-3">
+                {usages.map((u) => (
+                  <li key={u.slug} className="rounded-xl border border-hairline bg-fill p-4">
+                    <blockquote className="text-sm leading-relaxed text-ink-muted">
+                      {u.sentence}
+                    </blockquote>
+                    <Link
+                      href={`/catalog/${u.slug}`}
+                      className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                    >
+                      {u.name} monograph
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Related glossary terms */}
           {relatedTerms.length > 0 && (
             <div className="mt-10">
               <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Related terms
               </h2>
-              <div className="flex flex-wrap gap-1.5">
+              <dl className="divide-y divide-hairline rounded-xl border border-hairline">
                 {relatedTerms.map((r) => (
-                  <Link
-                    key={r.slug}
-                    href={`/glossary/${r.slug}`}
-                    className="rounded-full border border-hairline bg-fill px-3 py-1 text-xs text-ink-subtle transition-colors hover:border-accent/30 hover:text-accent"
-                  >
-                    {r.term}
-                  </Link>
+                  <div key={r.slug} className="px-4 py-3">
+                    <dt>
+                      <Link
+                        href={`/glossary/${r.slug}`}
+                        className="text-sm font-medium text-ink transition-colors hover:text-accent"
+                      >
+                        {r.term}
+                      </Link>
+                    </dt>
+                    <dd className="mt-0.5 text-sm text-ink-subtle">{r.short}</dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
             </div>
           )}
 

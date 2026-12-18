@@ -57,7 +57,7 @@ function build(scriptSrc: string): string {
 export const STATIC_CSP = build(`'self' 'unsafe-inline' ${SCRIPT_HOSTS}`)
 
 /** Pages served with a per-request nonce policy instead of STATIC_CSP. */
-export const NONCE_PATHS = ['/research', '/research/pass', '/buy', '/catalog/compare', '/tools/blend-calculator'] as const
+export const NONCE_PATHS = ['/research', '/research/pass', '/catalog/compare', '/tools/blend-calculator'] as const
 
 export function isNoncePath(pathname: string): boolean {
   return (NONCE_PATHS as readonly string[]).includes(pathname)

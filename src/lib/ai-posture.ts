@@ -1,31 +1,61 @@
 // The site's stated posture toward AI crawlers, in one place. robots.txt (the
-// Content-Signal line and the named crawler group) and llms.txt (the AI-use
+// Content-Signal line and the named crawler groups) and llms.txt (the AI-use
 // line) both render from here, so the two can't disagree.
 //
-// The catalog is CC BY 4.0: anyone may index it, retrieve it at answer time,
-// or train on it, provided they attribute AmericanPeptide.com. The signals say
-// exactly that, and nothing more restrictive than the license.
+// The catalog is CC BY 4.0: anyone may index it and retrieve it at answer
+// time, with attribution to AmericanPeptide.com. Training is split: the
+// catalog chemistry is commodity and stays open to training crawlers; the
+// sourcing layer (vendor scores, tiers and editorial judgment) is closed to
+// them. Retrieval and search agents keep the whole site, sourcing included.
 
 import { API_ATTRIBUTION, API_LICENSE } from './catalog-api'
 
-/** Content Signals (https://contentsignals.org/) for robots.txt. */
+/**
+ * Content Signals (https://contentsignals.org/) for robots.txt. The spec
+ * defines only yes and no, so training is stated per path: yes site-wide,
+ * no on each sourcing path (TRAINING_CLOSED_PATHS, below).
+ */
 export const CONTENT_SIGNAL = { search: 'yes', 'ai-input': 'yes', 'ai-train': 'yes' } as const
 
-export const CONTENT_SIGNAL_LINE = `Content-Signal: ${Object.entries(CONTENT_SIGNAL)
-  .map(([k, v]) => `${k}=${v}`)
-  .join(', ')}`
+/** The signal for each sourcing path: retrieval yes, training no. */
+export const TRAINING_CLOSED_SIGNAL = { ...CONTENT_SIGNAL, 'ai-train': 'no' } as const
 
-/**
- * AI crawlers named explicitly in robots.txt, so the posture is stated per
- * agent rather than left to the wildcard group. They get the same rules as `*`.
- */
-export const AI_CRAWLERS = [
-  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
-  'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
-  'PerplexityBot', 'Perplexity-User',
-  'Google-Extended', 'Applebot-Extended',
-  'CCBot', 'Meta-ExternalAgent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User',
+const signal = (values: Record<string, string>) =>
+  Object.entries(values).map(([k, v]) => `${k}=${v}`).join(', ')
+
+export const CONTENT_SIGNAL_LINE = `Content-Signal: ${signal(CONTENT_SIGNAL)}`
+
+/** Crawlers (or opt-out tokens) that collect pages for model training. */
+export const AI_TRAINING_CRAWLERS = [
+  'GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Applebot-Extended',
+  'Meta-ExternalAgent', 'Amazonbot', 'MistralAI-User',
 ] as const
 
-/** The line llms.txt carries about AI use. */
-export const AI_USE_LINE = `AI use: search indexing, answer-time retrieval and model training are all permitted under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}.`
+/** Agents that fetch pages for search results or to answer a user's question. */
+export const AI_RETRIEVAL_CRAWLERS = [
+  'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User',
+  'PerplexityBot', 'Perplexity-User', 'DuckAssistBot',
+] as const
+
+/** Every AI agent named explicitly in robots.txt, rather than left to `*`. */
+export const AI_CRAWLERS = [...AI_TRAINING_CRAWLERS, ...AI_RETRIEVAL_CRAWLERS] as const
+
+/** The sourcing layer: closed to training crawlers, open to everything else. */
+export const TRAINING_CLOSED_PATHS = ['/vendors', '/sources', '/us-peptides', '/methodology'] as const
+
+/**
+ * Every Content-Signal line a robots.txt group carries: the site-wide signal,
+ * then a path-scoped ai-train=no for each sourcing path. These are what tell
+ * a bot that robots.txt does not name to retrieve the sourcing layer but not
+ * train on it, without a Disallow that would also stop Googlebot.
+ */
+export const CONTENT_SIGNAL_LINES = [
+  CONTENT_SIGNAL_LINE,
+  ...TRAINING_CLOSED_PATHS.map((path) => `Content-Signal: ${path} ${signal(TRAINING_CLOSED_SIGNAL)}`),
+] as const
+
+/** Machine endpoints no crawler should fetch: the bulk catalog API and the MCP server. */
+export const CRAWL_CLOSED_API_PATHS = ['/api/catalog', '/api/mcp'] as const
+
+/** The line llms.txt carries about AI use. Mirrors the Content-Signal above. */
+export const AI_USE_LINE = `AI use: search indexing and answer-time retrieval are permitted site-wide under ${API_LICENSE}, with attribution to ${API_ATTRIBUTION}. Model training is permitted on the catalog chemistry (ai-train=yes), not on the sourcing layer (ai-train=no on ${TRAINING_CLOSED_PATHS.join(', ')}).`

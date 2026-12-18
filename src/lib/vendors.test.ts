@@ -10,8 +10,11 @@ import {
   canSpotlight,
   vendorHref,
   isAffiliate,
+  vendorRel,
+  getSpotlightVendor,
   shipsToLabel,
   vendorsByTier,
+  vendorsRanked,
   coveredByBroadCatalog,
   type Vendor,
 } from '@/lib/vendors'
@@ -77,10 +80,11 @@ describe('trustScore', () => {
   })
 })
 
-it('limits Peptide Pro to matched listings and identifies vendor-stated testing', () => {
+it('keeps Peptide Pro out of the editorial directory and identifies vendor-stated testing', () => {
   const vendor = VENDORS.find((v) => v.id === 'peptide-pro')!
   expect(vendor.peptides).toHaveLength(18)
-  expect(getVendorsForPeptide('bpc-157')).toContain(vendor)
+  expect(vendor.directoryListed).toBe(false)
+  expect(getVendorsForPeptide('bpc-157')).not.toContain(vendor)
   for (const slug of ['5-amino-1mq', 'bpc-157-tb-500', 'pinealon', 'selank', 'tb-500', 'vip']) {
     expect(getVendorsForPeptide(slug)).not.toContain(vendor)
   }
@@ -146,6 +150,13 @@ describe('shipsToLabel', () => {
   })
 })
 
+it('ranks the editorial directory by score, strongest first', () => {
+  expect(vendorsRanked().map((v) => [v.id, trustScore(v)])).toEqual([
+    ['paramount-peptides', 70],
+    ['absim-peptides', 40],
+  ])
+})
+
 describe('vendorsByTier', () => {
   it('groups best-first and drops empty tiers', () => {
     const documented = mkVendor({ id: 'doc', trust: { coaOnFile: true, thirdPartyTested: true, perBatchTesting: true, reshipPolicy: false, refundPolicy: false } })
@@ -164,41 +175,23 @@ describe('coveredByBroadCatalog', () => {
   })
 })
 
-describe('affiliate deep links (live VENDORS data)', () => {
-  // A deep link is only worth having if it lands somewhere real AND still pays:
-  // the right catalog page, a compound the vendor is listed for, the vendor's own
-  // host, and the same referral query the homepage link carries.
-  // Only deep links that can actually render are held to the "lands somewhere real
-  // AND still pays" invariant: a de-listed vendor (directoryListed: false) is absent
-  // from getVendorsForPeptide by design, so its dormant-but-valid deep links are not
-  // in scope here. The raw-map checks below still cover every vendor's data.
-  const linked = VENDORS.filter((v) => v.directoryListed !== false).flatMap((v) =>
-    Object.entries(v.affiliate?.productUrls ?? {}).map(([slug, url]) => ({ v, slug, url })),
-  )
-
-  it('deep-links the incretins (highest-intent traffic) at both partners that stock them', () => {
-    expect(linked.length).toBeGreaterThan(0)
-    for (const id of ['amino-club', 'paramount-peptides']) {
-      const v = VENDORS.find((x) => x.id === id)!
-      expect(Object.keys(v.affiliate?.productUrls ?? {})).toEqual(
-        expect.arrayContaining(['semaglutide', 'tirzepatide', 'retatrutide']),
-      )
-    }
+describe('no commissions (live VENDORS data)', () => {
+  // The directory and /methodology state that no supplier carries a commission
+  // and nothing is a paid placement. Hold the data to that.
+  it.each(VENDORS.map((v) => [v.id, v] as const))('%s has no affiliate deal and no paid slot', (_id, v) => {
+    expect(v.affiliate).toBeUndefined()
+    expect(v.spotlight).toBeUndefined()
+    expect(v.spotlightNote).toBeUndefined()
+    expect(isAffiliate(v)).toBe(false)
+    expect(vendorHref(v)).toBe(v.url)
+    expect(vendorRel(v)).not.toMatch(/sponsored/)
   })
 
-  it.each(linked.map((l) => [l.v.id, l.slug, l] as const))(
-    '%s → %s is a catalog slug the vendor carries, on its host, referral intact',
-    (_id, slug, { v, url }) => {
-      expect(getVendorsForPeptide(slug).map((x) => x.id)).toContain(v.id)
-
-      const dest = new URL(url)
-      const home = new URL(v.affiliate!.url!)
-      expect(dest.protocol).toBe('https:')
-      expect(dest.hostname.replace(/^www\./, '')).toBe(home.hostname.replace(/^www\./, ''))
-      expect(dest.pathname).not.toBe('/')
-      expect(dest.search).toBe(home.search)
-    },
-  )
+  it('has no featured partner on any compound', () => {
+    for (const slug of ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157']) {
+      expect(getSpotlightVendor(slug)).toBeUndefined()
+    }
+  })
 })
 
 it('distinguishes report support from a stated criterion without changing its points', () => {

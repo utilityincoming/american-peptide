@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
-import { hasSourcingPage, SOURCING_PAGE_MIN_VENDORS } from '@/lib/vendors'
+import { hasSourcingPage } from '@/lib/vendors'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
 import { EvidenceFloor } from '@/components/evidence'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
@@ -152,18 +152,6 @@ export default function SourcesIndexPage() {
             </div>
           </section>
         ))}
-
-        {/* Why the list is this length — the gate, stated rather than hidden */}
-        <section className="rounded-xl border border-hairline bg-fill p-5 text-xs leading-relaxed text-ink-subtle">
-          <strong className="text-ink/65">Why some compounds aren&rsquo;t here.</strong>{' '}
-          A sourcing page earns its place only where there is a real field to
-          rank — a compound at least {SOURCING_PAGE_MIN_VENDORS} tracked vendors
-          carry. Below that, a &ldquo;ranking&rdquo; is one row wearing a
-          leaderboard&rsquo;s clothes, so we publish nothing rather than dress up
-          a single listing. The list grows as the vendor directory does, and a
-          compound joins it the moment a second source is documented — never
-          because a vendor paid to appear.
-        </section>
 
         {/* Disclaimer — mirrors the slug pages */}
         <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">

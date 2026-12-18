@@ -1,4 +1,3 @@
-import { partnerRoutes, partnerCode } from '../config/partnerRoutes'
 // Vendor / affiliate directory for AmericanPeptide.com
 //
 // Forward-compatible scaffold for an affiliate-backed "where to source" layer.
@@ -12,11 +11,12 @@ import { partnerRoutes, partnerCode } from '../config/partnerRoutes'
 // vendor actually publishes, with the source noted inline; anything unconfirmed
 // goes in `notes` rather than into a flag.
 //
-// COMPLIANCE (live — monetization is active): a rendered affiliate link carries
-// (a) a clear FTC affiliate disclosure on every surface that shows it, and
-// (b) rel="sponsored nofollow" on the outbound anchor. `affiliate.active` is the
-// gate for both; leave it false for a plain editorial reference. Paid prominence
-// is a separate lever with its own rules — see Vendor.spotlight.
+// NO COMMISSIONS (since 2026-12-18): no vendor carries an affiliate deal or a
+// paid placement, and every outbound link is the vendor's plain homepage. The
+// `affiliate` and `spotlight` fields below are dormant scaffolding — leave them
+// unset. Setting either reintroduces a commission and contradicts the
+// "no commission, no paid placement" statements on /methodology, /vendors and
+// /us-peptides (pinned by src/app/vendors/editorial.test.ts).
 
 import { IS_APP_BUILD } from '@/lib/platform'
 import { goUrl } from '@/lib/redirect-origin'
@@ -97,6 +97,13 @@ export interface Vendor {
   peptides: string[] | 'all'
   shipsTo: ShipRegion[]
   shippingRestrictions?: string
+  /**
+   * The vendor's own certificate-lookup page, when it publishes one single URL
+   * for finding a COA (by product, lot or batch). Leave unset when certificates
+   * live only on each product listing: the outbound block then shows just the
+   * homepage link, never a second button pointing at the same place.
+   */
+  coaUrl?: string
   trust: VendorTrust
   affiliate?: VendorAffiliate
   /**
@@ -231,35 +238,6 @@ export function vendorSignalSummary(vendor: Vendor) {
 //     affiliate: { trackedPath: '/go/example-labs', code: 'AMPEP', active: false },
 //     notes: 'Verify the COA lot matches your vial before use.',
 //   }
-//
-// ── Campaign / sub-id reconciliation ─────────────────────────────────────────
-// A single source tag we append to each affiliate destination so a partner's own
-// dashboard can attribute the click back to this site, separate from the bare
-// referral token. It is NOT a replacement for the referral param (?ref=/code=),
-// which is what actually pays — it rides ALONGSIDE it as a reporting breadcrumb,
-// using whichever param name the vendor's platform reads:
-//   - WordPress / AffiliateWP `?ref=` partners → `campaign` (AffiliateWP's own
-//     campaign field, surfaced per-referral in its reporting).
-//   - a partner already on UTM tagging (Amino Club) → `utm_campaign`, the natural
-//     companion to the `utm_source` their link already carries.
-//   - path-style links with no query sub-id (BioLongevity `/r/<code>`) get none;
-//     appending an unread param there would do nothing, so we leave them clean.
-// Appended as a literal string so the existing query is preserved byte-for-byte
-// (the value needs no escaping); the vendor still pays on the referral param even
-// if the platform ignores the campaign tag.
-const CAMPAIGN_ID = 'ampep'
-
-/** Append `&<param>=ampep` (or `?…` if the URL has no query yet) without touching the rest. */
-function withCampaign(url: string, param: string): string {
-  return `${url}${url.includes('?') ? '&' : '?'}${param}=${CAMPAIGN_ID}`
-}
-
-/** Apply withCampaign to every value of a slug→URL deep-link map. */
-const withCampaignMap = (
-  m: Record<string, string>,
-  param: string,
-): Record<string, string> =>
-  Object.fromEntries(Object.entries(m).map(([slug, url]) => [slug, withCampaign(url, param)]))
 
 export const VENDORS: Vendor[] = [
   {
@@ -287,28 +265,10 @@ export const VENDORS: Vendor[] = [
       reshipPolicy: true, // lost/damaged/stolen packages reshipped free
       refundPolicy: false, // Published transit replacement terms do not establish a general refund guarantee.
     },
-    affiliate: {
-      trackedPath: '/go/amino-club',
-      url: 'https://aminoclub.com?utm_source=affiliate_marketing&code=AMERICANPEPTIDE&utm_campaign=ampep',
-      // Per-compound deep links: each is a REAL product URL read off Amino Club's
-      // own published listing (sitemap.xml + llms.txt, 2026-11-11), not guessed,
-      // carrying the same utm_source/code query the homepage link does — their
-      // age gate round-trips that query intact, exactly as it does for the
-      // homepage. The path spellings are theirs ("tesamorlin", "epithalon"). The
-      // incretins sell under coded names: GLP-1 (SM) / GLP-2 (TR) / GLP-3 (RT,
-      // "also known as LY3437943"). Single-compound vials only. Deliberately
-      // unmapped, so they fall back to the homepage link: cjc-1295-no-dac (sold
-      // only as a CJC/Ipamorelin blend), kisspeptin-10 (their "Kisspeptin" page
-      // doesn't say which fragment), ss-31 (not listed), the mists/blends, and
-      // igf-1-lr3 / vip — listed there, but outside what 'all' covers (see below),
-      // so this vendor never renders on those pages and a link would be dead data.
-      productUrls: Object.fromEntries(Array.from(partnerRoutes, ([slug, route]) =>
-        [slug, `https://www.aminoclub.com${route.partnerPath}?utm_source=affiliate_marketing&code=${partnerCode}&utm_campaign=${CAMPAIGN_ID}`])),
-      code: 'AMERICANPEPTIDE',
-      active: true,
-    },
     notes:
       'COAs are independently verifiable via the Janoshik / MZ Biolabs report number on each certificate — confirm the report for your specific lot. The merchant offers a one-time replacement for documented transit damage and excludes research panel invoices from refunds.',
+    // Editorial directory and /sources count only the two scored suppliers.
+    directoryListed: false,
   },
   {
     id: 'absim-peptides',
@@ -344,55 +304,6 @@ export const VENDORS: Vendor[] = [
       reshipPolicy: false, // no reship guarantee; carrier-claim process only, and porch theft explicitly disclaimed
       refundPolicy: true, // published Refunds and Returns policy (wrong item / defect / damage, within 7 days)
     },
-    affiliate: {
-      trackedPath: '/go/absim-peptides',
-      url: 'https://absimpeptides.com/?ref=americanpeptide&campaign=ampep',
-      // Per-compound deep links: each is a REAL product URL read off ABSIM's live
-      // /shop (not guessed), carrying the same ?ref= the homepage link does, so a
-      // reader clicking from a monograph lands on the matching product page with
-      // the referral intact. Only single compounds that exist in our catalog are
-      // here; the blends have no single slug and fall back to the homepage link.
-      // Wrapped so each deep link also carries the AffiliateWP `campaign` tag.
-      productUrls: withCampaignMap({
-        'bpc-157': 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide',
-        'tb-500': 'https://absimpeptides.com/product/tb-500-10mg/?ref=americanpeptide',
-        'ghk-cu': 'https://absimpeptides.com/product/ghk-cu-100mg-10-vials-kit/?ref=americanpeptide',
-        'ipamorelin': 'https://absimpeptides.com/product/ipamorelin-10mg/?ref=americanpeptide',
-        'cjc-1295-no-dac': 'https://absimpeptides.com/product/cjc-1295-no-dac-10mg/?ref=americanpeptide',
-        'tesamorelin': 'https://absimpeptides.com/product/tesamorelin-10mg/?ref=americanpeptide',
-        'sermorelin': 'https://absimpeptides.com/product/sermorelin-10mg/?ref=americanpeptide',
-        'mots-c': 'https://absimpeptides.com/product/mots-c/?ref=americanpeptide',
-        'ss-31': 'https://absimpeptides.com/product/ss-31-10mg/?ref=americanpeptide',
-        'nad-plus': 'https://absimpeptides.com/product/nad-500mg/?ref=americanpeptide',
-        'aod-9604': 'https://absimpeptides.com/product/aod-5mg/?ref=americanpeptide',
-        'epitalon': 'https://absimpeptides.com/product/epitalon-10mg/?ref=americanpeptide',
-        'semax': 'https://absimpeptides.com/product/semax-10mg/?ref=americanpeptide',
-        'selank': 'https://absimpeptides.com/product/n-acetyl-selank-amidate-10mg/?ref=americanpeptide',
-        'dsip': 'https://absimpeptides.com/product/dsip-5mg/?ref=americanpeptide',
-        'pt-141': 'https://absimpeptides.com/product/pt-141-10mg/?ref=americanpeptide',
-        'kpv': 'https://absimpeptides.com/product/kpv-30mg/?ref=americanpeptide',
-        'thymosin-alpha-1': 'https://absimpeptides.com/product/thymosin-alpha-1/?ref=americanpeptide',
-        'ara-290': 'https://absimpeptides.com/product/ara-290-10mg/?ref=americanpeptide',
-      }, 'campaign'),
-      // Works both ways per the partner: the link carries the discount, and the
-      // same string is a live coupon at checkout. Publishing the code as well as
-      // the link means a reader still gets the 20% if the referral doesn't stick.
-      code: 'AMERICANPEPTIDE',
-      offer: '20% off your order.',
-      active: true,
-    },
-    spotlightNote:
-      'Vetted by relationship as well as paperwork. We know the US-based operators directly, and they ship stateside and accept major credit cards — a card processor underwrote this business, so your chargeback protection rides along with every order.',
-    // PAID placement, gated + labeled — see Vendor.spotlight. Covers every
-    // compound they actually stock: the bodybuilding / recovery / GH-axis and
-    // top sellers first, plus the nootropic and longevity SKUs, so the featured
-    // card follows them across the catalog and the class-landing sidebars.
-    spotlight: [
-      'bpc-157', 'tb-500', 'ipamorelin', 'cjc-1295-no-dac', 'tesamorelin',
-      'sermorelin', 'ghk-cu', 'mots-c', 'aod-9604', 'nad-plus', 'pt-141',
-      'ss-31', 'epitalon', 'semax', 'selank', 'dsip', 'kpv',
-      'thymosin-alpha-1', 'ara-290',
-    ],
     notes:
       'Checkout requires an account; returns are accepted within 7 days with photos.',
   },
@@ -449,6 +360,9 @@ export const VENDORS: Vendor[] = [
     //   hormone/sexual:  pt-141, melanotan-2, kisspeptin-10, gonadorelin
     shipsTo: ['us'],
     shippingRestrictions: 'US and Puerto Rico only.',
+    // "Certificate of Analysis Lookup": search by lot number or product name.
+    // Confirmed on the vendor's own site 2026-12-18.
+    coaUrl: 'https://paramountpeptides.com/coa/',
     trust: {
       // Set only from Paramount's own published claims (homepage + searchable
       // test-results / guarantee copy). Not independently confirmed.
@@ -459,39 +373,6 @@ export const VENDORS: Vendor[] = [
       reshipPolicy: false, // no reship/lost-package guarantee stated
       refundPolicy: true, // guarantee: a failing independent HPLC refunds the order + shipping (and the test fee)
     },
-    affiliate: {
-      trackedPath: '/go/paramount-peptides',
-      url: 'https://paramount-online.com/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5&campaign=ampep',
-      // Deep links for the three incretins — our highest-intent traffic. REAL
-      // product URLs from Paramount's own product sitemap (2026-11-11), each
-      // identity-checked against the CAS number printed on the page (910463-68-2 /
-      // 2023788-19-2 / 2381089-83-2), since the storefront only shows the coded
-      // names. Other compounds come in several sizes/forms with no canonical
-      // page, so they stay on the homepage link until Paramount names one.
-      productUrls: withCampaignMap({
-        'semaglutide': 'https://paramount-online.com/product/glp-1-s/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-        'tirzepatide': 'https://paramount-online.com/product/glp-2-t/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-        'retatrutide': 'https://paramount-online.com/product/glp-3-r/?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5',
-      }, 'campaign'),
-      // Paramount's affiliate dashboard (2026-12-10) lists two coupons:
-      // `fv-americanpeptide` (0% off) and `americanpeptide5` (5% off). Both
-      // credit us. Every link carries ?ref=AMERICANPEPTIDE (referral, 30%
-      // commission) plus ?coupon_code=americanpeptide5, which the store's
-      // Advanced Coupons plugin applies on arrival ("Coupon code applied
-      // successfully." on a product page, checked 2026-12-10). The code is also
-      // published for a reader who lands without it.
-      code: 'americanpeptide5',
-      offer: '5% off your order.',
-      active: true,
-    },
-    spotlightNote:
-      'US supplier with independent per-batch HPLC and a failed-test refund guarantee (order, shipping, and test fee). The featured slot runs only on the incretins, where Paramount supplied CAS-verified deep links — so the placement lands on the exact product, not the storefront.',
-    // PAID placement, gated + labeled — see Vendor.spotlight. Scoped to the three
-    // incretins Paramount deep-links (semaglutide / tirzepatide / retatrutide): the
-    // highest-intent pages and the only ones where the featured card lands on a real
-    // product URL. Paramount's honest documented tier and score (70) render on the
-    // card unchanged — the badge buys prominence on these slugs, never trust rank.
-    spotlight: ['semaglutide', 'tirzepatide', 'retatrutide'],
     notes:
       'Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
   },
@@ -523,66 +404,9 @@ export const VENDORS: Vendor[] = [
       reshipPolicy: true, // /shipping-policy/ requires paid protection and a claim within seven days
       refundPolicy: false, // /return-policy/ excludes general refunds
     },
-    affiliate: {
-      trackedPath: '/go/peptide-pro',
-      // WPLoyalty `wlr_ref` has no campaign field, so the tag rides as
-      // utm_campaign, which WooCommerce's built-in Order Attribution records on
-      // each order (visible in the order admin).
-      url: withCampaign('https://peptidepro.io?wlr_ref=REF-052-ISG', 'utm_campaign'),
-      active: true,
-    },
     notes:
       'Peptide Pro says it emails a lot-specific certificate with each order. Its FAQ and testing page give different purity thresholds. Check the report for your lot. Only protected shipments qualify for replacement, and losses must be reported within seven days.',
-  },
-  {
-    id: 'biolongevity-labs',
-    name: 'BioLongevity Labs',
-    url: 'https://biolongevitylabs.com',
-    sourceReview: {
-      checkedAt: '2026-12-16',
-      finding: 'The public certificate library lists reports by batch. We have no matching lot report on file.',
-    },
-    blurb: 'American Peptide referral partner.',
-    peptides: [],
-    shipsTo: [],
     directoryListed: false,
-    trust: {
-      coaOnFile: false, thirdPartyTested: false, perBatchTesting: false,
-      reshipPolicy: false, refundPolicy: false,
-    },
-    affiliate: {
-      active: true,
-      trackedPath: '/go/biolongevity-labs',
-      url: 'https://biolongevitylabs.com/r/americanpeptide',
-      productLabels: {
-        'apelin-13': 'Apileen13XR (blend containing an Apelin-13 analog)',
-      },
-      productUrls: {
-        cardiogen: 'https://biolongevitylabs.com/product/cardiogen-20mg?ref=americanpeptide',
-        cartalax: 'https://biolongevitylabs.com/product/cartalax-20mg?ref=americanpeptide',
-        cortagen: 'https://biolongevitylabs.com/product/cortagen-20mg?ref=americanpeptide',
-        epitalon: 'https://biolongevitylabs.com/product/epithalon-20mg?ref=americanpeptide',
-        pancragen: 'https://biolongevitylabs.com/product/pancragen-20mg?ref=americanpeptide',
-        pinealon: 'https://biolongevitylabs.com/product/pinealon-20mg?ref=americanpeptide',
-        prostamax: 'https://biolongevitylabs.com/product/prostamax-20mg?ref=americanpeptide',
-        testagen: 'https://biolongevitylabs.com/product/testagen-20mg?ref=americanpeptide',
-        thymogen: 'https://biolongevitylabs.com/product/thymagen-20mg?ref=americanpeptide',
-        vesugen: 'https://biolongevitylabs.com/product/vesugen-20mg?ref=americanpeptide',
-        vilon: 'https://biolongevitylabs.com/product/vilon-20mg?ref=americanpeptide',
-        'apelin-13': 'https://biolongevitylabs.com/product/apileen13xr?ref=americanpeptide',
-        'bpc-157': 'https://biolongevitylabs.com/product/bpc157-10mg?ref=americanpeptide',
-        'tb-500': 'https://biolongevitylabs.com/product/tb500-10mg?ref=americanpeptide',
-        ipamorelin: 'https://biolongevitylabs.com/product/ipamorelin-10mg?ref=americanpeptide',
-        'ghk-cu': 'https://biolongevitylabs.com/product/ghk-cu-50mg?ref=americanpeptide',
-        'cjc-1295-no-dac': 'https://biolongevitylabs.com/product/cjc-1295-no-dac?ref=americanpeptide',
-        tesamorelin: 'https://biolongevitylabs.com/product/tesamorelin-10mg?ref=americanpeptide',
-        glow: 'https://biolongevitylabs.com/product/glow-blend-ghk-cu-bpc-157-tb-500?ref=americanpeptide',
-        'bpc-157-tb-500': 'https://biolongevitylabs.com/product/blend-bpc157-tb500-10mg-blend?ref=americanpeptide',
-        'cjc-1295-ipamorelin': 'https://biolongevitylabs.com/product/cjc-1295-no-dac-ipamorelin-blend-10mg?ref=americanpeptide',
-        'tesamorelin-ipamorelin': 'https://biolongevitylabs.com/product/tesamorelin-6mg-ipamorelin-2mg-blend?ref=americanpeptide',
-      },
-      code: 'americanpeptide',
-    },
   },
 ]
 
@@ -710,6 +534,14 @@ export function vendorHref(v: Vendor, slug?: string): string {
 /** Whether a vendor link is a disclosed affiliate link (needs FTC disclosure). */
 export function isAffiliate(v: Vendor): boolean {
   return Boolean(v.affiliate?.active)
+}
+
+/**
+ * rel for an outbound vendor anchor: `sponsored nofollow` only when the link is
+ * a disclosed affiliate link. A plain editorial link must not claim to be paid.
+ */
+export function vendorRel(v: Vendor): string {
+  return isAffiliate(v) ? 'sponsored nofollow noopener' : 'noopener'
 }
 
 /**

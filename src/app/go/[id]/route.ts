@@ -24,9 +24,11 @@ export async function GET(
   const { id } = await params
 
   // Classify the hit once, from headers only. A non-human hit (crawler, link
-  // unfurler, prefetch, uptime probe) still gets redirected — we only divert its
-  // click OUT of the human referral count and into a separate bot counter, so
-  // our numbers match what a partner actually sees. See lib/bot-detect.
+  // unfurler, prefetch, uptime probe, headless browser) is counted in a separate
+  // bot counter and is NOT forwarded: partners were logging those as visits
+  // (Paramount showed 63% Chrome Headless), inflating their click counts with
+  // traffic that never buys. A human misclassified as a bot gets the page below
+  // with a plain link to continue. See lib/bot-detect.
   const { bot } = isNonHumanClick(req.headers)
 
   // The community (Telegram) is not a vendor, but it rides the same chokepoint
@@ -40,7 +42,7 @@ export async function GET(
         /* analytics is a courtesy; never surface a store error to the redirect */
       }
     })
-    return NextResponse.redirect(COMMUNITY_URL, 302)
+    return bot ? botStop(COMMUNITY_URL) : NextResponse.redirect(COMMUNITY_URL, 302)
   }
 
   const vendor = VENDORS.find((v) => v.id === id)
@@ -80,5 +82,22 @@ export async function GET(
     }
   })
 
-  return NextResponse.redirect(dest, 302)
+  return bot ? botStop(dest) : NextResponse.redirect(dest, 302)
+}
+
+// What a non-human client gets in place of the redirect: no Location header,
+// so crawlers and unfurlers never reach the partner, but a misclassified human
+// still sees a link to continue. Never cached or indexed, and its link is
+// nofollow so crawlers do not follow it either.
+function botStop(dest: string): Response {
+  const href = dest.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+  const body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Leaving AmericanPeptide.com</title></head><body><p><a href="${href}" rel="sponsored nofollow noopener">Continue to the partner site</a></p></body></html>`
+  return new Response(body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  })
 }

@@ -2,24 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   ShieldCheck,
-  Check,
-  Info,
   Building2,
   ArrowRight,
-  ArrowUpRight,
   FlaskConical,
   AlertCircle,
   ChevronRight,
   Scale,
   Activity,
 } from 'lucide-react'
-import { currentPurity } from '@/lib/evidence/from-vendors'
-import AffiliateDisclosure from '@/components/AffiliateDisclosure'
+import VendorDirectory from '@/components/VendorDirectory'
 import {
   vendorsRanked,
-  vendorsByTier,
-  trustScore,
-  vendorHref,
   TRUST_WEIGHTS,
   VENDOR_TIERS,
 } from '@/lib/vendors'
@@ -29,9 +22,9 @@ const SITE = 'https://americanpeptide.com'
 const PATH = '/us-peptides'
 
 export const metadata: Metadata = {
-  title: 'Where to Buy Quality US Research Peptides',
+  title: 'Where to Buy Quality US Research Peptides — 2 Suppliers Scored',
   description:
-    'Where to buy quality research peptides in the USA: a transparent 100-point standard scoring US suppliers on third-party COAs and testing, never commission.',
+    'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'USA peptide manufacturer',
@@ -68,27 +61,6 @@ export const metadata: Metadata = {
 // the explainer here can never drift from the score a vendor actually earns.
 const STANDARD = [
   {
-    key: 'coa',
-    pts: TRUST_WEIGHTS.coaOnFile,
-    label: 'COA on file',
-    body: 'A certificate of analysis you can actually pull for the product — the paperwork, not a promise.',
-    color: 'var(--hue-green)',
-  },
-  {
-    key: 'independent',
-    pts: TRUST_WEIGHTS.thirdPartyTested,
-    label: 'Independent testing',
-    body: 'HPLC and mass spec run by an outside lab (Janoshik, MZ Biolabs) — not an in-house bench grading its own homework.',
-    color: 'var(--hue-sky)',
-  },
-  {
-    key: 'perbatch',
-    pts: TRUST_WEIGHTS.perBatchTesting,
-    label: 'Per-batch, lot-matched',
-    body: 'Every batch tested and the certificate matched to your specific lot — not one reference batch reused forever.',
-    color: 'var(--accent-indigo)',
-  },
-  {
     key: 'reship',
     pts: TRUST_WEIGHTS.reshipPolicy,
     label: 'Reship on loss',
@@ -102,7 +74,37 @@ const STANDARD = [
     body: 'A stated money-back or returns policy you can hold them to.',
     color: 'var(--hue-pink)',
   },
+  {
+    key: 'independent',
+    pts: TRUST_WEIGHTS.thirdPartyTested,
+    label: 'Independent testing',
+    body: 'HPLC and mass spec run by an outside lab (Janoshik, MZ Biolabs) — not an in-house bench grading its own homework.',
+    color: 'var(--hue-sky)',
+  },
+  {
+    key: 'coa',
+    pts: TRUST_WEIGHTS.coaOnFile,
+    label: 'COA on file',
+    body: 'A certificate of analysis you can actually pull for the product — the paperwork, not a promise.',
+    color: 'var(--hue-green)',
+  },
+  {
+    key: 'perbatch',
+    pts: TRUST_WEIGHTS.perBatchTesting,
+    label: 'Per-batch, lot-matched',
+    body: 'Every batch tested and the certificate matched to your specific lot — not one reference batch reused forever.',
+    color: 'var(--accent-indigo)',
+  },
+  {
+    key: 'commission',
+    pts: 0,
+    label: 'Commission / payment',
+    body: '',
+    color: 'var(--ink-subtle)',
+  },
 ]
+
+const WEIGHT_TOTAL = STANDARD.reduce((sum, row) => sum + row.pts, 0)
 
 const FAQS = [
   // Sourcing & verification first — the questions researchers actually search —
@@ -117,7 +119,7 @@ const FAQS = [
   },
   {
     q: 'What makes a peptide vendor "top" or trustworthy?',
-    a: 'Not marketing — evidence. Our 100-point standard weights the two signals that actually protect you highest: a certificate of analysis on file (30 points) and independent third-party testing (30 points), followed by per-batch lot matching (20). Reship and refund policies round it out. A vendor cannot buy a better score; the only way up is more published transparency.',
+    a: 'Not marketing — evidence. Our 100-point standard weights reship on loss (30 points), a refund policy (25 points), independent testing (20 points), a per-lot certificate of analysis (15 points), and per-batch testing (10 points). Commission / payment weighs 0. A vendor cannot buy a better score; the only way up is more published transparency.',
   },
   {
     q: 'What is a per-batch COA and why does it matter?',
@@ -125,7 +127,7 @@ const FAQS = [
   },
   {
     q: 'Does AmericanPeptide sell peptides?',
-    a: 'No. AmericanPeptide is an independent research reference — not a store and not a manufacturer. We rank external US suppliers by the transparency signals that protect a researcher (third-party COAs, independent per-batch testing, published policies), and we may earn an affiliate commission on some outbound links. That relationship is disclosed on the page, and it never moves a vendor up the ranking — the score is derived only from published evidence.',
+    a: 'No. AmericanPeptide.com does not sell peptides or take orders. There is no commission, no placement fee, and no sponsored slot on this page, so the only thing a supplier can change is the evidence it publishes.',
   },
   {
     q: 'Is it legal to buy research peptides?',
@@ -133,19 +135,8 @@ const FAQS = [
   },
 ]
 
-const REGION_LABEL: Record<string, string> = {
-  us: 'US',
-  eu: 'EU',
-  uk: 'UK',
-  ca: 'Canada',
-  au: 'Australia',
-  asia: 'Asia',
-  global: 'Global',
-}
-
 export default function MadeInUsaPage() {
   const vendors = vendorsRanked() // [] on the reference-only Play (TWA) build
-  const grouped = vendorsByTier(vendors)
   const count = vendors.length
 
   const webPageLd = {
@@ -220,7 +211,7 @@ export default function MadeInUsaPage() {
         <div className="relative mx-auto max-w-4xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
             <ShieldCheck className="h-3 w-3" />
-            The sourcing standard{count > 0 ? ` · ${count} US suppliers scored` : ''}
+            {count} US suppliers scored
           </div>
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             American-Made,
@@ -305,145 +296,11 @@ export default function MadeInUsaPage() {
 
             {/* The Directory */}
             <section>
-              <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                The directory — {count > 0 ? `${count} US suppliers, scored` : 'US suppliers'}
-              </h2>
-              <p className="mb-5 text-sm leading-relaxed text-ink-subtle">
-                Grouped into tiers, best evidence first. Each supplier self-files
-                into a band from its own published signals — we do not hand-rank,
-                and we do not sell placement in this list.
-              </p>
-
               {count === 0 ? (
                 <ReferenceEdition />
               ) : (
                 <>
-                  <AffiliateDisclosure className="mb-6 rounded-lg border border-hairline bg-fill p-3 !text-[11px]" />
-                  <div className="space-y-10">
-                    {grouped.map(({ tier, vendors: tierVendors }) => (
-                      <div key={tier.id}>
-                        <div className="mb-3 flex items-center gap-2">
-                          <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-                          <p className="text-sm font-semibold text-ink/85">{tier.label}</p>
-                          <span className="text-xs text-ink-subtle">· {tier.blurb}</span>
-                        </div>
-                        <div className="space-y-4">
-                          {tierVendors.map((v) => {
-                            const t = v.trust
-                            const signals: string[] = []
-                            if (t.coaOnFile) signals.push('COA on file')
-                            if (t.thirdPartyTested) signals.push('Independent HPLC/MS')
-                            if (t.perBatchTesting) signals.push('Per-batch, lot-matched')
-                            const purity = currentPurity(v)
-                            if (purity != null) signals.push(`Stated purity ${purity}% · ${t.coaDate}`)
-                            if (t.reshipPolicy) signals.push('Reship on loss')
-                            if (t.refundPolicy) signals.push('Refund policy')
-                            return (
-                              <div
-                                key={v.id}
-                                className="rounded-xl border border-hairline bg-fill p-5"
-                              >
-                                <div className="mb-2 flex items-start justify-between gap-3">
-                                  <div className="min-w-0">
-                                    <p className="text-base font-semibold text-ink/90">
-                                      {v.name}
-                                    </p>
-                                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                                      {v.shipsTo.map((r) => (
-                                        <span
-                                          key={r}
-                                          className="rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-medium text-ink-subtle"
-                                        >
-                                          Ships {REGION_LABEL[r] ?? r}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  </div>
-                                  <span className="shrink-0 rounded-full border border-hairline-strong px-2.5 py-0.5 text-xs font-semibold text-ink/70">
-                                    {trustScore(v)}/100
-                                  </span>
-                                </div>
-
-                                <p className="mb-3 text-sm leading-relaxed text-ink/60">
-                                  {v.blurb}
-                                </p>
-
-                                {v.affiliate?.offer && (
-                                  <p className="mb-3 rounded-lg border border-amber-400/30 bg-amber-400/[0.08] px-3 py-2 text-sm font-semibold text-amber-300">
-                                    {v.affiliate.offer}
-                                    {v.affiliate.code ? (
-                                      <span className="ml-1 font-normal text-amber-300">
-                                        Code{' '}
-                                        <span className="font-mono font-semibold">
-                                          {v.affiliate.code}
-                                        </span>
-                                        .
-                                      </span>
-                                    ) : null}
-                                  </p>
-                                )}
-
-                                {signals.length > 0 && (
-                                  <details className="group mb-4">
-                                    <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium text-ink/70 transition-colors hover:text-ink">
-                                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-accent" />
-                                      {signals.length} trust{' '}
-                                      {signals.length === 1 ? 'signal' : 'signals'}
-                                      <ChevronRight className="h-3 w-3 text-ink-subtle transition-transform group-open:rotate-90" />
-                                    </summary>
-                                    <ul className="mt-2.5 grid gap-1.5 text-xs sm:grid-cols-2">
-                                      {signals.map((s) => (
-                                        <li
-                                          key={s}
-                                          className="flex items-start gap-1.5 text-ink/65"
-                                        >
-                                          <Check
-                                            className="mt-0.5 h-3 w-3 shrink-0 text-accent"
-                                            strokeWidth={2.5}
-                                          />
-                                          {s}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </details>
-                                )}
-
-                                <div className="flex flex-wrap items-center gap-3">
-                                  <a
-                                    href={vendorHref(v)}
-                                    target="_blank"
-                                    rel="sponsored nofollow noopener"
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-4 py-2 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
-                                  >
-                                    Shop {v.name}
-                                    <ArrowUpRight className="h-4 w-4" />
-                                  </a>
-                                  <Link
-                                    href={`/vendors/${v.id}`}
-                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent"
-                                  >
-                                    Read the full review
-                                    <ArrowRight className="h-3.5 w-3.5" />
-                                  </Link>
-                                </div>
-
-                                {v.notes && (
-                                  <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-400">
-                                    <Info
-                                      className="mt-0.5 h-3 w-3 shrink-0"
-                                      strokeWidth={2}
-                                    />
-                                    <span>{v.notes}</span>
-                                  </p>
-                                )}
-                              </div>
-                            )
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
+                  <VendorDirectory vendors={vendors} />
                   <p className="mt-6 flex items-start gap-2 rounded-lg border border-hairline bg-fill p-3 text-[11px] leading-relaxed text-ink-subtle">
                     <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
                     <span>
@@ -505,7 +362,7 @@ export default function MadeInUsaPage() {
                         </div>
                         <div>
                           <p className="text-sm font-semibold text-ink/90">{s.label}</p>
-                          <p className="text-xs leading-relaxed text-ink-subtle">{s.body}</p>
+                          {s.body ? <p className="text-xs leading-relaxed text-ink-subtle">{s.body}</p> : null}
                         </div>
                       </div>
                     ))}
@@ -569,11 +426,10 @@ export default function MadeInUsaPage() {
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 AmericanPeptide.com is not a store, a manufacturer, or a medical
                 provider. Supplier listings are independent third parties scored
-                on published transparency signals; some outbound links are
-                affiliate links, disclosed above, that never affect ranking. This
-                page does not constitute medical, legal, or purchasing advice, or
-                an offer for sale of any compound. Compounds referenced are framed
-                for laboratory research; several are not approved for human use.
+                on published transparency signals. This page does not constitute
+                medical, legal, or purchasing advice, or an offer for sale of any
+                compound. Compounds referenced are framed for laboratory research;
+                several are not approved for human use.
               </div>
             </section>
           </div>
@@ -599,7 +455,7 @@ export default function MadeInUsaPage() {
                 <div className="mt-1 flex items-center gap-2.5 border-t border-hairline pt-2.5">
                   <span className="h-2.5 w-2.5 shrink-0" />
                   <span className="flex-1 text-xs font-semibold text-ink/70">Total</span>
-                  <span className="text-xs font-bold text-accent">100</span>
+                  <span className="text-xs font-bold text-accent">{WEIGHT_TOTAL}</span>
                 </div>
               </div>
             </div>
@@ -673,7 +529,7 @@ export default function MadeInUsaPage() {
 }
 
 // Reference-only fallback for the Play (TWA) build, where vendorsRanked() returns
-// [] and no outbound vendor/affiliate links may render. The Standard above is
+// [] and no outbound vendor links may render. The Standard above is
 // pure education and stays; only the directory swaps to this.
 function ReferenceEdition() {
   return (
