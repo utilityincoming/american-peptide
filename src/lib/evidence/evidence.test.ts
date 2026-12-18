@@ -537,7 +537,6 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
       { vendor: 'absim-peptides', status: 'Undated certificate' },
       { vendor: 'paramount-peptides', status: 'Lot-specific certificate' },
       { vendor: 'peptide-pro', status: 'Lot-specific certificate' },
-      { vendor: 'biolongevity-labs', status: 'No certificate on file' },
     ])
     const vendor = VENDORS.find(v => v.trust.perBatchTesting)!
     const claim = vendorPurityClaim({ ...vendor, trust: { ...vendor.trust, coaDate: '2026-11-01' } })

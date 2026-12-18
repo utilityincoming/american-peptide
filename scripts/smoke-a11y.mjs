@@ -53,7 +53,7 @@ const PAGES = [
   '/tools/tracker', '/tools/lab',
   '/learn', '/learn/evidence-hierarchy', '/synthesis', '/methodology',
   '/bpc-157', '/glp-1', '/melanocortin', '/muscle-preservation', '/immune-peptides',
-  '/about', '/about/contact', '/developers', '/press', '/buy',
+  '/about', '/about/contact', '/developers', '/press',
 ]
 const args = process.argv.slice(2)
 const pages = args.includes('--crawl') ? await crawl() : args.length ? args : PAGES

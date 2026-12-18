@@ -1,7 +1,19 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { NextRequest } from 'next/server'
 import { POST } from './route'
 import { getReferralStats } from '@/lib/referrals'
+
+// No vendor has a live affiliate deal any more (see src/lib/vendors.ts), so the
+// reporting path is exercised against a copy of the data with amino-club switched on.
+vi.mock('@/lib/vendors', async (orig) => {
+  const real = await orig<typeof import('@/lib/vendors')>()
+  return {
+    ...real,
+    VENDORS: real.VENDORS.map((v) =>
+      v.id === 'amino-club' ? { ...v, affiliate: { active: true, trackedPath: '/go/amino-club', url: v.url } } : v,
+    ),
+  }
+})
 
 // No ADMIN_SECRET in the test env and NODE_ENV !== 'production', so
 // the route is open here (dev mode) — mirrors GET /api/admin/referrals.

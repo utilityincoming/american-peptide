@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { curatedPairHref } from '@/lib/comparisons'
 import { incretins } from '@/lib/incretins'
 import { reconcileCompoundSources } from '@/lib/evidence/from-vendors'
-import { hasSourcingPage, vendorHref } from '@/lib/vendors'
+import { hasSourcingPage, isAffiliate, vendorHref, vendorRel } from '@/lib/vendors'
 
 export default function IncretinOverview({ current }: { current: typeof incretins[number] }) {
   const top = reconcileCompoundSources(current.slug).sources[0]
@@ -44,8 +44,8 @@ export default function IncretinOverview({ current }: { current: typeof incretin
             <p>Match the batch-specific COA to the lot, check HPLC purity and confirm identity by mass spectrometry. <Link className={link} href="/tools/coa-decoder">How to check a COA</Link>
               {hasSourcingPage(current.slug) && <> · <Link className={link} href={'/sources/' + current.slug}>{current.sourceLabel}</Link></>}
             </p>
-            <p>Top-ranked supplier · <a className={link} href={vendorHref(top.vendor, current.slug)} target="_blank" rel="sponsored nofollow noopener">{top.vendor.name}</a>
-              {top.featured && ' · Featured partner (paid)'} · We may earn an affiliate commission.</p>
+            <p>Top-ranked supplier · <a className={link} href={vendorHref(top.vendor, current.slug)} target="_blank" rel={vendorRel(top.vendor)}>{top.vendor.name}</a>
+              {top.featured && ' · Featured partner (paid)'}{isAffiliate(top.vendor) && ' · We may earn an affiliate commission.'}</p>
           </div>
         )}
       </div>

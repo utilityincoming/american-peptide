@@ -1,5 +1,17 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { referralTrends } from './referrals'
+
+// No vendor has a live affiliate deal any more (see src/lib/vendors.ts), so the
+// reporting path is exercised against a copy of the data with peptide-pro switched on.
+vi.mock('@/lib/vendors', async (orig) => {
+  const real = await orig<typeof import('@/lib/vendors')>()
+  return {
+    ...real,
+    VENDORS: real.VENDORS.map((v) =>
+      v.id === 'peptide-pro' ? { ...v, affiliate: { active: true, trackedPath: '/go/peptide-pro', url: v.url } } : v,
+    ),
+  }
+})
 
 it('separates adjacent UTC periods across year boundaries', () => {
   const rows = referralTrends({

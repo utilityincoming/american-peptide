@@ -10,6 +10,8 @@ import {
   canSpotlight,
   vendorHref,
   isAffiliate,
+  vendorRel,
+  getSpotlightVendor,
   shipsToLabel,
   vendorsByTier,
   vendorsRanked,
@@ -173,41 +175,23 @@ describe('coveredByBroadCatalog', () => {
   })
 })
 
-describe('affiliate deep links (live VENDORS data)', () => {
-  // A deep link is only worth having if it lands somewhere real AND still pays:
-  // the right catalog page, a compound the vendor is listed for, the vendor's own
-  // host, and the same referral query the homepage link carries.
-  // Only deep links that can actually render are held to the "lands somewhere real
-  // AND still pays" invariant: a de-listed vendor (directoryListed: false) is absent
-  // from getVendorsForPeptide by design, so its dormant-but-valid deep links are not
-  // in scope here. The raw-map checks below still cover every vendor's data.
-  const linked = VENDORS.filter((v) => v.directoryListed !== false).flatMap((v) =>
-    Object.entries(v.affiliate?.productUrls ?? {}).map(([slug, url]) => ({ v, slug, url })),
-  )
-
-  it('deep-links the incretins (highest-intent traffic) at both partners that stock them', () => {
-    expect(linked.length).toBeGreaterThan(0)
-    for (const id of ['amino-club', 'paramount-peptides']) {
-      const v = VENDORS.find((x) => x.id === id)!
-      expect(Object.keys(v.affiliate?.productUrls ?? {})).toEqual(
-        expect.arrayContaining(['semaglutide', 'tirzepatide', 'retatrutide']),
-      )
-    }
+describe('no commissions (live VENDORS data)', () => {
+  // The directory and /methodology state that no supplier carries a commission
+  // and nothing is a paid placement. Hold the data to that.
+  it.each(VENDORS.map((v) => [v.id, v] as const))('%s has no affiliate deal and no paid slot', (_id, v) => {
+    expect(v.affiliate).toBeUndefined()
+    expect(v.spotlight).toBeUndefined()
+    expect(v.spotlightNote).toBeUndefined()
+    expect(isAffiliate(v)).toBe(false)
+    expect(vendorHref(v)).toBe(v.url)
+    expect(vendorRel(v)).not.toMatch(/sponsored/)
   })
 
-  it.each(linked.map((l) => [l.v.id, l.slug, l] as const))(
-    '%s → %s is a catalog slug the vendor carries, on its host, referral intact',
-    (_id, slug, { v, url }) => {
-      expect(getVendorsForPeptide(slug).map((x) => x.id)).toContain(v.id)
-
-      const dest = new URL(url)
-      const home = new URL(v.affiliate!.url!)
-      expect(dest.protocol).toBe('https:')
-      expect(dest.hostname.replace(/^www\./, '')).toBe(home.hostname.replace(/^www\./, ''))
-      expect(dest.pathname).not.toBe('/')
-      expect(dest.search).toBe(home.search)
-    },
-  )
+  it('has no featured partner on any compound', () => {
+    for (const slug of ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157']) {
+      expect(getSpotlightVendor(slug)).toBeUndefined()
+    }
+  })
 })
 
 it('distinguishes report support from a stated criterion without changing its points', () => {

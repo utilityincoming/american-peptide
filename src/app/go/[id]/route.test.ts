@@ -1,10 +1,12 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest'
 
-// The outbound chokepoint, exercised through its real handler against the live
-// VENDORS data: every active partner's /go/<id> redirects to its referral link,
-// every supplied deep link is reachable through ?p=<slug>, and nothing a caller
-// puts in the URL can redirect anywhere else. Analytics are stubbed; `after`
-// runs its callback inline so a store error would surface here.
+// The outbound chokepoint. Since 2026-12-18 no vendor has an affiliate deal, so
+// against the live VENDORS data every /go/<id> — including the retired partner
+// ids still printed in old links — lands on the catalog. The redirect logic is
+// kept (and exercised below against a fixture partner) so a hostile ?p= can
+// never become an open redirect if the scaffold is ever used again.
+// Analytics are stubbed; `after` runs its callback inline so a store error
+// would surface here.
 
 vi.mock('@/lib/referrals', () => ({
   recordReferralClick: vi.fn(async () => {}),
@@ -16,135 +18,87 @@ vi.mock('next/server', async (orig) => ({
 }))
 
 const ORIGIN = 'https://americanpeptide.com'
-let GET: typeof import('./route').GET
-let VENDORS: typeof import('@/lib/vendors').VENDORS
-let COMMUNITY: typeof import('@/lib/community')
 
-beforeAll(async () => {
+type Route = typeof import('./route')
+
+async function load(fixture?: import('@/lib/vendors').Vendor[]): Promise<Route> {
   vi.resetModules()
-  ;({ GET } = await import('./route'))
-  ;({ VENDORS } = await import('@/lib/vendors'))
-  COMMUNITY = await import('@/lib/community')
-})
+  if (fixture) {
+    vi.doMock('@/lib/vendors', async (orig) => ({
+      ...(await orig<typeof import('@/lib/vendors')>()),
+      VENDORS: fixture,
+    }))
+  } else {
+    vi.doUnmock('@/lib/vendors')
+  }
+  return import('./route')
+}
 
-async function go(id: string, query = '') {
-  const res = await GET(new Request(`${ORIGIN}/go/${id}${query}`), { params: Promise.resolve({ id }) })
+async function go(route: Route, id: string, query = '') {
+  const res = await route.GET(new Request(`${ORIGIN}/go/${id}${query}`), { params: Promise.resolve({ id }) })
   return { status: res.status, location: res.headers.get('location') }
 }
 
-const href = (u: string) => new URL(u).href
-const active = () => VENDORS.filter((v) => v.affiliate?.active && v.affiliate.url)
+describe('/go/<id> against live data (no commissions)', () => {
+  let route: Route
+  let VENDORS: typeof import('@/lib/vendors').VENDORS
+  let COMMUNITY: typeof import('@/lib/community')
 
-describe('/go/<partner>', () => {
-  it('has at least one active partner', () => {
-    expect(active().length).toBeGreaterThan(0)
+  beforeAll(async () => {
+    route = await load()
+    ;({ VENDORS } = await import('@/lib/vendors'))
+    COMMUNITY = await import('@/lib/community')
   })
 
-  it('advertises each partner at /go/<its id>', () => {
-    for (const v of active()) expect(v.affiliate!.trackedPath, v.id).toBe(`/go/${v.id}`)
+  it('has no active affiliate partner', () => {
+    expect(VENDORS.filter((v) => v.affiliate?.active)).toEqual([])
   })
 
-  it('redirects every active partner to its https referral link', async () => {
-    for (const v of active()) {
-      const r = await go(v.id)
-      expect(r.status, v.id).toBe(302)
-      expect(r.location, v.id).toBe(href(v.affiliate!.url!))
-      expect(new URL(r.location!).protocol, v.id).toBe('https:')
-    }
-  })
-
-  it('preserves the Peptide Pro homepage referral even with a catalog slug', async () => {
-    expect(await go('peptide-pro', '?p=bpc-157')).toEqual({
-      status: 302,
-      location: 'https://peptidepro.io/?wlr_ref=REF-052-ISG&utm_campaign=ampep',
-    })
-  })
-
-  it('redirects every supplied deep link through ?p=<slug>', async () => {
-    let n = 0
-    for (const v of active()) {
-      for (const [slug, url] of Object.entries(v.affiliate!.productUrls ?? {})) {
-        const r = await go(v.id, `?p=${encodeURIComponent(slug)}`)
-        expect(r.location, `${v.id} ${slug}`).toBe(href(url))
-        n++
+  it('sends every vendor id, retired partner id, and unknown id to the catalog', async () => {
+    const ids = [...VENDORS.map((v) => v.id), 'biolongevity-labs', 'no-such-vendor']
+    for (const id of ids) {
+      for (const q of ['', '?p=bpc-157']) {
+        expect(await go(route, id, q), `${id}${q}`).toEqual({ status: 302, location: `${ORIGIN}/catalog` })
       }
-    }
-    expect(n).toBeGreaterThan(0)
-  })
-
-  it('falls back to the referral link for an unknown or hostile ?p=', async () => {
-    for (const v of active()) {
-      for (const p of ['not-a-slug', 'https://evil.example/', '//evil.example', '__proto__', 'constructor']) {
-        const r = await go(v.id, `?p=${encodeURIComponent(p)}`)
-        expect(r.location, `${v.id} ?p=${p}`).toBe(href(v.affiliate!.url!))
-      }
-    }
-  })
-
-  it('sends an unknown or inactive partner to the catalog', async () => {
-    expect((await go('no-such-vendor')).location).toBe(`${ORIGIN}/catalog`)
-    for (const v of VENDORS.filter((x) => !x.affiliate?.active)) {
-      expect((await go(v.id)).location, v.id).toBe(`${ORIGIN}/catalog`)
     }
   })
 
   it('sends the community id to the fixed community URL', async () => {
-    expect((await go(COMMUNITY.COMMUNITY_REF_ID)).location).toBe(COMMUNITY.COMMUNITY_URL)
+    expect((await go(route, COMMUNITY.COMMUNITY_REF_ID)).location).toBe(COMMUNITY.COMMUNITY_URL)
   })
 })
 
-// The code a reader types at checkout. Some partners use one string for the
-// link parameter and the coupon, some use two; which is which comes from the
-// partner (see the comments in src/lib/vendors.ts). This table pins it, so a
-// change to a link or a code that breaks the pairing fails here. Whether the
-// code is still live at the partner's checkout can only be confirmed by the
-// partner: see docs/outbound-links.md.
-const CODE_IN_LINK: Record<string, boolean | null> = {
-  'amino-club': true,
-  'absim-peptides': true,
-  'paramount-peptides': true, // link ?ref=AMERICANPEPTIDE&coupon_code=americanpeptide5 (dashboard, 2026-12-10)
-  'peptide-pro': null, // referral only, no checkout code
-  'biolongevity-labs': true,
-}
+describe('/go/<id> redirect safety (fixture partner)', () => {
+  const partner = {
+    id: 'fixture-labs',
+    name: 'Fixture Labs',
+    url: 'https://fixture.example',
+    blurb: '',
+    peptides: ['bpc-157'],
+    shipsTo: ['us'],
+    trust: { coaOnFile: true, thirdPartyTested: true, perBatchTesting: true, reshipPolicy: false, refundPolicy: false },
+    affiliate: {
+      active: true,
+      trackedPath: '/go/fixture-labs',
+      url: 'https://fixture.example/?ref=x',
+      productUrls: { 'bpc-157': 'https://fixture.example/bpc-157?ref=x' },
+    },
+  } satisfies import('@/lib/vendors').Vendor
+  let route: Route
 
-describe('coupon codes', () => {
-  it('pins how every active partner code relates to its link', () => {
-    expect(Object.keys(CODE_IN_LINK).sort()).toEqual(active().map((v) => v.id).sort())
+  beforeAll(async () => {
+    route = await load([partner])
   })
 
-  it.each(Object.entries(CODE_IN_LINK))('%s: code in link = %s', (id, inLink) => {
-    const v = VENDORS.find((x) => x.id === id)!
-    const code = v.affiliate!.code
-    if (inLink === null) {
-      expect(code, id).toBeUndefined()
-      return
+  it('redirects to the partner link and its supplied deep link', async () => {
+    expect((await go(route, partner.id)).location).toBe(new URL(partner.affiliate.url).href)
+    expect((await go(route, partner.id, '?p=bpc-157')).location).toBe(new URL(partner.affiliate.productUrls['bpc-157']).href)
+  })
+
+  it('falls back to the partner link for an unknown or hostile ?p=', async () => {
+    for (const p of ['not-a-slug', 'https://evil.example/', '//evil.example', '__proto__', 'constructor']) {
+      const r = await go(route, partner.id, `?p=${encodeURIComponent(p)}`)
+      expect(r.location, p).toBe(new URL(partner.affiliate.url).href)
     }
-    expect(code, id).toMatch(/^[A-Za-z0-9-]{3,40}$/)
-    const links = [v.affiliate!.url!, ...Object.values(v.affiliate!.productUrls ?? {})].map((u) => u.toLowerCase())
-    for (const link of links) expect(link.includes(code!.toLowerCase()), link).toBe(inLink)
-  })
-})
-
-// The high-traffic slugs #162, #163 and #164 asked each partner to deep-link.
-// Every one is mapped to a partner-supplied product URL, or listed in NOT_SOLD
-// with the reason; a link that silently drops out of vendors.ts fails here.
-const REQUESTED: Record<string, string[]> = {
-  'absim-peptides': ['bpc-157', 'tb-500', 'ghk-cu', 'sermorelin', 'ipamorelin', 'cjc-1295-no-dac', 'tesamorelin', 'aod-9604', 'dsip', 'epitalon', 'kpv', 'mots-c', 'nad-plus', 'pt-141', 'selank', 'semax', 'ss-31'],
-  'paramount-peptides': ['semaglutide', 'tirzepatide', 'retatrutide'],
-  'amino-club': ['semaglutide', 'tirzepatide', 'retatrutide', 'bpc-157', 'tb-500', 'ghk-cu', 'sermorelin', 'ipamorelin', 'cjc-1295-no-dac', 'tesamorelin', 'mots-c', 'epitalon', 'ss-31', 'selank', 'semax', 'pt-141'],
-}
-const NOT_SOLD: Record<string, Record<string, string>> = {
-  'amino-club': {
-    'cjc-1295-no-dac': 'sold only as a CJC/Ipamorelin blend',
-    'ss-31': 'not listed by the partner',
-  },
-}
-
-describe('deep link coverage (#162, #163, #164)', () => {
-  it.each(Object.entries(REQUESTED))('%s maps every requested slug it sells', (id, slugs) => {
-    const urls = VENDORS.find((v) => v.id === id)!.affiliate!.productUrls ?? {}
-    const unmapped = slugs.filter((s) => !Object.hasOwn(urls, s) && !NOT_SOLD[id]?.[s])
-    expect(unmapped).toEqual([])
-    for (const s of Object.keys(NOT_SOLD[id] ?? {})) expect(Object.hasOwn(urls, s), `${id} ${s} is now mapped; drop it from NOT_SOLD`).toBe(false)
   })
 })

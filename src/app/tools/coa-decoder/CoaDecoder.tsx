@@ -2,7 +2,6 @@
 
 import ReferenceHeader from '@/components/ReferenceHeader'
 import SaveResearch from '@/components/SaveResearch'
-import MindfulPartnerBridge from '@/components/MindfulPartnerBridge'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -876,7 +875,6 @@ export default function CoaDecoder({
               </p>
             </div>
           )}
-          {report && <MindfulPartnerBridge variant="coa-decoder" slug={report.detectedPeptide?.slug} />}
 
           <AnalyticalMassLab editable headingLevel={2}
             mw={report?.detectedPeptide ? getPeptideBySlug(report.detectedPeptide.slug)?.molecularWeight : undefined}

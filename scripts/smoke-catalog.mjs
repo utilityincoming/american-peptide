@@ -410,7 +410,9 @@ async function checkMonographs() {
     assert.deepEqual(await chartTable.locator('tbody tr').allTextContents(), await table.locator('tbody tr').allTextContents())
     assert.deepEqual(await panel.locator('[data-row] text:last-of-type').allTextContents(), values)
     const sourcing = page.locator('p').filter({ has: page.locator('a[href="/tools/coa-decoder"]') })
-    assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 1, slug + ' source link')
+    // The incretins have one scored supplier (Paramount), and a /sources page
+    // needs two (SOURCING_PAGE_MIN_VENDORS), so there is no ranking to link to.
+    assert.equal(await sourcing.locator('a[href="/sources/' + slug + '"]').count(), 0, slug + ' source link')
     assert.match(await page.title(), /^[A-Za-z]+ \(.+\) — Trial data$/)
     assert.equal(await page.locator('#estimands h2').textContent(), 'Two ways to read the same trial')
     assert.equal(await page.locator('#evidence #estimands').count(), 0)
@@ -666,19 +668,17 @@ try {
       await page.goto(origin + '/catalog/bpc-157')
       await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()
-      await page.getByText(/See the Certificate of Analysis tab on the ABSIM listing/).waitFor()
+      // No commissions: the source link is the vendor's plain homepage, never a
+      // /go referral, and the page carries no affiliate disclosure or paid badge.
+      const shop = page.getByRole('link', { name: 'Shop ABSIM Peptides', exact: true })
+      await shop.waitFor()
+      assert.equal(await shop.getAttribute('href'), 'https://absimpeptides.com')
+      assert.doesNotMatch(await shop.getAttribute('rel'), /sponsored/)
       assert.equal(await page.getByRole('link', { name: 'Shop Peptide Pro', exact: true }).count(), 0)
-      assert(await page.getByText('Affiliate disclosure.', { exact: true }).first().isVisible())
+      assert.equal(await page.locator('a[href*="/go/"], a[href*="ref=americanpeptide"]').count(), 0)
+      assert.equal(await page.getByText('Affiliate disclosure.', { exact: true }).count(), 0)
+      assert.equal(await page.getByText(/Featured partner/).count(), 0)
       await assertNoOverflow(page, '/catalog/bpc-157')
-      const [listing] = await Promise.all([
-        context.waitForEvent('page'),
-        page.getByRole('link', { name: 'View listing at ABSIM' }).click(),
-      ])
-      await listing.waitForURL(origin + '/go/absim-peptides?p=bpc-157')
-      assert.deepEqual(JSON.parse(await listing.locator('body').innerText()), {
-        status: 302,
-        location: 'https://absimpeptides.com/product/bpc-157/?ref=americanpeptide&campaign=ampep',
-      })
       for (const slug of ['bpc-157', 'semaglutide', 'ghk-cu']) {
         if (slug !== 'bpc-157') await page.goto(origin + '/catalog/' + slug)
         const legend = page.getByRole('group', { name: 'Highlight atoms' })
