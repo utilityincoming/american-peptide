@@ -5,6 +5,7 @@ import SourcingCard from '@/components/SourcingCard'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/immune-peptides`
@@ -575,6 +576,10 @@ export default function ImmunePeptidesPage() {
           </table>
         </div>
       </section>
+
+      <div className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
+        <SourcingHandoff page="immune-peptides" />
+      </div>
 
       {/* ── FAQ ── */}
       <section className="mx-auto max-w-5xl px-6 pb-16 md:px-10">

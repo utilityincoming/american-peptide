@@ -7,6 +7,7 @@ import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -380,6 +381,8 @@ export default function GHPeptidesPage() {
               ]}
               intro="The advisory committee recommended against 503A listing for ipamorelin and CJC-1295. FDA lists ibutamoren mesylate in Category 2 under both 503A and 503B. The Category 2 entries for GHRP-2 and GHRP-6 concern 503B outsourcing facilities."
             />
+
+            <SourcingHandoff page="gh-peptides" />
 
             <HeadToHeadGrid
               slugs={COMPOUNDS.map((c) => c.slug)}

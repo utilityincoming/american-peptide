@@ -449,7 +449,7 @@ function ToolCard({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) {
+export default function MelanocortinPage({ sourcing, handoff }: { sourcing: ReactNode; handoff: ReactNode }) {
   return (
     <div className="relative min-h-screen bg-surface text-ink">
 
@@ -669,6 +669,9 @@ export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) 
             />
           </div>
         </section>
+
+        {/* ── Sourcing handoff (no FAQ or comparison grid on this page) ── */}
+        <div className="max-w-4xl">{handoff}</div>
       </div>
 
       {/* ── Footer ── */}

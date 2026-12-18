@@ -14,6 +14,7 @@ import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -478,6 +479,8 @@ export default function BPC157Page() {
               slugs={['bpc-157', 'tb-500', 'kpv', 'ghk-cu']}
               intro="The October 2026 HHS policy covers specific forms of BPC-157, TB-500 and KPV under limited conditions. FDA evaluates GHK-Cu separately by route."
             />
+
+            <SourcingHandoff page="bpc-157" />
 
             <HeadToHeadGrid
               slugs={['bpc-157', 'tb-500', 'ghk-cu']}

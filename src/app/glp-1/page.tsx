@@ -18,6 +18,7 @@ import CompoundingStatus from '@/components/CompoundingStatus'
 import { getVendorsForPeptide } from '@/lib/vendors'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -698,6 +699,8 @@ export default function GLP1Page() {
               slugs={['semaglutide', 'tirzepatide', 'liraglutide', 'retatrutide']}
               intro="Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available drugs. Shortage status can affect that assessment. Retatrutide has a separate eligibility issue."
             />
+
+            <SourcingHandoff page="glp-1" />
 
             <HeadToHeadGrid
               slugs={AGONISTS.map((a) => a.slug)}

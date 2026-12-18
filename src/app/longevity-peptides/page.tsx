@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -243,6 +244,8 @@ export default function LongevityPage() {
                 ))}
               </div>
             </section>
+
+            <SourcingHandoff page="longevity-peptides" />
 
             <section>
               <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Frequently asked questions</h2>

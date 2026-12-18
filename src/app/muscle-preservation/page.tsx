@@ -17,6 +17,7 @@ import LastUpdated from '@/components/LastUpdated'
 import { freshnessProps } from '@/lib/schema'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 const UPDATED = '2026-09-13'
@@ -603,6 +604,8 @@ export default function MusclePreservationPage() {
                 </p>
               </div>
             </section>
+
+            <SourcingHandoff page="muscle-preservation" />
 
             {/* ── FAQ ── */}
             <section>
