@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ShieldCheck, ArrowRight, ArrowUpRight, FlaskConical } from 'lucide-react'
 import VendorDirectory from '@/components/VendorDirectory'
 import { vendorsRanked } from '@/lib/vendors'
-import { latestReviewedMonth } from '@/lib/vendor-editorial'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, latestReviewedMonth } from '@/lib/vendor-editorial'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
@@ -107,7 +107,7 @@ export default function VendorsIndexPage() {
             file, testing of every batch, and its refund and reship policies.
           </p>
           <p className="mt-3 text-xs text-ink-subtle">
-            Reviewed by [editorial lead], [credential] · Last reviewed {reviewed}
+            Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
           </p>
           <p className="mt-3 text-xs text-ink-subtle">
             Research reference only. AmericanPeptide does not sell peptides and is

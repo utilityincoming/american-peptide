@@ -1,5 +1,5 @@
 import { certificateStatus } from '@/lib/evidence/from-vendors'
-import { reviewedMonth } from '@/lib/vendor-editorial'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, reviewedMonth } from '@/lib/vendor-editorial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -191,7 +191,7 @@ export default async function VendorReviewPage({
               Ships to US · <strong className="font-semibold text-ink">{score}/100</strong> · {tierMeta.label}
             </p>
             <p className="mt-2 text-xs text-ink-subtle">
-              Reviewed by [editorial lead] · Last reviewed {reviewed}
+              Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
             </p>
           </div>
 

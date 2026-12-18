@@ -6,6 +6,7 @@ import UsPeptidesPage from '../us-peptides/page'
 import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
 import { TRUST_WEIGHTS } from '@/lib/vendors'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD } from '@/lib/vendor-editorial'
 
 const pages = async () => {
   const review = async (id: string) =>
@@ -58,5 +59,21 @@ describe('commission-free vendor pages', () => {
     expect(weights).toBe(100)
     expect(rendered.us).toContain('>0<')
     expect(rendered.us).toContain('>100<')
+  })
+
+  it('renders the directory heading once (item 1)', async () => {
+    const { vendors, us } = await pages()
+    for (const html of [vendors, us]) {
+      expect(html.match(/Vendor testing, coverage and COA access/g)).toHaveLength(1)
+    }
+  })
+
+  it('renders the reviewer byline from one source, with no brackets (item 2)', async () => {
+    const { vendors, paramount, absim } = await pages()
+    for (const html of [vendors, paramount, absim]) {
+      expect(html).toContain(`Reviewed by ${EDITORIAL_LEAD}, ${EDITORIAL_CREDENTIAL}`)
+      const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ')
+      expect(text).not.toMatch(/\[[^\]]*\]/)
+    }
   })
 })
