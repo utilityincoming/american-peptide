@@ -4,6 +4,8 @@ import { ArrowRight, Shield, Zap, Activity, AlertTriangle } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/immune-peptides`
@@ -239,6 +241,7 @@ export default function ImmunePeptidesPage() {
               consult a licensed clinician before any clinical application.
             </span>
           </div>
+          <ThemeByline page="immune-peptides" className="mt-4" />
         </div>
       </section>
 
@@ -574,6 +577,10 @@ export default function ImmunePeptidesPage() {
         </div>
       </section>
 
+      <div className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
+        <SourcingHandoff page="immune-peptides" />
+      </div>
+
       {/* ── FAQ ── */}
       <section className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
         <h2 className="mb-8 text-2xl font-bold tracking-tight">Frequently Asked Questions</h2>
@@ -622,11 +629,8 @@ export default function ImmunePeptidesPage() {
       </section>
 
       {/* Disclaimer */}
-      <div className="mx-auto max-w-5xl border-t border-hairline px-6 py-8 text-center text-xs leading-relaxed text-ink-subtle md:px-10">
-        This page is for research and educational purposes only. AmericanPeptide.com is not a
-        medical device, does not provide medical advice, and does not sell compounds. All
-        statements describe research findings, not clinical outcomes. Consult a licensed
-        healthcare provider for any health-related decisions.
+      <div className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
+        <ThemeDisclaimer />
       </div>
     </div>
   )

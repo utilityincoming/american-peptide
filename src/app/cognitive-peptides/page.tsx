@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AlertCircle, ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import SourcingCard from '@/components/SourcingCard'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -156,7 +158,7 @@ export default function CognitivePeptidesPage() {
             through BDNF/NGF induction, GABAergic modulation, and circadian pathways.
             Most evidence is preclinical; Semax and Selank have clinical use in Russia.
           </p>
-          <p className="mt-3 text-xs text-ink/60">Research reference only. Not medical advice.</p>
+          <ThemeByline page="cognitive-peptides" />
         </div>
       </section>
 
@@ -227,6 +229,8 @@ export default function CognitivePeptidesPage() {
               </div>
             </section>
 
+            <SourcingHandoff page="cognitive-peptides" />
+
             <section>
               <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Frequently asked questions</h2>
               <div className="space-y-5">
@@ -239,14 +243,9 @@ export default function CognitivePeptidesPage() {
               </div>
             </section>
 
-            <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-              <p className="text-xs leading-relaxed text-ink-subtle">
-                <strong className="text-ink/60">Research reference only.</strong> None of these compounds are FDA-approved.
-                Clinical data for Semax and Selank exists but originates from Russian clinical practice and has not been
-                replicated in large Western trials. Nothing here constitutes medical advice.
-              </p>
-            </section>
+            <ThemeDisclaimer
+              note="None of these compounds are FDA-approved. Clinical data for Semax and Selank exists but originates from Russian clinical practice and has not been replicated in large Western trials."
+            />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">

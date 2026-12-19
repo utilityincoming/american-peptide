@@ -6,7 +6,6 @@ import Link from 'next/link'
 import {
   ArrowRight,
   Activity,
-  AlertCircle,
   ChevronRight,
   FlaskConical,
   Scale,
@@ -18,6 +17,8 @@ import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
 import { getVendorsForPeptide } from '@/lib/vendors'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -268,7 +269,8 @@ const AGONISTS = [
   },
 ]
 
-const FAQS = [
+// An answer may link one phrase of its text; the JSON-LD keeps the plain text.
+const FAQS: { q: string; a: string; link?: { text: string; href: string } }[] = [
   {
     q: 'What is a GLP-1 receptor agonist?',
     a: 'A GLP-1 receptor agonist is a synthetic peptide engineered to mimic and prolong the action of glucagon-like peptide-1 — a gut hormone released after meals. By binding the GLP-1 receptor in the pancreas, brain, and gut, these compounds promote glucose-dependent insulin secretion, slow gastric emptying, and suppress appetite. Fatty-acid acylation and DPP-4-resistant amino-acid substitutions extend half-life from minutes to days or weeks, enabling once-weekly subcutaneous dosing.',
@@ -291,7 +293,8 @@ const FAQS = [
   },
   {
     q: 'Where can I track GLP-1 clinical trials in real time?',
-    a: 'The ClinicalPulse tool on this platform searches ClinicalTrials.gov in real time for trials involving GLP-1 agonists, amylin analogs, and related metabolic peptides. Filter by phase, recruiting status, and compound name to track the latest completed and active studies.',
+    a: 'The Clinical Trials tool on this platform searches ClinicalTrials.gov in real time for trials involving GLP-1 agonists, amylin analogs, and related metabolic peptides. Filter by phase, recruiting status, and compound name to track the latest completed and active studies.',
+    link: { text: 'Clinical Trials tool', href: '/trials' },
   },
   {
     q: 'Why do two sources quote different weight-loss numbers for the same trial?',
@@ -312,6 +315,20 @@ const FAQS = [
 ]
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
+
+function FaqAnswer({ faq }: { faq: (typeof FAQS)[number] }) {
+  const at = faq.link ? faq.a.indexOf(faq.link.text) : -1
+  if (!faq.link || at < 0) return faq.a
+  return (
+    <>
+      {faq.a.slice(0, at)}
+      <Link href={faq.link.href} className="text-accent underline underline-offset-2">
+        {faq.link.text}
+      </Link>
+      {faq.a.slice(at + faq.link.text.length)}
+    </>
+  )
+}
 
 export default function GLP1Page() {
   const articleLd = {
@@ -391,7 +408,7 @@ export default function GLP1Page() {
         <div className="relative mx-auto max-w-4xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
             <Activity className="h-3 w-3" />
-            Research reference · 8 compounds
+            Research reference · {AGONISTS.length} compounds
           </div>
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
             GLP-1 &amp; Incretin Peptide{' '}
@@ -404,10 +421,7 @@ export default function GLP1Page() {
             semaglutide, tirzepatide, retatrutide, and beyond. Clinical data,
             synthesis complexity, and the biology behind the headline numbers.
           </p>
-          <p className="mt-3 text-xs text-ink-subtle">
-            Research reference only. Not medical advice, dosing guidance, or an
-            offer for sale.
-          </p>
+          <ThemeByline page="glp-1" />
         </div>
       </section>
 
@@ -686,6 +700,8 @@ export default function GLP1Page() {
               intro="Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available drugs. Shortage status can affect that assessment. Retatrutide has a separate eligibility issue."
             />
 
+            <SourcingHandoff page="glp-1" />
+
             <HeadToHeadGrid
               slugs={AGONISTS.map((a) => a.slug)}
               blurb="Every side-by-side page covering a compound on this hub"
@@ -746,7 +762,7 @@ export default function GLP1Page() {
                       {faq.q}
                     </p>
                     <p className="text-sm leading-relaxed text-ink-subtle">
-                      {faq.a}
+                      <FaqAnswer faq={faq} />
                     </p>
                   </div>
                 ))}
@@ -754,19 +770,7 @@ export default function GLP1Page() {
             </section>
 
             {/* Disclaimer */}
-            <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-              <div className="text-xs leading-relaxed text-ink-subtle">
-                <strong className="text-ink/60">Research reference only.</strong>{' '}
-                This page is computational and educational content produced by
-                AmericanPeptide.com. It does not constitute medical advice,
-                treatment recommendations, prescribing guidance, or an offer
-                for sale of any compound. All clinical data citations are
-                provided for informational purposes; individual outcomes vary.
-                Consult a licensed medical professional for any health-related
-                decisions.
-              </div>
-            </section>
+            <ThemeDisclaimer />
           </div>
 
           {/* ── Sidebar ── */}

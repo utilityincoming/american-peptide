@@ -6,6 +6,7 @@ import {
   AI_TRAINING_CRAWLERS,
   AI_USE_LINE,
   CONTENT_SIGNAL,
+  SEARCH_CRAWLERS,
   TRAINING_CLOSED_PATHS,
 } from '@/lib/ai-posture'
 import { llmsFullMarkdown, llmsIndexMarkdown } from '@/lib/llms'
@@ -56,18 +57,22 @@ describe('robots.txt', () => {
     expect(body).toMatch(/^# .*training.*catalog chemistry/im)
   })
 
-  it('closes the sourcing layer to training crawlers by Disallow, and to every bot by signal', async () => {
+  it('closes the sourcing layer to training crawlers and * by Disallow, and to every bot by signal', async () => {
     const groups = parseGroups(await robots('americanpeptide.com'))
-    expect(groups).toHaveLength(3)
+    expect(groups).toHaveLength(4)
     const training = groups.find((g) => g.agents.includes('GPTBot'))!
+    const search = groups.find((g) => g.agents.includes('Googlebot'))!
     const retrieval = groups.find((g) => g.agents.includes('OAI-SearchBot'))!
     const star = groups.find((g) => g.agents.includes('*'))!
     expect(training.agents).toEqual([...AI_TRAINING_CRAWLERS])
+    expect(search.agents).toEqual([...SEARCH_CRAWLERS])
     expect(retrieval.agents).toEqual([...AI_RETRIEVAL_CRAWLERS])
     expect(star.agents).toEqual(['*'])
+    // Googlebot is claimed by exactly one group, the search group.
+    expect(groups.filter((g) => g.agents.some((a) => a.toLowerCase() === 'googlebot'))).toEqual([search])
     expect(new Set([...training.agents, ...retrieval.agents])).toEqual(new Set(AI_CRAWLERS))
     const signals = [SITE_SIGNAL, ...TRAINING_CLOSED_PATHS.map(pathSignal)]
-    for (const g of [training, retrieval, star]) {
+    for (const g of [training, search, retrieval, star]) {
       // Baseline plus exceptions: Allow: / first and only, then Disallows.
       expect(g.rules[0]).toBe('Allow: /')
       expect(g.rules.slice(1).every((r) => r.startsWith('Disallow: '))).toBe(true)
@@ -76,23 +81,26 @@ describe('robots.txt', () => {
     }
     for (const path of TRAINING_CLOSED_PATHS) {
       expect(training.rules).toContain(`Disallow: ${path}`)
+      expect(star.rules).toContain(`Disallow: ${path}`)
+      expect(search.rules).not.toContain(`Disallow: ${path}`)
       expect(retrieval.rules).not.toContain(`Disallow: ${path}`)
-      expect(star.rules).not.toContain(`Disallow: ${path}`)
     }
-    expect(retrieval.rules).toEqual(star.rules)
-    expect(training.rules).toEqual([...star.rules, ...TRAINING_CLOSED_PATHS.map((p) => `Disallow: ${p}`)])
+    expect(search.rules).toEqual(retrieval.rules)
+    // The * block carries the training block's sourcing Disallows exactly.
+    expect(star.rules).toEqual(training.rules)
+    expect(training.rules).toEqual([...retrieval.rules, ...TRAINING_CLOSED_PATHS.map((p) => `Disallow: ${p}`)])
   })
 
-  it('keeps the sourcing layer crawlable for Googlebot and unnamed bots, closed to training crawlers', async () => {
+  it('keeps the sourcing layer crawlable for search engines and retrieval agents, closed to training crawlers and unnamed bots', async () => {
     const groups = parseGroups(await robots('americanpeptide.com'))
     const pages = ['/vendors', '/vendors/paramount-peptides', '/sources', '/sources/bpc-157', '/us-peptides', '/methodology']
-    for (const agent of ['Googlebot', 'Bingbot', 'Applebot', 'SomeFutureBot', ...AI_RETRIEVAL_CRAWLERS]) {
+    for (const agent of [...SEARCH_CRAWLERS, ...AI_RETRIEVAL_CRAWLERS]) {
       for (const path of [...pages, '/catalog/bpc-157']) expect(crawlable(groups, agent, path), `${agent} ${path}`).toBe(true)
       for (const path of ['/api/catalog', '/api/catalog/bpc-157', '/api/mcp', '/go/amino-club']) {
         expect(crawlable(groups, agent, path), `${agent} ${path}`).toBe(false)
       }
     }
-    for (const agent of AI_TRAINING_CRAWLERS) {
+    for (const agent of [...AI_TRAINING_CRAWLERS, 'SomeFutureBot']) {
       for (const path of pages) expect(crawlable(groups, agent, path), `${agent} ${path}`).toBe(false)
       expect(crawlable(groups, agent, '/catalog/bpc-157'), agent).toBe(true)
     }

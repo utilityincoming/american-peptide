@@ -6,7 +6,8 @@
 // time, with attribution to AmericanPeptide.com. Training is split: the
 // catalog chemistry is commodity and stays open to training crawlers; the
 // sourcing layer (vendor scores, tiers and editorial judgment) is closed to
-// them. Retrieval and search agents keep the whole site, sourcing included.
+// them and to bots robots.txt does not name. Named search engines and retrieval
+// agents keep the whole site, sourcing included.
 
 import { API_ATTRIBUTION, API_LICENSE } from './catalog-api'
 
@@ -37,17 +38,26 @@ export const AI_RETRIEVAL_CRAWLERS = [
   'PerplexityBot', 'Perplexity-User', 'DuckAssistBot',
 ] as const
 
+/**
+ * Search-engine crawlers, named in their own robots.txt group so the sourcing
+ * layer stays crawlable and indexable for them while `*` carries the same
+ * sourcing Disallows as the training group. A named group replaces `*` for
+ * that agent (RFC 9309); Google's other Googlebot-* crawlers fall back to the
+ * Googlebot group.
+ */
+export const SEARCH_CRAWLERS = ['Googlebot', 'Bingbot', 'Applebot', 'DuckDuckBot'] as const
+
 /** Every AI agent named explicitly in robots.txt, rather than left to `*`. */
 export const AI_CRAWLERS = [...AI_TRAINING_CRAWLERS, ...AI_RETRIEVAL_CRAWLERS] as const
 
-/** The sourcing layer: closed to training crawlers, open to everything else. */
+/** The sourcing layer: closed to training crawlers and unnamed bots, open to search and retrieval agents. */
 export const TRAINING_CLOSED_PATHS = ['/vendors', '/sources', '/us-peptides', '/methodology'] as const
 
 /**
  * Every Content-Signal line a robots.txt group carries: the site-wide signal,
  * then a path-scoped ai-train=no for each sourcing path. These are what tell
- * a bot that robots.txt does not name to retrieve the sourcing layer but not
- * train on it, without a Disallow that would also stop Googlebot.
+ * a bot that honours signals but not Disallow to retrieve the sourcing layer
+ * but not train on it. Googlebot is spared the `*` Disallows by its own group.
  */
 export const CONTENT_SIGNAL_LINES = [
   CONTENT_SIGNAL_LINE,

@@ -18,6 +18,7 @@ import {
   AI_TRAINING_CRAWLERS,
   CONTENT_SIGNAL_LINES,
   CRAWL_CLOSED_API_PATHS,
+  SEARCH_CRAWLERS,
   TRAINING_CLOSED_PATHS,
 } from '@/lib/ai-posture'
 
@@ -50,26 +51,31 @@ const TRAINING_RULES = TRAINING_CLOSED_PATHS.map((path) => `Disallow: ${path}`)
 const group = (agents: readonly string[], extra: readonly string[] = []) =>
   [...agents.map((ua) => `User-agent: ${ua}`), ...RULES, ...extra, ...CONTENT_SIGNAL_LINES].join('\n')
 
-// AI crawlers are named in their own groups so the posture is explicit per
-// agent (src/lib/ai-posture.ts). A named group replaces `*` for that agent,
-// which is why the shared rules are repeated rather than inherited.
+// AI crawlers and search engines are named in their own groups so the posture
+// is explicit per agent (src/lib/ai-posture.ts). A named group replaces `*` for
+// that agent, which is why the shared rules are repeated rather than inherited:
+// it is also what keeps Googlebot indexing the sourcing layer while `*`
+// disallows it.
 const CANONICAL_ROBOTS = `# Data is CC BY 4.0, with attribution to AmericanPeptide.com. Search indexing
 # and AI answer-time retrieval (RAG/agents) are permitted site-wide.
 # Training is open on the catalog chemistry, which is commodity reference
 # data, and closed on the sourcing layer (/vendors, /sources, /us-peptides,
 # /methodology), where the vendor scores and editorial judgment live. Training
-# crawlers carry those Disallows; retrieval and search agents keep Allow: /
-# across the site. Every group, * included, states the split as Content
-# Signals: ai-train=yes site-wide, ai-train=no on each sourcing path.
+# crawlers and unnamed bots (*) carry those Disallows; named search engines and
+# retrieval agents keep Allow: / across the site. Every group states the split
+# as Content Signals: ai-train=yes site-wide, ai-train=no on each sourcing path.
 # Content Signals: https://contentsignals.org/
 
 # Training crawlers
 ${group(AI_TRAINING_CRAWLERS, TRAINING_RULES)}
 
-# Retrieval and search crawlers
+# Search engines
+${group(SEARCH_CRAWLERS)}
+
+# Retrieval crawlers
 ${group(AI_RETRIEVAL_CRAWLERS)}
 
-${group(['*'])}
+${group(['*'], TRAINING_RULES)}
 
 Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml
 

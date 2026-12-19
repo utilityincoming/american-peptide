@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  AlertCircle,
   ArrowRight,
   ChevronRight,
   FlaskConical,
@@ -14,6 +13,8 @@ import SourcingCard from '@/components/SourcingCard'
 import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -279,10 +280,7 @@ export default function BPC157Page() {
             peptide, with a substantial preclinical literature and no
             completed human clinical trials.
           </p>
-          <p className="mt-3 text-xs text-ink-subtle">
-            Research and educational reference only. Not medical advice,
-            dosing guidance, or an offer for sale.
-          </p>
+          <ThemeByline page="bpc-157" />
         </div>
       </section>
 
@@ -482,6 +480,8 @@ export default function BPC157Page() {
               intro="The October 2026 HHS policy covers specific forms of BPC-157, TB-500 and KPV under limited conditions. FDA evaluates GHK-Cu separately by route."
             />
 
+            <SourcingHandoff page="bpc-157" />
+
             <HeadToHeadGrid
               slugs={['bpc-157', 'tb-500', 'ghk-cu']}
               blurb="Side-by-side pages covering BPC-157 and the peptides it is most often confused with"
@@ -506,17 +506,9 @@ export default function BPC157Page() {
             </section>
 
             {/* Disclaimer */}
-            <section className="flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
-              <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-              <div className="text-xs leading-relaxed text-ink-subtle">
-                <strong className="text-ink/60">Research reference only.</strong>{' '}
-                BPC-157 is not approved for any medical use. The evidence base
-                is preclinical; controlled human efficacy data do not exist.
-                Nothing on this page constitutes medical advice, dosing
-                guidance, or an offer for sale. Consult a licensed medical
-                professional before making any health-related decision.
-              </div>
-            </section>
+            <ThemeDisclaimer
+              note="BPC-157 is not approved for any medical use. The evidence base is preclinical; controlled human efficacy data do not exist."
+            />
           </div>
 
           {/* ── Sidebar ── */}

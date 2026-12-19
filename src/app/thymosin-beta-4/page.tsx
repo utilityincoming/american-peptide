@@ -4,6 +4,8 @@ import { AlertTriangle, ArrowRight, ChevronRight } from 'lucide-react'
 import ThymosinBeta4Figure from '@/components/ThymosinBeta4Figure'
 import SourcingCard from '@/components/SourcingCard'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
+import SourcingHandoff from '@/components/SourcingHandoff'
 
 const SITE = 'https://americanpeptide.com'
 
@@ -100,6 +102,7 @@ export default function ThymosinBeta4Page() {
               they are not a dosing guide.
             </span>
           </div>
+          <ThemeByline page="thymosin-beta-4" className="mt-4" />
         </div>
       </section>
 
@@ -173,6 +176,10 @@ export default function ThymosinBeta4Page() {
                 </Link>
               </div>
             </div>
+
+            <SourcingHandoff page="thymosin-beta-4" />
+
+            <ThemeDisclaimer />
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">

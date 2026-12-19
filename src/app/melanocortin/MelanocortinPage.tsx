@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from 'next/link'
+import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
 import {
   ArrowRight,
   ChevronDown,
@@ -448,7 +449,7 @@ function ToolCard({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) {
+export default function MelanocortinPage({ sourcing, handoff }: { sourcing: ReactNode; handoff: ReactNode }) {
   return (
     <div className="relative min-h-screen bg-surface text-ink">
 
@@ -501,6 +502,7 @@ export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) 
             next-generation candidates. 3 approved therapies · 5 receptor subtypes · expanding
             pipeline.
           </p>
+          <ThemeByline page="melanocortin" />
 
           {/* Hero stat pills */}
           <div className="mt-8 flex flex-wrap gap-3">
@@ -667,6 +669,9 @@ export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) 
             />
           </div>
         </section>
+
+        {/* ── Sourcing handoff (no FAQ or comparison grid on this page) ── */}
+        <div className="max-w-4xl">{handoff}</div>
       </div>
 
       {/* ── Footer ── */}
@@ -692,20 +697,18 @@ export default function MelanocortinPage({ sourcing }: { sourcing: ReactNode }) 
             </Link>
           </div>
 
-          <div className="rounded-xl border border-amber-500/15 bg-amber-500/[0.04] px-5 py-4">
-            <p className="text-xs leading-relaxed text-amber-400">
-              <span className="font-semibold text-amber-400">Research Disclaimer: </span>
-              This page contains curated scientific information for research purposes only. Regulatory
-              approval status, clinical trial phases, pipeline timelines, and receptor binding data
-              reflect publicly available information as of May 2026 and may not reflect current
-              regulatory status or commercial availability. Receptor binding selectivity values in
-              the chart are normalized estimates for visualization and are not exact K<sub>i</sub>,
-              IC<sub>50</sub>, or EC<sub>50</sub> values. AmericanPeptide.com is not a medical
-              device and nothing herein constitutes medical advice, diagnosis, or treatment
-              recommendations. All data requires independent verification before scientific or
-              clinical use.
-            </p>
-          </div>
+          <ThemeDisclaimer
+            note={
+              <>
+                Regulatory approval status, clinical trial phases, pipeline timelines, and receptor binding data
+                reflect publicly available information as of May 2026 and may not reflect current
+                regulatory status or commercial availability. Receptor binding selectivity values in
+                the chart are normalized estimates for visualization and are not exact K<sub>i</sub>,
+                IC<sub>50</sub>, or EC<sub>50</sub> values. All data requires independent verification before scientific or
+                clinical use.
+              </>
+            }
+          />
         </div>
       </footer>
     </div>
