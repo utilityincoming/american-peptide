@@ -1,9 +1,8 @@
 'use client'
 
-import { discoveryEvent } from '@/lib/discovery-events'
+import { discoveryEvent, trackWhenReady } from '@/lib/discovery-events'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { track } from '@vercel/analytics'
 import { Info, X } from 'lucide-react'
 import { isLegacyArrival, LEGACY_ARRIVAL_PARAM } from '@/lib/legacy-arrival'
 
@@ -30,7 +29,7 @@ export default function LegacyArrivalNotice() {
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     const kind = url.pathname === '/catalog' ? 'catalog' : 'compound'
     if (kind === 'compound') discoveryEvent('legacy_match_found')
-    track('legacy_arrival', { landing: kind })
+    trackWhenReady('legacy_arrival', { landing: kind })
     // Reading the URL is only possible after hydration, so this one-off state
     // update is the point of the effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
