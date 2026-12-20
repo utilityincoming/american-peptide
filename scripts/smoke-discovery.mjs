@@ -200,6 +200,7 @@ async function apexPages() {
   }
   let pages = 0
   let ld = 0
+  const profilesByGuide = new Map()
   const inbound = new Set()
   const titles = new Map()
   const descriptions = new Map()
@@ -213,6 +214,15 @@ async function apexPages() {
       let r
       try { r = await get(APEX, path) } catch (e) { fail(path, e.message); continue }
       if (r.status !== 200) { fail(path, `sitemap URL answers ${r.status}`); continue }
+      // A sitemap entry alone doesn't give readers or crawlers a path to a guide.
+      if (path === '/comparison-guides') {
+        for (const guide of locs.filter(url => url.startsWith(SITE + '/compare/'))) {
+          if (!r.body.includes('href="' + new URL(guide).pathname + '"')) fail(path, 'No link to ' + guide)
+        }
+      }
+      if (path.startsWith('/compare/') && !r.body.includes('href="/comparison-guides"')) {
+        fail(path, 'Missing guide directory link')
+      }
       if (path === '/') {
         for (const [img] of r.body.matchAll(/<img\b[^>]*>/gi)) {
           if (/src="\/graphics\/(atlas|gh)\/[^"]+-(thumb|map)\.svg/.test(img) && !img.match(/\salt="([^"]*)"/)?.[1].trim()) {
@@ -221,6 +231,12 @@ async function apexPages() {
         }
       }
       if (/^\/catalog\/[a-z0-9-]+$/.test(path) && path !== '/catalog/compare') {
+        const section = r.body.split('id="compare-research"')[1]?.split('</section>')[0]
+        if (!section) fail(path, 'Missing research comparison section')
+        for (const [, guide] of (section ?? '').matchAll(/href="(\/compare\/[^"]+)"/g)) {
+          if (!profilesByGuide.has(guide)) profilesByGuide.set(guide, new Set())
+          profilesByGuide.get(guide).add(path)
+        }
         for (const [label, pattern, seen] of [
           ['title', /<title>(.*?)<\/title>/i, titles],
           ['description', /<meta name="description" content="([^"]*)"/i, descriptions],
@@ -250,6 +266,10 @@ async function apexPages() {
       pages++
     }
   }))
+  for (const loc of locs.filter(url => url.startsWith(SITE + '/compare/'))) {
+    const path = new URL(loc).pathname
+    if (profilesByGuide.get(path)?.size !== 2) fail(path, 'Expected links from both compound profiles')
+  }
   // These reference records are deliberately excluded from public browsing.
   const hidden = new Set(['insulin', 'glucagon', 'secretin', 'leuprolide', 'endoluten'])
   for (const path of titles.values()) {

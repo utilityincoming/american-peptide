@@ -177,7 +177,7 @@ export default async function ComparePage({ searchParams }: Props) {
                   synthesis difficulty, and approval status. Add or remove peptides
                   from the <Link className="underline" href={catalog}>catalog</Link>.
                 </p>
-                <Link className="mr-5 inline-flex min-h-11" href="#comparison-guides">Comparison Guides</Link>
+                <Link className="mr-5 inline-flex min-h-11" href="/comparison-guides">Comparison Guides</Link>
                 <Link className="inline-flex min-h-11" href={`${RESEARCH_WORKSPACE.href}?${workspaceParams}`}>Sequence Alignment &amp; Exports</Link>
               </details>
             </div>
