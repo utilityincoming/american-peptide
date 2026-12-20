@@ -20,9 +20,9 @@ export function fitTitle(full: string): string {
 }
 
 export const HOME_META = {
-  title: 'American Peptide | Research Database & Comparison Tools',
+  title: 'American Peptide | Research Peptides, Data & Evidence',
   description:
-    'Search peptide profiles, compare compounds side by side and explore molecular structures, clinical trial records and published studies with original sources.',
+    'Explore 100+ research peptide profiles, compare molecular data and review evidence from published studies and clinical trials with links to original sources.',
 }
 
 const FEATURED = new Set([
