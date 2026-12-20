@@ -1,5 +1,6 @@
 'use client'
 
+import { discoveryEvent } from '@/lib/discovery-events'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { comparisonHref } from '@/lib/comparison-ids'
@@ -19,7 +20,9 @@ export default function PairPicker({ choices, initial, discovery }: {
   return (
     <form action="/catalog/compare" className="mt-5 text-sm text-ink-muted" onSubmit={event => {
       event.preventDefault()
-      if (!duplicate) router.push(comparisonHref([first, second]) + (discovery ? '&' + discovery : ''))
+      if (duplicate) return
+      discoveryEvent('comparison_started')
+      router.push(comparisonHref([first, second]) + (discovery ? '&' + discovery : ''))
     }}>
       {Array.from(new URLSearchParams(discovery), ([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />

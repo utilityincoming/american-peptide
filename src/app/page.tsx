@@ -107,19 +107,19 @@ export default async function HomePage() {
         <div className={`${container} grid items-center gap-6 py-7 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:py-12`}>
           <div className="min-w-0">
             <p className="flex items-center gap-3 text-micro text-accent">
-              <span className="h-0.5 w-8 bg-[#ec8668]" />Peptide research library
+              <span className="h-0.5 w-8 bg-[#ec8668]" />American Peptide
             </p>
-            <h1 id="home-title" className="mt-4 font-serif text-[clamp(2.2rem,10.7vw,3.25rem)] leading-[1.04] tracking-tight md:text-[clamp(2.5rem,5vw,4.5rem)]">
-              Peptide research, <span className="block text-accent">in context.</span>
+            <h1 id="home-title" className="mt-4 font-serif text-[clamp(2rem,8.5vw,3rem)] leading-[1.04] tracking-tight md:text-[clamp(2.25rem,4.2vw,3.75rem)]">
+              Peptide research database <span className="text-accent">and comparison tools</span>
             </h1>
             <p className="mt-4 max-w-md leading-relaxed text-ink-muted sm:text-lg">
-              Search the catalog for molecular structures, published findings and the limits of each study.
+              Search by name or sequence, compare molecular structures and see what published studies found and where the evidence ends.
             </p>
             <HomeSearch entries={suggestions} />
             <nav aria-label="Research shortcuts" className="home-links">
               <Link href="/catalog"><strong>{suggestions.length}</strong> profiles</Link>
               <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
-              <Link href="/catalog/compare">Compare <ArrowRight aria-hidden size={16} /></Link>
+              <Link href="/catalog/compare">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
             </nav>
           </div>
           <HomeMolecules />
@@ -127,6 +127,20 @@ export default async function HomePage() {
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
+        <nav aria-label="Peptide comparison guides" className="grid gap-3 sm:grid-cols-3">
+          {[
+            ['semaglutide-vs-tirzepatide', 'Semaglutide vs Tirzepatide', 'Clinical trial results'],
+            ['bpc-157-vs-tb-500', 'BPC-157 vs TB-500', 'Animal and cell studies'],
+            ['retatrutide-vs-tirzepatide', 'Retatrutide vs Tirzepatide', 'Receptor targets and trials'],
+          ].map(([slug, label, topic]) => (
+            <Link key={slug} href={'/compare/' + slug} className="group rounded-xl border border-hairline p-4 hover:bg-wash">
+              <span className="block text-sm text-ink-muted">{topic}</span>
+              <span className="mt-1 flex items-center justify-between gap-2 font-semibold text-action group-hover:underline">
+                {label} <ArrowRight className="size-4 shrink-0" aria-hidden />
+              </span>
+            </Link>
+          ))}
+        </nav>
         <HomeResearch />
 
         <div className="grid gap-8 border-y border-hairline py-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
@@ -203,7 +217,7 @@ export default async function HomePage() {
           </ul>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4">
             <p className="text-sm text-ink-muted">Counts show catalog entries with saved records. Groups overlap.</p>
-            <Link href="/catalog/compare?ids=semaglutide,tirzepatide" className={textLink}>
+            <Link href="/compare/semaglutide-vs-tirzepatide" className={textLink}>
               Compare semaglutide and tirzepatide <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>

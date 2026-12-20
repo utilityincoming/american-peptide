@@ -8,7 +8,7 @@ const SITE = 'https://americanpeptide.com'
 
 // Keep this date current whenever the policy materially changes — Google Play
 // and app stores cross-check the "last updated" date against listing reviews.
-const LAST_UPDATED = 'June 21, 2026'
+const LAST_UPDATED = 'December 20, 2026'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -86,10 +86,10 @@ export default function PrivacyPage() {
           <Block title="Information we collect">
             <p className="mb-3">
               <SubHead>Usage and performance analytics.</SubHead> We use Vercel
-              Analytics, Vercel Speed Insights, and Ahrefs Web Analytics to
+              Analytics, Google Analytics, Vercel Speed Insights, and Ahrefs Web Analytics to
               measure aggregate traffic and page performance. This includes
               information such as pages visited, referring site, approximate
-              region, device and browser type, and performance timings. These
+              region, device and browser type, performance timings, and counts of catalog searches, comparisons and citation clicks. These
               analytics are used in aggregate; we do not use them to build
               advertising profiles.
             </p>
@@ -184,7 +184,7 @@ export default function PrivacyPage() {
             <ul className="space-y-2">
               <Bullet>
                 <strong>Hosting &amp; analytics:</strong> Vercel (hosting,
-                analytics, and performance insights) and Ahrefs (web analytics).
+                analytics, and performance insights) and Google and Ahrefs (web analytics).
               </Bullet>
               <Bullet>
                 <strong>AI processing:</strong> Venice AI, xAI, and Anthropic,

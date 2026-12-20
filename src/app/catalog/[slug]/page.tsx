@@ -1,3 +1,4 @@
+import { DiscoveryView } from '@/components/DiscoveryAnalytics'
 import StudyLinks from '@/components/StudyLinks'
 import ReturnTrail from '@/components/atlas/ReturnTrail'
 import { MonographTitle, introductions } from './AtlanticHero'
@@ -340,6 +341,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
   return (
     <div className="monograph min-h-screen bg-surface text-ink">
+      <DiscoveryView key={peptide.slug} action="profile_view" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(entityLd) }}

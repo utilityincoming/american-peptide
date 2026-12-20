@@ -17,11 +17,26 @@ export function gtag(..._args: unknown[]): void {
 /** Queue GA4's bootstrap commands; gtag.js runs them whenever it loads. */
 export function initGA(gaId: string): void {
   gtag('js', new Date())
-  gtag('config', gaId)
+  gtag('config', gaId, {
+    page_location: analyticsUrl(window.location.href),
+    page_referrer: analyticsUrl(document.referrer),
+  })
 }
 
 /** Send an event once GA is configured (drop-in for @next/third-parties' sendGAEvent). */
 export function sendGAEvent(...args: unknown[]): void {
   if (!(window as DataLayerWindow).dataLayer) return
   gtag(...args)
+}
+
+// Retain campaign attribution while omitting search, sequence and tool state.
+export function analyticsUrl(raw: string): string {
+  const [base, query] = raw.split('#')[0].split('?')
+  const params = new URLSearchParams(query)
+  const campaign = new URLSearchParams()
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid']) {
+    const value = params.get(key)
+    if (value) campaign.set(key, value)
+  }
+  return campaign.size ? base + '?' + campaign.toString() : base
 }

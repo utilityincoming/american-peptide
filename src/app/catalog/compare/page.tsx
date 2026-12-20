@@ -1,3 +1,4 @@
+import { DiscoveryView } from '@/components/DiscoveryAnalytics'
 import StudyLinks from '@/components/StudyLinks'
 import PairPicker from './PairPicker'
 import DirectoryArt from '@/components/DirectoryArt'
@@ -50,7 +51,7 @@ export async function generateMetadata({
   const { ids } = await searchParams
   const peptides = resolvePeptides(ids)
   if (peptides.length < 2) {
-    const title = COMPARE.label
+    const title = 'Peptide Comparison Tool & Study Guides'
     const description = COMPARE.description
     return {
       title,
@@ -69,10 +70,14 @@ export async function generateMetadata({
   const title = `${names} — Catalog Comparison`
   const description = `Side-by-side comparison of ${names}: sequence, molecular weight, mechanism, synthesis difficulty, FDA status, and PubChem identifiers.`
   const selected = peptides.map(p => p.slug)
-  const url = SITE + (curatedPairHref(selected) ?? comparisonHref(selected))
+  const guide = curatedPairHref(selected)
+  const url = SITE + (guide ?? comparisonHref(selected))
   return {
     title,
     description,
+    // Keep arbitrary user selections out of the index. Curated pairs
+    // consolidate into their editorial guide through the canonical link.
+    ...(!guide && { robots: { index: false, follow: true } }),
     alternates: { canonical: url },
     openGraph: { images: [CATALOG_SHARE_IMAGE], title, description, url, type: 'website' },
   }
@@ -114,6 +119,7 @@ export default async function ComparePage({ searchParams }: Props) {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
+      {peptides.length >= 2 && <DiscoveryView key={selectedSlugs.join(',')} action="comparison_completed" />}
       {itemListLd && (
         <script
           type="application/ld+json"
@@ -146,7 +152,7 @@ export default async function ComparePage({ searchParams }: Props) {
             </h1>
             {peptides.length < 2 && (
               <p className="leading-relaxed text-ink-muted">
-                Choose two catalog entries to compare their structures, evidence and approval status.
+                Choose two compounds to compare their structures, mechanisms and approval status. Open a comparison guide to see which findings come from human trials, animal studies or laboratory experiments.
               </p>
             )}
             <div className="comparison-links">

@@ -1,3 +1,4 @@
+import { discoveryEvent } from '@/lib/discovery-events'
 import { ArrowRight, GitCompareArrows, X } from 'lucide-react'
 import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
@@ -68,6 +69,7 @@ export default function CompareBar({
           </button>
           {canCompare ? (
             <Link
+              onClick={() => discoveryEvent('comparison_started')}
               href={comparisonHref(selected) + (discovery ? '&' + discovery : '')}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
             >

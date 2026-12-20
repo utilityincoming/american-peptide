@@ -1,7 +1,7 @@
 import SharedSvgDefs from '@/components/graphics/SharedSvgDefs'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Space_Grotesk, Spectral } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
+import DiscoveryAnalytics from '@/components/DiscoveryAnalytics'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { Suspense } from 'react'
@@ -199,7 +199,7 @@ export default function RootLayout({
         <Suspense>
           <ResearchUseGate />
         </Suspense>
-        <Analytics />
+        <DiscoveryAnalytics />
         <SpeedInsights />
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>

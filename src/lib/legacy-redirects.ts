@@ -26,15 +26,17 @@ export const LEGACY_FALLBACK = '/catalog'
 const normalize = (s: string) =>
   s.toLowerCase().replace(/\.jsp$/, '').replace(/[\s_+]+/g, '-').replace(/[^a-z0-9-]/g, '')
 
-let index: Map<string, string> | null = null
-function compoundIndex(): Map<string, string> {
+let index: Map<string, string | null> | null = null
+function compoundIndex(): Map<string, string | null> {
   if (index) return index
   index = new Map()
   for (const p of PEPTIDES) {
     if (p.unlisted) continue
     for (const name of [p.slug, p.name, ...(p.aliases ?? [])]) {
       const key = normalize(name)
-      if (key.length >= 3 && !index.has(key)) index.set(key, p.slug)
+      if (key.length < 3) continue
+      // Punctuation folding can turn two distinct names into the same alias.
+      index.set(key, index.has(key) && index.get(key) !== p.slug ? null : p.slug)
     }
   }
   return index
@@ -55,11 +57,15 @@ export function resolveLegacyPath(pathname: string, search = ''): string | null 
   if (exact) return exact
 
   const idx = compoundIndex()
-  const segments = pathname.split('/').slice(2).map((s) => decodeURIComponent(s))
+  const segments = pathname.split('/').slice(2).map((s) => {
+    try { return decodeURIComponent(s) } catch { return '' }
+  })
   const values = [...new URLSearchParams(search).values()]
+  const matches = new Set<string>()
   for (const candidate of [...segments.reverse(), ...values]) {
     const slug = idx.get(normalize(candidate))
-    if (slug) return `/catalog/${slug}`
+    if (slug === null) return LEGACY_FALLBACK
+    if (slug) matches.add(slug)
   }
-  return LEGACY_FALLBACK
+  return matches.size === 1 ? '/catalog/' + [...matches][0] : LEGACY_FALLBACK
 }
