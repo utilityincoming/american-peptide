@@ -36,7 +36,7 @@ export default function ProfileComparisons({ peptide, guides, neighbors }: {
       {showPapers && (
         <>
           <p className="mb-3 text-sm text-ink-muted">
-            What did each paper measure? These studies address different questions and cannot establish which compound works better.
+            Compare the study designs and their limits. These two papers alone cannot establish which compound works better.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
             <StudyScope {...peptide} />
@@ -66,7 +66,7 @@ export default function ProfileComparisons({ peptide, guides, neighbors }: {
           </li>
         ))}
       </ul>
-      <Link className="reference-link" href="/comparison-guides">Browse comparison guides by topic →</Link>
+      <Link className="reference-link" href="/comparison-guides">All comparison guides →</Link>
     </section>
   )
 }

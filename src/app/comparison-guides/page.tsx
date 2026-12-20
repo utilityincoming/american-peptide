@@ -35,7 +35,7 @@ export default function ComparisonDirectory() {
         Start with a research question. Each guide compares two compounds and links to their profiles.
         Check whether researchers tested both compounds in the same study before comparing outcomes.
       </p>
-      <Link href="/catalog/compare" className="reference-link mt-4">Choose your own pair in the comparison tool →</Link>
+      <Link href="/catalog/compare" className="reference-link mt-4">Compare a custom pair →</Link>
       <nav aria-label="Jump to research topic" className="mt-6 flex flex-wrap gap-2">
         {groups.map(g => <a key={g.id} href={'#' + g.id} className="inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-sm hover:bg-wash">{g.label} ({g.guides.length})</a>)}
       </nav>
