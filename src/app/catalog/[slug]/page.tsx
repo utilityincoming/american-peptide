@@ -1,3 +1,4 @@
+import ProfileComparisons from '@/components/ProfileComparisons'
 import { DiscoveryView } from '@/components/DiscoveryAnalytics'
 import StudyLinks from '@/components/StudyLinks'
 import ReturnTrail from '@/components/atlas/ReturnTrail'
@@ -222,12 +223,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     : peptide.faqs ?? []
   const faqLd = questions.length ? faqPageJsonLd(questions) : null
   const datasetLd = datasetJsonLd(entityInput)
-  const headToHeads = comparisonsFor([peptide.slug]).slice(0, 2)
+  const headToHeads = comparisonsFor([peptide.slug])
 
   // "Compare with": curated head-to-head partners first, then same-category
   // neighbours. Preserve interactive comparisons for pairs without a guide.
   const partnerSlugs = [
-    ...comparisonsFor([peptide.slug]).map((c) => (c.aSlug === peptide.slug ? c.bSlug : c.aSlug)),
+    ...headToHeads.map((c) => (c.aSlug === peptide.slug ? c.bSlug : c.aSlug)),
     ...related.map((p) => p.slug),
   ].filter((s, i, all): s is string => !!s && s !== peptide.slug && all.indexOf(s) === i && !!getPeptideBySlug(s))
   const compareRows: CompareRow[] = partnerSlugs.slice(0, 3).map((s) => {
@@ -464,7 +465,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {(recentTrials.length > 0 || latest.articles.length > 0) && (
               <a href="#latest-research" className={exploreLink}>Latest studies on {peptide.name}</a>
             )}
-            {headToHeads.map((item) => (
+            <a href="#compare-research" className={exploreLink}>Compare research</a>
+            {headToHeads.slice(0, 2).map((item) => (
               <Link key={item.slug} href={`/compare/${item.slug}`} className={exploreLink}>
                 {item.aName} vs {item.bName}
               </Link>
@@ -622,6 +624,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 {peptide.description}
               </p>
             </Block>
+
+            <ProfileComparisons peptide={peptide} guides={headToHeads}
+              neighbors={partnerSlugs.map(getPeptideBySlug).filter((p): p is Peptide => !!p && !p.unlisted).slice(0, 2)} />
 
             <div id="specification" className="monograph-section">
               <div className="reference-panel mb-4">
@@ -954,7 +959,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       <RelatedCard key={r.slug} peptide={r} />
                     ))}
                   </ul>
-                  <Link href={`/catalog/compare?ids=${peptide.slug},${related[0].slug}`} className={exploreLink}>
+                  <Link href={curatedPairHref([peptide.slug, related[0].slug]) ?? comparisonHref([peptide.slug, related[0].slug])} className={exploreLink}>
                     Compare {peptide.name} and {related[0].name} side by side
                   </Link>
                 </>}

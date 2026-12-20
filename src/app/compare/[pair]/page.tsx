@@ -11,7 +11,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { breadcrumbJsonLd, freshnessProps, WEBSITE_ID } from '@/lib/schema'
 import { ArrowRight, ShieldCheck, FlaskConical } from 'lucide-react'
-import { COMPARISONS, getComparison } from '@/lib/comparisons'
+import { COMPARISONS, getComparison, comparisonsFor } from '@/lib/comparisons'
 import { getPeptideBySlug } from '@/lib/peptides'
 import { getPubchemVerification } from '@/lib/verification'
 import { catalogVerification } from '@/lib/catalog-verification'
@@ -108,6 +108,9 @@ export default async function ComparePage({ params }: RouteParams) {
     c.relatedAreas?.includes(area.slug) || sharedAreas.every(group => group.includes(area)),
   )
   const url = `${SITE}/compare/${c.slug}`
+  const shared = comparisonsFor([c.aSlug, c.bSlug].filter((s): s is string => !!s))
+  const nearby = [...new Set([...shared, ...COMPARISONS.filter(g => g.breadcrumb.href === c.breadcrumb.href)])]
+    .filter(g => g.slug !== c.slug).slice(0, 3)
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -439,7 +442,10 @@ export default async function ComparePage({ params }: RouteParams) {
             <EvidenceContext
               peptideSlugs={peptideSlugs}
               areaSlugs={c.relatedAreas}
-              moreLinks={[{ href: '/catalog/compare#comparison-guides', label: 'All comparison guides' }]}
+              moreLinks={[
+                ...nearby.map(g => ({ href: '/compare/' + g.slug, label: g.aName + ' vs ' + g.bName })),
+                { href: '/comparison-guides', label: 'All comparison guides' },
+              ]}
             />
           </aside>
         </div>

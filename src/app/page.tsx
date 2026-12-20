@@ -127,20 +127,26 @@ export default async function HomePage() {
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
-        <nav aria-label="Peptide comparison guides" className="grid gap-3 sm:grid-cols-3">
-          {[
-            ['semaglutide-vs-tirzepatide', 'Semaglutide vs Tirzepatide', 'Clinical trial results'],
-            ['bpc-157-vs-tb-500', 'BPC-157 vs TB-500', 'Animal and cell studies'],
-            ['retatrutide-vs-tirzepatide', 'Retatrutide vs Tirzepatide', 'Receptor targets and trials'],
-          ].map(([slug, label, topic]) => (
-            <Link key={slug} href={'/compare/' + slug} className="group rounded-xl border border-hairline p-4 hover:bg-wash">
-              <span className="block text-sm text-ink-muted">{topic}</span>
-              <span className="mt-1 flex items-center justify-between gap-2 font-semibold text-action group-hover:underline">
-                {label} <ArrowRight className="size-4 shrink-0" aria-hidden />
-              </span>
-            </Link>
-          ))}
-        </nav>
+        <section aria-labelledby="home-guides">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="home-guides" className="font-serif text-3xl">Peptide comparisons</h2>
+            <Link href="/comparison-guides" className={textLink}>All comparison guides <ArrowRight size={16} aria-hidden /></Link>
+          </div>
+          <nav aria-label="Peptide comparison guides" className="grid gap-3 sm:grid-cols-3">
+            {[
+              ['semaglutide-vs-tirzepatide', 'Semaglutide vs Tirzepatide', 'Clinical trial results'],
+              ['bpc-157-vs-tb-500', 'BPC-157 vs TB-500', 'Animal and cell studies'],
+              ['retatrutide-vs-tirzepatide', 'Retatrutide vs Tirzepatide', 'Receptor targets and trials'],
+            ].map(([slug, label, topic]) => (
+              <Link key={slug} href={'/compare/' + slug} className="group rounded-xl border border-hairline p-4 hover:bg-wash">
+                <span className="block text-sm text-ink-muted">{topic}</span>
+                <span className="mt-1 flex items-center justify-between gap-2 font-semibold text-action group-hover:underline">
+                  {label} <ArrowRight className="size-4 shrink-0" aria-hidden />
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </section>
         <HomeResearch />
 
         <div className="grid gap-8 border-y border-hairline py-8 md:grid-cols-[1.4fr_1fr] md:gap-14">

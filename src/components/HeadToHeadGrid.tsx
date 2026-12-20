@@ -53,7 +53,7 @@ export default function HeadToHeadGrid({
       </div>
 
       <Link
-        href="/catalog/compare#comparison-guides"
+        href="/comparison-guides"
         className="group mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent"
       >
         All comparison guides

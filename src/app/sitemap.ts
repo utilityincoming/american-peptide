@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The side-by-side comparator (no `?ids=`) is a real landing surface with a
     // self-canonical; it was indexable but undeclared, so search found it before
     // the sitemap did. Declared here so discovery and the sitemap agree.
+    { path: '/comparison-guides', priority: 0.8 },
     { path: '/catalog/compare', priority: 0.5 },
     { path: '/learn', priority: 0.8 },
     { path: '/learn/compatibility', priority: 0.8 },

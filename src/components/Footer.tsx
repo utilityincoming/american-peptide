@@ -7,6 +7,7 @@ const GROUPS = [
     links: [
       { href: '/', label: 'Home' },
       { href: '/catalog', label: 'Catalog' },
+      { href: '/comparison-guides', label: 'Comparison guides' },
     ],
   },
   {

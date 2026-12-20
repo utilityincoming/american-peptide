@@ -23,6 +23,7 @@ describe('sitemap', () => {
 
 
   it('declares the catalog comparator landing surface', () => {
+    expect(urlSet.has(`${SITE}/comparison-guides`)).toBe(true)
     expect(urlSet.has(`${SITE}/catalog/compare`)).toBe(true)
     expect(urlSet.has(`${SITE}/compare`)).toBe(false)
     expect(urlSet.has(`${SITE}/tools`)).toBe(true)

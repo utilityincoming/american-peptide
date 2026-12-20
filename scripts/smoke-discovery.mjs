@@ -213,6 +213,15 @@ async function apexPages() {
       let r
       try { r = await get(APEX, path) } catch (e) { fail(path, e.message); continue }
       if (r.status !== 200) { fail(path, `sitemap URL answers ${r.status}`); continue }
+      // A sitemap entry alone doesn't give readers or crawlers a path to a guide.
+      if (path === '/comparison-guides') {
+        for (const guide of locs.filter(url => url.startsWith(SITE + '/compare/'))) {
+          if (!r.body.includes('href="' + new URL(guide).pathname + '"')) fail(path, 'No link to ' + guide)
+        }
+      }
+      if (path.startsWith('/compare/') && !r.body.includes('href="/comparison-guides"')) {
+        fail(path, 'Missing guide directory link')
+      }
       if (path === '/') {
         for (const [img] of r.body.matchAll(/<img\b[^>]*>/gi)) {
           if (/src="\/graphics\/(atlas|gh)\/[^"]+-(thumb|map)\.svg/.test(img) && !img.match(/\salt="([^"]*)"/)?.[1].trim()) {
@@ -221,6 +230,7 @@ async function apexPages() {
         }
       }
       if (/^\/catalog\/[a-z0-9-]+$/.test(path) && path !== '/catalog/compare') {
+        if (!r.body.includes('id="compare-research"')) fail(path, 'Missing research comparison section')
         for (const [label, pattern, seen] of [
           ['title', /<title>(.*?)<\/title>/i, titles],
           ['description', /<meta name="description" content="([^"]*)"/i, descriptions],

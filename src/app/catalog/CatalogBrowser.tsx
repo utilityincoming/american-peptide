@@ -596,6 +596,7 @@ export default function CatalogBrowser({
           )}
 
           <nav aria-label="Catalog tools" className="catalog-tools">
+            <Link href="/comparison-guides" className={introLink}>Comparison guides <ArrowRight aria-hidden="true" className="size-4" /></Link>
             <Link href={'/catalog/compare' + shared} className={introLink}>Compare <ArrowRight aria-hidden="true" className="size-4" /></Link>
             <Link href="/research-atlas" className={introLink}>Research atlas</Link>
             <Link href="/research-atlas/collections" className={introLink}>Atlas collections</Link>

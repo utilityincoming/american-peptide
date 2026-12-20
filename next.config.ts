@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
       { source: '/catalog/apelin.md', destination: '/catalog/apelin-13.md', permanent: true },
       {
         source: '/compare',
-        destination: '/catalog/compare#comparison-guides',
+        destination: '/comparison-guides',
         permanent: true,
       },
       {
