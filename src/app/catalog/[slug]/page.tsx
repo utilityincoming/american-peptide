@@ -305,6 +305,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { id: 'identity', label: 'Sequence, structure & mass' },
     { id: 'how-it-compares', label: 'How it compares' },
     { id: 'overview', label: 'Overview' },
+    { id: 'compare-research', label: 'Compare research on ' + peptide.name },
     { id: 'specification', label: 'Specification' },
     { id: 'mechanism', label: 'Mechanism' },
     { id: 'evidence', label: 'Key research findings' },
@@ -320,6 +321,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   ] : [
     { id: 'identity', label: 'Sequence & mass' },
     { id: 'overview', label: 'Overview' },
+    { id: 'compare-research', label: 'Compare research on ' + peptide.name },
     { id: 'specification', label: 'Specification' },
     ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
     ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),

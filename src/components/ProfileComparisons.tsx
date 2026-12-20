@@ -12,7 +12,7 @@ function StudyScope({ slug, name }: Peptide) {
   const paper = intro && readings.get(intro.pmid)
   if (!intro || !paper) return null
   return (
-    <li className="min-w-0 rounded-lg bg-wash p-4 text-sm leading-relaxed wrap-anywhere">
+    <li className="min-w-0 rounded-md bg-wash p-4 text-sm leading-relaxed wrap-anywhere">
       <strong>{name}</strong>
       <p className="mt-2 text-ink-muted">{studyDesign(intro.pmid, paper.design)}</p>
       <p className="font-medium">{paper.subject}</p>
