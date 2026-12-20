@@ -213,6 +213,13 @@ async function apexPages() {
       let r
       try { r = await get(APEX, path) } catch (e) { fail(path, e.message); continue }
       if (r.status !== 200) { fail(path, `sitemap URL answers ${r.status}`); continue }
+      if (path === '/') {
+        for (const [img] of r.body.matchAll(/<img\b[^>]*>/gi)) {
+          if (/src="\/graphics\/(atlas|gh)\/[^"]+-(thumb|map)\.svg/.test(img) && !img.match(/\salt="([^"]*)"/)?.[1].trim()) {
+            fail(path, 'Missing molecular map description: ' + img.slice(0, 120))
+          }
+        }
+      }
       if (/^\/catalog\/[a-z0-9-]+$/.test(path) && path !== '/catalog/compare') {
         for (const [label, pattern, seen] of [
           ['title', /<title>(.*?)<\/title>/i, titles],

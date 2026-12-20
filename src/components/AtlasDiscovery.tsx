@@ -13,7 +13,7 @@ const isomers = ['anserine', 'balenine']
 function Structure({ slug }: { slug: string }) {
   return (
     <span className="relative mx-auto block aspect-[420/280] w-full max-w-[300px] overflow-hidden">
-      <Image unoptimized src={mapBase(slug) + '-map.svg'} width={420} height={540} alt="" className="absolute -top-[35.714%] w-full" />
+      <Image unoptimized src={mapBase(slug) + '-map.svg'} width={420} height={540} alt={`Molecular connectivity map of ${mapEntry(slug).name}`} className="absolute -top-[35.714%] w-full" />
     </span>
   )
 }
@@ -34,7 +34,7 @@ export function FeaturedComparison() {
         {pair.map(({ slug, name }) => (
           <div key={slug} className="min-w-0 py-3 text-center font-serif text-lg sm:text-xl">
             <Structure slug={slug} />
-            {name}
+            <span aria-hidden="true">{name}</span>
           </div>
         ))}
       </div>

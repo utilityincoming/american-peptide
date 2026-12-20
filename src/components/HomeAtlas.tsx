@@ -117,8 +117,8 @@ export function AtlasIndex({ entries }: Props) {
       <ul className="divide-y divide-hairline border-y border-hairline">
         {rows.map(({ slug, name, setting, paper, context, status, mechanism, verified }) => (
           <li key={slug} className="relative grid scroll-mb-44 items-start gap-x-5 gap-y-2 py-4 hover:bg-wash md:grid-cols-[1.2fr_1fr_1fr] lg:px-4 lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]">
-            <Link href={`/catalog/${slug}`} className="flex items-center gap-3 pr-12 font-serif text-xl font-medium hover:underline md:pr-0">
-              <Image unoptimized src={thumbnail(slug)} alt="" width={56} height={56} className="shrink-0 rounded-sm border border-hairline" />
+            <Link href={`/catalog/${slug}`} aria-label={name} className="flex items-center gap-3 pr-12 font-serif text-xl font-medium hover:underline md:pr-0">
+              <Image unoptimized src={thumbnail(slug)} alt={`Molecular map of ${name}`} width={56} height={56} className="shrink-0 rounded-sm border border-hairline" />
               {name}
             </Link>
             <button type="button" aria-label={`Compare ${name}`} aria-pressed={selected.includes(slug)}
