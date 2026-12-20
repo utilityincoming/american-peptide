@@ -1,5 +1,6 @@
 'use client'
 
+import { discoveryEvent } from '@/lib/discovery-events'
 import { BrandGlyph } from '@/components/BrandMark'
 import LocalImage from '@/components/LocalImage'
 import type { StudyKind } from '@/lib/map-studies'
@@ -248,6 +249,17 @@ export default function CatalogBrowser({
     if (!q) return true
     return hits.has(p.slug) || matchesBrowseQuery(p, q)
   })
+
+  // Count settled searches, never send the query or sequence.
+  const empty = filtered.length === 0
+  useEffect(() => {
+    if (!q) return
+    const timer = window.setTimeout(() => {
+      discoveryEvent('catalog_search')
+      if (empty) discoveryEvent('search_no_results')
+    }, 800)
+    return () => window.clearTimeout(timer)
+  }, [q, empty])
 
   function clearFilters() {
     updateFilters({ q: null, study: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, mass: null, floor: null, area: null, mechanism: null })

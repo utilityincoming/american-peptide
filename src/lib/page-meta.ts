@@ -20,9 +20,9 @@ export function fitTitle(full: string): string {
 }
 
 export const HOME_META = {
-  title: 'Cited US Peptide Research Reference | American Peptide',
+  title: 'American Peptide | Research Database & Comparison Tools',
   description:
-    'Open peptide catalog, reconstitution calculator, and an AI agent drawing on PubChem, UniProt, ClinicalTrials.gov, and PubMed for citation-backed answers.',
+    'Search peptide profiles, compare compounds side by side and explore molecular structures, clinical trial records and published studies with original sources.',
 }
 
 const FEATURED = new Set([
@@ -83,7 +83,7 @@ function trimDescription(text: string): string {
 
 export const COMPARE = {
   href: '/catalog/compare',
-  label: 'Compare Catalog Peptides',
+  label: 'Compare Peptides Side by Side',
   description: 'Compare catalog records side by side and read guides on peptide mechanisms, trial evidence, and key differences.',
 }
 

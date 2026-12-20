@@ -23,6 +23,9 @@ describe('legacy /commerce/*.jsp redirects', () => {
     ['/commerce/product.jsp', '?sku=12345&item=Thymosin_Beta-4', '/catalog/thymosin-beta-4'],
     ['/COMMERCE/Catalog/Semaglutide.JSP', '', '/catalog/semaglutide'],
     ['/commerce/ccp12345-unknown-reagent.jsp', '', '/catalog'],
+    ['/commerce/catalog/product.jsp', '?name=Ozempic&item=tirzepatide', '/catalog'],
+    ['/commerce/catalog/product.jsp', '?name=Ozempic&item=semaglutide', '/catalog/semaglutide'],
+    ['/commerce/%E0%A4.jsp', '', '/catalog'],
     ['/commerce/index.jsp', '', '/catalog'],
     ['/commerce/a/b/c/search.jsp', '?q=', '/catalog'],
   ])('%s%s → %s', (path, search, want) => {

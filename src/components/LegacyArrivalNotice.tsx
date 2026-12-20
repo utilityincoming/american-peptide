@@ -1,5 +1,6 @@
 'use client'
 
+import { discoveryEvent } from '@/lib/discovery-events'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { track } from '@vercel/analytics'
@@ -13,6 +14,7 @@ import { isLegacyArrival, LEGACY_ARRIVAL_PARAM } from '@/lib/legacy-arrival'
 // then removed from the address bar, so a copied or bookmarked link is clean.
 
 function focusCatalogSearch() {
+  discoveryEvent('legacy_search_started')
   const input = document.querySelector<HTMLInputElement>('input[type="search"]')
   input?.focus()
   input?.scrollIntoView({ block: 'center' })
@@ -27,6 +29,7 @@ export default function LegacyArrivalNotice() {
     url.searchParams.delete(LEGACY_ARRIVAL_PARAM)
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     const kind = url.pathname === '/catalog' ? 'catalog' : 'compound'
+    if (kind === 'compound') discoveryEvent('legacy_match_found')
     track('legacy_arrival', { landing: kind })
     // Reading the URL is only possible after hydration, so this one-off state
     // update is the point of the effect.
