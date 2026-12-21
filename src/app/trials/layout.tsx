@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { CATALOG_COUNT_ROUNDED } from '@/lib/peptides'
 
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/trials`
@@ -51,23 +50,24 @@ const breadcrumbLd = {
   ],
 }
 
+const title = 'Peptide Clinical Trials | Research Data & Study Search'
+const description =
+  'Search active and completed peptide clinical trials. Explore study phases, recruitment status and research records sourced from ClinicalTrials.gov.'
+
 export const metadata: Metadata = {
-  title: 'Peptide Clinical Trials — ClinicalPulse',
-  description:
-    'Search active and completed clinical trials for research peptides — semaglutide, tirzepatide, retatrutide, BPC-157, and more. Filter by phase, status, and indication. Powered by ClinicalTrials.gov.',
+  title: { absolute: title },
+  description,
   alternates: { canonical: `${SITE}/trials` },
   openGraph: {
-    title: 'Peptide Clinical Trials — ClinicalPulse',
-    description:
-      'Search active and completed clinical trials for research peptides by compound, phase, and status. Powered by ClinicalTrials.gov.',
+    title,
+    description,
     url: `${SITE}/trials`,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Peptide Clinical Trials — ClinicalPulse | AmericanPeptide.com',
-    description:
-      `Search active and completed clinical trials for semaglutide, tirzepatide, retatrutide, and ${CATALOG_COUNT_ROUNDED} research peptides.`,
+    title,
+    description,
   },
 }
 
