@@ -409,6 +409,14 @@ curl -s https://americanpeptide.com/api/mcp \\
                   change.
                 </li>
                 <li>
+                  Data tools declare an output schema and return{' '}
+                  <code className="font-mono text-[12px]">structuredContent</code>, with the
+                  same data as JSON text. <code className="font-mono text-[12px]">get_peptide</code>{' '}
+                  returns the markdown reference as text and its identifiers (CID, UniProt,
+                  CAS, sequence, links) as structured content. The comparison and
+                  research-area guides are markdown only.
+                </li>
+                <li>
                   <code className="font-mono text-[12px]">search_peptides</code> returns
                   up to {CATALOG_PAGE_DEFAULT} results per call ({CATALOG_PAGE_MAX} with{' '}
                   <code className="font-mono text-[12px]">limit</code>), ordered by slug.
