@@ -36,14 +36,22 @@ Catalog content is licensed CC BY 4.0. Application code and build scripts are
 https://americanpeptide.com/api/mcp
 ```
 
-Streamable HTTP. The tools reuse the catalog and the same grounding executors as the on-site agent. Results include canonical URLs and CC BY 4.0 attribution.
+Streamable HTTP, no key required (a key raises the rate limit). The tools reuse the catalog and the same grounding executors as the on-site agent. Results include canonical URLs and CC BY 4.0 attribution.
+
+| Tools | What they return |
+|---|---|
+| `search_peptides`, `get_peptide`, `get_research_area`, `compare_peptides` | Catalog data. Search pages its results (25 by default, `limit` up to 100, `nextOffset`) and suggests close names when nothing matches. |
+| `search_pubmed`, `search_clinical_trials`, `search_pubchem`, `search_uniprot` | Live lookups. PubMed articles carry publication types and an evidence role (primary, secondary, commentary). Trials are registry records with registered dates. |
+| `analyze_coa`, `reconstitute_vial`, `cost_per_dose`, `screen_blend`, `peptide_half_life` | Deterministic calculators with the `/methods` scope note. |
+
+Every tool is annotated read-only. The tool list is mirrored in `/.well-known/mcp/server-card.json` (`src/lib/mcp-manifest.ts`), and `src/app/api/mcp/route.test.ts` exercises the server over JSON-RPC.
 
 ## Where to go
 
 | Area | Open |
 |---|---|
 | Catalog | `/catalog`, `/catalog/[slug]`, `/research-areas`, `/glossary`, `/synthesis`, `/methodology` |
-| Catalog comparisons and guides | `/catalog/compare`, `/compare/[pair]` |
+| Catalog comparisons and guides | `/comparison-guides`, `/catalog/compare`, `/compare/[pair]` |
 | Research Workspace | `/research-workspace` — sequence alignment and exports, trial monitoring, residue substitutions |
 | Tools directory | `/tools` |
 | Peptide Agent | `/research`, `/research/pass` |
@@ -51,7 +59,7 @@ Streamable HTTP. The tools reuse the catalog and the same grounding executors as
 
 Open **Tools** from the header for the tools directory, or **Catalog** for compound search, categories, comparisons, and Saved Workspace. **PeptideForge** (`/compounds/builder`) is the amino-acid builder with challenges. **Design Lab** (`/tools/design-lab`) calculates properties from pasted or catalog sequences. The Research Workspace retains its shared compare, trial, and substitution views.
 
-**Compare Catalog Peptides** (`/catalog/compare`) now includes the Comparison Guides index. The former `/compare` index redirects there. Individual guides keep their `/compare/[pair]` URLs.
+**Comparison guides** (`/comparison-guides`) lists every curated guide by research topic. The former `/compare` index permanently redirects there. Individual guides keep their `/compare/[pair]` URLs, and **Compare Catalog Peptides** (`/catalog/compare`) compares any custom set.
 
 ## What it is
 
@@ -67,8 +75,10 @@ The agent (`src/lib/agent-tools.ts`, served at `/api/chat`) calls free, key-less
 |---|---|
 | `search_pubchem` | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) — chemical identity, mass, formula |
 | `search_uniprot` | [UniProt](https://www.uniprot.org/) — protein and sequence data |
-| `search_clinical_trials` | [ClinicalTrials.gov v2](https://clinicaltrials.gov/) — trial status and endpoints |
-| `search_pubmed` | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/pmc/tools/developers/) — literature |
+| `search_clinical_trials` | [ClinicalTrials.gov v2](https://clinicaltrials.gov/) — registry records: status, phase, study type, registered dates, whether results are posted |
+| `search_pubmed` | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) — literature, labelled by publication type (trial, review, case report, preprint, retraction) |
+
+Identifiers are checked against each registry's format before a link is built. Publication types describe the article, not whether a study used people, animals or cells.
 
 Successful lookup responses are cached for one hour for ClinicalTrials.gov, six hours for PubMed, and 24 hours for PubChem and UniProt. Upstash shares the cache across instances. A bounded local cache covers development and Redis outages. Upstream calls have timeouts and retry transient failures.
 
@@ -80,12 +90,12 @@ Monographs emit Schema.org `MolecularEntity`, `Dataset`, `BreadcrumbList`, and `
 
 ## Tech stack
 
-- **Framework:** Next.js 16.4 (App Router, Turbopack) · React 19.3 · TypeScript (strict)
+- **Framework:** Next.js 16.5 (App Router, Turbopack) · React 19.3 · TypeScript (strict)
 - **Styling:** Tailwind CSS v4 · Lucide icons · Recharts
 - **AI:** Venice, xAI Grok, and Anthropic Claude via raw `fetch` (no SDK)
 - **MCP:** `mcp-handler` (Streamable HTTP)
 - **Storage:** Upstash Redis (REST) for rate limiting, API keys, and usage, with an in-memory fallback for local dev
-- **Analytics:** Vercel Analytics, Speed Insights, optional GA4
+- **Analytics:** Vercel Analytics, Speed Insights, optional GA4. Events and privacy rules: [docs/discovery-analytics.md](docs/discovery-analytics.md)
 - **Docs/PDF:** `react-markdown` + `remark-gfm` · `pdfjs-dist`
 
 ## Quick start

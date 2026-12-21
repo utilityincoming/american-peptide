@@ -1,8 +1,16 @@
-import { afterEach, expect, it, vi } from 'vitest'
-import { track } from '@vercel/analytics'
-import { trackWhenReady } from './discovery-events'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 vi.mock('@vercel/analytics', () => ({ track: vi.fn() }))
+
+// Tests share a module cache (isolate: false). Another file can load
+// discovery-events with the real SDK first, so load both fresh here.
+let track: typeof import('@vercel/analytics').track
+let trackWhenReady: typeof import('./discovery-events').trackWhenReady
+beforeEach(async () => {
+  vi.resetModules()
+  ;({ track } = await import('@vercel/analytics'))
+  ;({ trackWhenReady } = await import('./discovery-events'))
+})
 
 afterEach(() => {
   vi.useRealTimers()
