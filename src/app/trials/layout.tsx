@@ -3,42 +3,19 @@ import type { Metadata } from 'next'
 const SITE = 'https://americanpeptide.com'
 const url = `${SITE}/trials`
 
-const medicalPageLd = {
+const title = 'Peptide Clinical Trials | Search and Read Study Records'
+const description =
+  'Search ClinicalTrials.gov by peptide, condition or NCT number. Use the STEP 1 example to interpret trial phases, recruitment status and primary endpoints.'
+
+const pageLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Peptide Clinical Trials — ClinicalPulse',
-  description:
-    'Search active and completed clinical trials for research peptides — semaglutide, tirzepatide, retatrutide, BPC-157, and more. Powered by ClinicalTrials.gov.',
+  name: title,
+  description,
   url,
   audience: { '@type': 'Audience', audienceType: 'Researcher' },
-}
-
-const datasetLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Dataset',
-  name: 'Peptide Clinical Trials Index',
-  description:
-    'A searchable index of peptide-related clinical trials drawn from ClinicalTrials.gov, covering GLP-1 agonists, GH secretagogues, healing peptides, melanocortin compounds, and more.',
-  url,
-  keywords: [
-    'peptide clinical trials',
-    'semaglutide trials',
-    'tirzepatide trials',
-    'BPC-157 trials',
-    'research peptides clinical data',
-  ],
-  isAccessibleForFree: true,
-  license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  provider: {
-    '@type': 'Organization',
-    name: 'ClinicalTrials.gov',
-    url: 'https://clinicaltrials.gov',
-  },
-  creator: {
-    '@type': 'Organization',
-    name: 'AmericanPeptide.com',
-    url: SITE,
-  },
+  isBasedOn: 'https://clinicaltrials.gov/',
+  citation: ['https://clinicaltrials.gov/study/NCT03548935', 'https://pubmed.ncbi.nlm.nih.gov/33567185/'],
 }
 
 const breadcrumbLd = {
@@ -49,10 +26,6 @@ const breadcrumbLd = {
     { '@type': 'ListItem', position: 2, name: 'Clinical Trials', item: url },
   ],
 }
-
-const title = 'Peptide Clinical Trials | Research Data & Study Search'
-const description =
-  'Search active and completed peptide clinical trials. Explore study phases, recruitment status and research records sourced from ClinicalTrials.gov.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -80,11 +53,7 @@ export default function TrialsLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalPageLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <script
         type="application/ld+json"

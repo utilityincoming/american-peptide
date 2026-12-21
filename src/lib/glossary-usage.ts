@@ -30,7 +30,46 @@ const analyticalValidation = {
   href: 'https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf',
 }
 
+const studyDesign = {
+  label: 'ClinicalTrials.gov · Study design and outcome measures',
+  href: 'https://clinicaltrials.gov/policy/protocol-definitions',
+}
+const trialReporting = {
+  label: 'CONSORT 2025 · Reporting randomized trials',
+  href: 'https://pubmed.ncbi.nlm.nih.gov/40228499/',
+}
+const stepOne = {
+  label: 'ClinicalTrials.gov · STEP 1 study record and results',
+  href: 'https://clinicaltrials.gov/study/NCT03548935',
+}
+
 export const glossarySources: Partial<Record<string, { label: string; href: string }[]>> = {
+  'clinical-phase': [
+    { label: 'FDA · Phases of clinical research', href: 'https://www.fda.gov/patients/drug-development-process/step-3-clinical-research' },
+    studyDesign,
+  ],
+  endpoint: [studyDesign, stepOne],
+  'randomized-controlled-trial': [studyDesign, trialReporting],
+  placebo: [stepOne, { label: 'STEP 1 · Published trial report', href: 'https://pubmed.ncbi.nlm.nih.gov/33567185/' }],
+  'double-blind': [studyDesign, trialReporting],
+  'adverse-event': [
+    { label: 'FDA · What is a serious adverse event?', href: 'https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event' },
+    { label: 'ClinicalTrials.gov · Results and adverse event definitions', href: 'https://clinicaltrials.gov/policy/results-definitions' },
+  ],
+  'lipid-metabolism': [
+    { label: 'MedlinePlus · Cholesterol levels and lipid panels', href: 'https://medlineplus.gov/lab-tests/cholesterol-levels/' },
+    { label: 'SURPASS-3 MRI · Liver fat and abdominal adipose tissue', href: 'https://pubmed.ncbi.nlm.nih.gov/35468325/' },
+  ],
+  'blood-brain-barrier': [
+    { label: 'Daneman and Prat · The blood–brain barrier', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4292164/' },
+  ],
+  fibroblast: [
+    { label: 'Fibroblasts and their roles in wound healing', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10461395/' },
+  ],
+  telomere: [
+    { label: 'National Human Genome Research Institute · Telomere', href: 'https://www.genome.gov/genetics-glossary/Telomere' },
+    { label: 'Telomere length as a marker of biological age', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7859450/' },
+  ],
   coa: [{
     label: 'ICH Q7 · Certificates of analysis, section 11.4',
     href: 'https://database.ich.org/sites/default/files/Q7_Guideline.pdf',

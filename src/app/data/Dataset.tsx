@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CATALOG_COUNT, PEPTIDES } from '@/lib/peptides'
 import { base, citation, license, releases, title } from './releases'
 
 const formats = [
@@ -16,7 +17,7 @@ export function Dataset({ release }: { release: typeof releases[number] }) {
     '@type': 'DataDownload', name, encodingFormat,
     contentUrl: `${base}/${version}/catalog.${name.toLowerCase()}`,
   }))
-  const description = `All ${count} public API records, including reference entries outside the browse index. Each record links to a monograph and includes research summaries, identifiers and available chemistry.`
+  const description = `Version ${version} contains ${count} public API records captured for this release, including reference entries outside the browse index. Each record links to a monograph and includes research summaries, identifiers and available chemistry.`
   const schema = {
     '@context': 'https://schema.org', '@type': 'Dataset', name: title,
     creator: { '@type': 'Organization', name: 'AmericanPeptide.com' },
@@ -38,6 +39,25 @@ export function Dataset({ release }: { release: typeof releases[number] }) {
         </div>
         <p className="text-sm">JSON contains one array. NDJSON has one record per line. CSV stores arrays as JSON and missing values as <code>null</code>. All files use UTF-8.</p>
       </header>
+      <section className={section} id="coverage">
+        <h2 className={heading}>Why the record counts differ</h2>
+        <dl className="space-y-4">
+          <div>
+            <dt className="font-semibold text-ink">Download · {count} records</dt>
+            <dd>Version {version} preserves the public API records at release. Later additions to the site do not change these files.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">Browse · {CATALOG_COUNT} curated entries</dt>
+            <dd>The <Link className={link} href="/catalog">catalog</Link> lists the current editorial selection.{' '}
+              <Link className={link} href="/compounds#reference-profiles">Additional reference profiles</Link> appear separately in compound lookup.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">Site · {PEPTIDES.length} compound profiles</dt>
+            <dd>The <a className={link} href="/sitemap.xml">sitemap</a> includes individual profiles for both listed and reference records.
+              This count excludes other pages and does not measure how many profiles search engines have indexed.</dd>
+          </div>
+        </dl>
+      </section>
       <section className={section}>
         <h2 className={heading}>Cite this release</h2>
         <blockquote className="break-words border-l-2 border-accent pl-4 text-ink">{citation(version)}</blockquote>

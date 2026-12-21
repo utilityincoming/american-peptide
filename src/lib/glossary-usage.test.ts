@@ -4,6 +4,7 @@ import { GLOSSARY_EXTENDED } from './glossary-extended'
 import {
   getCatalogUsages,
   glossaryPageWords,
+  glossarySources,
   INDEXABLE_GLOSSARY,
   isGlossaryTermIndexable,
   MAX_CATALOG_USAGES,
@@ -19,6 +20,19 @@ describe('glossary explainers', () => {
   it('are keyed only by real glossary slugs', () => {
     const slugs = new Set(GLOSSARY.map((t) => t.slug))
     expect(Object.keys(GLOSSARY_EXTENDED).filter((k) => !slugs.has(k))).toEqual([])
+  })
+
+  it('links research definitions to distinct HTTPS sources and real glossary terms', () => {
+    const slugs = new Set(GLOSSARY.map(t => t.slug))
+    for (const [slug, sources] of Object.entries(glossarySources)) {
+      expect(slugs.has(slug), slug).toBe(true)
+      const urls = sources!.map(source => new URL(source.href))
+      expect(new Set(urls.map(url => url.href)).size, slug).toBe(urls.length)
+      for (const url of urls) expect(url.protocol).toBe('https:')
+    }
+    for (const entry of GLOSSARY.filter(t => t.tool?.href === '/trials#reading-a-trial')) {
+      expect(glossarySources[entry.slug]?.length, entry.slug).toBeGreaterThan(0)
+    }
   })
 
   it('give every current term enough prose to be indexed', () => {

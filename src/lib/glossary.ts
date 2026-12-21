@@ -55,6 +55,8 @@ export interface GlossaryTerm {
   relatedPeptides?: string[]
 }
 
+const trialExample = { href: '/trials#reading-a-trial', label: 'Read the STEP 1 trial example' }
+
 export const GLOSSARY: GlossaryTerm[] = [
   // ── Dosing & Preparation ──────────────────────────────────────────────────
   {
@@ -566,9 +568,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Blood–Brain Barrier',
     abbr: 'BBB',
     category: 'biology',
-    short: 'The selective barrier between blood and brain tissue that restricts most peptides from entering the CNS.',
+    short: 'How the blood–brain barrier controls access to brain tissue and what counts as evidence that a peptide reaches the brain.',
     definition:
-      'The blood–brain barrier (BBB) is formed by tight junctions between the endothelial cells lining cerebral capillaries. It restricts the passage of most large molecules — including most peptides — from blood into brain tissue. BBB permeability is a key determinant of whether a cognitive or neuroprotective peptide can act centrally. Semax and selank are studied in part because of reported CNS activity despite the barrier.',
+      'The blood–brain barrier (BBB) regulates movement between the bloodstream and brain tissue. Cells lining small blood vessels in the brain form tight junctions that restrict passage between them. Transport proteins help control which substances enter or leave.',
     aliases: ['BBB', 'blood brain barrier'],
     relatedTerms: ['bioavailability'],
     relatedAreas: ['cognition-neuroprotection', 'anxiety-mood'],
@@ -892,10 +894,10 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'fibroblast',
     term: 'Fibroblast',
     category: 'biology',
-    short: 'The cell type responsible for synthesizing collagen and extracellular matrix.',
+    short: 'What fibroblasts do in connective tissue and why collagen production in cells is only one part of wound healing.',
     definition:
-      'Fibroblasts are the primary cell type responsible for synthesizing collagen, elastin, and other extracellular matrix components. They are central to wound repair — migrating to injury sites, depositing matrix, and remodeling tissue. Peptide studies often measure fibroblast proliferation and collagen output as healing endpoints.',
-    relatedTerms: ['collagen', 'angiogenesis'],
+      'A fibroblast is a cell that produces and maintains the extracellular matrix, the network of proteins and other material that supports cells in connective tissue. Fibroblasts make collagen and help organize the tissue that forms after an injury.',
+    relatedTerms: ['collagen', 'angiogenesis', 'endpoint'],
     relatedAreas: ['wound-healing'],
     relatedPeptides: ['ghk-cu', 'bpc-157'],
   },
@@ -916,9 +918,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'telomere',
     term: 'Telomere',
     category: 'biology',
-    short: 'Protective caps on chromosomes that shorten with each cell division — a marker of biological aging.',
+    short: 'What telomeres protect, how their length can change during cell division and why a single measurement cannot establish biological age.',
     definition:
-      'Telomeres are repetitive DNA sequences capping chromosome ends that protect them from degradation and fusion. They shorten with each cell division; critically short telomeres trigger senescence or apoptosis. Epitalon is studied in longevity research for reported effects on telomerase activity, though evidence is concentrated in a limited body of literature.',
+      'A telomere is a region of repetitive DNA and associated proteins at the end of a chromosome. Telomeres help protect chromosome ends from damage and prevent them from joining together. In many human cells they tend to shorten as the cells divide.',
     relatedTerms: ['senolytic', 'epigenetic'],
     relatedAreas: ['longevity-aging'],
     relatedPeptides: ['epitalon'],
@@ -1119,10 +1121,10 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'lipid-metabolism',
     term: 'Lipid Metabolism',
     category: 'biology',
-    short: 'The biochemical processes by which fats are synthesized, stored, and broken down.',
+    short: 'How the body stores, transports and uses fats, and why a blood lipid panel and liver fat measurement answer different questions.',
     definition:
-      'Lipid metabolism encompasses fatty-acid synthesis, beta-oxidation, lipolysis, and lipoprotein trafficking. GLP-1 and GIP receptor agonists influence lipid metabolism through multiple mechanisms including reduced hepatic lipid production, increased fatty-acid oxidation, and changes in adipokine signaling. Visceral and hepatic fat reduction are common trial endpoints.',
-    relatedTerms: ['incretin', 'ampk', 'gastric-emptying'],
+      'Lipid metabolism is the set of processes the body uses to make, store, transport and break down fats. Fat tissue stores energy as triglycerides. When the body needs energy, lipolysis releases fatty acids that cells can use as fuel.',
+    relatedTerms: ['incretin', 'ampk', 'gastric-emptying', 'endpoint'],
     relatedAreas: ['weight-loss'],
     relatedPeptides: ['semaglutide', 'tirzepatide', 'tesamorelin'],
   },
@@ -1215,11 +1217,12 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'clinical-phase',
     term: 'Clinical Phase',
     category: 'research',
-    short: 'The staged structure of human clinical trials (Phase 1–4).',
+    short: 'What phases 1 through 4 tell you about a clinical trial, and how phase differs from recruitment status and approval.',
     definition:
-      'Clinical phases describe the staged structure of human trials: Phase 1 assesses safety and dosing, Phase 2 efficacy and side effects, Phase 3 confirmatory efficacy at scale, and Phase 4 post-approval surveillance. AmericanPeptide surfaces trial phases from ClinicalTrials.gov.',
+      'Clinical phase describes the main purpose of a stage of drug research in people. Phase 1 usually focuses on safety and how the body handles a drug. Phase 2 looks for early evidence of benefit and tracks side effects. Phase 3 tests benefit and risk in a larger group. Phase 4 studies take place after approval.',
     aliases: ['phase 1', 'phase 2', 'phase 3', 'trial phase'],
-    relatedTerms: ['fda-approved'],
+    relatedTerms: ['endpoint', 'randomized-controlled-trial', 'fda-approved'],
+    tool: trialExample,
   },
   {
     slug: "fda-approved",
@@ -1236,52 +1239,57 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: "Randomized Controlled Trial",
     abbr: "RCT",
     category: "research",
-    short: "The gold-standard trial design — participants randomly assigned to treatment or control.",
+    short: 'How random assignment, comparison groups and follow-up affect what a randomized controlled trial can tell you.',
     definition:
-      "A randomized controlled trial (RCT) assigns participants by chance to treatment or control groups, controlling for confounders and enabling causal inferences about efficacy. Phase 3 trials are typically large, multicenter RCTs. The STEP, SURMOUNT, and SURPASS series for GLP-1 agonists are examples of large Phase 3 RCTs.",
+      'A randomized controlled trial (RCT) assigns participants to groups by chance. Researchers compare outcomes between groups that receive different interventions. The comparison group might receive a placebo, usual care or another active treatment.',
     aliases: ["RCT", "randomized trial"],
     relatedTerms: ["clinical-phase", "double-blind", "placebo", "endpoint"],
+    tool: trialExample,
   },
   {
     slug: "placebo",
     term: "Placebo",
     category: "research",
-    short: "An inert comparator used in controlled trials to isolate treatment effects.",
+    short: 'What a placebo group helps researchers measure and why a change in that group can have several explanations.',
     definition:
-      "A placebo is an inactive comparator — typically saline injection or sugar pill — administered to the control arm of a trial. Comparing outcomes between the treatment and placebo arms isolates the effect of the drug from expectation, regression to the mean, and other confounders. Placebo-adjusted weight loss is the standard reporting metric in GLP-1 trials.",
+      'A placebo is a comparison intervention designed to resemble the treatment under study while omitting its active component. A placebo control helps researchers estimate the additional effect of the active treatment when groups receive otherwise comparable care.',
     aliases: ["placebo-controlled", "control arm"],
     relatedTerms: ["randomized-controlled-trial", "double-blind"],
+    tool: trialExample,
   },
   {
     slug: "double-blind",
     term: "Double-Blind",
     category: "research",
-    short: "Neither participants nor investigators know who received treatment — the strongest bias control.",
+    short: 'What double-blind means in a study, who can be masked and where to check those roles in a trial record.',
     definition:
-      "In a double-blind trial, neither the participants nor the investigators assessing outcomes know which group received the active treatment. This design prevents performance bias (participants behaving differently if they know their treatment) and detection bias (investigators scoring outcomes differently). Most Phase 3 trials are double-blind, placebo-controlled.",
+      'A double-blind study keeps treatment assignments hidden from two groups of people involved in the trial. These often include participants and investigators. The roles covered by the term vary, so look for the named roles in the methods or registry.',
     aliases: ["double-blinded", "masked"],
     relatedTerms: ["randomized-controlled-trial", "placebo"],
+    tool: trialExample,
   },
   {
     slug: "endpoint",
     term: "Endpoint",
     category: "research",
-    short: "The outcome measured in a clinical trial to assess treatment effect.",
+    short: 'How to read a clinical trial endpoint, distinguish primary and secondary outcomes and check the time of measurement.',
     definition:
-      "An endpoint is a specific, pre-defined outcome measured in a trial to determine whether the intervention is effective. A primary endpoint is the main question the trial is powered to answer (e.g. % body-weight reduction at 68 weeks). Secondary endpoints examine additional outcomes. Surrogate endpoints (e.g. HbA1c) proxy for harder-to-measure clinical outcomes.",
+      'A trial endpoint specifies what researchers measure and when. A primary endpoint addresses a main study question. Secondary endpoints address additional questions. The registry usually lists these under primary and secondary outcome measures, along with the time frame for each.',
     aliases: ["primary endpoint", "secondary endpoint", "surrogate endpoint"],
-    relatedTerms: ["randomized-controlled-trial", "biomarker"],
+    relatedTerms: ['clinical-phase', 'randomized-controlled-trial', 'biomarker', 'adverse-event'],
+    tool: trialExample,
   },
   {
     slug: "adverse-event",
     term: "Adverse Event",
     abbr: "AE",
     category: "research",
-    short: "Any undesirable experience occurring in a trial participant — reported and graded.",
+    short: 'What trial reports mean by an adverse event and how researchers distinguish seriousness, severity and possible causes.',
     definition:
-      "An adverse event (AE) is any undesirable experience in a trial participant, whether or not related to the study drug. AEs are graded by severity (Grade 1–5) and causality. Serious adverse events (SAEs) include death, hospitalization, or permanent harm. Gastrointestinal AEs (nausea, vomiting, diarrhea) are the most commonly reported for GLP-1 agonists.",
+      'An adverse event is an unfavorable medical occurrence during a study. Researchers record events even when their cause is unclear. An event that follows treatment may reflect the underlying condition, an unrelated illness or a treatment effect.',
     aliases: ["AE", "SAE", "serious adverse event", "side effect"],
     relatedTerms: ["clinical-phase", "randomized-controlled-trial"],
+    tool: trialExample,
   },
   {
     slug: "off-label",

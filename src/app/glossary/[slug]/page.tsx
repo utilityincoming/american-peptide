@@ -22,6 +22,20 @@ import { fitTitle } from '@/lib/page-meta'
 
 const SITE = 'https://americanpeptide.com'
 
+const searchTitles: Partial<Record<string, string>> = {
+  pegylation: 'What Does PEGylated Mean? PEGylation',
+  'clinical-phase': 'Clinical Trial Phases 1 to 4 Explained',
+  endpoint: 'Primary and Secondary Trial Endpoints',
+  'randomized-controlled-trial': 'What Is a Randomized Controlled Trial?',
+  placebo: 'What Is a Placebo Group?',
+  'double-blind': 'What Is a Double-Blind Study?',
+  'adverse-event': 'Adverse Events · Serious vs. Severe',
+  'lipid-metabolism': 'Lipid Metabolism and Blood Lipid Tests',
+  'blood-brain-barrier': 'How the Blood–Brain Barrier Works',
+  fibroblast: 'What Fibroblasts Do in Wound Healing',
+  telomere: 'Telomeres, Cell Division and Aging',
+}
+
 interface RouteParams {
   params: Promise<{ slug: string }>
 }
@@ -37,7 +51,7 @@ export async function generateMetadata({
   const term = getGlossaryTerm(slug)
   if (!term) return { title: 'Not Found' }
 
-  const title = slug === 'pegylation' ? 'What Does PEGylated Mean? PEGylation' : `${term.term} — Peptide Glossary`
+  const title = searchTitles[slug] ?? `${term.term} — Peptide Glossary`
   const url = `${SITE}/glossary/${term.slug}`
   return {
     title: fitTitle(title),
