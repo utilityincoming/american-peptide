@@ -4,6 +4,7 @@
 //   HEADERS_SMOKE_ORIGIN=https://americanpeptide.com node scripts/smoke-headers.mjs
 //   HEADERS_SMOKE_BYPASS=<secret> HEADERS_SMOKE_ORIGIN=https://<preview>.vercel.app …
 //     (a Vercel Protection Bypass for Automation secret, for protected previews)
+//   SMOKE_EDGE_HEADER="<name>: <value>" …  (lets the request past Cloudflare; see smoke-edge.mjs)
 //
 // The header set is declared once, in next.config.ts headers() on '/(.*)'.
 // This checks it actually reaches every KIND of response: static and SSG pages,
@@ -13,11 +14,24 @@
 // next.config headers is exactly how a header set silently goes missing.
 
 import { readFileSync } from 'node:fs'
+import { edgeChallengeMessage, edgeHeaders, isEdgeChallenge } from './smoke-edge.mjs'
 
 const origin = (process.env.HEADERS_SMOKE_ORIGIN ?? 'http://localhost:3000').replace(/\/$/, '')
 const local = /^http:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(origin)
 const bypass = process.env.HEADERS_SMOKE_BYPASS
-const baseHeaders = bypass ? { 'x-vercel-protection-bypass': bypass } : {}
+const baseHeaders = { ...edgeHeaders(), ...(bypass ? { 'x-vercel-protection-bypass': bypass } : {}) }
+
+// A Cloudflare challenge in front of the site would make every check below
+// report the challenge page's headers. Probe once and stop with one clear error.
+{
+  const probe = await fetch(origin + '/', { redirect: 'manual', headers: baseHeaders })
+  await probe.body?.cancel()
+  if (isEdgeChallenge(probe.status, (n) => probe.headers.get(n))) {
+    console.error(edgeChallengeMessage(origin + '/'))
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=Blocked by Cloudflare challenge::${origin} answered with a Cloudflare challenge; no headers were checked.`)
+    process.exit(1)
+  }
+}
 
 // `next start` answers next.config redirects() before headers() applies, so a
 // local server sends them bare; Vercel applies the header set to them (checked
