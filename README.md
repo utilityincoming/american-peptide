@@ -44,7 +44,7 @@ Streamable HTTP, no key required (a key raises the rate limit). The tools reuse 
 | `search_pubmed`, `search_clinical_trials`, `search_pubchem`, `search_uniprot` | Live lookups. PubMed articles carry publication types and an evidence role (primary, secondary, commentary). Trials are registry records with registered dates. |
 | `analyze_coa`, `reconstitute_vial`, `cost_per_dose`, `screen_blend`, `peptide_half_life` | Deterministic calculators with the `/methods` scope note. |
 
-Every tool is annotated read-only. The tool list is mirrored in `/.well-known/mcp/server-card.json` (`src/lib/mcp-manifest.ts`), and `src/app/api/mcp/route.test.ts` exercises the server over JSON-RPC.
+Every tool is annotated read-only. Data tools declare an output schema (`src/lib/mcp-output.ts`) and return `structuredContent` alongside the JSON text; `get_peptide` pairs its markdown with structured identifiers. `compare_peptides` and `get_research_area` are markdown only. The tool list is mirrored in `/.well-known/mcp/server-card.json` (`src/lib/mcp-manifest.ts`), and `src/app/api/mcp/route.test.ts` exercises the server over JSON-RPC.
 
 ## Where to go
 

@@ -166,3 +166,124 @@ describe('MCP server over JSON-RPC', () => {
     expect(JSON.parse(refused.content[0].text).code).toBe('invalid_input')
   })
 })
+
+type StructuredResult = ToolResult & { structuredContent?: Record<string, unknown> }
+
+// The SDK turns a result that fails its output schema into a tool error with
+// this text. No real input may ever produce it.
+function expectValid(r: StructuredResult, label: string) {
+  expect(r.content[0].text, label).not.toMatch(/Output validation error/)
+  if (!r.isError) expect(r.structuredContent, label).toBeTypeOf('object')
+}
+
+describe('MCP structured output', () => {
+  const MARKDOWN_ONLY = ['compare_peptides', 'get_research_area']
+
+  it('advertises an object output schema for every data tool', async () => {
+    const { message } = await rpc('tools/list')
+    for (const tool of message.result.tools as { name: string; outputSchema?: { type: string } }[]) {
+      if (MARKDOWN_ONLY.includes(tool.name)) expect(tool.outputSchema, tool.name).toBeUndefined()
+      else expect(tool.outputSchema?.type, tool.name).toBe('object')
+    }
+  })
+
+  it('sends the same data as structured content and as JSON text', async () => {
+    const results: [string, StructuredResult][] = [
+      ['search', await call('search_peptides', { query: 'glp', limit: 3 })],
+      ['cost', await call('cost_per_dose', { vial_mg: 5, dose_mcg: 250 })],
+      ['reconstitution', await call('reconstitute_vial', { vial_mg: 5, dose_mcg: 250, water_ml: 2 })],
+      ['half-life', await call('peptide_half_life', { name: 'semaglutide', interval_hours: 168 })],
+      ['coa', await call('analyze_coa', { text: 'Peptide: BPC-157\nPurity (HPLC): 99.1%\nLot 123' })],
+    ]
+    for (const [label, r] of results) {
+      expectValid(r, label)
+      expect(r.isError, label).toBeFalsy()
+      expect(r.structuredContent, label).toEqual(JSON.parse(r.content[0].text))
+    }
+  })
+
+  it('pairs the markdown reference with machine-readable identifiers', async () => {
+    const r: StructuredResult = await call('get_peptide', { slug: 'semaglutide' })
+    expectValid(r, 'get_peptide')
+    expect(r.content[0].text).toMatch(/^#/m)
+    expect(r.structuredContent).toMatchObject({
+      license: 'CC BY 4.0',
+      slug: 'semaglutide',
+      pubchemCid: expect.any(Number),
+      links: {
+        profile: 'https://americanpeptide.com/catalog/semaglutide',
+        markdown: 'https://americanpeptide.com/catalog/semaglutide.md',
+        pubchem: expect.stringMatching(/^https:\/\/pubchem\.ncbi\.nlm\.nih\.gov\/compound\/\d+$/),
+      },
+    })
+  })
+
+  it('answers a lookup with no match as an empty structured result', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ esearchresult: { idlist: [] } }))
+      .mockResolvedValueOnce(Response.json({ studies: [] }))
+      .mockResolvedValueOnce(Response.json({ results: [] })))
+    const pubmed: StructuredResult = await call('search_pubmed', { query: 'structured empty pubmed fixture' })
+    const trials: StructuredResult = await call('search_clinical_trials', { query: 'structured empty trials fixture' })
+    const uniprot: StructuredResult = await call('search_uniprot', { query: 'structured empty uniprot fixture' })
+    for (const r of [pubmed, trials, uniprot]) expectValid(r, 'empty lookup')
+    expect(pubmed.structuredContent).toMatchObject({ source: 'PubMed', count: 0, articles: [], message: expect.stringMatching(/No PubMed results/) })
+    expect(trials.structuredContent).toMatchObject({ source: 'ClinicalTrials.gov', count: 0, studies: [] })
+    expect(uniprot.structuredContent).toMatchObject({ source: 'UniProt', count: 0, entries: [] })
+  })
+
+  it('validates lookups whose upstream fields are missing or oddly typed', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ esearchresult: { idlist: ['12345678'] } }))
+      .mockResolvedValueOnce(Response.json({ result: { 12345678: { title: 42, authors: [{}, { name: 'A B' }] } } }))
+      .mockResolvedValueOnce(Response.json({ studies: [{ protocolSection: { designModule: { phases: 'PHASE1' } } }] }))
+      .mockResolvedValueOnce(Response.json({ results: [{ sequence: { length: '9' }, genes: 'x' }] }))
+      .mockResolvedValueOnce(Response.json({ IdentifierList: { CID: [5311] } }))
+      .mockResolvedValueOnce(Response.json({ PropertyTable: { Properties: [{ MolecularWeight: 1419.5 }] } })))
+    const pubmed: StructuredResult = await call('search_pubmed', { query: 'structured odd pubmed fixture' })
+    const trials: StructuredResult = await call('search_clinical_trials', { query: 'structured odd trials fixture' })
+    const uniprot: StructuredResult = await call('search_uniprot', { query: 'structured odd uniprot fixture' })
+    const pubchem: StructuredResult = await call('search_pubchem', { name: 'structured odd pubchem fixture' })
+    for (const r of [pubmed, trials, uniprot, pubchem]) {
+      expectValid(r, 'odd lookup')
+      expect(r.isError).toBeFalsy()
+    }
+    expect((pubmed.structuredContent!.articles as { title: unknown; authors: unknown }[])[0]).toMatchObject({ title: null, authors: ['A B'] })
+    expect((trials.structuredContent!.studies as { phases: unknown }[])[0].phases).toEqual([])
+    expect(pubchem.structuredContent).toMatchObject({ cid: 5311, molecularWeight: '1419.5' })
+  })
+
+  it('validates every catalog record through get_peptide, half-life, reconstitution and blends', async () => {
+    let structuredCalls = 0
+    for (const [i, p] of PEPTIDES.entries()) {
+      const partner = PEPTIDES[(i + 1) % PEPTIDES.length]
+      const results: [string, StructuredResult][] = [
+        ['get_peptide', await call('get_peptide', { slug: p.slug })],
+        ['peptide_half_life', await call('peptide_half_life', { name: p.slug, interval_hours: 24, elapsed_hours: 12 })],
+        ['reconstitute_vial', await call('reconstitute_vial', { vial_mg: 5, dose_mcg: 250, water_ml: 2, peptide: p.slug })],
+        ['screen_blend', await call('screen_blend', {
+          peptides: [{ slug: p.slug, mass_mg: 5, dose_mcg: 250 }, { slug: partner.slug, mass_mg: 10, dose_mcg: 500 }],
+          water_ml: 2,
+        })],
+      ]
+      for (const [tool, r] of results) {
+        expectValid(r, `${tool} ${p.slug}`)
+        if (!r.isError) structuredCalls++
+      }
+    }
+    // get_peptide, reconstitution and blends answer for every record.
+    expect(structuredCalls).toBeGreaterThanOrEqual(PEPTIDES.length * 3)
+  })
+
+  it('validates search pages for every category and research area', async () => {
+    const { message } = await rpc('tools/list')
+    const search = (message.result.tools as { name: string; inputSchema: { properties: Record<string, { enum?: string[] }> } }[])
+      .find((t) => t.name === 'search_peptides')!
+    for (const category of search.inputSchema.properties.category.enum!) {
+      expectValid(await call('search_peptides', { category, limit: 100 }), category)
+    }
+    for (const area of search.inputSchema.properties.research_area.enum!) {
+      expectValid(await call('search_peptides', { research_area: area, limit: 100 }), area)
+    }
+  })
+})

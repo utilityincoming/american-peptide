@@ -18,6 +18,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { cachedLookup } from '@/lib/kv'
 import { pubchemFetch } from '@/lib/pubchem-fetch'
 import { readJsonCapped, JsonTooLarge } from '@/lib/json-capped'
+import { IDENTIFIER_PATTERNS, recordUrl } from '@/lib/record-links'
 import { evidenceRole, meaningfulPublicationTypes, publicationGroup, publicationLabel } from '@/lib/publication-types'
 
 export interface AgentTool {
@@ -304,22 +305,8 @@ function pick(obj: unknown, ...keys: (string | number)[]): unknown {
   return cur
 }
 
-// Canonical record links are built only from identifiers that have the
-// registry's shape, so a malformed upstream value never becomes a citation.
-export const IDENTIFIER_PATTERNS = {
-  pmid: /^[1-9]\d{0,8}$/,
-  nct: /^NCT\d{8}$/,
-  uniprot: /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/,
-  cid: /^[1-9]\d{0,11}$/,
-} as const
-
-function canonicalUrl(kind: keyof typeof IDENTIFIER_PATTERNS, id: unknown): string | null {
-  const value = typeof id === 'number' ? String(id) : id
-  if (typeof value !== 'string' || !IDENTIFIER_PATTERNS[kind].test(value)) return null
-  if (kind === 'pmid') return `https://pubmed.ncbi.nlm.nih.gov/${value}/`
-  if (kind === 'nct') return `https://clinicaltrials.gov/study/${value}`
-  if (kind === 'uniprot') return `https://www.uniprot.org/uniprotkb/${value}`
-  return `https://pubchem.ncbi.nlm.nih.gov/compound/${value}`
+function text(value: unknown): string | null {
+  return typeof value === 'string' && value ? value : null
 }
 
 function stringList(value: unknown): string[] {
@@ -333,7 +320,8 @@ async function searchPubchem(name: string): Promise<string> {
   const cidData = await fetchPubchemJson(
     `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${enc}/cids/JSON`,
   )
-  const cid = pick(cidData, 'IdentifierList', 'CID', 0)
+  const rawCid = pick(cidData, 'IdentifierList', 'CID', 0)
+  const cid = Number.isSafeInteger(rawCid) && (rawCid as number) > 0 ? (rawCid as number) : null
   if (cid == null) return `No PubChem compound found for "${name}".`
   const props = await fetchPubchemJson(
     `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${cid}/property/MolecularFormula,MolecularWeight,IUPACName,CanonicalSMILES/JSON`,
@@ -342,12 +330,13 @@ async function searchPubchem(name: string): Promise<string> {
   return JSON.stringify({
     source: 'PubChem',
     cid,
-    molecularFormula: p?.MolecularFormula ?? null,
-    molecularWeight: p?.MolecularWeight ?? null,
-    iupacName: p?.IUPACName ?? null,
-    smiles: p?.CanonicalSMILES ?? null,
+    molecularFormula: text(p?.MolecularFormula),
+    // PubChem sends the weight as a decimal string.
+    molecularWeight: typeof p?.MolecularWeight === 'number' ? String(p.MolecularWeight) : text(p?.MolecularWeight),
+    iupacName: text(p?.IUPACName),
+    smiles: text(p?.CanonicalSMILES),
     recordType: 'database record',
-    url: canonicalUrl('cid', cid),
+    url: recordUrl('cid', cid),
   })
 }
 
@@ -368,11 +357,11 @@ async function searchTrials(query: string): Promise<string> {
         const nctId = typeof id === 'string' ? id : null
         return {
           nctId,
-          title: pick(s, 'protocolSection', 'identificationModule', 'briefTitle') ?? null,
+          title: text(pick(s, 'protocolSection', 'identificationModule', 'briefTitle')),
           // INTERVENTIONAL, OBSERVATIONAL or EXPANDED_ACCESS, as registered.
-          studyType: pick(s, 'protocolSection', 'designModule', 'studyType') ?? null,
-          status: pick(s, 'protocolSection', 'statusModule', 'overallStatus') ?? null,
-          phases: pick(s, 'protocolSection', 'designModule', 'phases') ?? null,
+          studyType: text(pick(s, 'protocolSection', 'designModule', 'studyType')),
+          status: text(pick(s, 'protocolSection', 'statusModule', 'overallStatus')),
+          phases: stringList(pick(s, 'protocolSection', 'designModule', 'phases')),
           conditions: stringList(pick(s, 'protocolSection', 'conditionsModule', 'conditions')).slice(0, 5),
           // Study dates come from the sponsor's registration and may be
           // estimates; lastUpdated is when the record itself last changed.
@@ -382,7 +371,7 @@ async function searchTrials(query: string): Promise<string> {
           hasResults: typeof pick(s, 'hasResults') === 'boolean' ? pick(s, 'hasResults') : null,
           // Canonical link, for parity with the PubChem/PubMed tools — gives the
           // model a verifiable URL to cite so it surfaces the NCT id, not just a title.
-          url: canonicalUrl('nct', nctId),
+          url: recordUrl('nct', nctId),
         }
       })
     : []
@@ -415,19 +404,17 @@ async function searchPubmed(query: string): Promise<string> {
     const types = meaningfulPublicationTypes(stringList(r?.pubtype))
     return {
       pmid: id,
-      title: r?.title ?? null,
-      source: r?.source ?? null,
+      title: text(r?.title),
+      source: text(r?.source),
       // Journal publication date, not the date the study ran.
-      pubdate: r?.pubdate ?? null,
+      pubdate: text(r?.pubdate),
       publicationTypes: types,
       publicationLabel: publicationLabel(types),
       publicationGroup: publicationGroup(types),
       evidenceRole: evidenceRole(types),
       ...(types.includes('Retracted Publication') ? { retracted: true } : {}),
-      authors: Array.isArray(authors)
-        ? authors.slice(0, 4).map((a) => (a as Record<string, unknown>).name)
-        : null,
-      url: canonicalUrl('pmid', id),
+      authors: stringList(Array.isArray(authors) ? authors.map((a) => pick(a, 'name')) : []).slice(0, 4),
+      url: recordUrl('pmid', id),
     }
   })
   return JSON.stringify({
@@ -450,7 +437,7 @@ async function searchUniprot(query: string): Promise<string> {
   const results = pick(data, 'results')
   const entries = Array.isArray(results)
     ? results.slice(0, 3).map((r) => {
-        const acc = pick(r, 'primaryAccession') as string | undefined
+        const acc = text(pick(r, 'primaryAccession'))
         let functionText: string | null = null
         const comments = pick(r, 'comments')
         if (Array.isArray(comments)) {
@@ -459,18 +446,18 @@ async function searchUniprot(query: string): Promise<string> {
           if (typeof t === 'string') functionText = t.slice(0, 400)
         }
         const seq = pick(r, 'sequence', 'value')
+        const length = pick(r, 'sequence', 'length')
         return {
-          accession: acc ?? null,
+          accession: acc,
           name:
-            (pick(r, 'proteinDescription', 'recommendedName', 'fullName', 'value') as string) ??
-            (pick(r, 'uniProtkbId') as string) ??
-            null,
-          gene: pick(r, 'genes', 0, 'geneName', 'value') ?? null,
-          organism: pick(r, 'organism', 'scientificName') ?? null,
-          length: pick(r, 'sequence', 'length') ?? null,
+            text(pick(r, 'proteinDescription', 'recommendedName', 'fullName', 'value')) ??
+            text(pick(r, 'uniProtkbId')),
+          gene: text(pick(r, 'genes', 0, 'geneName', 'value')),
+          organism: text(pick(r, 'organism', 'scientificName')),
+          length: typeof length === 'number' ? length : null,
           function: functionText,
           sequence: typeof seq === 'string' ? (seq.length > 120 ? seq.slice(0, 120) + '…' : seq) : null,
-          url: canonicalUrl('uniprot', acc),
+          url: recordUrl('uniprot', acc),
         }
       })
     : []

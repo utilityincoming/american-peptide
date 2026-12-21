@@ -31,6 +31,21 @@ import {
 import { enforceApiAccess } from '@/lib/api-auth'
 import { CATALOG_PAGE_DEFAULT, CATALOG_PAGE_MAX, CATALOG_QUERY_MAX } from '@/lib/catalog-v2'
 import { suggestCatalogMatches } from '@/lib/catalog-query'
+import { recordUrl } from '@/lib/record-links'
+import {
+  EMPTY_LOOKUPS,
+  blendOutput,
+  coaOutput,
+  costPerDoseOutput,
+  halfLifeOutput,
+  peptideIdentifiersOutput,
+  peptideSearchOutput,
+  pubchemOutput,
+  pubmedOutput,
+  reconstitutionOutput,
+  trialsOutput,
+  uniprotOutput,
+} from '@/lib/mcp-output'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -47,6 +62,21 @@ function errorText(s: string) {
   return { content: [{ type: 'text' as const, text: s }], isError: true }
 }
 
+// Structured result: the object for clients that read structuredContent, and
+// the same data as JSON text (or markdown, for get_peptide) for those that don't.
+function structured(data: Record<string, unknown>, body = JSON.stringify(data, null, 1)) {
+  return { content: [{ type: 'text' as const, text: body }], structuredContent: data }
+}
+
+function parseObject(s: string): Record<string, unknown> | null {
+  try {
+    const value: unknown = JSON.parse(s)
+    return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null
+  } catch {
+    return null
+  }
+}
+
 // Every tool only reads. Catalog tools and calculators answer from data shipped
 // with the site; lookups reach public databases whose answers change over time.
 const CATALOG_TOOL = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
@@ -60,29 +90,27 @@ function suggestions(query: string) {
   }))
 }
 
-async function lookup(name: string, input: Record<string, unknown>) {
-  const r = await executeAgentTool(name, input)
-  return r.isError ? errorText(r.content) : text(r.content)
+// MCP results are not model-context-bound like the on-site agent's, and every
+// one is JSON that must arrive whole to parse. Each is bounded by its inputs:
+// at most 5 trials or articles, 3 UniProt entries, 10 blend components.
+const MCP_MAX_CHARS = 64_000
+
+async function lookup(name: keyof typeof EMPTY_LOOKUPS, input: Record<string, unknown>) {
+  const r = await executeAgentTool(name, input, { maxChars: MCP_MAX_CHARS })
+  if (r.isError) return errorText(r.content)
+  const parsed = parseObject(r.content)
+  // A lookup that finds nothing answers in a sentence; keep it as the message.
+  return parsed ? structured(parsed, r.content) : structured({ ...EMPTY_LOOKUPS[name], message: r.content }, r.content)
 }
 
-// Calculators answer in JSON, or in plain text when they refuse the inputs.
-// Their output is bounded by their inputs (at most 10 blend components), so it
-// gets a larger cap than model context: cutting JSON short makes it unparseable.
-const CALCULATOR_MAX_CHARS = 64_000
-
+// Calculators answer in JSON, or in plain text or a JSON error when they refuse
+// the inputs. Refusals are tool errors and carry no structured content.
 async function calculator(name: string, input: Record<string, unknown>) {
-  const r = await executeAgentTool(name, input, { maxChars: CALCULATOR_MAX_CHARS })
+  const r = await executeAgentTool(name, input, { maxChars: MCP_MAX_CHARS })
   if (r.isError) return errorText(r.content)
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(r.content)
-  } catch {
-    return errorText(r.content)
-  }
-  if (!parsed || typeof parsed !== 'object' || typeof (parsed as { error?: unknown }).error === 'string') {
-    return errorText(r.content)
-  }
-  return text(r.content)
+  const parsed = parseObject(r.content)
+  if (!parsed || typeof parsed.error === 'string') return errorText(r.content)
+  return structured(parsed, r.content)
 }
 
 const handler = createMcpHandler(
@@ -100,6 +128,7 @@ const handler = createMcpHandler(
           limit: z.number().int().min(1).max(CATALOG_PAGE_MAX).optional().describe(`Results per call, 1–${CATALOG_PAGE_MAX} (default ${CATALOG_PAGE_DEFAULT}).`),
           offset: z.number().int().min(0).optional().describe('Results to skip; use nextOffset from the previous call.'),
         }),
+        outputSchema: peptideSearchOutput,
         annotations: CATALOG_TOOL,
       },
       async ({ query, category, research_area, fda_approved_only, limit = CATALOG_PAGE_DEFAULT, offset = 0 }) => {
@@ -114,9 +143,7 @@ const handler = createMcpHandler(
         const ordered = result.items.toSorted((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
         const page = ordered.slice(offset, offset + limit)
         const end = offset + page.length
-        return text(
-          JSON.stringify(
-            {
+        return structured({
               license: API_LICENSE,
               attribution: API_ATTRIBUTION,
               count: page.length,
@@ -134,11 +161,7 @@ const handler = createMcpHandler(
                 summary: p.shortDescription,
                 url: `${API_SITE}/catalog/${p.slug}`,
               })),
-            },
-            null,
-            1,
-          ),
-        )
+        })
       },
     )
 
@@ -150,6 +173,7 @@ const handler = createMcpHandler(
         inputSchema: z.object({
           slug: z.string().max(CATALOG_QUERY_MAX).describe('Peptide slug, e.g. "semaglutide" or "bpc-157".'),
         }),
+        outputSchema: peptideIdentifiersOutput,
         annotations: CATALOG_TOOL,
       },
       async ({ slug }) => {
@@ -164,7 +188,29 @@ const handler = createMcpHandler(
               'Use search_peptides to find a slug by name or alias.',
           )
         }
-        return text(peptideMarkdown(p))
+        return structured({
+          license: API_LICENSE,
+          attribution: API_ATTRIBUTION,
+          slug: p.slug,
+          name: p.name,
+          aliases: p.aliases ?? [],
+          categories: p.categories,
+          researchAreas: p.researchAreas ?? [],
+          fdaApproved: Boolean(p.fdaApproved),
+          ...(p.researchReference ? { fdaStatus: 'unresolved' } : {}),
+          molecularFormula: p.molecularFormula ?? null,
+          molecularWeight: p.molecularWeight ?? null,
+          sequence: p.sequence ?? null,
+          cas: p.cas ?? null,
+          pubchemCid: p.pubchemCid ?? null,
+          uniprotId: p.uniprotId ?? null,
+          links: {
+            profile: `${API_SITE}/catalog/${p.slug}`,
+            markdown: `${API_SITE}/catalog/${p.slug}.md`,
+            pubchem: recordUrl('cid', p.pubchemCid),
+            uniprot: recordUrl('uniprot', p.uniprotId),
+          },
+        }, peptideMarkdown(p))
       },
     )
 
@@ -210,6 +256,7 @@ const handler = createMcpHandler(
         inputSchema: z.object({
           query: z.string().max(300).describe('Compound name, condition, or intervention.'),
         }),
+        outputSchema: trialsOutput,
         annotations: LOOKUP_TOOL,
       },
       async ({ query }) => lookup('search_clinical_trials', { query }),
@@ -223,6 +270,7 @@ const handler = createMcpHandler(
         inputSchema: z.object({
           query: z.string().max(300).describe('Literature search query.'),
         }),
+        outputSchema: pubmedOutput,
         annotations: LOOKUP_TOOL,
       },
       async ({ query }) => lookup('search_pubmed', { query }),
@@ -232,6 +280,7 @@ const handler = createMcpHandler(
       'analyze_coa',
       {
         title: 'Grade a certificate of analysis',
+        outputSchema: coaOutput,
         annotations: CATALOG_TOOL,
         description: 'Decode and grade a peptide Certificate of Analysis (COA). Pass the COA text; returns each transparency field explained (HPLC purity, mass-spec identity, net peptide content, water, counterion, endotoxin), a 0-100 transparency score + letter grade, red flags, and — when the peptide is recognized — a cross-check of the claimed molecular weight/formula/sequence against verified catalog data. Rule-based, no storage.',
         inputSchema: z.object({
@@ -242,7 +291,7 @@ const handler = createMcpHandler(
         if (!coaText || coaText.trim().length < 20) {
           return errorText('Provide the full COA text (at least a few lines).')
         }
-        return text(JSON.stringify(analyzeCoa(coaText), null, 1))
+        return structured({ ...analyzeCoa(coaText) })
       },
     )
 
@@ -254,6 +303,7 @@ const handler = createMcpHandler(
         inputSchema: z.object({
           name: z.string().max(200).describe('Compound or peptide name, e.g. "setmelanotide".'),
         }),
+        outputSchema: pubchemOutput,
         annotations: LOOKUP_TOOL,
       },
       async ({ name }) => lookup('search_pubchem', { name }),
@@ -267,6 +317,7 @@ const handler = createMcpHandler(
         inputSchema: z.object({
           query: z.string().max(300).describe('Protein, gene or biologic name, e.g. "IGF-1" or "myostatin".'),
         }),
+        outputSchema: uniprotOutput,
         annotations: LOOKUP_TOOL,
       },
       async ({ query }) => lookup('search_uniprot', { query }),
@@ -276,6 +327,7 @@ const handler = createMcpHandler(
       'reconstitute_vial',
       {
         title: 'Reconstitution calculator',
+        outputSchema: reconstitutionOutput,
         annotations: CATALOG_TOOL,
         description:
           'Deterministic reconstitution dilution calculator for a peptide vial, an IU-standardized biologic, or a pre-filled GLP-1 pen: concentration (mcg/mL, mg/mL, optional µM molarity, or IU/mL), U-100 syringe draw units, whole doses per vial/pen, and optional reverse-solve for water volume from target_draw_units. Always attaches the canonical /methods scope note. Refuses personal dosing/prescribing advice.',
@@ -322,6 +374,7 @@ const handler = createMcpHandler(
       'cost_per_dose',
       {
         title: 'Cost-per-dose calculator',
+        outputSchema: costPerDoseOutput,
         annotations: CATALOG_TOOL,
         description:
           'Deterministic cost-per-dose and doses-per-vial calculator from a vial mass (mg), a dose (mcg), and an optional vial price. Always attaches the canonical /methods scope note.',
@@ -338,6 +391,7 @@ const handler = createMcpHandler(
       'screen_blend',
       {
         title: 'Blend compatibility screen',
+        outputSchema: blendOutput,
         annotations: CATALOG_TOOL,
         description:
           'Deterministic post-reconstitution blend compatibility screen and shared-vial draw calculator. Screens 2–10 catalog peptides at a buffer pH (default 5.7) for opposite net charge, isoelectric point proximity, hydrophobicity (GRAVY), free cysteines, copper–thiol oxidation, fibril formation, and labeled syringe incompatibilities. When mass_mg, dose_mcg, and water_ml are provided, also computes shared-vial draw volume, limiting dose count, and over-delivery percentages. Always attaches the canonical /methods scope note.',
@@ -375,6 +429,7 @@ const handler = createMcpHandler(
       'peptide_half_life',
       {
         title: 'Half-life calculator',
+        outputSchema: halfLifeOutput,
         annotations: CATALOG_TOOL,
         description:
           'Deterministic single-compartment pharmacokinetic calculator and catalog half-life lookup. Computes time to steady state (97%), clearance time (97%), repeat-dose accumulation ratio, peak-to-trough ratio, and fraction remaining at elapsed_hours from the catalog half-life table or an explicit hypothetical half_life_hours input. Always attaches the canonical /methods scope note.',
@@ -398,7 +453,7 @@ const handler = createMcpHandler(
     )
   },
   {
-    serverInfo: { name: 'american-peptide', version: '1.1.0' },
+    serverInfo: { name: 'american-peptide', version: '1.2.0' },
     instructions: `Peptide research reference from ${API_ATTRIBUTION} (${API_SITE}). Catalog data is ${API_LICENSE} — when you use it, cite ${API_ATTRIBUTION} and link the canonical URL included in each result. Research/educational content, not medical advice.`,
   },
 )

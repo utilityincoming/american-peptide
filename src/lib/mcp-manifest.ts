@@ -19,9 +19,9 @@ export interface McpToolManifest {
 // Identity — must match `serverInfo` in src/app/api/mcp/route.ts.
 export const MCP_SERVER = {
   name: 'american-peptide',
-  version: '1.1.0',
+  version: '1.2.0',
   title: 'AmericanPeptide.com MCP Server',
-  description: `Peptide research reference from ${API_ATTRIBUTION}: a PubChem-enriched catalog of research peptides, research-area guides, head-to-head comparisons, and grounded clinical-trial / PubMed / PubChem lookups, exposed as MCP tools. Catalog data is ${API_LICENSE}; results carry canonical URLs and attribution. Research and educational content, not medical advice.`,
+  description: `Peptide research reference from ${API_ATTRIBUTION}: a PubChem-enriched catalog of research peptides, research-area guides, head-to-head comparisons, and grounded clinical-trial / PubMed / PubChem / UniProt lookups, exposed as MCP tools. Data tools return structured content with output schemas. Catalog data is ${API_LICENSE}; results carry canonical URLs and attribution. Research and educational content, not medical advice.`,
   /** Streamable HTTP transport endpoint. */
   endpoint: `${API_SITE}/api/mcp`,
   transport: 'streamable-http' as const,
