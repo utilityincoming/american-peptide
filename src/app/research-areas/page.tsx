@@ -10,16 +10,18 @@ import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 
+const title = 'Peptide Research by Topic | Studies, Data & Evidence'
+const description =
+  'Explore peptide research across metabolism, cognition, longevity and tissue repair. Review mechanisms, published studies and supporting scientific evidence.'
+
 export const metadata: Metadata = {
-  title: 'Peptide Research Areas — Indication Guide',
-  description:
-    'Browse research peptides by what they’re studied for — weight loss, wound healing, cognition, longevity, growth hormone, immune modulation, and more. Mechanism, references, and catalog entries for each indication.',
+  title: { absolute: title },
+  description,
   alternates: { canonical: `${SITE}/research-areas` },
   openGraph: {
     images: [{ ...SITE_SHARE_IMAGE, url: '/research-areas/opengraph-image', alt: 'Peptide Research Areas' }],
-    title: 'Peptide Research Areas — Indication Guide',
-    description:
-      'Browse research peptides by indication: weight loss, wound healing, cognition, longevity, growth hormone, immune modulation, and more.',
+    title,
+    description,
     url: `${SITE}/research-areas`,
     type: 'website',
   },

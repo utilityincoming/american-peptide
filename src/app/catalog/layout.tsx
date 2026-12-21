@@ -5,18 +5,17 @@ import LegacyArrivalNotice from '@/components/LegacyArrivalNotice'
 
 const SITE = 'https://americanpeptide.com'
 
+const title = 'Peptide Catalog | Research Peptides, Data & Structures'
+const description =
+  `Explore ${CATALOG_COUNT_ROUNDED} research peptides, compare molecular structures, review clinical evidence and filter compounds by research area and regulatory status.`
+
 export const metadata: Metadata = {
-  title: {
-    default: `Peptide Catalog — ${CATALOG_COUNT_ROUNDED} Research Compounds`,
-    template: SUBPAGE_TITLE_TEMPLATE,
-  },
-  description:
-    `Browse ${CATALOG_COUNT_ROUNDED} research peptides — GLP-1 agonists, healing peptides, nootropics, longevity compounds, and more. Filter by category, indication, and FDA status. Free open reference.`,
+  title: { absolute: title, template: SUBPAGE_TITLE_TEMPLATE },
+  description,
   alternates: { canonical: `${SITE}/catalog` },
   openGraph: {
-    title: `Peptide Catalog — ${CATALOG_COUNT_ROUNDED} Research Compounds`,
-    description:
-      `Browse ${CATALOG_COUNT_ROUNDED} research peptides by category, indication, and FDA status — semaglutide, tirzepatide, BPC-157, and more. Free open reference.`,
+    title,
+    description,
     url: `${SITE}/catalog`,
     type: 'website',
   },
