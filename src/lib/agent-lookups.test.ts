@@ -91,3 +91,93 @@ describe('agent lookups', () => {
     }
   })
 })
+
+describe('lookup provenance', () => {
+  it('labels PubMed articles by publication type and drops malformed PMIDs', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json({ esearchresult: { idlist: ['33567185', '36578889', 'PMC123', '0'] } }))
+      .mockResolvedValueOnce(Response.json({
+        result: {
+          33567185: { title: 'Once-Weekly Semaglutide', source: 'N Engl J Med', pubdate: '2021 Mar 18', pubtype: ['Journal Article', 'Randomized Controlled Trial'] },
+          36578889: { title: 'A meta-analysis', source: 'J Fixture', pubdate: '2022', pubtype: ['Meta-Analysis', 'Systematic Review'] },
+        },
+      }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const r = await executeAgentTool('search_pubmed', { query: 'provenance pubmed fixture' })
+    expect(r.isError).toBe(false)
+    const body = JSON.parse(r.content)
+    expect(body.note).toMatch(/not of the population studied/)
+    expect(body.articles.map((a: { pmid: string }) => a.pmid)).toEqual(['33567185', '36578889'])
+    expect(body.articles[0]).toMatchObject({
+      publicationTypes: ['Randomized Controlled Trial'],
+      publicationLabel: 'Randomized trial',
+      publicationGroup: 'Trials',
+      evidenceRole: 'primary',
+      pubdate: '2021 Mar 18',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/33567185/',
+    })
+    expect(body.articles[1]).toMatchObject({ publicationGroup: 'Reviews', evidenceRole: 'secondary' })
+    expect(body.articles[1].retracted).toBeUndefined()
+    // The summary request asks only for well-formed ids.
+    expect(String(fetchMock.mock.calls[1][0])).toContain('id=33567185,36578889&')
+  })
+
+  it('flags a retracted article', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ esearchresult: { idlist: ['12345678'] } }))
+      .mockResolvedValueOnce(Response.json({ result: { 12345678: { title: 'Withdrawn', pubtype: ['Journal Article', 'Retracted Publication'] } } })))
+    const body = JSON.parse((await executeAgentTool('search_pubmed', { query: 'provenance retraction fixture' })).content)
+    expect(body.articles[0]).toMatchObject({ retracted: true, publicationLabel: 'Retracted publication', evidenceRole: 'unknown' })
+  })
+
+  it('marks trials as registry records with registered dates and a validated NCT link', async () => {
+    const study = (nctId: unknown, extra: Record<string, unknown> = {}) => ({
+      hasResults: false,
+      ...extra,
+      protocolSection: {
+        identificationModule: { nctId, briefTitle: 'Fixture trial' },
+        statusModule: {
+          overallStatus: 'COMPLETED',
+          startDateStruct: { date: '2019-06', type: 'ACTUAL' },
+          primaryCompletionDateStruct: { date: '2021-02-01' },
+          lastUpdatePostDateStruct: { date: '2023-05-10' },
+        },
+        designModule: { studyType: 'INTERVENTIONAL', phases: ['PHASE3'] },
+        conditionsModule: { conditions: ['A', 'B', 'C', 'D', 'E', 'F', 7] },
+      },
+    })
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json({
+      studies: [study('NCT03548935', { hasResults: true }), study('nct-bad')],
+    })))
+
+    const r = await executeAgentTool('search_clinical_trials', { query: 'provenance trial fixture' })
+    const body = JSON.parse(r.content)
+    expect(body).toMatchObject({ source: 'ClinicalTrials.gov', recordType: 'registry record' })
+    expect(body.note).toMatch(/not peer-reviewed findings/)
+    expect(body.studies[0]).toMatchObject({
+      nctId: 'NCT03548935',
+      studyType: 'INTERVENTIONAL',
+      startDate: '2019-06',
+      primaryCompletionDate: '2021-02-01',
+      lastUpdated: '2023-05-10',
+      hasResults: true,
+      conditions: ['A', 'B', 'C', 'D', 'E'],
+      url: 'https://clinicaltrials.gov/study/NCT03548935',
+    })
+    expect(body.studies[1]).toMatchObject({ nctId: 'nct-bad', url: null, hasResults: false })
+  })
+
+  it('builds UniProt links only from well-formed accessions', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json({
+      results: [{ primaryAccession: 'P01308' }, { primaryAccession: 'not an accession' }, { primaryAccession: 'A0A023GPI8' }],
+    })))
+    const body = JSON.parse((await executeAgentTool('search_uniprot', { query: 'provenance uniprot fixture' })).content)
+    expect(body.recordType).toBe('database record')
+    expect(body.entries.map((e: { url: string | null }) => e.url)).toEqual([
+      'https://www.uniprot.org/uniprotkb/P01308',
+      null,
+      'https://www.uniprot.org/uniprotkb/A0A023GPI8',
+    ])
+  })
+})

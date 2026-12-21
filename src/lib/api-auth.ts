@@ -37,7 +37,7 @@ function quotaError(tier: Tier): Response {
       ? ' Get a free API key at https://americanpeptide.com/developers for a higher daily limit.'
       : ' Contact us to raise your limit.'
   return Response.json(
-    { error: `Daily quota exceeded for the ${t.label} tier (${t.perDay}/day).${upgrade}` },
+    { error: `Daily quota exceeded for the ${t.label} tier (${t.perDay}/day).${upgrade}`, code: 'quota_exhausted' },
     {
       status: 429,
       headers: {
@@ -65,7 +65,7 @@ export async function enforceApiAccess(req: Request, scope: string): Promise<Acc
       return {
         ok: false,
         response: Response.json(
-          { error: 'Invalid API key.' },
+          { error: 'Invalid API key.', code: 'invalid' },
           { status: 401, headers: CORS_HEADERS },
         ),
       }
@@ -87,7 +87,7 @@ export async function enforceApiAccess(req: Request, scope: string): Promise<Acc
     return {
       ok: false,
       response: Response.json(
-        { error: 'Rate limit exceeded — slow down and retry shortly.', retryAfter: rl.retryAfter },
+        { error: 'Rate limit exceeded — slow down and retry shortly.', code: 'rate_limited', retryAfter: rl.retryAfter },
         {
           status: 429,
           headers: {

@@ -28,5 +28,5 @@ it('keeps spaces across inline markup in developer prose', () => {
   expect(prose).toContain('The open peptide catalog API')
   expect(prose).toContain('the Anonymous')
   expect(prose).toContain('credit AmericanPeptide.com')
-  expect(prose.replace(/\b(?:AmericanPeptide|PubChem|ChatGPT|ClinicalTrials|PubMed|pI)\b/g, '')).not.toMatch(/[a-z][A-Z]/)
+  expect(prose.replace(/\b(?:AmericanPeptide|PubChem|ChatGPT|ClinicalTrials|PubMed|UniProt|pI)\b/g, '')).not.toMatch(/[a-z][A-Z]/)
 })

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { CATALOG_PAGE_DEFAULT, CATALOG_PAGE_MAX } from '@/lib/catalog-v2'
 import Link from 'next/link'
 import { ArrowRight, Code2, Database, Scale, Zap } from 'lucide-react'
 import { CATALOG_COUNT } from '@/lib/peptides'
@@ -384,8 +385,8 @@ curl https://americanpeptide.com/api/keys \\
                 . Connect it to Claude, ChatGPT, Cursor, or any MCP client and
                 your AI gets live tools for catalog search, full peptide
                 references, research-area guides, head-to-head comparisons, and
-                grounded lookups against ClinicalTrials.gov, PubMed, and
-                PubChem — every result with a canonical link back here.
+                grounded lookups against ClinicalTrials.gov, PubMed, PubChem,
+                and UniProt — every result with a canonical link back here.
               </p>
               <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-hairline bg-code p-4 font-mono text-[12px] leading-relaxed text-ink/75">
                 {`# Endpoint (Streamable HTTP, no auth)
@@ -393,8 +394,40 @@ https://americanpeptide.com/api/mcp
 
 # Claude Code
 claude mcp add --transport http american-peptide \\
-  https://americanpeptide.com/api/mcp`}
+  https://americanpeptide.com/api/mcp
+
+# Any HTTP client: list the tools
+curl -s https://americanpeptide.com/api/mcp \\
+  -H 'content-type: application/json' \\
+  -H 'accept: application/json, text/event-stream' \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`}
               </pre>
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-muted">
+                <li>
+                  Every tool is read-only. The four database lookups are marked
+                  open-world: they query public registries live, so answers can
+                  change.
+                </li>
+                <li>
+                  <code className="font-mono text-[12px]">search_peptides</code> returns
+                  up to {CATALOG_PAGE_DEFAULT} results per call ({CATALOG_PAGE_MAX} with{' '}
+                  <code className="font-mono text-[12px]">limit</code>), ordered by slug.
+                  Pass <code className="font-mono text-[12px]">nextOffset</code> back as{' '}
+                  <code className="font-mono text-[12px]">offset</code>. When nothing
+                  matches, it suggests the closest catalog names.
+                </li>
+                <li>
+                  PubMed results label each article as primary research, a review,
+                  commentary, a preprint or a retraction, from NLM publication types.
+                  ClinicalTrials.gov results are registry records with registered
+                  dates, not findings.
+                </li>
+                <li>
+                  Catalog content is CC BY 4.0: cite AmericanPeptide.com and link the
+                  canonical URL each result carries. Records from PubMed,
+                  ClinicalTrials.gov, PubChem and UniProt stay under their own terms.
+                </li>
+              </ul>
             </div>
           </div>
 
