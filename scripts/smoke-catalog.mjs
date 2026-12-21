@@ -657,6 +657,13 @@ try {
       assert.equal(new URL(page.url()).search, '?utm_source=smoke')
       assert.equal(new URL(page.url()).hash, '#catalog')
 
+      // Punctuation-free names match, and a misspelling offers the closest profiles.
+      await page.goto(origin + '/catalog?q=bpc%20157#catalog')
+      await page.getByRole('link', { name: 'View BPC-157', exact: true }).waitFor()
+      await page.goto(origin + '/catalog?q=smaglutide#catalog')
+      const closest = page.getByRole('navigation', { name: 'Closest catalog entries' })
+      assert.equal(await closest.getByRole('link', { name: 'Semaglutide', exact: true }).getAttribute('href'), '/catalog/semaglutide')
+
       await page.goto(origin + '/catalog/bpc-157')
       await page.getByRole('link', { name: 'Browse catalog', exact: true }).first().waitFor()
       await page.getByRole('link', { name: 'Compare 2 compounds' }).waitFor()

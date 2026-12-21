@@ -14,7 +14,7 @@ import CatalogFloor from '@/components/CatalogFloor'
 import { catalogStructure, structureGlyph } from '@/lib/peptide-visuals'
 import StructureMotifIcon from '@/components/StructureMotifIcon'
 import Link from '@/components/HoverPrefetchLink'
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import {
   ArrowRight,
@@ -40,7 +40,7 @@ import { approvalFilters, discoveryQuery, discoveryValues, matchesDiscovery, str
 import EvidenceLine from '@/components/EvidenceLine'
 import type { EvidenceSnapshot } from '@/lib/evidence-snapshot'
 import type { CatalogCard as BaseCard } from '@/lib/catalog-card'
-import { createCatalogMatcher, normalizeCatalogQuery } from '@/lib/catalog-query'
+import { createCatalogMatcher, normalizeCatalogQuery, suggestCatalogMatches } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
 import { catalogEntryHref } from '@/lib/catalog-return'
@@ -250,16 +250,19 @@ export default function CatalogBrowser({
     return hits.has(p.slug) || matchesBrowseQuery(p, q)
   })
 
-  // Count settled searches, never send the query or sequence.
+  // Count settled searches, never send the query or sequence. One report per
+  // query that rests for 800 ms; a later filter change on the same query is not
+  // another search. Zero results reflect the filters in force when it settled.
   const empty = filtered.length === 0
+  const reportSearch = useEffectEvent(() => {
+    discoveryEvent('catalog_search')
+    if (empty) discoveryEvent('search_no_results')
+  })
   useEffect(() => {
     if (!q) return
-    const timer = window.setTimeout(() => {
-      discoveryEvent('catalog_search')
-      if (empty) discoveryEvent('search_no_results')
-    }, 800)
+    const timer = window.setTimeout(() => reportSearch(), 800)
     return () => window.clearTimeout(timer)
-  }, [q, empty])
+  }, [q])
 
   function clearFilters() {
     updateFilters({ q: null, study: null, category: null, synthesis: null, minDa: null, maxDa: null, fda: null, sequence: null, exact: null, difficulty: null, evidence: null, phase: null, mass: null, floor: null, area: null, mechanism: null })
@@ -513,7 +516,11 @@ export default function CatalogBrowser({
           )}
 
           {filtered.length === 0 ? (
-            <EmptyState query={query.trim()} onClear={clearFilters} />
+            <EmptyState
+              query={query.trim()}
+              suggestions={q ? suggestCatalogMatches(peptides, q) : []}
+              onClear={clearFilters}
+            />
           ) : (
             <div className="space-y-16">
               {groups.map((group) => {
@@ -808,12 +815,26 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
   )
 }
 
-function EmptyState({ query, onClear }: { query: string; onClear: () => void }) {
+function EmptyState({ query, suggestions, onClear }: {
+  query: string
+  suggestions: Pick<CatalogCard, 'slug' | 'name'>[]
+  onClear: () => void
+}) {
   return (
     <div className="rounded-2xl border border-dashed border-hairline bg-fill px-6 py-12 text-center">
       <p className="break-words text-sm font-medium text-ink">
         {query ? `No results for “${query}”` : 'No peptides match these filters.'}
       </p>
+      {suggestions.length > 0 && (
+        <nav aria-label="Closest catalog entries" className="mt-4 text-sm text-ink-muted">
+          <p>Closest catalog {suggestions.length === 1 ? 'entry' : 'entries'}:</p>
+          <ul className="mt-2 flex flex-wrap justify-center gap-2">
+            {suggestions.map(s => (
+              <li key={s.slug}><Link href={'/catalog/' + s.slug} className="reference-link">{s.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <button
         type="button"
         onClick={onClear}
