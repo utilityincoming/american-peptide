@@ -3,6 +3,7 @@
 //
 //   node scripts/smoke-discovery.mjs                         # local build, http://localhost:3000
 //   DISCOVERY_ORIGIN=https://americanpeptide.com node scripts/smoke-discovery.mjs   # production
+//   SMOKE_EDGE_HEADER="<name>: <value>" …  (lets production requests past Cloudflare; see smoke-edge.mjs)
 //
 // Locally every host is reached through one server with a Host header; against
 // production each host is fetched for real.
@@ -28,6 +29,7 @@
 import http from 'node:http'
 import https from 'node:https'
 import { readFileSync } from 'node:fs'
+import { edgeChallengeMessage, edgeHeaders, isEdgeChallenge } from './smoke-edge.mjs'
 
 const POLICY = JSON.parse(readFileSync(new URL('../src/lib/schema-policy.json', import.meta.url), 'utf8'))
 
@@ -39,13 +41,14 @@ const UNLISTED = new Set([
   '/tools/vendor-launch-economics-sandbox',
 ])
 const LOCAL = !ORIGIN.startsWith(SITE)
+const EDGE_HEADERS = LOCAL ? {} : edgeHeaders()
 const CONCURRENCY = Number(process.env.DISCOVERY_CONCURRENCY ?? 8)
 
 function get(host, path) {
   const url = LOCAL ? new URL(path, ORIGIN) : new URL(path, `https://${host}`)
   const lib = url.protocol === 'https:' ? https : http
   return new Promise((resolve, reject) => {
-    const req = lib.request(url, { method: 'GET', headers: { host, 'user-agent': 'AmericanPeptideDiscoverySmoke/1.0', accept: 'text/html,*/*' } }, (res) => {
+    const req = lib.request(url, { method: 'GET', headers: { ...EDGE_HEADERS, host, 'user-agent': 'AmericanPeptideDiscoverySmoke/1.0', accept: 'text/html,*/*' } }, (res) => {
       const chunks = []
       res.on('data', (c) => chunks.push(c))
       res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }))
@@ -276,6 +279,16 @@ async function apexPages() {
     if (!inbound.has(path) && !hidden.has(path.split('/').pop())) fail(path, 'no incoming sitemap page links')
   }
   return { pages, ld }
+}
+
+// Production only: a Cloudflare challenge would turn every check into a 403.
+if (!LOCAL) {
+  const probe = await get(APEX, '/')
+  if (isEdgeChallenge(probe.status, (n) => probe.headers[n])) {
+    console.error(edgeChallengeMessage(`${SITE}/`))
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=Blocked by Cloudflare challenge::${SITE} answered with a Cloudflare challenge; the discovery checks did not run.`)
+    process.exit(1)
+  }
 }
 
 await hostMatrix()
