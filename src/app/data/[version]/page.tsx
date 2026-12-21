@@ -8,7 +8,11 @@ export const generateStaticParams = () => releases.map(({ version }) => ({ versi
 
 export async function generateMetadata({ params }: Props) {
   const { version } = await params
-  return { title: 'Peptide catalog dataset · ' + version, alternates: { canonical: base + '/' + version } }
+  return {
+    title: 'Peptide catalog dataset · ' + version,
+    description: `Download version ${version} of the American Peptide catalog in CSV, JSON or NDJSON. Review the field definitions and cite this release.`,
+    alternates: { canonical: base + '/' + version },
+  }
 }
 
 export default async function Snapshot({ params }: Props) {

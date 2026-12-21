@@ -1,6 +1,7 @@
 import ProfileComparisons from '@/components/ProfileComparisons'
 import { DiscoveryView } from '@/components/DiscoveryAnalytics'
 import StudyLinks from '@/components/StudyLinks'
+import { inspectSequence } from '@/lib/sequence-visualizer'
 import ReturnTrail from '@/components/atlas/ReturnTrail'
 import { MonographTitle, introductions } from './AtlanticHero'
 import { MapCollections, MonographMap, RelatedStructures } from '@/components/graphics/MonographMap'
@@ -119,7 +120,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   if (!peptide) return { title: 'Not Found' }
 
   const url = `${SITE}/catalog/${peptide.slug}`
-  const title = monographTitle(peptide.name, peptide.slug)
+  const title = monographTitle(peptide.name, peptide.slug, !!inspectSequence(peptide.sequence, false))
   const description = monographDescription(peptide.slug, peptide.shortDescription)
   return {
     title: incretinFor(slug) ? { absolute: title } : fitTitle(title),
@@ -301,6 +302,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   )
 
   const intro = introductions.get(slug)
+  const hasSequence = !!inspectSequence(peptide.sequence, false)
   const sections = incretin ? [
     { id: 'identity', label: 'Sequence, structure & mass' },
     { id: 'how-it-compares', label: 'How it compares' },
@@ -319,7 +321,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { id: 'related', label: 'Related peptides' },
     { id: 'references', label: 'Further reading' },
   ] : [
-    { id: 'identity', label: 'Sequence & mass' },
+    { id: 'identity', label: hasSequence ? 'Sequence & mass' : 'Structure & mass' },
     { id: 'overview', label: 'Overview' },
     { id: 'compare-research', label: 'Compare research on ' + peptide.name },
     { id: 'specification', label: 'Specification' },
@@ -481,11 +483,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       <section id="identity" aria-labelledby="monograph-identity" className="monograph-section bg-panel">
         <div className="mx-auto max-w-6xl">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 id="monograph-identity" className="text-h2">Sequence, structure &amp; mass</h2>
+            <h2 id="monograph-identity" className="text-h2">{hasSequence ? 'Sequence, structure & mass' : 'Structure & mass'}</h2>
             <nav aria-label={`${peptide.name} instruments`} className="flex flex-wrap gap-x-5 text-small">
               <Link href={calcHandoffHref} className={exploreLink}>Reconstitution calculator</Link>
               <Link href={toolHref('coa', analyticalState)} className={exploreLink}>COA decoder</Link>
               <Link href="/synthesis" className={exploreLink}>Synthesis guide</Link>
+              {slug === 'peg-mgf' && <Link href="/glossary/pegylation" className={exploreLink}>What does PEGylated mean?</Link>}
             </nav>
           </div>
           <ResidueInspectionProvider key={peptide.slug}>

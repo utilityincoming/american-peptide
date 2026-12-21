@@ -49,7 +49,7 @@ export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; o
         <div ref={viewport} tabIndex={0} role="region" aria-label="Enlarged structure"
           className="mx-auto aspect-[420/280] w-full max-w-[72dvh] overflow-auto overscroll-contain focus-visible:-outline-offset-4">
           <div className="relative aspect-[420/280] overflow-hidden" style={{ width: zoom * 100 + '%' }}>
-            <Image src={asset} width={420} height={540} unoptimized alt={entry.name + ' enlarged map'} className="absolute -top-[35.714%] w-full" />
+            <Image src={asset} width={420} height={540} unoptimized alt={`Molecular map of ${entry.name}, PubChem CID ${entry.cid}`} className="absolute -top-[35.714%] w-full" />
           </div>
         </div>
       </div>

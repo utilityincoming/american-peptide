@@ -25,6 +25,24 @@ import { LISTED_PEPTIDES, PEPTIDES, type Peptide } from './peptides'
  */
 export const MIN_INDEXABLE_WORDS = 120
 
+const analyticalValidation = {
+  label: 'ICH Q2(R2) · Validation of analytical procedures, section 3.1',
+  href: 'https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf',
+}
+
+export const glossarySources: Partial<Record<string, { label: string; href: string }[]>> = {
+  coa: [{
+    label: 'ICH Q7 · Certificates of analysis, section 11.4',
+    href: 'https://database.ich.org/sites/default/files/Q7_Guideline.pdf',
+  }, analyticalValidation],
+  hplc: [analyticalValidation],
+  'mass-spectrometry': [analyticalValidation],
+  pegylation: [
+    { label: 'Chemistry for peptide and protein PEGylation', href: 'https://pubmed.ncbi.nlm.nih.gov/12052709/' },
+    { label: 'PEGylation of biopharmaceuticals · Chemistry and nonclinical safety review', href: 'https://pubmed.ncbi.nlm.nih.gov/26869412/' },
+  ],
+}
+
 /** Most catalog excerpts shown on one term page. */
 export const MAX_CATALOG_USAGES = 4
 

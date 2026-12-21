@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { getCompoundRecord } from './compound-records'
 import { approvalFilter, mechanismKey } from './catalog-discovery'
-import { catalogEntryHref, catalogReturnHref } from './catalog-return'
+import { catalogOrigin, catalogReturnHref } from './catalog-return'
 
 it('keeps discontinued approval separate from the other FDA statuses', () => {
   const status = (slug: string) => approvalFilter(getCompoundRecord(slug)!.approvalStatus)
@@ -18,7 +18,7 @@ it('matches receptor names across punctuation variants', () => {
 
 it('retains the combined research filters on return and drops unrelated parameters', () => {
   const filters = 'fda=yes&evidence=both&phase=4&area=weight-loss&mechanism=GLP-1'
-  const entry = catalogEntryHref('semaglutide', '?' + filters + '&utm_source=test')
-  expect(catalogReturnHref('semaglutide', new URL(entry, 'https://example.org').search))
+  const entry = catalogOrigin('?' + filters + '&utm_source=test')
+  expect(catalogReturnHref('semaglutide', '', entry))
     .toBe('/catalog?' + filters + '#result-semaglutide')
 })

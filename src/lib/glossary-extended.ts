@@ -307,6 +307,7 @@ export const GLOSSARY_EXTENDED: Record<string, string[]> = {
     'For peptide research UniProt is mainly useful for natural peptides and their receptors: it shows where a hormone sits within its precursor, which modifications occur in the body, and which receptor proteins it binds. Synthetic analogs with non-natural residues generally are not represented, and their chemistry is better described by PubChem.',
   ],
   coa: [
+    'Example report. Lot A lists 98% HPLC peak area and a mass consistent with the reference. The first figure describes the signal under that test. The second supports the proposed identity. Neither result establishes the amount in the vial, sterility or safety. A missing test is an unanswered question.',
     'A useful certificate of analysis is specific: it names the product and lot number, the test date and the laboratory, and reports each method with its result, such as HPLC purity with the chromatogram and mass spectrometry identity with the measured mass. Further tests can include net peptide content, water content, counter-ion content, endotoxin and sterility.',
     'COAs vary greatly in reliability. Warning signs include identical documents across lots, missing chromatograms or spectra, results without a lab or method, and purity figures with no supporting data. Independent third-party testing of a retained sample offers stronger assurance than a vendor’s own document, but a COA always describes one tested batch, not every vial sold.',
   ],
@@ -444,11 +445,11 @@ export const GLOSSARY_EXTENDED: Record<string, string[]> = {
   ],
   hplc: [
     'Peptides are usually analyzed by reversed-phase HPLC on a C18 column, eluting with a gradient of water and acetonitrile containing a little trifluoroacetic acid, with UV detection around 214–220 nm, where the peptide bond absorbs. More hydrophobic molecules elute later.',
-    'HPLC purity is a relative measure: the main peak’s share of the total area detected at that wavelength. It can miss impurities that co-elute with the main peak or absorb weakly, and it does not measure water, salts or net peptide content. Pairing HPLC with mass spectrometry provides identity, and a chromatogram should accompany any purity claim.',
+    'HPLC purity is a relative measure: the main peak’s share of the total area detected at that wavelength. It can miss impurities that co-elute with the main peak or absorb weakly, and it does not measure water, salts or net peptide content. Mass spectrometry can supply additional evidence about identity. A chromatogram helps readers assess the reported result in context.',
   ],
   'mass-spectrometry': [
     'For peptides, electrospray ionization (ESI) produces multiply charged ions, so a spectrum shows a series of peaks at different mass-to-charge ratios that software deconvolutes into the molecular mass. MALDI-TOF typically yields singly charged ions and is common for quick checks. High-resolution instruments measure mass to within a few parts per million.',
-    'A correct mass confirms that a molecule with the expected formula is present, but isomers with the same mass, such as a peptide with two residues swapped, look identical. Tandem MS fragments the peptide and reads sequence information from the pieces, which provides stronger identity confirmation.',
+    'For example, changing the order of two amino acids leaves a peptide’s total mass unchanged. The intact mass alone cannot distinguish those sequences. Tandem mass spectrometry can provide additional information about the order of residues through the masses of fragments. The strength of the identification depends on how much of the sequence the data cover.',
   ],
   'cyclic-peptide': [
     'Cyclization can be head-to-tail, side chain to side chain (for example a lactam bridge between lysine and aspartate, as in bremelanotide), side chain to terminus, or via disulfide bonds, as in octreotide and linaclotide. Stapled peptides use synthetic linkers to lock a helix in place.',
@@ -487,7 +488,7 @@ export const GLOSSARY_EXTENDED: Record<string, string[]> = {
     'Swapping every residue to the D form and reversing the sequence gives a “retro-inverso” peptide, which can partly mimic the side-chain layout of the original while resisting proteases. D-amino acids occur in nature too, for example in bacterial cell walls and some animal venoms.',
   ],
   pegylation: [
-    'PEG chains bind water and occupy a large volume, so a PEGylated peptide behaves as a much larger molecule: the kidneys filter it slowly and proteases reach it less easily. Approved PEGylated products include pegfilgrastim, peginterferons and pegcetacoplan, a PEGylated cyclic peptide used for rare blood and eye disorders.',
+    'PEG chains bind water and occupy a large volume. This can slow filtration by the kidneys and reduce the access of enzymes that break down the peptide. Approved PEGylated products include pegfilgrastim, peginterferons and pegcetacoplan, a PEGylated cyclic peptide used for rare blood and eye disorders.',
     'Drawbacks include reduced activity when PEG blocks the binding site, possible accumulation of PEG in tissues with long-term use, and antibodies against PEG, which some people have even before treatment. Fatty-acid acylation is a common alternative for small peptides.',
   ],
   spps: [

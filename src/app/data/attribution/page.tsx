@@ -2,7 +2,11 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { base, citation, current, license, releases, title } from '../releases'
 
-export const metadata = { title: 'Cite the peptide catalog', alternates: { canonical: base + '/attribution' } }
+export const metadata = {
+  title: 'Cite the peptide catalog',
+  description: 'Copy a plain text, HTML or BibTeX citation for an American Peptide catalog release and review the CC BY 4.0 attribution terms.',
+  alternates: { canonical: base + '/attribution' },
+}
 
 export default async function Attribution({ searchParams }: { searchParams: Promise<{ version?: string }> }) {
   const { version = current.version } = await searchParams

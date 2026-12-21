@@ -302,6 +302,11 @@ export default function CoaDecoder({
           title="Decode & grade a COA">
           Paste a certificate of analysis to review each field, score transparency and cross-check recognized peptides against catalog references.
         </ReferenceHeader>
+        <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+          Read the <Link href="/glossary/coa" className="text-accent underline">COA example</Link> to see
+          what <Link href="/glossary/hplc" className="text-accent underline">HPLC</Link> and{' '}
+          <Link href="/glossary/mass-spectrometry" className="text-accent underline">mass spectrometry</Link> can establish.
+        </p>
         <p className="reference-panel flex items-center gap-3">
           <Lock aria-hidden className="size-4 shrink-0 text-accent" />
           Analyzed on demand. Only reports you choose to save stay in this browser.

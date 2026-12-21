@@ -205,6 +205,15 @@ async function apexPages() {
   let ld = 0
   const profilesByGuide = new Map()
   const inbound = new Set()
+  const requiredLinks = new Map([
+    ['/catalog', ['/compounds#reference-profiles']],
+    ['/research-atlas', ['/research-atlas/compare']],
+    ['/catalog/category/metabolic', ['insulin', 'dulaglutide', 'orforglipron']],
+    ['/catalog/category/peptide-hormone', ['carbetocin', 'desmopressin', 'terlipressin', 'lanreotide', 'octreotide']],
+    ['/glossary/neuropeptide', ['met-enkephalin', 'substance-p']],
+  ])
+  const references = [...requiredLinks.values()].flat().filter(item => !item.startsWith('/'))
+  requiredLinks.set('/compounds', references)
   const titles = new Map()
   const descriptions = new Map()
   const queue = [...locs]
@@ -217,6 +226,13 @@ async function apexPages() {
       let r
       try { r = await get(APEX, path) } catch (e) { fail(path, e.message); continue }
       if (r.status !== 200) { fail(path, `sitemap URL answers ${r.status}`); continue }
+      for (const item of requiredLinks.get(path) ?? []) {
+        const href = item.startsWith('/') ? item : '/catalog/' + item
+        if (!r.body.includes('href="' + href + '"')) fail(path, 'Missing clean link to ' + href)
+      }
+      if (path === '/catalog' || path === '/research-atlas/gallery') {
+        if (/href="\/catalog\/[\w-]+\?from=/.test(r.body)) fail(path, 'Profile link exposes return state')
+      }
       // A sitemap entry alone doesn't give readers or crawlers a path to a guide.
       if (path === '/comparison-guides') {
         for (const guide of locs.filter(url => url.startsWith(SITE + '/compare/'))) {
@@ -226,7 +242,7 @@ async function apexPages() {
       if (path.startsWith('/compare/') && !r.body.includes('href="/comparison-guides"')) {
         fail(path, 'Missing guide directory link')
       }
-      if (path === '/') {
+      if (path === '/' || path === '/research-atlas/gallery') {
         for (const [img] of r.body.matchAll(/<img\b[^>]*>/gi)) {
           if (/src="\/graphics\/(atlas|gh)\/[^"]+-(thumb|map)\.svg/.test(img) && !img.match(/\salt="([^"]*)"/)?.[1].trim()) {
             fail(path, 'Missing molecular map description: ' + img.slice(0, 120))
@@ -274,7 +290,7 @@ async function apexPages() {
     if (profilesByGuide.get(path)?.size !== 2) fail(path, 'Expected links from both compound profiles')
   }
   // These reference records are deliberately excluded from public browsing.
-  const hidden = new Set(['insulin', 'glucagon', 'secretin', 'leuprolide', 'endoluten'])
+  const hidden = new Set(['glucagon', 'secretin', 'leuprolide', 'endoluten'])
   for (const path of titles.values()) {
     if (!inbound.has(path) && !hidden.has(path.split('/').pop())) fail(path, 'no incoming sitemap page links')
   }

@@ -14,6 +14,7 @@ import {
   type Peptide,
   type PeptideCategory,
 } from '@/lib/peptides'
+import ReferenceProfiles from '@/components/ReferenceProfiles'
 import CatalogMotif from '@/components/CatalogMotif'
 import { getCategoryContent } from '@/lib/category-content'
 import { CATALOG_SHARE_IMAGE } from '@/lib/share-image'
@@ -201,6 +202,8 @@ export default async function CategoryPage({ params }: RouteParams) {
                 ))}
               </div>
             </div>
+
+            <ReferenceProfiles category={meta.id} />
 
             {/* FAQ */}
             {content?.faqs && content.faqs.length > 0 && (

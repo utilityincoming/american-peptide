@@ -1,3 +1,4 @@
+import ReferenceProfiles from '@/components/ReferenceProfiles'
 import DirectoryArt from '@/components/DirectoryArt'
 import { DESIGN_LAB, PEPTIDE_FORGE } from '@/lib/page-meta'
 import type { Metadata } from 'next'
@@ -204,10 +205,10 @@ export default function CompoundsPage() {
         <section className="mb-16">
           <div className="mb-5">
             <h2 className="text-xl font-bold tracking-tight md:text-2xl">
-              Every compound, by category
+              Catalog by category
             </h2>
             <p className="mt-1 text-sm text-ink-subtle">
-              The complete verified index — {CATALOG_COUNT} entries
+              Browse {CATALOG_COUNT} curated entries
               across {grouped.length} research categories.
             </p>
           </div>
@@ -245,6 +246,8 @@ export default function CompoundsPage() {
             ))}
           </div>
         </section>
+
+        <ReferenceProfiles />
 
         {/* ── PubChem live search ── */}
         <section id="pubchem-search" className="scroll-mt-6">
