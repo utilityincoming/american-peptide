@@ -205,6 +205,7 @@ async function apexPages() {
   let ld = 0
   const profilesByGuide = new Map()
   const inbound = new Set()
+  const trialTerms = ['clinical-phase', 'endpoint', 'randomized-controlled-trial', 'placebo', 'double-blind', 'adverse-event']
   const requiredLinks = new Map([
     ['/catalog', ['/compounds#reference-profiles']],
     ['/research-atlas', ['/research-atlas/compare']],
@@ -213,7 +214,11 @@ async function apexPages() {
     ['/glossary/neuropeptide', ['met-enkephalin', 'substance-p']],
   ])
   const references = [...requiredLinks.values()].flat().filter(item => !item.startsWith('/'))
-  requiredLinks.set('/compounds', references)
+  requiredLinks.set('/compounds', [...references, '/data#coverage'])
+  requiredLinks.set('/data', ['/catalog', '/compounds#reference-profiles', '/sitemap.xml'])
+  requiredLinks.set('/about', ['/methodology#evidence-dates', '/vendors', '/about/contact'])
+  requiredLinks.set('/trials', ['/learn/evidence-hierarchy', ...trialTerms.map(term => '/glossary/' + term)])
+  for (const term of trialTerms) requiredLinks.set('/glossary/' + term, ['/trials#reading-a-trial'])
   const titles = new Map()
   const descriptions = new Map()
   const queue = [...locs]
@@ -229,6 +234,13 @@ async function apexPages() {
       for (const item of requiredLinks.get(path) ?? []) {
         const href = item.startsWith('/') ? item : '/catalog/' + item
         if (!r.body.includes('href="' + href + '"')) fail(path, 'Missing clean link to ' + href)
+      }
+      if (path === '/trials') {
+        for (const url of ['https://clinicaltrials.gov/study/NCT03548935', 'https://pubmed.ncbi.nlm.nih.gov/33567185/']) {
+          if (!r.body.includes('href="' + url + '"')) fail(path, 'Missing STEP 1 source ' + url)
+        }
+        if (!r.body.includes('id="reading-a-trial"')) fail(path, 'Missing trial guide anchor')
+        if (r.body.includes('"@type":"Dataset"')) fail(path, 'Registry search is not a dataset release')
       }
       if (path === '/catalog' || path === '/research-atlas/gallery') {
         if (/href="\/catalog\/[\w-]+\?from=/.test(r.body)) fail(path, 'Profile link exposes return state')

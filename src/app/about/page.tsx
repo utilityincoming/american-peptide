@@ -22,9 +22,9 @@ const SITE = 'https://americanpeptide.com'
 // the Peptide Agent. Private group invite link.
 const TELEGRAM_URL = 'https://t.me/+17FKLWux_OQyOGEx'
 
-const title = 'About American Peptide | Independent Research Database'
+const title = 'About American Peptide | Sources and Editorial Review'
 const description =
-  'Learn about American Peptide, an independent research database for peptide science, molecular data, clinical studies and evidence-based comparisons.'
+  'Learn how AmericanPeptide.com checks chemistry and research sources, dates its records, handles commercial relationships and accepts corrections.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -48,7 +48,7 @@ const principles = [
   {
     Icon: BookOpen,
     title: 'Open by default',
-    body: `The full ${CATALOG_COUNT}-peptide catalog is free to read, query, and redistribute under CC BY 4.0 — with a markdown twin and MCP server so agents can cite it directly.`,
+    body: `Browse ${CATALOG_COUNT} curated entries for free. Original catalog content is available under CC BY 4.0. Third-party sources retain their own terms.`,
   },
   {
     Icon: BadgeCheck,
@@ -108,76 +108,65 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-5xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
             <ShieldCheck className="h-3 w-3" />
-            The trust layer for peptide research
+            Independent research reference
           </div>
           <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            Peptide science, made{' '}
+            About{' '}
             <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
-              legible and honest
+              American Peptide
             </span>
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            Peptide research is moving fast and the public record is messy —
-            scattered across PubChem entries, trial registries, vendor PDFs, and
-            forum lore. AmericanPeptide.com pulls that record into one place an
-            AI agent can read, cite, and reason over — so researchers can see how
-            a peptide is designed, synthesized, purified, and proven, with the
-            sources attached.
+            AmericanPeptide.com is a U.S.-based research database. Our team brings together
+            chemical identifiers, published research and clinical trial records so readers
+            can check a claim against its source. We also offer AI-assisted research tools.
           </p>
         </div>
       </section>
 
       <section className="px-6 py-12 md:px-10">
         <div className="mx-auto max-w-5xl space-y-14">
-          {/* ── Story / mission ── */}
-          <div className="grid gap-8 md:grid-cols-[1.4fr_1fr]">
-            <div className="space-y-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                Why we exist
-              </h2>
-              <p className="text-sm leading-relaxed text-ink/65 md:text-[15px]">
-                Most peptide information online sits at one of two extremes:
-                dense primary literature written for specialists, or marketing
-                copy written to sell. The middle — accurate, sourced, plainly
-                explained — barely exists. That gap is where bad decisions get
-                made.
-              </p>
-              <p className="text-sm leading-relaxed text-ink/65 md:text-[15px]">
-                We&apos;re building the middle. A research-grade reference layered
-                over the free public datasets, an AI agent that answers from
-                those sources instead of inventing them, and tooling that turns
-                a certificate of analysis or a reconstitution math problem from a
-                guessing game into a checklist. The goal is simple: when someone
-                asks a question about a peptide, the honest, cited answer should
-                be the easiest one to find.
-              </p>
-              <p className="text-sm leading-relaxed text-ink/65 md:text-[15px]">
-                AmericanPeptide.com is the name on that effort because the domain
-                should be an authority asset, not a storefront. We treat it that
-                way.
-              </p>
+          <section id="editorial-review" aria-labelledby="editorial-title" className="scroll-mt-24">
+            <h2 id="editorial-title" className="mb-5 font-serif text-3xl font-semibold">How we check and correct records</h2>
+            <div className="grid gap-6 text-sm leading-relaxed text-ink-muted md:grid-cols-2">
+              <div className="space-y-2">
+                <h3 className="text-base font-semibold text-ink">What verification covers</h3>
+                <p>
+                  We compare compound identifiers and formulas with PubChem. A chemistry match
+                  answers a question about identity. Claims about effects require separate
+                  evidence from studies. Our <Link className="text-accent underline" href="/methodology">methodology</Link> explains
+                  how we distinguish published studies, registry entries and supplier reports.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-base font-semibold text-ink">Dates and AI summaries</h3>
+                <p>
+                  “Record verified” marks a catalog review. PubMed and ClinicalTrials.gov
+                  retrieval dates show when we fetched those sources. Check the{' '}
+                  <Link className="text-accent underline" href="/methodology#evidence-dates">dates for each source</Link> and
+                  read the original study before relying on an AI summary. Generated answers can contain errors.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-base font-semibold text-ink">Commercial relationships</h3>
+                <p>
+                  We hold no inventory and process no orders. We receive no supplier commissions
+                  and offer no paid placement. Our <Link className="text-accent underline" href="/vendors">supplier directory</Link> uses
+                  the same published criteria for every entry. A listing does not establish
+                  the quality of a particular batch.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-base font-semibold text-ink">Report a correction</h3>
+                <p>
+                  <Link className="text-accent underline" href="/about/contact">Send the team</Link> the page URL,
+                  the exact statement or field, your proposed correction and a supporting source.
+                  A PubChem CID, PubMed ID or trial registration number helps us find the same record.
+                  For a download, include the <Link className="text-accent underline" href="/data">release version</Link>.
+                </p>
+              </div>
             </div>
-
-            <div className="rounded-2xl border border-hairline bg-fill p-6">
-              <h3 className="mb-4 text-sm font-semibold text-ink">
-                What we&apos;re not
-              </h3>
-              <ul className="space-y-3 text-sm leading-relaxed text-ink-subtle">
-                <li className="flex gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/70" />
-                  Not a pharmacy, clinic, or source of medical advice.
-                </li>
-                <li className="flex gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/70" />
-                  Not a place that publishes dosing protocols.
-                </li>
-                <li className="flex gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/70" />
-                  Not a black box — outputs are hypotheses, with sources shown.
-                </li>
-              </ul>
-            </div>
-          </div>
+          </section>
 
           {/* ── What we build (pillars) ── */}
           <div>

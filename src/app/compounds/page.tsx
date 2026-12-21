@@ -16,7 +16,7 @@ const SITE = 'https://americanpeptide.com'
 
 const title = 'Peptide Lookup | Structures, Molecular Data & PubChem'
 const description =
-  'Search peptides by name, sequence or alias. Explore molecular structures, chemical formulas, molecular weights and verified PubChem research records.'
+  'Search the curated peptide catalog by name, alias or sequence. Look up a compound by name in PubChem for its structure, molecular formula and weight.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -101,7 +101,7 @@ export default function CompoundsPage() {
           <p className="directory-label">Compound lookup</p>
           <h1>Find a peptide</h1>
           <p className="leading-relaxed text-ink-muted">
-            Search the catalog by name, alias or sequence. For a broader chemical search, use PubChem.
+            Search {CATALOG_COUNT} curated entries by name, alias or sequence. For chemical records beyond the catalog, search PubChem by name.
           </p>
           <form action="/catalog" role="search" aria-label="Compound lookup" className="mt-5 flex items-center gap-1 rounded-xl border border-ink-subtle bg-surface p-1.5">
             <input name="q" type="search" required aria-label="Search the catalog" placeholder="Name or sequence"
@@ -260,9 +260,10 @@ export default function CompoundsPage() {
               Search any compound in PubChem
             </h2>
             <p className="mt-1 max-w-2xl text-sm text-ink-subtle">
-              For anything not yet in our reference, look it up directly in
-              PubChem — the NIH open chemistry database — and pull its structure,
-              molecular formula, and weight.
+              These results come from PubChem, the NIH chemistry database. A match can
+              show a structure, molecular formula and weight even when there is no
+              American Peptide profile. Check the PubChem CID to distinguish similar names.
+              See <Link href="/data#coverage" className="text-accent underline">what the catalog and downloads include</Link>.
             </p>
           </div>
 
