@@ -13,23 +13,24 @@ import CompoundSearch from './CompoundSearch'
 
 const SITE = 'https://americanpeptide.com'
 
+const title = 'Peptide Lookup | Structures, Molecular Data & PubChem'
+const description =
+  'Search peptides by name, sequence or alias. Explore molecular structures, chemical formulas, molecular weights and verified PubChem research records.'
+
 export const metadata: Metadata = {
-  title: 'Peptide Monographs & PubChem Lookup',
-  description:
-    'Look up any peptide or compound. Browse verified research monographs — mechanism, sequence, structure, molecular weight, and research context — or search PubChem’s full chemical database by name, formula, or synonym.',
+  title: { absolute: title },
+  description,
   alternates: { canonical: `${SITE}/compounds` },
   openGraph: {
-    title: 'Peptides & Compounds — Verified Monographs + PubChem Lookup',
-    description:
-      'Browse verified peptide monographs — mechanism, sequence, structure — or search PubChem for any compound. Free open reference.',
+    title,
+    description,
     url: `${SITE}/compounds`,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Peptides & Compounds — Verified Monographs + PubChem Lookup',
-    description:
-      'Verified peptide monographs plus a live PubChem compound lookup. Free open reference from AmericanPeptide.com.',
+    title,
+    description,
   },
 }
 
