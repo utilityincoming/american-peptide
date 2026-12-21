@@ -53,7 +53,8 @@ export interface Peptide {
   story?: { design: string; assembly: string; purification: string; qc: string }
   /**
    * Omit from forward-facing catalog browse (catalog grid, category pages,
-   * compounds hub, homepage catalog counts). The entry stays fully present
+   * compounds directory, homepage catalog counts). Separate editorial links
+   * can still point to these references. The entry stays fully present
    * everywhere else: its monograph page, the sitemap, catalog text search,
    * the command palette, the API, and llms.txt. Use for compounds that are
    * off-brand for the product catalog but worth keeping for reference/SEO.

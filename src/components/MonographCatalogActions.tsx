@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { useProfileOrigin } from '@/lib/profile-origin'
 import { catalogReturnHref } from '@/lib/catalog-return'
 import { comparisonHref, MAX_COMPARE } from '@/lib/comparison-ids'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
@@ -13,7 +14,8 @@ function CatalogReturnLink({ href }: { href: string }) {
 
 function FilteredReturnLink({ slug }: { slug: string }) {
   const search = useSearchParams()
-  return <CatalogReturnLink href={catalogReturnHref(slug, search.toString())} />
+  const origin = useProfileOrigin()
+  return <CatalogReturnLink href={catalogReturnHref(slug, search.toString(), origin)} />
 }
 
 export default function MonographCatalogActions({ slug }: { slug: string }) {

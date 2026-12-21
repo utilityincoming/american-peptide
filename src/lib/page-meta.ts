@@ -37,6 +37,16 @@ const FEATURED = new Set([
 ])
 
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
+  insulin: 'Explore the two-chain structure of human insulin, its role in glucose regulation and the source records behind the catalog entry.',
+  dulaglutide: 'Explore dulaglutide as a GLP-1 receptor agonist, its fusion protein structure and the published research behind its clinical outcomes.',
+  orforglipron: 'Learn how orforglipron differs from peptide GLP-1 receptor agonists. Review its small-molecule structure, clinical studies and regulatory sources.',
+  carbetocin: 'Explore carbetocin as an oxytocin analogue. Review the research context, trial records and limits of the evidence on postpartum bleeding.',
+  desmopressin: 'Review desmopressin and V2 receptor signaling. Compare the questions researchers ask about water balance and blood clotting in published studies.',
+  terlipressin: 'Explore terlipressin, its relationship to vasopressin and the clinical evidence behind this analogue. Browse trial records and source publications.',
+  lanreotide: 'Explore lanreotide as a somatostatin analogue, with linked studies on acromegaly and neuroendocrine tumors and a summary of the evidence.',
+  octreotide: 'Review the structure and receptor activity of octreotide, a cyclic somatostatin analogue, alongside published studies and clinical trial records.',
+  'met-enkephalin': 'Explore Met-enkephalin, an endogenous neuropeptide. Review research on opioid receptor signaling, study limitations and the original publications.',
+  'substance-p': 'Explore the role of Substance P in neurokinin-1 signaling and distinguish research on the peptide from studies of receptor antagonists.',
   'apelin-13': 'Explore Apelin-13, an endogenous peptide involved in APJ receptor signaling, cardiovascular physiology, metabolic regulation, and skeletal muscle research.',
   semaglutide:
     'Semaglutide targets GLP-1 receptors. STEP-1 reported 14.9% mean weight loss at 68 weeks. Research sourcing requires a batch-specific COA for each lot.',
@@ -60,10 +70,27 @@ export function isFeaturedMonograph(slug: string): boolean {
   return FEATURED.has(slug)
 }
 
-export function monographTitle(name: string, slug: string): string {
+const REFERENCE_TITLES: Partial<Record<string, string>> = {
+  'mk-677': 'MK-677 (Ibutamoren) — Research evidence',
+  'nad-plus': 'NAD+ — Structure and biological function',
+  orforglipron: 'Orforglipron — Structure and mechanism',
+  insulin: 'Human insulin — Structure and function',
+  dulaglutide: 'Dulaglutide — GLP-1 receptor research',
+  carbetocin: 'Carbetocin — Oxytocin analogue studies',
+  desmopressin: 'Desmopressin — V2 receptor research',
+  terlipressin: 'Terlipressin — Vasopressin analogue',
+  lanreotide: 'Lanreotide — Somatostatin research',
+  octreotide: 'Octreotide — Somatostatin analogue',
+  'met-enkephalin': 'Met-enkephalin — Opioid receptor studies',
+  'substance-p': 'Substance P — Neurokinin-1 signaling',
+}
+
+export function monographTitle(name: string, slug: string, hasSequence = false): string {
   const incretin = incretinFor(slug)
   if (incretin) return incretin.title
   if (slug === 'apelin-13') return 'Apelin-13 Peptide | APJ Receptor & Metabolic Research'
+  if (REFERENCE_TITLES[slug]) return REFERENCE_TITLES[slug]
+  if (!hasSequence) return `${name} — Research evidence`
   if (FEATURED.has(slug)) return `${name} — sequence, evidence, tools`
   return `${name} — sequence & mechanism`
 }

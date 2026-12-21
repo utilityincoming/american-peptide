@@ -96,7 +96,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       'Half-life is the time required for the concentration of a compound in circulation to fall by half. It is a key determinant of dosing frequency — engineering strategies such as fatty-acid acylation extend half-life to enable less frequent administration.',
     aliases: ['elimination half-life', 't1/2'],
-    relatedTerms: ['acylation', 'dpp-4', 'bioavailability'],
+    relatedTerms: ['acylation', 'pegylation', 'dpp-4', 'bioavailability'],
   },
   {
     slug: 'bioavailability',
@@ -262,7 +262,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       'Acylation is the attachment of a fatty-acid chain to a peptide. It is an engineering strategy that extends half-life by promoting reversible binding to serum albumin — the mechanism behind once-weekly agents such as semaglutide.',
     aliases: ['fatty-acid acylation', 'lipidation'],
-    relatedTerms: ['half-life', 'dpp-4'],
+    relatedTerms: ['half-life', 'pegylation', 'dpp-4'],
     relatedPeptides: ['semaglutide', 'tirzepatide'],
     relatedAreas: ['weight-loss'],
   },
@@ -509,7 +509,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       'A Certificate of Analysis (COA) is a document from a supplier reporting the results of analytical testing — typically identity (e.g. mass spectrometry) and purity (e.g. HPLC) — for a specific batch. COAs are central to transparency in the research-peptide market.',
     aliases: ['certificate of analysis'],
-    relatedTerms: ['pubchem-cid'],
+    relatedTerms: ['hplc', 'mass-spectrometry', 'pubchem-cid'],
+    tool: { href: '/tools/coa-decoder', label: 'Explore a sample in the COA decoder' },
   },
   {
     slug: 'molecular-formula',
@@ -681,9 +682,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'HPLC',
     abbr: 'HPLC',
     category: 'chemistry',
-    short: 'High-performance liquid chromatography — the standard purity test for peptides.',
+    short: 'High-performance liquid chromatography separates the components of a sample.',
     definition:
-      'HPLC (high-performance liquid chromatography) separates compounds by their affinity for a stationary phase as a mobile phase carries them through. For peptides it is the standard method for measuring purity — the area of the target peak as a percentage of total peak area gives the purity figure (e.g. ≥98%). A chromatogram trace on a COA is the primary evidence of purity.',
+      'High-performance liquid chromatography (HPLC) separates components of a sample. A chromatogram shows the detector response over time. A certificate reporting area percent describes the share of the measured signal assigned to a peak. The result depends on the method and which components the detector can distinguish.',
     aliases: ['high-performance liquid chromatography', 'reverse-phase HPLC', 'RP-HPLC'],
     relatedTerms: ['mass-spectrometry', 'coa', 'deletion-sequence'],
   },
@@ -692,9 +693,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Mass Spectrometry',
     abbr: 'MS',
     category: 'chemistry',
-    short: 'An analytical technique that confirms molecular identity by measuring mass.',
+    short: 'A method that measures the mass-to-charge ratios of ions and can help assess molecular identity.',
     definition:
-      'Mass spectrometry (MS) ionizes molecules and separates them by mass-to-charge ratio, producing a spectrum used to determine molecular mass. For peptides it is the gold-standard identity test: a measured mass matching the theoretical molecular weight (within ~0.02%) confirms the correct sequence was synthesized. HPLC-MS combines purity and identity in one run.',
+      'Mass spectrometry (MS) measures the mass-to-charge ratios of ions. A mass consistent with a reference value supports an identification, but different molecules can have the same mass. That match alone cannot establish a peptide’s sequence, purity or safety.',
     aliases: ['MS', 'mass spec', 'LCMS', 'LC-MS/MS'],
     relatedTerms: ['hplc', 'molecular-weight', 'coa'],
   },
@@ -795,9 +796,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'pegylation',
     term: 'PEGylation',
     category: 'chemistry',
-    short: 'Attaching polyethylene glycol chains to extend half-life and reduce immunogenicity.',
+    short: 'What PEGylated means, why a PEG chain can change circulation time and how the effects vary between molecules.',
     definition:
-      'PEGylation is the covalent attachment of polyethylene glycol (PEG) chains to a peptide or protein. The large, water-binding PEG coat increases hydrodynamic radius (slowing renal clearance), reduces immunogenicity by shielding epitopes, and extends circulation half-life. It is used in several approved biologics though less commonly in short research peptides.',
+      'A PEGylated peptide or protein has one or more chains of polyethylene glycol (PEG) chemically attached to it. The process is called PEGylation. It can change how long a molecule stays in circulation. The effect depends on the molecule, the size of the PEG chain and where it attaches.',
     aliases: ['PEG', 'polyethylene glycol modification'],
     relatedTerms: ['half-life', 'acylation'],
   },
@@ -1039,7 +1040,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     aliases: ['neuromodulator', 'neuropeptide signaling'],
     relatedTerms: ['bdnf', 'blood-brain-barrier'],
     relatedAreas: ['cognition-neuroprotection', 'anxiety-mood'],
-    relatedPeptides: ['semax', 'selank', 'dsip'],
+    relatedPeptides: ['semax', 'selank', 'dsip', 'met-enkephalin', 'substance-p'],
   },
   {
     slug: 'synaptic-plasticity',

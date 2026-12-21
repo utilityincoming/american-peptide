@@ -13,6 +13,7 @@ import {
 } from '@/lib/glossary'
 import {
   getCatalogUsages,
+  glossarySources,
   getExtendedParagraphs,
   isGlossaryTermIndexable,
 } from '@/lib/glossary-usage'
@@ -36,7 +37,7 @@ export async function generateMetadata({
   const term = getGlossaryTerm(slug)
   if (!term) return { title: 'Not Found' }
 
-  const title = `${term.term} — Peptide Glossary`
+  const title = slug === 'pegylation' ? 'What Does PEGylated Mean? PEGylation' : `${term.term} — Peptide Glossary`
   const url = `${SITE}/glossary/${term.slug}`
   return {
     title: fitTitle(title),
@@ -59,6 +60,7 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
   const relatedTerms = resolveRelatedTerms(term)
   const extended = getExtendedParagraphs(term)
   const usages = getCatalogUsages(term)
+  const sources = glossarySources[slug]
 
   // Resolve cross-links defensively — unknown slugs simply drop out.
   const relatedPeptides = (term.relatedPeptides ?? [])
@@ -162,6 +164,17 @@ export default async function GlossaryTermPage({ params }: RouteParams) {
                 ))}
               </div>
             </div>
+          )}
+
+          {sources && (
+            <section className="mt-8 border-t border-hairline pt-5">
+              <h2 className="text-lg font-semibold">Sources and further reading</h2>
+              <ul className="mt-2 space-y-2 text-sm">
+                {sources.map(({ href, label }) => (
+                  <li key={href}><a href={href} className="text-accent underline underline-offset-4">{label}</a></li>
+                ))}
+              </ul>
+            </section>
           )}
 
           {usages.length > 0 && (

@@ -16,7 +16,7 @@ import { collections } from '@/lib/map-guides'
 import { atoms, type Molecule } from '@/lib/map-summary'
 import MapSources from '../MapSources'
 import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
-import { returnHref } from '@/lib/return-trail'
+import { rememberProfileOrigin } from '@/lib/profile-origin'
 import { useHydrated } from '@/lib/use-hydrated'
 
 // Server HTML and the hydration pass carry the first cards only; the rest render in a
@@ -127,7 +127,7 @@ export default function Gallery({ entries, areas }: {
           return (
             <article key={m.slug} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border bg-panel shadow-xs [contain-intrinsic-size:auto_46rem] [content-visibility:auto] hover:border-accent ${picked ? 'border-accent ring-1 ring-accent' : 'border-hairline'}`}>
               <div className="flex flex-wrap px-4 py-3 items-center justify-between gap-2">
-                <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link prefetch={false} href={returnHref('/catalog/' + m.slug, galleryPath + search)} className="inline-flex min-h-11 items-center hover:underline">{m.name}</Link></h2>
+                <h2 className="font-serif text-xl font-semibold wrap-anywhere"><Link prefetch={false} href={'/catalog/' + m.slug} onNavigate={() => rememberProfileOrigin(m.slug, galleryPath + search)} className="inline-flex min-h-11 items-center hover:underline">{m.name}</Link></h2>
                 <strong className="text-sm text-accent tabular-nums">{m.mass} Da</strong>
               </div>
               <MapPreview entry={m} eager={index === 0} onOpen={() => setDetail(m)} />

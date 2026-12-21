@@ -43,7 +43,8 @@ import type { CatalogCard as BaseCard } from '@/lib/catalog-card'
 import { createCatalogMatcher, normalizeCatalogQuery, suggestCatalogMatches } from '@/lib/catalog-query'
 import OfflineReference from '@/components/OfflineReference'
 import { useComparisonSelection } from '@/lib/use-comparison-selection'
-import { catalogEntryHref } from '@/lib/catalog-return'
+import { rememberProfileOrigin } from '@/lib/profile-origin'
+import { catalogEntryHref, catalogOrigin } from '@/lib/catalog-return'
 
 const VIEW_MODE_KEY = 'amp-catalog-view-mode'
 
@@ -553,7 +554,7 @@ export default function CatalogBrowser({
                             <PeptideItem
                               key={p.slug}
                               hit={hits.get(p.slug)}
-                              href={catalogEntryHref(p.slug, search)}
+                              href={catalogEntryHref(p.slug)}
                               peptide={p}
                               selected={isSelected}
                               disableAdd={atCap && !isSelected}
@@ -584,7 +585,7 @@ export default function CatalogBrowser({
                             <PeptideTableRow
                               key={p.slug}
                               hit={hits.get(p.slug)}
-                              href={catalogEntryHref(p.slug, search)}
+                              href={catalogEntryHref(p.slug)}
                               peptide={p}
                               selected={isSelected}
                               disableAdd={atCap && !isSelected}
@@ -610,6 +611,7 @@ export default function CatalogBrowser({
             <Link href={'/research-atlas/gallery' + shared} className={introLink}>Molecular gallery{!shared && ` · ${stats.structures} structures`}</Link>
             <Link href="/workspace" className={introLink}>Workspace</Link>
             <Link href="/compounds" className={introLink}>Compound search</Link>
+            <Link href="/compounds#reference-profiles" className={introLink}>Additional reference profiles</Link>
           </nav>
           <div className="mt-10 border-t border-hairline pt-10">
             <OfflineReference urls={referenceUrls} />
@@ -653,7 +655,10 @@ function groupBrowse(list: CatalogCard[]): { label: string; items: CatalogCard[]
 
 function resultLinkProps(slug: string, href: string) {
   const id = 'result-' + slug
-  return { id, href, onNavigate: () => history.replaceState({ ...history.state, catalogFocus: id }, '') }
+  return { id, href, onNavigate: () => {
+    rememberProfileOrigin(slug, catalogOrigin(location.search))
+    history.replaceState({ ...history.state, catalogFocus: id }, '')
+  } }
 }
 
 function classLabel(peptide: CatalogCard) {

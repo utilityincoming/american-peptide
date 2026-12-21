@@ -10,16 +10,20 @@ function catalogFilters(search: string) {
   return filters
 }
 
-export function catalogEntryHref(slug: string, search: string) {
-  const params = new URLSearchParams({ from: 'catalog' })
-  const filters = catalogFilters(search).toString()
-  if (filters) params.set('filters', filters)
-  return `/catalog/${slug}?${params}`
+export function catalogEntryHref(slug: string) {
+  return '/catalog/' + slug
 }
 
-export function catalogReturnHref(slug: string, search: string) {
+export function catalogOrigin(search: string) {
+  const filters = catalogFilters(search).toString()
+  return '/catalog' + (filters ? '?' + filters : '')
+}
+
+export function catalogReturnHref(slug: string, search: string, origin?: string) {
   const params = new URLSearchParams(search)
-  if (params.get('from') !== 'catalog') return '/catalog'
-  const filters = catalogFilters(params.get('filters') ?? '').toString()
-  return '/catalog' + (filters ? '?' + filters : '') + '#result-' + slug
+  // Continue accepting previously shared ?from=catalog&filters=… URLs.
+  const legacy = params.get('from') === 'catalog'
+  if (!legacy && origin !== '/catalog' && !origin?.startsWith('/catalog?')) return '/catalog'
+  const query = legacy ? params.get('filters') : origin?.split('?')[1]
+  return catalogOrigin(query ?? '') + '#result-' + slug
 }

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { catalogEvidence, matchesEvidence } from './catalog-evidence'
-import { catalogEntryHref, catalogReturnHref } from './catalog-return'
+import { catalogOrigin, catalogReturnHref } from './catalog-return'
 import { getCompoundRecord } from './compound-records'
 
 const record = getCompoundRecord('semaglutide')!
@@ -29,7 +29,7 @@ it('distinguishes study records, citations and missing sources', () => {
 })
 
 it('preserves research filters across monograph navigation', () => {
-  const href = catalogEntryHref('retatrutide', '?evidence=both&phase=3&q=reta')
-  expect(catalogReturnHref('retatrutide', new URL(href, 'https://example.org').search))
+  const href = catalogOrigin('?evidence=both&phase=3&q=reta')
+  expect(catalogReturnHref('retatrutide', '', href))
     .toBe('/catalog?q=reta&evidence=both&phase=3#result-retatrutide')
 })

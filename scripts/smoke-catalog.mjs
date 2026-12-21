@@ -542,7 +542,8 @@ try {
       for (const [tier, slug] of [['clinical', 'semax'], ['preclinical', 'dsip']]) {
         await floor.selectOption(tier)
         await page.locator('#result-' + slug).waitFor()
-        assert.match(await page.locator('#result-' + slug).getAttribute('href'), new RegExp('floor%3D' + tier))
+        assert.equal(new URL(page.url()).searchParams.get('floor'), tier)
+        assert.equal(await page.locator('#result-' + slug).getAttribute('href'), '/catalog/' + slug)
         assert.equal(await page.locator('li [data-floor]:not([data-floor="' + tier + '"])').count(), 0)
         assert(await page.locator('li [data-floor="' + tier + '"]').count() > 0)
       }
@@ -567,7 +568,10 @@ try {
       await phase.selectOption('3')
       const result = page.getByRole('link', { name: 'View Retatrutide', exact: true })
       await result.waitFor()
-      assert.match(await result.getAttribute('href'), /evidence%3Dboth%26phase%3D3/)
+      assert.equal(await result.getAttribute('href'), '/catalog/retatrutide')
+      const filtered = new URL(page.url()).searchParams
+      assert.equal(filtered.get('evidence'), 'both')
+      assert.equal(filtered.get('phase'), '3')
       assert.equal(await page.getByRole('link', { name: 'View Semaglutide', exact: true }).count(), 0)
       await assertNoOverflow(page, '/catalog with evidence filters')
       await page.getByRole('button', { name: 'Remove filter: Phase 3' }).click()
@@ -605,7 +609,9 @@ try {
       await page.getByRole('link', { name: 'View Semaglutide', exact: true }).waitFor({ state: 'hidden' })
       if (viewport.width === 375) await page.getByRole('button', { name: 'Table view' }).click()
       const resultLink = page.getByRole('link', { name: 'View BPC-157', exact: true })
+      assert.equal(await resultLink.getAttribute('href'), '/catalog/bpc-157')
       await resultLink.press('Enter')
+      await page.waitForURL(origin + '/catalog/bpc-157')
       await page.getByRole('button', { name: 'Add to comparison' }).press('Enter')
       await page.getByRole('link', { name: 'Back to results' }).press('Enter')
       await page.waitForFunction(() => document.activeElement?.id === 'result-bpc-157')

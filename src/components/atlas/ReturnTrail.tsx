@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowLeft, X } from 'lucide-react'
+import { clearProfileOrigin, useProfileOrigin } from '@/lib/profile-origin'
 import { returnParam, returnTarget } from '@/lib/return-trail'
 import { pushAtlasView, useAtlasSearch } from '@/app/research-atlas/use-atlas-search'
 
@@ -12,10 +13,13 @@ import { pushAtlasView, useAtlasSearch } from '@/app/research-atlas/use-atlas-se
 // (layout shift), and on a phone it sits under the thumb.
 export default function ReturnTrail({ name }: { name: string }) {
   const params = new URLSearchParams(useAtlasSearch())
-  const back = returnTarget(params.get(returnParam))
+  const origin = useProfileOrigin()
+  const back = returnTarget(params.get(returnParam) ?? origin)
   if (!back) return null
 
   function dismiss() {
+    clearProfileOrigin()
+    if (!params.has(returnParam)) return
     params.delete(returnParam)
     pushAtlasView(location.pathname + (params.size ? '?' + params : '') + location.hash, true)
   }
