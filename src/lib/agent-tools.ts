@@ -18,6 +18,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { cachedLookup } from '@/lib/kv'
 import { pubchemFetch } from '@/lib/pubchem-fetch'
 import { readJsonCapped, JsonTooLarge } from '@/lib/json-capped'
+import { evidenceRole, meaningfulPublicationTypes, publicationGroup, publicationLabel } from '@/lib/publication-types'
 
 export interface AgentTool {
   name: string
@@ -303,6 +304,28 @@ function pick(obj: unknown, ...keys: (string | number)[]): unknown {
   return cur
 }
 
+// Canonical record links are built only from identifiers that have the
+// registry's shape, so a malformed upstream value never becomes a citation.
+export const IDENTIFIER_PATTERNS = {
+  pmid: /^[1-9]\d{0,8}$/,
+  nct: /^NCT\d{8}$/,
+  uniprot: /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/,
+  cid: /^[1-9]\d{0,11}$/,
+} as const
+
+function canonicalUrl(kind: keyof typeof IDENTIFIER_PATTERNS, id: unknown): string | null {
+  const value = typeof id === 'number' ? String(id) : id
+  if (typeof value !== 'string' || !IDENTIFIER_PATTERNS[kind].test(value)) return null
+  if (kind === 'pmid') return `https://pubmed.ncbi.nlm.nih.gov/${value}/`
+  if (kind === 'nct') return `https://clinicaltrials.gov/study/${value}`
+  if (kind === 'uniprot') return `https://www.uniprot.org/uniprotkb/${value}`
+  return `https://pubchem.ncbi.nlm.nih.gov/compound/${value}`
+}
+
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
+}
+
 async function searchPubchem(name: string): Promise<string> {
   const enc = encodeURIComponent(name)
   // Two calls per lookup — this pair is why pacing had to move to the request
@@ -323,7 +346,8 @@ async function searchPubchem(name: string): Promise<string> {
     molecularWeight: p?.MolecularWeight ?? null,
     iupacName: p?.IUPACName ?? null,
     smiles: p?.CanonicalSMILES ?? null,
-    url: `https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`,
+    recordType: 'database record',
+    url: canonicalUrl('cid', cid),
   })
 }
 
@@ -334,23 +358,42 @@ async function searchTrials(query: string): Promise<string> {
     HOUR_SECONDS,
   )
   const raw = pick(data, 'studies')
+  const date = (s: unknown, field: string) => {
+    const value = pick(s, 'protocolSection', 'statusModule', field, 'date')
+    return typeof value === 'string' ? value : null
+  }
   const studies = Array.isArray(raw)
     ? raw.map((s) => {
-        const nctId = (pick(s, 'protocolSection', 'identificationModule', 'nctId') as string) ?? null
+        const id = pick(s, 'protocolSection', 'identificationModule', 'nctId')
+        const nctId = typeof id === 'string' ? id : null
         return {
           nctId,
           title: pick(s, 'protocolSection', 'identificationModule', 'briefTitle') ?? null,
+          // INTERVENTIONAL, OBSERVATIONAL or EXPANDED_ACCESS, as registered.
+          studyType: pick(s, 'protocolSection', 'designModule', 'studyType') ?? null,
           status: pick(s, 'protocolSection', 'statusModule', 'overallStatus') ?? null,
           phases: pick(s, 'protocolSection', 'designModule', 'phases') ?? null,
-          conditions: pick(s, 'protocolSection', 'conditionsModule', 'conditions') ?? null,
+          conditions: stringList(pick(s, 'protocolSection', 'conditionsModule', 'conditions')).slice(0, 5),
+          // Study dates come from the sponsor's registration and may be
+          // estimates; lastUpdated is when the record itself last changed.
+          startDate: date(s, 'startDateStruct'),
+          primaryCompletionDate: date(s, 'primaryCompletionDateStruct'),
+          lastUpdated: date(s, 'lastUpdatePostDateStruct'),
+          hasResults: typeof pick(s, 'hasResults') === 'boolean' ? pick(s, 'hasResults') : null,
           // Canonical link, for parity with the PubChem/PubMed tools — gives the
           // model a verifiable URL to cite so it surfaces the NCT id, not just a title.
-          url: nctId ? `https://clinicaltrials.gov/study/${nctId}` : null,
+          url: canonicalUrl('nct', nctId),
         }
       })
     : []
   if (studies.length === 0) return `No ClinicalTrials.gov studies found for "${query}".`
-  return JSON.stringify({ source: 'ClinicalTrials.gov', count: studies.length, studies })
+  return JSON.stringify({
+    source: 'ClinicalTrials.gov',
+    recordType: 'registry record',
+    note: 'Registry entries describe planned or reported designs, not peer-reviewed findings. A registered trial is not evidence that a compound works.',
+    count: studies.length,
+    studies,
+  })
 }
 
 async function searchPubmed(query: string): Promise<string> {
@@ -360,7 +403,7 @@ async function searchPubmed(query: string): Promise<string> {
     6 * HOUR_SECONDS,
   )
   const idsRaw = pick(search, 'esearchresult', 'idlist')
-  const ids = Array.isArray(idsRaw) ? (idsRaw as string[]) : []
+  const ids = stringList(idsRaw).filter((id) => IDENTIFIER_PATTERNS.pmid.test(id))
   if (ids.length === 0) return `No PubMed results for "${query}".`
   const sum = await fetchJson(
     `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`,
@@ -369,18 +412,30 @@ async function searchPubmed(query: string): Promise<string> {
   const articles = ids.map((id) => {
     const r = pick(sum, 'result', id) as Record<string, unknown> | undefined
     const authors = pick(r, 'authors')
+    const types = meaningfulPublicationTypes(stringList(r?.pubtype))
     return {
       pmid: id,
       title: r?.title ?? null,
       source: r?.source ?? null,
+      // Journal publication date, not the date the study ran.
       pubdate: r?.pubdate ?? null,
+      publicationTypes: types,
+      publicationLabel: publicationLabel(types),
+      publicationGroup: publicationGroup(types),
+      evidenceRole: evidenceRole(types),
+      ...(types.includes('Retracted Publication') ? { retracted: true } : {}),
       authors: Array.isArray(authors)
         ? authors.slice(0, 4).map((a) => (a as Record<string, unknown>).name)
         : null,
-      url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
+      url: canonicalUrl('pmid', id),
     }
   })
-  return JSON.stringify({ source: 'PubMed', count: articles.length, articles })
+  return JSON.stringify({
+    source: 'PubMed',
+    note: 'Publication types are NLM indexing of the article, not of the population studied: check the abstract for whether a study used people, animals or cells.',
+    count: articles.length,
+    articles,
+  })
 }
 
 // UniProt grounding for proteins/biologics — the identity layer PubChem can't
@@ -415,12 +470,12 @@ async function searchUniprot(query: string): Promise<string> {
           length: pick(r, 'sequence', 'length') ?? null,
           function: functionText,
           sequence: typeof seq === 'string' ? (seq.length > 120 ? seq.slice(0, 120) + '…' : seq) : null,
-          url: acc ? `https://www.uniprot.org/uniprotkb/${acc}` : null,
+          url: canonicalUrl('uniprot', acc),
         }
       })
     : []
   if (entries.length === 0) return `No reviewed UniProt entry found for "${query}".`
-  return JSON.stringify({ source: 'UniProt', count: entries.length, entries })
+  return JSON.stringify({ source: 'UniProt', recordType: 'database record', count: entries.length, entries })
 }
 
 function lookupTerm(value: unknown, maxLength: number): string {
@@ -430,9 +485,15 @@ function lookupTerm(value: unknown, maxLength: number): string {
   return value.trim()
 }
 
+/**
+ * `maxChars` caps the result text. The default keeps model context small for
+ * the research agent; MCP callers raise it for calculators, whose JSON must
+ * arrive whole to parse.
+ */
 export async function executeAgentTool(
   name: string,
   input: Record<string, unknown>,
+  { maxChars = MAX_TOOL_RESULT_CHARS }: { maxChars?: number } = {},
 ): Promise<{ content: string; isError: boolean }> {
   try {
     let out: string
@@ -470,7 +531,7 @@ export async function executeAgentTool(
       default:
         return { content: `Unknown tool: ${name}`, isError: true }
     }
-    return { content: truncate(out), isError: false }
+    return { content: truncate(out, maxChars), isError: false }
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'tool execution failed'
     return { content: `Tool "${name}" failed: ${msg}`, isError: true }

@@ -4,33 +4,11 @@ import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Search, X } from 'lucide-react'
 import { MapGraph } from '@/components/graphics/MapGraph'
 import type { Collection } from './collection'
+import { PUBLICATION_GROUPS, publicationGroup, publicationLabel } from '@/lib/publication-types'
 
-const filters = ['All', 'Trials', 'Reviews', 'Case reports', 'Preprints', 'Other'] as const
+const filters = ['All', ...PUBLICATION_GROUPS] as const
 type Filter = typeof filters[number]
 const pubmed = (pmid: string) => 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'
-
-function group(types: string[]): Filter {
-  if (types.includes('Retracted Publication')) return 'Other'
-  if (types.includes('Preprint')) return 'Preprints'
-  if (types.some(t => /Review|Meta-Analysis/.test(t))) return 'Reviews'
-  if (types.some(t => /\bTrial\b/.test(t))) return 'Trials'
-  if (types.includes('Case Reports')) return 'Case reports'
-  return 'Other'
-}
-
-function label(types: string[]) {
-  const preferred = ['Preprint', 'Network Meta-Analysis', 'Meta-Analysis', 'Systematic Review', 'Scoping Review',
-    'Review', 'Randomized Controlled Trial', 'Case Reports', 'Editorial', 'Letter', 'Comment']
-  const type = preferred.find(t => types.includes(t)) ?? types[0]
-  if (!type) return 'Journal article'
-  if (type === 'Preprint') return 'Preprint · Not peer reviewed'
-  if (type === 'Randomized Controlled Trial') return 'Randomized trial'
-  if (type === 'Case Reports') return 'Case report'
-  if (type === 'Systematic Review') return 'Systematic review'
-  if (type === 'Meta-Analysis') return 'Meta-analysis'
-  if (type === 'Comparative Study') return 'Comparative study'
-  return type
-}
 
 function Notices({ paper }: { paper: Collection['papers'][number] }) {
   if (!paper.notices) return null
@@ -72,7 +50,7 @@ export default function CitationExplorer({ record, options, onSelect }: {
     const text = [p.title, p.journal, p.date, p.pmid].join(' ').toLowerCase()
     return terms.every(term => text.includes(term))
   })
-  const matches = (f: Filter) => searched.filter(p => f === 'All' || group(p.types) === f)
+  const matches = (f: Filter) => searched.filter(p => f === 'All' || publicationGroup(p.types) === f)
   const results = matches(filter)
   if (order !== 'saved') results.sort((a, b) => order === 'newest' ? b.key.localeCompare(a.key) : a.key.localeCompare(b.key))
   const reset = () => { setQuery(''); setFilter('All'); setOrder('newest'); setLimit(6) }
@@ -103,7 +81,7 @@ export default function CitationExplorer({ record, options, onSelect }: {
             {query && <button aria-label="Clear search" onClick={() => { setQuery(''); setLimit(6) }}><X size={18} aria-hidden /></button>}
           </div>
           <div className="ce-filters" role="group" aria-label="Publication type">
-            {filters.filter(f => f === 'All' || f === filter || papers.some(p => group(p.types) === f)).map(f => (
+            {filters.filter(f => f === 'All' || f === filter || papers.some(p => publicationGroup(p.types) === f)).map(f => (
               <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(6) }}>
                 {f} <span>{matches(f).length}</span>
               </button>
@@ -121,7 +99,7 @@ export default function CitationExplorer({ record, options, onSelect }: {
             {results.slice(0, limit).map(p => (
               <li key={p.pmid}>
                 <a href={pubmed(p.pmid)} target="_blank" rel="noopener noreferrer">
-                  <div className="ce-line">{p.pmid === featured.pmid && <strong>Featured</strong>}<span data-type={group(p.types)}>{label(p.types)}</span><span>{p.date}</span></div>
+                  <div className="ce-line">{p.pmid === featured.pmid && <strong>Featured</strong>}<span data-type={publicationGroup(p.types)}>{publicationLabel(p.types)}</span><span>{p.date}</span></div>
                   <h2>{p.title}</h2>
                   <div className="ce-line ce-source"><span>{p.journal}</span><span>PMID {p.pmid}</span></div>
                   <ArrowUpRight size={20} aria-hidden />
