@@ -22,16 +22,18 @@ const SITE = 'https://americanpeptide.com'
 // the Peptide Agent. Private group invite link.
 const TELEGRAM_URL = 'https://t.me/+17FKLWux_OQyOGEx'
 
+const title = 'About American Peptide | Independent Research Database'
+const description =
+  'Learn about American Peptide, an independent research database for peptide science, molecular data, clinical studies and evidence-based comparisons.'
+
 export const metadata: Metadata = {
-  title: 'About — The Peptide Research Trust Layer',
-  description:
-    'AmericanPeptide.com is an AI-assisted research platform and open reference for peptide science. Learn who we are, the principles behind the Peptide Agent and open catalog, and how to reach us.',
+  title: { absolute: title },
+  description,
   alternates: { canonical: `${SITE}/about` },
   openGraph: {
     images: [SITE_SHARE_IMAGE],
-    title: 'About AmericanPeptide.com — The Trust Layer for Peptide Research',
-    description:
-      'An AI-assisted research platform and open reference for peptide science. Research-grade, credit-free, and built in the open.',
+    title,
+    description,
     url: `${SITE}/about`,
     type: 'website',
   },
