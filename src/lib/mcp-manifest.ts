@@ -19,7 +19,7 @@ export interface McpToolManifest {
 // Identity — must match `serverInfo` in src/app/api/mcp/route.ts.
 export const MCP_SERVER = {
   name: 'american-peptide',
-  version: '1.0.0',
+  version: '1.1.0',
   title: 'AmericanPeptide.com MCP Server',
   description: `Peptide research reference from ${API_ATTRIBUTION}: a PubChem-enriched catalog of research peptides, research-area guides, head-to-head comparisons, and grounded clinical-trial / PubMed / PubChem lookups, exposed as MCP tools. Catalog data is ${API_LICENSE}; results carry canonical URLs and attribution. Research and educational content, not medical advice.`,
   /** Streamable HTTP transport endpoint. */
@@ -34,7 +34,7 @@ export const MCP_TOOLS: McpToolManifest[] = [
   {
     name: 'search_peptides',
     description:
-      'Search the peptide catalog by free-text query, category, research area, or FDA approval. Returns compact summaries with slugs.',
+      'Search the peptide catalog by free-text query, category, research area, or FDA approval. Returns paged compact summaries with slugs, and closest-name suggestions when nothing matches.',
   },
   {
     name: 'get_peptide',
@@ -54,12 +54,12 @@ export const MCP_TOOLS: McpToolManifest[] = [
   {
     name: 'search_clinical_trials',
     description:
-      'Search ClinicalTrials.gov for registered human trials by compound name or condition. Returns NCT IDs, titles, status, and phases.',
+      'Search ClinicalTrials.gov for registered human trials by compound name or condition. Returns registry records: NCT IDs, titles, study type, status, phases, registered dates, and whether results are posted.',
   },
   {
     name: 'search_pubmed',
     description:
-      'Search PubMed for peer-reviewed literature. Returns PMIDs, titles, journals, and dates.',
+      'Search PubMed for literature. Returns PMIDs, titles, journals, publication dates, and publication types labelled as primary research, reviews, commentary, preprints or retractions.',
   },
   {
     name: 'analyze_coa',
@@ -70,6 +70,11 @@ export const MCP_TOOLS: McpToolManifest[] = [
     name: 'search_pubchem',
     description:
       'Look up a compound in PubChem to confirm identity and physicochemical properties (CID, formula, weight, IUPAC name, SMILES).',
+  },
+  {
+    name: 'search_uniprot',
+    description:
+      'Look up a protein or biologic in UniProt (reviewed entries) to confirm identity, gene, organism, length, function, and sequence, with accession links.',
   },
   {
     name: 'reconstitute_vial',

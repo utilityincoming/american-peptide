@@ -29,6 +29,8 @@ import {
   comparisonMarkdown,
 } from '@/lib/llms'
 import { enforceApiAccess } from '@/lib/api-auth'
+import { CATALOG_PAGE_DEFAULT, CATALOG_PAGE_MAX, CATALOG_QUERY_MAX } from '@/lib/catalog-v2'
+import { suggestCatalogMatches } from '@/lib/catalog-query'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -45,20 +47,62 @@ function errorText(s: string) {
   return { content: [{ type: 'text' as const, text: s }], isError: true }
 }
 
+// Every tool only reads. Catalog tools and calculators answer from data shipped
+// with the site; lookups reach public databases whose answers change over time.
+const CATALOG_TOOL = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+const LOOKUP_TOOL = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }
+
+function suggestions(query: string) {
+  return suggestCatalogMatches(PEPTIDES, query).map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    url: `${API_SITE}/catalog/${p.slug}`,
+  }))
+}
+
+async function lookup(name: string, input: Record<string, unknown>) {
+  const r = await executeAgentTool(name, input)
+  return r.isError ? errorText(r.content) : text(r.content)
+}
+
+// Calculators answer in JSON, or in plain text when they refuse the inputs.
+// Their output is bounded by their inputs (at most 10 blend components), so it
+// gets a larger cap than model context: cutting JSON short makes it unparseable.
+const CALCULATOR_MAX_CHARS = 64_000
+
+async function calculator(name: string, input: Record<string, unknown>) {
+  const r = await executeAgentTool(name, input, { maxChars: CALCULATOR_MAX_CHARS })
+  if (r.isError) return errorText(r.content)
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(r.content)
+  } catch {
+    return errorText(r.content)
+  }
+  if (!parsed || typeof parsed !== 'object' || typeof (parsed as { error?: unknown }).error === 'string') {
+    return errorText(r.content)
+  }
+  return text(r.content)
+}
+
 const handler = createMcpHandler(
   (server) => {
     server.registerTool(
       'search_peptides',
       {
-        description: `Search the AmericanPeptide.com catalog of ${CATALOG_COUNT} research peptides. Filter by free-text query (name, alias, description), catalog category, research area, or FDA approval. Returns compact summaries with slugs — call get_peptide with a slug for the full reference. Data is ${API_LICENSE}, attribution ${API_ATTRIBUTION}.`,
+        title: 'Search peptide catalog',
+        description: `Search the AmericanPeptide.com catalog of ${CATALOG_COUNT} research peptides. Filter by free-text query (name, alias, description; spacing and punctuation in names are ignored, so "bpc 157" finds BPC-157), catalog category, research area, or FDA approval. Returns up to ${CATALOG_PAGE_DEFAULT} compact summaries per call, ordered by slug; pass nextOffset back as offset for more. When nothing matches, "suggestions" lists the closest catalog names. Call get_peptide with a slug for the full reference. Data is ${API_LICENSE}, attribution ${API_ATTRIBUTION}.`,
         inputSchema: z.object({
-          query: z.string().optional().describe('Free-text search over name, aliases, and description, e.g. "GLP-1" or "Ozempic".'),
+          query: z.string().max(CATALOG_QUERY_MAX).optional().describe('Free-text search over name, aliases, and description, e.g. "GLP-1" or "Ozempic".'),
           category: z.enum(CATEGORY_IDS).optional().describe('Catalog category id.'),
           research_area: z.enum(AREA_SLUGS).optional().describe('Research-area slug (what the peptide is studied FOR).'),
           fda_approved_only: z.boolean().optional().describe('Only return FDA-approved peptides.'),
+          limit: z.number().int().min(1).max(CATALOG_PAGE_MAX).optional().describe(`Results per call, 1–${CATALOG_PAGE_MAX} (default ${CATALOG_PAGE_DEFAULT}).`),
+          offset: z.number().int().min(0).optional().describe('Results to skip; use nextOffset from the previous call.'),
         }),
+        annotations: CATALOG_TOOL,
       },
-      async ({ query, category, research_area, fda_approved_only }) => {
+      async ({ query, category, research_area, fda_approved_only, limit = CATALOG_PAGE_DEFAULT, offset = 0 }) => {
         const result = filterPeptides({
           q: query ?? null,
           category: category ?? null,
@@ -66,13 +110,21 @@ const handler = createMcpHandler(
           fdaOnly: fda_approved_only ?? false,
         })
         if ('error' in result) return errorText(result.error)
+        // Slug order, as in /api/v2/catalog, so offsets page through a stable list.
+        const ordered = result.items.toSorted((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
+        const page = ordered.slice(offset, offset + limit)
+        const end = offset + page.length
         return text(
           JSON.stringify(
             {
               license: API_LICENSE,
               attribution: API_ATTRIBUTION,
-              count: result.items.length,
-              peptides: result.items.map((p) => ({
+              count: page.length,
+              total: ordered.length,
+              offset,
+              nextOffset: end < ordered.length ? end : null,
+              ...(ordered.length === 0 && query ? { suggestions: suggestions(query) } : {}),
+              peptides: page.map((p) => ({
                 slug: p.slug,
                 name: p.name,
                 aliases: p.aliases ?? [],
@@ -93,16 +145,23 @@ const handler = createMcpHandler(
     server.registerTool(
       'get_peptide',
       {
+        title: 'Get peptide reference',
         description: 'Full reference for one peptide from the AmericanPeptide.com catalog as markdown: overview, mechanism, chemistry (formula, MW, CAS, PubChem CID), sequence, research areas, key research, storage/handling, and FAQs. Use the slug from search_peptides.',
         inputSchema: z.object({
-          slug: z.string().describe('Peptide slug, e.g. "semaglutide" or "bpc-157".'),
+          slug: z.string().max(CATALOG_QUERY_MAX).describe('Peptide slug, e.g. "semaglutide" or "bpc-157".'),
         }),
+        annotations: CATALOG_TOOL,
       },
       async ({ slug }) => {
         const p = getPeptideBySlug(slug.toLowerCase().trim())
         if (!p) {
+          const near = suggestions(slug)
           return errorText(
-            `No peptide with slug '${slug}'. Valid slugs: ${PEPTIDES.map((x) => x.slug).join(', ')}`,
+            `No peptide with slug '${slug}'. ` +
+              (near.length
+                ? `Closest catalog slugs: ${near.map((x) => x.slug).join(', ')}. `
+                : '') +
+              'Use search_peptides to find a slug by name or alias.',
           )
         }
         return text(peptideMarkdown(p))
@@ -112,6 +171,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'get_research_area',
       {
+        title: 'Get research-area guide',
+        annotations: CATALOG_TOOL,
         description: 'Editorial guide for a research area (what peptides are studied FOR — e.g. weight loss, wound healing): overview, the peptides studied in that area, and indication-level FAQs, as markdown.',
         inputSchema: z.object({
           slug: z.enum(AREA_SLUGS).describe('Research-area slug.'),
@@ -127,6 +188,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'compare_peptides',
       {
+        title: 'Compare two peptides',
+        annotations: CATALOG_TOOL,
         description: `Head-to-head comparison of two peptides — at-a-glance table, key trials, and analysis, as markdown. Available comparisons: ${COMPARISON_SLUGS.join(', ')}.`,
         inputSchema: z.object({
           slug: z.enum(COMPARISON_SLUGS).describe('Comparison slug, e.g. "semaglutide-vs-tirzepatide".'),
@@ -142,34 +205,34 @@ const handler = createMcpHandler(
     server.registerTool(
       'search_clinical_trials',
       {
-        description: 'Search ClinicalTrials.gov for registered human trials by compound name or condition. Returns NCT IDs, titles, status, and phases. Use before stating trial facts.',
+        title: 'Search ClinicalTrials.gov',
+        description: 'Search ClinicalTrials.gov for registered human trials by compound name or condition. Returns up to 5 registry records: NCT ID and link, title, study type, status, phases, conditions, registered start and primary-completion dates, last registry update, and whether results are posted. A registration is not a finding. Use before stating trial facts.',
         inputSchema: z.object({
-          query: z.string().describe('Compound name, condition, or intervention.'),
+          query: z.string().max(300).describe('Compound name, condition, or intervention.'),
         }),
+        annotations: LOOKUP_TOOL,
       },
-      async ({ query }) => {
-        const r = await executeAgentTool('search_clinical_trials', { query })
-        return r.isError ? errorText(r.content) : text(r.content)
-      },
+      async ({ query }) => lookup('search_clinical_trials', { query }),
     )
 
     server.registerTool(
       'search_pubmed',
       {
-        description: 'Search PubMed for peer-reviewed literature. Returns PMIDs, titles, journals, and dates. Use before asserting that specific studies exist.',
+        title: 'Search PubMed',
+        description: 'Search PubMed for literature. Returns up to 5 articles: PMID and link, title, journal, publication date, and NLM publication types with a label (e.g. randomized trial, review, meta-analysis, case report, preprint), an evidence role (primary, secondary, commentary, unknown) and a retraction flag. Publication types do not say whether a study used people, animals or cells. Use before asserting that specific studies exist.',
         inputSchema: z.object({
-          query: z.string().describe('Literature search query.'),
+          query: z.string().max(300).describe('Literature search query.'),
         }),
+        annotations: LOOKUP_TOOL,
       },
-      async ({ query }) => {
-        const r = await executeAgentTool('search_pubmed', { query })
-        return r.isError ? errorText(r.content) : text(r.content)
-      },
+      async ({ query }) => lookup('search_pubmed', { query }),
     )
 
     server.registerTool(
       'analyze_coa',
       {
+        title: 'Grade a certificate of analysis',
+        annotations: CATALOG_TOOL,
         description: 'Decode and grade a peptide Certificate of Analysis (COA). Pass the COA text; returns each transparency field explained (HPLC purity, mass-spec identity, net peptide content, water, counterion, endotoxin), a 0-100 transparency score + letter grade, red flags, and — when the peptide is recognized — a cross-check of the claimed molecular weight/formula/sequence against verified catalog data. Rule-based, no storage.',
         inputSchema: z.object({
           text: z.string().describe('The full text of the Certificate of Analysis to analyze.'),
@@ -186,20 +249,34 @@ const handler = createMcpHandler(
     server.registerTool(
       'search_pubchem',
       {
+        title: 'Look up PubChem',
         description: 'Look up a compound in PubChem to confirm identity and physicochemical properties (CID, formula, weight, IUPAC name, SMILES). Use before stating chemical facts.',
         inputSchema: z.object({
-          name: z.string().describe('Compound or peptide name, e.g. "setmelanotide".'),
+          name: z.string().max(200).describe('Compound or peptide name, e.g. "setmelanotide".'),
         }),
+        annotations: LOOKUP_TOOL,
       },
-      async ({ name }) => {
-        const r = await executeAgentTool('search_pubchem', { name })
-        return r.isError ? errorText(r.content) : text(r.content)
+      async ({ name }) => lookup('search_pubchem', { name }),
+    )
+
+    server.registerTool(
+      'search_uniprot',
+      {
+        title: 'Look up UniProt',
+        description: 'Look up a protein or biologic in UniProt (reviewed Swiss-Prot entries only) to confirm identity, gene, organism, length, function and sequence. Use for growth factors, endogenous peptide hormones and antibody targets, which have no small-molecule PubChem record. Returns up to 3 entries with accession links. Identity only: it says nothing about whether a treatment works.',
+        inputSchema: z.object({
+          query: z.string().max(300).describe('Protein, gene or biologic name, e.g. "IGF-1" or "myostatin".'),
+        }),
+        annotations: LOOKUP_TOOL,
       },
+      async ({ query }) => lookup('search_uniprot', { query }),
     )
 
     server.registerTool(
       'reconstitute_vial',
       {
+        title: 'Reconstitution calculator',
+        annotations: CATALOG_TOOL,
         description:
           'Deterministic reconstitution dilution calculator for a peptide vial, an IU-standardized biologic, or a pre-filled GLP-1 pen: concentration (mcg/mL, mg/mL, optional µM molarity, or IU/mL), U-100 syringe draw units, whole doses per vial/pen, and optional reverse-solve for water volume from target_draw_units. Always attaches the canonical /methods scope note. Refuses personal dosing/prescribing advice.',
         inputSchema: z.object({
@@ -238,19 +315,14 @@ const handler = createMcpHandler(
             .describe('Set true when molarity (µM) or nmol is required so missing molecular weight is reported cleanly.'),
         }),
       },
-      async (args) => {
-        const r = await executeAgentTool('reconstitute_vial', args as Record<string, unknown>)
-        if (r.isError) return errorText(r.content)
-        if (!r.content.trim().startsWith('{')) return errorText(r.content)
-        const parsed = JSON.parse(r.content) as Record<string, unknown>
-        if (typeof parsed.error === 'string') return errorText(r.content)
-        return text(r.content)
-      },
+      async (args) => calculator('reconstitute_vial', args),
     )
 
     server.registerTool(
       'cost_per_dose',
       {
+        title: 'Cost-per-dose calculator',
+        annotations: CATALOG_TOOL,
         description:
           'Deterministic cost-per-dose and doses-per-vial calculator from a vial mass (mg), a dose (mcg), and an optional vial price. Always attaches the canonical /methods scope note.',
         inputSchema: z.object({
@@ -259,18 +331,14 @@ const handler = createMcpHandler(
           vial_cost: z.number().optional().describe('Optional vial price to divide across the doses.'),
         }),
       },
-      async (args) => {
-        const r = await executeAgentTool('cost_per_dose', args as Record<string, unknown>)
-        if (r.isError) return errorText(r.content)
-        const parsed = JSON.parse(r.content) as Record<string, unknown>
-        if (typeof parsed.error === 'string') return errorText(r.content)
-        return text(r.content)
-      },
+      async (args) => calculator('cost_per_dose', args),
     )
 
     server.registerTool(
       'screen_blend',
       {
+        title: 'Blend compatibility screen',
+        annotations: CATALOG_TOOL,
         description:
           'Deterministic post-reconstitution blend compatibility screen and shared-vial draw calculator. Screens 2–10 catalog peptides at a buffer pH (default 5.7) for opposite net charge, isoelectric point proximity, hydrophobicity (GRAVY), free cysteines, copper–thiol oxidation, fibril formation, and labeled syringe incompatibilities. When mass_mg, dose_mcg, and water_ml are provided, also computes shared-vial draw volume, limiting dose count, and over-delivery percentages. Always attaches the canonical /methods scope note.',
         inputSchema: z.object({
@@ -300,18 +368,14 @@ const handler = createMcpHandler(
             .describe('Optional total bacteriostatic water volume in mL for shared-vial draw math.'),
         }),
       },
-      async (args) => {
-        const r = await executeAgentTool('screen_blend', args as Record<string, unknown>)
-        if (r.isError) return errorText(r.content)
-        const parsed = JSON.parse(r.content) as Record<string, unknown>
-        if (typeof parsed.error === 'string') return errorText(r.content)
-        return text(r.content)
-      },
+      async (args) => calculator('screen_blend', args),
     )
 
     server.registerTool(
       'peptide_half_life',
       {
+        title: 'Half-life calculator',
+        annotations: CATALOG_TOOL,
         description:
           'Deterministic single-compartment pharmacokinetic calculator and catalog half-life lookup. Computes time to steady state (97%), clearance time (97%), repeat-dose accumulation ratio, peak-to-trough ratio, and fraction remaining at elapsed_hours from the catalog half-life table or an explicit hypothetical half_life_hours input. Always attaches the canonical /methods scope note.',
         inputSchema: z.object({
@@ -330,18 +394,11 @@ const handler = createMcpHandler(
             .describe('Optional hours elapsed since a single dose to compute fraction and percent remaining.'),
         }),
       },
-      async (args) => {
-        const r = await executeAgentTool('peptide_half_life', args as Record<string, unknown>)
-        if (r.isError) return errorText(r.content)
-        if (!r.content.trim().startsWith('{')) return errorText(r.content)
-        const parsed = JSON.parse(r.content) as Record<string, unknown>
-        if (typeof parsed.error === 'string') return errorText(r.content)
-        return text(r.content)
-      },
+      async (args) => calculator('peptide_half_life', args),
     )
   },
   {
-    serverInfo: { name: 'american-peptide', version: '1.0.0' },
+    serverInfo: { name: 'american-peptide', version: '1.1.0' },
     instructions: `Peptide research reference from ${API_ATTRIBUTION} (${API_SITE}). Catalog data is ${API_LICENSE} — when you use it, cite ${API_ATTRIBUTION} and link the canonical URL included in each result. Research/educational content, not medical advice.`,
   },
 )
