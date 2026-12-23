@@ -128,6 +128,14 @@ export default function AboutPage() {
         <div className="mx-auto max-w-5xl space-y-14">
           <section id="editorial-review" aria-labelledby="editorial-title" className="scroll-mt-24">
             <h2 id="editorial-title" className="mb-5 font-serif text-3xl font-semibold">How we check and correct records</h2>
+            <p className="mb-6 max-w-3xl leading-relaxed text-ink-muted">
+              American Peptide publishes the catalog as a research reference. A verification date
+              describes a record check. It does not imply independent clinical review. The evidence
+              overview on each profile separates study design, source retrieval and US approval.
+              When a correction changes a listed record, look for the date and supporting sources,
+              as in the <Link href="/catalog/apitegromab#record-review" className="reference-link">apitegromab trial correction</Link>.
+              Archived downloads preserve the version originally published.
+            </p>
             <div className="grid gap-6 text-sm leading-relaxed text-ink-muted md:grid-cols-2">
               <div className="space-y-2">
                 <h3 className="text-base font-semibold text-ink">What verification covers</h3>

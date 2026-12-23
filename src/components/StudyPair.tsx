@@ -15,16 +15,16 @@ export default function StudyPair({ slugs }: { slugs: string[] }) {
     <div className="mt-5 mb-8" data-study-pair="">
       <h3 className="text-micro text-accent">Study comparison</h3>
       <p className="mt-1 mb-4 max-w-prose text-sm leading-relaxed text-ink-muted">
-        Each column follows one paper. The evidence floor covers the full monograph.
+        Each summary follows one paper. The evidence floor covers the full monograph.
         These are separate studies. Differences in endpoints, follow-up and populations prevent a direct ranking.
       </p>
-      <div className="grid grid-cols-2 gap-x-2 sm:gap-x-5">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-x-5">
         {slugs.map((slug, i) => {
           const study = readings.get(papers[i])!
           const { name, path, formula, floor } = mapEntry(slug)
           const layout = mapLayout(readFileSync(join(process.cwd(), 'public', path + '-map.svg'), 'utf8'))
           return (
-            <article key={slug} className="row-span-6 grid min-w-0 grid-rows-subgrid overflow-hidden rounded-xl border border-hairline border-t-2 border-t-accent bg-panel text-sm leading-relaxed wrap-anywhere sm:text-base">
+            <article key={slug} className="sm:row-span-6 grid min-w-0 grid-cols-1 sm:grid-rows-subgrid overflow-hidden rounded-xl border border-hairline border-t-2 border-t-accent bg-panel text-sm leading-relaxed wrap-anywhere sm:text-base">
               <header className="px-3 py-3 sm:px-5">
                 <h4 className="font-serif text-xl font-semibold leading-tight sm:text-3xl">{name}</h4>
                 <p className="mt-1 text-xs text-ink-muted">Evidence floor · <strong className="capitalize">{floor ?? 'Unclassified'}</strong></p>

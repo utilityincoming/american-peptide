@@ -105,7 +105,7 @@ export default async function HomePage() {
   return (
     <div className="home site-shell bg-surface text-ink">
       <section aria-labelledby="home-title" className="atlantic-band relative z-10 border-b border-hairline">
-        <div className={`${container} home-intro grid items-center gap-7 py-9 md:grid-cols-[1.03fr_1fr] md:gap-8 lg:gap-14 lg:py-14`}>
+        <div className={`${container} home-intro grid items-start gap-7 py-9 md:grid-cols-[1.03fr_1fr] md:gap-8 lg:gap-14 lg:py-14`}>
           <div className="min-w-0">
             <p className="flex items-center gap-3 text-micro text-accent">
               <span className="h-0.5 w-8 bg-[#ec8668]" />American Peptide
@@ -116,12 +116,13 @@ export default async function HomePage() {
             <p className="mt-4 max-w-lg leading-relaxed text-pretty text-ink-muted sm:text-lg">
               Find a peptide by name, alias or sequence. Compare structures and explore the studies behind each profile.
             </p>
-            <HomeSearch floors={floors} />
-            <nav aria-label="Research shortcuts" className="home-links">
-              <Link href="/catalog"><strong>{CATALOG_COUNT}</strong> profiles</Link>
-              <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
-              <Link href="#compare-peptides">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
-            </nav>
+            <HomeSearch floors={floors}>
+              <nav aria-label="Research shortcuts" className="home-links">
+                <Link href="/catalog"><strong>{CATALOG_COUNT}</strong> profiles</Link>
+                <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
+                <Link href="#compare-peptides">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
+              </nav>
+            </HomeSearch>
           </div>
           {gallery}
         </div>
@@ -159,8 +160,11 @@ export default async function HomePage() {
             <p className="border-l-2 border-[#d97654] pl-4 leading-relaxed text-ink-muted"><strong>Study limit</strong> {featured.limit}</p>
             <a className={textLink} href={'https://pubmed.ncbi.nlm.nih.gov/' + featuredId + '/'}>{featured.citation} · PMID {featuredId} ↗</a>
           </article>
-          <section aria-labelledby="home-recent">
+          <section id="recently-verified" className="scroll-mt-24" aria-labelledby="home-recent">
             <h2 id="home-recent" className="mb-4 font-serif text-3xl">Recently verified records</h2>
+            <p className="mb-3 text-sm leading-relaxed text-ink-muted">
+              Dates mark catalog checks. <Link className="reference-link" href="/methodology#evidence-dates">How we verify records</Link>
+            </p>
             {recent.map(({ slug, name, date }) => (
               <Link key={slug} href={'/catalog/' + slug} className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline py-4 hover:text-accent">
                 <span className="font-semibold">{name}</span>

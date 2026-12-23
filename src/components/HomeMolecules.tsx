@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { guidePaths } from '@/lib/comparisons'
 import { homeAtlas } from '@/lib/home-atlas'
 import { mapEntries, mapEntry } from '@/lib/map-entries'
 import { atoms } from '@/lib/map-summary'
@@ -53,6 +54,6 @@ export function homeMolecules() {
   }))
   return {
     gallery: <AtlasGallery entries={entries} />,
-    comparison: <HomeComparison choices={choices} />,
+    comparison: <HomeComparison choices={choices} guides={guidePaths} />,
   }
 }

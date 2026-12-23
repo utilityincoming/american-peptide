@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { getCompoundRecord } from './compound-records'
+import { profileModified } from './profile-history'
 import { isUnavailable } from './compound-record'
 import { UNAVAILABLE_TEXT } from './compound-presenter'
 import { ALL_SLUGS } from './compound-fixtures'
@@ -35,7 +36,8 @@ describe.runIf(!!BASE)(`HTML ↔ .md ↔ JSON over HTTP (${BASE ?? 'PARITY_BASE_
 
       const record = getCompoundRecord(slug)!
       const webPage = blocks.find(block => block['@type'] === 'WebPage')
-      expect(webPage?.dateModified, slug + ' WebPage').toBe(record.lastVerified)
+      // Editorial corrections update the page without re-verifying the source record.
+      expect(webPage?.dateModified, slug + ' WebPage').toBe(profileModified(record))
       expect(md.match(/^Last verified: (.+)$/m)?.[1], slug + ' Markdown').toBe(record.lastVerified)
 
       const ids = (entity.identifier as { propertyID: string; value: string }[] | undefined) ?? []

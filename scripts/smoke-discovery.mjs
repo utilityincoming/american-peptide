@@ -96,6 +96,11 @@ async function hostMatrix() {
   const go = await get('americanpeptide.net', '/go/no-such-partner')
   if (!(go.status >= 300 && go.status < 400)) fail('.net /go', `expected a redirect, got ${go.status}`)
 
+  const appMap = await get(`app.${APEX}`, '/sitemap.xml')
+  if (appMap.status !== 308 || appMap.headers.location !== SITE + '/sitemap.xml') {
+    fail('app. sitemap', 'expected a permanent redirect to the full apex sitemap')
+  }
+
   for (const path of ['/', '/catalog/bpc-157', '/robots.txt']) {
     const r = await get(`app.${APEX}`, path)
     const redirectsToApex = r.status >= 300 && r.status < 400 && (r.headers.location ?? '').startsWith(SITE)
@@ -215,6 +220,8 @@ async function apexPages() {
   ])
   const references = [...requiredLinks.values()].flat().filter(item => !item.startsWith('/'))
   requiredLinks.set('/compounds', [...references, '/data#coverage'])
+  requiredLinks.set('/research-areas', ['/comparison-guides', '/catalog/semaglutide', '/research-atlas', '/muscle-preservation', '/compare/bpc-157-vs-tb-500'])
+  requiredLinks.set('/research-areas/muscle-lean-mass', ['/muscle-preservation', '/catalog/apitegromab'])
   requiredLinks.set('/data', ['/catalog', '/compounds#reference-profiles', '/sitemap.xml'])
   requiredLinks.set('/about', ['/methodology#evidence-dates', '/vendors', '/about/contact'])
   requiredLinks.set('/trials', ['/learn/evidence-hierarchy', ...trialTerms.map(term => '/glossary/' + term)])
@@ -253,6 +260,9 @@ async function apexPages() {
       }
       if (path.startsWith('/compare/') && !r.body.includes('href="/comparison-guides"')) {
         fail(path, 'Missing guide directory link')
+      }
+      for (const [img] of r.body.matchAll(/<img\b[^>]*>/gi)) {
+        if (!/\salt=/.test(img)) fail(path, 'Image missing alt attribute: ' + img.slice(0, 120))
       }
       if (path === '/' || path === '/research-atlas/gallery') {
         for (const [img] of r.body.matchAll(/<img\b[^>]*>/gi)) {

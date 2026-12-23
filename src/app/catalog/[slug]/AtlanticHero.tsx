@@ -1520,6 +1520,9 @@ export function MonographTitle({ intro, record, view, facts, verification, child
             <h1>{view.name}</h1>
             <p className="text-base leading-relaxed atlantic-summary lg:text-xl">{intro.summary}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <a className="inline-flex min-h-11 items-center hover:underline" href="#record-review">
+                Evidence and sources · {record.lastVerified} ↓
+              </a>
               <EvidenceFloor claims={catalogClaims({ slug })} loadBearing={isLoadBearing} showDistribution={false} className="atlantic-tier" />
               <a href="#specification" className="relative rounded-sm border border-current/50 px-2 py-1 after:absolute after:inset-x-0 after:-inset-y-3.5 after:content-[''] hover:underline">
                 {approval && !approval.unavailable ? approval.display.split(' (')[0] : 'FDA status unresolved'}

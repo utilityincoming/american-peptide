@@ -1,3 +1,4 @@
+import { pairKey } from './comparison-ids'
 import { analyses, percent, trialCaption } from './estimands'
 import { getPeptideBySlug } from './peptides'
 
@@ -2586,12 +2587,13 @@ export function comparisonsFor(slugs: readonly string[]): Comparison[] {
   )
 }
 
-/** Match either order without assuming that editorial slugs sort alphabetically. */
+// Only the compact slug mapping crosses the server/client boundary.
+export const guidePaths: Record<string, string> = Object.fromEntries(
+  COMPARISONS.flatMap(c => c.aSlug && c.bSlug
+    ? [[pairKey(c.aSlug, c.bSlug), '/compare/' + c.slug]]
+    : []),
+)
+
 export function curatedPairHref(ids: readonly string[]): string | undefined {
-  if (ids.length !== 2) return
-  const [a, b] = ids
-  const pair = COMPARISONS.find(c =>
-    (c.aSlug === a && c.bSlug === b) || (c.aSlug === b && c.bSlug === a),
-  )
-  return pair && `/compare/${pair.slug}`
+  if (ids.length === 2) return guidePaths[pairKey(ids[0], ids[1])]
 }

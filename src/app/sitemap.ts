@@ -2,6 +2,7 @@ import { releases } from './data/releases'
 import type { MetadataRoute } from 'next'
 import { PEPTIDES, CATEGORIES } from '@/lib/peptides'
 import { RESEARCH_AREAS } from '@/lib/research-areas'
+import { profileModified } from '@/lib/profile-history'
 import { getCompoundRecord } from '@/lib/compound-records'
 import { INDEXABLE_GLOSSARY } from '@/lib/glossary-usage'
 import { COMPARISONS } from '@/lib/comparisons'
@@ -133,10 +134,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const weeklyCompounds = new Set(['semaglutide', 'tirzepatide', 'retatrutide'])
   const peptideRoutes = PEPTIDES.map(({ slug }) => {
     const url = `${SITE}/catalog/${slug}`
-    if (!weeklyCompounds.has(slug)) return { url, changeFrequency: 'monthly' as const, priority: 0.6 }
+    const weekly = weeklyCompounds.has(slug)
     const record = getCompoundRecord(slug)
     if (!record) throw new Error(`Missing verification record for ${slug}`)
-    return { url, changeFrequency: 'weekly' as const, priority: 0.9, lastModified: new Date(record.lastVerified) }
+    // Use the same verification or correction date as the visible record and dateModified.
+    return {
+      url,
+      changeFrequency: weekly ? 'weekly' as const : 'monthly' as const,
+      priority: weekly ? 0.9 : 0.6,
+      lastModified: new Date(profileModified(record)),
+    }
   })
 
   // Sourcing pages exist only for compounds with a real field to rank, so the

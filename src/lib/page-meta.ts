@@ -37,6 +37,7 @@ const FEATURED = new Set([
 ])
 
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
+  apitegromab: 'Review apitegromab (SRK-015), a myostatin antibody. Compare SMA motor function trials with separate research on lean mass during weight loss.',
   insulin: 'Explore the two-chain structure of human insulin, its role in glucose regulation and the source records behind the catalog entry.',
   dulaglutide: 'Explore dulaglutide as a GLP-1 receptor agonist, its fusion protein structure and the published research behind its clinical outcomes.',
   orforglipron: 'Learn how orforglipron differs from peptide GLP-1 receptor agonists. Review its small-molecule structure, clinical studies and regulatory sources.',
@@ -71,6 +72,7 @@ export function isFeaturedMonograph(slug: string): boolean {
 }
 
 const REFERENCE_TITLES: Partial<Record<string, string>> = {
+  apitegromab: 'Apitegromab (SRK-015) | Myostatin, SMA and Trial Evidence',
   'mk-677': 'MK-677 (Ibutamoren) — Research evidence',
   'nad-plus': 'NAD+ — Structure and biological function',
   orforglipron: 'Orforglipron — Structure and mechanism',

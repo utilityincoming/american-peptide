@@ -1,4 +1,6 @@
+import { profileModified } from '@/lib/profile-history'
 import { getCompoundRecord } from '@/lib/compound-records'
+import { PEPTIDES } from '@/lib/peptides'
 import { describe, it, expect } from 'vitest'
 import sitemap from './sitemap'
 import { COMPARISONS } from '@/lib/comparisons'
@@ -66,6 +68,14 @@ describe('sitemap', () => {
         expect(Number.isNaN(new Date(r.lastModified).getTime())).toBe(false)
       }
     }
+  })
+
+  it('uses the visible record date for every profile and excludes search states', () => {
+    for (const { slug } of PEPTIDES) {
+      const entry = routes.find(r => r.url === SITE + '/catalog/' + slug)
+      expect(entry?.lastModified).toEqual(new Date(profileModified(getCompoundRecord(slug)!)))
+    }
+    expect(urls.some(url => url.includes('?'))).toBe(false)
   })
 
   it('contains no duplicate URLs and only absolute, on-origin URLs', () => {

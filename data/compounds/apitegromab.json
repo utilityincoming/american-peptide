@@ -41,8 +41,8 @@
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=Apitegromab+OR+SRK-015+OR+SRK-439&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",
     "retrieved": "2026-12-10",
-    "matched": 8,
-    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "matched": 7,
+    "selection": "Interventions filtered to apitegromab or SRK-015 after excluding the separate SRK-439 study on 2026-12-23; highest phase first, then most recently registered; capped at 25.",
     "items": [
       {
         "nctId": "NCT05626855",
@@ -145,18 +145,6 @@
           "Atrophy",
           "Muscular Atrophy, Spinal",
           "Neuromuscular Manifestations"
-        ],
-        "retrieved": "2026-12-10"
-      },
-      {
-        "nctId": "NCT07444294",
-        "title": "A Single- and Multiple-Ascending Dose Study of SRK-439 in Healthy Adults",
-        "phases": [
-          "PHASE1"
-        ],
-        "status": "RECRUITING",
-        "conditions": [
-          "Healthy"
         ],
         "retrieved": "2026-12-10"
       },
