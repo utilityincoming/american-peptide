@@ -19,6 +19,12 @@ export interface CitedRecord {
 
 const clean = (v: unknown) => typeof v === 'string' && !v.includes('[removed:') ? v.trim() : ''
 
+// The prompt sanitizer escapes angle brackets to protect its data boundary.
+// Restore numeric comparisons only in the plain-text React excerpt.
+function passage(value: unknown) {
+  return clean(value).replace(/[‹›](?=\s*=?\s*[-+−]?[\d.])/g, sign => sign === '‹' ? '<' : '>') || null
+}
+
 // Input is the sanitized, structured lookup that actually reached this model
 // round. Never interpret model prose or a pasted link as source material.
 export function toolRecords(tool: string, data: unknown): CitedRecord[] {
@@ -44,7 +50,7 @@ export function toolRecords(tool: string, data: unknown): CitedRecord[] {
       add('pmid', article.pmid, {
         title: clean(article.title) || 'PubMed record',
         label: 'PMID ' + article.pmid + (clean(article.passage) ? ' · Abstract' : ''),
-        passage: clean(article.passage) || null,
+        passage: passage(article.passage),
         models,
         note: role === 'secondary' || role === 'commentary' ? label
           : [label, models.length ? '' : 'Study model unclear'].filter(Boolean).join(' · '),
@@ -58,7 +64,7 @@ export function toolRecords(tool: string, data: unknown): CitedRecord[] {
         title: clean(study.title) || 'ClinicalTrials.gov record',
         label: study.nctId + ' · Registration',
         models: ['Human'],
-        passage: clean(study.passage) || null,
+        passage: passage(study.passage),
         note: 'This registry entry describes the study plan. Registration alone cannot establish an effect.',
       })
     }
@@ -81,7 +87,7 @@ export function toolRecords(tool: string, data: unknown): CitedRecord[] {
         title: clean(entry.name) || 'Protein record',
         label: 'UniProt ' + entry.accession,
         models: [],
-        passage: clean(entry.function) || null,
+        passage: passage(entry.function),
         note: 'Protein function',
       })
     }
