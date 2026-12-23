@@ -65,6 +65,23 @@ describe('runOpenAiCompatAgent onTool progress', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
+  it('returns citation data alongside the tool text to both compatible providers', async () => {
+    const tool = toolCallResponse('search_clinical_trials')
+    const call = await tool.json()
+    call.choices[0].message.tool_calls[0].function.arguments = JSON.stringify({ query: 'source sidebar fixture' })
+    fetchMock.mockResolvedValueOnce(Response.json(call))
+      .mockResolvedValueOnce(Response.json({ studies: [{ protocolSection: {
+        identificationModule: { nctId: 'NCT02345678', briefTitle: 'Study design' },
+        descriptionModule: { briefSummary: 'The study will monitor participants.' },
+      } }] }))
+      .mockResolvedValueOnce(finalResponse('See NCT02345678.'))
+    const result = await runOpenAiCompatAgent(provider, 'sys', msgs)
+    expect(result.records).toMatchObject([{
+      key: 'NCT:NCT02345678', source: { passage: 'The study will monitor participants.', models: ['Human'] },
+    }])
+    expect(result.toolText).toContain('The study will monitor participants.')
+  })
+
   it('invokes onTool with each tool name before resolving the answer', async () => {
     wireFetch(fetchMock, [toolCallResponse('search_clinical_trials'), finalResponse('NCT12345678 is a real trial.')])
     const seen: string[] = []

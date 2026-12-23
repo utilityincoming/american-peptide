@@ -103,7 +103,7 @@ export function sanitizeAgentLinks(text: string): { text: string; stripped: numb
  * (to build the allow-set) and answer fragments (to test them), so the same URL /
  * prefixed / catalog-fact forms normalize identically on both sides.
  */
-function collectIdentifiers(text: string): Set<string> {
+export function collectIdentifiers(text: string): Set<string> {
   const ids = new Set<string>()
   // ClinicalTrials.gov NCT id — same token whether bare, in a study URL, or in
   // the tool's JSON ("nctId":"NCT…").
