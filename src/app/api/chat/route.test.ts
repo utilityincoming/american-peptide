@@ -266,6 +266,64 @@ describe('SSE streaming', () => {
       .map((frame) => JSON.parse(frame.slice(6)) as Record<string, unknown>)
   }
 
+  it('attaches the same cited source to JSON and SSE, never the other paper or a made-up PMID', async () => {
+    mocks.venice.mockResolvedValue({
+      ok: true, status: 200, usage, text: 'Study in rats [PMID 14554208](https://pubmed.ncbi.nlm.nih.gov/14554208/) plus PMID 99999999.',
+    })
+    const messages = [{ role: 'user', content: 'Compare BPC-157 and semaglutide evidence' }]
+    const json = await (await send({ messages })).json()
+    const done = (await events(await send({ messages, stream: true }))).at(-1)!
+    expect(json.sources).toHaveLength(1)
+    expect(json.sources[0]).toMatchObject({ models: ['Animal'], pmid: '14554208', label: 'Study summary' })
+    expect(json.sources[0].passage).toContain('rats')
+    expect(json.content).not.toContain('99999999')
+    expect(done.sources).toEqual(json.sources)
+    expect(done.content).toBe(json.content)
+  })
+
+  it('only authorizes the winning provider’s own record IDs, not cross-references in prose', async () => {
+    const source = {
+      title: 'Mouse study', label: 'PMID 101', url: 'https://pubmed.ncbi.nlm.nih.gov/101/',
+      passage: 'Earlier findings appear in PMID 102.', models: ['Animal'],
+    }
+    mocks.venice.mockResolvedValue({
+      ...unavailable, records: [{ key: 'PMID:103', source: { ...source, url: 'https://pubmed.ncbi.nlm.nih.gov/103/' } }],
+    })
+    mocks.grok.mockResolvedValue({
+      ok: true, status: 200, text: 'PMID 101, PMID 102 and PMID 103.', usage,
+      toolText: source.passage, records: [{ key: 'PMID:101', source }],
+    })
+    const result = await (await ask('What did these studies measure?')).json()
+    expect(result.sources).toEqual([source])
+    expect(result.content).toContain('PMID 101')
+    expect(result.content).not.toMatch(/PMID 10[23]/)
+  })
+
+  it('returns the sanitized summary from the actual Anthropic tool turn', async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(Response.json({
+        content: [{ type: 'tool_use', name: 'search_clinical_trials', id: 'fixture', input: { query: 'registry source test' } }],
+        stop_reason: 'tool_use',
+      }))
+      .mockResolvedValueOnce(Response.json({ studies: [{ protocolSection: {
+        identificationModule: { nctId: 'NCT01234561', briefTitle: 'Registered trial' },
+        descriptionModule: { briefSummary: 'The study will compare two groups.' },
+      } }] }))
+      .mockResolvedValueOnce(Response.json({ content: [{ type: 'text', text: 'See NCT01234561.' }], stop_reason: 'end_turn' }))
+    const reply = await (await ask('Is there a registered trial?')).json()
+    expect(reply.provider).toBe('anthropic')
+    expect(reply.sources).toMatchObject([{
+      label: 'NCT01234561 · Registration', passage: 'The study will compare two groups.', models: ['Human'],
+    }])
+  })
+
+  it('does not attribute the generic fallback directory to a research source', async () => {
+    mocks.reserveRun.mockResolvedValue({ allowed: false, quota, reason: 'ceiling' })
+    const data = await (await ask('Hello there')).json()
+    expect(data.provider).toBe('reference')
+    expect(data.sources).toEqual([])
+  })
+
   it('streams deltas then a done event, unbuffered and uncached', async () => {
     mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'First paragraph.\n\nSecond paragraph.', usage })
     const response = await send({ messages: [{ role: 'user', content: 'hi' }], stream: true })
@@ -289,6 +347,7 @@ describe('SSE streaming', () => {
     const response = await send({ messages: [{ role: 'user', content: 'What is BPC-157?' }], stream: true })
     const done = (await events(response)).at(-1)!
     expect(done).toMatchObject({ t: 'done', provider: 'reference', degraded: true, degradedReason: 'deadline' })
+    expect(done.sources).toMatchObject([{ models: ['Animal'], pmid: '14554208' }])
     expect(done.error).toBeUndefined()
     expect(mocks.grok).not.toHaveBeenCalled()
     expect(mocks.refund).toHaveBeenCalled()

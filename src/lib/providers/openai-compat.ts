@@ -12,6 +12,7 @@
 // request's RunBudget and sanitizes + wraps third-party text before it enters
 // the prompt.
 
+import type { CitedRecord } from '@/lib/agent-source-records'
 import { AGENT_TOOLS } from '@/lib/agent-tools'
 import { runGroundedTool } from '@/lib/agent-untrusted'
 import type { BudgetReason, RunBudget } from '@/lib/agent-budget'
@@ -45,10 +46,9 @@ export interface OaiAgentResult {
   text?: string
   stop?: string
   errorText?: string
-  /** Concatenated grounding-tool outputs from this turn, so the route's
-   *  identifier guardrail knows which NCT/CID/PMID/accession were actually
-   *  looked up (vs confabulated by the model). */
+  /** Tool text for grounding metrics. Only structured records authorize citations. */
   toolText?: string
+  records?: CitedRecord[]
   /** Tokens billed across every round of this run (for spend metering). */
   usage: { input: number; output: number }
   /** Set when the run stopped because a per-request cap was spent. */
@@ -103,6 +103,7 @@ export async function runOpenAiCompatAgent(
   ]
   // Accumulate tool outputs across rounds — the grounded-identifier allow-set.
   const toolTexts: string[] = []
+  const records: CitedRecord[] = []
 
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     // On the final round forbid tools so the model must commit to prose instead
@@ -168,7 +169,8 @@ export async function runOpenAiCompatAgent(
             // progress reporting is best-effort — never let it break the loop
           }
         }
-        const { content } = await runGroundedTool(tc.function?.name, input, opts.budget)
+        const { content, records: found } = await runGroundedTool(tc.function?.name, input, opts.budget)
+        if (found) records.push(...found)
         toolTexts.push(content)
         messages.push({ role: 'tool', tool_call_id: tc.id, content })
       }
@@ -176,7 +178,7 @@ export async function runOpenAiCompatAgent(
     }
 
     const text = typeof msg?.content === 'string' ? msg.content.trim() : ''
-    return { ok: true, status: res.status, text, stop: finish, toolText: toolTexts.join('\n'), usage }
+    return { ok: true, status: res.status, text, stop: finish, records, toolText: toolTexts.join('\n'), usage }
   }
 
   // Ran out of tool rounds without a text answer.

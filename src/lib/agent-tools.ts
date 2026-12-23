@@ -17,7 +17,8 @@ import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { cachedLookup } from '@/lib/kv'
 import { pubchemFetch } from '@/lib/pubchem-fetch'
-import { readJsonCapped, JsonTooLarge } from '@/lib/json-capped'
+import { evidenceModels, parsePubmedXml, selectPassage } from './agent-evidence'
+import { readJsonCapped, readTextCapped, JsonTooLarge } from '@/lib/json-capped'
 import { IDENTIFIER_PATTERNS, recordUrl } from '@/lib/record-links'
 import { evidenceRole, meaningfulPublicationTypes, publicationGroup, publicationLabel } from '@/lib/publication-types'
 
@@ -340,7 +341,20 @@ async function searchPubchem(name: string): Promise<string> {
   })
 }
 
-async function searchTrials(query: string): Promise<string> {
+// Retain whole records inside the model budget. A partial final object would
+// prevent sanitization and break the association between passage and ID.
+function lookupJson(data: Record<string, unknown>, key: 'articles' | 'studies', agent: boolean) {
+  const rows = data[key] as unknown[]
+  if (agent) {
+    while (rows.length && JSON.stringify(data).length > MAX_TOOL_RESULT_CHARS) {
+      rows.pop()
+      data.count = rows.length
+    }
+  }
+  return JSON.stringify(data)
+}
+
+async function searchTrials(query: string, agent: boolean): Promise<string> {
   const enc = encodeURIComponent(query)
   const data = await fetchJson(
     `https://clinicaltrials.gov/api/v2/studies?query.term=${enc}&pageSize=5`,
@@ -357,6 +371,7 @@ async function searchTrials(query: string): Promise<string> {
         const nctId = typeof id === 'string' ? id : null
         return {
           nctId,
+          ...(agent && { passage: selectPassage([{ label: '', text: text(pick(s, 'protocolSection', 'descriptionModule', 'briefSummary')) ?? '' }]) }),
           title: text(pick(s, 'protocolSection', 'identificationModule', 'briefTitle')),
           // INTERVENTIONAL, OBSERVATIONAL or EXPANDED_ACCESS, as registered.
           studyType: text(pick(s, 'protocolSection', 'designModule', 'studyType')),
@@ -376,34 +391,66 @@ async function searchTrials(query: string): Promise<string> {
       })
     : []
   if (studies.length === 0) return `No ClinicalTrials.gov studies found for "${query}".`
-  return JSON.stringify({
+  return lookupJson({
     source: 'ClinicalTrials.gov',
     recordType: 'registry record',
     note: 'Registry entries describe planned or reported designs, not peer-reviewed findings. A registered trial is not evidence that a compound works.',
     count: studies.length,
     studies,
-  })
+  }, 'studies', agent)
 }
 
-async function searchPubmed(query: string): Promise<string> {
+// Only the chat agent needs a passage. Batch the PMIDs in one bounded NCBI
+// lookup and cache the parsed fields, never the question or full XML.
+async function abstractRecords(ids: string[], signal?: AbortSignal) {
+  const url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=' + ids.join(',')
+  try {
+    const rows = await cachedLookup(cacheKey(url), 6 * HOUR_SECONDS, async () => {
+      const timeout = AbortSignal.timeout(3000)
+      const response = await fetch(url, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout, cache: 'no-store' })
+      if (!response.ok) {
+        await response.body?.cancel()
+        throw new Error('Abstract lookup failed')
+      }
+      return parsePubmedXml(await readTextCapped(response, MAX_UPSTREAM_BYTES), ids)
+    }) as ReturnType<typeof parsePubmedXml>
+    return new Map(rows.map(row => [row.id, row]))
+  } catch {
+    // Metadata and primary links stay usable during an abstract outage.
+    return new Map<string, ReturnType<typeof parsePubmedXml>[number]>()
+  }
+}
+
+async function searchPubmed(query: string, agent: boolean, signal?: AbortSignal): Promise<string> {
   const enc = encodeURIComponent(query)
   const search = await fetchJson(
     `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${enc}&retmax=5&retmode=json`,
     6 * HOUR_SECONDS,
   )
   const idsRaw = pick(search, 'esearchresult', 'idlist')
-  const ids = stringList(idsRaw).filter((id) => IDENTIFIER_PATTERNS.pmid.test(id))
+  const ids = stringList(idsRaw).filter((id) => IDENTIFIER_PATTERNS.pmid.test(id)).slice(0, 5)
   if (ids.length === 0) return `No PubMed results for "${query}".`
   const sum = await fetchJson(
     `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`,
     6 * HOUR_SECONDS,
   )
+  const abstracts = agent ? await abstractRecords(ids, signal) : undefined
   const articles = ids.map((id) => {
     const r = pick(sum, 'result', id) as Record<string, unknown> | undefined
     const authors = pick(r, 'authors')
     const types = meaningfulPublicationTypes(stringList(r?.pubtype))
+    const paper = abstracts?.get(id)
+    const sections = paper?.sections ?? []
+    const methods = sections.filter(s => s.label === 'METHODS' || !s.label || s.label === 'UNASSIGNED')
+      .map(s => s.text).join(' ').slice(0, 12000)
+    const retracted = types.includes('Retracted Publication') || paper?.retracted
+    const review = publicationGroup(types) === 'Reviews' || evidenceRole(types) === 'commentary'
     return {
       pmid: id,
+      ...(agent && !retracted && {
+        passage: selectPassage(sections, query),
+        models: review ? [] : evidenceModels(id, paper?.mesh, methods),
+      }),
       title: text(r?.title),
       source: text(r?.source),
       // Journal publication date, not the date the study ran.
@@ -412,17 +459,17 @@ async function searchPubmed(query: string): Promise<string> {
       publicationLabel: publicationLabel(types),
       publicationGroup: publicationGroup(types),
       evidenceRole: evidenceRole(types),
-      ...(types.includes('Retracted Publication') ? { retracted: true } : {}),
+      ...(retracted ? { retracted: true } : {}),
       authors: stringList(Array.isArray(authors) ? authors.map((a) => pick(a, 'name')) : []).slice(0, 4),
       url: recordUrl('pmid', id),
     }
   })
-  return JSON.stringify({
+  return lookupJson({
     source: 'PubMed',
     note: 'Publication types are NLM indexing of the article, not of the population studied: check the abstract for whether a study used people, animals or cells.',
     count: articles.length,
     articles,
-  })
+  }, 'articles', agent)
 }
 
 // UniProt grounding for proteins/biologics — the identity layer PubChem can't
@@ -480,7 +527,7 @@ function lookupTerm(value: unknown, maxLength: number): string {
 export async function executeAgentTool(
   name: string,
   input: Record<string, unknown>,
-  { maxChars = MAX_TOOL_RESULT_CHARS }: { maxChars?: number } = {},
+  { maxChars = MAX_TOOL_RESULT_CHARS, agent = false, signal }: { maxChars?: number; agent?: boolean; signal?: AbortSignal } = {},
 ): Promise<{ content: string; isError: boolean }> {
   try {
     let out: string
@@ -489,10 +536,10 @@ export async function executeAgentTool(
         out = await searchPubchem(lookupTerm(input.name, 200))
         break
       case 'search_clinical_trials':
-        out = await searchTrials(lookupTerm(input.query, 300))
+        out = await searchTrials(lookupTerm(input.query, 300), agent)
         break
       case 'search_pubmed':
-        out = await searchPubmed(lookupTerm(input.query, 300))
+        out = await searchPubmed(lookupTerm(input.query, 300), agent, signal)
         break
       case 'search_uniprot':
         out = await searchUniprot(lookupTerm(input.query, 300))
