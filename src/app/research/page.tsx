@@ -5,6 +5,8 @@ import { Send, SquarePen } from 'lucide-react'
 import { PeptideAgentIcon } from '@/components/ResearchToolIcons'
 import Link from 'next/link'
 import Markdown, { preloadMarkdown } from '@/components/markdown/Markdown'
+import SourcePassages from './SourcePassages'
+import type { AgentSource } from '@/lib/agent-source-records'
 import ProfilePanel from '@/components/ProfilePanel'
 import {
   PENDING_QUESTION_KEY,
@@ -22,20 +24,17 @@ type Role = 'user' | 'assistant'
 interface Message {
   role: Role
   content: string
+  sources?: AgentSource[]
 }
 
-const WELCOME: Message = {
-  role: 'assistant',
-  content: `Welcome to the **Peptide Agent** from AmericanPeptide.com.
-
-I'm your AI assistant for peptide research. I can help you:
-
-- **Design peptide sequences** — optimize for binding affinity, stability, and permeability
-- **Analyze clinical trials** — search and interpret data from ClinicalTrials.gov
-- **Synthesize literature** — rapid review across PubMed, bioRxiv, and patents
-- **Explore targets** — protein biology, mechanisms, and therapeutic relevance
-
-What would you like to research today?`,
+function readSources(raw: unknown): AgentSource[] {
+  if (!Array.isArray(raw)) return []
+  return raw.slice(0, 8).filter(s => s && typeof s.title === 'string'
+    && typeof s.label === 'string' && typeof s.url === 'string'
+    && /^(?:\/[a-z]|https:\/\/(?:pubmed\.ncbi\.nlm\.nih\.gov|clinicaltrials\.gov|pubchem\.ncbi\.nlm\.nih\.gov|www\.uniprot\.org)\/)/.test(s.url)
+    && (s.passage === null || typeof s.passage === 'string')
+    && (s.note === undefined || typeof s.note === 'string')
+    && Array.isArray(s.models) && s.models.every((m: unknown) => m === 'Human' || m === 'Animal' || m === 'In vitro'))
 }
 
 function freeSearchWord(n: number): string {
@@ -79,7 +78,7 @@ function AgentAvatar() {
 }
 
 export default function ResearchPage() {
-  const [messages, setMessages] = useState<Message[]>([WELCOME])
+  const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   // Live grounding-progress label while the agent works (e.g. "Searching
@@ -91,7 +90,7 @@ export default function ResearchPage() {
   const { access, offer, checkout } = agent
   const limitReached = !canAsk(agent)
   const checkingOut = checkout.status === 'starting'
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const questionRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   // Session page context, set once from the ?ctx=kind:slug deep-link param
   // (e.g. a compound page hands off "compound:semaglutide"). Sent with every
@@ -99,8 +98,10 @@ export default function ResearchPage() {
   const pageCtx = useRef<{ kind: string; slug: string } | null>(null)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, loading])
+    // Keep the start of this answer in view as passages arrive. Scrolling
+    // to the end of the source panel would skip the answer on mobile.
+    questionRef.current?.scrollIntoView({ block: 'start' })
+  }, [messages.length, loading])
 
   const sendMessage = useCallback(
     async (text: string) => {
@@ -122,9 +123,9 @@ export default function ResearchPage() {
       setLoading(true)
       preloadMarkdown()
 
-      // The welcome message is UI-only — API conversation starts at first user message
-      const firstUser = next.findIndex((m) => m.role === 'user')
-      const apiMessages = next.slice(firstUser)
+      // Source cards belong to a single response, outside the conversation
+      // sent to the model and the strict API message schema.
+      const apiMessages = next.map(({ role, content }) => ({ role, content }))
 
       // Assemble per-request context: page (from the deep-link param) + an
       // optional reader profile from localStorage (forward-compatible with a
@@ -168,7 +169,7 @@ export default function ResearchPage() {
           if (!res.ok || typeof data.content !== 'string') {
             throw new Error(typeof data.error === 'string' ? data.error : 'Request failed')
           }
-          setMessages((prev) => [...prev, { role: 'assistant', content: data.content as string }])
+          setMessages((prev) => [...prev, { role: 'assistant', content: data.content as string, sources: readSources(data.sources) }])
           return
         }
 
@@ -203,7 +204,7 @@ export default function ResearchPage() {
 
         const handleEvent = (raw: unknown) => {
           if (!raw || typeof raw !== 'object') return
-          const e = raw as { t?: string; label?: unknown; text?: unknown; content?: unknown; error?: unknown }
+          const e = raw as { t?: string; label?: unknown; text?: unknown; content?: unknown; error?: unknown; sources?: unknown }
           if (e.t === 'tool' && typeof e.label === 'string') {
             if (!started) setToolStatus(e.label)
           } else if (e.t === 'delta' && typeof e.text === 'string') {
@@ -215,6 +216,12 @@ export default function ResearchPage() {
             } else if (!started && typeof e.content === 'string' && e.content) {
               // No deltas arrived but the server composed content — render it.
               appendBlock(e.content)
+            }
+            if (started) {
+              const sources = readSources(e.sources)
+              setMessages(prev => prev.map((message, index) =>
+                index === next.length && message.role === 'assistant' ? { ...message, sources } : message,
+              ))
             }
           }
         }
@@ -339,7 +346,7 @@ export default function ResearchPage() {
 
   // Landing state: nothing asked yet. Show a conversion-focused hero (value
   // prop + trust signals + guided prompts) instead of a bare chat bubble.
-  const isLanding = messages.length === 1 && !loading
+  const isLanding = messages.length === 0 && !loading
 
   const freeHint =
     access.status === 'pass'
@@ -420,7 +427,7 @@ export default function ResearchPage() {
             }
             rows={hero ? 2 : 1}
             disabled={loading}
-            className={`flex-1 resize-none bg-transparent text-ink placeholder-ink/20 outline-none disabled:opacity-50 ${
+            className={`flex-1 resize-none bg-transparent text-ink placeholder:text-ink-subtle outline-none disabled:opacity-50 ${
               hero ? 'text-base' : 'text-sm'
             }`}
             style={{ maxHeight: '160px' }}
@@ -470,14 +477,16 @@ export default function ResearchPage() {
         <header className="flex flex-shrink-0 items-center justify-between border-b border-hairline px-4 py-3 md:px-6">
           <div className="flex items-center gap-2">
             <AgentAvatar />
-            <span className="text-sm font-medium">Peptide Agent</span>
+            <h1 className="text-sm font-medium">Peptide Agent</h1>
           </div>
 
           <div className="flex items-center gap-1">
             <ProfilePanel />
             <button
+              aria-label="New chat"
+              disabled={loading}
               onClick={() => {
-                setMessages([WELCOME])
+                setMessages([])
                 setInput('')
               }}
               className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-ink-subtle transition-colors hover:bg-fill-strong hover:text-ink"
@@ -505,8 +514,8 @@ export default function ResearchPage() {
                 Ask anything about research peptides
               </h1>
               <p className="mx-auto mt-2.5 max-w-xl text-pretty text-sm leading-relaxed text-ink-subtle">
-                Citation-backed answers on mechanisms, synthesis, clinical evidence, and compound
-                profiles — grounded in primary sources, not guesswork.
+                Read answers alongside source passages. See which findings come from in vitro studies,
+                animals or people.
               </p>
 
               {/* Trust row — the primary sources behind every answer */}
@@ -549,32 +558,30 @@ export default function ResearchPage() {
             </div>
           </div>
         ) : (
-        <div className="mx-auto max-w-3xl px-4 py-6 md:px-6">
-
-          {messages.map((msg, idx) => (
-            <div
-              key={idx}
-              className={`mb-5 flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
-            >
-              {msg.role === 'assistant' && (
-                <div className="mt-0.5">
-                  <AgentAvatar />
+        <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
+          {messages.map((msg, idx) => msg.role === 'user' ? (
+            <div key={idx} ref={idx >= messages.length - 2 ? questionRef : undefined} className="mb-4 flex scroll-mt-4 justify-end">
+              <p className="max-w-[88%] rounded-2xl rounded-tr-sm bg-accent/[0.12] px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap text-ink wrap-anywhere md:max-w-2xl">
+                {msg.content}
+              </p>
+            </div>
+          ) : (
+            <div key={idx} className="mb-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(20rem,1fr)] lg:gap-6">
+              <div className="min-w-0 rounded-2xl rounded-tl-sm border border-hairline bg-fill p-4 text-sm text-ink wrap-anywhere sm:p-5">
+                <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
+                  <AgentAvatar /> Answer
+                  {!!msg.sources?.length && (
+                    <a className="ml-auto inline-flex min-h-10 items-center text-accent underline underline-offset-2 lg:hidden" href={'#answer-sources-' + (idx + 1) / 2}>
+                      {msg.sources.length === 1 ? 'View source' : 'View ' + msg.sources.length + ' sources'} ↓
+                    </a>
+                  )}
                 </div>
-              )}
-
-              <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
-                  msg.role === 'user'
-                    ? 'rounded-tr-sm bg-accent/[0.12] text-ink/90'
-                    : 'rounded-tl-sm border border-hairline bg-fill text-ink/65'
-                }`}
-              >
-                {msg.role === 'user' ? (
-                  <p className="leading-relaxed whitespace-pre-wrap">{msg.content}</p>
-                ) : (
-                  <Markdown text={msg.content} variant="agent" />
+                <Markdown text={msg.content} variant="agent" />
+                {msg.sources?.length === 0 && (
+                  <p className="mt-3 border-t border-hairline pt-3 text-xs text-ink-muted">No matching source passage was available for this answer.</p>
                 )}
               </div>
+              {!!msg.sources?.length && <SourcePassages sources={msg.sources} turn={(idx + 1) / 2} />}
             </div>
           ))}
 
@@ -596,7 +603,7 @@ export default function ResearchPage() {
             </div>
           )}
 
-          <div ref={bottomRef} />
+
         </div>
         )}
       </div>

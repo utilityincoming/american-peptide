@@ -16,12 +16,17 @@ export class JsonTooLarge extends Error {
  * and SyntaxError for malformed JSON.
  */
 export async function readJsonCapped(body: Request | Response, maxBytes: number): Promise<unknown> {
+  return JSON.parse(await readTextCapped(body, maxBytes))
+}
+
+/** Same streaming byte limit for XML lookups. */
+export async function readTextCapped(body: Request | Response, maxBytes: number): Promise<string> {
   const declared = Number(body.headers.get('content-length'))
   if (body.headers.has('content-length') && Number.isFinite(declared) && declared > maxBytes) {
     void body.body?.cancel().catch(() => {})
     throw new JsonTooLarge(maxBytes, `${declared} bytes declared`)
   }
-  if (!body.body) return JSON.parse(await body.text())
+  if (!body.body) return body.text()
   const reader = body.body.getReader()
   const chunks: Uint8Array[] = []
   let size = 0
@@ -35,5 +40,5 @@ export async function readJsonCapped(body: Request | Response, maxBytes: number)
     }
     chunks.push(value)
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  return Buffer.concat(chunks).toString('utf8')
 }

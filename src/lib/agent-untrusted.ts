@@ -20,6 +20,7 @@
 // unchanged. Computed tools (calculators, vendor ranking, COA grading) produce
 // our own text and pass through untouched.
 
+import { toolRecords, type CitedRecord } from './agent-source-records'
 import { executeAgentTool } from './agent-tools'
 import { TOOL_BUDGET_SPENT, type RunBudget } from './agent-budget'
 
@@ -91,12 +92,14 @@ export function sanitizeDeep(value: unknown): unknown {
  * Sanitize a lookup's output and wrap it in a provenance block. Output of a
  * computed tool, or of an unknown name, is returned unchanged.
  */
-export function wrapToolOutput(tool: string, content: string, retrievedAt = new Date()): string {
+export function wrapToolOutput(tool: string, content: string, retrievedAt = new Date(), records?: CitedRecord[]): string {
   const source = UNTRUSTED_SOURCES[tool]
   if (!source) return content
   let body: string
   try {
-    body = JSON.stringify(sanitizeDeep(JSON.parse(content)))
+    const payload = sanitizeDeep(JSON.parse(content))
+    body = JSON.stringify(payload)
+    records?.push(...toolRecords(tool, payload))
   } catch {
     body = sanitizeUntrustedText(content) // "No PubMed results for …", errors
   }
@@ -115,8 +118,10 @@ export async function runGroundedTool(
   name: string,
   input: Record<string, unknown>,
   budget?: RunBudget,
-): Promise<{ content: string; isError: boolean }> {
+): Promise<{ content: string; isError: boolean; records?: CitedRecord[] }> {
   if (budget && !budget.takeToolCall()) return { content: TOOL_BUDGET_SPENT, isError: true }
-  const result = await executeAgentTool(name, input)
-  return { content: wrapToolOutput(name, result.content), isError: result.isError }
+  const result = await executeAgentTool(name, input, { agent: true, signal: budget?.signal })
+  const records: CitedRecord[] = []
+  const content = wrapToolOutput(name, result.content, new Date(), records)
+  return { content, isError: result.isError, ...(records.length && !result.isError ? { records } : {}) }
 }

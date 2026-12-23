@@ -72,7 +72,7 @@ const agent: Components = {
   a: ({ href, children }) => (
     <a
       href={href}
-      className="text-accent underline-offset-2 hover:underline"
+      className="text-accent underline underline-offset-2 hover:decoration-2"
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -1,5 +1,7 @@
 import { NextRequest, after } from 'next/server'
 import { z } from 'zod'
+import { answerSources, featuredDigest, featuredRecords } from '@/lib/agent-answer-sources'
+import type { CitedRecord } from '@/lib/agent-source-records'
 import { AGENT_TOOLS } from '@/lib/agent-tools'
 import { runGroundedTool } from '@/lib/agent-untrusted'
 import { RunBudget, type BudgetReason } from '@/lib/agent-budget'
@@ -90,7 +92,8 @@ GROUNDING WITH TOOLS:
 - Call the relevant tool BEFORE stating specific factual claims about: a compound's molecular formula / weight / identity, the status / phase / existence of a clinical trial, or whether specific published studies exist. Prefer a tool lookup over recalling these from memory.
 - For PROTEINS and biologics — growth factors (EGF, FGF, IGF-1), endogenous peptide hormones, and antibody *targets* (e.g. myostatin/GDF8) — use search_uniprot for identity, sequence, and function rather than search_pubchem, which is for small molecules. Monoclonal antibodies (the "-mab" myostatin/activin inhibitors) have no small-molecule formula — never invent one; describe them as antibodies and ground their target in UniProt and their trials in ClinicalTrials.gov.
 - Match the tool to the QUESTION, not just the entity. For EFFICACY or "does it work / how strong is the evidence" questions, ground in published evidence (search_pubmed) and clinical trials — NOT identity. search_uniprot establishes what a protein IS; it does not tell you whether a treatment works, so don't let an identity lookup substitute for citing the efficacy literature.
-- For general mechanism, comparisons, and well-established background you may answer directly.
+- Anchor research answers to a passage from this turn's catalog facts or lookups. Cite each study inline with its exact PMID, including when using an American Peptide study summary. If a source provides study models, distinguish in vitro, animal and human evidence. A cell culture from a human donor is still in vitro. Keep mixed designs explicit. Never infer a population from publication type alone.
+- Use the supplied passage only for claims it supports. Distinguish editorial summaries from abstract excerpts. If there is no relevant passage, acknowledge the gap. Never invent a quotation. The interface displays the original passages separately.
 - When you use a tool, cite what it returned with a VERIFIABLE, LINKED identifier so the user can confirm it: name a specific clinical trial with its NCT id linked to its ClinicalTrials.gov URL, a compound with its PubChem CID, a study with its PMID and link. Every specific trial, study, or compound you assert should carry such an identifier — a named trial without its NCT id is not acceptable.
 - Say what kind of record you are citing. search_pubmed labels each article (publicationLabel, evidenceRole): call a review or meta-analysis a review, not a study, and never present a retracted article as support. A ClinicalTrials.gov record is a registration, not a result: report its status, phase and dates as registered, and do not treat a registered or completed trial as evidence of efficacy unless it has posted results or a linked publication. If the evidence you found is only animal, cell or computational, or the sources disagree, say so plainly.
 
@@ -289,6 +292,7 @@ async function runAnthropicAgent(
   stop?: string
   upstreamError: boolean
   toolText: string
+  records?: CitedRecord[]
   usage: { input: number; output: number }
   /** Set when a per-request cap stopped the run. */
   budget?: BudgetReason
@@ -296,8 +300,9 @@ async function runAnthropicAgent(
   const messages: Msg[] = [...cleaned]
   let finalText = ''
   let lastStop: string | undefined
-  // Accumulate tool outputs across rounds — the grounded-identifier allow-set.
+  // Accumulate tool outputs and citation records across rounds.
   const toolTexts: string[] = []
+  const records: CitedRecord[] = []
   // Tokens billed across every round (cache reads/writes counted as input).
   const usage = { input: 0, output: 0 }
   const addUsage = (u: NonNullable<AnthResult['data']>['usage']) => {
@@ -343,7 +348,8 @@ async function runAnthropicAgent(
             // best-effort progress reporting
           }
         }
-        const { content: out, isError } = await runGroundedTool(tu.name, tu.input ?? {}, budget)
+        const { content: out, isError, records: found } = await runGroundedTool(tu.name, tu.input ?? {}, budget)
+        if (found) records.push(...found)
         toolTexts.push(out)
         toolResults.push({ type: 'tool_result', tool_use_id: tu.id, content: out, is_error: isError })
       }
@@ -376,6 +382,7 @@ async function runAnthropicAgent(
     text: finalText,
     stop: lastStop,
     upstreamError: false,
+    records,
     toolText: toolTexts.join('\n'),
     usage,
     budget: finalText ? undefined : (budget?.reason() ?? undefined),
@@ -487,7 +494,9 @@ export async function POST(request: NextRequest) {
   // When grounding is off, also skip the pre-retrieval catalog facts — the A/B
   // baseline measures the model with NO grounding of either kind (tools or
   // injected verified facts). Personalization is not grounding, so it stays.
-  const facts = groundingOn ? catalogFactsDigest(lastUserText(cleaned)) : ''
+  const question = lastUserText(cleaned)
+  const featured = groundingOn ? featuredRecords(question) : []
+  const facts = groundingOn ? [catalogFactsDigest(question), featuredDigest(featured)].filter(Boolean).join('\n\n') : ''
   const personalization = personalizationDigest(rawContext)
   const systemSuffix: SystemBlock[] = [
     ...(facts ? [{ type: 'text' as const, text: facts }] : []),
@@ -560,6 +569,7 @@ export async function POST(request: NextRequest) {
     cleaned,
     groundingOn,
     facts,
+    featured,
     run,
   }
 
@@ -592,6 +602,7 @@ interface ComposeCtx {
   cleaned: Msg[]
   groundingOn: boolean
   facts: string
+  featured: CitedRecord[]
   run: Awaited<ReturnType<typeof reserveRun>>
 }
 
@@ -629,7 +640,8 @@ async function composeSafely(ctx: ComposeCtx, onTool: (name: string) => void): P
     console.error(`[chat] composition failed; serving the reference floor: ${err instanceof Error ? err.message : err}`)
     await ctx.refund()
     void meter('chat', { 'provider:reference': 1, 'degraded:error': 1 })
-    const reference = retrievalFallback(lastUserText(ctx.cleaned))
+    const question = lastUserText(ctx.cleaned)
+    const reference = retrievalFallback(question)
     return {
       httpStatus: 200,
       quota: refundedQuota(ctx.quota),
@@ -641,6 +653,7 @@ async function composeSafely(ctx: ComposeCtx, onTool: (name: string) => void): P
         degraded: true,
         degradedReason: 'error',
         provider: 'reference',
+        sources: reference ? answerSources(reference, question, [], true) : [],
       },
     }
   }
@@ -667,12 +680,15 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   } = ctx
 
   let finalText = ''
+  let reference: string | null = null
+  const question = lastUserText(cleaned)
   let lastStop: string | undefined
   let provider: 'venice' | 'grok' | 'anthropic' | 'reference' = 'reference'
   let hadUpstreamError = false
   // Concatenated grounding-tool output from whichever provider produced the
-  // answer — the allow-set for the identifier guardrail below.
+  // answer for metering. Keep the actual returned records for citations.
   let groundedToolText = ''
+  let records: CitedRecord[] = []
   // The per-request cap that stopped a rung, if any.
   let capReason: BudgetReason | null = null
 
@@ -685,6 +701,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     if (v.ok && v.text) {
       finalText = v.text
       provider = 'venice'
+      records = v.records ?? []
       groundedToolText = v.toolText ?? ''
     } else {
       hadUpstreamError = hadUpstreamError || !v.ok
@@ -702,6 +719,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     if (g.ok && g.text) {
       finalText = g.text
       provider = 'grok'
+      records = g.records ?? []
       groundedToolText = g.toolText ?? ''
       if (DEBUG) console.log(`[chat] answered by grok model ${g.model}`)
     } else {
@@ -720,6 +738,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     if (a.text) {
       finalText = a.text
       provider = 'anthropic'
+      records = a.records ?? []
       groundedToolText = a.toolText
     } else {
       hadUpstreamError = hadUpstreamError || a.upstreamError
@@ -729,17 +748,16 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // Floor: model-free retrieval from our own published reference content.
   if (!finalText) {
     if (DEBUG) console.log(`[chat] no model text; lastStop=${lastStop} upstreamError=${hadUpstreamError}`)
-    const query = lastUserText(cleaned)
-    const reference = retrievalFallback(query)
+    reference = retrievalFallback(question)
     // No model answered, so this request doesn't cost the visitor a free use.
     await ctx.refund()
     void meter('chat', { 'provider:reference': 1 })
 
     const noteTurn = () => {
-      if (!query) return
+      if (!question) return
       after(() =>
         recordAgentTurn({
-          question: query,
+          question,
           logFaq: lastStop !== 'refusal',
           catalogMatched: Boolean(facts),
           provider: 'reference',
@@ -769,6 +787,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
             : `${lead}. ${REFERENCE_INDEX}`,
           degraded: true,
           degradedReason: cap ?? 'capacity',
+          sources: reference ? answerSources(reference, question, [], true) : [],
           provider: 'reference',
         },
       }
@@ -791,6 +810,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
             role: 'assistant',
             content: `The research model is briefly unavailable, but here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`,
             degraded: true,
+            sources: answerSources(reference, question, [], true),
             provider: 'reference',
           },
         }
@@ -832,7 +852,9 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // the enforceable backstop against a weaker primary confabulating citation-grade
   // ids. Skip the reference floor: that content is our own vetted published text.
   if (provider !== 'reference') {
-    const grounded = `${groundedToolText}\n${facts}`
+    // A passage can itself mention an unrelated NCT or PMID. Only actual
+    // record links and the verified catalog digest can authorize citations.
+    const grounded = [...records.map(record => record.source.url), facts].join('\n')
     const g = sanitizeUngroundedIdentifiers(finalText, grounded)
     if (DEBUG && g.stripped) console.log(`[chat] neutralized ${g.stripped} ungrounded identifier(s)`)
     finalText = g.text
@@ -852,6 +874,8 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
     body: {
       role: 'assistant',
       content: safe.text,
+      sources: reference ? answerSources(reference, question, [], true)
+        : groundingOn && provider !== 'reference' ? answerSources(safe.text, question, [...records, ...ctx.featured], false) : [],
       provider,
       ...(lastStop === 'refusal' ? { stop: 'refusal' } : {}),
     },
@@ -895,6 +919,7 @@ function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Re
         send({
           t: 'done',
           content,
+          sources: r.body.sources ?? [],
           provider: (r.body.provider as string | undefined) ?? null,
           degraded: Boolean(r.body.degraded),
           ...(r.body.degradedReason ? { degradedReason: r.body.degradedReason } : {}),
