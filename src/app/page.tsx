@@ -1,13 +1,13 @@
 import { AtlasFamilies, FeaturedComparison } from '@/components/AtlasDiscovery'
 import { catalogEvidence, matchesEvidence } from '@/lib/catalog-evidence'
 import { getCompoundRecord } from '@/lib/compound-records'
-import { LISTED_PEPTIDES } from '@/lib/peptides'
+import { CATALOG_COUNT, LISTED_PEPTIDES } from '@/lib/peptides'
 import { homeAtlas } from '@/lib/home-atlas'
 import { mapSlugs } from '@/lib/map-comparison'
 import { catalogClaims, isLoadBearing } from '@/lib/evidence/from-catalog'
 import { computeEvidenceFloor } from '@/lib/evidence/types'
 import HomeSearch from '@/components/HomeSearch'
-import HomeMolecules from '@/components/HomeMolecules'
+import { homeMolecules } from '@/components/HomeMolecules'
 import { AtlasIndex } from '@/components/HomeAtlas'
 import { introductions, readings } from './catalog/[slug]/AtlanticHero'
 import HomeResearch from './HomeResearch'
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
 }
 
-const suggestions = LISTED_PEPTIDES.map(({ slug, name, aliases }) => ({
-  slug, name, aliases, floor: computeEvidenceFloor(catalogClaims({ slug }), isLoadBearing)?.floor,
-}))
+const floors = Object.fromEntries(LISTED_PEPTIDES.map(({ slug }) => [
+  slug, computeEvidenceFloor(catalogClaims({ slug }), isLoadBearing)?.floor,
+]))
 
 const recent = LISTED_PEPTIDES.map(({ name, slug }) => ({
   name, slug, date: getCompoundRecord(slug)!.lastVerified,
@@ -101,10 +101,11 @@ const textLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold 
 
 export default async function HomePage() {
   const examples = await exampleQuestions()
+  const { gallery, comparison } = homeMolecules()
   return (
     <div className="home site-shell bg-surface text-ink">
       <section aria-labelledby="home-title" className="atlantic-band relative z-10 border-b border-hairline">
-        <div className={`${container} grid items-center gap-6 py-7 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:py-12`}>
+        <div className={`${container} home-intro grid items-center gap-7 py-9 md:grid-cols-[1.03fr_1fr] md:gap-8 lg:gap-14 lg:py-14`}>
           <div className="min-w-0">
             <p className="flex items-center gap-3 text-micro text-accent">
               <span className="h-0.5 w-8 bg-[#ec8668]" />American Peptide
@@ -112,24 +113,25 @@ export default async function HomePage() {
             <h1 id="home-title" className="mt-4 font-serif text-[clamp(2rem,8.5vw,3rem)] leading-[1.04] tracking-tight md:text-[clamp(2.25rem,4.2vw,3.75rem)]">
               Peptide research database <span className="text-accent">and comparison tools</span>
             </h1>
-            <p className="mt-4 max-w-md leading-relaxed text-ink-muted sm:text-lg">
-              Search by name or sequence, compare molecular structures and see what published studies found and where the evidence ends.
+            <p className="mt-4 max-w-lg leading-relaxed text-pretty text-ink-muted sm:text-lg">
+              Find a peptide by name, alias or sequence. Compare structures and explore the studies behind each profile.
             </p>
-            <HomeSearch entries={suggestions} />
+            <HomeSearch floors={floors} />
             <nav aria-label="Research shortcuts" className="home-links">
-              <Link href="/catalog"><strong>{suggestions.length}</strong> profiles</Link>
+              <Link href="/catalog"><strong>{CATALOG_COUNT}</strong> profiles</Link>
               <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
-              <Link href="/catalog/compare">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
+              <Link href="#compare-peptides">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
             </nav>
           </div>
-          <HomeMolecules />
+          {gallery}
         </div>
       </section>
 
       <div className={`${container} space-y-12 py-9 sm:space-y-16 sm:py-12`}>
+        {comparison}
         <section aria-labelledby="home-guides">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="home-guides" className="font-serif text-3xl">Peptide comparisons</h2>
+            <h2 id="home-guides" className="font-serif text-3xl">Comparison guides</h2>
             <Link href="/comparison-guides" className={textLink}>All comparison guides <ArrowRight size={16} aria-hidden /></Link>
           </div>
           <nav aria-label="Peptide comparison guides" className="grid gap-3 sm:grid-cols-3">

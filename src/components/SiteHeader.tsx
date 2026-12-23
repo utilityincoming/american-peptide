@@ -8,7 +8,7 @@ import CommandPalette from './CommandPalette'
 import ThemeToggle from './ThemeToggle'
 import { BrandMark } from './BrandMark'
 
-// The Peptide Agent leads as a prominent, standalone CTA. The rest are plain
+// The Peptide Agent follows the main links on the homepage and leads elsewhere. The rest are plain
 // top-level categories; their deep links surface as the in-page SectionNav.
 // Trials is no longer top-level — it lives at the tail of the Research section.
 const NAV_LINKS = [
@@ -74,31 +74,34 @@ export default function SiteHeader() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  const home = pathname === '/'
+  const agentLink = (
+    <Link
+      href="/research"
+      aria-current={agentActive ? 'page' : undefined}
+      className={
+        'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors ' +
+        (agentActive
+          ? 'border-accent/50 bg-accent/20 text-accent'
+          : 'border-accent/30 bg-accent/10 text-accent hover:border-accent/50 hover:bg-accent/20')
+      }
+    >
+      <Sparkles className="h-4 w-4" />
+      Peptide Agent
+    </Link>
+  )
+
   return (
     <header
       ref={headerRef}
       className="site-shell sticky top-0 z-40 border-b border-hairline bg-surface"
     >
       <div className="site-shell-container flex items-center justify-between py-3">
-        <BrandMark className={pathname === '/' ? 'shrink-0' : 'shrink-0 [&>span]:sr-only md:[&>span]:not-sr-only'} />
+        <BrandMark className={home ? 'shrink-0' : 'shrink-0 [&>span]:sr-only md:[&>span]:not-sr-only'} />
 
         <div className="flex items-center gap-2">
-          <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
-            {/* Lead feature: the Peptide Agent */}
-            <Link
-              href="/research"
-              aria-current={agentActive ? 'page' : undefined}
-              className={
-                'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors ' +
-                (agentActive
-                  ? 'border-accent/50 bg-accent/20 text-accent'
-                  : 'border-accent/30 bg-accent/10 text-accent hover:border-accent/50 hover:bg-accent/20')
-              }
-            >
-              <Sparkles className="h-4 w-4" />
-              Peptide Agent
-            </Link>
-
+          <nav aria-label="Primary" className={'hidden items-center gap-1.5 md:flex' + (home ? ' home-navigation' : '')}>
+            {!home && agentLink}
             {NAV_LINKS.map((link) => {
               const active = isNavActive(pathname, link)
               return (
@@ -116,9 +119,10 @@ export default function SiteHeader() {
                 </Link>
               )
             })}
+            {home && agentLink}
           </nav>
 
-          {pathname !== '/' && <nav aria-label="Catalog and tools" className="flex gap-3 text-sm text-ink-muted md:hidden">
+          {!home && <nav aria-label="Catalog and tools" className="flex gap-3 text-sm text-ink-muted md:hidden">
             {MOBILE_QUICK_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -131,7 +135,7 @@ export default function SiteHeader() {
             ))}
           </nav>}
 
-          <CommandPalette />
+          <CommandPalette home={home} />
 
           <ThemeToggle />
 

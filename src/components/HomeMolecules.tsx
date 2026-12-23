@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { homeAtlas } from '@/lib/home-atlas'
-import { mapEntry } from '@/lib/map-entries'
+import { mapEntries, mapEntry } from '@/lib/map-entries'
 import { atoms } from '@/lib/map-summary'
 import { mapLayout } from '@/lib/map-layout'
 import { AtlasGallery } from './HomeAtlas'
+import HomeComparison from './HomeComparison'
 
 const colors: Record<string, string> = {
   C: 'var(--atom-c)', N: 'var(--atom-n)', O: 'var(--atom-o)', Cu: 'var(--atom-cu)', S: 'var(--atom-s)',
@@ -32,13 +33,26 @@ function featuredMap(name: string, path: string) {
   return { drawing, elements }
 }
 
-export default function HomeMolecules() {
+function galleryEntries() {
   const featured = ['glutathione', 'ghk-cu', 'oxytocin']
   const slugs = [...featured, ...homeAtlas.map(entry => entry.slug).filter(slug => !featured.includes(slug))]
-  const entries = slugs.map(slug => {
+  return slugs.map(slug => {
     const { name, path, mass, cid, formula } = mapEntry(slug)
     const map = featured.includes(slug) ? featuredMap(name, path) : { drawing: null, elements: [] }
     return { name, slug, path, mass, cid, formula, ...map }
   })
-  return <AtlasGallery entries={entries} />
+}
+
+// Reuse the hero’s server-rendered diagrams. Other selections load a single
+// static thumbnail on demand instead of sending the entire atlas as SVG.
+export function homeMolecules() {
+  const entries = galleryEntries()
+  const drawings = new Map(entries.filter(e => e.drawing).map(e => [e.slug, e.drawing]))
+  const choices = mapEntries().map(({ name, slug, path, cid, mass }) => ({
+    name, slug, path, cid, mass, drawing: drawings.get(slug),
+  }))
+  return {
+    gallery: <AtlasGallery entries={entries} />,
+    comparison: <HomeComparison choices={choices} />,
+  }
 }
