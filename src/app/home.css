@@ -327,5 +327,34 @@ html.light .home .agent-panel {
 }
 @media (max-width: 350px) {
   body:has(.home) header .site-shell-container { padding-inline:.65rem; }
+  .home-links { font-size: .8125rem; }
   .home-research .kicker { gap:.4rem; letter-spacing:.045em; }
+}
+
+/* Keep one search target while the hero field is on screen. */
+body:has(#home-search:not([data-away])) .home-search-trigger { display: none; }
+.home-navigation {
+  column-gap: clamp(.3rem, .8vw, 1rem);
+}
+body:has(.home) header.site-shell button[aria-controls="site-mobile-nav"],
+body:has(.home) header.site-shell button[aria-label^="Switch to"] { border-radius: 50%; }
+.home .home-intro { max-width: 78rem; }
+.home .home-intro form:focus-within { outline: 3px solid var(--tide); outline-offset: 2px; }
+.home .home-intro form input:focus-visible { outline: none; }
+.home .home-intro form button:focus-visible { outline-color: #10545a; }
+.home .home-pair { padding-bottom: 18px; }
+.home .home-pair .home-map {
+  height: clamp(130px, 14.5vw, 215px);
+  background: radial-gradient(var(--dot) .85px, transparent 1px) center / 17px 17px,
+    color-mix(in srgb, var(--surface) 64%, transparent);
+}
+@media (max-width: 420px) {
+  .home-examples { gap: 0 .65rem; font-size: .8125rem; }
+  .home .home-intro form input { font-size: 1rem; }
+}
+@media (max-width: 365px) {
+  #compare-peptides label { padding-inline: .375rem; }
+  #compare-peptides select { font-size: .875rem; }
+  .home-examples { gap: 0 .45rem; font-size: .75rem; }
+  .home .home-intro form button { padding-inline: .5rem; }
 }

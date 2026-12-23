@@ -18,7 +18,7 @@ const prefetchDialog = () => {
   void loadSearchIndex()
 }
 
-export default function CommandPalette() {
+export default function CommandPalette({ home }: { home: boolean }) {
   const [open, setOpen] = useState(false)
   // The element focused before the dialog opened gets focus back on close
   // (WCAG 2.4.3); the dialog unmounts, so the browser would drop it to <body>.
@@ -40,8 +40,12 @@ export default function CommandPalette() {
       const mod = e.metaKey || e.ctrlKey
       if (mod && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        const field = document.querySelector<HTMLInputElement>('#home-search:not([data-away])')
         if (open) closePalette()
-        else openPalette()
+        else if (field) {
+          field.focus()
+          field.select()
+        } else openPalette()
         return
       }
       if (e.key === '/' && !open) {
@@ -59,7 +63,7 @@ export default function CommandPalette() {
 
   return (
     <>
-      <SearchTrigger onOpen={openPalette} />
+      <SearchTrigger home={home} onOpen={openPalette} />
       {open && <CommandPaletteDialog onClose={closePalette} />}
     </>
   )
@@ -67,12 +71,22 @@ export default function CommandPalette() {
 
 const noopSubscribe = () => () => {}
 
-function SearchTrigger({ onOpen }: { onOpen: () => void }) {
+function SearchTrigger({ home, onOpen }: { home: boolean; onOpen: () => void }) {
   const isMac = useSyncExternalStore(
     noopSubscribe,
     () => /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent || navigator.platform || ''),
     () => false,
   )
+
+  if (home) {
+    return (
+      <button type="button" className="home-search-trigger inline-flex size-9 items-center justify-center rounded-full border border-hairline text-ink"
+        onClick={onOpen} onPointerEnter={prefetchDialog} onFocus={prefetchDialog}
+        aria-label="Open site search" aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}>
+        <Search className="size-4" />
+      </button>
+    )
+  }
 
   return (
     <>
