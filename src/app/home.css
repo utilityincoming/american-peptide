@@ -36,11 +36,11 @@ html.light .home .atlantic-band {
   line-height: 1.02;
 }
 .home #home-title span, .home .atlantic-band .text-accent { color: var(--tide); }
-.home .atlantic-band form {
+.home .atlantic-band .search-field {
   box-shadow: 0 5px 18px #09283a0d;
   border-color: #88a8aa;
 }
-.home .atlantic-band form > button { background: #10545a; }
+.home .atlantic-band .search-field > button { background: #10545a; }
 .home-links {
   display: flex;
   flex-wrap: wrap;
@@ -339,7 +339,7 @@ body:has(#home-search:not([data-away])) .home-search-trigger { display: none; }
 body:has(.home) header.site-shell button[aria-controls="site-mobile-nav"],
 body:has(.home) header.site-shell button[aria-label^="Switch to"] { border-radius: 50%; }
 .home .home-intro { max-width: 78rem; }
-.home .home-intro form:focus-within { outline: 3px solid var(--tide); outline-offset: 2px; }
+.home .home-intro .search-field:focus-within { outline: 3px solid var(--tide); outline-offset: 2px; }
 .home .home-intro form input:focus-visible { outline: none; }
 .home .home-intro form button:focus-visible { outline-color: #10545a; }
 .home .home-pair { padding-bottom: 18px; }

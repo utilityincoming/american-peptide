@@ -105,7 +105,7 @@ export default async function HomePage() {
   return (
     <div className="home site-shell bg-surface text-ink">
       <section aria-labelledby="home-title" className="atlantic-band relative z-10 border-b border-hairline">
-        <div className={`${container} home-intro grid items-center gap-7 py-9 md:grid-cols-[1.03fr_1fr] md:gap-8 lg:gap-14 lg:py-14`}>
+        <div className={`${container} home-intro grid items-start gap-7 py-9 md:grid-cols-[1.03fr_1fr] md:gap-8 lg:gap-14 lg:py-14`}>
           <div className="min-w-0">
             <p className="flex items-center gap-3 text-micro text-accent">
               <span className="h-0.5 w-8 bg-[#ec8668]" />American Peptide
@@ -116,12 +116,13 @@ export default async function HomePage() {
             <p className="mt-4 max-w-lg leading-relaxed text-pretty text-ink-muted sm:text-lg">
               Find a peptide by name, alias or sequence. Compare structures and explore the studies behind each profile.
             </p>
-            <HomeSearch floors={floors} />
-            <nav aria-label="Research shortcuts" className="home-links">
-              <Link href="/catalog"><strong>{CATALOG_COUNT}</strong> profiles</Link>
-              <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
-              <Link href="#compare-peptides">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
-            </nav>
+            <HomeSearch floors={floors}>
+              <nav aria-label="Research shortcuts" className="home-links">
+                <Link href="/catalog"><strong>{CATALOG_COUNT}</strong> profiles</Link>
+                <Link href="/research-atlas"><strong>{mapSlugs.size}</strong> maps</Link>
+                <Link href="#compare-peptides">Compare peptides <ArrowRight aria-hidden size={16} /></Link>
+              </nav>
+            </HomeSearch>
           </div>
           {gallery}
         </div>

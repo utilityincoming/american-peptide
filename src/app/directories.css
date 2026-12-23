@@ -25,7 +25,6 @@ html.light .directory-band {
   mask-image: linear-gradient(95deg, transparent 48%, black 90%);
   opacity: .27;
 }
-.directory-band.lookup-band { overflow: visible; z-index: 1; }
 .directory-art {
   position: absolute;
   top: 50%;

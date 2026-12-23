@@ -22,6 +22,7 @@ async function loadLibrary() {
 type Library = Awaited<ReturnType<typeof loadLibrary>>
 
 type SearchProps = {
+  children?: React.ReactNode
   floors?: Record<string, DiscoveryFields['floor']>
   lookup?: {
     name: string
@@ -31,7 +32,7 @@ type SearchProps = {
   }
 }
 
-export default function HomeSearch({ floors, lookup }: SearchProps) {
+export default function HomeSearch({ floors, lookup, children }: SearchProps) {
   const input = useRef<HTMLInputElement>(null)
   const router = useRouter()
   const keys = useSyncExternalStore(subscribe, shortcut, () => 'Ctrl K')
@@ -99,7 +100,9 @@ export default function HomeSearch({ floors, lookup }: SearchProps) {
         setOpen(false)
       }
       if (external || !open || !term || !['ArrowDown', 'ArrowUp'].includes(event.key)) return
-      const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>('a'))
+      const form = (event.target as HTMLElement).closest('form')
+      if (!form) return
+      const links = Array.from(form.querySelectorAll('a'))
       const index = links.indexOf(event.target as HTMLAnchorElement)
       event.preventDefault()
       const next = event.key === 'ArrowDown' ? links[index + 1] : links[index === -1 ? links.length - 1 : index - 1]
@@ -118,23 +121,24 @@ export default function HomeSearch({ floors, lookup }: SearchProps) {
           setOpen(false)
           if (!lookup) discoveryEvent('home_search')
           router.push(results?.find(term).destination ?? catalog)
-        }}
-        className="relative flex items-center gap-1 rounded-xl border bg-white p-1.5 text-[#102c43] focus-within:ring-2 focus-within:ring-accent">
-        <Search className="ml-2 hidden size-5 shrink-0 text-[#526c77] sm:block" aria-hidden />
-        <label htmlFor={fieldId} className="sr-only">{external ? 'Compound name for PubChem' : lookup ? 'Search the catalog' : 'Peptide name, alias, sequence, tool or topic'}</label>
-        <input id={fieldId} ref={input} name={external ? undefined : 'q'} type="search" required
-          maxLength={external ? 200 : undefined} placeholder={external ? 'Compound name' : 'Name, sequence or tool'}
-          className="min-h-12 min-w-0 flex-1 px-1 text-base placeholder:text-[#526c77] sm:px-2"
-          autoComplete="off" aria-keyshortcuts={lookup ? undefined : 'Control+K Meta+K'}
-          value={query} onFocus={focusSearch} onChange={event => {
-            setQuery(event.target.value)
-            setOpen(!external)
-          }} />
-        {!lookup && !query && <kbd className="mr-2 hidden rounded border border-[#ccd9de] bg-[#f3f7f7] px-1.5 py-1 text-xs text-[#50677a] lg:block">{keys}</kbd>}
-        <button className="flex min-h-12 items-center gap-2 rounded-lg bg-[#10545a] px-3 text-sm font-semibold text-white hover:underline sm:px-5">{external ? 'Look up' : 'Search'} <ArrowRight aria-hidden className="hidden size-4 lg:block" /></button>
+        }}>
+        <div className="search-field relative flex items-center gap-1 rounded-xl border bg-white p-1.5 text-[#102c43] focus-within:ring-2 focus-within:ring-accent">
+          <Search className="ml-2 hidden size-5 shrink-0 text-[#526c77] sm:block" aria-hidden />
+          <label htmlFor={fieldId} className="sr-only">{external ? 'Compound name for PubChem' : lookup ? 'Search the catalog' : 'Peptide name, alias, sequence, tool or topic'}</label>
+          <input id={fieldId} ref={input} name={external ? undefined : 'q'} type="search" required
+            maxLength={external ? 200 : undefined} placeholder={external ? 'Compound name' : 'Name, sequence or tool'}
+            className="min-h-12 min-w-0 flex-1 px-1 text-base placeholder:text-[#526c77] sm:px-2"
+            autoComplete="off" aria-keyshortcuts={lookup ? undefined : 'Control+K Meta+K'}
+            value={query} onFocus={focusSearch} onChange={event => {
+              setQuery(event.target.value)
+              setOpen(!external)
+            }} />
+          {!lookup && !query && <kbd className="mr-2 hidden rounded border border-[#ccd9de] bg-[#f3f7f7] px-1.5 py-1 text-xs text-[#50677a] lg:block">{keys}</kbd>}
+          <button className="flex min-h-12 items-center gap-2 rounded-lg bg-[#10545a] px-3 text-sm font-semibold text-white hover:underline sm:px-5">{external ? 'Look up' : 'Search'} <ArrowRight aria-hidden className="hidden size-4 lg:block" /></button>
+        </div>
         <span className="sr-only" role="status">{open && !external && term && `${items.length} suggestions. Use the arrow keys to select a result.`}</span>
         {open && !external && term && (
-          <div className="absolute inset-x-0 top-full z-20 mt-1 max-h-[48dvh] divide-y divide-hairline overflow-auto rounded-lg border border-hairline bg-panel text-sm text-ink shadow-lg">
+          <div className="mt-2 max-h-[48dvh] divide-y divide-hairline overflow-auto rounded-lg border border-hairline bg-panel text-sm text-ink shadow-lg">
             {items.map(item => (
               <Link key={item.id} href={item.href} onClick={() => { if (!lookup) discoveryEvent('home_suggestion') }}
                 className="flex min-h-12 flex-wrap items-center justify-between gap-1 px-3 py-2 font-medium wrap-anywhere hover:bg-fill focus:bg-fill">
@@ -155,6 +159,7 @@ export default function HomeSearch({ floors, lookup }: SearchProps) {
           }}>{name}</button>
         ))}
       </div>}
+      {children}
     </div>
   )
 }
