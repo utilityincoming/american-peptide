@@ -2652,7 +2652,7 @@ const SEED_PEPTIDES: Peptide[] = [
     slug: 'apitegromab',
     unlisted: true, // hidden from catalog browse (antibody, SMA-focused); kept in data/sitemap/search
     name: 'Apitegromab',
-    aliases: ['SRK-015', 'SRK-439'],
+    aliases: ['SRK-015'],
     categories: ['growth-hormone', 'metabolic'],
     shortDescription:
       'A monoclonal antibody that selectively blocks pro/latent myostatin — the muscle brake — studied to preserve lean mass during GLP-1 weight loss.',

@@ -107,6 +107,7 @@ export default function CompoundsPage() {
           <Link href="/catalog" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
             <Layers className="size-4" /> Browse the full catalog
           </Link>
+          <Link href="/data#coverage" className="ml-4 inline-flex min-h-11 items-center text-sm text-accent hover:underline">Catalog coverage</Link>
         </div>
       </section>
 

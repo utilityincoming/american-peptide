@@ -1,3 +1,5 @@
+import ProfileReview from './ProfileReview'
+import { profileModified } from '@/lib/profile-history'
 import ProfileComparisons from '@/components/ProfileComparisons'
 import { DiscoveryView } from '@/components/DiscoveryAnalytics'
 import StudyLinks from '@/components/StudyLinks'
@@ -212,7 +214,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     url,
     name: `${peptide.name} — AmericanPeptide.com Catalog`,
     description: peptide.shortDescription,
-    dateModified: view.lastVerified,
+    dateModified: profileModified(record),
     mainEntityId: `${url}#entity`,
   })
 
@@ -407,7 +409,14 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   </Link>
                 ))}
               </p>
-              {!intro && <h1 className="text-h1 lg:text-display">{peptide.name}</h1>}
+              {!intro && (
+                <>
+                  <h1 className="text-h1 lg:text-display">{peptide.name}</h1>
+                  <a className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline" href="#record-review">
+                    Evidence and sources · {view.lastVerified} ↓
+                  </a>
+                </>
+              )}
               {incretin && (
                 <p className="mt-2 text-small font-medium text-ink-muted">
                   {incretin.receptors} receptor agonist · {incretin.status}
@@ -478,6 +487,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </nav>
         </MonographTitle>
       </section>
+
+      <ProfileReview record={record} approval={approval} hasFindings={Boolean(peptide.keyResearch?.length)} />
 
       {/* ── Tools strip: sequence, structure and mass, full width ── */}
       <section id="identity" aria-labelledby="monograph-identity" className="monograph-section bg-panel">
