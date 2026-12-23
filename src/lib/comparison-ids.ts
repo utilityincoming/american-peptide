@@ -1,5 +1,9 @@
 export const MAX_COMPARE = 4
 
+export function pairKey(a: string, b: string) {
+  return [a, b].sort().join(',')
+}
+
 export function parseComparisonIds(raw: string | string[] | undefined, known?: ReadonlySet<string>): string[] {
   if (Array.isArray(raw)) raw = raw.join(',')
   if (!raw) return []

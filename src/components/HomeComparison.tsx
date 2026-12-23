@@ -3,23 +3,31 @@
 import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import { ArrowLeftRight, ArrowRight, ExternalLink } from 'lucide-react'
-import { comparisonHref } from '@/lib/comparison-ids'
+import { discoveryEvent } from '@/lib/discovery-events'
+import { comparisonHref, pairKey } from '@/lib/comparison-ids'
 import { mapHref } from '@/lib/map-comparison'
 import type { MapIdentity } from '@/lib/map-summary'
 import Link from './HoverPrefetchLink'
 
 type Choice = Omit<MapIdentity, 'formula'> & { drawing?: ReactNode }
 
-export default function HomeComparison({ choices }: { choices: Choice[] }) {
+export default function HomeComparison({ choices, guides }: { choices: Choice[]; guides: Record<string, string> }) {
   const [ids, setIds] = useState(['glutathione', 'ghk-cu'])
   const pair = ids.map(id => choices.find(c => c.slug === id)!)
+
+  const guide = guides[pairKey(ids[0], ids[1])]
+
+  function update(next: string[]) {
+    setIds(next)
+    discoveryEvent('comparison_changed')
+  }
 
   function pick(index: number) {
     return (
       <label className="min-w-0 flex-1 rounded-xl border border-hairline-strong bg-panel px-3 py-2 focus-within:ring-2 focus-within:ring-accent">
         <span className="text-micro text-accent">Peptide {index + 1}</span>
         <select className="block min-h-9 w-full cursor-pointer truncate bg-panel font-semibold text-ink"
-          value={ids[index]} onChange={event => setIds(ids.map((id, i) => i === index ? event.target.value : id))}>
+          value={ids[index]} onChange={event => update(ids.map((id, i) => i === index ? event.target.value : id))}>
           {choices.map(({ slug, name }) => (
             <option key={slug} disabled={slug === ids[1 - index]} value={slug}>{name}</option>
           ))}
@@ -41,15 +49,16 @@ export default function HomeComparison({ choices }: { choices: Choice[] }) {
         <div className="mt-6 flex items-center">
           {pick(0)}
           <button type="button" aria-label="Swap peptides" className="inline-flex size-11 shrink-0 items-center justify-center text-ink-muted hover:text-accent"
-            onClick={() => setIds([ids[1], ids[0]])}>
+            onClick={() => update([ids[1], ids[0]])}>
             <ArrowLeftRight size={18} />
           </button>
           {pick(1)}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-          <Link href={comparisonHref(ids)} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#10545a] px-4 text-white hover:underline">
+          <Link href={comparisonHref(ids)} onClick={() => discoveryEvent('comparison_started')} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#10545a] px-4 text-white hover:underline">
             Compare profiles <ArrowRight size={16} aria-hidden />
           </Link>
+          {guide && <Link href={guide} className="inline-flex min-h-11 items-center text-accent hover:underline">Read the evidence guide →</Link>}
           <Link href="/catalog/compare" className="inline-flex min-h-11 items-center text-accent hover:underline">All profiles</Link>
         </div>
       </div>

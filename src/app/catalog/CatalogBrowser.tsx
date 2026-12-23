@@ -1,5 +1,6 @@
 'use client'
 
+import { recentSlugs, clearRecent } from '@/lib/recent-profiles'
 import { discoveryEvent } from '@/lib/discovery-events'
 import { BrandGlyph } from '@/components/BrandMark'
 import LocalImage from '@/components/LocalImage'
@@ -411,6 +412,7 @@ export default function CatalogBrowser({
       {/* ── Results toolbar ── */}
       <section className="px-4 pt-3 md:px-10">
         <div className="mx-auto max-w-6xl">
+          {!q && !active && <RecentProfiles bySlug={bySlug} />}
           <button
             type="button"
             aria-expanded={researchOpen}
@@ -518,6 +520,7 @@ export default function CatalogBrowser({
 
           {filtered.length === 0 ? (
             <EmptyState
+              key={query.trim()}
               query={query.trim()}
               suggestions={q ? suggestCatalogMatches(peptides, q) : []}
               onClear={clearFilters}
@@ -820,11 +823,32 @@ function PeptideTableRow({ href, hit, peptide, selected, disableAdd, onToggle }:
   )
 }
 
+function RecentProfiles({ bySlug }: { bySlug: Map<string, CatalogCard> }) {
+  const [recent, setRecent] = useState<string[]>([])
+  useLoadOnHydrate(() => setRecent(recentSlugs()))
+  const cards = recent.flatMap(slug => bySlug.get(slug) ?? [])
+  if (!cards.length) return null
+  return (
+    <nav aria-label="Recently viewed profiles" className="flex flex-wrap items-center gap-x-4 border-b border-hairline text-sm">
+      <span className="text-ink-muted">Recently viewed in this tab</span>
+      {cards.map(card => (
+        <Link key={card.slug} className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline" href={'/catalog/' + card.slug}>
+          {card.name}
+        </Link>
+      ))}
+      <button className="min-h-11 text-ink-muted underline" onClick={() => { clearRecent(); setRecent([]) }}>Clear history</button>
+    </nav>
+  )
+}
+
+const CompoundResults = lazy(() => import('../compounds/CompoundResults'))
+
 function EmptyState({ query, suggestions, onClear }: {
   query: string
   suggestions: Pick<CatalogCard, 'slug' | 'name'>[]
   onClear: () => void
 }) {
+  const [request, setRequest] = useState(0)
   return (
     <div className="rounded-2xl border border-dashed border-hairline bg-fill px-6 py-12 text-center">
       <p className="break-words text-sm font-medium text-ink">
@@ -835,11 +859,26 @@ function EmptyState({ query, suggestions, onClear }: {
           <p>Closest catalog {suggestions.length === 1 ? 'entry' : 'entries'}:</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-2">
             {suggestions.map(s => (
-              <li key={s.slug}><Link href={'/catalog/' + s.slug} className="reference-link">{s.name}</Link></li>
+              <li key={s.slug}><Link onClick={() => discoveryEvent('search_recovered')} href={'/catalog/' + s.slug} className="reference-link">{s.name}</Link></li>
             ))}
           </ul>
         </nav>
       )}
+      {query && query.length <= 200 && (
+        <div className="mt-5">
+          <p className="mb-3 text-sm text-ink-muted">For a compound name, you can send this search to PubChem (NIH).</p>
+          <button type="button" className="min-h-11 max-w-full rounded-lg bg-[#10545a] px-4 py-2 text-sm font-semibold text-white wrap-anywhere hover:underline"
+            onClick={() => { discoveryEvent('pubchem_lookup'); setRequest(n => n + 1) }}>
+            Look up “{query}” in PubChem
+          </button>
+          {request > 0 && (
+            <Suspense fallback={<p role="status">Loading PubChem lookup…</p>}>
+              <CompoundResults key={request} name={query} recovery />
+            </Suspense>
+          )}
+        </div>
+      )}
+      <div className="mt-3"><Link className="reference-link" href="/research-areas">Browse research areas</Link></div>
       <button
         type="button"
         onClick={onClear}

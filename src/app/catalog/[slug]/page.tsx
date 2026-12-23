@@ -346,7 +346,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
   return (
     <div className="monograph min-h-screen bg-surface text-ink">
-      <DiscoveryView key={peptide.slug} action="profile_view" />
+      <DiscoveryView key={peptide.slug} action="profile_view" profile={peptide.slug} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(entityLd) }}

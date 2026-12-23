@@ -94,6 +94,12 @@ export default function PrivacyPage() {
               advertising profiles.
             </p>
             <p className="mb-3">
+              <SubHead>Compound searches and recent profiles.</SubHead> Choosing a PubChem lookup
+              sends the submitted name through our server to PubChem. The catalog remembers up to
+              five recently viewed profiles in this tab’s session storage. You can clear them in
+              the catalog. Search terms and sequences are excluded from our discovery events.
+            </p>
+            <p className="mb-3">
               <SubHead>Research assistant content.</SubHead> When you submit a
               question to the research assistant, the text of your message is
               sent to our server and to a third-party AI provider so that a

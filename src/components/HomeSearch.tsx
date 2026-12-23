@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, ArrowRight } from 'lucide-react'
+import { discoveryEvent } from '@/lib/discovery-events'
 import { loadSearchIndex } from '@/lib/search-index-client'
 import type { CommandItem } from '@/lib/library-search'
 import type { DiscoveryFields } from '@/lib/catalog-discovery'
@@ -20,20 +21,35 @@ async function loadLibrary() {
 
 type Library = Awaited<ReturnType<typeof loadLibrary>>
 
-export default function HomeSearch({ floors }: { floors: Record<string, DiscoveryFields['floor']> }) {
+type SearchProps = {
+  floors?: Record<string, DiscoveryFields['floor']>
+  lookup?: {
+    name: string
+    external: boolean
+    change: (name: string) => void
+    submit: () => void
+  }
+}
+
+export default function HomeSearch({ floors, lookup }: SearchProps) {
   const input = useRef<HTMLInputElement>(null)
   const router = useRouter()
   const keys = useSyncExternalStore(subscribe, shortcut, () => 'Ctrl K')
   const pending = useRef<Promise<Library | null> | null>(null)
   const [library, setLibrary] = useState<Library | null>(null)
-  const [query, setQuery] = useState('')
+  const [localQuery, setLocalQuery] = useState('')
+  const query = lookup?.name ?? localQuery
+  const setQuery = lookup?.change ?? setLocalQuery
+  const external = lookup?.external
+  const fieldId = lookup ? 'compound-search' : 'home-search'
   const [open, setOpen] = useState(false)
   const term = query.trim()
-  const items = open && term ? library?.find(term).items ?? [] : []
+  const items = open && !external && term ? library?.find(term).items ?? [] : []
   const catalog = '/catalog?q=' + encodeURIComponent(term)
 
   // Observe the field itself, including the space covered by the sticky header.
   useEffect(() => {
+    if (fieldId !== 'home-search') return
     const field = input.current!
     const header = document.querySelector('header.site-shell')
     if (!header || !('IntersectionObserver' in window)) return
@@ -47,7 +63,7 @@ export default function HomeSearch({ floors }: { floors: Record<string, Discover
     })
     resize.observe(header)
     return () => { resize.disconnect(); observer?.disconnect() }
-  }, [])
+  }, [fieldId])
 
   function prepare() {
     pending.current ??= loadLibrary().then(result => {
@@ -62,12 +78,13 @@ export default function HomeSearch({ floors }: { floors: Record<string, Discover
   }
 
   function focusSearch() {
+    if (external) return
     void prepare()
     setOpen(true)
   }
 
   function badge(item: CommandItem) {
-    const floor = item.kind === 'peptide' && floors[item.id.slice('peptide-'.length)]
+    const floor = item.kind === 'peptide' && floors?.[item.id.slice('peptide-'.length)]
     if (floor) return <CatalogFloor floor={floor} />
     return <span className="text-xs text-ink-muted">{item.kind === 'page' ? 'Page' : item.kind === 'category' ? 'Category' : 'Profile'}</span>
   }
@@ -81,39 +98,45 @@ export default function HomeSearch({ floors }: { floors: Record<string, Discover
         input.current?.focus()
         setOpen(false)
       }
-      if (!open || !term || !['ArrowDown', 'ArrowUp'].includes(event.key)) return
+      if (external || !open || !term || !['ArrowDown', 'ArrowUp'].includes(event.key)) return
       const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>('a'))
       const index = links.indexOf(event.target as HTMLAnchorElement)
       event.preventDefault()
       const next = event.key === 'ArrowDown' ? links[index + 1] : links[index === -1 ? links.length - 1 : index - 1]
       ;(next ?? input.current)?.focus()
     }}>
-      <form action="/catalog" method="get" role="search" aria-label="Search American Peptide"
+      <form action="/catalog" method="get" role="search" aria-label={lookup ? 'Compound lookup' : 'Search American Peptide'}
         onSubmit={async event => {
           event.preventDefault()
           if (!term) return
+          if (lookup?.external) {
+            lookup.submit()
+            return
+          }
           const results = library ?? await prepare()
-          if (input.current?.value.trim() !== term) return
+          if (input.current?.value.trim() !== term || input.current.name !== 'q') return
           setOpen(false)
+          if (!lookup) discoveryEvent('home_search')
           router.push(results?.find(term).destination ?? catalog)
         }}
         className="relative flex items-center gap-1 rounded-xl border bg-white p-1.5 text-[#102c43] focus-within:ring-2 focus-within:ring-accent">
         <Search className="ml-2 hidden size-5 shrink-0 text-[#526c77] sm:block" aria-hidden />
-        <label htmlFor="home-search" className="sr-only">Peptide name, alias, sequence, tool or topic</label>
-        <input id="home-search" ref={input} name="q" type="search" required placeholder="Name, sequence or tool"
+        <label htmlFor={fieldId} className="sr-only">{external ? 'Compound name for PubChem' : lookup ? 'Search the catalog' : 'Peptide name, alias, sequence, tool or topic'}</label>
+        <input id={fieldId} ref={input} name={external ? undefined : 'q'} type="search" required
+          maxLength={external ? 200 : undefined} placeholder={external ? 'Compound name' : 'Name, sequence or tool'}
           className="min-h-12 min-w-0 flex-1 px-1 text-base placeholder:text-[#526c77] sm:px-2"
-          autoComplete="off" aria-keyshortcuts="Control+K Meta+K"
+          autoComplete="off" aria-keyshortcuts={lookup ? undefined : 'Control+K Meta+K'}
           value={query} onFocus={focusSearch} onChange={event => {
             setQuery(event.target.value)
-            setOpen(true)
+            setOpen(!external)
           }} />
-        {!query && <kbd className="mr-2 hidden rounded border border-[#ccd9de] bg-[#f3f7f7] px-1.5 py-1 text-xs text-[#50677a] lg:block">{keys}</kbd>}
-        <button className="flex min-h-12 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-white hover:underline sm:px-5">Search <ArrowRight aria-hidden className="hidden size-4 lg:block" /></button>
-        <span className="sr-only" role="status">{open && term && `${items.length} suggestions. Use the arrow keys to select a result.`}</span>
-        {open && term && (
+        {!lookup && !query && <kbd className="mr-2 hidden rounded border border-[#ccd9de] bg-[#f3f7f7] px-1.5 py-1 text-xs text-[#50677a] lg:block">{keys}</kbd>}
+        <button className="flex min-h-12 items-center gap-2 rounded-lg bg-[#10545a] px-3 text-sm font-semibold text-white hover:underline sm:px-5">{external ? 'Look up' : 'Search'} <ArrowRight aria-hidden className="hidden size-4 lg:block" /></button>
+        <span className="sr-only" role="status">{open && !external && term && `${items.length} suggestions. Use the arrow keys to select a result.`}</span>
+        {open && !external && term && (
           <div className="absolute inset-x-0 top-full z-20 mt-1 max-h-[48dvh] divide-y divide-hairline overflow-auto rounded-lg border border-hairline bg-panel text-sm text-ink shadow-lg">
             {items.map(item => (
-              <Link key={item.id} href={item.href}
+              <Link key={item.id} href={item.href} onClick={() => { if (!lookup) discoveryEvent('home_suggestion') }}
                 className="flex min-h-12 flex-wrap items-center justify-between gap-1 px-3 py-2 font-medium wrap-anywhere hover:bg-fill focus:bg-fill">
                 {item.label}{badge(item)}
               </Link>
@@ -122,7 +145,7 @@ export default function HomeSearch({ floors }: { floors: Record<string, Discover
           </div>
         )}
       </form>
-      <div className="home-examples mt-2 flex flex-wrap items-center gap-x-3 text-sm text-ink-muted sm:gap-x-4">
+      {!lookup && <div className="home-examples mt-2 flex flex-wrap items-center gap-x-3 text-sm text-ink-muted sm:gap-x-4">
         Try
         {['Semaglutide', 'Clinical Trials', 'COA Decoder'].map(name => (
           <button key={name} className="min-h-11 font-semibold text-accent underline underline-offset-4" onClick={() => {
@@ -131,7 +154,7 @@ export default function HomeSearch({ floors }: { floors: Record<string, Discover
             focusSearch()
           }}>{name}</button>
         ))}
-      </div>
+      </div>}
     </div>
   )
 }

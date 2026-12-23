@@ -3,9 +3,11 @@
 import { discoveryEvent } from '@/lib/discovery-events'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { comparisonHref } from '@/lib/comparison-ids'
+import Link from 'next/link'
+import { comparisonHref, pairKey } from '@/lib/comparison-ids'
 
-export default function PairPicker({ choices, initial, discovery }: {
+export default function PairPicker({ choices, initial, discovery, guides }: {
+  guides: Record<string, string>
   choices: { slug: string; name: string }[]
   initial?: string
   discovery: string
@@ -14,6 +16,7 @@ export default function PairPicker({ choices, initial, discovery }: {
   const [first, setFirst] = useState(initial ?? 'semaglutide')
   const [second, setSecond] = useState(initial === 'tirzepatide' ? 'semaglutide' : 'tirzepatide')
   const duplicate = first === second
+  const guide = guides[pairKey(first, second)]
   const options = choices.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)
   const field = 'mt-2 block h-13 w-full rounded-md border border-ink-subtle bg-panel px-3 font-serif text-xl text-ink'
 
@@ -39,6 +42,7 @@ export default function PairPicker({ choices, initial, discovery }: {
         </button>
       </div>
       <p role="status">{duplicate && 'Choose two different compounds.'}</p>
+      {guide && <Link className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline" href={guide}>Read the evidence guide →</Link>}
     </form>
   )
 }

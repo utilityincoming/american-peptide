@@ -1,4 +1,5 @@
 import { COMPARE, DESIGN_LAB, PEPTIDE_FORGE, RESEARCH_WORKSPACE } from '@/lib/page-meta'
+import { suggestCatalogMatches } from './catalog-query'
 import { CATEGORIES } from '@/lib/peptide-taxonomy'
 import { matchesResearch, researchTerms } from '@/lib/research-search'
 import type { SearchCard } from '@/lib/search-index-client'
@@ -298,7 +299,9 @@ export function homeResults(query: string, search: PeptideSearch | null) {
     text.length >= 3 && !peptides.length && rank(first) < 3 && (!links[1] || rank(links[1]) > rank(first))
   ))
   const pages = links.slice(0, Math.max(2, 5 - peptides.length))
-  const profiles = peptides.slice(0, 5 - pages.length)
+  const profiles = !peptides.length && !pages.length && search && !commandFilters(query).facets.size
+    ? suggestCatalogMatches(search.cards, text).map(peptideItem)
+    : peptides.slice(0, 5 - pages.length)
   return {
     items: direct ? [...pages, ...profiles] : [...profiles, ...pages],
     destination: direct ? first.href : null,

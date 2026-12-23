@@ -35,12 +35,12 @@ export default function ComparisonEvidence({ slugs }: { slugs: string[] }) {
           </div>
         )}
       </dl>
-      <div className={`grid grid-cols-2 gap-px border-t-2 border-ink bg-hairline pb-px ${columns}`}>
+      <div className={`grid sm:grid-cols-2 gap-px border-t-2 border-ink bg-hairline pb-px ${columns}`}>
         {entries.map(({ record, evidence, targets }) => {
           const { slug } = record
           const { spec } = presentCompound(record)
           return (
-            <div key={slug} className="row-span-4 grid min-w-0 grid-cols-1 grid-rows-subgrid bg-panel text-sm wrap-anywhere">
+            <div key={slug} className="sm:row-span-4 grid min-w-0 grid-cols-1 sm:grid-rows-subgrid bg-panel text-sm wrap-anywhere">
               <h3 className="bg-wash p-3 font-serif text-lg font-semibold text-ink sm:px-5 sm:text-xl">{record.name}</h3>
               <div className="p-3 sm:px-5">
                 <EvidenceLine record={evidence} />

@@ -28,6 +28,12 @@ it.each([
   expect(destination).toBeNull()
 })
 
+it('offers a near match without silently changing the search', () => {
+  const result = homeResults('smaglutide', index)
+  expect(result.items[0].href).toBe('/catalog/semaglutide')
+  expect(result.destination).toBeNull()
+})
+
 it('leaves an unknown query to the catalog fallback', () => {
   expect(homeResults('xyz-xyz-196067', index)).toEqual({ items: [], destination: null })
 })

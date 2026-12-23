@@ -8,13 +8,13 @@ import {
   FlaskConical,
   Layers,
 } from 'lucide-react'
-import { CompoundSearchIcon, PeptideForgeIcon } from '@/components/ResearchToolIcons'
+import { PeptideForgeIcon } from '@/components/ResearchToolIcons'
 import { PEPTIDES, LISTED_PEPTIDES, CATEGORIES, CATALOG_COUNT, type Peptide } from '@/lib/peptides'
-import CompoundSearch from './CompoundSearch'
+import CompoundLookup from './CompoundLookup'
 
 const SITE = 'https://americanpeptide.com'
 
-const title = 'Peptide Lookup | Structures, Molecular Data & PubChem'
+const title = 'Compound Lookup | Peptide Structures, Formula & Weight'
 const description =
   'Search the curated peptide catalog by name, alias or sequence. Look up a compound by name in PubChem for its structure, molecular formula and weight.'
 
@@ -99,31 +99,14 @@ export default function CompoundsPage() {
         <DirectoryArt variant="lookup" />
         <div className="max-w-2xl md:w-[64%]">
           <p className="directory-label">Compound lookup</p>
-          <h1>Find a peptide</h1>
+          <h1>Find a compound</h1>
           <p className="leading-relaxed text-ink-muted">
-            Search {CATALOG_COUNT} curated entries by name, alias or sequence. For chemical records beyond the catalog, search PubChem by name.
+            Explore {CATALOG_COUNT} catalog profiles or use PubChem to find a compound’s structure, formula and molecular weight.
           </p>
-          <form action="/catalog" role="search" aria-label="Compound lookup" className="mt-5 flex items-center gap-1 rounded-xl border border-ink-subtle bg-surface p-1.5">
-            <input name="q" type="search" required aria-label="Search the catalog" placeholder="Name or sequence"
-              className="h-11 min-w-0 flex-1 px-1 text-base placeholder:text-ink-subtle sm:px-3" />
-            <button className="h-12 rounded-md bg-[var(--crest-wave)] px-2 text-sm font-semibold text-surface sm:px-6 sm:text-base">Search →</button>
-          </form>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/catalog"
-              className="inline-flex items-center gap-2 rounded-xl border border-accent/30 bg-accent/[0.08] px-5 py-2.5 text-sm font-medium text-accent transition-colors hover:border-accent/50 hover:bg-accent/[0.12]"
-            >
-              <Layers className="h-4 w-4" />
-              Browse the full catalog
-            </Link>
-            <a
-              href="#pubchem-search"
-              className="inline-flex items-center gap-2 rounded-xl border border-hairline-strong px-5 py-2.5 text-sm font-medium text-ink/65 transition-colors hover:border-accent/30 hover:text-ink"
-            >
-              <CompoundSearchIcon className="h-4 w-4 text-accent" />
-              Search PubChem
-            </a>
-          </div>
+          <CompoundLookup />
+          <Link href="/catalog" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
+            <Layers className="size-4" /> Browse the full catalog
+          </Link>
         </div>
       </section>
 
@@ -248,27 +231,6 @@ export default function CompoundsPage() {
         </section>
 
         <ReferenceProfiles />
-
-        {/* ── PubChem live search ── */}
-        <section id="pubchem-search" className="scroll-mt-6">
-          <div className="mb-5">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-fill px-3 py-1 text-[11px] font-medium text-ink-subtle">
-              <CompoundSearchIcon className="h-3 w-3 text-accent" />
-              Beyond the catalog
-            </div>
-            <h2 className="text-xl font-bold tracking-tight md:text-2xl">
-              Search any compound in PubChem
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm text-ink-subtle">
-              These results come from PubChem, the NIH chemistry database. A match can
-              show a structure, molecular formula and weight even when there is no
-              American Peptide profile. Check the PubChem CID to distinguish similar names.
-              See <Link href="/data#coverage" className="text-accent underline">what the catalog and downloads include</Link>.
-            </p>
-          </div>
-
-          <CompoundSearch />
-        </section>
 
         {/* ── Research-use note ── */}
         <p className="mt-14 border-t border-hairline pt-6 text-xs leading-relaxed text-ink-subtle">

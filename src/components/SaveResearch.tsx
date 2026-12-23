@@ -2,15 +2,20 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { discoveryEvent } from '@/lib/discovery-events'
 import { updateLibrary, type LibraryEntry } from '@/lib/research-library'
 
 export default function SaveResearch({ studyName, ...item }: Omit<LibraryEntry, 'note'> & { studyName?: string }) {
   const [message, setMessage] = useState('')
   function save() {
     try {
-      updateLibrary((entries) => entries.some((e) => e.kind === item.kind && e.value === item.value)
-        ? entries
-        : [{ ...item, note: '' }, ...entries])
+      let added = false
+      updateLibrary(entries => {
+        if (entries.some(e => e.kind === item.kind && e.value === item.value)) return entries
+        added = true
+        return [{ ...item, note: '' }, ...entries]
+      })
+      if (added) discoveryEvent('research_saved')
       setMessage('Saved')
     } catch {
       setMessage('Unable to save. Check browser storage and library limits.')

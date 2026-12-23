@@ -1,4 +1,5 @@
 import { DiscoveryView } from '@/components/DiscoveryAnalytics'
+import citationPapers from '@/app/research/citations/featured.json'
 import StudyLinks from '@/components/StudyLinks'
 import PairPicker from './PairPicker'
 import DirectoryArt from '@/components/DirectoryArt'
@@ -10,7 +11,7 @@ import AtlasComparison, { illustratedPair } from '@/components/AtlasComparison'
 import ComparisonEvidence from '@/components/ComparisonEvidence'
 import SaveResearch from '@/components/SaveResearch'
 import { ComparisonVials } from '@/components/graphics/ResearchVial'
-import { curatedPairHref } from '@/lib/comparisons'
+import { guidePaths, curatedPairHref } from '@/lib/comparisons'
 import { catalogSequence, toolHref } from '@/lib/tool-handoff'
 import CompareBiophysicsPanel from '@/components/CompareBiophysicsPanel'
 import ComparisonProfiles from '@/components/ComparisonProfiles'
@@ -95,6 +96,7 @@ export default async function ComparePage({ searchParams }: Props) {
   const catalog = discovery ? '/catalog?' + discovery : '/catalog'
   const selectedSlugs = peptides.map(p => p.slug)
   const pair = illustratedPair(selectedSlugs)
+  const guide = curatedPairHref(selectedSlugs)
   const itemListLd =
     peptides.length >= 2
       ? {
@@ -163,7 +165,9 @@ export default async function ComparePage({ searchParams }: Props) {
                     title={peptides.map((p) => p.name).join(' vs ')}
                     value={peptides.map((p) => p.slug).join(',')}
                   />
+                  {guide && <Link className="font-semibold" href={guide}>Read the evidence guide →</Link>}
                   <Link href="#comparison-evidence">Evidence and US status</Link>
+                  <Link href="#comparison-attributes">Full comparison</Link>
                   <Link href="#find-compounds">Find another compound</Link>
                 </>
               )}
@@ -191,6 +195,7 @@ export default async function ComparePage({ searchParams }: Props) {
           <h2 className="font-serif text-3xl tracking-tight">Choose a pair</h2>
           <PairPicker
             key={selectedSlugs[0] ?? 'empty'}
+            guides={guidePaths}
             initial={selectedSlugs[0]}
             choices={LISTED_PEPTIDES.concat(peptides.filter(p => !LISTED_PEPTIDES.includes(p)))
               .map(({ slug, name }) => ({ slug, name }))
@@ -383,6 +388,42 @@ function Dash() {
   )
 }
 
+function ComparisonBrief({ peptides }: { peptides: Peptide[] }) {
+  const guide = curatedPairHref(peptides.map(p => p.slug))
+  const repair = guide === '/compare/bpc-157-vs-tb-500'
+  const incretins = guide === '/compare/semaglutide-vs-tirzepatide'
+  const notes: Record<string, string> = {
+    'bpc-157': 'Animal study · Tendon strength and limb function after injury in rats.',
+    'tb-500': 'Cell study · Gap closure in cultured fibroblasts exposed to the fragment or its breakdown products.',
+    semaglutide: 'GLP-1 receptor agonist. Human trials include comparisons with placebo and tirzepatide.',
+    tirzepatide: 'GIP and GLP-1 receptor agonist. SURMOUNT-5 compared it directly with semaglutide.',
+  }
+
+  return (
+    <section aria-labelledby="brief-title" className="mb-7 border-b border-hairline pb-5">
+      <h2 id="brief-title" className="font-serif text-2xl font-semibold">Key differences</h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {peptides.map(p => (
+          <article key={p.slug} className="min-w-0 rounded-xl border border-hairline bg-panel px-4 py-3 wrap-anywhere">
+            <h3 className="font-serif text-xl">{p.name}</h3>
+            <p className="mt-1 text-sm leading-relaxed">{repair || incretins ? notes[p.slug] : p.shortDescription}</p>
+            <div className="flex flex-wrap gap-x-4 text-sm font-medium text-accent">
+              <Link className="inline-flex min-h-11 items-center hover:underline" href={'/catalog/' + p.slug + '#specification'}>Structure and sources</Link>
+              <Link className="inline-flex min-h-11 items-center hover:underline" href={Object.hasOwn(citationPapers, p.slug) ? '/research/citations?compound=' + p.slug : '/catalog/' + p.slug + '#references'}>Citations</Link>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <strong className="text-ink">Study limits. </strong>
+        {repair ? 'These experiments measured different outcomes. Neither tested healing in humans.'
+          : incretins ? 'Compare outcomes within the same trial. Populations, follow-up and analysis methods differ across studies.'
+          : 'The records below can describe different populations and endpoints. A registered trial alone does not show benefit.'}
+      </p>
+    </section>
+  )
+}
+
 function ComparisonGrid({ peptides, pair, discovery }: {
   peptides: Peptide[]
   pair: ReturnType<typeof illustratedPair>
@@ -399,6 +440,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
     <>
       <section className="directory-inset py-5">
         <div className="mx-auto max-w-6xl">
+          <ComparisonBrief peptides={peptides} />
           {pair && <AtlasComparison pair={pair} suffix={suffix} />}
           <ComparisonEvidence slugs={peptides.map(p => p.slug)} />
           <StudyLinks slugs={selected} />
@@ -418,7 +460,7 @@ function ComparisonGrid({ peptides, pair, discovery }: {
           </div>
           <CompareBiophysicsPanel entries={peptides.map(({name,slug,sequence})=>({name,slug,sequence}))} />
           <p className="mt-5 text-sm text-ink-muted md:hidden">Scroll across to compare compounds. The attribute column stays visible.</p>
-          <div role="region" aria-label="Compound attributes" tabIndex={0} className="mt-3 max-h-[72dvh] snap-x snap-mandatory scroll-pl-24 overflow-auto rounded-xl border border-hairline bg-panel focus-visible:outline-accent sm:snap-none">
+          <div id="comparison-attributes" role="region" aria-label="Compound attributes" tabIndex={0} className="mt-3 scroll-mt-24 max-h-[72dvh] snap-x snap-mandatory scroll-pl-24 overflow-auto rounded-xl border border-hairline bg-panel focus-visible:outline-accent sm:snap-none">
             <table className="w-full table-fixed border-separate border-spacing-0 text-left align-top wrap-anywhere" style={{ minWidth: 100 + peptides.length * 208 }}>
               <thead className="sticky top-0 z-20 bg-surface">
                 <tr className="border-b border-hairline bg-fill">
