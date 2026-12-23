@@ -82,8 +82,22 @@ export default function ResearchAreasPage() {
         <ReferenceHeader title="Browse peptides by research area"
           label={`Research guides / ${areas.length} areas · ${totalEntries} catalog entries`}
           actions={<Link href="/research-atlas" className="reference-button"><Compass size={17} /> Explore atlas</Link>}>
-          Each guide covers the underlying biology, the peptide classes involved and links to matching catalog entries.
+          <Link className="reference-link" href="/comparison-guides">Browse comparison guides</Link> or
+          {' '}<Link className="reference-link" href="/#recently-verified">see recently verified records</Link>.
+          {' '}Each guide covers the underlying biology, the peptide classes involved and links to matching catalog entries.
         </ReferenceHeader>
+        <nav aria-label="Research starting points" className="mb-8 grid gap-4 border-y border-hairline py-5 sm:grid-cols-3">
+          {[
+            ['/catalog/semaglutide', 'Metabolic research', 'Read the semaglutide trial evidence'],
+            ['/compare/bpc-157-vs-tb-500', 'Tissue repair', 'Compare animal and cell studies of BPC-157 and TB-500'],
+            ['/muscle-preservation', 'Body composition', 'Explore myostatin and lean mass research'],
+          ].map(([href, topic, text]) => (
+            <Link key={href} href={href} className="group text-sm leading-relaxed text-ink-muted">
+              <span className="mb-1 block font-semibold text-accent group-hover:underline">{topic} →</span>
+              {text}
+            </Link>
+          ))}
+        </nav>
         <h2 className="mb-5 font-serif text-2xl font-semibold">Browse by indication</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map(({ area, count, preview }) => (

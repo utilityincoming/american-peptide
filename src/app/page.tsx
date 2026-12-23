@@ -159,8 +159,11 @@ export default async function HomePage() {
             <p className="border-l-2 border-[#d97654] pl-4 leading-relaxed text-ink-muted"><strong>Study limit</strong> {featured.limit}</p>
             <a className={textLink} href={'https://pubmed.ncbi.nlm.nih.gov/' + featuredId + '/'}>{featured.citation} · PMID {featuredId} ↗</a>
           </article>
-          <section aria-labelledby="home-recent">
+          <section id="recently-verified" className="scroll-mt-24" aria-labelledby="home-recent">
             <h2 id="home-recent" className="mb-4 font-serif text-3xl">Recently verified records</h2>
+            <p className="mb-3 text-sm leading-relaxed text-ink-muted">
+              Dates mark catalog checks. <Link className="reference-link" href="/methodology#evidence-dates">How we verify records</Link>
+            </p>
             {recent.map(({ slug, name, date }) => (
               <Link key={slug} href={'/catalog/' + slug} className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline py-4 hover:text-accent">
                 <span className="font-semibold">{name}</span>

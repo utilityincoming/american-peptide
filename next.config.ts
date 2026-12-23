@@ -48,6 +48,13 @@ const nextConfig: NextConfig = {
   // tool aliases (/design-lab, /coa-decoder) and /compounds/:slug → /catalog/:slug.
   async redirects() {
     return [
+      // The Android build omits vendor pages. Expose one complete sitemap on the canonical host.
+      {
+        source: '/sitemap.xml',
+        has: [{ type: 'host', value: 'app\\.americanpeptide\\.com' }],
+        destination: 'https://americanpeptide.com/sitemap.xml',
+        permanent: true,
+      },
       { source: '/glossary/gravymode', destination: '/glossary/gravimetric-analysis', permanent: true },
       { source: '/calculator', destination: '/tools/reconstitution-calculator', permanent: true },
       // 301, not Next's default 308 for permanent: the retired /buy URL is the

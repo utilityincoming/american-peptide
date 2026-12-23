@@ -161,6 +161,17 @@ export default async function ResearchAreaPage({ params }: RouteParams) {
                     {i === 0 ? <GlossaryText text={para} /> : para}
                   </p>
                 ))}
+                {area.slug === 'weight-loss' && (
+                  <p>Start with the <Link className="reference-link" href="/catalog/semaglutide">semaglutide profile</Link> or
+                    {' '}<Link href="/compare/semaglutide-vs-tirzepatide" className="reference-link">compare trial designs and outcomes with tirzepatide</Link>.</p>
+                )}
+                {area.slug === 'wound-healing' && (
+                  <Link className="reference-link" href="/compare/bpc-157-vs-tb-500">BPC-157 and TB-500 in animal and cell studies</Link>
+                )}
+                {area.slug === 'muscle-lean-mass' && (
+                  <p>See how <Link href="/muscle-preservation" className="reference-link">muscle preservation research</Link> distinguishes
+                    {' '}lean mass from strength, including work on the <Link href="/catalog/apitegromab" className="reference-link">antibody apitegromab</Link>.</p>
+                )}
                 {area.slug === 'immune-inflammation' && (
                   <Link className="inline-block text-accent underline underline-offset-4" href="/immune-peptides">
                     Immune peptide guide to thymosin α1, LL-37 and thymosin β4

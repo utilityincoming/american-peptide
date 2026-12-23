@@ -133,10 +133,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const weeklyCompounds = new Set(['semaglutide', 'tirzepatide', 'retatrutide'])
   const peptideRoutes = PEPTIDES.map(({ slug }) => {
     const url = `${SITE}/catalog/${slug}`
-    if (!weeklyCompounds.has(slug)) return { url, changeFrequency: 'monthly' as const, priority: 0.6 }
+    const weekly = weeklyCompounds.has(slug)
     const record = getCompoundRecord(slug)
     if (!record) throw new Error(`Missing verification record for ${slug}`)
-    return { url, changeFrequency: 'weekly' as const, priority: 0.9, lastModified: new Date(record.lastVerified) }
+    // Match the visible verification date and the profile's dateModified.
+    return {
+      url,
+      changeFrequency: weekly ? 'weekly' as const : 'monthly' as const,
+      priority: weekly ? 0.9 : 0.6,
+      lastModified: new Date(record.lastVerified),
+    }
   })
 
   // Sourcing pages exist only for compounds with a real field to rank, so the
