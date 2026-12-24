@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 // clutter (and pushes the app's own input bar below the fold), so site chrome
 // passed as children is suppressed. Keep this list exact — sub-routes like
 // /research/pass are ordinary pages that keep the footer.
-const APP_ROUTES = new Set(['/research'])
+const APP_ROUTES = new Set(['/research', '/status'])
 
 export default function HideOnAppRoute({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '/'

@@ -74,6 +74,8 @@ export default function SiteHeader() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  if (pathname === '/status') return null
+
   const home = pathname === '/'
   const agentLink = (
     <Link

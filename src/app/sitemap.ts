@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1.0 },
     // ── Sourcing / trust standard ─────────────────────────
     { path: '/us-peptides', priority: 0.9 },
+    { path: '/status', priority: 0.8 },
     { path: '/sources', priority: 0.9 },
     { path: '/vendors', priority: 0.8 },
     // Partner resource hub (#319): indexable and linked from the footer, listed
