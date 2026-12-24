@@ -47,7 +47,7 @@ const PAGES = [
   '/research-atlas/network', '/research-atlas/network?trial=NCT01578239', '/research-atlas/network?trial=29801010',
   '/catalog/degarelix?from=%2Fresearch-atlas%2Fnetwork%3Ftrial%3DNCT02663908', '/research-atlas/compare?ids=octreotide,lanreotide&lane=a&lib-q=tide',
   '/research-atlas/timeline?compare=semaglutide,tirzepatide',
-  '/vendors', '/vendors/paramount-peptides', '/us-peptides',
+  '/vendors', '/vendors/paramount-peptides', '/us-peptides', '/status',
   '/tools', '/tools/design-lab', '/tools/reconstitution-calculator', '/tools/coa-decoder',
   '/tools/calculator-beta', '/tools/blend-calculator',
   '/tools/tracker', '/tools/lab',
