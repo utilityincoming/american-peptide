@@ -351,6 +351,11 @@ curl https://americanpeptide.com/api/keys \\
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-ink-subtle">
+                There is no paid tier: the anonymous and free-key caps above limit
+                running costs, and the Agent&apos;s 5-question daily cap returns a
+                cited reference fallback, not a checkout.
+              </p>
+              <p className="mt-4 text-xs leading-relaxed text-ink-subtle">
                 Every response carries{' '}
                 <code className="font-mono text-[11px] text-ink/60">
                   RateLimit-*

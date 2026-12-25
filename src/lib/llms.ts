@@ -339,6 +339,7 @@ export function llmsIndexMarkdown(): string {
     '## API & data',
     '',
     `- [Developer docs](${API_SITE}/developers): free, open JSON API — query by category, research area, or slug. No key required.`,
+    `- [Research Agent](${API_SITE}/research): no paid tier — 5 questions per visitor per UTC day, with the cap limiting running costs; past the cap, the reference fallback still answers and is still cited.`,
     `- [Full catalog JSON](${API_SITE}/api/catalog): every peptide, PubChem-enriched, ${API_LICENSE}.`,
     `- [Full catalog markdown](${API_SITE}/llms-full.txt): the entire catalog as one markdown document.`,
     `- MCP server (Streamable HTTP): ${API_SITE}/api/mcp — connect from Claude, ChatGPT, Cursor, or any MCP client for live tools: search_peptides, get_peptide, get_research_area, compare_peptides, search_clinical_trials, search_pubmed, search_pubchem.`,
