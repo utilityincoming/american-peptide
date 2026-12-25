@@ -14,4 +14,4 @@ Updated: 2026-11-19
   `../notes/reference-floor-refund.md`, `../decisions.md`.
 
 ## Parking lot (not now)
-- Second-brain seeding: a people/ entry; a Research Pass state-machine note.
+- Second-brain seeding: a people/ entry; an agent-access state-machine note.

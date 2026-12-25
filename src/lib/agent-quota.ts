@@ -1,4 +1,4 @@
-// Free daily allowance, paid pass, spend ceiling, and metering for the model-backed routes
+// Free daily allowance, spend ceiling, and metering for the model-backed routes
 // (/api/chat, /api/analyze-peptide).
 //
 // Layers:
@@ -18,9 +18,7 @@
 //      The first run over it trips a circuit breaker (a KV flag until the end
 //      of the UTC day): from then on every free request is refused before any
 //      counter is touched, and the routes serve the reference floor directly.
-//   5. Research Pass (src/lib/agent-pass.ts) — a paying visitor skips 1-4 and
-//      is bounded only by a per-pass daily fair-use guard.
-//
+
 // Counters are reserved up front (INCR, then compare) so concurrent requests
 // can't overshoot, and the visitor/IP reservation is refunded when no model
 // answer was produced. If the store errors, reservation FAILS CLOSED — callers
@@ -33,7 +31,7 @@
 import crypto from 'node:crypto'
 import { kv } from './kv'
 import { utcDate } from './api-keys'
-import { passFromRequest, PASS_DAILY_MAX } from './agent-pass'
+
 
 function envInt(name: string, fallback: number): number {
   const n = Number(process.env[name])
@@ -190,15 +188,13 @@ const visitorKey = (scope: QuotaScope, id: string, day: string) => `quota:${scop
 const ipKey = (scope: QuotaScope, ipHash: string, day: string) => `quota:${scope}:ip:${ipHash}:d${day}`
 const fpKey = (scope: QuotaScope, fp: string, day: string) => `quota:${scope}:fp:${fp}:d${day}`
 const breakerKey = (date: string) => `quota:breaker:${date}`
-const passDayKey = (passId: string, date: string) => `quota:pass:${passId}:${date}`
+
 const globalKey = (date: string) => `quota:global:${date}`
 
 export type Reservation =
   | {
       allowed: true
-      quota: QuotaStatus | null // null when no allowance applies (owner bypass, pass)
-      /** Set when the run is covered by a paid Research Pass. */
-      pass: { expiresAt: string } | null
+      quota: QuotaStatus | null // null when no allowance applies (owner bypass)
       /** Give the visitor their use back (no model answer was produced). */
       refund: () => Promise<void>
       /** Set-Cookie value when a new visitor id was issued, else null. */
@@ -210,7 +206,6 @@ export type Reservation =
        *  unavailable = the counter store errored (fail closed). */
       reason: 'quota' | 'ceiling' | 'unavailable'
       quota: QuotaStatus | null
-      pass: { expiresAt: string } | null
       setCookie: string | null
     }
 
@@ -232,28 +227,14 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
 
     if (bypass) {
       await kv.incrBy(globalKey(date), 1, COUNTER_TTL_SEC)
-      return { allowed: true, quota: null, pass: null, refund: async () => {}, setCookie: null }
-    }
-
-    // Paid Research Pass: no daily allowance and not counted against the free
-    // ceiling — only a per-pass daily fair-use guard against a shared code.
-    const pass = await passFromRequest(req)
-    if (pass) {
-      const used = await kv.incrBy(passDayKey(pass.id, date), 1, COUNTER_TTL_SEC)
-      const passInfo = { expiresAt: pass.expiresAt }
-      if (used > PASS_DAILY_MAX) {
-        void meter(scope, { 'denied:pass_fair_use': 1 })
-        return { allowed: false, reason: 'ceiling', quota: null, pass: passInfo, setCookie: null }
-      }
-      void meter(scope, { pass: 1 })
-      return { allowed: true, quota: null, pass: passInfo, refund: async () => {}, setCookie: null }
+      return { allowed: true, quota: null, refund: async () => {}, setCookie: null }
     }
 
     // Circuit breaker: once today's ceiling has tripped, refuse free runs
     // without touching any counter. The route serves the reference floor.
     if (await kv.get(breakerKey(date))) {
       void meter(scope, { 'denied:breaker': 1 })
-      return { allowed: false, reason: 'ceiling', quota: null, pass: null, setCookie }
+      return { allowed: false, reason: 'ceiling', quota: null, setCookie }
     }
 
     const day = dayId()
@@ -307,7 +288,6 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
         allowed: false,
         reason,
         quota: counted ? status(vCount - 1, iCount - 1, fCount - 1) : null,
-        pass: null,
         setCookie,
       }
     }
@@ -315,7 +295,6 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
     return {
       allowed: true,
       quota: counted ? status(vCount, iCount, fCount) : null,
-      pass: null,
       refund: async () => {
         await refundVisitor()
         void meter(scope, { refunded: 1 })
@@ -324,7 +303,7 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
     }
   } catch (err) {
     console.error(`[quota] counter store unavailable; failing closed: ${err instanceof Error ? err.message : err}`)
-    return { allowed: false, reason: 'unavailable', quota: null, pass: null, setCookie: null }
+    return { allowed: false, reason: 'unavailable', quota: null, setCookie: null }
   }
 }
 

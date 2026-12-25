@@ -27,7 +27,7 @@ const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/
 // One page per template, plus the long-form landing pages that carry custom
 // colours. Add a path here when a new kind of page ships.
 const PAGES = [
-  '/', '/research', '/research/pass', '/workspace', '/research-workspace', '/trials',
+  '/', '/research', '/workspace', '/research-workspace', '/trials',
   // Each research-workspace tab, with data so the charts render.
   '/research-workspace?tool=compare&ids=bpc-157,tb-500,semaglutide',
   '/research-workspace?tool=pulse', '/research-workspace?tool=forge&seq=GEPPPGKPADDAGLV',

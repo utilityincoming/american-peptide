@@ -57,8 +57,8 @@ const principles = [
   },
   {
     Icon: Sparkles,
-    title: 'Credit-free to start',
-    body: 'The core tools — the Agent, the catalog, the calculators, the COA decoder — are usable without an account or a paywall. We earn trust before we ask for anything.',
+    title: 'Nothing to buy',
+    body: 'The Agent, the catalog, the calculators, and the COA decoder are usable without an account. There is nothing to buy and nothing to cancel.',
   },
 ]
 

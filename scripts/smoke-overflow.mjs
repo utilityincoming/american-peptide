@@ -27,7 +27,7 @@ try {
     )])
     if (tools.length === 0) throw new Error('/tools links to no tool pages')
 
-    for (const path of ['/', '/tools', ...tools, '/research', '/research/pass']) {
+    for (const path of ['/', '/tools', ...tools, '/research']) {
       const response = await page.goto(origin + path, { waitUntil: 'networkidle' })
       if (!response?.ok()) {
         failures.push(`${path} returned ${response?.status()} at ${viewport.width}px`)

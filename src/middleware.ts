@@ -106,6 +106,16 @@ export function middleware(req: NextRequest) {
   const host = (req.headers.get('host') ?? '').toLowerCase().split(':')[0]
   const { pathname, search } = req.nextUrl
 
+  // The paid tier was removed; keep its old URL as a permanent alias. Known
+  // alternate hosts go straight to the canonical destination to avoid two hops.
+  if (pathname === '/research/pass' || pathname.startsWith('/research/pass/')) {
+    const alternateHost = host === `www.${CANONICAL_HOST}` || REDIRECT_HOSTS.some((h) => host === h || host === `www.${h}`)
+    if (alternateHost) return NextResponse.redirect(`${CANONICAL_ORIGIN}/research${search}`, 301)
+    const url = req.nextUrl.clone()
+    url.pathname = '/research'
+    return NextResponse.redirect(url, 301)
+  }
+
   // www → apex. The site canonicalizes on the bare apex (every canonical tag,
   // metadataBase, and the sitemap all use https://americanpeptide.com with no
   // www), but www.americanpeptide.com otherwise serves the full site byte-for-

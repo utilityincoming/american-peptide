@@ -235,7 +235,7 @@ describe('hard caps degrade to the reference floor', () => {
   })
 
   it('serves the floor directly when the ceiling breaker is open', async () => {
-    mocks.reserveRun.mockResolvedValue({ allowed: false, reason: 'ceiling', quota: null, pass: null, setCookie: null })
+    mocks.reserveRun.mockResolvedValue({ allowed: false, reason: 'ceiling', quota: null, setCookie: null })
     const response = await ask('zyxwv unmatched fixture')
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({
@@ -244,6 +244,29 @@ describe('hard caps degrade to the reference floor', () => {
       degradedReason: 'capacity',
       content: expect.stringContaining('[Clinical trials dashboard](/trials)'),
     })
+    expect(mocks.venice).not.toHaveBeenCalled()
+  })
+
+  it('serves a cited reference answer when the visitor allowance is spent', async () => {
+    mocks.reserveRun.mockResolvedValue({
+      allowed: false,
+      reason: 'quota',
+      quota: { ...quota, remaining: 0 },
+      setCookie: null,
+    })
+    const response = await ask('What is BPC-157?')
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body).toMatchObject({
+      role: 'assistant',
+      code: 'quota_exhausted',
+      degraded: true,
+      degradedReason: 'quota',
+      provider: 'reference',
+      quota: { remaining: 0 },
+      content: expect.stringContaining('reset at 00:00 UTC'),
+    })
+    expect(body.sources.length).toBeGreaterThan(0)
     expect(mocks.venice).not.toHaveBeenCalled()
   })
 

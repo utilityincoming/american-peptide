@@ -54,7 +54,7 @@ Every tool is annotated read-only. Data tools declare an output schema (`src/lib
 | Catalog comparisons and guides | `/comparison-guides`, `/catalog/compare`, `/compare/[pair]` |
 | Research Workspace | `/research-workspace` — sequence alignment and exports, trial monitoring, residue substitutions |
 | Tools directory | `/tools` |
-| Peptide Agent | `/research`, `/research/pass` |
+| Peptide Agent | `/research` |
 | Developers | `/developers`, `GET /api/v2/catalog`, `POST /api/mcp` |
 
 Open **Tools** from the header for the tools directory, or **Catalog** for compound search, categories, comparisons, and Saved Workspace. **PeptideForge** (`/compounds/builder`) is the amino-acid builder with challenges. **Design Lab** (`/tools/design-lab`) calculates properties from pasted or catalog sequences. The Research Workspace retains its shared compare, trial, and substitution views.
@@ -64,7 +64,7 @@ Open **Tools** from the header for the tools directory, or **Catalog** for compo
 ## What it is
 
 - **Catalog** — mechanisms, sequences, storage and synthesis notes, and per-compound FAQs. No fabricated supplier or price data. Sourcing lives in the trust-ranked directory.
-- **Peptide Agent** — Venice AI, then xAI Grok, then Anthropic Claude, ordered by cost, with live grounding. Free visitors get 5 searches per UTC day. A Research Pass defaults to $15 for 30 days (`AGENT_PASS_PRICE_CENTS`, overridable).
+- **Peptide Agent** — Venice AI, then xAI Grok, then Anthropic Claude, ordered by cost, with live grounding. Free visitors get 5 searches per UTC day. No paid tier.
 - **Tools** — reconstitution and blend calculators, COA decoder, Design Lab, lab tools (batch COA, keyed catalog feed, sourcing intake), and the Research Workspace. Bench calculators install as an offline PWA.
 
 ## How the Peptide Agent is grounded
@@ -106,13 +106,13 @@ Monographs emit Schema.org `MolecularEntity`, `Dataset`, `BreadcrumbList`, and `
 git clone https://github.com/utilityincoming/american-peptide.git
 cd american-peptide
 npm ci
-cp .env.example .env.local   # only needed for the agent, Stripe, Redis, or analytics
+cp .env.example .env.local   # only needed for the agent, Redis, or analytics
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Browsing, the catalog, and the bench tools run with no keys. The Peptide Agent requires at least one provider key. Redis, Stripe, and GA can be left blank for local browsing.
+Browsing, the catalog, and the bench tools run with no keys. The Peptide Agent requires at least one provider key. Redis and GA can be left blank for local browsing.
 
 ## Environment variables
 
@@ -126,8 +126,7 @@ Copy [`.env.example`](.env.example) to `.env.local` for Next.js. Standalone scri
 | `GROK_BASE_URL`, `GROK_MODELS`, `GROK_TOOLS` | Optional xAI settings. Defaults try `grok-4.3` then `grok-4.7`, with grounding tools enabled. Through the gateway, bare ids are sent as `xai/<id>`. `GROK_BASE_URL` applies only to the direct path. |
 | `AGENT_MODEL`, `AGENT_EFFORT`, `AGENT_DEBUG` | Anthropic defaults to `claude-opus-4-8` then `claude-sonnet-4-6`. Through the gateway, bare ids are sent as `anthropic/<id>`. Chat effort defaults to `medium`. Debug logging is off. |
 | `AGENT_FREE_DAILY`, `AGENT_IP_DAILY_MAX`, `AGENT_DAILY_CEILING`, `AGENT_QUOTA`, `AGENT_BYPASS_KEY` | Optional quota and eval settings. Defaults are 5 requests per visitor, 3× the visitor allowance per IP, and 400 free model runs across both routes per UTC day. The bypass key falls back to `ADMIN_SECRET`. |
-| `AGENT_PASS_CODE_SECRET` | Optional stable secret for new Research Pass codes. Keep the same value across deploys and Stripe key rotations. |
-| `STRIPE_SECRET_KEY`, `STRIPE_API_BASE`, `AGENT_PASS_PRICE_CENTS`, `AGENT_PASS_DAYS`, `AGENT_PASS_DAILY_MAX` | Production checkout also requires Upstash Redis. Defaults are 1,500 cents ($15), 30 days, and 200 runs per pass per UTC day. The Stripe base URL defaults to `https://api.stripe.com`. |
+
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Set both for production-wide limits, quotas, metering, API keys, and lookup caching. Local fallback is per instance. Production logs a warning if either is missing. |
 | `ADMIN_SECRET`, `CRON_SECRET` | Required for the respective production admin and scheduled job endpoints. Each unlocks only its own endpoints: `CRON_SECRET` is not accepted by admin endpoints. |
 | `NEXT_PUBLIC_PLATFORM`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_REDIRECT_ORIGIN`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PRIVACY_EMAIL` | Optional build-time settings for the Android TWA, GA4, affiliate redirect origin, and public contact details. Set `NEXT_PUBLIC_PLATFORM=android` for the affiliate-free Play build. |
@@ -159,7 +158,7 @@ src/
 │   ├── catalog/                 # Catalog, categories, [slug] monographs
 │   ├── compare/                 # Editorial comparison guide detail pages
 │   ├── research-workspace/      # Alignment, exports, trial monitor, substitutions
-│   ├── research/                # Peptide Agent and Research Pass
+│   ├── research/                # Peptide Agent
 │   ├── tools/                   # Calculator, COA decoder, Design Lab, lab tools
 │   ├── compounds/builder/       # PeptideForge
 │   ├── developers/              # Public API and MCP docs
@@ -169,7 +168,7 @@ src/
     ├── peptides.ts              # Catalog
     ├── schema.ts · page-meta.ts # JSON-LD and featured titles
     ├── agent-tools.ts · models.ts
-    ├── agent-pass.ts · agent-quota.ts
+    ├── agent-quota.ts
     ├── research-areas.ts · comparisons.ts · glossary.ts
     └── kv.ts · rate-limit.ts · api-keys.ts
 scripts/                         # enrich, eval, evidence audit, org-drift check
