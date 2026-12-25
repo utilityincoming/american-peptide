@@ -40,11 +40,22 @@ export interface ChatReplyMeta {
   /** HTTP 402: the daily allowance is spent and the question was not answered. */
   exhausted: boolean
   quota: Quota | null
+  /** Optional honesty state rendered inside the existing counter line. */
+  notice: string | null
 }
 
 export function parseChatReplyMeta(httpStatus: number, data: unknown): ChatReplyMeta {
   const d = isRecord(data) ? data : {}
-  return { exhausted: httpStatus === 402, quota: parseQuota(d.quota) }
+  const notice = d.truncated === true
+    ? 'input truncated to 2,000 chars'
+    : d.fromCache === true
+      ? 'from cache'
+      : d.degraded === true && d.degradedReason !== 'quota'
+        ? 'from reference — model unavailable'
+        : d.reducedModel === true
+          ? 'reduced model'
+          : null
+  return { exhausted: httpStatus === 402, quota: parseQuota(d.quota), notice }
 }
 
 export type AccessState =
@@ -66,9 +77,10 @@ function knownLimit(access: AccessState): number {
 
 export interface AgentAccessState {
   access: AccessState
+  notice: string | null
 }
 
-export const initialAgentAccess: AgentAccessState = { access: { status: 'unknown' } }
+export const initialAgentAccess: AgentAccessState = { access: { status: 'unknown' }, notice: null }
 
 export type AgentAccessEvent =
   | { type: 'summary_loaded'; summary: AgentSummary }
@@ -77,11 +89,11 @@ export type AgentAccessEvent =
 export function agentAccessReducer(state: AgentAccessState, event: AgentAccessEvent): AgentAccessState {
   switch (event.type) {
     case 'summary_loaded':
-      return event.summary.quota ? { access: accessFromQuota(event.summary.quota) } : state
+      return event.summary.quota ? { ...state, access: accessFromQuota(event.summary.quota) } : state
     case 'reply_received': {
-      const { exhausted, quota } = event.reply
-      if (exhausted) return { access: { status: 'exhausted', limit: quota?.limit ?? knownLimit(state.access) } }
-      return quota ? { access: accessFromQuota(quota) } : state
+      const { exhausted, quota, notice } = event.reply
+      if (exhausted) return { access: { status: 'exhausted', limit: quota?.limit ?? knownLimit(state.access) }, notice }
+      return { access: quota ? accessFromQuota(quota) : state.access, notice }
     }
   }
 }

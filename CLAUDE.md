@@ -34,9 +34,15 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
   UTC day (a cited reference answer when chat is spent, HTTP 402 for analysis),
   a session-fingerprint cap, a per-IP cap, and a
   site-wide daily ceiling on free runs whose circuit breaker serves reference
-  content. Per request, src/lib/agent-budget.ts caps wall-clock, tokens and tool
-  calls across the whole provider ladder; a spent cap serves the reference
-  floor (refunded), never an error. Lookup text (PubMed, CT.gov, UniProt,
+  content. At 60% of that ceiling Claude drops out; at 85% only Venice runs.
+  Three concurrent model requests per IP are allowed. Deterministic-first
+  questions (MW, formula, sequence properties, reconstitution, cost-per-dose)
+  resolve in src/lib/agent-direct.ts before quota or a model call, and exact
+  single-turn answers cache for 24h. Per request, output is capped at 1,200
+  tokens, tool loops at 3 rounds, input at 2,000 characters, and upstream calls
+  at 8s. src/lib/agent-budget.ts caps wall-clock, tokens and tool calls across
+  the whole provider ladder; a spent cap serves the reference floor (refunded),
+  never an error. Lookup text (PubMed, CT.gov, UniProt,
   PubChem) passes src/lib/agent-untrusted.ts before it enters the prompt, and
   the request body is a strict zod schema with a byte cap. There is no paid tier.
   Usage is metered and exposed at GET /api/admin/usage (auth contract:

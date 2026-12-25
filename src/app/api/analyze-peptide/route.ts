@@ -4,6 +4,8 @@ import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
 import { MODELS, shouldFailover } from '@/lib/models'
 import { anthropicRoutes, routedFetch } from '@/lib/providers/gateway'
 import { reserveRun, meter, isOwnerBypass, isSameOriginBrowser, isLikelyBot } from '@/lib/agent-quota'
+import { sequenceStats } from '@/lib/amino-acids'
+import { chargeAtPH, isoelectricPoint, synthesisDifficulty } from '@/lib/peptide-properties'
 
 // Research-use AI analysis of a designed peptide sequence. Mirrors the fetch
 // pattern in /api/chat (no SDK dependency). Returns markdown text.
@@ -17,6 +19,33 @@ const analyzeBody = z.object({
   properties: z.record(z.string().min(1).max(64), z.union([z.string().max(128), z.number()]))
     .refine((value) => Object.keys(value).length <= 24).optional(),
 })
+
+function referenceAnalysis(sequence: string, pH: number): string {
+  const codes = sequence.split('')
+  const stats = sequenceStats(codes)
+  const difficulty = synthesisDifficulty(codes)
+  const flags = difficulty.flags.slice(0, 5).map((flag) => `- **${flag.label}:** ${flag.detail}`).join('\n')
+  return [
+    '**Snapshot**',
+    `Deterministic reference analysis for a ${stats.length}-residue sequence. Model-backed analysis is paused as the shared daily cost ceiling approaches.`,
+    '',
+    '**Charge & solubility**',
+    `- Average mass: ${stats.mass.toFixed(2)} Da`,
+    `- Net charge at pH ${pH}: ${chargeAtPH(codes, pH).toFixed(2)}`,
+    `- Estimated isoelectric point: ${isoelectricPoint(codes).toFixed(2)}`,
+    `- GRAVY: ${stats.gravy.toFixed(2)}`,
+    `- Cysteines: ${stats.cysteines}`,
+    '',
+    '**Stability & synthesis**',
+    `Overall heuristic: **${difficulty.score}**.`,
+    flags || '- No flagged oxidation, disulfide, aspartimide, aggregation, or proline motifs from the current rules.',
+    '',
+    '**Similar known peptides**',
+    'Not asserted without a model or a direct sequence match. Use the catalog for identity comparisons.',
+    '',
+    'Unit arithmetic and sequence heuristics from the stated input. This is a research estimate, not a dosing recommendation.',
+  ].join('\n')
+}
 
 export async function POST(request: NextRequest) {
   // Vercel AI Gateway when AI_GATEWAY_API_KEY is set, else api.anthropic.com
@@ -74,6 +103,23 @@ export async function POST(request: NextRequest) {
         )
   }
 
+  // SOFT_1 removes Claude from every model-backed route. Analysis has no
+  // Venice/Grok rung, so it degrades deterministically instead of spending.
+  if (run.modelTier !== 'full') {
+    await run.refund()
+    await run.releaseGlobal()
+    const quota = run.quota && {
+      ...run.quota,
+      remaining: Math.min(run.quota.limit, run.quota.remaining + 1),
+    }
+    return Response.json({
+      content: referenceAnalysis(sequence, body.pH ?? 7.4),
+      provider: 'reference',
+      reducedModel: true,
+      ...(quota ? { quota } : {}),
+    }, { headers })
+  }
+
   const propLines = body.properties
     ? Object.entries(body.properties)
         .map(([k, v]) => `- ${k}: ${v}`)
@@ -103,7 +149,7 @@ Rules:
 - When comparing to known peptides, frame as similarity/precedent, never as a claim that the design IS that peptide.
 - Output clean markdown. No preamble like "Great question."`
 
-  const signal = AbortSignal.timeout(20_000)
+  const signal = AbortSignal.timeout(8_000)
   try {
     // Try each model in the failover chain; advance only on a retryable
     // upstream failure (model unavailable, overload, 5xx).

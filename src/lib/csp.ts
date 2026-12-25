@@ -30,20 +30,24 @@
 //   and reports to cloudflareinsights.com.
 // - PubChem structure thumbnails are loaded through the same-origin image optimizer.
 
-const SCRIPT_HOSTS =
-  'https://va.vercel-scripts.com https://www.googletagmanager.com https://analytics.ahrefs.com https://static.cloudflareinsights.com'
+const TURNSTILE_HOST = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ? 'https://challenges.cloudflare.com' : ''
+const SCRIPT_HOSTS = [
+  'https://va.vercel-scripts.com https://www.googletagmanager.com https://analytics.ahrefs.com https://static.cloudflareinsights.com',
+  TURNSTILE_HOST,
+].filter(Boolean).join(' ')
+const FRAME_SRC = TURNSTILE_HOST ? `frame-src ${TURNSTILE_HOST}` : "frame-src 'none'"
 
 const COMMON = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
-  "frame-src 'none'",
+  FRAME_SRC,
   "form-action 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cloudflareinsights.com",
+  `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cloudflareinsights.com ${TURNSTILE_HOST}`.trim(),
   "media-src 'self'",
   "manifest-src 'self'",
   "worker-src 'self'",

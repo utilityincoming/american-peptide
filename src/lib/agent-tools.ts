@@ -236,7 +236,7 @@ function truncate(s: string, max = MAX_TOOL_RESULT_CHARS): string {
   return s.length > max ? s.slice(0, max) + '\n…[truncated]' : s
 }
 
-const TRANSIENT_STATUS = new Set([408, 429, 500, 502, 503, 504])
+const TRANSIENT_STATUS = new Set([500, 502, 503, 504])
 const HOUR_SECONDS = 3600
 
 function cacheKey(url: string): string {

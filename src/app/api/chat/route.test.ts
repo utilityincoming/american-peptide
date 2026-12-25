@@ -6,6 +6,7 @@ import { POST } from './route'
 
 const mocks = vi.hoisted(() => ({
   reserveRun: vi.fn(),
+  burst: vi.fn(),
   refund: vi.fn(),
   venice: vi.fn(),
   grok: vi.fn(),
@@ -21,6 +22,9 @@ vi.mock('@/lib/rate-limit', () => ({
 }))
 vi.mock('@/lib/agent-quota', () => ({
   reserveRun: mocks.reserveRun,
+  acquireBurst: mocks.burst,
+  peekQuota: vi.fn(async () => null),
+  clientIp: vi.fn(() => '203.0.113.1'),
   meter: vi.fn(async () => {}),
   isOwnerBypass: () => false,
   isSameOriginBrowser: () => true,
@@ -51,10 +55,12 @@ beforeEach(() => {
   vi.stubEnv('ANTHROPIC_API_KEY', 'test-anthropic')
   vi.stubEnv('AI_GATEWAY_API_KEY', '')
   vi.stubEnv('VERCEL_OIDC_TOKEN', '')
+  vi.stubEnv('AGENT_ANSWER_CACHE', 'off')
   resetGatewayBreaker()
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Unexpected upstream call')))
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  mocks.reserveRun.mockResolvedValue({ allowed: true, quota, refund: mocks.refund })
+  mocks.reserveRun.mockResolvedValue({ allowed: true, quota, modelTier: 'full', refund: mocks.refund })
+  mocks.burst.mockResolvedValue({ status: 'acquired', release: vi.fn() })
   mocks.venice.mockResolvedValue(unavailable)
   mocks.grok.mockResolvedValue(unavailable)
 })
@@ -151,6 +157,68 @@ describe('chat provider failover', () => {
   })
 })
 
+describe('cost and abuse safeguards', () => {
+  it('routes molecular-weight questions to the calculator before reserving a model run', async () => {
+    const response = await ask('What is the molecular weight of BPC-157?')
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ provider: 'calculator', role: 'assistant' })
+    expect(mocks.reserveRun).not.toHaveBeenCalled()
+    expect(mocks.venice).not.toHaveBeenCalled()
+  })
+
+  it('serves an exact single-turn answer from cache without another model run', async () => {
+    vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'A cached answer.', usage })
+    const first = await ask('Cache this exact question')
+    expect(await first.json()).toMatchObject({ provider: 'venice', content: 'A cached answer.' })
+    const second = await ask('Cache this exact question')
+    expect(await second.json()).toMatchObject({ provider: 'venice', fromCache: true, content: 'A cached answer.' })
+    expect(mocks.venice).toHaveBeenCalledTimes(1)
+    expect(mocks.reserveRun).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps grounding-off eval traffic out of the shared answer cache', async () => {
+    vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Grounded answer.', usage })
+    await send({ messages: [{ role: 'user', content: 'Grounding cache isolation' }] })
+    const evalResponse = await send({ messages: [{ role: 'user', content: 'Grounding cache isolation' }], grounding: false })
+    expect(await evalResponse.json()).toMatchObject({ provider: 'venice', content: 'Grounded answer.' })
+    expect(mocks.venice).toHaveBeenCalledTimes(2)
+    expect(mocks.reserveRun).toHaveBeenCalledTimes(2)
+  })
+
+  it('drops Anthropic at the first soft ceiling and marks the reduced model', async () => {
+    mocks.reserveRun.mockResolvedValue({ allowed: true, quota, modelTier: 'no_anthropic', refund: mocks.refund })
+    mocks.grok.mockResolvedValue({ ok: true, status: 200, text: 'Grok answered.', usage })
+    const response = await ask()
+    expect(await response.json()).toMatchObject({ provider: 'grok', reducedModel: true })
+    expect(mocks.grok).toHaveBeenCalled()
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('forces Venice only at the second soft ceiling instead of trying Grok', async () => {
+    mocks.reserveRun.mockResolvedValue({ allowed: true, quota, modelTier: 'venice_only', refund: mocks.refund })
+    const response = await ask()
+    expect(await response.json()).toMatchObject({ provider: 'reference', reducedModel: true })
+    expect(mocks.grok).not.toHaveBeenCalled()
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('distinguishes a busy caller from a lease-store outage', async () => {
+    mocks.burst.mockResolvedValue({ status: 'busy' })
+    const busy = await ask()
+    expect(busy.status).toBe(429)
+    expect(mocks.reserveRun).not.toHaveBeenCalled()
+
+    mocks.burst.mockResolvedValue({ status: 'unavailable' })
+    mocks.reserveRun.mockResolvedValue({ allowed: false, reason: 'unavailable', quota: null, setCookie: null })
+    const degraded = await ask()
+    expect(degraded.status).toBe(200)
+    expect(await degraded.json()).toMatchObject({ provider: 'reference', degradedReason: 'capacity' })
+    expect(mocks.venice).not.toHaveBeenCalled()
+  })
+})
+
 describe('request schema', () => {
   it.each([
     ['an unknown top-level field', { messages: [{ role: 'user', content: 'hi' }], model: 'gpt-x' }],
@@ -193,8 +261,9 @@ describe('request schema', () => {
     mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Answer.', usage })
     const response = await ask('y'.repeat(20_000))
     expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ truncated: true })
     const [, messages] = mocks.venice.mock.calls[0]
-    expect(messages[0].content).toHaveLength(8000)
+    expect(messages[0].content).toHaveLength(2000)
   })
 })
 

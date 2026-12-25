@@ -15,6 +15,7 @@ import {
   parseChatReplyMeta,
 } from '@/lib/pass-flow'
 import { fetchAgentSummary } from '@/lib/pass-client'
+import { turnstileToken } from '@/lib/turnstile-client'
 import { ensureResearchAck } from '@/lib/research-ack'
 
 type Role = 'user' | 'assistant'
@@ -85,7 +86,7 @@ export default function ResearchPage() {
   // Daily allowance as one explicit state machine (src/lib/pass-flow.ts).
   // The server is the authority; this mirrors its reports.
   const [agent, dispatch] = useReducer(agentAccessReducer, initialAgentAccess)
-  const { access } = agent
+  const { access, notice } = agent
   const limitReached = !canAsk(agent)
   const questionRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -143,10 +144,11 @@ export default function ResearchPage() {
       const hasContext = Object.keys(context).length > 0
 
       try {
+        const verification = messages.length > 0 ? await turnstileToken() : null
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ messages: apiMessages, stream: true, ...(hasContext ? { context } : {}) }),
+          body: JSON.stringify({ messages: apiMessages, stream: true, ...(hasContext ? { context } : {}), ...(verification ? { turnstileToken: verification } : {}) }),
         })
 
         const contentType = res.headers.get('content-type') ?? ''
@@ -396,7 +398,7 @@ export default function ResearchPage() {
             <Send className={hero ? 'h-4 w-4' : 'h-3.5 w-3.5'} />
           </button>
         </div>
-        <p className="relative mt-2 text-center text-[10px] text-ink-subtle">
+        <p className={`relative mt-2 text-center text-[10px] text-ink-subtle ${!hero && notice ? 'truncate' : ''}`}>
           {!hero && access.status === 'free' && (
             <span className="text-ink-subtle">
               {access.remaining} of {access.limit} left today · no account ·{' '}
@@ -405,7 +407,8 @@ export default function ResearchPage() {
           {!hero && access.status === 'exhausted' && (
             <span className="text-ink-subtle">0 of {access.limit} left today · resets midnight UTC ·{' '}</span>
           )}
-          Shift + Enter for new line · AI outputs are computational hypotheses requiring experimental validation
+          {!hero && notice ? <span className="text-ink-subtle">{notice} ·{' '}</span> : 'Shift + Enter for new line · '}
+          AI outputs are computational hypotheses requiring experimental validation
           {hero && (
             <span className="absolute inset-x-0 top-full mt-1 text-center text-[10px] text-ink-subtle">
               No account, no card. The cap is a running-cost cap.
