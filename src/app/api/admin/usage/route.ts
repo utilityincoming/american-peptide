@@ -3,7 +3,7 @@ import { getUsage, TIERS } from '@/lib/api-keys'
 import { kv } from '@/lib/kv'
 import { readMetering, FREE_DAILY, IP_DAILY_MAX, FP_DAILY_MAX, GLOBAL_DAILY_CEILING } from '@/lib/agent-quota'
 import { budgetLimits } from '@/lib/agent-budget'
-import { passSalesEnabled, PASS_PRICE_CENTS, PASS_DAYS, PASS_DAILY_MAX } from '@/lib/agent-pass'
+
 import { getAgentBacklog } from '@/lib/agent-backlog'
 import { requireAdmin, ADMIN_NO_STORE } from '@/lib/admin-auth'
 
@@ -51,12 +51,7 @@ export async function GET(req: NextRequest) {
       siteWideFreeRunsPerDay: GLOBAL_DAILY_CEILING,
       perRequest: budgetLimits(),
     },
-    pass: {
-      salesEnabled: passSalesEnabled,
-      priceCents: PASS_PRICE_CENTS,
-      days: PASS_DAYS,
-      fairUsePerDay: PASS_DAILY_MAX,
-    },
+
     days: await readMetering(days),
   }
 

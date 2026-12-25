@@ -31,17 +31,16 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
 
 - Spend safeguards: /api/chat and /api/analyze-peptide only serve same-origin
   browsers and go through src/lib/agent-quota.ts — 5 free uses per visitor per
-  UTC day (HTTP 402 when spent), a session-fingerprint cap, a per-IP cap, and a
+  UTC day (a cited reference answer when chat is spent, HTTP 402 for analysis),
+  a session-fingerprint cap, a per-IP cap, and a
   site-wide daily ceiling on free runs whose circuit breaker serves reference
   content. Per request, src/lib/agent-budget.ts caps wall-clock, tokens and tool
   calls across the whole provider ladder; a spent cap serves the reference
   floor (refunded), never an error. Lookup text (PubMed, CT.gov, UniProt,
   PubChem) passes src/lib/agent-untrusted.ts before it enters the prompt, and
-  the request body is a strict zod schema with a byte cap. The paid Research Pass ($15
-  for 30 days, no daily limit) lives in src/lib/agent-pass.ts: Stripe Checkout
-  by raw fetch, no accounts — a verified payment becomes an access code held in
-  the ap_pass cookie (/research/pass, /api/pass/*). Usage is metered there and exposed at
-  GET /api/admin/usage (auth contract: docs/admin-api.md). Automation (npm run eval) sends `x-agent-key`.
+  the request body is a strict zod schema with a byte cap. There is no paid tier.
+  Usage is metered and exposed at GET /api/admin/usage (auth contract:
+  docs/admin-api.md). Automation (npm run eval) sends `x-agent-key`.
 
 ## Architecture
 - src/app/ — pages and API routes
@@ -59,7 +58,7 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
   diagram in the file header, selectors for what the page renders, and a
   *.test.ts. Components hold it in useReducer and only dispatch events; fetches
   live in a sibling *-client.ts and never throw. Reference: src/lib/pass-flow.ts
-  (Research Pass + agent access, used by /research and /research/pass).
+  (agent daily-allowance access, used by /research).
 - API errors carry a machine-readable `code` next to the human `error`
   (e.g. quota_exhausted, capacity, unpaid, invalid, expired, unavailable).
 - Accessibility is held at zero axe violations (WCAG 2.2 AA, light and dark).

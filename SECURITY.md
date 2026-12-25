@@ -2,8 +2,7 @@
 
 AmericanPeptide.com is a public research reference. The catalog is CC BY 4.0
 and readable without an account; the surfaces that hold anything worth
-protecting are the agent endpoints (`/api/chat`, `/api/analyze-peptide`), the
-Research Pass (`/api/pass/*`, Stripe), the admin usage API
+protecting are the agent endpoints (`/api/chat`, `/api/analyze-peptide`), the admin usage API
 (`/api/admin/usage`, see `docs/admin-api.md`), cron routes, and the `/go`
 outbound redirector.
 
@@ -31,7 +30,7 @@ In scope:
 
 - Anything on `americanpeptide.com` and its `www.` and `app.` hosts, and the
   `/go` chokepoint on `americanpeptide.net`.
-- Bypassing the agent quotas, per-request budget or the Research Pass paywall;
+- Bypassing the agent quotas or per-request budget;
   prompt injection through fetched literature that escapes the untrusted-text
   wrapper; open redirects through `/go`; header or CSP regressions; anything
   that exposes a secret, a payment or a visitor's data.

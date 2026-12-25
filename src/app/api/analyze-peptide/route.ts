@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
   const { sequence } = parsed.data
   const body = parsed.data
 
-  // Weekly free allowance (separate from the chat agent's; a Research Pass lifts both) + the shared site-wide
+  // Daily allowance (separate from the chat agent's) + the shared site-wide
   // spend ceiling. Reserved only once the input is known to be valid.
   const run = await reserveRun(request, 'analyze')
   const headers: Record<string, string> = run.setCookie ? { 'Set-Cookie': run.setCookie } : {}
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
     return run.reason === 'quota'
       ? Response.json(
           {
-            error: `You've used today's ${run.quota?.limit ?? ''} free AI analyses. A Research Pass at /research/pass removes the limit, or they reset at 00:00 UTC.`,
+            error: `You've used today's ${run.quota?.limit ?? ''} AI analyses. They reset at 00:00 UTC.`,
             code: 'quota_exhausted',
             quota: run.quota,
           },

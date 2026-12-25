@@ -19,6 +19,24 @@ function rewriteTarget(res: { headers: Headers }): string | null {
   }
 }
 
+describe('retired agent purchase URL', () => {
+  it('301-redirects /research/pass to /research, preserving the query', () => {
+    const res = middleware(
+      request('https://americanpeptide.com/research/pass?from=old-link', 'americanpeptide.com'),
+    )
+    expect(res.status).toBe(301)
+    expect(res.headers.get('location')).toBe('https://americanpeptide.com/research?from=old-link')
+  })
+
+  it('sends an alternate host straight to the canonical destination', () => {
+    const res = middleware(
+      request('https://www.americanpeptide.com/research/pass?from=old-link', 'www.americanpeptide.com'),
+    )
+    expect(res.status).toBe(301)
+    expect(res.headers.get('location')).toBe('https://americanpeptide.com/research?from=old-link')
+  })
+})
+
 describe('middleware host canonicalization', () => {
   it('308-redirects www.americanpeptide.com to the bare apex, preserving path + query', () => {
     const res = middleware(

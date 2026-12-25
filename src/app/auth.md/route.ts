@@ -21,7 +21,7 @@ and the remote MCP server (\`/api/mcp\`).
 **Open by default — no authentication required.** The public read-only API and
 the MCP server are callable anonymously; access is rate-limited per client.
 An optional, free, self-serve API key raises the limits and attributes usage.
-There are **no user accounts, no OAuth/OIDC, and no paywall on the base data**
+There are **no user accounts, no OAuth/OIDC, and no payment required for the base data**
 (all catalog data is CC BY 4.0).
 
 The [protected resource metadata](${API_SITE}/.well-known/oauth-protected-resource)

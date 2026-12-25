@@ -6,8 +6,8 @@
 //   STATIC  Prerendered pages are built once and served from cache, so their
 //           Next.js hydration scripts can't carry a per-request nonce. They
 //           keep script-src 'unsafe-inline'. 'unsafe-eval' is never allowed.
-//   NONCE   NONCE_PATHS render per request anyway (or are made to: /research
-//           and /research/pass, where model output and payment live). There
+//   NONCE   NONCE_PATHS render per request anyway (or are made to: /research,
+//           where model output lives). There
 //           the middleware mints a nonce, Next.js stamps it on its own inline
 //           and bundle scripts, the layout's pre-paint script is allowed by
 //           hash, and script-src carries no 'unsafe-inline'.
@@ -57,7 +57,7 @@ function build(scriptSrc: string): string {
 export const STATIC_CSP = build(`'self' 'unsafe-inline' ${SCRIPT_HOSTS}`)
 
 /** Pages served with a per-request nonce policy instead of STATIC_CSP. */
-export const NONCE_PATHS = ['/research', '/research/pass', '/catalog/compare', '/tools/blend-calculator'] as const
+export const NONCE_PATHS = ['/research', '/catalog/compare', '/tools/blend-calculator'] as const
 
 export function isNoncePath(pathname: string): boolean {
   return (NONCE_PATHS as readonly string[]).includes(pathname)

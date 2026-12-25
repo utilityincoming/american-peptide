@@ -48,9 +48,9 @@ const BP_ONE =
   'AmericanPeptide.com is an independent, research-grade reference for peptide science - every claim traced to its source, not asserted.'
 
 const BP_SHORT =
-  'AmericanPeptide.com is the trust layer for peptide research: an open, research-grade reference that pulls the scattered public record - PubChem structures, UniProt entries, PubMed literature, and ClinicalTrials.gov studies - into one place people and AI agents can read, cite, and reason over. Free to use, credit-free to start, research-grade not medical.'
+  'AmericanPeptide.com is the trust layer for peptide research: an open, research-grade reference that pulls the scattered public record - PubChem structures, UniProt entries, PubMed literature, and ClinicalTrials.gov studies - into one place people and AI agents can read, cite, and reason over. Free to use, no account needed, research-grade not medical.'
 
-const BP_FULL = `AmericanPeptide.com is an independent, AI-assisted research platform and open reference for peptide science. It layers a cited, chemistry-grade catalog of ${catalogCount} peptides - mechanisms, sequences, identifiers, and manufacturing context - over the free public datasets researchers already trust, and adds a citation-backed research agent, hands-on tools (a reconstitution calculator, a COA decoder, a sequence design lab), and a published standard for grading how transparent a source is. The whole catalog is open under CC BY 4.0, with a JSON API and an MCP server so AI agents can cite it directly. Research-grade, not medical: it publishes mechanisms and evidence, never dosing. Every source, in the open.`
+const BP_FULL = `AmericanPeptide.com is an independent, AI-assisted research platform and open reference for peptide science. It layers a cited, chemistry-grade catalog of ${catalogCount} peptides - mechanisms, sequences, identifiers, and manufacturing context - over the free public datasets researchers already trust, and adds a citation-backed research agent, hands-on tools (a reconstitution calculator, a COA decoder, a sequence design lab), and a published standard for grading how transparent a source is. The whole catalog is open under CC BY 4.0, with a JSON API and an MCP server so AI agents can cite it directly. Research-grade, not medical: it publishes mechanisms and evidence, never dosing. Every source, in the open. No paid tier.`
 
 // ── The Standard: derived from the live TRUST_WEIGHTS so the bar always sums
 //    to whatever the rubric actually is. ─────────────────────────────────────
@@ -301,7 +301,7 @@ export default function PressPage() {
               },
               {
                 t: 'Cost',
-                d: 'Core tools - the agent, catalog, calculators, COA decoder - are free, no account required.',
+                d: 'Free. No account, no card, no paid tier.',
               },
               {
                 t: 'Underlying record',
@@ -430,11 +430,11 @@ export default function PressPage() {
               },
               {
                 Icon: Sparkles,
-                title: 'Credit-free to start',
+                title: 'Nothing to buy',
                 body: (
                   <>
                     The agent, the catalog, the calculators, and the COA decoder are usable with no
-                    account and no paywall. The platform earns trust before it asks for anything.
+                    account. No paid tier, no affiliate revenue, no paid placement.
                   </>
                 ),
               },

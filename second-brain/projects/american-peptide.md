@@ -5,8 +5,8 @@ Updated: 2026-11-18
 
 ## Goal
 A research platform where visitors run AI-grounded peptide analyses, backed by a
-cost-tiered provider ladder and spend safeguards, monetized via a $15 Research
-Pass. Not a medical device — all outputs are computational hypotheses.
+cost-tiered provider ladder and spend safeguards, with no paid tier.
+Not a medical device — all outputs are computational hypotheses.
 
 ## Where I paused
 Core platform is live and iterating. Recent merged work:
@@ -14,7 +14,7 @@ Core platform is live and iterating. Recent merged work:
 - #188 — Ahrefs Web Analytics in the site head.
 - #187 — closed the agent gap across usage, tools, and model changes.
 - #185 — removed Paramount Peptides from the user-facing sourcing layer.
-- #184 — explicit state-machine refactor for the Research Pass / agent-access flow.
+- #184 — explicit state-machine refactor for the agent-access flow.
 
 ## Next step
 _(Decide the next priority — candidates below are placeholders, not commitments.)_
@@ -26,8 +26,7 @@ see `../notes/provider-ladder.md` and `../decisions.md`.)_
 ## Architecture quick-ref
 - Provider ladder + agent loop: `src/lib/providers/openai-compat.ts`
   (wrappers `venice.ts`, `grok.ts`); grounding tools `src/lib/agent-tools.ts`.
-- Spend safeguards: `src/lib/agent-quota.ts`; Research Pass: `src/lib/agent-pass.ts`,
-  flow `src/lib/pass-flow.ts`.
+- Spend safeguards: `src/lib/agent-quota.ts`; access flow `src/lib/pass-flow.ts`.
 - Structured routes stay on Claude: `/api/analyze-peptide`, `/api/jobs/fact-qa`.
 
 ## Log

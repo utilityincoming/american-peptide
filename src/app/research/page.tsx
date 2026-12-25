@@ -9,14 +9,12 @@ import SourcePassages from './SourcePassages'
 import type { AgentSource } from '@/lib/agent-source-records'
 import ProfilePanel from '@/components/ProfilePanel'
 import {
-  PENDING_QUESTION_KEY,
   agentAccessReducer,
   canAsk,
-  canStartCheckout,
   initialAgentAccess,
   parseChatReplyMeta,
 } from '@/lib/pass-flow'
-import { fetchPassSummary, requestCheckoutUrl } from '@/lib/pass-client'
+import { fetchAgentSummary } from '@/lib/pass-client'
 import { ensureResearchAck } from '@/lib/research-ack'
 
 type Role = 'user' | 'assistant'
@@ -84,12 +82,11 @@ export default function ResearchPage() {
   // Live grounding-progress label while the agent works (e.g. "Searching
   // PubMed…"), streamed from the server before the answer begins.
   const [toolStatus, setToolStatus] = useState<string | null>(null)
-  // Free allowance / Research Pass / checkout, as one explicit state machine
-  // (src/lib/pass-flow.ts). The server is the authority; this mirrors its reports.
+  // Daily allowance as one explicit state machine (src/lib/pass-flow.ts).
+  // The server is the authority; this mirrors its reports.
   const [agent, dispatch] = useReducer(agentAccessReducer, initialAgentAccess)
-  const { access, offer, checkout } = agent
+  const { access } = agent
   const limitReached = !canAsk(agent)
-  const checkingOut = checkout.status === 'starting'
   const questionRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   // Session page context, set once from the ?ctx=kind:slug deep-link param
@@ -154,7 +151,7 @@ export default function ResearchPage() {
 
         const contentType = res.headers.get('content-type') ?? ''
 
-        // Non-streaming reply: HTTP 402 (free allowance spent) or a pre-flight
+        // Non-streaming reply: a legacy allowance response or a pre-flight
         // error (403/429/400/413/500). Handled exactly as before.
         if (!contentType.includes('text/event-stream')) {
           const data = await res.json().catch(() => ({}) as Record<string, unknown>)
@@ -162,10 +159,8 @@ export default function ResearchPage() {
           if (res.status === 402) {
             setMessages(messages)
             setInput(trimmed)
-            sessionStorage.setItem(PENDING_QUESTION_KEY, trimmed)
             return
           }
-          sessionStorage.removeItem(PENDING_QUESTION_KEY)
           if (!res.ok || typeof data.content !== 'string') {
             throw new Error(typeof data.error === 'string' ? data.error : 'Request failed')
           }
@@ -177,7 +172,6 @@ export default function ResearchPage() {
         // `delta` events carry the already-sanitized answer in render-safe
         // blocks, and the final `done` event carries the access metadata (or a
         // terminal error in place of an answer).
-        sessionStorage.removeItem(PENDING_QUESTION_KEY)
         if (!res.body) throw new Error('Request failed')
 
         const reader = res.body.getReader()
@@ -286,17 +280,9 @@ export default function ResearchPage() {
       }
     }
 
-    const pending = sessionStorage.getItem(PENDING_QUESTION_KEY)
-    if (params.get('resume') === '1' && pending?.trim()) {
-      sessionStorage.removeItem(PENDING_QUESTION_KEY)
-      sendMessage(pending.trim())
-      return
-    }
-    if (pending?.trim()) setInput(pending.trim())
-
     const q = params.get('q')
     if (q && q.trim()) {
-      // Each ask is a paid model run, so only a real visitor's browser auto-asks.
+      // Each ask is a metered model run, so only a real visitor's browser auto-asks.
       // An automated/headless client that renders this page gets the question
       // prefilled instead (the server refuses crawlers as well).
       const automated =
@@ -306,12 +292,12 @@ export default function ResearchPage() {
     }
   }, [sendMessage])
 
-  // Load pass status + the remaining free daily searches for the counter.
+  // Load the remaining daily searches for the counter.
   useEffect(() => {
     let cancelled = false
     const load = async () => {
       // The counter is informational — the server enforces the limit regardless.
-      const summary = await fetchPassSummary()
+      const summary = await fetchAgentSummary()
       if (summary && !cancelled) dispatch({ type: 'summary_loaded', summary })
     }
     load()
@@ -320,15 +306,6 @@ export default function ResearchPage() {
     }
   }, [])
 
-  const startCheckout = async () => {
-    if (!canStartCheckout(agent)) return
-    const pending = input.trim()
-    if (pending) sessionStorage.setItem(PENDING_QUESTION_KEY, pending)
-    dispatch({ type: 'checkout_started' })
-    const result = await requestCheckoutUrl()
-    if (result.ok) window.location.assign(result.url)
-    else dispatch({ type: 'checkout_failed', error: result.error })
-  }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -349,13 +326,13 @@ export default function ResearchPage() {
   const isLanding = messages.length === 0 && !loading
 
   const freeHint =
-    access.status === 'pass'
-      ? 'Research Pass active — no daily limit'
-      : access.status === 'free'
-        ? `${access.remaining} of ${access.limit} free ${freeSearchWord(access.limit)} left today · no sign-up`
-        : 'Free to try — no sign-up required'
+    access.status === 'free'
+      ? `${access.remaining} of ${access.limit} left today · no account`
+      : access.status === 'exhausted'
+        ? `0 of ${access.limit} left today · resets midnight UTC`
+        : 'No account needed'
 
-  // The out-of-free-searches offer. Reused by whichever composer is mounted
+  // The exhausted-allowance notice. Reused by whichever composer is mounted
   // (only one is at a time), so the same element reference is safe.
   const accessOffer =
     access.status === 'exhausted' ? (
@@ -364,34 +341,10 @@ export default function ResearchPage() {
         className="mb-3 rounded-2xl border border-accent/25 bg-accent/[0.07] px-4 py-4 text-sm text-ink/75"
       >
         <p className="font-medium text-ink/95">
-          You&rsquo;ve used today&rsquo;s {access.limit} free {freeSearchWord(access.limit)}.
+          You&rsquo;ve used today&rsquo;s {access.limit} {freeSearchWord(access.limit)}.
         </p>
-        {offer?.available ? (
-          <>
-            <p className="mt-1 text-xs leading-relaxed text-ink/60">
-              A Research Pass is {offer.price} once, for {offer.days} days, with no daily limit.
-              {input.trim() ? ' Your question is saved and continues after checkout.' : ''}
-            </p>
-            <button
-              type="button"
-              onClick={startCheckout}
-              disabled={checkingOut}
-              className="mt-3 rounded-xl bg-[#7EE0B5] px-4 py-2.5 text-sm font-medium text-[#0E1512] transition-colors hover:bg-[#A6F0CC] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {checkingOut ? 'Opening secure checkout…' : `Continue to checkout — ${offer.price}`}
-            </button>
-            {checkout.status === 'failed' && (
-              <p role="alert" className="mt-2 text-xs text-red-400">{checkout.error}</p>
-            )}
-          </>
-        ) : (
-          <p className="mt-1 text-xs text-ink-subtle">Free searches reset at 00:00 UTC.</p>
-        )}
-        <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
-          <Link href="/research/pass" className="text-accent underline-offset-2 hover:underline">
-            Have an access code?
-          </Link>
-          {offer?.available ? ' Free searches reset at 00:00 UTC.' : ''} The{' '}
+        <p className="mt-1 text-xs leading-relaxed text-ink-subtle">
+          Your allowance resets at 00:00 UTC. The{' '}
           <Link href="/catalog" className="underline-offset-2 hover:underline">catalog</Link>
           {' '}and{' '}
           <Link href="/trials" className="underline-offset-2 hover:underline">trials</Link>
@@ -426,7 +379,7 @@ export default function ResearchPage() {
                 : 'Ask about peptide sequences, clinical trials, or literature…'
             }
             rows={hero ? 2 : 1}
-            disabled={loading}
+            disabled={loading || limitReached}
             className={`flex-1 resize-none bg-transparent text-ink placeholder:text-ink-subtle outline-none disabled:opacity-50 ${
               hero ? 'text-base' : 'text-sm'
             }`}
@@ -443,25 +396,21 @@ export default function ResearchPage() {
             <Send className={hero ? 'h-4 w-4' : 'h-3.5 w-3.5'} />
           </button>
         </div>
-        <p className="mt-2 text-center text-[10px] text-ink-subtle">
-          {!hero && access.status === 'pass' && (
-            <span className="text-ink-subtle">Research Pass active — no daily limit ·{' '}</span>
-          )}
+        <p className="relative mt-2 text-center text-[10px] text-ink-subtle">
           {!hero && access.status === 'free' && (
             <span className="text-ink-subtle">
-              {access.remaining} of {access.limit} free {freeSearchWord(access.limit)} left today
-              {access.remaining <= 1 && offer?.available ? (
-                <>
-                  {' · '}
-                  <Link href="/research/pass" className="text-accent underline-offset-2 hover:underline">
-                    Research Pass {offer.price}
-                  </Link>
-                </>
-              ) : null}
-              {' · '}
+              {access.remaining} of {access.limit} left today · no account ·{' '}
             </span>
           )}
+          {!hero && access.status === 'exhausted' && (
+            <span className="text-ink-subtle">0 of {access.limit} left today · resets midnight UTC ·{' '}</span>
+          )}
           Shift + Enter for new line · AI outputs are computational hypotheses requiring experimental validation
+          {hero && (
+            <span className="absolute inset-x-0 top-full mt-1 text-center text-[10px] text-ink-subtle">
+              No account, no card. The cap is a running-cost cap.
+            </span>
+          )}
         </p>
       </>
     )

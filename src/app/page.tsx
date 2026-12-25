@@ -205,7 +205,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <p className="mt-5 text-sm text-balance text-ink-muted">
-              5 free questions a day · <Link href="/research/pass" className="font-semibold text-accent underline-offset-4 hover:underline">Research Pass</Link> for unlimited
+              5 questions a day · cited · no account
             </p>
           </div>
           <div aria-hidden="true" data-atlantic-coast="" />

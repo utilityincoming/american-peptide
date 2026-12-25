@@ -45,7 +45,7 @@ describe('global ceiling circuit breaker', () => {
     expect(incr).not.toHaveBeenCalled()
   })
 
-  it('does not stop a Research Pass or the owner', async () => {
+  it('does not stop the owner', async () => {
     vi.stubEnv('AGENT_BYPASS_KEY', 'owner-key')
     const { reserveRun } = await loadWithCeiling('0', '2099-01-02')
     await reserveRun(req(5), 'chat') // trips

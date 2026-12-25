@@ -25,7 +25,7 @@ import {
   isLikelyBot,
   type QuotaStatus,
 } from '@/lib/agent-quota'
-import { passSalesEnabled, PASS_PRICE_LABEL, PASS_DAYS } from '@/lib/agent-pass'
+
 import { chunkForStream, toolLabel } from '@/lib/agent-stream'
 
 // ── Hardening knobs ──────────────────────────────────────────────────────────
@@ -529,19 +529,29 @@ export async function POST(request: NextRequest) {
   const cookieHeaders: Record<string, string> = run.setCookie ? { 'Set-Cookie': run.setCookie } : {}
   const respond = (body: Record<string, unknown>, quota: QuotaStatus | null, status = 200) =>
     Response.json(
-      { ...body, ...(quota ? { quota } : {}), ...(run.pass ? { pass: run.pass } : {}) },
+      { ...body, ...(quota ? { quota } : {}) },
       { status, headers: cookieHeaders },
     )
 
   if (!run.allowed && run.reason === 'quota') {
+    // The visitor's allowance is spent, but the published reference stays
+    // available. Answer from it with the same citations instead of failing
+    // closed; the zero remaining quota disables further model questions.
+    const reference = retrievalFallback(question)
+    const lead = `You've used today's ${run.quota?.limit ?? ''} Peptide Agent searches; they reset at 00:00 UTC.`
     return respond(
       {
-        error: `You've used today's ${run.quota?.limit ?? ''} free Peptide Agent searches. A Research Pass (${PASS_PRICE_LABEL} for ${PASS_DAYS} days) removes the limit, or your free searches reset at 00:00 UTC.`,
-        offer: { available: passSalesEnabled, price: PASS_PRICE_LABEL, days: PASS_DAYS, checkoutUrl: '/research/pass' },
+        role: 'assistant',
+        content: reference
+          ? `${lead} Here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`
+          : `${lead} ${REFERENCE_INDEX}`,
         code: 'quota_exhausted',
+        degraded: true,
+        degradedReason: 'quota',
+        provider: 'reference',
+        sources: reference ? answerSources(reference, question, [], true) : [],
       },
       run.quota,
-      402,
     )
   }
   const modelsAllowed = run.allowed
@@ -570,7 +580,6 @@ export async function POST(request: NextRequest) {
     groundingOn,
     facts,
     featured,
-    run,
   }
 
   // Single-shot JSON — the eval / owner and any non-streaming caller. Unchanged.
@@ -584,7 +593,7 @@ export async function POST(request: NextRequest) {
   // already-sanitized answer is delivered in blocks. Nothing unvetted is ever
   // streamed: the text is composed and guard-railed in full before the first
   // delta leaves the server.
-  return streamAnswer(ctx, run, cookieHeaders)
+  return streamAnswer(ctx, cookieHeaders)
 }
 
 interface ComposeCtx {
@@ -603,7 +612,6 @@ interface ComposeCtx {
   groundingOn: boolean
   facts: string
   featured: CitedRecord[]
-  run: Awaited<ReturnType<typeof reserveRun>>
 }
 
 interface ComposeResult {
@@ -626,7 +634,7 @@ const REFERENCE_INDEX = [
   '- [Clinical trials dashboard](/trials): live ClinicalTrials.gov records',
   '- [How research peptides are made](/synthesis): synthesis, purification and how to read a COA',
   '',
-  "This answer didn't use one of your free searches.",
+  "This answer didn't count against your daily allowance.",
 ].join('\n')
 
 /**
@@ -886,10 +894,10 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 // The composed, fully-sanitized answer is sent as `data:` events: a `tool` event
 // per distinct grounding source as it runs, `delta` events carrying the answer in
 // render-safe blocks, and a final `done` event with the same metadata (quota,
-// pass, provider, degraded/code/stop/error) the JSON body carries.
+// provider, degraded/code/stop/error) the JSON body carries.
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Record<string, string>): Response {
+function streamAnswer(ctx: ComposeCtx, cookieHeaders: Record<string, string>): Response {
   const encoder = new TextEncoder()
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -927,7 +935,6 @@ function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Re
           ...(r.body.stop ? { stop: r.body.stop } : {}),
           ...(r.body.error ? { error: r.body.error } : {}),
           quota: r.quota,
-          pass: run.pass ?? null,
         })
       } catch (err) {
         if (DEBUG) console.error('[chat] stream composition failed', err)
@@ -935,7 +942,6 @@ function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Re
           t: 'done',
           error: 'The model service is temporarily unavailable. Please try again.',
           quota: null,
-          pass: run.pass ?? null,
         })
       } finally {
         try {
@@ -960,8 +966,8 @@ function streamAnswer(ctx: ComposeCtx, run: ComposeCtx['run'], cookieHeaders: Re
   })
 }
 
-// GET /api/chat — the caller's remaining free allowance, without consuming any.
-// (The research UI reads the fuller GET /api/pass, which adds pass + offer.)
+// GET /api/chat — the caller's remaining allowance, without consuming any.
+// The research UI reads the equivalent GET /api/pass endpoint.
 export async function GET(request: NextRequest) {
   const quota = await peekQuota(request, 'chat')
   return Response.json(
