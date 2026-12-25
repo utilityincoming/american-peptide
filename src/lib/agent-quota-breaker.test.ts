@@ -52,4 +52,16 @@ describe('global ceiling circuit breaker', () => {
     const owner = new Request('https://americanpeptide.com/api/chat', { method: 'POST', headers: { 'x-agent-key': 'owner-key' } })
     expect((await reserveRun(owner, 'chat')).allowed).toBe(true)
   })
+
+  it('drops Anthropic at SOFT_1 and restricts to Venice at SOFT_2', async () => {
+    const { reserveRun } = await loadWithCeiling('20', '2099-01-03')
+    const tiers: string[] = []
+    for (let n = 20; n < 37; n++) {
+      const run = await reserveRun(req(n), 'chat')
+      if (run.allowed) tiers.push(run.modelTier)
+    }
+    expect(tiers[0]).toBe('full')
+    expect(tiers[11]).toBe('no_anthropic')
+    expect(tiers[16]).toBe('venice_only')
+  })
 })

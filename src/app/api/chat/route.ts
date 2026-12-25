@@ -18,24 +18,30 @@ import { runGrokAgent } from '@/lib/providers/grok'
 import { anthropicRoutes, grokRoutes, routedFetch, type Route } from '@/lib/providers/gateway'
 import {
   reserveRun,
+  acquireBurst,
   peekQuota,
   meter,
   isOwnerBypass,
   isSameOriginBrowser,
   isLikelyBot,
+  clientIp,
   type QuotaStatus,
+  type ModelTier,
 } from '@/lib/agent-quota'
 
 import { chunkForStream, toolLabel } from '@/lib/agent-stream'
+import { directCalculatorAnswer } from '@/lib/agent-direct'
+import { readAnswerCache, writeAnswerCache } from '@/lib/agent-answer-cache'
+import { verifyTurnstile } from '@/lib/turnstile'
 
 // ── Hardening knobs ──────────────────────────────────────────────────────────
 const EFFORT = process.env.AGENT_EFFORT ?? 'medium' // low | medium | high | max
-const MAX_TOKENS = 8000 // non-streaming; well under SDK HTTP timeout
-const MAX_TOOL_ROUNDS = 5 // cap the agentic loop
+const MAX_TOKENS = 1200 // output cap per model call
+const MAX_TOOL_ROUNDS = 3 // cap the agentic loop
 const MAX_MESSAGES = 40 // trailing turns kept
-const MAX_MSG_CHARS = 8000 // per-message hard cap
+const MAX_MSG_CHARS = 2000 // per-message hard cap
 const MAX_TOTAL_CHARS = 60000 // whole-conversation hard cap
-const MODEL_TIMEOUT_MS = 60000 // per model call; abort a hung upstream connection
+const MODEL_TIMEOUT_MS = 8000 // per model call; abort a hung upstream connection
 const MAX_BODY_BYTES = 256 * 1024 // whole request body; 60k chars of history is well under this as JSON
 const MAX_RAW_MESSAGES = 200 // more than this is not a conversation; reject before trimming to MAX_MESSAGES
 const DEBUG = process.env.AGENT_DEBUG === '1'
@@ -64,6 +70,7 @@ const ChatBody = z.strictObject({
     .optional(),
   grounding: z.boolean().optional(),
   stream: z.boolean().optional(),
+  turnstileToken: z.string().max(2048).optional(),
 })
 
 const SYSTEM_PROMPT = `You are the Peptide Agent for AmericanPeptide.com, an AI-powered peptide research platform. You help researchers with:
@@ -389,7 +396,53 @@ async function runAnthropicAgent(
   }
 }
 
+function logAgentRequest(provider: unknown, startedAt: number, toolCalls: number, cacheHit: boolean): void {
+  console.log(JSON.stringify({
+    event: 'agent_request',
+    provider: typeof provider === 'string' ? provider : 'none',
+    latencyMs: Date.now() - startedAt,
+    toolCalls,
+    cacheHit,
+  }))
+}
+
+function immediateResponse(
+  body: Record<string, unknown>,
+  quota: QuotaStatus | null,
+  wantsStream: boolean,
+  startedAt: number,
+): Response {
+  if (wantsStream) return streamImmediate(body, quota, startedAt)
+  logAgentRequest(body.provider, startedAt, 0, body.fromCache === true)
+  return Response.json({ ...body, ...(quota ? { quota } : {}) }, { headers: { 'Cache-Control': 'private, no-store' } })
+}
+
+function streamImmediate(body: Record<string, unknown>, quota: QuotaStatus | null, startedAt: number): Response {
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (obj: Record<string, unknown>) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`))
+      const content = typeof body.content === 'string' ? body.content : ''
+      for (const block of chunkForStream(content)) {
+        send({ t: 'delta', text: block })
+        await sleep(12)
+      }
+      send({ ...body, t: 'done', content, quota })
+      logAgentRequest(body.provider, startedAt, 0, body.fromCache === true)
+      controller.close()
+    },
+  })
+  return new Response(stream, {
+    headers: {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no',
+    },
+  })
+}
+
 export async function POST(request: NextRequest) {
+  const requestStarted = Date.now()
   // Providers, in ladder (cost) order: Venice is the primary (uncensored,
   // cheapest) agent, Grok the mid-priced failover, Anthropic the reasoning
   // backup. Grok and Anthropic go through Vercel AI Gateway when
@@ -398,15 +451,6 @@ export async function POST(request: NextRequest) {
   const veniceKey = process.env.VENICE_API_KEY
   const grok = grokRoutes()
   const anthropic = anthropicRoutes()
-  if (!veniceKey && !grok.length && !anthropic.length) {
-    return Response.json(
-      {
-        error:
-          'No model provider configured. Set VENICE_API_KEY (primary) and AI_GATEWAY_API_KEY (Grok + Claude via Vercel AI Gateway), or XAI_API_KEY / ANTHROPIC_API_KEY directly, in .env.local.',
-      },
-      { status: 500 },
-    )
-  }
 
   // Caller screening. This endpoint exists only for the site's own UI and bills
   // the model providers, so only a same-origin browser may call it: a third-party
@@ -468,12 +512,19 @@ export async function POST(request: NextRequest) {
   const cleaned: Msg[] = body.messages
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MSG_CHARS) }))
     .slice(-MAX_MESSAGES)
+  const truncatedInput = body.messages.some((m) => m.content.length > MAX_MSG_CHARS)
 
   // First message must be 'user' — drop any leading assistant turns.
   while (cleaned.length && cleaned[0].role !== 'user') cleaned.shift()
 
   if (cleaned.length === 0) {
     return Response.json({ error: 'No valid user message provided', code: 'invalid' }, { status: 400 })
+  }
+
+  // Invisible Turnstile is armed only from the second question. With no secret
+  // configured, verification is a total no-op.
+  if (!bypass && cleaned.length > 1 && !(await verifyTurnstile(body.turnstileToken, clientIp(request)))) {
+    return Response.json({ error: 'Could not verify this session. Please try again.', code: 'verification' }, { status: 403 })
   }
 
   const totalChars = cleaned.reduce((n, m) => n + String(m.content).length, 0)
@@ -507,6 +558,31 @@ export async function POST(request: NextRequest) {
       `[chat] grounding=${groundingOn ? 'on' : 'off'} facts=${facts ? 'yes' : 'no'} personalization=${personalization ? 'yes' : 'no'}`,
     )
 
+  // Deterministic questions and exact cached answers resolve before any model
+  // reservation or provider call. They never consume a daily model allowance.
+  const direct = directCalculatorAnswer(question)
+  if (direct) {
+    return immediateResponse(
+      { role: 'assistant', ...direct, provider: 'calculator', ...(truncatedInput ? { truncated: true } : {}) },
+      await peekQuota(request, 'chat'),
+      wantsStream,
+      requestStarted,
+    )
+  }
+
+  const cacheQuestion = groundingOn && cleaned.length === 1 && !personalization ? question : null
+  if (cacheQuestion) {
+    const cached = await readAnswerCache(cacheQuestion)
+    if (cached) {
+      return immediateResponse(
+        { ...cached, fromCache: true, ...(truncatedInput ? { truncated: true } : {}) },
+        await peekQuota(request, 'chat'),
+        wantsStream,
+        requestStarted,
+      )
+    }
+  }
+
   // ── Provider ladder, ordered by cost per search ──
   //   Venice (uncensored, cheapest) → Grok → Anthropic (most expensive) → floor
   // Venice answers first so the dosing/protocol research questions Claude's policy
@@ -525,13 +601,28 @@ export async function POST(request: NextRequest) {
   // Reserve one model run only now that the request is known to be valid. Out of
   // free uses → 402. Ceiling hit or counter store down → no model is called; the
   // answer comes from our own published reference content instead.
+  const burst = await acquireBurst(request, 'chat')
+  if (burst.status === 'busy') {
+    return Response.json({ error: 'Three agent requests are already running. Please wait for one to finish.', code: 'busy' }, { status: 429 })
+  }
+  // An unavailable lease store falls through to reserveRun, whose existing
+  // fail-closed path serves the published reference floor instead of a model.
+  const releaseBurst = burst.status === 'acquired' ? burst.release : async () => {}
+
   const run = await reserveRun(request, 'chat')
   const cookieHeaders: Record<string, string> = run.setCookie ? { 'Set-Cookie': run.setCookie } : {}
-  const respond = (body: Record<string, unknown>, quota: QuotaStatus | null, status = 200) =>
-    Response.json(
-      { ...body, ...(quota ? { quota } : {}) },
-      { status, headers: cookieHeaders },
-    )
+  const budget = new RunBudget()
+  const modelTier: ModelTier = run.allowed ? run.modelTier : 'full'
+  const finalizeBody = (body: Record<string, unknown>): Record<string, unknown> => ({
+    ...body,
+    ...(truncatedInput ? { truncated: true } : {}),
+    ...(run.allowed && modelTier !== 'full' ? { reducedModel: true } : {}),
+  })
+  const respond = (body: Record<string, unknown>, quota: QuotaStatus | null, status = 200) => {
+    const finalBody = finalizeBody({ ...body, ...(quota ? { quota } : {}) })
+    logAgentRequest(finalBody.provider, requestStarted, budget.snapshot().toolCalls, false)
+    return Response.json(finalBody, { status, headers: cookieHeaders })
+  }
 
   if (!run.allowed && run.reason === 'quota') {
     // The visitor's allowance is spent, but the published reference stays
@@ -539,6 +630,7 @@ export async function POST(request: NextRequest) {
     // closed; the zero remaining quota disables further model questions.
     const reference = retrievalFallback(question)
     const lead = `You've used today's ${run.quota?.limit ?? ''} Peptide Agent searches; they reset at 00:00 UTC.`
+    await releaseBurst()
     return respond(
       {
         role: 'assistant',
@@ -569,7 +661,10 @@ export async function POST(request: NextRequest) {
   const ctx: ComposeCtx = {
     modelsAllowed,
     quota,
-    budget: new RunBudget(),
+    budget,
+    modelTier,
+    cacheQuestion,
+    startedAt: requestStarted,
     refund,
     veniceKey,
     grok,
@@ -585,6 +680,7 @@ export async function POST(request: NextRequest) {
   // Single-shot JSON — the eval / owner and any non-streaming caller. Unchanged.
   if (!wantsStream) {
     const r = await composeSafely(ctx, () => {})
+    await releaseBurst()
     return respond(r.body, r.quota, r.httpStatus)
   }
 
@@ -593,7 +689,7 @@ export async function POST(request: NextRequest) {
   // already-sanitized answer is delivered in blocks. Nothing unvetted is ever
   // streamed: the text is composed and guard-railed in full before the first
   // delta leaves the server.
-  return streamAnswer(ctx, cookieHeaders)
+  return streamAnswer(ctx, cookieHeaders, finalizeBody, releaseBurst)
 }
 
 interface ComposeCtx {
@@ -601,6 +697,9 @@ interface ComposeCtx {
   quota: QuotaStatus | null
   /** Whole-request caps shared by every provider rung. */
   budget: RunBudget
+  modelTier: ModelTier
+  cacheQuestion: string | null
+  startedAt: number
   /** Idempotent refund of the visitor's free use. */
   refund: () => Promise<void>
   veniceKey?: string
@@ -719,7 +818,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 
   // Failover: xAI Grok, cheapest Grok model first. Sits ahead of Anthropic
   // because it costs less per search; same system string and tools as Venice.
-  if (modelsAllowed && !finalText && grok.length > 0 && !capReason && !budget.exceeded()) {
+  if (modelsAllowed && ctx.modelTier !== 'venice_only' && !finalText && grok.length > 0 && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to grok')
     const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
     capReason = g.budget ?? capReason
@@ -737,7 +836,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   }
 
   // Backup: the Anthropic failover chain + full agentic loop.
-  if (modelsAllowed && !finalText && anthropic.length > 0 && !capReason && !budget.exceeded()) {
+  if (modelsAllowed && ctx.modelTier === 'full' && !finalText && anthropic.length > 0 && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to anthropic backup')
     const a = await runAnthropicAgent(anthropic, cleaned, systemSuffix, groundingOn, onTool, budget)
     capReason = a.budget ?? capReason
@@ -875,18 +974,21 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 
   if (provider !== 'reference') void meter('chat', { answered: 1, [`provider:${provider}`]: 1 })
 
+  const body: Record<string, unknown> = {
+    role: 'assistant',
+    content: safe.text,
+    sources: reference ? answerSources(reference, question, [], true)
+      : groundingOn && provider !== 'reference' ? answerSources(safe.text, question, [...records, ...ctx.featured], false) : [],
+    provider,
+    ...(lastStop === 'refusal' ? { stop: 'refusal' } : {}),
+  }
+  if (ctx.cacheQuestion && provider !== 'reference') await writeAnswerCache(ctx.cacheQuestion, body)
+
   return {
     httpStatus: 200,
     // A reference-floor answer was refunded above; report the allowance as such.
     quota: provider === 'reference' ? refundedQuota(quota) : quota,
-    body: {
-      role: 'assistant',
-      content: safe.text,
-      sources: reference ? answerSources(reference, question, [], true)
-        : groundingOn && provider !== 'reference' ? answerSources(safe.text, question, [...records, ...ctx.featured], false) : [],
-      provider,
-      ...(lastStop === 'refusal' ? { stop: 'refusal' } : {}),
-    },
+    body,
   }
 }
 
@@ -897,7 +999,12 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 // provider, degraded/code/stop/error) the JSON body carries.
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-function streamAnswer(ctx: ComposeCtx, cookieHeaders: Record<string, string>): Response {
+function streamAnswer(
+  ctx: ComposeCtx,
+  cookieHeaders: Record<string, string>,
+  finalizeBody: (body: Record<string, unknown>) => Record<string, unknown>,
+  releaseBurst: () => Promise<void>,
+): Response {
   const encoder = new TextEncoder()
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -919,7 +1026,8 @@ function streamAnswer(ctx: ComposeCtx, cookieHeaders: Record<string, string>): R
         }
 
         const r = await composeSafely(ctx, onTool)
-        const content = typeof r.body.content === 'string' ? r.body.content : ''
+        const finalBody = finalizeBody(r.body)
+        const content = typeof finalBody.content === 'string' ? finalBody.content : ''
         for (const block of chunkForStream(content)) {
           send({ t: 'delta', text: block })
           await sleep(26) // gentle reveal; bounded so a long answer never drags
@@ -927,15 +1035,18 @@ function streamAnswer(ctx: ComposeCtx, cookieHeaders: Record<string, string>): R
         send({
           t: 'done',
           content,
-          sources: r.body.sources ?? [],
-          provider: (r.body.provider as string | undefined) ?? null,
-          degraded: Boolean(r.body.degraded),
-          ...(r.body.degradedReason ? { degradedReason: r.body.degradedReason } : {}),
-          ...(r.body.code ? { code: r.body.code } : {}),
-          ...(r.body.stop ? { stop: r.body.stop } : {}),
-          ...(r.body.error ? { error: r.body.error } : {}),
+          sources: finalBody.sources ?? [],
+          provider: (finalBody.provider as string | undefined) ?? null,
+          degraded: Boolean(finalBody.degraded),
+          ...(finalBody.degradedReason ? { degradedReason: finalBody.degradedReason } : {}),
+          ...(finalBody.code ? { code: finalBody.code } : {}),
+          ...(finalBody.stop ? { stop: finalBody.stop } : {}),
+          ...(finalBody.error ? { error: finalBody.error } : {}),
+          ...(finalBody.reducedModel ? { reducedModel: true } : {}),
+          ...(finalBody.truncated ? { truncated: true } : {}),
           quota: r.quota,
         })
+        logAgentRequest(finalBody.provider, ctx.startedAt, ctx.budget.snapshot().toolCalls, false)
       } catch (err) {
         if (DEBUG) console.error('[chat] stream composition failed', err)
         send({
@@ -944,6 +1055,7 @@ function streamAnswer(ctx: ComposeCtx, cookieHeaders: Record<string, string>): R
           quota: null,
         })
       } finally {
+        await releaseBurst()
         try {
           controller.close()
         } catch {

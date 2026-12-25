@@ -42,6 +42,20 @@ export const FREE_DAILY = envInt('AGENT_FREE_DAILY', 5)
 export const IP_DAILY_MAX = Math.max(FREE_DAILY, envInt('AGENT_IP_DAILY_MAX', FREE_DAILY * 3))
 export const FP_DAILY_MAX = Math.max(FREE_DAILY, envInt('AGENT_FP_DAILY_MAX', FREE_DAILY * 2))
 export const GLOBAL_DAILY_CEILING = envInt('AGENT_DAILY_CEILING', 400)
+function envRatio(name: string, fallback: number): number {
+  const raw = process.env[name]?.trim()
+  const n = Number(raw)
+  return raw && Number.isFinite(n) && n >= 0 && n <= 1 ? n : fallback
+}
+const SOFT_1 = envRatio('AGENT_SOFT_1', 0.60)
+const SOFT_2 = envRatio('AGENT_SOFT_2', 0.85)
+export type ModelTier = 'full' | 'no_anthropic' | 'venice_only'
+
+function modelTier(globalCount: number): ModelTier {
+  if (globalCount >= GLOBAL_DAILY_CEILING * SOFT_2) return 'venice_only'
+  if (globalCount >= GLOBAL_DAILY_CEILING * SOFT_1) return 'no_anthropic'
+  return 'full'
+}
 /** AGENT_QUOTA=off disables the daily visitor/IP allowance (the ceiling still applies). */
 const ALLOWANCE_ENABLED = process.env.AGENT_QUOTA !== 'off'
 
@@ -195,8 +209,12 @@ export type Reservation =
   | {
       allowed: true
       quota: QuotaStatus | null // null when no allowance applies (owner bypass)
+      /** Provider-chain restriction as the global spend ceiling approaches. */
+      modelTier: ModelTier
       /** Give the visitor their use back (no model answer was produced). */
       refund: () => Promise<void>
+      /** Release the global reservation only when no provider was invoked. */
+      releaseGlobal: () => Promise<void>
       /** Set-Cookie value when a new visitor id was issued, else null. */
       setCookie: string | null
     }
@@ -227,7 +245,7 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
 
     if (bypass) {
       await kv.incrBy(globalKey(date), 1, COUNTER_TTL_SEC)
-      return { allowed: true, quota: null, refund: async () => {}, setCookie: null }
+      return { allowed: true, quota: null, modelTier: 'full', refund: async () => {}, releaseGlobal: async () => {}, setCookie: null }
     }
 
     // Circuit breaker: once today's ceiling has tripped, refuse free runs
@@ -295,15 +313,75 @@ export async function reserveRun(req: Request, scope: QuotaScope): Promise<Reser
     return {
       allowed: true,
       quota: counted ? status(vCount, iCount, fCount) : null,
+      modelTier: modelTier(gCount),
       refund: async () => {
         await refundVisitor()
         void meter(scope, { refunded: 1 })
+      },
+      releaseGlobal: async () => {
+        try {
+          await kv.incrBy(globalKey(date), -1, COUNTER_TTL_SEC)
+        } catch {
+          /* over-counting only makes the ceiling stricter */
+        }
       },
       setCookie,
     }
   } catch (err) {
     console.error(`[quota] counter store unavailable; failing closed: ${err instanceof Error ? err.message : err}`)
     return { allowed: false, reason: 'unavailable', quota: null, setCookie: null }
+  }
+}
+
+export type BurstLease =
+  | { status: 'acquired'; release: () => Promise<void> }
+  | { status: 'busy' }
+  | { status: 'unavailable' }
+
+/**
+ * Three concurrent model requests per IP, independent of the daily allowance.
+ * Each lease owns a token key (120s > the 90s request budget), so an expired
+ * request can never decrement a newer generation's counter. Adding the token
+ * before counting also makes simultaneous acquisitions fail closed, never over 3.
+ */
+export async function acquireBurst(req: Request, scope: QuotaScope): Promise<BurstLease> {
+  if (isOwnerBypass(req)) return { status: 'acquired', release: async () => {} }
+  const base = `quota:burst:${scope}:${hashIp(clientIp(req))}`
+  const activeKey = `${base}:active`
+  const token = crypto.randomBytes(12).toString('hex')
+  const tokenKey = `${base}:${token}`
+  const remove = async () => {
+    await kv.del(tokenKey)
+    await kv.srem(activeKey, token)
+  }
+  try {
+    await kv.set(tokenKey, '1', 120)
+    await kv.sadd(activeKey, token)
+    const members = await kv.smembers(activeKey)
+    let active = 0
+    for (const member of members) {
+      if (await kv.get(`${base}:${member}`)) active++
+      else await kv.srem(activeKey, member)
+    }
+    if (active > 3) {
+      await remove()
+      return { status: 'busy' }
+    }
+    let released = false
+    return {
+      status: 'acquired',
+      release: async () => {
+        if (released) return
+        released = true
+        try {
+          await remove()
+        } catch {
+          // The token's 120s expiry clears an abandoned lease.
+        }
+      },
+    }
+  } catch {
+    return { status: 'unavailable' }
   }
 }
 

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { NONCE_PATHS, STATIC_CSP, STATIC_CSP_SOURCE, isNoncePath, newNonce, nonceCsp } from './csp'
 import { THEME_INIT_SCRIPT, THEME_INIT_SCRIPT_HASH } from './theme-init-script'
 
@@ -40,6 +40,21 @@ describe('CSP policies', () => {
     const a = newNonce()
     expect(Buffer.from(a, 'base64')).toHaveLength(16)
     expect(newNonce()).not.toBe(a)
+  })
+
+  it('allows the Turnstile host only when a public site key is configured', async () => {
+    expect(STATIC_CSP).not.toContain('challenges.cloudflare.com')
+    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'test-site-key')
+    vi.resetModules()
+    try {
+      const configured = await import('./csp')
+      expect(configured.STATIC_CSP).toContain('script-src')
+      expect(configured.STATIC_CSP).toContain('https://challenges.cloudflare.com')
+      expect(configured.STATIC_CSP).toContain('frame-src https://challenges.cloudflare.com')
+    } finally {
+      vi.unstubAllEnvs()
+      vi.resetModules()
+    }
   })
 
   it('the static CSP header source skips exactly the nonce paths', () => {

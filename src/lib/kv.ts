@@ -39,6 +39,7 @@ export interface Kv {
   hset(key: string, obj: Record<string, string>): Promise<void>
   hgetall(key: string): Promise<Record<string, string> | null>
   sadd(key: string, member: string): Promise<void>
+  srem(key: string, member: string): Promise<void>
   smembers(key: string): Promise<string[]>
   del(key: string): Promise<void>
 }
@@ -129,6 +130,9 @@ const upstashKv: Kv = {
   },
   async sadd(key, member) {
     await upstash(['SADD', key, member])
+  },
+  async srem(key, member) {
+    await upstash(['SREM', key, member])
   },
   async smembers(key) {
     const members = (await upstash(['SMEMBERS', key])) as unknown[]
@@ -228,6 +232,10 @@ const memoryKv: Kv = {
     const s = sets.get(key) ?? new Set<string>()
     s.add(member)
     sets.set(key, s)
+  },
+  async srem(key, member) {
+    warnIfRedisMissing()
+    sets.get(key)?.delete(member)
   },
   async smembers(key) {
     warnIfRedisMissing()

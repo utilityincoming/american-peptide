@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   reserveRun,
+  acquireBurst,
   peekQuota,
   readMetering,
   ipBucket,
@@ -95,12 +96,18 @@ describe('reserveRun', () => {
     expect(b.quota?.remaining).toBe(FREE_DAILY - 1)
   })
 
-  it('refund returns the use', async () => {
+  it('refund returns the visitor use; releaseGlobal releases only the global reservation', async () => {
     const r = await reserveRun(req(ip), 'chat')
     const cookie = cookieOf(r.setCookie)
     if (!r.allowed) throw new Error('expected allowed')
+    const [before] = await readMetering(1)
     await r.refund()
+    const [afterRefund] = await readMetering(1)
     expect((await peekQuota(req(ip, cookie), 'chat'))?.remaining).toBe(FREE_DAILY)
+    expect(afterRefund.ceilingUsed).toBe(before.ceilingUsed)
+    await r.releaseGlobal()
+    const [afterRelease] = await readMetering(1)
+    expect(afterRelease.ceilingUsed).toBe(before.ceilingUsed - 1)
   })
 
   it('keeps chat and analyze allowances separate', async () => {
@@ -129,6 +136,43 @@ describe('sessionFingerprint', () => {
 
   it('ignores the cookie, so clearing it does not reset the bucket', () => {
     expect(sessionFingerprint(req('198.51.100.7', 'ap_vid=' + 'a'.repeat(32)))).toBe(sessionFingerprint(req('198.51.100.7')))
+  })
+})
+
+describe('concurrent burst leases', () => {
+  it('allows three concurrent requests per IP and admits another after release', async () => {
+    const ip = freshIp()
+    const first = await acquireBurst(req(ip), 'chat')
+    const second = await acquireBurst(req(ip), 'chat')
+    const third = await acquireBurst(req(ip), 'chat')
+    expect(first?.status).toBe('acquired')
+    expect(second?.status).toBe('acquired')
+    expect(third?.status).toBe('acquired')
+    expect((await acquireBurst(req(ip), 'chat'))?.status).toBe('busy')
+
+    if (first?.status === 'acquired') await first.release()
+    const fourth = await acquireBurst(req(ip), 'chat')
+    expect(fourth?.status).toBe('acquired')
+    await Promise.all([second, third, fourth].map((lease) => lease?.status === 'acquired' ? lease.release() : Promise.resolve()))
+  })
+
+  it('expires an abandoned lease without affecting newer requests', async () => {
+    vi.useFakeTimers()
+    try {
+      const ip = freshIp()
+      const abandoned = await acquireBurst(req(ip), 'chat')
+      expect(abandoned?.status).toBe('acquired')
+      vi.advanceTimersByTime(121_000)
+
+      const current = await acquireBurst(req(ip), 'chat')
+      expect(current?.status).toBe('acquired')
+      if (abandoned?.status === 'acquired') await abandoned.release()
+      expect((await acquireBurst(req(ip), 'chat'))?.status).toBe('acquired')
+      expect((await acquireBurst(req(ip), 'chat'))?.status).toBe('acquired')
+      expect((await acquireBurst(req(ip), 'chat'))?.status).toBe('busy')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

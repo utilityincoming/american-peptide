@@ -24,11 +24,21 @@ describe('agent allowance payload parsing', () => {
     expect(parseChatReplyMeta(402, { quota: { limit: 5, remaining: 0 } })).toEqual({
       exhausted: true,
       quota: { limit: 5, remaining: 0 },
+      notice: null,
     })
     expect(parseChatReplyMeta(200, { quota: { limit: 5, remaining: 4 } })).toEqual({
       exhausted: false,
       quota: { limit: 5, remaining: 4 },
+      notice: null,
     })
+  })
+  it('reads cache, reduced-model, reference, and truncation honesty states', () => {
+    expect(parseChatReplyMeta(200, { fromCache: true }).notice).toBe('from cache')
+    expect(parseChatReplyMeta(200, { reducedModel: true }).notice).toBe('reduced model')
+    expect(parseChatReplyMeta(200, { degraded: true, degradedReason: 'capacity' }).notice).toBe('from reference — model unavailable')
+    expect(parseChatReplyMeta(200, { truncated: true }).notice).toBe('input truncated to 2,000 chars')
+    expect(parseChatReplyMeta(200, { degraded: true, degradedReason: 'quota' }).notice).toBeNull()
+    expect(parseChatReplyMeta(200, { degraded: true, degradedReason: 'capacity', reducedModel: true }).notice).toBe('from reference — model unavailable')
   })
 })
 
@@ -62,7 +72,7 @@ describe('agent access reducer', () => {
     })
     const state = agentAccessReducer(free, {
       type: 'reply_received',
-      reply: { exhausted: true, quota: null },
+      reply: { exhausted: true, quota: null, notice: null },
     })
     expect(state.access).toEqual({ status: 'exhausted', limit: 7 })
   })
@@ -70,7 +80,7 @@ describe('agent access reducer', () => {
   it('updates the remaining allowance after an answer', () => {
     const state = agentAccessReducer(initialAgentAccess, {
       type: 'reply_received',
-      reply: { exhausted: false, quota: { limit: 5, remaining: 4 } },
+      reply: { exhausted: false, quota: { limit: 5, remaining: 4 }, notice: null },
     })
     expect(state.access).toEqual({ status: 'free', limit: 5, remaining: 4 })
   })

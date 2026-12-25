@@ -18,9 +18,9 @@ import { runGroundedTool } from '@/lib/agent-untrusted'
 import type { BudgetReason, RunBudget } from '@/lib/agent-budget'
 import { routedFetch, type Route } from './gateway'
 
-const MAX_TOKENS = 8000 // parity with the Anthropic path
-const MAX_TOOL_ROUNDS = 5 // cap the agentic loop
-const TIMEOUT_MS = 60000 // abort a hung upstream so the route can fail over
+const MAX_TOKENS = 1200 // shared agent output cap
+const MAX_TOOL_ROUNDS = 3 // cap the agentic loop
+const TIMEOUT_MS = 8000 // abort a hung upstream so the route can fail over
 
 // AGENT_TOOLS is Anthropic-shaped ({ name, description, input_schema }); these
 // providers want OpenAI's ({ type:'function', function:{ name, description, parameters } }).
