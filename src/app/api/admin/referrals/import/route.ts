@@ -1,6 +1,6 @@
 // Admin conversion import: POST /api/admin/referrals/import
 //
-// Our active affiliate partners (ABSIM, Paramount, Amino Club) report sales in
+// Our active affiliate partners (ABSIM, Paramount) report sales in
 // their own dashboards, not via the signed S2S postback (/api/referral/postback).
 // This endpoint lets an admin feed those sales into the same conversion +
 // revenue counters by hand or from a dashboard export, so the referral dashboard

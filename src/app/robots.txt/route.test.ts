@@ -96,7 +96,7 @@ describe('robots.txt', () => {
     const pages = ['/vendors', '/vendors/paramount-peptides', '/sources', '/sources/bpc-157', '/us-peptides', '/methodology']
     for (const agent of [...SEARCH_CRAWLERS, ...AI_RETRIEVAL_CRAWLERS]) {
       for (const path of [...pages, '/catalog/bpc-157']) expect(crawlable(groups, agent, path), `${agent} ${path}`).toBe(true)
-      for (const path of ['/api/catalog', '/api/catalog/bpc-157', '/api/mcp', '/go/amino-club']) {
+      for (const path of ['/api/catalog', '/api/catalog/bpc-157', '/api/mcp', '/go/fixture-labs']) {
         expect(crawlable(groups, agent, path), `${agent} ${path}`).toBe(false)
       }
     }

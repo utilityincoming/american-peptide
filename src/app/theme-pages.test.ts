@@ -11,7 +11,7 @@ import Immune from './immune-peptides/page'
 import Melanocortin from './melanocortin/page'
 import { THEME_DISCLAIMER_BODY, THEME_PAGES, themeByline, type ThemePage } from '@/lib/theme-editorial'
 import { HANDOFF_SOURCE_SLUGS, handoffFor } from '@/components/SourcingHandoff'
-import { getVendorsForPeptide, hasSourcingPage } from '@/lib/vendors'
+import { getVendorsForPeptide, hasSourcingPage, VENDORS } from '@/lib/vendors'
 
 const PAGES: Record<ThemePage, () => React.ReactElement> = {
   'glp-1': Glp1,
@@ -63,7 +63,7 @@ describe('theme pages', () => {
   it('links a compound /sources page only for the mapped slugs, with {n} from the vendor count', () => {
     const branches = Object.fromEntries(THEME_PAGES.map((p) => [p, handoffFor(p).kind]))
     expect(branches).toEqual({
-      'glp-1': 'index',
+      'glp-1': 'standard',
       'bpc-157': 'compound',
       'thymosin-beta-4': 'compound',
       'gh-peptides': 'index',
@@ -81,13 +81,34 @@ describe('theme pages', () => {
         expect(h.vendors).toBe(getVendorsForPeptide(h.slug).length)
         expect(visible(html[page])).toContain(`${h.vendors} suppliers carry ${h.name}`)
         expect(html[page]).toContain(`href="/sources/${h.slug}"`)
-      } else {
+      } else if (h.kind === 'index') {
         expect(visible(html[page])).toContain('See every ranked source')
         expect(html[page]).toMatch(/href="\/sources"/)
       }
     }
     expect(visible(html['bpc-157'])).toContain('2 suppliers carry BPC-157')
     expect(visible(html['thymosin-beta-4'])).toContain('2 suppliers carry TB-500')
+  })
+
+  it('names and links no supplier on /glp-1, only the scoring standard', () => {
+    const h = html['glp-1']
+    const hrefs = [...h.matchAll(/href="([^"]*)"/g)].map((m) => m[1])
+    expect(hrefs).toContain('/methodology')
+    const hosts = VENDORS.map((v) => new URL(v.url).hostname)
+    for (const href of hrefs) {
+      expect(href).not.toMatch(/^\/(sources|vendors|us-peptides|go)(\/|$)/)
+      expect(hosts.some((host) => href.includes(host)), href).toBe(false)
+    }
+    for (const v of VENDORS) expect(h).not.toContain(v.name)
+    expect(h).not.toMatch(/Where to source|Holding lean mass through the drop/i)
+  })
+
+  it('states the scoring basis as testing evidence and policies', () => {
+    for (const page of THEME_PAGES) {
+      expect(visible(html[page]).replace(/\s+/g, ' '), page).toContain(
+        'scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement.',
+      )
+    }
   })
 
   it.each(THEME_PAGES)('%s carries one standard disclaimer, at the bottom, and the byline', (page) => {

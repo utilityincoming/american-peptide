@@ -3,8 +3,7 @@
 Every link to a partner leaves the site through one route, `/go/<partner>`
 (`src/app/go/[id]/route.ts`), optionally with `?p=<catalog-slug>` for a
 product deep link. The destinations live in `src/lib/vendors.ts`
-(`affiliate.url`, `affiliate.productUrls`) and, for Amino Club,
-`src/config/partnerRoutes.ts`.
+(`affiliate.url`, `affiliate.productUrls`).
 
 ## What is checked, and where
 

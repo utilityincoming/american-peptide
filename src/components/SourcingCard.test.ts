@@ -23,11 +23,23 @@ describe('SourcingCard', () => {
     const best = bestFor(slugs)
     expect(best).toBeDefined()
     expect(html).toContain(renderToStaticMarkup(createElement(VendorOutbound, { vendor: best })))
+    expect(html).toContain(`${trustScore(best)}/100 · Certificates not verified`)
 
     const text = html.replace(/<[^>]*>/g, '')
     expect(text).not.toMatch(/\bShop\b|affiliate|sponsored|coupon|Featured|Referral code/i)
     for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
       expect(tag).toMatch(/ rel="noopener"/)
     }
+  })
+
+  it('attributes testing signals to the supplier', () => {
+    const text = renderToStaticMarkup(createElement(SourcingCard, { slugs: ['tb-500'] })).replace(/<[^>]*>/g, '|')
+    expect(text).toContain('|Supplier states independent HPLC/MS testing|')
+    expect(text).toContain('|Supplier states per-batch (lot-level) COAs|')
+    expect(text).not.toMatch(/\|(Independent HPLC|Per-batch)/)
+  })
+
+  it('renders nothing for compounds with no supplier listed', () => {
+    expect(renderToStaticMarkup(createElement(SourcingCard, { slugs: ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide'] }))).toBe('')
   })
 })

@@ -90,7 +90,17 @@ export interface Vendor {
   /** Public homepage (NOT the affiliate link). */
   url: string
   /** Public page review only. Never used as the date of a batch assay. */
-  sourceReview?: { checkedAt: string; finding: string }
+  sourceReview?: {
+    checkedAt: string
+    finding: string
+    /**
+     * True only when `finding` records that we opened one of the supplier's
+     * certificates. A lookup page, a certificate list or a promise to email one
+     * is not enough. While false, every surface that prints the score prints
+     * CERTIFICATES_NOT_VERIFIED beside it (see certificateCaveat).
+     */
+    certificatesChecked: boolean
+  }
   /** One-line positioning. */
   blurb: string
   /** Peptide slugs this vendor is known to carry; 'all' for broad catalogs. */
@@ -143,9 +153,9 @@ export interface Vendor {
 // A legible HIERARCHY derived from the same transparency signals as trustScore —
 // so a growing affiliate list groups into meaningful bands instead of one flat
 // ranking. Tiers are presentational; trustScore remains the within-tier sort key.
-// NEVER commission-based — placement is earned only by verifiable transparency.
+// NEVER commission-based — placement comes only from what the supplier publishes.
 //
-//   documented → publishes third-party, per-batch COA (COA + 3rd-party + per-batch)
+//   documented → says it publishes third-party COAs by batch (COA + 3rd-party + per-batch)
 //   claimed    → states third-party testing OR COAs, not yet independently confirmed
 //   unvetted   → insufficient public transparency signals to place higher
 export type VendorTier = 'documented' | 'claimed' | 'unvetted'
@@ -160,8 +170,8 @@ export interface VendorTierMeta {
 export const VENDOR_TIERS: VendorTierMeta[] = [
   {
     id: 'documented',
-    label: 'Independently documented',
-    blurb: 'Publishes a third-party, per-batch COA you can match to your specific lot.',
+    label: 'Publishes per-batch COAs',
+    blurb: 'Says it publishes third-party certificates by batch. We have not verified them independently.',
   },
   {
     id: 'claimed',
@@ -192,6 +202,14 @@ export function trustSignals(
   v: Vendor,
 ): (TrustRubricRow & { earned: boolean })[] {
   return TRUST_RUBRIC.map((r) => ({ ...r, earned: Boolean(v.trust[r.key]) }))
+}
+
+/** Printed beside the score wherever it renders, until we have opened a certificate. */
+export const CERTIFICATES_NOT_VERIFIED = 'Certificates not verified'
+
+/** The caveat a vendor's score must carry, or null once a certificate was checked. */
+export function certificateCaveat(v: Vendor): string | null {
+  return v.sourceReview?.certificatesChecked ? null : CERTIFICATES_NOT_VERIFIED
 }
 
 /** Evidence for a criterion, independent of the points awarded for it. */
@@ -241,45 +259,16 @@ export function vendorSignalSummary(vendor: Vendor) {
 
 export const VENDORS: Vendor[] = [
   {
-    id: 'amino-club',
-    name: 'Amino Club',
-    url: 'https://aminoclub.com',
-    sourceReview: {
-      checkedAt: '2026-12-16',
-      finding: 'The homepage redirected to an age verification page. We could not confirm the stated purity.',
-    },
-    blurb:
-      'Our lead sourcing partner is a US research-peptide distributor. It lists MZ Biolabs and Janoshik as testing labs. Check the certificate for the specific lot under review.',
-    peptides: 'all',
-    shipsTo: ['us'],
-    trust: {
-      namedLab: 'MZ Biolabs / Janoshik',
-      reportBackedChecks: ['coaOnFile', 'perBatchTesting', 'thirdPartyTested'],
-      // Sourced from the vendor's public claims + third-party COAs (MZ Biolabs /
-      // Janoshik report numbers are independently verifiable). Not personally
-      // confirmed, but COAs are externally checkable — stronger than self-report.
-      coaOnFile: true, // batch-specific, lot-matched COA available before purchase
-      thirdPartyTested: true, // independent labs (MZ Biolabs / Janoshik), HPLC + MS
-      perBatchTesting: true, // tests every new batch, not a single "golden batch"
-      purityPct: 99, // "≥99% baseline" HPLC
-      reshipPolicy: true, // lost/damaged/stolen packages reshipped free
-      refundPolicy: false, // Published transit replacement terms do not establish a general refund guarantee.
-    },
-    notes:
-      'COAs are independently verifiable via the Janoshik / MZ Biolabs report number on each certificate — confirm the report for your specific lot. The merchant offers a one-time replacement for documented transit damage and excludes research panel invoices from refunds.',
-    // Editorial directory and /sources count only the two scored suppliers.
-    directoryListed: false,
-  },
-  {
     id: 'absim-peptides',
     name: 'ABSIM Peptides',
     url: 'https://absimpeptides.com',
     sourceReview: {
       checkedAt: '2026-12-16',
       finding: 'The storefront returned HTTP 403. We could not verify current certificates.',
+      certificatesChecked: false,
     },
     blurb:
-      'US research-peptide supplier publishing a certificate of analysis on every product listing; cGMP-compliant manufacturing, free US shipping over $200.',
+      'US research-peptide supplier. ABSIM says every product listing carries a certificate of analysis and that its manufacturing is cGMP-compliant. It offers free US shipping over $200.',
     // Scoped to the single compounds on ABSIM's live /shop that exist in our
     // catalog (19). Their seven multi-compound blends — ASP-3P, ASP-2P, KLOW,
     // GLOW, BPC-157+TB-500, CJC/Ipamorelin, Tesamorelin/Ipamorelin — have no
@@ -314,17 +303,17 @@ export const VENDORS: Vendor[] = [
     sourceReview: {
       checkedAt: '2026-12-16',
       finding: 'The site offers a certificate lookup by product or batch. A homepage purity claim cannot verify a specific lot.',
+      certificatesChecked: false, // found the lookup page; the finding records no certificate opened
     },
     blurb:
       'This US research-peptide supplier offers a certificate lookup by product or batch number. Check the batch number and assay date on the report.',
     // Re-listed on a LIMITED, ALIGNED basis (2026-11-20). The earlier de-listing
     // (#185) was a single flag; this restores Paramount to the user-facing sourcing
     // layer but deliberately does NOT re-surface it across its whole ~40-compound
-    // footprint, where it would simply shadow the two featured partners on the
+    // footprint, where it would simply shadow the other suppliers on the
     // crowded recovery staples. Instead the `peptides` set below is scoped to where
-    // Paramount is the ALIGNED source: (a) the incretins, our highest-intent traffic,
-    // where Paramount supplies real deep links and is a second documented, deep-linked
-    // option on exactly the GLP-1/2/3 pages ABSIM doesn't stock; and (b) Paramount's
+    // Paramount is the ALIGNED source: (a) the incretins, recorded because
+    // the storefront lists them but never surfaced (UNSOURCED_SLUGS); and (b) Paramount's
     // distinctive GH-axis / growth-factor and longevity / Khavinson-bioregulator
     // catalog, the compounds that set it apart rather than the ones every US vendor
     // carries. `directoryListed` is left at its default (true) — the scoping, not the
@@ -338,13 +327,13 @@ export const VENDORS: Vendor[] = [
     // KLOW / tri-compound tablets) and off-catalog compounds (SLU-PP-332, tesofensine,
     // α-Klotho, the Regulator Series, etc.) are not mapped — no slug to point them at.
     peptides: [
-      // GLP-1 / incretin — real deep links, highest-intent (coded GLP-1 S / 2 T / 3 R)
+      // GLP-1 / incretin (coded GLP-1 S / 2 T / 3 R). Recorded, never surfaced: see UNSOURCED_SLUGS.
       'semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide',
       // GH-axis / growth factors — Paramount's differentiated strength
       'tesamorelin', 'ipamorelin', 'igf-1-lr3', 'follistatin',
       // longevity / metabolic + Khavinson bioregulators — its signature catalog
       'mots-c', 'foxo4-dri', 'epitalon', 'cardiogen', 'thymogen', 'thymalin',
-      // high-traffic recovery staples — a third documented source on the busiest pages
+      // high-traffic recovery staples — another source on the busiest pages
       'bpc-157', 'tb-500', 'ghk-cu',
     ],
     // FULL DISCOVERED MAPPING (kept for a one-line widening; not currently promoted).
@@ -383,6 +372,7 @@ export const VENDORS: Vendor[] = [
     sourceReview: {
       checkedAt: '2026-12-16',
       finding: 'The site lists product certificates and says it emails a certificate with each order. Check that its lot number matches the sample.',
+      certificatesChecked: false, // saw the certificate list; the finding records no certificate opened
     },
     blurb:
       'For researchers 21+ only. Peptide Pro reports independent testing for each lot. Reshipment requires paid package protection.',
@@ -458,10 +448,23 @@ export function coveredByBroadCatalog(slug: string): boolean {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-/** Vendors known to carry a given peptide, best-trust first. */
+/**
+ * Compounds we name no supplier for, whatever a vendor lists. getVendorsForPeptide
+ * returns [] for each, which also empties the agent's rank_vendors tool, and
+ * listedPeptides drops them from vendor profiles so the counts there match the
+ * directory's.
+ */
+export const UNSOURCED_SLUGS: readonly string[] = ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide']
+
+/** The compounds a vendor's explicit list covers on this site, without UNSOURCED_SLUGS. */
+export function listedPeptides(v: Vendor): string[] | 'all' {
+  return v.peptides === 'all' ? 'all' : v.peptides.filter((slug) => !UNSOURCED_SLUGS.includes(slug))
+}
+
+/** Vendors known to carry a given peptide, best-trust first. [] for UNSOURCED_SLUGS. */
 export function getVendorsForPeptide(slug: string): Vendor[] {
   // Reference-only on the Play (TWA) build: no outbound vendor/affiliate links.
-  if (IS_APP_BUILD) return []
+  if (IS_APP_BUILD || UNSOURCED_SLUGS.includes(slug)) return []
   return VENDORS.filter(
     (v) =>
       v.directoryListed !== false &&

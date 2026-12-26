@@ -7,15 +7,12 @@ import {
   ArrowRight,
   Activity,
   ChevronRight,
-  FlaskConical,
   Scale,
   TrendingDown,
   Zap,
 } from 'lucide-react'
-import SourcingCard from '@/components/SourcingCard'
 import HeadToHeadGrid from '@/components/HeadToHeadGrid'
 import CompoundingStatus from '@/components/CompoundingStatus'
-import { getVendorsForPeptide } from '@/lib/vendors'
 import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 import { ThemeByline, ThemeDisclaimer } from '@/components/ThemeEditorial'
 import SourcingHandoff from '@/components/SourcingHandoff'
@@ -867,61 +864,6 @@ export default function GLP1Page() {
               </div>
             </div>
 
-            {/* Where to source — trust-ranked, same as the catalog. Falls back to
-                the placeholder on the Play (TWA) build, where getVendorsForPeptide
-                returns [] and no outbound vendor links are rendered. */}
-            {(() => {
-              const sources = getVendorsForPeptide('semaglutide')
-              return sources.length ? (
-                <SourcingCard
-                  slugs={['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide']}
-                />
-              ) : (
-                <ReferenceEdition />
-              )
-            })()}
-
-            {/* Companion placement — the muscle-preservation frontier.
-                GLP-1 vendors are handled above; this surfaces the GH-axis and
-                metabolic compounds studied for holding lean mass through rapid
-                weight loss. These slugs are deliberately NOT GLP-1s — the
-                featured partner (ABSIM) carries this recovery stack, not the
-                incretins, so it can only ever be featured here, never dressed up
-                as a GLP-1 source. Research framing, not a protocol. */}
-            {(() => {
-              const companionSlugs = [
-                'ipamorelin',
-                'cjc-1295-no-dac',
-                'tesamorelin',
-                'mots-c',
-              ]
-              const hasCompanions = companionSlugs.some(
-                (s) => getVendorsForPeptide(s).length > 0,
-              )
-              if (!hasCompanions) return null
-              return (
-                <div className="space-y-3">
-                  <div className="px-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-accent">
-                      The muscle-preservation frontier
-                    </p>
-                    <h3 className="mt-1 text-sm font-semibold text-ink/90">
-                      Holding lean mass through the drop
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-subtle">
-                      Rapid GLP-1 weight loss sheds fat and lean tissue alike —
-                      trials put the muscle fraction as high as a quarter of total
-                      loss. The GH-axis and metabolic peptides below are where the
-                      research is looking to bias that ratio back toward fat.
-                      Reference only — not a protocol, dosing guidance, or medical
-                      advice.
-                    </p>
-                  </div>
-                  <SourcingCard slugs={companionSlugs} />
-                </div>
-              )
-            })()}
-
             {/* Research agent CTA */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
               <p className="mb-1 text-sm font-semibold text-ink/80">
@@ -943,35 +885,6 @@ export default function GLP1Page() {
           </aside>
         </div>
       </div>
-    </div>
-  )
-}
-
-// Fallback on the Play (TWA) build, where the vendor helpers return nothing and
-// no affiliate UI is rendered. Mirrors the catalog detail page's "Reference
-// edition" fallback: this build is reference-only. Sourcing on the web is the
-// trust-ranked vendor directory, not a first-party store.
-function ReferenceEdition() {
-  return (
-    <div className="rounded-xl border border-accent/20 bg-accent/[0.05] p-5">
-      <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10">
-        <FlaskConical className="h-4 w-4 text-accent" />
-      </div>
-      <p className="mb-1 text-sm font-semibold text-accent">
-        Reference edition
-      </p>
-      <p className="mb-4 text-xs leading-relaxed text-ink-subtle">
-        This edition is a research reference only — no supplier listings or
-        pricing. AmericanPeptide never sells peptides; sourcing is handled on the
-        web through an independently trust-ranked vendor directory.
-      </p>
-      <Link
-        href="/catalog"
-        className="flex items-center justify-center gap-2 rounded-lg bg-[#7EE0B5] px-4 py-2.5 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
-      >
-        Browse catalog
-        <ArrowRight className="h-4 w-4" />
-      </Link>
     </div>
   )
 }

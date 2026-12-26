@@ -97,14 +97,14 @@ export default function VendorsIndexPage() {
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             An independent review of each research-peptide vendor we list — scored
-            on the same public 100-point standard as the rest of the site, from the
-            lab evidence and policies they actually publish. No commission. No paid
+            on the same public 100-point standard as the rest of the site, on the
+            testing evidence and buyer-protection policies they publish. No commission. No paid
             placement. No ranking by relationship.
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
-            Checking whether a vendor is legit? Each review shows the evidence
-            behind its score: third-party testing, a certificate of analysis on
-            file, testing of every batch, and its refund and reship policies.
+            Checking whether a vendor is legit? Each review shows what its score
+            rests on: the third-party testing, certificates and per-batch testing
+            it states, and its refund and reship policies.
           </p>
           <p className="mt-3 text-xs text-ink-subtle">
             Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
@@ -171,8 +171,8 @@ export default function VendorsIndexPage() {
               Research reference only. AmericanPeptide.com is not a store, a
               manufacturer, or a medical provider. This page scores independent
               third-party vendors on published transparency signals. Trust flags are
-              set only from the vendor&rsquo;s own published claims and independently
-              verifiable third-party report numbers, not from personal inspection.
+              set only from the vendor&rsquo;s own published claims, not from personal
+              inspection.
               Nothing here is medical, legal, or purchasing advice, or an offer for sale.
             </p>
           </>

@@ -632,7 +632,7 @@ export default function MelanocortinPage({ sourcing, handoff }: { sourcing: Reac
           <SectionHeader
             eyebrow="Research Sourcing"
             title="Where to Source"
-            subtitle="Trust-ranked vendors for PT-141, melanotan-1, and related melanocortin research peptides — ranked by purity documentation, not commission"
+            subtitle="Vendors for PT-141, melanotan-1, and related melanocortin research peptides, ranked by stated testing evidence and buyer-protection policies, not commission"
           />
           {sourcing}
         </section>

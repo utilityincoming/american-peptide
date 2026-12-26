@@ -13,6 +13,8 @@ import {
 import VendorDirectory from '@/components/VendorDirectory'
 import {
   vendorsRanked,
+  POLICY_POINTS,
+  TESTING_POINTS,
   TRUST_WEIGHTS,
   VENDOR_TIERS,
 } from '@/lib/vendors'
@@ -20,16 +22,16 @@ import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 const SITE = 'https://americanpeptide.com'
 const PATH = '/us-peptides'
+const HEADLINE = 'US-Based Suppliers, Scored on What They Publish'
+const BREADCRUMB = 'US suppliers'
 
 export const metadata: Metadata = {
   title: 'Where to Buy Quality US Research Peptides — 2 Suppliers Scored',
   description:
-    'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
+    'Two US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.',
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
-    'USA peptide manufacturer',
-    'made in USA peptides',
-    'US research peptides',
+    'US research peptide suppliers',
     'peptide vendor reviews',
     'best US peptide source',
     'third-party COA peptides',
@@ -38,13 +40,12 @@ export const metadata: Metadata = {
     'where to buy research peptides USA',
     'where to buy legit peptides',
     'best quality research peptides',
-    'American research peptides',
   ],
   openGraph: {
     images: [SITE_SHARE_IMAGE],
-    title: 'US-Made Research Peptides — The Sourcing Standard',
+    title: HEADLINE,
     description:
-      'A transparent 100-point standard for where research peptides come from — every US supplier scored on published lab evidence, never on commission.',
+      'US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish, never on commission.',
     url: `${SITE}${PATH}`,
     type: 'article',
   },
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'The US Peptide Sourcing Standard | AmericanPeptide.com',
     description:
-      'Every US supplier scored on published third-party COAs and independent testing — never on commission.',
+      'US suppliers scored on the testing evidence and buyer-protection policies they publish, never on commission.',
   },
 }
 
@@ -111,7 +112,7 @@ const FAQS = [
   // then the meta/legal questions grouped at the end.
   {
     q: 'Are research peptides made in the USA?',
-    a: 'Yes. A number of suppliers synthesize, fill, or lyophilize research-grade peptides domestically, and several of the strongest now publish lot-matched third-party certificates of analysis by default. "Made in the USA" is only worth as much as the paperwork behind it, though — this page scores US suppliers on the lab evidence they actually publish, not on where a label says the vial was packed.',
+    a: 'Some suppliers say so. Shipping from the US does not show US manufacture: a vial can be filled or labeled here with peptide made elsewhere. We do not verify where any supplier makes its peptides. This page scores suppliers on the testing evidence and buyer-protection policies they publish, not on origin.',
   },
   {
     q: 'How do I verify a US peptide supplier is legitimate?',
@@ -119,7 +120,7 @@ const FAQS = [
   },
   {
     q: 'What makes a peptide vendor "top" or trustworthy?',
-    a: 'Not marketing — evidence. Our 100-point standard weights reship on loss (30 points), a refund policy (25 points), independent testing (20 points), a per-lot certificate of analysis (15 points), and per-batch testing (10 points). Commission / payment weighs 0. A vendor cannot buy a better score; the only way up is more published transparency.',
+    a: 'What it publishes, not its marketing. Our 100-point standard weights reship on loss (30 points), a refund policy (25 points), independent testing (20 points), a per-lot certificate of analysis (15 points), and per-batch testing (10 points). Commission / payment weighs 0. A vendor cannot buy a better score; the only way up is more published transparency.',
   },
   {
     q: 'What is a per-batch COA and why does it matter?',
@@ -127,7 +128,7 @@ const FAQS = [
   },
   {
     q: 'Does AmericanPeptide sell peptides?',
-    a: 'No. AmericanPeptide.com does not sell peptides or take orders. There is no commission, no placement fee, and no sponsored slot on this page, so the only thing a supplier can change is the evidence it publishes.',
+    a: 'No. AmericanPeptide.com does not sell peptides or take orders. There is no commission, no placement fee, and no sponsored slot on this page, so the only thing that moves a score is what the supplier publishes.',
   },
   {
     q: 'Is it legal to buy research peptides?',
@@ -135,16 +136,16 @@ const FAQS = [
   },
 ]
 
-export default function MadeInUsaPage() {
+export default function UsSuppliersPage() {
   const vendors = vendorsRanked() // [] on the reference-only Play (TWA) build
   const count = vendors.length
 
   const webPageLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    headline: 'US-Made Research Peptides: The Sourcing Standard & Vendor Directory',
+    headline: HEADLINE,
     description:
-      'A transparent 100-point standard for where research peptides come from — every US supplier scored on published third-party COAs and independent testing, never on commission.',
+      'US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish, never on commission.',
     url: `${SITE}${PATH}`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     audience: {
@@ -159,7 +160,7 @@ export default function MadeInUsaPage() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
-      { '@type': 'ListItem', position: 2, name: 'Made in USA', item: `${SITE}${PATH}` },
+      { '@type': 'ListItem', position: 2, name: BREADCRUMB, item: `${SITE}${PATH}` },
     ],
   }
 
@@ -194,7 +195,7 @@ export default function MadeInUsaPage() {
           Home
         </Link>
         <span className="text-ink-subtle">/</span>
-        <span className="truncate text-sm font-medium">Made in USA</span>
+        <span className="truncate text-sm font-medium">{BREADCRUMB}</span>
       </header>
 
       {/* ── Hero ── */}
@@ -214,18 +215,20 @@ export default function MadeInUsaPage() {
             {count} US suppliers scored
           </div>
           <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            American-Made,
-            <br />
+            US-Based Suppliers,{' '}
             <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
-              Independently Verified
+              Scored on What They Publish
             </span>
           </h1>
           <p className="mb-3 text-base font-semibold text-ink">Earned in daylight, not claimed in forums.</p>
           <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            AmericanPeptide does not sell peptides. We built a transparent
-            100-point standard for where research-grade peptides come from — and
-            scored every US supplier we list against it, on the lab evidence they
-            publish, never on commission.
+            AmericanPeptide does not sell peptides. We score every US supplier we
+            list against a public 100-point standard, on the testing evidence and
+            buyer-protection policies they publish, never on commission.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
+            Testing evidence counts for {TESTING_POINTS} points and policies for{' '}
+            {POLICY_POINTS}. We do not verify where any supplier manufactures.
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Wondering where to buy quality research peptides? Start with suppliers
@@ -305,9 +308,8 @@ export default function MadeInUsaPage() {
                     <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
                     <span>
                       Trust flags are set only from a supplier&rsquo;s own published
-                      claims and independently verifiable third-party report
-                      numbers — not from personal inspection. Always request and
-                      match the COA for your specific lot before any use.
+                      claims, not from personal inspection. Always request and match
+                      the COA for your specific lot before any use.
                     </span>
                   </p>
                 </>
@@ -325,8 +327,9 @@ export default function MadeInUsaPage() {
                     </h2>
                     <p className="mt-1 text-sm leading-relaxed text-ink-subtle">
                       One transparent scale, built from the signals that actually
-                      protect a researcher. Every point is earned from published
-                      evidence — a supplier can never buy a better score.
+                      protect a researcher: {TESTING_POINTS} points for testing evidence
+                      and {POLICY_POINTS} for reship and refund policies. A supplier can
+                      never buy a better score.
                     </p>
                   </div>
                   <ChevronRight className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-open:rotate-90" />

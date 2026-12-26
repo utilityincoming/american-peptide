@@ -62,7 +62,7 @@ describe('/go/<id> against live data (no commissions)', () => {
   })
 
   it('sends every vendor id, retired partner id, and unknown id to the catalog', async () => {
-    const ids = [...VENDORS.map((v) => v.id), 'biolongevity-labs', 'no-such-vendor']
+    const ids = [...VENDORS.map((v) => v.id), 'amino-club', 'biolongevity-labs', 'no-such-vendor']
     for (const id of ids) {
       for (const q of ['', '?p=bpc-157']) {
         expect(await go(route, id, q), `${id}${q}`).toEqual({ status: 302, location: `${ORIGIN}/catalog` })

@@ -193,11 +193,20 @@ describe('compute tools', () => {
     expect(pkRefusal.scope_note).toBe(CANONICAL_CALC_SCOPE_NOTE)
   })
 
-  it('ranks semaglutide from the two-vendor editorial directory', () => {
-    const body = JSON.parse(computeVendorRank({ name: 'Wegovy' }))
-    expect(body.vendors.map((v: { name: string }) => v.name)).toEqual(['Paramount Peptides'])
-    expect(body.vendors[0].trustScore).toBe(70)
+  it('ranks BPC-157 from the two-vendor editorial directory, with the caveat beside each score', () => {
+    const body = JSON.parse(computeVendorRank({ name: 'BPC-157' }))
+    expect(body.vendors.map((v: Record<string, unknown>) => [v.name, v.trustScore, v.certificates, v.tier])).toEqual([
+      ['Paramount Peptides', 70, 'Certificates not verified', 'Publishes per-batch COAs'],
+      ['ABSIM Peptides', 40, 'Certificates not verified', 'Vendor-claimed testing'],
+    ])
+    expect(body.sourcesPage).toBe('https://americanpeptide.com/sources/bpc-157')
+  })
+
+  it.each(['Wegovy', 'tirzepatide', 'retatrutide', 'cagrilintide'])('names no supplier for %s', (name) => {
+    const body = JSON.parse(computeVendorRank({ name }))
+    expect(body.vendors).toEqual([])
     expect(body.sourcesPage).toBeNull()
+    expect(body.note).toContain('names no supplier')
   })
 
   it('grades a pasted COA without calling a model', () => {

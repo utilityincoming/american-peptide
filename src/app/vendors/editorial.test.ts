@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import VendorsPage from './page'
-import VendorReviewPage, { generateMetadata } from './[id]/page'
+import VendorReviewPage, { generateMetadata, generateStaticParams } from './[id]/page'
 import UsPeptidesPage, { metadata as usMetadata } from '../us-peptides/page'
 import { SUBPAGE_TITLE_TEMPLATE } from '@/lib/page-meta'
 import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
 import SourcePage from '../sources/[slug]/page'
 import { PEPTIDES } from '@/lib/peptides'
-import { TRUST_WEIGHTS, VENDORS, hasSourcingPage } from '@/lib/vendors'
+import { CERTIFICATES_NOT_VERIFIED, TRUST_WEIGHTS, VENDORS, hasSourcingPage } from '@/lib/vendors'
+import { STATIC_FAQS } from '@/lib/faqs'
+import { llmsIndexMarkdown } from '@/lib/llms'
 import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD } from '@/lib/vendor-editorial'
 
 const pages = async () => {
@@ -22,6 +24,14 @@ const pages = async () => {
     methodology: renderToStaticMarkup(MethodologyPage()),
     sources: renderToStaticMarkup(SourcesPage()),
   }
+}
+
+// One profile's metadata, HTML and Review JSON-LD.
+const profile = async (id: string) => {
+  const params = Promise.resolve({ id })
+  const html = renderToStaticMarkup(await VendorReviewPage({ params }))
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  return { meta: await generateMetadata({ params }), html, review: ld.find((x) => x['@type'] === 'Review') }
 }
 
 // Each rendered outbound block: the vendor its first link points at, its hrefs,
@@ -46,8 +56,8 @@ describe('commission-free vendor pages', () => {
       }
     }
     expect(rendered.vendors).toContain('Independent reviews · 2 scored')
-    expect(rendered.vendors).toContain('70/100 · Paramount Peptides · Independently documented')
-    expect(rendered.vendors).toContain('40/100 · ABSIM Peptides · Vendor-claimed testing')
+    expect(rendered.vendors).toContain('70/100 · Certificates not verified · Paramount Peptides · Publishes per-batch COAs')
+    expect(rendered.vendors).toContain('40/100 · Certificates not verified · ABSIM Peptides · Vendor-claimed testing')
     expect(rendered.vendors.match(/On independence\./g)).toHaveLength(1)
     expect(rendered.us).toContain('2 US suppliers scored')
     expect(rendered.us).not.toContain('Amino Club')
@@ -65,7 +75,9 @@ describe('commission-free vendor pages', () => {
     expect(rendered.absim).toContain('Visit ABSIM Peptides')
     expect(rendered.absim).not.toContain('Check their COA page')
     expect(rendered.absim).toContain('scores 40 of 100')
-    expect(rendered.vendors).toContain('>17<')
+    expect(rendered.vendors).toContain('>13<')
+    expect(rendered.paramount).toContain('13 compounds from our catalog')
+    expect(rendered.absim).toContain('19 compounds from our catalog')
     expect(rendered.vendors).toContain('>19<')
     expect(rendered.vendors).toContain('title="US and Puerto Rico only."')
     expect(rendered.us).toContain('Commission / payment weighs 0')
@@ -91,20 +103,84 @@ describe('commission-free vendor pages', () => {
     }
   })
 
-  it('keeps the score suffix in every profile title (item 5)', async () => {
+  it('keeps an unverified score out of the profile title, descriptions and structured rating', async () => {
     for (const [id, title] of [
-      ['paramount-peptides', 'Paramount Peptides Review — Trust Score 70/100'],
-      ['absim-peptides', 'ABSIM Peptides Review — Trust Score 40/100'],
+      ['paramount-peptides', 'Paramount Peptides Review'],
+      ['absim-peptides', 'ABSIM Peptides Review'],
     ]) {
-      expect((await generateMetadata({ params: Promise.resolve({ id }) })).title).toBe(title)
+      const { meta, review } = await profile(id)
+      expect(meta.title).toBe(title)
+      expect(JSON.stringify(meta)).not.toMatch(/\d+\/100|scored \d/i)
+      expect(meta.description).toContain(CERTIFICATES_NOT_VERIFIED)
+      expect(review['@type']).toBe('Review')
+      expect(review).not.toHaveProperty('reviewRating')
+      expect(review.reviewBody).toContain('(certificates not verified)')
     }
+  })
+
+  it('restores the score to the title and rating once a certificate was checked', async () => {
+    const review = VENDORS.find((v) => v.id === 'paramount-peptides')!.sourceReview!
+    review.certificatesChecked = true
+    try {
+      const { meta, review: ld, html } = await profile('paramount-peptides')
+      expect(meta.title).toBe('Paramount Peptides Review — Trust Score 70/100')
+      expect(meta.description).toContain('scored 70/100')
+      expect(ld.reviewRating).toMatchObject({ '@type': 'Rating', ratingValue: 70, bestRating: 100 })
+      expect(html.split('Compare with other vendors')[0]).not.toMatch(/certificates not verified/i)
+    } finally {
+      review.certificatesChecked = false
+    }
+  })
+
+  it('prints the certificate caveat beside every rendered score', async () => {
+    const { vendors, us, paramount, absim } = await pages()
+    const bpc = renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: 'bpc-157' }) }))
+    for (const [name, html] of Object.entries({ vendors, us, paramount, absim, bpc })) {
+      const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+      const scores = [...text.matchAll(/\b(?:70|40) ?(?:\/ ?100|of 100)/g)]
+      expect(scores.length, name).toBeGreaterThanOrEqual(2)
+      for (const m of scores) {
+        expect(text.slice(m.index, m.index + 70), `${name}: ${m[0]}`).toMatch(/certificates not verified/i)
+      }
+    }
+  })
+
+  it('has no profile for a supplier that is not listed', async () => {
+    expect(generateStaticParams().map((p) => p.id)).toEqual(['paramount-peptides', 'absim-peptides'])
+    const thrown = await VendorReviewPage({ params: Promise.resolve({ id: 'amino-club' }) }).catch((e: { digest?: string }) => e)
+    expect((thrown as { digest?: string }).digest).toMatch(/^NEXT_HTTP_ERROR_FALLBACK;404/)
+  })
+
+  it('makes no origin claim about listed suppliers', async () => {
+    const { us } = await pages()
+    const surfaces = [us, JSON.stringify(usMetadata), llmsIndexMarkdown(), JSON.stringify(STATIC_FAQS)]
+    for (const s of surfaces) {
+      expect(s).not.toMatch(/US-made|American-made|Independently verified|USA peptide manufacturer/i)
+      // The only "made in the USA" left is the FAQ question itself.
+      expect(s.replaceAll('Are research peptides made in the USA?', '')).not.toMatch(/made in (the )?USA/i)
+    }
+    expect(us.match(/<h1[\s\S]*?<\/h1>/)![0].replace(/<[^>]*>/g, '')).toBe('US-Based Suppliers, Scored on What They Publish')
+    expect(us).toContain('"position":2,"name":"US suppliers"')
+    expect(us).toContain('>US suppliers</span>')
+    const home = STATIC_FAQS.find((f) => f.question === 'Are research peptides made in the USA?')!.answer
+    for (const text of [us, home]) {
+      expect(text).toContain('Some suppliers say so. Shipping from the US does not show US manufacture')
+      expect(text).toMatch(/do not verify where any supplier makes its peptides/)
+    }
+  })
+
+  it('states the 45/55 split on /us-peptides and /methodology', async () => {
+    const { us, methodology } = await pages()
+    const flat = (s: string) => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ')
+    expect(flat(us)).toContain('Testing evidence counts for 45 points and policies for 55')
+    expect(flat(methodology)).toContain('45 points for testing evidence and 55 points for buyer-protection policies')
   })
 
   it('reads the profile meta line from the vendor shipping field (item 6)', async () => {
     const { paramount, absim } = await pages()
     const meta = (html: string) => html.match(/<p class="mt-4 text-sm text-ink-subtle">(.*?)<\/p>/)?.[1].replace(/<[^>]*>/g, '')
-    expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Independently documented')
-    expect(meta(absim)).toBe('Ships to US · 40/100 · Vendor-claimed testing')
+    expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Certificates not verified · Publishes per-batch COAs')
+    expect(meta(absim)).toBe('Ships to US · 40/100 · Certificates not verified · Vendor-claimed testing')
   })
 
   it('sets the /us-peptides title and description (item 7)', () => {
@@ -112,7 +188,7 @@ describe('commission-free vendor pages', () => {
       'Where to Buy Quality US Research Peptides — 2 Suppliers Scored | AmericanPeptide',
     )
     expect(usMetadata.description).toBe(
-      'Two US research-peptide suppliers scored against a public 100-point standard, on the lab evidence they publish. No commissions, no sponsored slots.',
+      'Two US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.',
     )
   })
 

@@ -42,7 +42,7 @@ export const STATIC_FAQS: Faq[] = [
     id: 'made-in-usa',
     question: 'Are research peptides made in the USA?',
     answer:
-      'Yes — a growing number of labs synthesize and independently test their research peptides in the United States. Because "American-made" is a claim worth grounding, our US sourcing standard scores each supplier on the lab evidence it publishes, so you can find strong US sources by their work rather than their marketing.',
+      'Some suppliers say so. Shipping from the US does not show US manufacture, and we do not verify where any supplier makes its peptides. Our US sourcing standard scores suppliers on the testing evidence and buyer-protection policies they publish, not on origin.',
     cta: { label: 'See the US sourcing standard', href: '/us-peptides' },
   },
   {

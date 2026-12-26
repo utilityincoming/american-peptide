@@ -24,11 +24,12 @@ Status legend:  ✅ done   ⏳ waiting/blocked   ▶️ your action
 ## 1. Stand up the app deployment  ▶️
 
 The TWA loads a LIVE URL — we point it at `app.americanpeptide.com`, built in
-*reference-only* mode so Play reviewers never see the affiliate layer.
+*reference-only* mode. The Android build is a research reference and has no supplier listings.
+The web build has supplier reviews; the Android build does not.
 
 **The Vercel catch:** one Vercel project serves all its domains from a single
-build with a single set of env vars. So `www` (full funnel) and `app` (gated)
-cannot differ inside one project. Use ONE of these:
+build with a single set of env vars. So `www` (with supplier reviews) and `app`
+(without them) cannot differ inside one project. Use ONE of these:
 
 **Option A — Separate Vercel project (recommended, simplest mental model).**
 1. In Vercel, create a *second* project from the same Git repo.
@@ -40,7 +41,7 @@ cannot differ inside one project. Use ONE of these:
    ```
 3. Add the domain `app.americanpeptide.com` to THIS project (move it here if it
    was attached to the main project). Vercel will guide the DNS/verification.
-4. Deploy. The main `www` project is untouched and keeps the full affiliate UI.
+4. Deploy. The main `www` project is untouched and keeps its supplier reviews.
 
 **Option B — One project, Preview branch.** Create a long-lived branch (e.g.
 `app`), scope `NEXT_PUBLIC_PLATFORM=android` to the Preview environment for that
@@ -53,7 +54,7 @@ only.
 
 **Verify Step 1 before continuing:**
 ```
-# Gate active — affiliate/"Where to source" must NOT appear on app domain:
+# Gate active — supplier listings ("Where to source") must NOT appear on app domain:
 open https://app.americanpeptide.com/catalog/semaglutide
 
 # Outbound redirect neutralized — should 302 to /catalog, not an external vendor:

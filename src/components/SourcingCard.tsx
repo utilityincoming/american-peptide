@@ -5,6 +5,7 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import SpotlightComparison from '@/components/SpotlightComparison'
 import VendorOutbound from '@/components/VendorOutbound'
 import {
+  certificateCaveat,
   getSpotlightVendor,
   getVendorsForPeptide,
   hasSourcingPage,
@@ -71,12 +72,15 @@ export default function SourcingCard({
   const featured = Boolean(spotlight && spotlight.id === best.id)
   const tier = VENDOR_TIERS.find((t) => t.id === vendorTier(best))!
   const t = best.trust
-  const signals: string[] = []
-  if (t.thirdPartyTested) signals.push('Independent HPLC/MS testing')
-  if (t.perBatchTesting) signals.push('Per-batch (lot-level) COA')
+  const caveat = certificateCaveat(best)
+  // Testing signals are the supplier's own statements, so they read as such and
+  // carry the info mark, not the check that a published policy gets.
+  const signals: { text: string; stated?: boolean }[] = []
+  if (t.thirdPartyTested) signals.push({ text: 'Supplier states independent HPLC/MS testing', stated: true })
+  if (t.perBatchTesting) signals.push({ text: 'Supplier states per-batch (lot-level) COAs', stated: true })
   const purity = currentPurity(best)
-  if (purity != null) signals.push(`Stated purity ${purity}% · ${t.coaDate}`)
-  if (t.refundPolicy) signals.push('Published refund policy')
+  if (purity != null) signals.push({ text: `Supplier states ${purity}% purity · ${t.coaDate}`, stated: true })
+  if (t.refundPolicy) signals.push({ text: 'Published refund policy' })
 
   // Where "compare the sources" actually leads. This used to point at the
   // primary compound's monograph, which does carry a trust-ranked panel — the
@@ -119,14 +123,16 @@ export default function SourcingCard({
           </p>
           <p className="truncate text-sm font-semibold text-ink/90">{best.name}</p>
         </div>
-        <span className="shrink-0 rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-semibold text-ink/70">
-          {trustScore(best)}/100
-        </span>
       </div>
 
-      <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-fill px-2 py-0.5 text-[10px] font-medium text-ink-subtle">
-        <ShieldCheck className="h-3 w-3" style={{ color: accent }} />
-        {tier.label}
+      <div className="mb-3 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+          {trustScore(best)}/100{caveat && ` · ${caveat}`}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-fill px-2 py-0.5 text-[10px] font-medium text-ink-subtle">
+          <ShieldCheck className="h-3 w-3" style={{ color: accent }} />
+          {tier.label}
+        </span>
       </div>
 
       {featured && best.affiliate?.offer && (
@@ -140,16 +146,19 @@ export default function SourcingCard({
       ) : (
         signals.length > 0 && (
         <ul className="mb-4 space-y-1.5 text-xs">
-          {signals.map((s) => (
-            <li key={s} className="flex items-start gap-2 text-ink/65">
-              <Check
-                className="mt-0.5 h-3 w-3 shrink-0"
-                style={{ color: accent }}
-                strokeWidth={2.5}
-              />
-              {s}
-            </li>
-          ))}
+          {signals.map(({ text, stated }) => {
+            const Mark = stated ? Info : Check
+            return (
+              <li key={text} className="flex items-start gap-2 text-ink/65">
+                <Mark
+                  className="mt-0.5 h-3 w-3 shrink-0"
+                  style={{ color: stated ? 'var(--ink-subtle)' : accent }}
+                  strokeWidth={2.5}
+                />
+                {text}
+              </li>
+            )
+          })}
         </ul>
         )
       )}
@@ -182,7 +191,7 @@ export default function SourcingCard({
           href={allSourcesHref}
           className="mt-3 flex items-center justify-center gap-1.5 text-xs font-medium text-ink/60 transition-colors hover:text-ink"
         >
-          Compare all {linkedVendorCount} vetted sources
+          Compare all {linkedVendorCount} scored sources
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       )}

@@ -28,8 +28,11 @@ const countWord = (n: number) => NUMBER_WORDS[n] ?? String(n)
 export type Handoff =
   | { kind: 'compound'; slug: string; name: string; vendors: number }
   | { kind: 'index' }
+  | { kind: 'standard' }
 
 export function handoffFor(page: ThemePage): Handoff {
+  // /glp-1 names no suppliers and links to none: only the scoring standard.
+  if (page === 'glp-1') return { kind: 'standard' }
   const slug = HANDOFF_COMPOUND[page]
   if (slug && hasSourcingPage(slug)) {
     const peptide = getPeptideBySlug(slug)
@@ -56,18 +59,19 @@ export default function SourcingHandoff({ page, className = '' }: { page: ThemeP
       </h2>
       <p className="text-sm leading-relaxed text-ink-subtle">
         {countWord(suppliers)} US supplier{suppliers === 1 ? ' is' : 's are'} scored against a public
-        100-point standard, on the published lab evidence alone. No commissions, no paid placement.
+        100-point standard, on the testing evidence and buyer-protection policies they publish. No
+        commissions, no paid placement.
       </p>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
         {handoff.kind === 'compound' ? (
           <Link href={`/sources/${handoff.slug}`} className={linkClass}>
             {handoff.vendors} {handoff.vendors === 1 ? 'supplier carries' : 'suppliers carry'} {handoff.name} →
           </Link>
-        ) : (
+        ) : handoff.kind === 'index' ? (
           <Link href="/sources" className={linkClass}>
             See every ranked source →
           </Link>
-        )}
+        ) : null}
         <Link href="/methodology" className="text-sm text-ink-subtle underline-offset-2 hover:text-ink hover:underline">
           The 100-point standard →
         </Link>

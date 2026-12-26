@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
 import {
+  certificateCaveat,
   getVendorsForPeptide,
   shipsToLabel,
   signalEvidence,
@@ -58,7 +59,12 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                         {v.name}
                       </Link>
                     </th>
-                    <td className="p-3 tabular-nums">{trustScore(v)}/100</td>
+                    <td className="p-3 tabular-nums">
+                      {trustScore(v)}/100
+                      {certificateCaveat(v) && (
+                        <span className="block text-ink-muted">{certificateCaveat(v)}</span>
+                      )}
+                    </td>
                     <td className="p-3">{signalEvidence(v, 'thirdPartyTested')}</td>
                     <td className="p-3">
                       {v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented'}
@@ -84,7 +90,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
             return (
               <article key={v.id}>
                 <p className="text-sm font-semibold text-ink">
-                  {trustScore(v)}/100 · {v.name} · {tier?.label}
+                  {[`${trustScore(v)}/100`, certificateCaveat(v), v.name, tier?.label].filter(Boolean).join(' · ')}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-subtle">
                   {EDITORIAL_BODIES[v.id] ?? '[editorial body]'}
