@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import {
   parseConversion,
   sign,
@@ -7,15 +7,34 @@ import {
   vendorSecret,
   isStale,
 } from './referral-postback'
-import { recordConversion, getReferralStats } from './referrals'
+import { FIXTURE_VENDOR } from './fixtures/vendor'
+
+// Counted against a fixture vendor added to the live data. The mock is applied
+// before a fresh import because the suite runs with isolate: false.
+let recordConversion: typeof import('./referrals').recordConversion
+let getReferralStats: typeof import('./referrals').getReferralStats
+
+beforeAll(async () => {
+  vi.resetModules()
+  vi.doMock('@/lib/vendors', async (orig) => {
+    const real = await orig<typeof import('@/lib/vendors')>()
+    return { ...real, VENDORS: [...real.VENDORS, FIXTURE_VENDOR] }
+  })
+  ;({ recordConversion, getReferralStats } = await import('./referrals'))
+})
+
+afterAll(() => {
+  vi.doUnmock('@/lib/vendors')
+  vi.resetModules()
+})
 
 describe('parseConversion', () => {
   it('accepts a well-formed postback and derives cents', () => {
-    const r = parseConversion({ vendor: 'amino-club', order: 'A1', amount: '49.99' })
+    const r = parseConversion({ vendor: 'fixture-labs', order: 'A1', amount: '49.99' })
     expect(r.ok).toBe(true)
     if (!r.ok) return
     expect(r.value).toMatchObject({
-      vendor: 'amino-club',
+      vendor: 'fixture-labs',
       orderId: 'A1',
       amountCents: 4999,
       currency: 'USD',
@@ -54,7 +73,7 @@ describe('parseConversion', () => {
 
 describe('signatures', () => {
   const secret = 's3cr3t'
-  const base = 'amino-club|A1|4999|USD|'
+  const base = 'fixture-labs|A1|4999|USD|'
 
   it('round-trips a valid signature', () => {
     expect(verifySignature(base, secret, sign(base, secret))).toBe(true)
@@ -63,7 +82,7 @@ describe('signatures', () => {
     expect(verifySignature(base, secret, sign(base, 'other'))).toBe(false)
   })
   it('rejects a tampered base (amount bumped)', () => {
-    const forged = 'amino-club|A1|999999|USD|'
+    const forged = 'fixture-labs|A1|999999|USD|'
     expect(verifySignature(forged, secret, sign(base, secret))).toBe(false)
   })
   it('rejects a missing or malformed signature without throwing', () => {
@@ -77,8 +96,8 @@ describe('secret env resolution', () => {
     expect(secretEnvName('absim-peptides')).toBe('REFERRAL_POSTBACK_SECRET_ABSIM_PEPTIDES')
   })
   it('reads the secret from a provided env, undefined when absent/empty', () => {
-    const env = { REFERRAL_POSTBACK_SECRET_AMINO_CLUB: 'k' } as unknown as NodeJS.ProcessEnv
-    expect(vendorSecret('amino-club', env)).toBe('k')
+    const env = { REFERRAL_POSTBACK_SECRET_FIXTURE_LABS: 'k' } as unknown as NodeJS.ProcessEnv
+    expect(vendorSecret('fixture-labs', env)).toBe('k')
     expect(vendorSecret('absim-peptides', env)).toBeUndefined()
     expect(
       vendorSecret('x', { REFERRAL_POSTBACK_SECRET_X: '' } as unknown as NodeJS.ProcessEnv),
@@ -95,7 +114,7 @@ describe('isStale', () => {
 
 describe('recordConversion (idempotency + stats)', () => {
   it('records once and dedupes a repeated order id', async () => {
-    const vendorId = 'amino-club'
+    const vendorId = FIXTURE_VENDOR.id
     const orderId = `test-${Math.random().toString(36).slice(2)}`
 
     const before = await getReferralStats(1)

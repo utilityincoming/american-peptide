@@ -304,7 +304,7 @@ export function llmsIndexMarkdown(): string {
   lines.push(
     '## Guides & reference',
     '',
-    `- [US sourcing standard](${API_SITE}/us-peptides): how to source US-made research peptides — the public 100-point standard and the ${supplierCount} scored against it on published third-party COAs and independent testing.`,
+    `- [US sourcing standard](${API_SITE}/us-peptides): the public 100-point standard and the ${supplierCount} scored against it, on the testing evidence and buyer-protection policies they publish.`,
     `- [GLP-1 & metabolic peptides](${API_SITE}/glp-1): the incretin class — semaglutide, tirzepatide, retatrutide.`,
     `- [BPC-157](${API_SITE}/bpc-157): deep dive on the most-discussed healing peptide.`,
     `- [Thymosin β4](${API_SITE}/thymosin-beta-4): actin sequestration, Ac-SDKP, and how TB-500 differs.`,
@@ -327,7 +327,7 @@ export function llmsIndexMarkdown(): string {
     lines.push(
       '## Sourcing',
       '',
-      `- [Vendor directory](${API_SITE}/vendors): independent reviews of US research-peptide vendors, scored on published evidence. No commissions, no paid placement.`,
+      `- [Vendor directory](${API_SITE}/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement.`,
       `- [US sourcing standard](${API_SITE}/us-peptides): the public 100-point standard and the ${supplierCount} scored against it.`,
       `- [Source index](${API_SITE}/sources): compounds with a ranked field of sources, tiered by evidence.`,
       `- Per-compound source pages at ${API_SITE}/sources/{slug}: ${sourceSlugs.join(', ')}.`,

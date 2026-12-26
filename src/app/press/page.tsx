@@ -506,7 +506,7 @@ export default function PressPage() {
                 Commission +0
               </span>
               <p className="text-[13.5px] leading-relaxed text-ink/60">
-                No supplier pays us a commission or buys a placement, so nothing but published evidence moves a score. Accurate
+                No supplier pays us a commission or buys a placement, so only published testing evidence and policies move a score. Accurate
                 pages rank the most transparent source first because it earned it - no thumb on the
                 scale.{' '}
                 <Link href="/methodology" className="text-accent underline underline-offset-2">

@@ -59,7 +59,7 @@ export default function AdminReferralsPage() {
   const view = state.status === 'loaded' ? toDashboardView(state.stats) : null
 
   // "Record a sale" form — feeds the import endpoint for partners who report
-  // sales in their own dashboard (ABSIM, Paramount, Amino Club) rather than via
+  // sales in their own dashboard (ABSIM, Paramount) rather than via
   // the S2S postback.
   const [form, setForm] = useState({ vendor: '', orderId: '', amount: '', product: '' })
   const [submitting, setSubmitting] = useState(false)

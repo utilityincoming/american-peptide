@@ -257,7 +257,7 @@ export default async function HomePage() {
           <section aria-labelledby="home-sourcing">
             <h2 id="home-sourcing" className="text-2xl font-semibold tracking-tight">The US sourcing standard</h2>
             <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
-              See how supplier listings are assessed against published lab evidence, including sequence traceability and testing.
+              See how US suppliers are scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish.
             </p>
             <SourcingStandardPreview />
             <Link href="/us-peptides" className={`${textLink} mt-2`}>Explore the standard <ArrowRight aria-hidden="true" className="size-4" /></Link>

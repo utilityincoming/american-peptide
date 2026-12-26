@@ -414,7 +414,7 @@ export default function ImmunePeptidesPage() {
       <section className="mx-auto max-w-5xl px-6 pb-16 md:px-10">
         <h2 className="mb-2 text-lg font-semibold tracking-tight">Where to source</h2>
         <p className="mb-5 text-sm text-ink-subtle">
-          Trust-ranked vendors for immune-cluster compounds — ordered by purity documentation, not commission.
+          Vendors for immune-cluster compounds, ordered by stated testing evidence and buyer-protection policies, not commission.
         </p>
         <SourcingCard slugs={['thymosin-alpha-1', 'll-37', 'kpv']} accent="var(--accent-blue)" />
       </section>

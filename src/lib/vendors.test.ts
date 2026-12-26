@@ -16,8 +16,16 @@ import {
   vendorsByTier,
   vendorsRanked,
   coveredByBroadCatalog,
+  certificateCaveat,
+  CERTIFICATES_NOT_VERIFIED,
+  listedPeptides,
+  POLICY_POINTS,
+  TESTING_POINTS,
+  UNSOURCED_SLUGS,
+  VENDOR_TIERS,
   type Vendor,
 } from '@/lib/vendors'
+import { FIXTURE_VENDOR } from '@/lib/fixtures/vendor'
 
 // The trust score drives the affiliate ranking on /us-peptides — the single
 // monetization-critical number on the site. These tests pin the weights, the
@@ -48,14 +56,23 @@ describe('TRUST_WEIGHTS', () => {
     const sum = Object.values(TRUST_WEIGHTS).reduce((a, b) => a + b, 0)
     expect(sum).toBe(100)
   })
+
+  it('splits into 45 testing points and 55 policy points', () => {
+    expect([TESTING_POINTS, POLICY_POINTS]).toEqual([45, 55])
+    expect(TESTING_POINTS + POLICY_POINTS).toBe(100)
+  })
 })
 
 describe('trustScore', () => {
   it('scores the two live vendors to their published values', () => {
-    const amino = VENDORS.find((v) => v.id === 'amino-club')!
+    const paramount = VENDORS.find((v) => v.id === 'paramount-peptides')!
     const absim = VENDORS.find((v) => v.id === 'absim-peptides')!
-    expect(trustScore(amino)).toBe(75)
+    expect(trustScore(paramount)).toBe(70)
     expect(trustScore(absim)).toBe(40)
+  })
+
+  it('scores full testing evidence plus a reship policy at 75', () => {
+    expect(trustScore(FIXTURE_VENDOR)).toBe(75)
   })
 
   it('returns 0 with no transparency signals and 100 with all', () => {
@@ -99,6 +116,47 @@ describe('vendorTier', () => {
     expect(vendorTier(mkVendor({ trust: all }))).toBe('documented')
     expect(vendorTier(mkVendor({ trust: { ...mkVendor().trust, coaOnFile: true } }))).toBe('claimed')
     expect(vendorTier(mkVendor())).toBe('unvetted')
+  })
+})
+
+it('labels the top tier as the supplier\'s own statement', () => {
+  const top = VENDOR_TIERS.find((t) => t.id === 'documented')!
+  expect(top.label).toBe('Publishes per-batch COAs')
+  expect(top.blurb).toBe('Says it publishes third-party certificates by batch. We have not verified them independently.')
+})
+
+describe('compounds with no supplier listed', () => {
+  it.each(['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide'])('%s has no vendors', (slug) => {
+    expect(UNSOURCED_SLUGS).toContain(slug)
+    // Paramount's record lists it, so the empty result comes from the constant.
+    expect(VENDORS.some((v) => v.peptides.includes(slug))).toBe(true)
+    expect(getVendorsForPeptide(slug)).toEqual([])
+    for (const v of VENDORS) expect(listedPeptides(v)).not.toContain(slug)
+  })
+
+  it('covers exactly those four and leaves every other listing alone', () => {
+    expect(UNSOURCED_SLUGS).toHaveLength(4)
+    const paramount = VENDORS.find((v) => v.id === 'paramount-peptides')!
+    expect(listedPeptides(paramount)).toHaveLength(13)
+    for (const slug of listedPeptides(paramount)) expect(getVendorsForPeptide(slug)).toContain(paramount)
+    expect(listedPeptides(FIXTURE_VENDOR)).toBe('all')
+  })
+})
+
+describe('certificateCaveat', () => {
+  it('holds until a source review records a certificate we opened', () => {
+    expect(certificateCaveat(mkVendor())).toBe(CERTIFICATES_NOT_VERIFIED)
+    const review = { checkedAt: '2026-12-16', finding: '' }
+    expect(certificateCaveat(mkVendor({ sourceReview: { ...review, certificatesChecked: false } }))).toBe('Certificates not verified')
+    expect(certificateCaveat(mkVendor({ sourceReview: { ...review, certificatesChecked: true } }))).toBeNull()
+  })
+
+  it('applies to every live vendor: no recorded finding shows an opened certificate', () => {
+    expect(VENDORS.map((v) => [v.id, v.sourceReview?.certificatesChecked])).toEqual([
+      ['absim-peptides', false],
+      ['paramount-peptides', false],
+      ['peptide-pro', false],
+    ])
   })
 })
 

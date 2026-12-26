@@ -1,10 +1,30 @@
-import { describe, it, expect } from 'vitest'
-import { recordBotClick, recordReferralClick, getReferralStats } from './referrals'
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { clientIp } from './agent-quota'
+import { FIXTURE_VENDOR } from './fixtures/vendor'
+
+// Counted against a fixture vendor added to the live data. The mock is applied
+// before a fresh import because the suite runs with isolate: false.
+let recordBotClick: typeof import('./referrals').recordBotClick
+let recordReferralClick: typeof import('./referrals').recordReferralClick
+let getReferralStats: typeof import('./referrals').getReferralStats
+
+beforeAll(async () => {
+  vi.resetModules()
+  vi.doMock('@/lib/vendors', async (orig) => {
+    const real = await orig<typeof import('@/lib/vendors')>()
+    return { ...real, VENDORS: [...real.VENDORS, FIXTURE_VENDOR] }
+  })
+  ;({ recordBotClick, recordReferralClick, getReferralStats } = await import('./referrals'))
+})
+
+afterAll(() => {
+  vi.doUnmock('@/lib/vendors')
+  vi.resetModules()
+})
 
 describe('recordBotClick keeps bots out of human referral counts', () => {
   it('increments botClicks, not allTime, and shows in totals', async () => {
-    const vendorId = 'amino-club'
+    const vendorId = FIXTURE_VENDOR.id
     const before = await getReferralStats(1)
     const v0 = before.vendors.find((v) => v.id === vendorId)!
     const baseHuman = v0.allTime

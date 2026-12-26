@@ -16,8 +16,9 @@
 //     in ./index.ts.
 //   • lib/vendors.ts (VendorTier: documented | claimed | unvetted) — a
 //     VENDOR-level trust band. It maps onto CLAIM tiers: a `documented` vendor
-//     backs a `third_party` purity claim, a `claimed` vendor a `vendor_reported`
-//     one, an `unvetted` one only `community` signal. Wiring that bridge is the
+//     that names its lab backs a `third_party` purity claim; a `documented` one
+//     that does not, or a `claimed` one, a `vendor_reported` claim; an `unvetted`
+//     one only `community` signal. Wiring that bridge is the
 //     GHK-Cu aggregator step; this scaffold does not touch vendors.ts.
 //   • /learn/evidence-hierarchy — a study-DESIGN ladder (in vitro → Phase 3 →
 //     approval). That is a DIFFERENT axis from provenance tier; don't conflate.

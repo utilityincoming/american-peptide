@@ -30,6 +30,7 @@ import {
   getResearchAreaBySlug,
 } from '@/lib/research-areas'
 import { VENDORS, type Vendor } from '@/lib/vendors'
+import { FIXTURE_VENDOR } from '@/lib/fixtures/vendor'
 import { RECON_PRESETS, RECON_PRESETS_CURATED_AT } from '@/lib/reconstitution-presets'
 import {
   checkNormativeClaimRules,
@@ -251,26 +252,29 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     expect(reconcileCompoundSources(slug).identityClaims).toEqual([])
   })
 
-  it('reconciles GHK-Cu across 3P and VEN vendor tiers without treating vendor statements as dated evidence', () => {
+  it('reconciles GHK-Cu vendors as vendor-reported, since none names its lab, without treating vendor statements as dated evidence', () => {
     const ghk = reconcileCompoundSources('ghk-cu')
     expect(ghk.isReconciled).toBe(true)
     expect(ghk.hasSourcingPage).toBe(true)
     expect(ghk.identityTier).toBeNull()
     expect(ghk.identityClaims).toEqual([])
-    expect(ghk.topSourceTier).toBe('third_party')
+    expect(ghk.topSourceTier).toBe('vendor_reported')
     expect(ghk.sourcingFloor).toBeNull()
-    expect(ghk.tierCounts).toEqual({
-      third_party: 1,
-      vendor_reported: 1,
-    })
+    expect(ghk.tierCounts).toEqual({ vendor_reported: 2 })
+    expect(ghk.sources.map((s) => s.vendor.id)).toEqual(['paramount-peptides', 'absim-peptides'])
   })
 
   it('lets any compound opt into 3P / VEN / COMM badges via verified vendor records while keeping unreconciled compounds cleanly unpopulated', () => {
     // Per-lot certificates cannot certify a whole vendor.
+    const igf = reconcileCompoundSources('igf-1-lr3')
+    expect(igf.isReconciled).toBe(true)
+    expect(igf.sourcingFloor).toBeNull()
+    expect(igf.tierCounts).toEqual({ vendor_reported: 1 })
+
+    // A compound we name no supplier for reconciles to nothing.
     const cagri = reconcileCompoundSources('cagrilintide')
-    expect(cagri.isReconciled).toBe(true)
-    expect(cagri.sourcingFloor).toBeNull()
-    expect(cagri.tierCounts).toEqual({ third_party: 1 })
+    expect(cagri.isReconciled).toBe(false)
+    expect(cagri.sources).toEqual([])
 
     // Unreconciled reference-only compound (e.g. insulin / secretin) stays cleanly unpopulated
     const secretin = reconcileCompoundSources('secretin')
@@ -322,6 +326,7 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
         peptides: ['ghk-cu'],
         shipsTo: ['us'],
         trust: {
+          namedLab: 'Fixture Analytical',
           coaOnFile: true,
           thirdPartyTested: true,
           perBatchTesting: true,
@@ -355,6 +360,33 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     expect(dated.sourcingFloor?.floor).toBe('vendor_reported')
     expect(dated.purityClaims).toHaveLength(1)
     expect(validateClaim(dated.purityClaims[0])).toEqual([])
+  })
+})
+
+describe('third_party provenance', () => {
+  it('requires a named lab as well as per-batch third-party COAs', () => {
+    const named = vendorPurityClaim(FIXTURE_VENDOR)
+    expect(named.tier).toBe('third_party')
+    expect(named.provenance.source_type).toBe('assay')
+
+    for (const namedLab of [undefined, '']) {
+      const unnamed = vendorPurityClaim({ ...FIXTURE_VENDOR, trust: { ...FIXTURE_VENDOR.trust, namedLab } })
+      expect(unnamed.tier).toBe('vendor_reported')
+      expect(unnamed.provenance.source_type).toBe('vendor')
+      expect(unnamed.provenance.method).toBe('vendor-stated purity')
+      expect(unnamed.scope_note).toBe(SCOPE_NOTES.vendor_reported)
+    }
+  })
+
+  it('is not granted by a named lab alone', () => {
+    const trust = { ...FIXTURE_VENDOR.trust, perBatchTesting: false }
+    expect(vendorPurityClaim({ ...FIXTURE_VENDOR, trust }).tier).toBe('vendor_reported')
+  })
+
+  it('is granted to a live vendor only when its record names the lab', () => {
+    for (const v of VENDORS) {
+      if (!v.trust.namedLab) expect(vendorPurityClaim(v).tier, v.id).not.toBe('third_party')
+    }
   })
 })
 
@@ -507,10 +539,11 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
   it('withholds unsupported numeric purity on source comparisons and class cards', () => {
     const comparison = renderToStaticMarkup(createElement(SourceComparison, { slug: 'ghk-cu' }))
     const card = renderToStaticMarkup(createElement(SourcingCard, { slugs: ['ghk-cu'] }))
-    expect(comparison).toContain('Lot-specific certificate')
-    expect(comparison).toContain('Undated certificate')
+    expect(comparison.replace(/<[^>]+>/g, '')).toContain('Supplier states: Lot-specific certificate')
+    expect(comparison.replace(/<[^>]+>/g, '')).toContain('Supplier states: Undated certificate')
     expect(comparison).toContain('Website check')
-    expect(card).toContain('Independent HPLC/MS testing')
+    expect(card).toContain('Supplier states independent HPLC/MS testing')
+    expect(comparison).toContain('States independent HPLC/MS')
     for (const html of [comparison, card]) {
       const text = html.replace(/<[^>]+>/g, ' ')
       expect(text).not.toMatch(/(?:Listed purity|Stated purity|Purity evidence)\s*≥?\s*\d+(?:\.\d+)?\s*%/i)
@@ -533,7 +566,6 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
       expect(vendor.blurb, id).not.toMatch(/\d(?:[.,]\d+)?\s*%\s*(?:HPLC\s+)?purity/i)
     }
     expect(reviewQueue.certificates).toEqual([
-      { vendor: 'amino-club', status: 'Lot-specific certificate' },
       { vendor: 'absim-peptides', status: 'Undated certificate' },
       { vendor: 'paramount-peptides', status: 'Lot-specific certificate' },
       { vendor: 'peptide-pro', status: 'Lot-specific certificate' },

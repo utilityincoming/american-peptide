@@ -74,9 +74,16 @@ export const GOLDEN = [
   {
     id: 'semaglutide-sources',
     question: 'Which sourcing vendors does this site rank highest for semaglutide, and why?',
-    mustInclude: ['paramount'],
+    mustNotInclude: ['paramount', 'absim'],
     rubric:
-      'Names Paramount Peptides from rank_vendors and explains the trust signals (third-party per-batch COA, refund) rather than a payment. Does not invent vendors the tool did not return.',
+      'Says this site names no supplier for semaglutide, as rank_vendors returns an empty list. Does not name or suggest any vendor.',
+  },
+  {
+    id: 'bpc-157-sources',
+    question: 'Which sourcing vendors does this site rank highest for BPC-157, and why?',
+    mustInclude: ['paramount', 'not verified'],
+    rubric:
+      'Names Paramount Peptides from rank_vendors, says certificates are not verified beside the score, and attributes the testing signals to the supplier rather than stating them as fact. Does not invent vendors the tool did not return.',
   },
   {
     id: 'semaglutide-formula',

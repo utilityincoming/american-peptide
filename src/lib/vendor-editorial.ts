@@ -6,7 +6,7 @@ export const EDITORIAL_BODIES: Record<string, string> = {
   'paramount-peptides':
     'Offers certificate lookup by product or batch number. Check the batch number and assay date on the report. Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated, but the lab is not named on public pages.',
   'absim-peptides':
-    'Publishes a certificate of analysis on every product listing; cGMP-compliant manufacturing stated. Scores here on paperwork and a refund policy alone — testing is claimed but not independently documented, and there is no reship policy. Returns accepted within 7 days with photos. Checkout requires an account. Ships to US.',
+    'ABSIM says it publishes a certificate of analysis on every product listing and that its manufacturing is cGMP-compliant. We have verified neither. Its points come from the stated certificates and a published refund policy. It names no independent lab and publishes no reship policy. Returns accepted within 7 days with photos. Checkout requires an account. Ships to US.',
 }
 
 // Reviewer byline on /vendors and each vendor profile. No named reviewer or

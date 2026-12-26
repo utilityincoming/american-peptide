@@ -28,7 +28,15 @@ import {
   timeToSteadyState,
 } from '@/lib/pharmacokinetics'
 import { reconstitute, solveWaterForDraw } from '@/lib/reconstitution'
-import { getVendorsForPeptide, hasSourcingPage, trustScore, vendorTier } from '@/lib/vendors'
+import {
+  certificateCaveat,
+  getVendorsForPeptide,
+  hasSourcingPage,
+  trustScore,
+  UNSOURCED_SLUGS,
+  vendorTier,
+  VENDOR_TIERS,
+} from '@/lib/vendors'
 import { currentPurity } from '@/lib/evidence/from-vendors'
 import { API_SITE } from '@/lib/catalog-api'
 
@@ -646,7 +654,8 @@ export function computeVendorRank(input: Record<string, unknown>): string {
   const vendors = getVendorsForPeptide(peptide.slug).slice(0, 5).map((v) => ({
     name: v.name,
     trustScore: trustScore(v),
-    tier: vendorTier(v),
+    certificates: certificateCaveat(v) ?? 'Certificate checked',
+    tier: VENDOR_TIERS.find((t) => t.id === vendorTier(v))!.label,
     purityPct: currentPurity(v) ?? null,
     coaOnFile: v.trust.coaOnFile,
     thirdPartyTested: v.trust.thirdPartyTested,
@@ -656,7 +665,9 @@ export function computeVendorRank(input: Record<string, unknown>): string {
   return JSON.stringify({
     source: 'vendor-trust',
     scope_note: CANONICAL_CALC_SCOPE_NOTE,
-    note: 'Ranked by published transparency signals only. Not a quality guarantee and not ordered by commission.',
+    note: UNSOURCED_SLUGS.includes(peptide.slug)
+      ? 'This site names no supplier for this compound. Do not suggest one.'
+      : 'Ranked by published transparency signals only. The testing fields are what each supplier states, not our findings. Quote the certificates field beside any score. Not a quality guarantee and not ordered by commission.',
     name: peptide.name,
     slug: peptide.slug,
     sourcesPage: hasSourcingPage(peptide.slug) ? `${API_SITE}/sources/${peptide.slug}` : null,

@@ -16,7 +16,8 @@ import { breadcrumbJsonLd } from '@/lib/schema'
 import { CATALOG_COUNT, LISTED_PEPTIDES } from '@/lib/peptides'
 import { catalogVerification } from '@/lib/catalog-verification'
 import { PUBCHEM_VERIFIED } from '@/lib/verification'
-import { VENDOR_TIERS, TRUST_WEIGHTS, type VendorTier } from '@/lib/vendors'
+import { POLICY_POINTS, TESTING_POINTS, TRUST_WEIGHTS, VENDOR_TIERS } from '@/lib/vendors'
+import { bandClaimTier } from '@/lib/evidence/from-vendors'
 import { TierBadge, EvidenceFloor } from '@/components/evidence'
 import {
   molecularWeightClaim,
@@ -84,7 +85,7 @@ const PILLARS = [
     icon: <Scale className="h-4 w-4" />,
     color: 'var(--accent-indigo)',
     label: 'Sources ranked by trust',
-    desc: 'Where-to-source listings are ordered by verifiable transparency signals — third-party COAs, per-batch testing, published policies.',
+    desc: 'Where-to-source listings are ordered by what each supplier publishes: testing evidence, and reship and refund policies.',
     stat: 'Scores are never for sale',
   },
   {
@@ -156,7 +157,7 @@ export default function MethodologyPage() {
             AmericanPeptide is built as a trust layer for research peptides — not a
             storefront. Three commitments hold the whole thing together: catalog
             chemistry is cross-referenced against public records, sources are
-            ranked only by verifiable transparency, and every claim stays
+            ranked only by what they publish, and every claim stays
             research-grade. Here is exactly how each one works.
           </p>
         </div>
@@ -241,8 +242,9 @@ export default function MethodologyPage() {
                 AmericanPeptide does not sell peptides. It points researchers to
                 external vendors — and the ranking is the whole product. Every
                 vendor earns a transparent 0&ndash;100 trust score derived{' '}
-                <em>only</em> from verifiable transparency signals — weighted
-                toward what actually protects a buyer. Fulfillment and recourse
+                <em>only</em> from what it publishes: {TESTING_POINTS} points for testing
+                evidence and {POLICY_POINTS} points for buyer-protection policies. The
+                testing points rest on the vendor&rsquo;s own statements. Fulfillment and recourse
                 (reship on loss, a refund policy) count for more than lab
                 paperwork: a published COA is by now a market-standard marketing
                 signal, and per-lot matching isn&rsquo;t the fraud shield it&rsquo;s
@@ -325,9 +327,9 @@ export default function MethodologyPage() {
                 not by how confident it sounds. That scale runs under the whole
                 site, and it is shared with our sister reference, peptidehormone.com.
                 A molecular weight confirmed against PubChem is <em>reference</em>-grade.
-                An independently documented vendor backs a <em>third-party</em> purity
-                claim; a vendor that only states its own numbers backs a{' '}
-                <em>vendor-reported</em> one. Six tiers, strongest to weakest:
+                A vendor that publishes per-batch COAs and names the lab behind them backs
+                a <em>third-party</em> purity claim; a vendor that names no lab, or only
+                states its own numbers, backs a <em>vendor-reported</em> one. Six tiers, strongest to weakest:
               </p>
             </div>
             <ClaimTierScale />
@@ -426,19 +428,11 @@ const CLAIM_TIER_GLOSS: Record<Tier, string> = {
   preclinical:
     'Peer-reviewed non-human or in-vitro data — the rodent and cell-culture work behind most research peptides.',
   third_party:
-    "An independent lab's assay, methods disclosed — the per-batch COA a documented vendor publishes.",
+    "An independent lab's assay, methods disclosed — a per-batch COA from a lab the vendor names.",
   vendor_reported:
     "A supplier's own claim about its own product, reproduced as reported — a claimed vendor's stated purity.",
   community:
     'Aggregated user-reported signal — protocol conventions, subjective effects, dosing folklore.',
-}
-
-// How the vendor trust bands (lib/vendors.ts) land on the claim scale — the
-// bridge the GHK-Cu source aggregator will formalize.
-const VENDOR_TIER_TO_CLAIM: Record<VendorTier, Tier> = {
-  documented: 'third_party',
-  claimed: 'vendor_reported',
-  unvetted: 'community',
 }
 
 function demoClaim(field: string, tier: Tier, kind: Claim['estimate_kind']): Claim {
@@ -515,10 +509,15 @@ function ClaimTierScale() {
           </p>
           <ul className="space-y-1.5">
             {VENDOR_TIERS.map((v) => (
-              <li key={v.id} className="flex items-center gap-2 text-[13px] text-ink/60">
+              <li key={v.id} className="flex flex-wrap items-center gap-2 text-[13px] text-ink/60">
                 <span className="w-40 shrink-0">{v.label}</span>
                 <span className="text-ink-subtle">→</span>
-                <TierBadge tier={VENDOR_TIER_TO_CLAIM[v.id]} />
+                <TierBadge tier={bandClaimTier(v.id, false)} />
+                {bandClaimTier(v.id, true) !== bandClaimTier(v.id, false) && (
+                  <span className="inline-flex items-center gap-2 text-ink-subtle">
+                    or, with a named lab, <TierBadge tier={bandClaimTier(v.id, true)} />
+                  </span>
+                )}
               </li>
             ))}
           </ul>

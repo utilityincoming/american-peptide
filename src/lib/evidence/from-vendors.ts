@@ -28,15 +28,19 @@ import {
 // invented score. `trustScore` is not discarded: it remains the WITHIN-tier sort
 // key (§6 — rank by tier weight first, value/score second).
 
-const VENDOR_TIER_TO_CLAIM: Record<VendorTier, Tier> = {
-  documented: 'third_party', // publishes an independent, per-batch COA
-  claimed: 'vendor_reported', // states its own testing, not independently confirmed
-  unvetted: 'community', // no verifiable transparency signal to place higher
+/**
+ * The claim tier a transparency band can back. `third_party` provenance needs a
+ * lab to attribute the assay to, so per-batch COAs from an unnamed lab stay the
+ * supplier's own claim.
+ */
+export function bandClaimTier(band: VendorTier, namesLab: boolean): Tier {
+  if (band === 'unvetted') return 'community' // no transparency signal to place higher
+  return band === 'documented' && namesLab ? 'third_party' : 'vendor_reported'
 }
 
-/** The claim tier a vendor's purity figure earns from its transparency band. */
+/** The claim tier a vendor's purity figure earns from its band and named lab. */
 export function vendorClaimTier(v: Vendor): Tier {
-  return VENDOR_TIER_TO_CLAIM[vendorTier(v)]
+  return bandClaimTier(vendorTier(v), Boolean(v.trust.namedLab))
 }
 
 /** A lot-specific certificate cannot supply a date for the entire vendor. */
@@ -112,7 +116,6 @@ export interface ReconciledVendorSource {
 
 export interface ReconciledTierBand {
   band: VendorTierMeta
-  claimTier: Tier
   sources: ReconciledVendorSource[]
 }
 
@@ -128,7 +131,7 @@ export interface CompoundSourceReconciliation {
   identityTier: Tier | null
   /** Reconciled vendor purity claims sorted by tier weight then trustScore. */
   sources: ReconciledVendorSource[]
-  /** Reconciled sources grouped by vendor transparency band (`3P` → `VEN` → `COMM`). */
+  /** Reconciled sources grouped by vendor transparency band (documented → claimed → unvetted). */
   groups: ReconciledTierBand[]
   /** Dated sourcing claims eligible for the evidence floor. */
   purityClaims: Claim[]
@@ -189,7 +192,6 @@ export function reconcileCompoundSources(
     const bandSources = sources.filter((s) => s.band === band.id)
     return {
       band,
-      claimTier: VENDOR_TIER_TO_CLAIM[band.id],
       sources: bandSources,
     }
   }).filter((g) => g.sources.length > 0)

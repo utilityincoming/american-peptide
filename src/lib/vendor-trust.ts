@@ -47,6 +47,11 @@ export const TRUST_WEIGHTS = {
   perBatchTesting: 10,
 } as const
 
+/** How the 100 points split: testing evidence vs buyer-protection policies. */
+export const TESTING_POINTS =
+  TRUST_WEIGHTS.thirdPartyTested + TRUST_WEIGHTS.coaOnFile + TRUST_WEIGHTS.perBatchTesting
+export const POLICY_POINTS = TRUST_WEIGHTS.reshipPolicy + TRUST_WEIGHTS.refundPolicy
+
 /** 0–100 trust score from a vendor's transparency signals. */
 export function trustScore(v: { trust: VendorTrust }): number {
   const t = v.trust

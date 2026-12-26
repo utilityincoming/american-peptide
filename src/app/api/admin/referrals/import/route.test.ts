@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { NextRequest } from 'next/server'
+import { FIXTURE_VENDOR } from '@/lib/fixtures/vendor'
 
 // No vendor has a live affiliate deal any more (see src/lib/vendors.ts), so the
-// reporting path is exercised against a copy of the data with amino-club switched on.
+// reporting path is exercised against the live data plus an active fixture vendor.
 // The suite runs with isolate: false, so the mock is applied before a fresh
 // import of the route rather than hoisted (a hoisted vi.mock is ignored when an
 // earlier file in the same worker already loaded @/lib/vendors).
@@ -16,9 +17,10 @@ beforeAll(async () => {
     const real = await orig<typeof import('@/lib/vendors')>()
     return {
       ...real,
-      VENDORS: real.VENDORS.map((v) =>
-        v.id === 'amino-club' ? { ...v, affiliate: { active: true, trackedPath: '/go/amino-club', url: v.url } } : v,
-      ),
+      VENDORS: [
+        ...real.VENDORS,
+        { ...FIXTURE_VENDOR, affiliate: { active: true, trackedPath: '/go/fixture-labs', url: FIXTURE_VENDOR.url } },
+      ],
     }
   })
   ;({ POST } = await import('./route'))
@@ -45,7 +47,7 @@ const uniq = () => `imp-${Math.random().toString(36).slice(2)}`
 
 describe('POST /api/admin/referrals/import', () => {
   it('records valid rows, dedupes re-imports, and reflects in stats', async () => {
-    const vendorId = 'amino-club'
+    const vendorId = 'fixture-labs'
     const orderId = uniq()
 
     const before = await getReferralStats(1)
@@ -69,8 +71,8 @@ describe('POST /api/admin/referrals/import', () => {
     const good = uniq()
     const res = await POST(
       post([
-        { vendor: 'amino-club', orderId: good, amount: '10' },
-        { vendor: 'amino-club', orderId: uniq(), amount: 'free' }, // bad amount
+        { vendor: 'fixture-labs', orderId: good, amount: '10' },
+        { vendor: 'fixture-labs', orderId: uniq(), amount: 'free' }, // bad amount
         { vendor: 'no-such-vendor', orderId: uniq(), amount: '5' }, // unknown vendor
       ]),
     )

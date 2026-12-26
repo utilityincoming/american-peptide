@@ -14,11 +14,14 @@ import {
   Package,
 } from 'lucide-react'
 import {
+  certificateCaveat,
   getVendor,
+  listedPeptides,
   vendorsRanked,
   trustScore,
   vendorTier,
   trustSignals,
+  signalEvidence,
   hasSourcingPage,
   VENDOR_TIERS,
   type Vendor,
@@ -45,13 +48,20 @@ export async function generateMetadata({
   const { id } = await params
   const v = getVendor(id)
   if (!v) return {}
-  const score = trustScore(v)
   const path = `/vendors/${v.id}`
+  // The score travels to search results and share cards without its caveat, so
+  // it appears there only once we have opened one of the vendor's certificates.
+  const caveat = certificateCaveat(v)
+  const scored = `${trustScore(v)}/100`
+  const basis = 'the testing evidence and buyer-protection policies it publishes'
+  const description = caveat
+    ? `An independent review of ${v.name}, based on ${basis}. ${caveat}.`
+    : `An independent review of ${v.name}, scored ${scored} on ${basis}.`
   return {
-    // Every profile keeps its score in the title, even past the 60-character
-    // SERP budget fitTitle enforces elsewhere, so profiles read alike.
-    title: `${v.name} Review — Trust Score ${score}/100`,
-    description: `An independent review of ${v.name}, scored ${score}/100 on published lab evidence and policies.`,
+    // A scored title may pass the 60-character SERP budget fitTitle enforces
+    // elsewhere, so profiles read alike.
+    title: caveat ? `${v.name} Review` : `${v.name} Review — Trust Score ${scored}`,
+    description,
     alternates: { canonical: `${SITE}${path}` },
     keywords: [
       `${v.name} review`,
@@ -64,15 +74,15 @@ export async function generateMetadata({
     ],
     openGraph: {
       images: [SITE_SHARE_IMAGE],
-      title: `${v.name} Review — Scored ${score}/100 on the Standard`,
-      description: `An independent review of ${v.name}, scored ${score}/100 on published lab evidence and policies.`,
+      title: caveat ? `${v.name} Review` : `${v.name} Review — Scored ${scored} on the Standard`,
+      description,
       url: `${SITE}${path}`,
       type: 'article',
     },
     twitter: {
       card: 'summary_large_image',
       title: `${v.name} Review | AmericanPeptide.com`,
-      description: `${v.name} scored ${score}/100 on our published transparency Standard.`,
+      description,
     },
   }
 }
@@ -93,19 +103,21 @@ export default async function VendorReviewPage({
   const tier = vendorTier(v)
   const tierMeta = VENDOR_TIERS.find((t) => t.id === tier)!
   const signals = trustSignals(v)
+  const caveat = certificateCaveat(v)
   const reviewed = reviewedMonth(v.sourceReview?.checkedAt)
 
   // Data-driven verdict — composed from what the vendor actually earns, so a new
   // vendor gets an honest summary without hand-written prose. The per-vendor
   // nuance lives in v.notes, which is authored from their own published terms.
-  const verdictLead = `${v.name} scores ${score} of 100 on our Standard, placing it in the ${tierMeta.label} tier. ${v.blurb}`
+  const verdictLead = `${v.name} scores ${score} of 100 on our Standard${caveat ? ` (${caveat.toLowerCase()})` : ''}, placing it in the “${tierMeta.label}” tier. ${v.blurb}`
 
   // Compounds it carries: broad-catalog vendors ('all') get a framing + catalog
   // link; explicit lists render as monograph chips, sourcing pages flagged.
+  const listed = listedPeptides(v)
   const carried =
-    v.peptides === 'all'
+    listed === 'all'
       ? null
-      : v.peptides
+      : listed
           .map((slug) => ({ slug, p: getPeptideBySlug(slug) }))
           .filter((x): x is { slug: string; p: NonNullable<typeof x.p> } => Boolean(x.p))
 
@@ -124,13 +136,18 @@ export default async function VendorReviewPage({
       name: 'AmericanPeptide.com',
       url: SITE,
     },
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: score,
-      bestRating: 100,
-      worstRating: 0,
-      alternateName: tierMeta.label,
-    },
+    // No machine-readable rating until we have opened one of its certificates.
+    ...(caveat
+      ? {}
+      : {
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: score,
+            bestRating: 100,
+            worstRating: 0,
+            alternateName: tierMeta.label,
+          },
+        }),
     reviewBody: verdictLead,
     url: `${SITE}/vendors/${v.id}`,
     publisher: { '@type': 'Organization', name: 'AmericanPeptide.com', url: SITE },
@@ -189,7 +206,7 @@ export default async function VendorReviewPage({
               {verdictLead}
             </p>
             <p className="mt-4 text-sm text-ink-subtle">
-              {shippingLabel(v)} · <strong className="font-semibold text-ink">{score}/100</strong> · {tierMeta.label}
+              {shippingLabel(v)} · <strong className="font-semibold text-ink">{score}/100</strong> · {caveat && `${caveat} · `}{tierMeta.label}
             </p>
             <p className="mt-2 text-xs text-ink-subtle">
               Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
@@ -203,6 +220,7 @@ export default async function VendorReviewPage({
               <span className="text-lg font-medium text-ink-subtle">/100</span>
             </div>
             <p className="mt-1 text-[11px] uppercase tracking-wider text-ink-subtle">The Standard</p>
+            {caveat && <p className="mt-1 text-xs text-ink-muted">{caveat}</p>}
             <span className="mt-3 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1 text-[11px] font-medium text-accent">
               {tierMeta.label}
             </span>
@@ -228,7 +246,7 @@ export default async function VendorReviewPage({
         {/* Scorecard */}
         <section>
           <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-            How the {score}/100 breaks down
+            How the {score}/100 breaks down{caveat && ` · ${caveat}`}
           </h2>
           <p className="mb-5 text-sm leading-relaxed text-ink-subtle">
             Every point is earned from a transparency signal {v.name} publishes —
@@ -279,21 +297,11 @@ export default async function VendorReviewPage({
                       <Minus className="h-3.5 w-3.5 text-ink-subtle" strokeWidth={2.5} />
                     )}
                     {s.label}
-                    {!s.earned && (
-                      <span className="text-[10px] font-normal uppercase tracking-wide text-ink-subtle">
-                        · not published
-                      </span>
-                    )}
+                    <span className="text-[10px] font-normal uppercase tracking-wide text-ink-subtle">
+                      · {s.earned ? signalEvidence(v, s.key) : 'not published'}
+                    </span>
                   </p>
                   <p className="text-xs leading-relaxed text-ink-subtle">{s.body}</p>
-                  {v.id === 'amino-club' && (s.key === 'reshipPolicy' || s.key === 'refundPolicy') && (
-                    <p className="mt-1 text-xs">
-                      {s.key === 'reshipPolicy'
-                        ? 'Amino Club offers free reshipment for packages lost in transit.'
-                        : 'The FAQ offers a damage replacement and excludes research panel refunds. A general money-back guarantee could not be verified.'}
-                      {' '}<a className="underline" href="https://www.aminoclub.com/us">Merchant policy, reviewed December 1, 2026</a>
-                    </p>
-                  )}
                 </div>
               </div>
             ))}
@@ -307,7 +315,7 @@ export default async function VendorReviewPage({
               <span className="mt-1 block">{v.sourceReview.finding}</span>
             </span>
           )}
-          <strong>{certificate}.</strong>{' '}
+          <strong>{caveat && v.trust.coaOnFile && 'Supplier states: '}{certificate}.</strong>{' '}
           {certificate === 'Lot-specific certificate' && 'A report covers one batch. Match the lot number and issue date before interpreting its results.'}
           {certificate === 'Undated certificate' && 'The report has no verified issue date. Its recency is unknown.'}
           {certificate === 'No certificate on file' && 'We have no report on file to substantiate a purity claim.'}
@@ -406,7 +414,7 @@ export default async function VendorReviewPage({
           AmericanPeptide.com is not a store, a manufacturer, or a medical provider.
           No commission and no paid placement; the score is earned from published
           signals only. Trust flags are set from the vendor&rsquo;s own published
-          claims and verifiable report numbers, not from personal inspection.
+          claims, not from personal inspection.
         </section>
       </div>
     </div>
@@ -435,7 +443,9 @@ function VendorRow({ v }: { v: Vendor }) {
         <p className="text-sm font-semibold text-ink/85 transition-colors group-hover:text-ink">
           {v.name}
         </p>
-        <p className="truncate text-xs text-ink-subtle">{tierMeta.label}</p>
+        <p className="text-xs text-ink-subtle">
+          {[certificateCaveat(v), tierMeta.label].filter(Boolean).join(' · ')}
+        </p>
       </div>
       <ArrowRight className="h-4 w-4 shrink-0 text-ink-subtle transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
     </Link>

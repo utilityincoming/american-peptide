@@ -171,7 +171,8 @@ signal. It maps onto the *claim* tier of the purity figure that vendor can back:
 
 | Vendor band  | Purity claim tier | Because                                        |
 |--------------|-------------------|------------------------------------------------|
-| `documented` | `third_party`     | publishes an independent, per-batch COA        |
+| `documented`, lab named (`trust.namedLab`) | `third_party` | says it publishes per-batch COAs and names the lab that ran them |
+| `documented`, lab not named | `vendor_reported` | no lab to attribute the assay to |
 | `claimed`    | `vendor_reported` | states its own testing, not independently confirmed |
 | `unvetted`   | `community`       | no verifiable transparency signal to place higher   |
 

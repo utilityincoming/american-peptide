@@ -1,6 +1,6 @@
 import { Check, Info } from 'lucide-react'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
-import { isAffiliate } from '@/lib/vendors'
+import { certificateCaveat, isAffiliate } from '@/lib/vendors'
 import { shippingLabel } from '@/components/VendorDirectory'
 import VendorOutbound from '@/components/VendorOutbound'
 import { certificateStatus, currentPurity, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
@@ -9,7 +9,7 @@ import { TierBadge } from '@/components/evidence'
 /**
  * The GHK-Cu aggregator's core surface, reusable for any compound: vendors that
  * carry `slug`, ranked STRICTLY by the provenance tier of their purity claim
- * (documented → third_party, claimed → vendor_reported, unvetted → community),
+ * (see bandClaimTier: third_party needs per-batch COAs AND a named lab),
  * with trustScore as the within-tier order. Placement is by tier, not commission
  * — the paid partner is disclosed inline at its honest tier, never pinned above
  * it. A missing COA date is surfaced rather than hidden, and read correctly: a
@@ -45,8 +45,8 @@ export default function SourceComparison({ slug }: { slug: string }) {
                 const purity = currentPurity(v)
                 const t = v.trust
                 const signals: string[] = []
-                if (t.thirdPartyTested) signals.push('Independent HPLC/MS')
-                if (t.perBatchTesting) signals.push('Per-batch COA')
+                if (t.thirdPartyTested) signals.push('States independent HPLC/MS')
+                if (t.perBatchTesting) signals.push('States per-batch COAs')
                 if (t.reshipPolicy) signals.push('Reship on loss')
                 if (t.refundPolicy) signals.push('Refund policy')
                 const affiliate = isAffiliate(v)
@@ -69,13 +69,16 @@ export default function SourceComparison({ slug }: { slug: string }) {
                         </div>
                         <p className="mt-0.5 text-xs leading-relaxed text-ink-subtle">{v.blurb}</p>
                       </div>
-                      <div className="shrink-0 text-right">
+                      <div className="shrink-0 sm:text-right">
                         <span
                           className="block text-[11px] tabular-nums text-ink-subtle"
                           title="Transparency score — the within-tier sort key"
                         >
                           {score}/100
                         </span>
+                        {certificateCaveat(v) && (
+                          <span className="block text-[11px] text-ink-muted">{certificateCaveat(v)}</span>
+                        )}
                         {ships && (
                           <span className="mt-0.5 block text-[10px] text-ink-subtle">{ships}</span>
                         )}
@@ -95,6 +98,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                       ) : (
                         <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
                           <Info className="h-3 w-3 shrink-0" strokeWidth={2} />
+                          {certificateCaveat(v) && t.coaOnFile && 'Supplier states: '}
                           {claim.provenance.retrieved_at ? 'Certificate needs review' : certificateStatus(v)}. Check the dated report for the specific lot.
                         </span>
                       )}
