@@ -130,7 +130,7 @@ Copy [`.env.example`](.env.example) to `.env.local` for Next.js. Standalone scri
 
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Set both for production-wide limits, quotas, metering, API keys, and lookup caching. Local fallback is per instance. Production logs a warning if either is missing. |
 | `ADMIN_SECRET`, `CRON_SECRET` | Required for the respective production admin and scheduled job endpoints. Each unlocks only its own endpoints: `CRON_SECRET` is not accepted by admin endpoints. |
-| `NEXT_PUBLIC_PLATFORM`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_REDIRECT_ORIGIN`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PRIVACY_EMAIL` | Optional build-time settings for the Android TWA, GA4, affiliate redirect origin, and public contact details. Set `NEXT_PUBLIC_PLATFORM=android` for the affiliate-free Play build. |
+| `NEXT_PUBLIC_PLATFORM`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_REDIRECT_ORIGIN`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PRIVACY_EMAIL` | Optional build-time settings for the Android TWA, GA4, `/go` redirect origin, and public contact details. Set `NEXT_PUBLIC_PLATFORM=android` for the reference-only Play build, which has no supplier listings. |
 | `ANDROID_PACKAGE_NAME`, `ANDROID_SHA256_FINGERPRINTS` | Digital Asset Links for the TWA. The default package is `com.americanpeptide.calculator`. Supply comma-separated signing certificate fingerprints to verify app links. |
 | `REFERRAL_POSTBACK_SECRET_<VENDOR_ID>` | Required only for a partner's signed conversion postbacks. |
 | `ORG_DIR`, `GSC_SITE_URL`, `GSC_SA_KEY_FILE`, `CATALOG_SMOKE_ORIGIN`, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CATALOG_REPORT_COMPLETENESS` | CLI and test settings. The drift check defaults to the sibling `american-peptide-org` checkout. Search Console reporting requires a service-account file and a property URL. |
@@ -177,7 +177,7 @@ scripts/                         # enrich, eval, evidence audit, org-drift check
 
 ## Deployment
 
-Optimized for **Vercel** (Analytics, Speed Insights, and Cron). Set the variables above in project settings. An Android TWA build targets the Play Store. Set `NEXT_PUBLIC_PLATFORM=android` so affiliate links stay off that build.
+Optimized for **Vercel** (Analytics, Speed Insights, and Cron). Set the variables above in project settings. An Android TWA build targets the Play Store. Set `NEXT_PUBLIC_PLATFORM=android` so that build has no supplier listings.
 
 ## License and attribution
 
