@@ -2,13 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   ShieldCheck,
-  Building2,
   ArrowRight,
   FlaskConical,
   AlertCircle,
   ChevronRight,
   Scale,
-  Activity,
 } from 'lucide-react'
 import VendorDirectory from '@/components/VendorDirectory'
 import {
@@ -260,42 +258,15 @@ export default function UsSuppliersPage() {
               <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 Why domestic sourcing
               </h2>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-3">
                 {[
-                  {
-                    icon: <Building2 className="h-4 w-4" />,
-                    color: 'var(--hue-green)',
-                    title: 'One jurisdiction',
-                    body: 'A domestic parcel stays inside a single set of rules — no customs interception lottery, no ambiguous re-import status on the way to your bench.',
-                  },
-                  {
-                    icon: <ShieldCheck className="h-4 w-4" />,
-                    color: 'var(--accent-indigo)',
-                    title: 'Accountability',
-                    body: 'A US operator with a real card processor behind it means your chargeback protection rides along with the order — recourse a crypto-only overseas checkout cannot offer.',
-                  },
-                  {
-                    icon: <Activity className="h-4 w-4" />,
-                    color: 'var(--hue-sky)',
-                    title: 'Faster, colder',
-                    body: 'Days, not weeks in transit — which matters for material that ships lyophilized and is happiest spending less time in a mail truck.',
-                  },
+                  { title: 'No customs', body: 'A US-to-US parcel skips import.' },
+                  { title: 'US law', body: 'A US seller answers to it.' },
+                  { title: 'Shorter trip', body: 'Less distance in the mail.' },
                 ].map((c) => (
-                  <div
-                    key={c.title}
-                    className="rounded-xl border border-hairline bg-fill p-5"
-                    style={{ borderTopColor: c.color, borderTopWidth: 2 }}
-                  >
-                    <div
-                      className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: `color-mix(in srgb, ${c.color} 9%, transparent)`, color: c.color }}
-                    >
-                      {c.icon}
-                    </div>
-                    <p className="mb-1 text-sm font-semibold" style={{ color: c.color }}>
-                      {c.title}
-                    </p>
-                    <p className="text-xs leading-relaxed text-ink-subtle">{c.body}</p>
+                  <div key={c.title} className="rounded-xl border border-hairline-strong bg-[var(--surface-elevated)] p-5">
+                    <p className="text-sm font-semibold text-ink">{c.title}</p>
+                    <p className="mt-1 text-sm text-ink-muted">{c.body}</p>
                   </div>
                 ))}
               </div>
