@@ -24,11 +24,15 @@ const SITE = 'https://americanpeptide.com'
 const PATH = '/us-peptides'
 const HEADLINE = 'US-Based Suppliers, Scored on What They Publish'
 const BREADCRUMB = 'US suppliers'
+// 0 on the reference-only Play (TWA) build, where the count is left out.
+const SUPPLIER_COUNT = vendorsRanked().length
 
 export const metadata: Metadata = {
-  title: 'Where to Buy Quality US Research Peptides — 2 Suppliers Scored',
+  title: SUPPLIER_COUNT
+    ? `Where to Buy US Research Peptides — ${SUPPLIER_COUNT} Supplier${SUPPLIER_COUNT === 1 ? '' : 's'} Scored`
+    : 'Where to Buy US Research Peptides',
   description:
-    'Two US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.',
+    `${SUPPLIER_COUNT || ''} US research-peptide supplier${SUPPLIER_COUNT === 1 ? '' : 's'} scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.`.trim(),
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'US research peptide suppliers',

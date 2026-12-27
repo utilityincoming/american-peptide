@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { AppRouterContext, type AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import HomePage from '../page'
 import VendorsPage from './page'
 import VendorReviewPage, { generateMetadata, generateStaticParams } from './[id]/page'
 import UsPeptidesPage, { metadata as usMetadata } from '../us-peptides/page'
@@ -185,11 +188,43 @@ describe('commission-free vendor pages', () => {
 
   it('sets the /us-peptides title and description (item 7)', () => {
     expect(SUBPAGE_TITLE_TEMPLATE.replace('%s', String(usMetadata.title))).toBe(
-      'Where to Buy Quality US Research Peptides — 2 Suppliers Scored | AmericanPeptide',
+      'Where to Buy US Research Peptides — 2 Suppliers Scored | AmericanPeptide',
     )
     expect(usMetadata.description).toBe(
-      'Two US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.',
+      '2 US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.',
     )
+  })
+
+  it('takes the /us-peptides supplier count from the vendor list', async () => {
+    const actual = await vi.importActual<typeof import('@/lib/vendors')>('@/lib/vendors')
+    const metadataFor = async (count: number) => {
+      vi.resetModules()
+      vi.doMock('@/lib/vendors', () => ({ ...actual, vendorsRanked: () => VENDORS.slice(0, count) }))
+      try {
+        return (await import('../us-peptides/page')).metadata
+      } finally {
+        vi.doUnmock('@/lib/vendors')
+        vi.resetModules()
+      }
+    }
+    const one = await metadataFor(1)
+    expect(one.title).toBe('Where to Buy US Research Peptides — 1 Supplier Scored')
+    expect(one.description).toMatch(/^1 US research-peptide supplier scored/)
+    expect((await metadataFor(3)).title).toBe('Where to Buy US Research Peptides — 3 Suppliers Scored')
+    const none = await metadataFor(0)
+    expect(none.title).toBe('Where to Buy US Research Peptides')
+    expect(none.description).toMatch(/^US research-peptide suppliers scored/)
+  })
+
+  it('shows the point split, not a verification claim, in the home page graphic', async () => {
+    const html = renderToStaticMarkup(
+      createElement(AppRouterContext.Provider, { value: {} as AppRouterInstance }, await HomePage()),
+    )
+    const figure = html.match(/The US sourcing standard<\/h2>[\s\S]*?(<figure[\s\S]*?<\/figure>)/)![1]
+    expect(figure).toContain('The 100-point score: 45 points for testing evidence, 55 for buyer-protection policies.')
+    expect(figure).not.toMatch(/3P|VEN|verif/i)
+    const [testing, policies] = [...figure.matchAll(/<rect[^>]* width="([\d.]+)"/g)].map((m) => Number(m[1]))
+    expect(testing / policies).toBeCloseTo(45 / 55)
   })
 
   it('gives every outbound vendor link rel="noopener" and nothing else (item 8)', async () => {
