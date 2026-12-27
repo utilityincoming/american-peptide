@@ -233,9 +233,11 @@ describe('MCP structured output', () => {
   })
 
   it('validates lookups whose upstream fields are missing or oddly typed', async () => {
+    // Lookups are cached by URL and test files share a worker, so this PMID must
+    // not be mocked in any other file (agent-lookups.test.ts uses 12345678).
     vi.stubGlobal('fetch', vi.fn()
-      .mockResolvedValueOnce(Response.json({ esearchresult: { idlist: ['12345678'] } }))
-      .mockResolvedValueOnce(Response.json({ result: { 12345678: { title: 42, authors: [{}, { name: 'A B' }] } } }))
+      .mockResolvedValueOnce(Response.json({ esearchresult: { idlist: ['87654321'] } }))
+      .mockResolvedValueOnce(Response.json({ result: { 87654321: { title: 42, authors: [{}, { name: 'A B' }] } } }))
       .mockResolvedValueOnce(Response.json({ studies: [{ protocolSection: { designModule: { phases: 'PHASE1' } } }] }))
       .mockResolvedValueOnce(Response.json({ results: [{ sequence: { length: '9' }, genes: 'x' }] }))
       .mockResolvedValueOnce(Response.json({ IdentifierList: { CID: [5311] } }))
