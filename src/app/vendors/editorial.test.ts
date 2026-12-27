@@ -195,6 +195,12 @@ describe('commission-free vendor pages', () => {
     )
   })
 
+  it('makes no payment, speed or cold-shipping promise for US suppliers', async () => {
+    const { us } = await pages()
+    expect(us).toContain('Why domestic sourcing')
+    expect(us).not.toMatch(/chargeback|card processor|days, not weeks|faster|colder/i)
+  })
+
   it('takes the /us-peptides supplier count from the vendor list', async () => {
     const actual = await vi.importActual<typeof import('@/lib/vendors')>('@/lib/vendors')
     const metadataFor = async (count: number) => {
