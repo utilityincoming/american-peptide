@@ -2,7 +2,7 @@
 
 Ready-to-paste text for the Play Console listing. Tuned for the **reference-only
 Android build** (`NEXT_PUBLIC_PLATFORM=android`): the app ships the research
-tools, not the affiliate/vendor layer. Keep the copy aligned with that — do not
+tools and has no supplier listings. Keep the copy aligned with that — do not
 describe buying, ordering, or sourcing peptides.
 
 Policy guardrails baked into this copy:
@@ -136,8 +136,8 @@ deployment. If the web build has /privacy, the app build serves it too.)*
 ## Content rating questionnaire — how to answer
 
 - Reference to controlled/restricted substances: **Yes** (educational/reference).
-- Facilitates purchase of regulated goods: **No** (true for the app build —
-  affiliate layer is gated off).
+- Facilitates purchase of regulated goods: **No** (the app build has no
+  supplier listings).
 - Medical/health claims or advice: **No**.
 - Target age group: **Adults only (18+)** / Mature. Do NOT mark as designed for
   or appealing to children.

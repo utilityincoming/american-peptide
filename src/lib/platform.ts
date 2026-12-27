@@ -12,8 +12,8 @@
 //
 //     NEXT_PUBLIC_PLATFORM=android
 //
-// That deployment renders no affiliate UI, so Play reviewers never see it, while
-// the main web deployment (no env var) is unchanged. The constant is inlined at
+// That deployment is a research reference with no supplier listings, while the
+// main web deployment (no env var) has supplier reviews. The constant is inlined at
 // build time, so static generation and SEO on the web build are unaffected.
 
 export const IS_APP_BUILD = process.env.NEXT_PUBLIC_PLATFORM === 'android'

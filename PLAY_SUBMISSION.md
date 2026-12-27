@@ -199,7 +199,8 @@ the TWA shows a browser address bar (a visible failure).
 3. Set rollout (start at 20–100%).
 4. Submit for review. First review for a new account commonly takes a few days
    and may include extra identity/app checks. Restricted-substance topics can
-   draw closer scrutiny — the reference-only gate is your main defense.
+   draw closer scrutiny — before submitting, confirm
+   the build is reference-only (Step 1 checks).
 
 ---
 
@@ -208,7 +209,7 @@ the TWA shows a browser address bar (a visible failure).
 Most likely reason = **restricted/unapproved substances** or **facilitating
 sale of regulated goods**. Response playbook:
 - Confirm the gate is actually live on the reviewed build (re-run Step 1 checks).
-  A reviewer seeing a vendor link is the #1 own-goal.
+  The Android build should show no supplier listings or vendor links.
 - Read the exact policy citation in the rejection; address that clause
   specifically in the appeal, pointing to the in-app disclaimer and the
   reference-only scope.
