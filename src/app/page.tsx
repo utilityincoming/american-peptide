@@ -16,6 +16,7 @@ import type { Metadata } from 'next'
 import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from '@/components/HoverPrefetchLink'
 import { ArrowRight } from 'lucide-react'
+import { POLICY_POINTS, TESTING_POINTS } from '@/lib/vendor-trust'
 import { STATIC_FAQS, faqPageJsonLd } from '@/lib/faqs'
 import { getPopularQuestions } from '@/lib/agent-faqs'
 import FaqAccordion from '@/components/FaqAccordion'
@@ -280,21 +281,22 @@ export default async function HomePage() {
   )
 }
 
+/** How the 100 points split, to scale. Says nothing about any one supplier. */
 function SourcingStandardPreview() {
-  const filled = [true, true, true, false, false]
+  const width = 152
+  const gap = 6
+  const testing = ((width - gap) * TESTING_POINTS) / (TESTING_POINTS + POLICY_POINTS)
+  const label = `The 100-point score: ${TESTING_POINTS} points for testing evidence, ${POLICY_POINTS} for buyer-protection policies.`
   return (
     <figure className="mt-4 w-40">
       <figcaption className="mb-2 flex justify-between text-[10px] font-medium text-ink-muted">
-        <span>3P verified</span>
-        <span>VEN stated</span>
+        <span>Testing {TESTING_POINTS}</span>
+        <span>Policies {POLICY_POINTS}</span>
       </figcaption>
-      <svg viewBox="0 0 160 28" role="img" className="h-7 w-full text-accent"
-        aria-label="Verification bar. Solid segments are third-party 3P evidence. Outlined segments are vendor-stated VEN claims.">
-        <title>3P versus VEN verification</title>
-        {filled.map((solid, i) => (
-          <rect key={i} x={4 + i * 32} y="4" width="26" height="20" rx="3"
-            fill={solid ? 'currentColor' : 'none'} stroke="currentColor" />
-        ))}
+      <svg viewBox="0 0 160 28" role="img" className="h-7 w-full text-accent" aria-label={label}>
+        <title>{label}</title>
+        <rect x="4" y="4" width={testing} height="20" rx="3" fill="currentColor" stroke="currentColor" />
+        <rect x={4 + testing + gap} y="4" width={width - gap - testing} height="20" rx="3" fill="none" stroke="currentColor" />
       </svg>
     </figure>
   )
