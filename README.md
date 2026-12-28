@@ -135,6 +135,8 @@ Copy [`.env.example`](.env.example) to `.env.local` for Next.js. Standalone scri
 | `ORG_DIR`, `GSC_SITE_URL`, `GSC_SA_KEY_FILE`, `CATALOG_SMOKE_ORIGIN`, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CATALOG_REPORT_COMPLETENESS` | CLI and test settings. The drift check defaults to the sibling `american-peptide-org` checkout. Search Console reporting requires a service-account file and a property URL. |
 | `NODE_ENV`, `VITEST`, `GITHUB_STEP_SUMMARY`, `PORT` | Supplied by the framework, test runner, CI, or screenshot script. |
 
+Affiliate use of `NEXT_PUBLIC_REDIRECT_ORIGIN` and `REFERRAL_POSTBACK_SECRET_<VENDOR_ID>` is dormant because no listed vendor has an active referral link.
+
 ## Scripts
 
 | Command | Description |
