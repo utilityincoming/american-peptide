@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [{ "path": "/api/jobs/evidence-monitor", "schedule": "17 7 * * *" }],
   "git": {
     "deploymentEnabled": {
       "dependabot/**": false
