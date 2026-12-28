@@ -7,7 +7,7 @@
 //   • Anthropic Messages      → {GATEWAY}/v1/messages           (Claude: adaptive
 //     thinking, output_config, tools and cache_control pass through unchanged)
 // Model ids take a provider prefix: grok-4.3 → xai/grok-4.3,
-// claude-opus-4-8 → anthropic/claude-opus-4-8. An id that already has a "/" is
+// claude-opus-5-6 → anthropic/claude-opus-5-6. An id that already has a "/" is
 // sent as-is, so GROK_MODELS / AGENT_MODEL can name any gateway slug.
 //
 // Venice is NOT on the gateway (it is not one of its providers), so the
