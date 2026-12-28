@@ -175,7 +175,7 @@ export default function SourcingCard({
             <span className="font-mono font-semibold text-ink/80">
               {best.affiliate.code}
             </span>{' '}
-            at checkout.
+            when ordering.
           </p>
         ) : (
           <p className="mt-2 text-center text-[11px] text-ink-subtle">
@@ -225,7 +225,7 @@ export default function SourcingCard({
               <span className="font-mono font-semibold text-amber-100">
                 {spotlight.affiliate.code}
               </span>{' '}
-              at checkout.
+              when ordering.
             </p>
           )}
         </div>

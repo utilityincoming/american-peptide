@@ -76,8 +76,8 @@ export interface VendorAffiliate {
   /**
    * Reader-facing offer this link carries, if any (e.g. a negotiated discount).
    * Keep it to the benefit — `code` renders directly beneath it, so the
-   * mechanics do not need spelling out. Only promise what actually lands at
-   * checkout: a reader who doesn't get this is a reader we spent the standard on.
+   * mechanics do not need spelling out. Only promise what the supplier will
+   * honor: a reader who doesn't get this is a reader we spent the standard on.
    */
   offer?: string
   /** True once a paid affiliate relationship is active — the disclosure gate. */
@@ -294,7 +294,7 @@ export const VENDORS: Vendor[] = [
       refundPolicy: true, // published Refunds and Returns policy (wrong item / defect / damage, within 7 days)
     },
     notes:
-      'Checkout requires an account; returns are accepted within 7 days with photos.',
+      'Ordering requires an account; returns are accepted within 7 days with photos.',
   },
   {
     id: 'paramount-peptides',

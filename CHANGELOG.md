@@ -15,7 +15,7 @@
 
 - Removed Stripe payments, pass redemption and the purchase page. Reworked public copy and kept the daily allowance endpoint. Added provider thresholds, a shared answer cache, calculator routing and optional Turnstile checks.
 - Files changed in #553 and #554
-  - `src/app/` — home, about, methodology, press, privacy, research, auth.md and the admin usage, pass, analysis and chat routes. Removed the purchase and claim handlers and research pass pages.
+  - `src/app/` — home, about, methodology, press, privacy, research, auth.md and the admin usage, pass, analysis and chat routes. Removed the purchase and claim handlers and the related pages.
   - `src/lib/` — retired pass sales and claims. Updated quota, pass client and flow, CSP, KV, provider and tool code. Added answer caching, direct answers, source attribution and Turnstile modules.
   - Also updated middleware, `HideOnAppRoute.tsx`, tests, smoke scripts, `.env.example`, README, security and project notes.
 - Environment — added `AGENT_SOFT_1`, `AGENT_SOFT_2`, `AGENT_ANSWER_CACHE`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Lowered the default `AGENT_DAILY_CEILING` from 1,200 to 400.

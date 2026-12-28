@@ -19,8 +19,8 @@ product deep link. The destinations live in `src/lib/vendors.ts`
 
 ## What cannot be checked automatically
 
-Whether a coupon code is still accepted at the partner's checkout. That takes
-a checkout session, so the code is only as current as the last confirmation
+Whether a partner still accepts a coupon code. The link check cannot test
+redemption, so the code is only as current as the last confirmation
 from the partner. When a partner confirms or changes a code, update `code` in
 `src/lib/vendors.ts`, the `CODE_IN_LINK` row if the pairing changed, and the
 dated comment next to it.
