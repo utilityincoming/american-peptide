@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { citationInventory } from './citation-inventory'
-import { parseBatch, scan } from './evidence-monitor'
+import { parseBatch, scan, verifyBatch } from './evidence-monitor'
 import { kv } from './kv'
 import { REPORT_KEY } from './evidence-state'
 import { readAnswerCache, writeAnswerCache } from './agent-answer-cache'
@@ -36,6 +36,16 @@ it('distinguishes reviewed corrections from new and replaced notices', async () 
 it.each(['RetractionIn', 'ExpressionOfConcernIn', 'ErratumIn', 'CorrectedandRepublishedIn'])('keeps %s linked to its own article', type => {
   const rows = parseBatch(xml(`<CommentsCorrections RefType="${type}"><PMID>67890</PMID></CommentsCorrections>`), ['12345'])
   expect([...rows.values()]).toEqual([{ id: '12345', flags: [type + ':67890'] }])
+})
+
+it('recognizes books and distinguishes repeated omissions from upstream errors', async () => {
+  const book = parseBatch('<PubmedArticleSet><PubmedBookArticle><BookDocument><PMID>12345</PMID></BookDocument></PubmedBookArticle></PubmedArticleSet>', ['12345'])
+  expect(book.has('12345')).toBe(true)
+  const result = await scan(inventory, null, ids => verifyBatch(ids, async () => new Map(book)))
+  expect(result.failed).toEqual([])
+  expect(result.findings[0]).toMatchObject({ id: '23456', priority: 2, flags: ['Missing'] })
+  const lookup = vi.fn().mockResolvedValueOnce(book).mockResolvedValueOnce(new Map())
+  await expect(verifyBatch([...inventory.keys()], lookup)).rejects.toThrow('control')
 })
 
 it('refuses malformed, mismatched and empty responses', () => {

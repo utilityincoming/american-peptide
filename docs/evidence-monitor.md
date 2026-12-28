@@ -6,6 +6,8 @@ The web deployment checks the committed catalog, citation index, correction noti
 
 Read `GET /api/admin/evidence-monitor` with the admin bearer credential. The no-store JSON report lives in the web project's persistent Redis. No report exists before the first scan. A separate cron bearer credential runs `GET /api/jobs/evidence-monitor`. Its response contains counts only. Do not put either credential in a URL.
 
+`checked` counts assessed IDs. An ID omitted twice alongside a successfully returned control stays in the review queue as missing. An empty batch or failed control is a scan failure.
+
 Review `complete`, `lastComplete` and `failed` first. A partial scan returns HTTP 502 from the job and retains earlier findings for failed batches. The admin report marks a missing or older-than-36-hour complete scan stale. Retry an incomplete scan after the upstream service recovers. An unreachable service is not evidence of a withdrawal.
 
 | Priority | Editorial action |

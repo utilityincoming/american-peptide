@@ -8,7 +8,7 @@ export type Report = {
   failed: string[]; findings: Finding[]; invalidated: Record<string, number>
 }
 
-// Only the MedlineCitation's own PMID identifies the article. Related notices
+// Only the article or book document PMID identifies the article. Related notices
 // and bibliography PMIDs must never be mistaken for additional records.
 export function parseBatch(xml: string, ids: string[]) {
   const parser = new SaxesParser()
@@ -20,7 +20,7 @@ export function parseBatch(xml: string, ids: string[]) {
     stack.push(tag.name)
     text = ''
     if (stack.length === 1 && tag.name !== 'PubmedArticleSet') throw Error('Unexpected PubMed response')
-    if (tag.name === 'MedlineCitation') {
+    if (tag.name === 'MedlineCitation' || tag.name === 'BookDocument') {
       id = ''
       flags = new Set()
     }
@@ -33,14 +33,14 @@ export function parseBatch(xml: string, ids: string[]) {
   parser.on('closetag', tag => {
     stack.pop()
     const value = text.trim()
-    if (tag.name === 'PMID' && stack.at(-1) === 'MedlineCitation') id = value
+    if (tag.name === 'PMID' && ['MedlineCitation', 'BookDocument'].includes(stack.at(-1) ?? '')) id = value
     if (tag.name === 'PMID' && stack.at(-1) === 'CommentsCorrections') notice = value
     if (tag.name === 'CommentsCorrections' && /^(ErratumIn|RetractionIn|ExpressionOfConcernIn|CorrectedandRepublishedIn|RetractedandRepublishedIn|UpdateIn)$/i.test(relation)) {
       flags.add(relation + ':' + notice)
     }
     if (tag.name === 'PublicationType' && /^(Retracted Publication|Retraction of Publication|Expression of Concern|Withdrawn Publication)$/i.test(value)) flags.add(value)
     if (tag.name === 'ArticleTitle' && /^\s*\[?(withdrawn|retracted)\b/i.test(value)) flags.add('Withdrawal or retraction in title')
-    if (tag.name === 'MedlineCitation') {
+    if (tag.name === 'MedlineCitation' || tag.name === 'BookDocument') {
       if (!ids.includes(id) || rows.has(id)) throw Error('Unexpected or repeated PMID')
       rows.set(id, { id, flags: [...flags].sort() })
     }
@@ -58,8 +58,22 @@ export async function fetchBatch(ids: string[]) {
   return parseBatch(await res.text(), ids)
 }
 
+// Verify omissions alongside a positive control.
+export async function verifyBatch(ids: string[], fetchRows = fetchBatch) {
+  const rows = await fetchRows(ids)
+  const missing = ids.filter(id => !rows.has(id))
+  if (!missing.length) return rows
+  const control = rows.keys().next().value
+  if (!control) throw Error('No control record')
+  await new Promise(resolve => setTimeout(resolve, 400))
+  const retry = await fetchRows([control, ...missing])
+  if (!retry.has(control)) throw Error('Missing control record')
+  for (const id of missing) rows.set(id, retry.get(id) ?? { id, flags: ['Missing'] })
+  return rows
+}
+
 export async function scan(inventory: Map<string, Set<string>>, prior: Report | null,
-  batch = fetchBatch, now = Date.now()) {
+  batch = verifyBatch, now = Date.now()) {
   const ids = [...inventory.keys()].sort()
   if (!ids.length) throw Error('Empty citation inventory')
   const checkedAt = new Date(now).toISOString()
@@ -75,11 +89,11 @@ export async function scan(inventory: Map<string, Set<string>>, prior: Report | 
     let rows
     try {
       if (Date.now() >= deadline) throw Error('Scan deadline')
-      if (i && batch === fetchBatch) await new Promise(resolve => setTimeout(resolve, 400))
+      if (i && batch === verifyBatch) await new Promise(resolve => setTimeout(resolve, 400))
       try {
         rows = await batch(group)
       } catch (error) {
-        if (batch !== fetchBatch || Date.now() >= deadline) throw error
+        if (batch !== verifyBatch || Date.now() >= deadline) throw error
         await new Promise(resolve => setTimeout(resolve, 1500))
         rows = await batch(group)
       }
@@ -94,7 +108,8 @@ export async function scan(inventory: Map<string, Set<string>>, prior: Report | 
     for (const id of group) {
       const existing = old.get(id)
       const previous = existing?.flags ?? []
-      const flags = rows.get(id)?.flags ?? [...previous.filter(f => f !== 'Missing'), 'Missing']
+      const current = rows.get(id)?.flags
+      const flags = !current || current.includes('Missing') ? [...previous.filter(f => f !== 'Missing'), 'Missing'] : current
       if (!rows.has(id)) result.failed.push(id)
       else result.checked++
       const review = correctionReview(id)

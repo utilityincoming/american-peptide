@@ -35,7 +35,7 @@ export function citationInventory() {
     const source = readFileSync(name, 'utf8')
     if (name.endsWith('/peptides.ts')) files++
     for (const m of source.matchAll(/(?:\bPMID["']?[\s:=]*["']?|pubmed\.ncbi\.nlm\.nih\.gov\/)([1-9]\d{4,8})\b/gi)) add(m[1], name)
-    if (/\/(map-studies|literature-review|AtlanticHero|MolecularPortrait|atlas-figures|HomeResearch|ResearchFindings|home-atlas|PathwayDiagram|glossary-usage|comparisons)\.tsx?$/.test(name)) {
+    if (/\/(map-studies|literature-review|AtlanticHero|MolecularPortrait|atlas-figures|HomeResearch|ResearchFindings|home-atlas|PathwayDiagram|glossary-usage)\.tsx?$/.test(name)) {
       for (const m of source.matchAll(/['"]([1-9]\d{4,8})['"]/g)) add(m[1], name)
     }
   }
