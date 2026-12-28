@@ -1,0 +1,26 @@
+name: Citation coverage
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/lib/citation-inventory.ts'
+      - 'src/lib/evidence-monitor*.ts'
+      - '.github/workflows/citation-coverage.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run src/lib/evidence-monitor.live.test.ts
+        env:
+          PUBMED_COVERAGE: '1'
