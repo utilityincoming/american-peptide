@@ -76,7 +76,7 @@ describe('catalog counts', () => {
     expect(scored).toBe(2)
     const section = md.slice(md.indexOf('## Sourcing'), md.indexOf('## API & data'))
     expect(md.indexOf('## Guides & reference')).toBeLessThan(md.indexOf('## Sourcing'))
-    expect(section).toContain('[Vendor directory](https://americanpeptide.com/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement.')
+    expect(section).toContain('[Vendor directory](https://americanpeptide.com/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement, no other revenue.')
     expect(section).toContain('[US sourcing standard](https://americanpeptide.com/us-peptides): the public 100-point standard and the two suppliers scored against it.')
     expect(section).toContain('[Source index](https://americanpeptide.com/sources): compounds with a ranked field of sources, tiered by evidence.')
     expect(section).toContain(`Per-compound source pages at https://americanpeptide.com/sources/{slug}: ${sourced.join(', ')}.`)
