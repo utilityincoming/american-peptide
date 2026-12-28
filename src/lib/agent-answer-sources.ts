@@ -10,9 +10,18 @@ import { STAGES } from './synthesis'
 import { getPeptideBySlug, type Peptide } from './peptides'
 
 function featuredSource(p: Peptide): AgentSource | undefined {
-  const pmid = introductions.get(p.slug)?.pmid
-  const reading = pmid && readings.get(pmid)
-  if (!pmid || !reading) return
+  const intro = introductions.get(p.slug)
+  if (!intro) return
+  const { pmid } = intro
+  const reading = readings.get(pmid)
+  // A review can be cited in the introduction without a separate study card.
+  if (!reading) {
+    if (intro.study !== 'Review') return
+    return {
+      title: p.name, label: intro.study, passage: intro.evidence, pmid,
+      url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, models: [],
+    }
+  }
   return {
     title: p.name + ' · ' + reading.subject,
     label: 'Study summary',
@@ -90,6 +99,9 @@ export function answerSources(answer: string, question: string, records: CitedRe
     const research = /\b(?:evidence|studies|study|trial|clinical|research|patients|animal|cells|in vitro)\b/i.test(question)
     const specificStudy = (reference || research) && !/\b(?:mechanism|formula|molecular weight|molar mass|weight in da|sequence|identity)\b/i.test(question) && featuredSource(p)
     if (specificStudy && !blocked.has('PMID:' + specificStudy.pmid)) return specificStudy
+    if (specificStudy && blocked.has('PMID:' + specificStudy.pmid)) {
+      return { title: p.name, label: 'American Peptide · Catalog', models: [], url, passage: null }
+    }
     const text = p.mechanism || p.shortDescription
     return {
       title: p.name, label: 'American Peptide · Catalog', models: [],
