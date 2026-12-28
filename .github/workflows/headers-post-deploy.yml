@@ -86,3 +86,8 @@ jobs:
           DISCOVERY_ORIGIN: https://americanpeptide.com
           SMOKE_EDGE_HEADER: ${{ secrets.SMOKE_EDGE_HEADER }}
         run: node scripts/smoke-discovery.mjs
+      - name: Check direct supplier links and Play isolation (production)
+        if: ${{ !cancelled() && steps.target.outputs.production == 'true' }}
+        env:
+          SMOKE_EDGE_HEADER: ${{ secrets.SMOKE_EDGE_HEADER }}
+        run: node scripts/smoke-production-integrity.mjs
