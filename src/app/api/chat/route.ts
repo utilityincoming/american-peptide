@@ -36,7 +36,12 @@ import { verifyTurnstile } from '@/lib/turnstile'
 
 // ── Hardening knobs ──────────────────────────────────────────────────────────
 const EFFORT = process.env.AGENT_EFFORT ?? 'medium' // low | medium | high | max
-const MAX_TOKENS = 1200 // output cap per model call
+const MAX_TOKENS = 1200 // visible-answer cap per model call
+// Anthropic bills thinking against max_tokens, and on Opus 5.6 / Sonnet 5.6
+// thinking cannot be switched off. Give the Claude rung headroom above the
+// answer cap so reasoning can't consume the whole budget and return an empty
+// text block; the per-request RunBudget still caps total spend.
+const ANTHROPIC_MAX_TOKENS = MAX_TOKENS + 1800
 const MAX_TOOL_ROUNDS = 3 // cap the agentic loop
 const MAX_MESSAGES = 40 // trailing turns kept
 const MAX_MSG_CHARS = 2000 // per-message hard cap
@@ -206,7 +211,7 @@ async function callModel(
       routes,
       model,
       {
-        max_tokens: MAX_TOKENS,
+        max_tokens: ANTHROPIC_MAX_TOKENS,
         thinking: { type: 'adaptive' },
         output_config: { effort: EFFORT },
         // System rendered as cached blocks: the instruction prompt and the

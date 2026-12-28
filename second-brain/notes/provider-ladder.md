@@ -1,14 +1,16 @@
 # Provider ladder
 > How /api/chat picks an AI provider, cheapest-capable first.
-Updated: 2026-12-13
+Updated: 2026-12-28
 Source: `src/app/api/chat/route.ts:432-565`
 
 The chat agent tries providers in cost order and falls through on failure:
 
 1. **Venice AI** — uncensored, primary. OpenAI wire format.
 2. **xAI Grok** — `GROK_MODELS`, cheapest model first. OpenAI wire format.
-3. **Anthropic Claude** — `claude-opus-4-8`, reasoning backup. Adaptive
-   thinking + cached system blocks.
+3. **Anthropic Claude** — `claude-opus-5-6`, then `claude-sonnet-5-6` and
+   `claude-opus-4-8`. Reasoning backup; adaptive thinking + cached system
+   blocks. Thinking cannot be disabled on the 5.6 models and is billed against
+   `max_tokens`, so each caller caps above the answer it wants.
 4. **Published reference floor** — static content when all providers fail or
    free capacity is exhausted.
 

@@ -16,7 +16,7 @@ Next.js 16 + TypeScript + Tailwind CSS + App Router.
 - Icons: Lucide React
 - AI: provider ladder on /api/chat, ordered by cost per search — Venice AI
   (uncensored, primary) → xAI Grok (GROK_MODELS, cheapest model first) →
-  Anthropic Claude (claude-opus-4-8, reasoning backup) → published reference
+  Anthropic Claude (claude-opus-5-6, reasoning backup) → published reference
   floor. All raw fetch (no SDK). Grok and Claude go through Vercel AI Gateway
   (src/lib/providers/gateway.ts: AI_GATEWAY_API_KEY, model ids become xai/… and
   anthropic/…), falling back to XAI_API_KEY / ANTHROPIC_API_KEY when no gateway

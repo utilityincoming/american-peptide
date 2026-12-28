@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
-import { MODELS, shouldFailover } from '@/lib/models'
+import { MODELS, shouldFailover, isUnusableStop } from '@/lib/models'
 import { anthropicRoutes, routedFetch } from '@/lib/providers/gateway'
 import { reserveRun, meter, isOwnerBypass, isSameOriginBrowser, isLikelyBot } from '@/lib/agent-quota'
 import { sequenceStats } from '@/lib/amino-acids'
@@ -158,7 +158,12 @@ Rules:
         anthropic,
         model,
         {
-          max_tokens: 1500,
+          // Thinking is always on from Opus 5.6 / Sonnet 5.6 and is billed
+          // against max_tokens. The analysis itself is ~350 words, so cap well
+          // above it at low effort rather than risk reasoning consuming the
+          // budget and returning an empty text block.
+          max_tokens: 4000,
+          output_config: { effort: 'low' },
           // Cache the static rules block: reused on every analysis at ~0.1x.
           system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
           messages: [{ role: 'user', content: userPrompt }],
@@ -178,7 +183,13 @@ Rules:
       const textBlock = Array.isArray(data.content)
         ? data.content.find((b: { type?: string }) => b?.type === 'text')
         : null
-      const content = textBlock?.text || 'No analysis generated.'
+      // A cut-off answer (thinking ate max_tokens) is worse than no answer:
+      // serve the deterministic reference instead of half an analysis.
+      const usable = !isUnusableStop(data.stop_reason) && typeof textBlock?.text === 'string' && textBlock.text.trim()
+      if (!usable) {
+        console.error(`[analyze] model ${model} returned no usable text (stop_reason=${data.stop_reason})`)
+      }
+      const content = usable ? textBlock.text : referenceAnalysis(sequence, body.pH ?? 7.4)
       void meter('analyze', {
         answered: 1,
         'tokens_in:anthropic':
