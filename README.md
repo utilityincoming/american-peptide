@@ -127,7 +127,6 @@ Copy [`.env.example`](.env.example) to `.env.local` for Next.js. Standalone scri
 | `AGENT_MODEL`, `AGENT_EFFORT`, `AGENT_DEBUG` | Anthropic defaults to `claude-opus-4-8` then `claude-sonnet-4-6`. Through the gateway, bare ids are sent as `anthropic/<id>`. Chat effort defaults to `medium`. Debug logging is off. |
 | `AGENT_FREE_DAILY`, `AGENT_IP_DAILY_MAX`, `AGENT_DAILY_CEILING`, `AGENT_SOFT_1`, `AGENT_SOFT_2`, `AGENT_ANSWER_CACHE`, `AGENT_QUOTA`, `AGENT_BYPASS_KEY` | Optional quota, cost-ladder, cache, and eval settings. Defaults are 5 requests per visitor, 3× the visitor allowance per IP, and 400 model runs across both routes per UTC day. At 60% of the ceiling Anthropic drops out; at 85% Venice is the only model rung. Exact single-turn answers cache for 24h. The bypass key falls back to `ADMIN_SECRET`. |
 | `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional invisible Cloudflare Turnstile from the second question. Both are required to activate it; unset means no script or verification. |
-
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Set both for production-wide limits, quotas, metering, API keys, and lookup caching. Local fallback is per instance. Production logs a warning if either is missing. |
 | `ADMIN_SECRET`, `CRON_SECRET` | Required for the respective production admin and scheduled job endpoints. Each unlocks only its own endpoints: `CRON_SECRET` is not accepted by admin endpoints. |
 | `NEXT_PUBLIC_PLATFORM`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_REDIRECT_ORIGIN`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PRIVACY_EMAIL` | Optional build-time settings for the Android TWA, GA4, `/go` redirect origin, and public contact details. Set `NEXT_PUBLIC_PLATFORM=android` for the reference-only Play build, which has no supplier listings. |
@@ -135,6 +134,8 @@ Copy [`.env.example`](.env.example) to `.env.local` for Next.js. Standalone scri
 | `REFERRAL_POSTBACK_SECRET_<VENDOR_ID>` | Required only for a partner's signed conversion postbacks. |
 | `ORG_DIR`, `GSC_SITE_URL`, `GSC_SA_KEY_FILE`, `CATALOG_SMOKE_ORIGIN`, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CATALOG_REPORT_COMPLETENESS` | CLI and test settings. The drift check defaults to the sibling `american-peptide-org` checkout. Search Console reporting requires a service-account file and a property URL. |
 | `NODE_ENV`, `VITEST`, `GITHUB_STEP_SUMMARY`, `PORT` | Supplied by the framework, test runner, CI, or screenshot script. |
+
+Affiliate use of `NEXT_PUBLIC_REDIRECT_ORIGIN` and `REFERRAL_POSTBACK_SECRET_<VENDOR_ID>` is dormant because no listed vendor has an active referral link.
 
 ## Scripts
 

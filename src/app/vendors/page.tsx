@@ -144,7 +144,7 @@ export default function VendorsIndexPage() {
               never buy a better number, or a better band.
             </p>
             <blockquote className="mb-8 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">
-              On independence. No commission and no sponsored slots. Every supplier
+              On independence. No commissions, no paid placement, no other revenue. Every supplier
               on this page was assessed the same way, and the score arithmetic is
               published so you can check it.
             </blockquote>

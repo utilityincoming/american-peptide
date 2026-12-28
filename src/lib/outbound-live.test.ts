@@ -12,7 +12,7 @@ import { VENDORS } from '@/lib/vendors'
 //   ✗ a redirect off the partner's host
 //   ✗ a product deep link that lands on the homepage (the product is gone)
 // Blocked or unreachable links are listed as unverified in the job summary.
-// Whether a coupon code is still live at checkout cannot be fetched at all; see
+// Automated link checks cannot verify whether a supplier accepts a coupon; see
 // docs/outbound-links.md.
 
 const LIVE = process.env.OUTBOUND_LIVE === '1'

@@ -158,6 +158,43 @@ describe('chat provider failover', () => {
 })
 
 describe('cost and abuse safeguards', () => {
+  it.each([
+    { ceiling: '0', day: '2099-06-01', used: 0, attempts: 0 },
+    { ceiling: '100', day: '2099-06-02', used: 98, attempts: 1 },
+  ])('returns a cited answer without provider errors at $used/$ceiling runs before POST', async ({ ceiling, day, used, attempts }) => {
+    // Read the real ladder after setting its import-time ceiling. Keep counters off today's keys.
+    vi.useFakeTimers({ toFake: ['Date'] })
+    try {
+      vi.setSystemTime(new Date(`${day}T12:00:00Z`))
+      vi.stubEnv('AGENT_DAILY_CEILING', ceiling)
+      vi.resetModules()
+      const { reserveRun } = await vi.importActual<typeof import('@/lib/agent-quota')>('@/lib/agent-quota')
+      const { kv } = await import('@/lib/kv')
+      if (used) await kv.incrBy(`quota:global:${day}`, used, 60)
+      mocks.reserveRun.mockImplementationOnce(reserveRun)
+
+      const response = await ask('What clinical evidence is available for semaglutide?')
+      expect(response.status).toBe(200)
+      const body = await response.json()
+      expect(body).toMatchObject({
+        provider: 'reference',
+        sources: expect.arrayContaining([expect.objectContaining({ pmid: '33567185' })]),
+      })
+      expect(body.content).toContain('/catalog/semaglutide')
+      expect(body).not.toHaveProperty('error')
+      expect(JSON.stringify(body)).not.toMatch(/unavailable|provider[ _-]?(?:error|failure)|model hit a problem|upstream|bad gateway|venice|grok|anthropic/i)
+      expect(await mocks.reserveRun.mock.results[0].value).toMatchObject(attempts
+        ? { allowed: true, modelTier: 'venice_only' }
+        : { allowed: false, reason: 'ceiling' })
+      expect(mocks.venice).toHaveBeenCalledTimes(attempts)
+      expect(mocks.grok).not.toHaveBeenCalled()
+      expect(fetch).not.toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+      vi.resetModules()
+    }
+  })
+
   it('routes molecular-weight questions to the calculator before reserving a model run', async () => {
     const response = await ask('What is the molecular weight of BPC-157?')
     expect(response.status).toBe(200)

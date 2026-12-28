@@ -327,7 +327,7 @@ export function llmsIndexMarkdown(): string {
     lines.push(
       '## Sourcing',
       '',
-      `- [Vendor directory](${API_SITE}/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement.`,
+      `- [Vendor directory](${API_SITE}/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement, no other revenue.`,
       `- [US sourcing standard](${API_SITE}/us-peptides): the public 100-point standard and the ${supplierCount} scored against it.`,
       `- [Source index](${API_SITE}/sources): compounds with a ranked field of sources, tiered by evidence.`,
       `- Per-compound source pages at ${API_SITE}/sources/{slug}: ${sourceSlugs.join(', ')}.`,
