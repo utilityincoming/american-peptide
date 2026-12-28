@@ -1,5 +1,7 @@
 import { NextRequest } from 'next/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getCompoundRecord } from '@/lib/compound-records'
+import { getPeptideBySlug } from '@/lib/peptides'
 import { MODELS } from '@/lib/models'
 import { resetGatewayBreaker } from '@/lib/providers/gateway'
 import { POST } from './route'
@@ -158,10 +160,16 @@ describe('chat provider failover', () => {
 })
 
 describe('cost and abuse safeguards', () => {
-  it.each([
-    { ceiling: '0', day: '2099-06-01', used: 0, attempts: 0 },
-    { ceiling: '100', day: '2099-06-02', used: 98, attempts: 1 },
-  ])('returns a cited answer without provider errors at $used/$ceiling runs before POST', async ({ ceiling, day, used, attempts }) => {
+  const citations = [
+    { slug: 'semaglutide', pmid: '33567185' },
+    { slug: 'bpc-157', pmid: '14554208' },
+    { slug: 'ghk-cu', pmid: '37062921' },
+    { slug: 'mots-c', pmid: '25738459' },
+  ]
+  it.each(citations.flatMap(({ slug, pmid }, i) => [
+    { slug, pmid, ceiling: '0', day: `2099-06-0${2 * i + 1}`, used: 0, attempts: 0 },
+    { slug, pmid, ceiling: '100', day: `2099-06-0${2 * i + 2}`, used: 98, attempts: 1 },
+  ]))('cites the catalog study for $slug with ceiling $ceiling', async ({ slug, pmid, ceiling, day, used, attempts }) => {
     // Read the real ladder after setting its import-time ceiling. Keep counters off today's keys.
     vi.useFakeTimers({ toFake: ['Date'] })
     try {
@@ -173,14 +181,21 @@ describe('cost and abuse safeguards', () => {
       if (used) await kv.incrBy(`quota:global:${day}`, used, 60)
       mocks.reserveRun.mockImplementationOnce(reserveRun)
 
-      const response = await ask('What clinical evidence is available for semaglutide?')
+      const response = await ask(`What research is available for ${slug}?`)
       expect(response.status).toBe(200)
       const body = await response.json()
       expect(body).toMatchObject({
         provider: 'reference',
-        sources: expect.arrayContaining([expect.objectContaining({ pmid: '33567185' })]),
+        sources: [{ pmid, url: `/research/citations?compound=${slug}#featured-paper` }],
       })
-      expect(body.content).toContain('/catalog/semaglutide')
+      expect(body.content).toContain(`/catalog/${slug}`)
+      // STEP 1 is cited directly in the monograph, outside the rolling PubMed snapshot.
+      if (slug === 'semaglutide') {
+        const { background = [], keyResearch = [] } = getPeptideBySlug(slug)!
+        expect([...background, ...keyResearch].join(' ')).toMatch(new RegExp('PMID ' + pmid + '\\b'))
+      } else {
+        expect(getCompoundRecord(slug)?.pmids.items.map(item => item.pmid)).toContain(pmid)
+      }
       expect(body).not.toHaveProperty('error')
       expect(JSON.stringify(body)).not.toMatch(/unavailable|provider[ _-]?(?:error|failure)|model hit a problem|upstream|bad gateway|venice|grok|anthropic/i)
       expect(await mocks.reserveRun.mock.results[0].value).toMatchObject(attempts
