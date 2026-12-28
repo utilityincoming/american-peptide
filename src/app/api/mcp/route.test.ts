@@ -11,6 +11,7 @@ import { enforceApiAccess } from '@/lib/api-auth'
 import { POST } from './route'
 import { MCP_SERVER, MCP_TOOLS } from '@/lib/mcp-manifest'
 import { CATALOG_PAGE_DEFAULT } from '@/lib/catalog-v2'
+import { citesStudy, expectedStudies } from '@/lib/featured-studies.fixture'
 import { PEPTIDES } from '@/lib/peptides'
 
 type ToolResult = { content: { type: string; text: string }[]; isError?: boolean }
@@ -268,6 +269,16 @@ describe('MCP structured output', () => {
           water_ml: 2,
         })],
       ]
+      const expected = expectedStudies.get(p.slug)
+      if (expected) {
+        const reference = results[0][1]
+        expect(reference.isError, p.slug).toBeFalsy()
+        expect(reference.structuredContent).toMatchObject({
+          slug: p.slug,
+          links: { markdown: `https://americanpeptide.com/catalog/${p.slug}.md` },
+        })
+        expect(citesStudy(reference.content[0].text, expected), p.slug + ' PMID ' + expected).toBe(true)
+      }
       for (const [tool, r] of results) {
         expectValid(r, `${tool} ${p.slug}`)
         if (!r.isError) structuredCalls++

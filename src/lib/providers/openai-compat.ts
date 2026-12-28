@@ -68,6 +68,8 @@ export interface OaiProvider {
 }
 
 export interface OaiAgentOpts {
+  /** Retractions must survive a later failed round or model retry. */
+  onRetraction?: (record: CitedRecord) => void
   /** Omit the grounding tools so the model must answer from its own knowledge
    *  + the injected system context. Mirrors the Anthropic path's disableTools;
    *  used by the eval's grounding-off A/B arm. */
@@ -170,7 +172,10 @@ export async function runOpenAiCompatAgent(
           }
         }
         const { content, records: found } = await runGroundedTool(tc.function?.name, input, opts.budget)
-        if (found) records.push(...found)
+        if (found) {
+          records.push(...found)
+          for (const record of found) if (record.retracted) opts.onRetraction?.(record)
+        }
         toolTexts.push(content)
         messages.push({ role: 'tool', tool_call_id: tc.id, content })
       }
