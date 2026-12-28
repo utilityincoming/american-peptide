@@ -1,0 +1,32 @@
+name: Featured study integrity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 8 * * 1'
+  pull_request:
+    paths:
+      - 'src/lib/featured-studies.fixture.ts'
+      - 'scripts/audit-featured-studies*.mjs'
+      - '.github/workflows/featured-studies.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/lib/featured-studies.fixture.ts'
+      - 'scripts/audit-featured-studies.mjs'
+      - '.github/workflows/featured-studies.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pubmed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test scripts/audit-featured-studies.test.mjs
+      - run: node scripts/audit-featured-studies.mjs

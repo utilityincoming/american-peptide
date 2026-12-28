@@ -418,6 +418,28 @@ describe('SSE streaming', () => {
     expect(done.content).toBe(json.content)
   })
 
+  it.each(['grok', 'reference'])('keeps a retraction across failover to %s', async provider => {
+    const url = 'https://pubmed.ncbi.nlm.nih.gov/14554208/'
+    const record = { key: 'PMID:14554208', retracted: true,
+      source: { title: 'Retracted publication', url, label: 'PMID 14554208', models: [], passage: null } }
+    mocks.venice.mockImplementationOnce(async (_system, _messages, opts) => {
+      opts.onRetraction(record)
+      return unavailable
+    })
+    if (provider === 'grok') {
+      mocks.grok.mockResolvedValue({ ok: true, status: 200, usage,
+        text: `[PMID 14554208](${url}) ${url} [BPC-157](/catalog/bpc-157)` })
+    } else {
+      mocks.reserveRun.mockResolvedValue({ allowed: true, quota, modelTier: 'venice_only', refund: mocks.refund })
+    }
+    const result = await (await ask('What research is available for BPC-157?')).json()
+    expect(result.provider).toBe(provider)
+    expect(result.content).not.toContain('14554208')
+    if (provider === 'reference') expect(result.content).toContain('PMID 27847966')
+    expect(result.sources).toMatchObject([{ label: 'American Peptide · Catalog' }])
+    expect(JSON.stringify(result.sources)).not.toContain('14554208')
+  })
+
   it('only authorizes the winning provider’s own record IDs, not cross-references in prose', async () => {
     const source = {
       title: 'Mouse study', label: 'PMID 101', url: 'https://pubmed.ncbi.nlm.nih.gov/101/',

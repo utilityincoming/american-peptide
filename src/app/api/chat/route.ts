@@ -11,7 +11,7 @@ import { synthesisDigest } from '@/lib/synthesis'
 import { siteIndexDigest, retrievalFallback } from '@/lib/llms'
 import { MODELS, shouldFailover } from '@/lib/models'
 import { recordAgentTurn } from '@/lib/agent-backlog'
-import { sanitizeAgentLinks, sanitizeUngroundedIdentifiers } from '@/lib/agent-output'
+import { collectIdentifiers, sanitizeAgentLinks, sanitizeUngroundedIdentifiers } from '@/lib/agent-output'
 import { catalogFactsDigest, personalizationDigest } from '@/lib/agent-context'
 import { runVeniceAgent } from '@/lib/providers/venice'
 import { runGrokAgent } from '@/lib/providers/grok'
@@ -292,7 +292,8 @@ async function runAnthropicAgent(
   cleaned: Msg[],
   systemSuffix: SystemBlock[],
   groundingOn: boolean,
-  onTool: (name: string) => void = () => {},
+  onTool: (name: string) => void,
+  onRetraction: (record: CitedRecord) => void,
   budget?: RunBudget,
 ): Promise<{
   text: string
@@ -356,7 +357,10 @@ async function runAnthropicAgent(
           }
         }
         const { content: out, isError, records: found } = await runGroundedTool(tu.name, tu.input ?? {}, budget)
-        if (found) records.push(...found)
+        if (found) {
+          records.push(...found)
+          for (const record of found) if (record.retracted) onRetraction(record)
+        }
         toolTexts.push(out)
         toolResults.push({ type: 'tool_result', tool_use_id: tu.id, content: out, is_error: isError })
       }
@@ -659,6 +663,7 @@ export async function POST(request: NextRequest) {
   }
 
   const ctx: ComposeCtx = {
+    retractions: new Map(),
     modelsAllowed,
     quota,
     budget,
@@ -693,6 +698,7 @@ export async function POST(request: NextRequest) {
 }
 
 interface ComposeCtx {
+  retractions: Map<string, CitedRecord>
   modelsAllowed: boolean
   quota: QuotaStatus | null
   /** Whole-request caps shared by every provider rung. */
@@ -736,6 +742,16 @@ const REFERENCE_INDEX = [
   "This answer didn't count against your daily allowance.",
 ].join('\n')
 
+// The catalog text may itself cite a paper withdrawn during this lookup.
+// Omit the affected line rather than leaving its claim without the citation.
+function referenceForTurn(question: string, ctx: ComposeCtx) {
+  const reference = retrievalFallback(question)
+  if (!reference || !ctx.retractions.size) return reference
+  return reference.split('\n').filter(line =>
+    ![...collectIdentifiers(line)].some(key => ctx.retractions.has(key)),
+  ).join('\n').trim() || null
+}
+
 /**
  * composeAnswer, with an unexpected failure served as the reference floor
  * (refunded) instead of a 5xx. Both the JSON and streaming paths use this.
@@ -748,7 +764,7 @@ async function composeSafely(ctx: ComposeCtx, onTool: (name: string) => void): P
     await ctx.refund()
     void meter('chat', { 'provider:reference': 1, 'degraded:error': 1 })
     const question = lastUserText(ctx.cleaned)
-    const reference = retrievalFallback(question)
+    const reference = referenceForTurn(question, ctx)
     return {
       httpStatus: 200,
       quota: refundedQuota(ctx.quota),
@@ -760,7 +776,7 @@ async function composeSafely(ctx: ComposeCtx, onTool: (name: string) => void): P
         degraded: true,
         degradedReason: 'error',
         provider: 'reference',
-        sources: reference ? answerSources(reference, question, [], true) : [],
+        sources: reference ? answerSources(reference, question, [...ctx.retractions.values()], true) : [],
       },
     }
   }
@@ -796,13 +812,15 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // answer for metering. Keep the actual returned records for citations.
   let groundedToolText = ''
   let records: CitedRecord[] = []
+  // Only negative evidence crosses provider boundaries.
+  const onRetraction = (record: CitedRecord) => ctx.retractions.set(record.key, record)
   // The per-request cap that stopped a rung, if any.
   let capReason: BudgetReason | null = null
 
   // Primary: Venice. Grounding tools are honored unless the caller turned
   // grounding off (the eval's A/B baseline), matching the Anthropic path.
   if (modelsAllowed && veniceKey) {
-    const v = await runVeniceAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
+    const v = await runVeniceAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, onRetraction, budget })
     capReason = v.budget ?? capReason
     void meter('chat', { 'tokens_in:venice': v.usage.input, 'tokens_out:venice': v.usage.output })
     if (v.ok && v.text) {
@@ -820,7 +838,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // because it costs less per search; same system string and tools as Venice.
   if (modelsAllowed && ctx.modelTier !== 'venice_only' && !finalText && grok.length > 0 && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to grok')
-    const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, budget })
+    const g = await runGrokAgent(veniceSystem, cleaned, { disableTools: !groundingOn, onTool, onRetraction, budget })
     capReason = g.budget ?? capReason
     void meter('chat', { 'tokens_in:grok': g.usage.input, 'tokens_out:grok': g.usage.output })
     if (g.ok && g.text) {
@@ -838,7 +856,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // Backup: the Anthropic failover chain + full agentic loop.
   if (modelsAllowed && ctx.modelTier === 'full' && !finalText && anthropic.length > 0 && !capReason && !budget.exceeded()) {
     if (DEBUG) console.log('[chat] falling back to anthropic backup')
-    const a = await runAnthropicAgent(anthropic, cleaned, systemSuffix, groundingOn, onTool, budget)
+    const a = await runAnthropicAgent(anthropic, cleaned, systemSuffix, groundingOn, onTool, onRetraction, budget)
     capReason = a.budget ?? capReason
     void meter('chat', { 'tokens_in:anthropic': a.usage.input, 'tokens_out:anthropic': a.usage.output })
     lastStop = a.stop
@@ -855,7 +873,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   // Floor: model-free retrieval from our own published reference content.
   if (!finalText) {
     if (DEBUG) console.log(`[chat] no model text; lastStop=${lastStop} upstreamError=${hadUpstreamError}`)
-    reference = retrievalFallback(question)
+    reference = referenceForTurn(question, ctx)
     // No model answered, so this request doesn't cost the visitor a free use.
     await ctx.refund()
     void meter('chat', { 'provider:reference': 1 })
@@ -894,7 +912,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
             : `${lead}. ${REFERENCE_INDEX}`,
           degraded: true,
           degradedReason: cap ?? 'capacity',
-          sources: reference ? answerSources(reference, question, [], true) : [],
+          sources: reference ? answerSources(reference, question, [...ctx.retractions.values()], true) : [],
           provider: 'reference',
         },
       }
@@ -917,7 +935,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
             role: 'assistant',
             content: `Here's the relevant entry from the AmericanPeptide.com reference:\n\n${reference}`,
             degraded: true,
-            sources: answerSources(reference, question, [], true),
+            sources: answerSources(reference, question, [...ctx.retractions.values()], true),
             provider: 'reference',
           },
         }
@@ -961,8 +979,9 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   if (provider !== 'reference') {
     // A passage can itself mention an unrelated NCT or PMID. Only actual
     // record links and the verified catalog digest can authorize citations.
+    for (const record of records) if (record.retracted) onRetraction(record)
     const grounded = [...records.map(record => record.source.url), facts].join('\n')
-    const g = sanitizeUngroundedIdentifiers(finalText, grounded)
+    const g = sanitizeUngroundedIdentifiers(finalText, grounded, new Set(ctx.retractions.keys()))
     if (DEBUG && g.stripped) console.log(`[chat] neutralized ${g.stripped} ungrounded identifier(s)`)
     finalText = g.text
   }
@@ -977,12 +996,12 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
   const body: Record<string, unknown> = {
     role: 'assistant',
     content: safe.text,
-    sources: reference ? answerSources(reference, question, [], true)
-      : groundingOn && provider !== 'reference' ? answerSources(safe.text, question, [...records, ...ctx.featured], false) : [],
+    sources: reference ? answerSources(reference, question, [...ctx.retractions.values()], true)
+      : groundingOn && provider !== 'reference' ? answerSources(safe.text, question, [...records, ...ctx.featured, ...ctx.retractions.values()], false) : [],
     provider,
     ...(lastStop === 'refusal' ? { stop: 'refusal' } : {}),
   }
-  if (ctx.cacheQuestion && provider !== 'reference') await writeAnswerCache(ctx.cacheQuestion, body)
+  if (ctx.cacheQuestion && provider !== 'reference' && !ctx.retractions.size) await writeAnswerCache(ctx.cacheQuestion, body)
 
   return {
     httpStatus: 200,

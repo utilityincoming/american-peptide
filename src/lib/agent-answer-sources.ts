@@ -99,6 +99,9 @@ export function answerSources(answer: string, question: string, records: CitedRe
     const research = /\b(?:evidence|studies|study|trial|clinical|research|patients|animal|cells|in vitro)\b/i.test(question)
     const specificStudy = (reference || research) && !/\b(?:mechanism|formula|molecular weight|molar mass|weight in da|sequence|identity)\b/i.test(question) && featuredSource(p)
     if (specificStudy && !blocked.has('PMID:' + specificStudy.pmid)) return specificStudy
+    if (specificStudy && blocked.has('PMID:' + specificStudy.pmid)) {
+      return { title: p.name, label: 'American Peptide · Catalog', models: [], url, passage: null }
+    }
     const text = p.mechanism || p.shortDescription
     return {
       title: p.name, label: 'American Peptide · Catalog', models: [],

@@ -132,9 +132,10 @@ export function collectIdentifiers(text: string): Set<string> {
 export function sanitizeUngroundedIdentifiers(
   answer: string,
   groundedText: string,
+  blocked: ReadonlySet<string> = new Set(),
 ): { text: string; stripped: number } {
   const grounded = collectIdentifiers(groundedText)
-  const ungrounded = (key: string) => !grounded.has(key)
+  const ungrounded = (key: string) => blocked.has(key) || !grounded.has(key)
   let stripped = 0
 
   // Pass 1 — external citation links whose id is ungrounded: drop the href, keep
@@ -164,5 +165,11 @@ export function sanitizeUngroundedIdentifiers(
       ungrounded('PMID:' + num) ? ((stripped++, '(unverified PMID)')) : tok,
     )
 
+  // A plain PubMed URL can auto-link even without Markdown syntax.
+  if (blocked.size) {
+    out = out.replace(/https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/0*(\d+)\/?/gi, (url, id) =>
+      blocked.has('PMID:' + id) ? ((stripped++, '(unverified PMID)')) : url,
+    )
+  }
   return { text: out, stripped }
 }
