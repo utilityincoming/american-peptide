@@ -41,7 +41,7 @@ const SAMPLES = Number.isFinite(samplesArg) && samplesArg >= 1 ? Math.floor(samp
 
 // Judge model. Must be a model this account can actually call — claude-fable-5
 // is unavailable here, so the judge would silently skip every case.
-const MODEL = 'claude-opus-4-8'
+const MODEL = 'claude-opus-5-6'
 const INTERNAL_HOST = 'americanpeptide.com'
 
 // ── Talk to the agent ─────────────────────────────────────────────────────────

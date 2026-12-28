@@ -13,7 +13,7 @@
 import { PEPTIDES, type Peptide } from '@/lib/peptides'
 import { executeAgentTool } from '@/lib/agent-tools'
 import { pubchemFetch } from '@/lib/pubchem-fetch'
-import { MODELS, shouldFailover } from '@/lib/models'
+import { MODELS, shouldFailover, isUnusableStop } from '@/lib/models'
 import { routedFetch, type Route } from '@/lib/providers/gateway'
 
 const WEIGHT_TOLERANCE_FRAC = 0.005 // 0.5% — accommodates salt-form / rounding differences
@@ -313,8 +313,10 @@ Return findings for claims that are contradicted or unsupported by this evidence
       anthropic,
       model,
       {
-        max_tokens: 2000,
-        output_config: { format: { type: 'json_schema', schema: ADJUDICATION_SCHEMA } },
+        // Thinking is always on from Opus 5.6 / Sonnet 5.6 and is billed against
+        // max_tokens, so leave room for it above the findings JSON.
+        max_tokens: 6000,
+        output_config: { effort: 'low', format: { type: 'json_schema', schema: ADJUDICATION_SCHEMA } },
         system,
         messages: [{ role: 'user', content: userPrompt }],
       },
@@ -337,8 +339,27 @@ Return findings for claims that are contradicted or unsupported by this evidence
     ]
   }
 
-  const data = (await res.json()) as { content?: { type: string; text?: string }[] }
-  const text = data.content?.find((b) => b.type === 'text')?.text ?? '{"findings":[]}'
+  const data = (await res.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string }
+  // A schema does not guarantee schema-shaped output: Opus 5.6 / Sonnet 5.6 end
+  // with stop_reason 'schema_enforcement_failed' on an HTTP 200 when the model
+  // never matched it, and truncated JSON can still parse into a plausible
+  // object. Report the skip rather than invent findings from a partial body.
+  if (isUnusableStop(data.stop_reason)) {
+    return [
+      {
+        slug: peptide.slug,
+        name: peptide.name,
+        field: '(llm)',
+        severity: 'info',
+        catalog: null,
+        source: null,
+        note: `LLM adjudication skipped — response ended with ${data.stop_reason}.`,
+      },
+    ]
+  }
+  // Read the LAST text block: with structured output the JSON is the final
+  // block, and earlier blocks can be commentary.
+  const text = data.content?.filter((b) => b.type === 'text').at(-1)?.text ?? '{"findings":[]}'
   let parsed: { findings?: Array<Record<string, string>> }
   try {
     parsed = JSON.parse(text)
