@@ -101,6 +101,9 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Check research layout stability at 1280x800
+        run: node scripts/smoke-research-cls.mjs
+
       # Real-browser CSP check: no violation on the nonce pages (src/lib/csp.ts)
       # or a sample of static pages.
       - name: Check CSP in the browser
