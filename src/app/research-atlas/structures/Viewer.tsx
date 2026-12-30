@@ -53,9 +53,9 @@ export default function Viewer({ models }: { models: Model[] }) {
   const pick = useCallback((row: Site, pdb: string) => {
     setIsolated(false)
     const next = siteHref(ids, pdb, row)
-    if (next !== href) pushAtlasView(next)
+    if (next !== window.location.pathname + window.location.search) pushAtlasView(next)
     reveal('model-' + pdb)
-  }, [ids, href])
+  }, [ids])
   const drag = useRef<{ id: number; x: number; y: number; yaw: number; tilt: number } | null>(null)
   const views = pair.map(m => m.trace && frame(m.trace, isolated))
   const scale = zoom * 144 / Math.max(1, ...views.map(v => v?.radius ?? 0))
