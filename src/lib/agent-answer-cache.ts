@@ -9,7 +9,7 @@ const TTL_SECONDS = 60 * 60 * 24
 
 function key(question: string): string {
   const normalized = question.trim().toLowerCase().replace(/\s+/g, ' ')
-  return `agent:answer:v2:${crypto.createHash('sha256').update(normalized).digest('hex')}`
+  return `agent:answer:v3:${crypto.createHash('sha256').update(normalized).digest('hex')}`
 }
 
 export async function readAnswerCache(question: string): Promise<Record<string, unknown> | null> {

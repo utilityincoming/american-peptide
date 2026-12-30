@@ -3,6 +3,7 @@
 // The Markdown renderer (react-markdown + remark-gfm) and its styled element
 // map. Loaded on demand through ./Markdown, never imported directly: answers
 // only exist after a question, so the parser stays off the first load.
+import { AgentCitation } from './AgentCitation'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Components } from 'react-markdown'
@@ -23,9 +24,13 @@ const agent: Components = {
   h1: ({ children }) => (
     <h1 className="mb-3 mt-4 text-lg font-bold text-ink first:mt-0">{children}</h1>
   ),
-  h2: ({ children }) => (
-    <h2 className="mb-2 mt-4 text-base font-semibold text-ink first:mt-0">{children}</h2>
-  ),
+  h2: ({ children }) => {
+    const highlight = children === 'Conflicting findings' || children === 'Open questions'
+    return (
+      <h2 className={'mb-2 mt-4 text-base font-semibold first:mt-0 ' +
+        (highlight ? 'border-t border-hairline pt-3 text-accent' : 'text-ink')}>{children}</h2>
+    )
+  },
   h3: ({ children }) => (
     <h3 className="mb-2 mt-3 text-sm font-semibold text-ink/90 first:mt-0">{children}</h3>
   ),
@@ -69,16 +74,7 @@ const agent: Components = {
       {children}
     </td>
   ),
-  a: ({ href, children }) => (
-    <a
-      href={href}
-      className="text-accent underline underline-offset-2 hover:decoration-2"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {children}
-    </a>
-  ),
+  a: AgentCitation,
   hr: () => <hr className="my-4 border-hairline" />,
 }
 

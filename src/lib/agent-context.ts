@@ -52,6 +52,23 @@ export function matchPeptides(userText: string, max = 3): Peptide[] {
   return scored.slice(0, max).map((s) => s.p)
 }
 
+// Resolve an unnamed profile question for retrieval only. Never put a raw
+// URL parameter into the evidence digest or rewrite the conversation.
+export function profileQuery(question: string, page: AgentContextInput['page'], priorQuestions: string[]) {
+  if (page?.kind !== 'compound' || !page.slug || !question.trim()) return question
+  const profile = getPeptideBySlug(page.slug)
+  if (!profile || matchPeptides(question).length) return question
+
+  // After a topic switch, don't bring the original profile back into a
+  // follow-up. Leave ambiguous comparisons to the conversation history.
+  for (const prior of priorQuestions) {
+    const matches = matchPeptides(prior)
+    if (matches.length > 1) return question
+    if (matches.length === 1) return matches[0].name + ' — ' + question
+  }
+  return profile.name + ' — ' + question
+}
+
 // ── Block 1: verified catalog facts (fidelity) ────────────────────────────────
 
 function peptideFactBlock(p: Peptide): string {
@@ -193,7 +210,7 @@ export function personalizationDigest(ctx: unknown): string {
   ]
   if (pageLine)
     lines.push(
-      `- Context: the user is ${pageLine}. If their question is bare ("what's the dose?", "is it safe?"), assume it concerns this unless they clearly mean otherwise.`,
+      `- Context: the user is ${pageLine}. Use this as the default subject only when the question and recent conversation do not identify another subject.`,
     )
   if (expertise === 'researcher')
     lines.push(

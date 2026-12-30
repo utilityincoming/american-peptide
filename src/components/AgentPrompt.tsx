@@ -35,9 +35,9 @@ function buildIdentifierScope(ctx?: AgentContext): string {
 }
 
 const DEFAULT_EXAMPLES = [
-  'What is the best-studied peptide for muscle preservation during GLP-1 weight loss?',
+  'How do GLP-1 trials measure changes in lean mass?',
   'How do I read a peptide certificate of analysis?',
-  'Compare semaglutide and tirzepatide.',
+  'Which trials directly compare semaglutide and tirzepatide?',
 ]
 
 export default function AgentPrompt({
@@ -94,6 +94,7 @@ export default function AgentPrompt({
         className="mt-5 flex flex-col gap-2 sm:flex-row"
       >
         <input
+          aria-label={context?.name ? 'Question about ' + context.name : 'Peptide research question'}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Ask about a peptide, mechanism, or indication…"

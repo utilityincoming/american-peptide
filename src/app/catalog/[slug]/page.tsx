@@ -994,11 +994,11 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 nctIds,
               }}
               heading={`Ask the Agent about ${peptide.name}`}
-              subhead={`Dosing protocols, mechanism, comparisons, and the latest trials — citation-backed answers grounded in PubMed, PubChem, and ClinicalTrials.gov.`}
+              subhead="Start with a study, compare findings or ask what the evidence leaves unanswered."
               examples={[
-                `What does the research say about ${peptide.name} dosing protocols?`,
-                `What is the mechanism of action of ${peptide.name}?`,
-                `What side effects of ${peptide.name} are documented in the literature?`,
+                `What outcomes have human studies of ${peptide.name} measured?`,
+                `Which findings about ${peptide.name} come from cell or animal studies?`,
+                `Where do studies of ${peptide.name} disagree, if at all?`,
               ]}
             />
           </div>

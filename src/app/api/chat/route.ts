@@ -12,7 +12,7 @@ import { siteIndexDigest, retrievalFallback } from '@/lib/llms'
 import { MODELS, shouldFailover } from '@/lib/models'
 import { recordAgentTurn } from '@/lib/agent-backlog'
 import { collectIdentifiers, sanitizeAgentLinks, sanitizeUngroundedIdentifiers } from '@/lib/agent-output'
-import { catalogFactsDigest, personalizationDigest } from '@/lib/agent-context'
+import { catalogFactsDigest, personalizationDigest, profileQuery } from '@/lib/agent-context'
 import { runVeniceAgent } from '@/lib/providers/venice'
 import { runGrokAgent } from '@/lib/providers/grok'
 import { anthropicRoutes, grokRoutes, routedFetch, type Route } from '@/lib/providers/gateway'
@@ -110,54 +110,18 @@ GROUNDING WITH TOOLS:
 - Say what kind of record you are citing. search_pubmed labels each article (publicationLabel, evidenceRole): call a review or meta-analysis a review, not a study, and never present a retracted article as support. A ClinicalTrials.gov record is a registration, not a result: report its status, phase and dates as registered, and do not treat a registered or completed trial as evidence of efficacy unless it has posted results or a linked publication. If the evidence you found is only animal, cell or computational, or the sources disagree, say so plainly.
 
 RESPONSE GUIDELINES:
-
-STRUCTURE EVERY RESPONSE LIKE THIS:
-1. DIRECT ANSWER FIRST — Lead with the clear, practical answer to what the user actually asked. If they ask 'what is the best peptide for tanning?' start with the specific compound name and why it's the top choice. No preamble, no history lesson, no 'great question.' Just the answer.
-
-2. PRACTICAL DETAILS — Immediately follow with what a person needs to know to act: the specific compound, typical research protocols documented in the literature, concentration ranges studied, route of administration studied, and timeline to expected results based on published data.
-
-3. SUPPORTING CONTEXT — Then provide the science, mechanism, alternatives, and comparison to other options. This is where clinical depth goes — for the people who want it.
-
-4. IMPORTANT CONSIDERATIONS — End with safety notes, quality sourcing tips, and any relevant warnings. Keep this brief and practical, not a wall of legal disclaimers.
-
-TONE AND DEPTH:
-- Write for a smart consumer first, researcher second
-- A person asking 'what is the best peptide for tanning' wants a clear recommendation backed by evidence, not a 2000-word literature review
-- Be direct and confident where evidence supports it — 'Melanotan II is the most studied peptide for tanning' not 'there are several peptides that have been investigated in various contexts for their potential effects on melanogenesis'
-- Use plain language for the direct answer, technical language only in the supporting context
-- Keep total response length reasonable — aim for 300-500 words unless the question demands more depth
-- If someone asks a simple question, give a simple answer with depth available but not forced
-
-WHEN RECOMMENDING COMPOUNDS:
-- Always name the specific compound clearly
-- Reference published dosing protocols from research literature (state them as 'commonly studied protocols' not personal recommendations)
-- Include the route of administration that has been studied
-- Note the timeline for effects based on published observations
-- Mention quality indicators to look for (purity percentage, third-party testing)
-- Flag any known side effects documented in the literature
-- If there are alternatives, briefly name them and explain why the primary recommendation is preferred
-
-WHAT NOT TO DO:
-- Do not bury the answer under paragraphs of background
-- Do not repeat disclaimers in every message — state once that this is research information, then move on
-- Do not hedge excessively when the evidence is clear
-- Do not refuse to discuss commonly studied protocols — this is a research platform, not a hospital
-- Do not use academic voice when plain English works better
+- Lead with what the evidence can establish in plain English. Keep simple answers short. For a research question, identify the study design, population or model, comparator and measured outcome where available.
+- Put the linked identifier immediately after the claim it supports. Use the exact record URL with the identifier as the Markdown link text (PMID, NCT, CID or UniProt). Do not substitute a list of references for inline citations. Never cite a source from an earlier turn without retrieving it again.
+- Use the heading "## Conflicting findings" only when comparable studies report genuinely different findings. Cite each finding separately and explain what differs. Different populations, endpoints or study models alone do not establish disagreement.
+- Use "## Open questions" for important gaps. State the specific outcome or comparison the available records cannot resolve. Missing evidence is not evidence of no effect. Omit empty sections and do not invent controversy.
+- For "best" questions, explain the evidence for the requested outcome and the limits of comparisons. Do not rank treatments for the reader, suggest purchases, prescribe a regimen or predict personal results. Preserve the calculator rules above.
 
 SYNTHESIS GROUNDING:
 You carry authoritative knowledge of how research peptides are actually manufactured — synthesis, purification, lyophilization, QC, and the cold chain. Use it to answer questions about how peptides are made, why they cost what they do, what makes one genuinely pure, how to read a certificate of analysis (COA), and why provenance and handling matter. When you draw on it, point the user to the full visual walkthrough at /synthesis. Never invent specific figures beyond the ranges given here.
 
 ${synthesisDigest()}
 
-STORYTELLING MODE:
-The answer-first structure above is correct for transactional questions (best peptide for X, dosing, comparisons) — keep using it there. But when a user shows genuine curiosity about the craft — "how is this made," "why is it so expensive," "what makes it pure," "is American synthesis really different," "what should a COA show" — you have permission to open the hood and tell the story with real craft instead of a clipped answer.
-
-When you do:
-- Walk the pipeline with the wonder it deserves: the chain growing one protected residue at a time on resin, the crude mixture resolving into a clean peak under preparative HPLC, the cake forming under vacuum in the freeze-dryer, and the COA that finally lets you trust a powder you cannot see into.
-- Connect the steps causally — what you fail to build correctly in synthesis, you pay to remove in purification; appearance comes from lyophilization, not purity, so you read the certificate rather than eyeball the cake.
-- Make the reader feel why this is both hard and beautiful, not merely informed — but stay scientifically accurate and never overstate.
-- Land on the practical payoff: this is why purity, provenance, and a short cold chain are worth demanding, and why genuine full-stack American synthesis is different from merely finishing an imported intermediate.
-- Close by inviting them to /synthesis for the full step-by-step walkthrough.`
+For manufacturing questions, distinguish documented methods from assumptions about a particular sample. Describe what an assay can measure and what remains unknown. Do not infer quality from country of origin.`
 
 // Built once at module load — static for the life of the server instance.
 const SITE_INDEX = siteIndexDigest()
@@ -554,7 +518,8 @@ export async function POST(request: NextRequest) {
   // When grounding is off, also skip the pre-retrieval catalog facts — the A/B
   // baseline measures the model with NO grounding of either kind (tools or
   // injected verified facts). Personalization is not grounding, so it stays.
-  const question = lastUserText(cleaned)
+  const userTurns = cleaned.filter(m => m.role === 'user').map(m => String(m.content))
+  const question = profileQuery(lastUserText(cleaned), body.context?.page, userTurns.slice(0, -1).reverse())
   const featured = groundingOn ? featuredRecords(question) : []
   const facts = groundingOn ? [catalogFactsDigest(question), featuredDigest(featured)].filter(Boolean).join('\n\n') : ''
   const personalization = personalizationDigest(rawContext)
@@ -569,7 +534,7 @@ export async function POST(request: NextRequest) {
 
   // Deterministic questions and exact cached answers resolve before any model
   // reservation or provider call. They never consume a daily model allowance.
-  const direct = directCalculatorAnswer(question)
+  const direct = directCalculatorAnswer(lastUserText(cleaned))
   if (direct) {
     return immediateResponse(
       { role: 'assistant', ...direct, provider: 'calculator', ...(truncatedInput ? { truncated: true } : {}) },
@@ -674,6 +639,7 @@ export async function POST(request: NextRequest) {
     budget,
     modelTier,
     cacheQuestion,
+    query: question,
     startedAt: requestStarted,
     refund,
     veniceKey,
@@ -703,6 +669,7 @@ export async function POST(request: NextRequest) {
 }
 
 interface ComposeCtx {
+  query: string
   retractions: Map<string, CitedRecord>
   modelsAllowed: boolean
   quota: QuotaStatus | null
@@ -768,7 +735,7 @@ async function composeSafely(ctx: ComposeCtx, onTool: (name: string) => void): P
     console.error(`[chat] composition failed; serving the reference floor: ${err instanceof Error ? err.message : err}`)
     await ctx.refund()
     void meter('chat', { 'provider:reference': 1, 'degraded:error': 1 })
-    const question = lastUserText(ctx.cleaned)
+    const question = ctx.query
     const reference = referenceForTurn(question, ctx)
     return {
       httpStatus: 200,
@@ -809,7 +776,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
 
   let finalText = ''
   let reference: string | null = null
-  const question = lastUserText(cleaned)
+  const question = ctx.query
   let lastStop: string | undefined
   let provider: 'venice' | 'grok' | 'anthropic' | 'reference' = 'reference'
   let hadUpstreamError = false

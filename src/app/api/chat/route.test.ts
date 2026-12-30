@@ -302,6 +302,21 @@ describe('request schema', () => {
     expect(await response.json()).toMatchObject({ provider: 'venice' })
   })
 
+  it('grounds an unnamed profile question without rewriting the user message', async () => {
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'See [PMID 37062921](https://pubmed.ncbi.nlm.nih.gov/37062921/).', usage })
+    const content = 'What did the study measure?'
+    const response = await send({
+      messages: [{ role: 'user', content }],
+      context: { page: { kind: 'compound', slug: 'ghk-cu' } },
+    })
+    const [system, messages] = mocks.venice.mock.calls[0]
+    expect(messages[0].content).toBe(content)
+    expect(system).toContain('PMID 37062921')
+    expect(system).toContain('## Open questions')
+    expect(system).toContain('## Conflicting findings')
+    expect(await response.json()).toMatchObject({ sources: [{ pmid: '37062921' }] })
+  })
+
   it('clamps an over-long message instead of rejecting it', async () => {
     mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Answer.', usage })
     const response = await ask('y'.repeat(20_000))
