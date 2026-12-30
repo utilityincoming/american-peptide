@@ -18,9 +18,11 @@ describe('incretin comparison', () => {
   it('restores distinct supported pairs in the selected order', () => {
     for (const [a, first] of entries.entries()) for (const [b, second] of entries.entries()) {
       if (a === b) continue
-      const url = new URL(pairHref([first.slug, second.slug]), 'https://americanpeptide.com')
+      const url = new URL(pairHref([first.pdb, second.pdb]), 'https://americanpeptide.com')
       expect(selectedPair(url.search)).toEqual([a, b])
     }
+    expect(selectedPair('?ids=retatrutide,semaglutide')).toEqual([2, 0])
+    expect(selectedPair('?ids=8YW4,8YW5')).toEqual([4, 5])
     expect(selectedPair('?ids=tirzepatide,tirzepatide')).toEqual([0, 1])
     expect(selectedPair('?ids=unknown,retatrutide')).toEqual([0, 1])
   })
@@ -30,6 +32,19 @@ describe('incretin comparison', () => {
     expect(() => parseTrace(fixture('7FIM'), entries[0])).toThrow()
     expect(() => parseTrace(fixture().replaceAll('ALA R', 'ALA X'), entries[0])).toThrow()
     expect(() => parseTrace(fixture().replace('0.000', '  NaN'), entries[0])).toThrow()
+  })
+
+  it('measures minimum heavy-atom separation before rounding and ignores hydrogen', () => {
+    // Shift receptor atoms in y. The first oxygen lies at exactly the cutoff.
+    const shifted = fixture().split('\n').map(line =>
+      line[21] === 'R' ? line.slice(0, 38) + '   5.000' + line.slice(46) : line)
+    const first = shifted.find(line => line[21] === 'R')!
+    const extra = first.replace(' CA ', ' O  ').replace('5.000', '4.000').replace(/C$/, 'O')
+    const hydrogen = extra.replace('4.000', '2.000').replace(/O$/, 'H')
+    const parsed = parseTrace([...shifted, extra, hydrogen].join('\n'), entries[0])
+    expect(parsed.contacts[0]).toEqual([{ index: 0, residue: 'ALA', distance: 4 }])
+    expect(parsed.residues[0]).toBe('ALA')
+    expect(parseTrace([...shifted, extra.replace('4.000', '4.001')].join('\n'), entries[0]).contacts[0]).toEqual([])
   })
 
   it('leaves numbering and spatial gaps open', () => {

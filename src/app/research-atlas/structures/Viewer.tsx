@@ -25,39 +25,68 @@ function drawing(points: ReturnType<typeof project>[], residues: Point[]) {
 export default function Viewer({ models }: { models: Model[] }) {
   const indexes = selectedPair(useAtlasSearch())
   const pair = indexes.map(i => models[i])
-  const ids = pair.map(m => m.slug)
+  const ids = pair.map(m => m.pdb)
+  const compounds = pair.map(m => m.slug)
+  const [zoom, setZoom] = useState(1)
+  const [expanded, setExpanded] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [selection, setSelection] = useState<Record<string, number>>({})
+  function inspect(id: string, index: number) {
+    setSelection(previous => ({ ...previous, [id]: index }))
+  }
   const [angle, setAngle] = useState(initial)
   const [isolated, setIsolated] = useState(false)
   const drag = useRef<{ id: number; x: number; y: number; yaw: number; tilt: number } | null>(null)
   const views = pair.map(m => m.trace && frame(m.trace, isolated))
-  const scale = 144 / Math.max(1, ...views.map(v => v?.radius ?? 0))
+  const scale = zoom * 144 / Math.max(1, ...views.map(v => v?.radius ?? 0))
   const href = pairHref(ids)
   const targets = Array.from(new Set(pair.flatMap(m => m.targets)))
-  const rotate = (v: [number, number, number]) => project(v, angle.yaw, angle.tilt, scale)
+  function projectPoint(v: [number, number, number], center: [number, number, number]) {
+    // Zoom about the selected residue so it stays in the frame.
+    const k = 1 - 1 / zoom
+    return project([v[0] - k * center[0], v[1] - k * center[1], v[2] - k * center[2]], angle.yaw, angle.tilt, scale)
+  }
 
-  function change(lane: number, slug: string) {
-    const selected = models.find(m => m.slug === slug)
+  function change(lane: number, pdb: string) {
+    const selected = models.find(m => m.pdb === pdb)
     if (!selected) return
-    const next = ids[1 - lane] === selected.slug
+    const next = ids[1 - lane] === selected.pdb
       ? [...ids].reverse()
-      : ids.map((id, i) => i === lane ? selected.slug : id)
+      : ids.map((id, i) => i === lane ? selected.pdb : id)
     pushAtlasView(pairHref(next))
   }
 
-  return (
+  const content = (
     <>
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-hairline bg-surface py-2 text-sm">
+        <button type="button" className="reference-button min-h-11"
+          onClick={() => {
+            if (expanded) dialog.current?.close()
+            else {
+              dialog.current?.showModal()
+              setExpanded(true)
+            }
+          }}>{expanded ? 'Exit fullscreen' : 'Fullscreen'}</button>
+        <label className="flex min-h-11 items-center gap-2">Zoom
+          <input className="w-24" type="range" min="1" max="3" step="0.25" value={zoom}
+            aria-valuetext={zoom + ' times'} onChange={e => setZoom(Number(e.target.value))} />
+          <span className="w-12 tabular-nums">{zoom}×</span>
+        </label>
         <label className="flex min-h-11 items-center gap-2">
           <input type="checkbox" checked={isolated} onChange={e => setIsolated(e.target.checked)} />
           Peptide only
         </label>
         <button type="button" className="min-h-11 font-medium text-accent hover:underline"
-          onClick={() => { setAngle(initial); setIsolated(false) }}>Reset view</button>
+          onClick={() => { setAngle(initial); setIsolated(false); setZoom(1); setSelection({}) }}>Reset view</button>
         <div className="text-accent sm:ml-auto"><CopyComparison key={href} href={href} subject="structure comparison" /></div>
       </div>
       <div className="my-4 grid gap-4 md:grid-cols-2">
         {pair.map((model, lane) => {
           const view = views[lane]
+          const trace = model.trace
+          const active = selection[model.pdb] ?? Math.max(0, trace?.contacts.findIndex(list => list.length > 0) ?? 0)
+          const contacts = trace?.contacts[active] ?? []
+          const rotate = (v: [number, number, number]) => projectPoint(v, view!.peptide[active])
           const peptide = view?.peptide.map(rotate) ?? []
           const receptor = view?.receptor.map(rotate) ?? []
           const color = colors[lane]
@@ -67,18 +96,32 @@ export default function Viewer({ models }: { models: Model[] }) {
                 <span className="grid size-8 place-items-center rounded-full text-sm font-semibold text-[#081928]" style={{ background: color }}>{lane ? 'B' : 'A'}</span>
                 <span className="sr-only">Peptide</span>
                 <select className="min-h-11 min-w-0 flex-1 rounded-md border border-hairline-strong bg-surface px-2 text-base font-medium"
-                  value={model.slug} onChange={e => change(lane, e.target.value)}>
-                  {models.map(m => <option key={m.slug} value={m.slug}>{m.name}</option>)}
+                  value={model.pdb} onChange={e => change(lane, e.target.value)}>
+                  {models.map(m => <option key={m.pdb} value={m.pdb}>{m.name} · {m.receptor}</option>)}
                 </select>
               </label>
               <div className="bg-[#071a2a] text-[#edf6fe]">
                 {model.trace && view ? (
-                  <svg viewBox="0 0 400 340" role="img" aria-label={model.name + (isolated ? ' peptide backbone' : ' bound to GLP-1R') + ', PDB ' + model.pdb}
-                    className="mx-auto block w-full max-w-[460px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+                  <svg viewBox="0 0 400 340" role="img" aria-label={model.name + (isolated ? ' peptide backbone' : ' bound to ' + model.receptor) + ', PDB ' + model.pdb}
+                    className={'mx-auto block w-full cursor-grab touch-pan-y select-none active:cursor-grabbing ' + (expanded ? 'max-h-[65dvh]' : 'max-w-[460px]')}
                     onPointerDown={e => {
                       if (!e.isPrimary || e.button !== 0) return
                       e.currentTarget.setPointerCapture(e.pointerId)
                       drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, ...angle }
+                    }}
+                    onPointerUp={e => {
+                      const start = drag.current
+                      if (start?.id !== e.pointerId || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 5) return
+                      const matrix = e.currentTarget.getScreenCTM()
+                      if (!matrix) return
+                      const hit = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse())
+                      let nearest = -1
+                      let distance = 12
+                      peptide.forEach((p, i) => {
+                        const delta = Math.hypot(p.x - hit.x, p.y - hit.y)
+                        if (delta < distance) { nearest = i; distance = delta }
+                      })
+                      if (nearest >= 0) inspect(model.pdb, nearest)
                     }}
                     onLostPointerCapture={() => { drag.current = null }}
                     onPointerMove={e => {
@@ -93,12 +136,20 @@ export default function Viewer({ models }: { models: Model[] }) {
                       <path d={drawing(peptide, model.trace.peptide)} stroke="#071a2a" strokeWidth="7" />
                       <path d={drawing(peptide, model.trace.peptide)} stroke={color} strokeWidth="3" />
                     </g>
+                    {!isolated && contacts.map(({ index }) => (
+                      <g key={index} stroke="#ffe197">
+                        <line x1={peptide[active].x} y1={peptide[active].y} x2={receptor[index].x} y2={receptor[index].y}
+                          strokeWidth="1.7" strokeDasharray="3 2" />
+                        <circle cx={receptor[index].x} cy={receptor[index].y} r="3.5" fill="#ffe197" />
+                      </g>
+                    ))}
                     {peptide.map((p, i) => ({ ...p, i })).sort((a,b) => a.z - b.z).map(p => (
                       <circle key={p.i} cx={p.x} cy={p.y} r={(isolated ? 6 : 4) + p.z / view.radius} fill={color}
                         opacity={0.78 + 0.21 * p.z / view.radius} stroke="#071a2a" strokeWidth=".8">
-                        <title>{model.name} · P{model.trace?.peptide[p.i][3]}</title>
+                        <title>{model.name} · P {trace?.residues[p.i]} {trace?.peptide[p.i][3]}</title>
                       </circle>
                     ))}
+                    <circle cx={peptide[active].x} cy={peptide[active].y} r="9" fill="none" stroke="white" strokeWidth="1.8" />
                     <path d={'M18 311v6m0 -3h' + scale * 10 + 'v-3v6'} stroke="currentColor" fill="none" />
                     <text x="18" y="302" fontSize="12" fill="currentColor">10 Å</text>
                     <text x="382" y="317" fontSize="13" textAnchor="end" fill="currentColor">{peptide.length} peptide Cα</text>
@@ -107,9 +158,35 @@ export default function Viewer({ models }: { models: Model[] }) {
                   <p className="grid aspect-[400/340] place-items-center p-6 text-center">Coordinates unavailable. Open the deposited model below.</p>
                 )}
               </div>
+              {trace && (
+                <div className="space-y-2 border-b border-hairline p-4 text-sm">
+                  <label className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold">Residue {lane ? 'B' : 'A'} · chain P</span>
+                    <select className="min-h-11 rounded-md border border-hairline-strong bg-surface px-3"
+                      value={active} onChange={e => inspect(model.pdb, Number(e.target.value))}>
+                      {trace.peptide.map((p, i) => (
+                        <option key={p[3]} value={i}>{trace.residues[i]} {p[3]} · {trace.contacts[i].length} nearby</option>
+                      ))}
+                    </select>
+                  </label>
+                  <div aria-live="polite" className="leading-relaxed text-ink-muted">
+                    <p>{model.receptor} · chain R within 4 Å</p>
+                    {contacts.length ? (
+                      <ul className="mt-1 flex flex-wrap gap-1.5">
+                        {contacts.map(c => (
+                          <li key={c.index} className="rounded-md bg-fill px-2 py-1 text-xs tabular-nums text-ink">
+                            {c.residue} {trace.receptor[c.index][3]} · {c.distance.toFixed(2)} Å
+                          </li>
+                        ))}
+                      </ul>
+                    ) : <p>No modeled contacts in range.</p>}
+                  </div>
+                </div>
+              )}
               <div className="flex flex-wrap justify-between gap-2 p-4 text-sm">
+                {trace && <p className="w-full tabular-nums">Peptide coverage · {trace.peptide.length}/{model.length} deposited residues</p>}
                 <a className="reference-link" href={'https://www.rcsb.org/structure/' + model.pdb}>PDB {model.pdb} ↗</a>
-                <span className="text-ink-muted">Cryo-EM · {model.resolution} Å</span>
+                <span className="text-ink-muted">Cryo-EM · {model.resolution} Å · Released {model.released}</span>
                 <Link href={'/catalog/' + model.slug} className="reference-link">{model.name} profile →</Link>
               </div>
             </section>
@@ -129,23 +206,35 @@ export default function Viewer({ models }: { models: Model[] }) {
       </div>
       <section className="mt-7">
         <h2 className="font-serif text-3xl">Receptor targets</h2>
-        <p className="my-3 text-sm leading-relaxed text-ink-muted">Only GLP-1R appears in these complexes. The table shows the broader target list from each profile.</p>
+        <p className="my-3 text-sm leading-relaxed text-ink-muted">Shown marks the receptor in each structure. Listed marks another target in the peptide profile.</p>
         <table className="w-full table-fixed text-center text-xs sm:text-sm">
           <thead><tr><th scope="col" className="w-[36%] py-3 text-left">Peptide</th>
             {targets.map(target => <th key={target} scope="col">{target}</th>)}</tr></thead>
           <tbody>{pair.map((m, i) => (
-            <tr key={m.slug} className="border-y border-hairline">
+            <tr key={m.pdb} className="border-y border-hairline">
               <th scope="row" className="py-3 text-left wrap-anywhere">{m.name}
                 <a className="reference-link mt-1 block font-normal" href={m.citation.href}>{m.citation.label} ↗</a>
               </th>
               {targets.map(t => <td key={t}>{m.targets.includes(t)
-                ? <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-[#081928]" style={{ background: colors[i] }}>Listed</span>
+                ? <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-[#081928]" style={{ background: colors[i] }}>{m.receptor === t ? 'Shown' : 'Listed'}</span>
                 : 'Unlisted'}</td>)}
             </tr>
           ))}</tbody>
         </table>
-        <Link href={mapHref(ids)} className="reference-link mt-4 inline-flex min-h-11 items-center">Compare these molecular maps →</Link>
+        {compounds[0] !== compounds[1] && (
+          <Link href={mapHref(compounds)} className="reference-link mt-4 inline-flex min-h-11 items-center">Compare these molecular maps →</Link>
+        )}
       </section>
     </>
+  )
+
+  return (
+    <div className="mt-5">
+      {!expanded && content}
+      <dialog ref={dialog} aria-label="Fullscreen structure comparison" onClose={() => setExpanded(false)}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-auto overscroll-contain bg-surface px-4 text-ink sm:px-8">
+        {expanded && content}
+      </dialog>
+    </div>
   )
 }
