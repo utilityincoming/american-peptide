@@ -36,9 +36,12 @@ export default function Viewer({ models }: { models: Model[] }) {
   const rotate = (v: [number, number, number]) => project(v, angle.yaw, angle.tilt, scale)
 
   function change(lane: number, slug: string) {
-    if (ids[1 - lane] === slug) ids.reverse()
-    else ids[lane] = slug
-    pushAtlasView(pairHref(ids))
+    const selected = models.find(m => m.slug === slug)
+    if (!selected) return
+    const next = ids[1 - lane] === selected.slug
+      ? [...ids].reverse()
+      : ids.map((id, i) => i === lane ? selected.slug : id)
+    pushAtlasView(pairHref(next))
   }
 
   return (
