@@ -20,11 +20,19 @@ export function resolveStructures(input: string, mode: 'browse' | 'agent') {
 
   take(/\b(?:pmid|pubmed)(?: id)? (\d+)\b/g, pmids, id => id)
   if (mode === 'browse' || pmids.size) take(/\b(\d{7,9})\b/g, pmids, id => id)
-  take(/\b(?:pdb(?: id)? )?(\d(?=[a-z0-9]{0,2}[a-z])[a-z0-9]{3})\b/g, pdbs, id => id.toUpperCase())
+  take(/\bpdb(?: id)? (\d[a-z0-9]*)\b/g, pdbs, id => id.toUpperCase())
+  // Unlabelled tokens such as "10mg" or a year are not evidence IDs.
+  rest = rest.replace(/\b\d[a-z0-9]{3}\b/g, token => {
+    const id = token.toUpperCase()
+    const accession = structural && /^\d[a-z][a-z0-9]{2}$/.test(token)
+    if (!accession && !entries.some(e => e.pdb === id)) return token
+    pdbs.add(id)
+    return ' '
+  })
 
   take(/\bsst ?([1-5])\b/g, receptors, n => 'SSTR' + n)
-  take(/\b(?:somatostatin receptor(?: (?:type|subtype))?|sst ?r) ?(\d+[a-z]?)\b/g, receptors, n => 'SSTR' + n)
-  take(/\bsomatostatin (\d+) receptor\b/g, receptors, n => 'SSTR' + n)
+  take(/\b(?:(?:somatostatin|sst) receptor(?: (?:type|subtype))?|sst ?r) ?(\d+[a-z]?)\b/g, receptors, n => 'SSTR' + n)
+  take(/\bsomatostatin ([1-5]) receptor\b/g, receptors, n => 'SSTR' + n)
   take(/\b(?:melanocortin|mc) ?(\d+) ?(?:r|receptor)\b/g, receptors, n => 'MC' + n + 'R')
   take(/\bmelanocortin receptor(?: (?:type|subtype))? (\d+)\b/g, receptors, n => 'MC' + n + 'R')
   take(/\b(?:glucagon like peptide|glp) ?(\d+) ?(?:r|receptor)\b/g, receptors, n => 'GLP-' + n + 'R')
@@ -46,7 +54,11 @@ export function resolveStructures(input: string, mode: 'browse' | 'agent') {
     (!pdbs.size || pdbs.has(e.pdb)) && (!pmids.size || pmids.has(e.pmid)) &&
     (!ligands.size || ligands.has(e.slug)) && (!receptors.size || receptors.has(e.receptor)))
 
-  if (mode === 'agent') return { scoped, rest, matches: scoped ? matches : [] }
+  // If only part of a comparison is covered, don't imply the full set was found.
+  const partial = new Set(matches.map(e => e.receptor)).size < receptors.size ||
+    new Set(matches.map(e => e.slug)).size < ligands.size ||
+    new Set(matches.map(e => e.pmid)).size < pmids.size || matches.length < pdbs.size
+  if (mode === 'agent') return { scoped, rest, partial, matches: scoped ? matches : [] }
 
   // Retain incremental text search without allowing loose digits to
   // select other subtypes via an unrelated PMID or accession.
@@ -58,5 +70,5 @@ export function resolveStructures(input: string, mode: 'browse' | 'agent') {
     return terms.every(t => (identified && /^(?:and|or|vs|at|with|for|compare|structures?|complex(?:es)?|receptors?)$/.test(t)) ||
       (!/^\d+$/.test(t) && fields.some(field => field.includes(t))))
   })
-  return { scoped, rest, matches: visible }
+  return { scoped, rest, partial, matches: visible }
 }

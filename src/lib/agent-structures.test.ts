@@ -37,7 +37,7 @@ describe('atlas grounding', () => {
       ['growth hormone receptor', ['3HHR', '1HWG']], ['GIP receptor', ['7RBT', '8YW4']],
       ['glucose-dependent insulinotropic polypeptide receptor', ['7RBT', '8YW4']],
       ['glucagon receptor', ['8YW5']], ['7KI0 7FIM', ['7KI0', '7FIM']], ['PMID 39019866 GIPR', ['8YW4']],
-      ['somatostatin receptor 5', []], ['afamelanotide MC3R', []], ['somatostatin-28', []],
+      ['somatostatin receptor 5', []], ['SST receptor 5', []], ['growth hormone releasing hormone receptor', []], ['afamelanotide MC3R', []], ['somatostatin-28', []],
       ['BPC-157 GLP-1R', []], ['retatrutide GLP-2R', []], ['7XMR SSTR4', []], ['7KI0 PMID 39019866', []],
     ]
     for (const [query, ids] of cases) {
@@ -48,8 +48,14 @@ describe('atlas grounding', () => {
     }
   })
 
+  it('reports partial comparisons without substituting another subtype', () => {
+    const lookup = atlasLookup('Compare MC3R and MC4R structures')!
+    expect(lookup.notice.includes('only part')).toBe(true)
+    expect(lookup.records.flatMap(r => r.source.preferredPdbs)).toEqual(['7PIV'])
+  })
+
   it('does not infer a structure from a clinical question, substring or unknown record', () => {
-    for (const question of ['Semaglutide trials', 'GLP-1 receptor agonist clinical trials', 'MC4R safety', 'X7KI0', '7KI00', 'PDB 9XYZ semaglutide',
+    for (const question of ['Semaglutide trials', 'Semaglutide 10mg', 'PDB 7KI00 semaglutide', '9XYZ semaglutide structure', 'GLP-1 receptor agonist clinical trials', 'MC4R safety', 'X7KI0', '7KI00', 'PDB 9XYZ semaglutide',
       'PMID 1234567 retatrutide structure', 'somatostatin at MC4R structure', 'retatrutide-like compounds in trials']) {
       expect(structureRecords(question)).toEqual([])
     }

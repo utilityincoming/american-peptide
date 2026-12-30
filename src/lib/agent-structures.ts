@@ -6,21 +6,24 @@ import type { AgentSource, CitedRecord } from './agent-source-records'
 import { recordUrl } from './record-links'
 
 export function atlasLookup(question: string) {
-  const { scoped, rest, matches } = resolveStructures(question, 'agent')
+  const { scoped, rest, partial, matches } = resolveStructures(question, 'agent')
   if (!scoped) return null
   // A catalog compound outside the atlas must not turn into a receptor-only
   // lookup. Check unconsumed words so "glucagon receptor" is not a ligand.
   const matched = matches.length && matchPeptides(rest, 1).length ? [] : matches
+  const notice = !matched.length
+    ? 'The current structural atlas has no matching record for this request. Other studies may exist.'
+    : partial ? 'The current structural atlas covers only part of this request. Other studies may exist.' : ''
   return {
     records: recordsFor(matched),
-    notice: matched.length ? '' : 'The current structural atlas has no matching record for this request. Other studies may exist.',
+    notice,
     // Live lookups and editorial citations can point to the same multi-
     // deposit paper. Apply the scope after source selection on every path.
     scope(body: Record<string, unknown>) {
       if (typeof body.content !== 'string') return body
       return {
         ...body,
-        content: this.notice ? this.notice + '\n\n' + body.content : body.content,
+        content: notice ? notice + '\n\n' + body.content : body.content,
         ...(Array.isArray(body.sources) ? { sources: body.sources.map((s: AgentSource) => ({
           ...s, preferredPdbs: matched.filter(e => e.pmid === s.pmid || (!s.pmid && recordUrl('pmid', e.pmid) === s.url)).map(e => e.pdb),
         })) } : {}),

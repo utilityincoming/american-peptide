@@ -222,6 +222,16 @@ describe('cost and abuse safeguards', () => {
     expect(mocks.reserveRun).toHaveBeenCalledTimes(1)
   })
 
+  it('preserves one scope notice when replaying a cached answer', async () => {
+    vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Check additional sources.', usage })
+    const first = await (await ask('Somatostatin receptor 5 structures')).json()
+    const second = await (await ask('Somatostatin receptor 5 structures')).json()
+    expect(first.content).toContain('no matching record')
+    expect(second).toMatchObject({ fromCache: true, content: first.content })
+    expect(mocks.venice).toHaveBeenCalledTimes(1)
+  })
+
   it('keeps grounding-off eval traffic out of the shared answer cache', async () => {
     vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
     mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Grounded answer.', usage })
