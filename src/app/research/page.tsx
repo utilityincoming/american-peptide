@@ -5,6 +5,7 @@ import { Send, SquarePen } from 'lucide-react'
 import { PeptideAgentIcon } from '@/components/ResearchToolIcons'
 import Link from 'next/link'
 import Markdown, { preloadMarkdown } from '@/components/markdown/Markdown'
+import { AnswerSources } from '@/components/markdown/AgentCitation'
 import SourcePassages from './SourcePassages'
 import type { AgentSource } from '@/lib/agent-source-records'
 import ProfilePanel from '@/components/ProfilePanel'
@@ -40,16 +41,19 @@ function freeSearchWord(n: number): string {
   return n === 1 ? 'search' : 'searches'
 }
 
-// Curated starter prompts for the empty landing. Kept to six so the hero,
-// prompts, and input all fit above the fold on a laptop without scrolling;
-// a blend of high-intent consumer questions and sourcing/credibility ones.
 const LANDING_PROMPTS = [
-  'Best peptide for tanning',
-  'Best peptide for skin anti-aging',
-  'GHK-Cu for hair growth',
-  'BPC-157 vs TB-500 for healing',
-  'How is a research peptide actually made?',
-  'What makes American synthesis different?',
+  'What did the GHK-Cu skin study measure?',
+  'Has BPC-157 been studied in humans?',
+  'Which trials compared semaglutide and tirzepatide?',
+  'Which receptors does retatrutide target?',
+  'What can a trial registration tell us?',
+  'What can a purity test leave unanswered?',
+]
+
+const FOLLOW_UPS = [
+  'Which findings come from studies in people?',
+  'Do comparable studies disagree?',
+  'What questions remain unanswered?',
 ]
 
 const SOURCES = ['PubMed', 'PubChem', 'ClinicalTrials.gov', 'UniProt']
@@ -79,6 +83,7 @@ function AgentAvatar() {
 export default function ResearchPage() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
+  const [profileSlug, setProfileSlug] = useState('')
   const [loading, setLoading] = useState(false)
   // Live grounding-progress label while the agent works (e.g. "Searching
   // PubMed…"), streamed from the server before the answer begins.
@@ -278,7 +283,10 @@ export default function ResearchPage() {
       if (i > 0) {
         const kind = ctxParam.slice(0, i)
         const slug = ctxParam.slice(i + 1)
-        if (KINDS.includes(kind) && slug) pageCtx.current = { kind, slug }
+        if (KINDS.includes(kind) && slug) {
+          pageCtx.current = { kind, slug }
+          if (kind === 'compound' && /^[a-z0-9-]{1,80}$/.test(slug)) setProfileSlug(slug)
+        }
       }
     }
 
@@ -370,6 +378,7 @@ export default function ResearchPage() {
           }`}
         >
           <textarea
+            aria-label={hero ? 'Peptide research question' : 'Follow-up question'}
             ref={textareaRef}
             value={input}
             onChange={handleTextareaChange}
@@ -438,6 +447,9 @@ export default function ResearchPage() {
               aria-label="New chat"
               disabled={loading}
               onClick={() => {
+                pageCtx.current = null
+                setProfileSlug('')
+                window.history.replaceState(null, '', '/research')
                 setMessages([])
                 setInput('')
               }}
@@ -463,16 +475,15 @@ export default function ResearchPage() {
                 Peptide Agent
               </p>
               <h1 className="text-balance text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                Ask anything about research peptides
+                What does the evidence show?
               </h1>
               <p className="mx-auto mt-2.5 max-w-xl text-pretty text-sm leading-relaxed text-ink-subtle">
-                Read answers alongside source passages. See which findings come from in vitro studies,
-                animals or people.
+                Explore peptide research in cells, animals and people. Expand a cited passage to check what the study measured.
               </p>
 
               {/* Trust row — the primary sources behind every answer */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[11px] text-ink-subtle">
-                <span className="text-ink-subtle">Grounded in</span>
+                <span className="text-ink-subtle">Searches</span>
                 {SOURCES.map((src) => (
                   <span
                     key={src}
@@ -528,7 +539,23 @@ export default function ResearchPage() {
                     </a>
                   )}
                 </div>
-                <Markdown text={msg.content} variant="agent" />
+                <AnswerSources.Provider value={msg.sources}>
+                  <Markdown text={msg.content} variant="agent" />
+                </AnswerSources.Provider>
+                {idx === messages.length - 1 && !!msg.sources?.length && !loading && !limitReached && !input && (
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-hairline pt-3">
+                    <p className="w-full text-xs font-medium text-ink-muted">Explore the evidence</p>
+                    {FOLLOW_UPS.map(prompt => (
+                      <button key={prompt} type="button"
+                        className="rounded-lg border border-hairline bg-surface px-3 py-2 text-left text-xs text-ink-subtle hover:border-accent hover:text-ink"
+                        onClick={() => {
+                          setInput(prompt)
+                          textareaRef.current?.focus()
+                        }}
+                      >{prompt}</button>
+                    ))}
+                  </div>
+                )}
                 {msg.sources?.length === 0 && (
                   <p className="mt-3 border-t border-hairline pt-3 text-xs text-ink-muted">No matching source passage was available for this answer.</p>
                 )}
@@ -564,7 +591,14 @@ export default function ResearchPage() {
           landing the composer leads inside the hero instead. */}
       {!isLanding && (
         <div className="flex-shrink-0 border-t border-hairline px-4 py-4 md:px-6">
-          <div className="mx-auto max-w-3xl">{renderComposer('docked')}</div>
+          <div className="mx-auto max-w-3xl">
+            {profileSlug && (
+              <Link href={'/catalog/' + profileSlug} className="mb-2 block truncate text-xs text-accent hover:underline">
+                ← Back to {profileSlug} profile
+              </Link>
+            )}
+            {renderComposer('docked')}
+          </div>
         </div>
       )}
     </div>
