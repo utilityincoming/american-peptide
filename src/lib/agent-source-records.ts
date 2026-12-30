@@ -9,6 +9,7 @@ export interface AgentSource {
   models: EvidenceModel[]
   note?: string
   pmid?: string
+  preferredPdbs?: string[] // Sort only within the structures verified for this paper.
 }
 
 export interface CitedRecord {

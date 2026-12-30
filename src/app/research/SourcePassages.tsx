@@ -27,12 +27,13 @@ function Passage({ source }: { source: AgentSource }) {
         <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:underline">
           {source.label}<ArrowUpRight className="size-4 shrink-0" aria-hidden />
         </a>
-        {paper && <a href={paper} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+        {paper && (paper !== source.url || !source.label.includes('PMID')) && <a href={paper} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:underline">
           PMID {source.pmid}<ArrowUpRight className="size-4" aria-hidden />
         </a>}
         {atlas.map(pair => (
-          <Link key={pair.href} href={pair.href} prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-4">
-            Explore PDB {pair.ids.join(' and ')} in 3D →
+          <Link key={pair.href} href={pair.href} prefetch={false} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
+            {pair.ids.length > 1 ? 'Compare ' + pair.ids.join(' and ')
+              : 'View ' + pair.ids[0] + ' with ' + (pair.related ? 'related ' : '') + pair.other.pdb} in 3D ↗
           </Link>
         ))}
       </div>

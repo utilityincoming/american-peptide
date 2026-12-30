@@ -3,6 +3,45 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { assertNoOverflow } from './lib/overflow.mjs'
 
+// Exercise the streamed answer UI without invoking a provider or using quota.
+async function checkAgentStructures(page, width) {
+  const url = 'https://pubmed.ncbi.nlm.nih.gov/39019866/'
+  const content = 'Study [PMID 39019866](' + url + '). Unlinked text 7KI0.'
+  const sources = [{
+    title: 'Retatrutide', label: 'Structural atlas · PMID 39019866', models: [],
+    url, pmid: '39019866', passage: 'Three receptor structures.',
+  }]
+  await page.route('**/api/pass', route => route.fulfill({ json: { quota: null } }))
+  await page.route('**/api/chat', route => route.fulfill({
+    contentType: 'text/event-stream',
+    body: [{ t: 'delta', text: content }, { t: 'done', content, sources }]
+      .map(event => 'data: ' + JSON.stringify(event) + '\n\n').join(''),
+  }))
+  await page.goto(origin + '/research')
+  await page.getByRole('button', { name: /receptor structures.*retatrutide/i }).click()
+  const atlas = page.getByRole('region', { name: 'Structural atlas', exact: true })
+  await atlas.getByRole('link', { name: /8YW5 timeline/ }).waitFor()
+  assert.equal(await atlas.getByRole('listitem').count(), 3)
+  assert.equal(await atlas.getByText(/7KI0/).count(), 0)
+  assert.equal(await atlas.getByRole('link', { name: /PDB 8YW4/ }).getAttribute('href'),
+    'https://www.rcsb.org/structure/8YW4')
+  await atlas.getByRole('combobox', { name: 'Structure A' }).selectOption('8YW5')
+  await atlas.getByRole('combobox', { name: 'Structure B' }).selectOption('8YW5')
+  const compare = atlas.getByRole('link', { name: /Compare 8YW4 and 8YW5/ })
+  assert.equal(await compare.getAttribute('href'), '/research-atlas/structures?ids=8YW4,8YW5')
+  await assertNoOverflow(page, 'Agent structural atlas')
+  for (const [link, target] of [
+    [compare, '#model-8YW5'],
+    [atlas.getByRole('link', { name: /8YW4 timeline/ }), '#structure-details a[href="https://www.rcsb.org/structure/8YW4"]'],
+  ]) {
+    const [tab] = await Promise.all([page.context().waitForEvent('page'), link.click()])
+    await tab.locator(target).waitFor()
+    await tab.close()
+  }
+  await compare.waitFor()
+  console.log('Agent structural atlas passed at ' + width + 'px')
+}
+
 async function checkResearchExports(page, width) {
   const section = page.getByRole('region', { name: 'Research export' })
   const save = async (name, ext) => {
@@ -1098,6 +1137,7 @@ try {
       assert.equal(new URL(page.url()).hash, '#fingerprint')
       console.log('Structure browser passed at ' + viewport.width + 'px')
       await checkResearchExports(page, viewport.width)
+      await checkAgentStructures(page, viewport.width)
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
       await context.close()

@@ -6,6 +6,7 @@ import { PeptideAgentIcon } from '@/components/ResearchToolIcons'
 import Link from 'next/link'
 import Markdown, { preloadMarkdown } from '@/components/markdown/Markdown'
 import { AnswerSources } from '@/components/markdown/AgentCitation'
+import AnswerStructures from './AnswerStructures'
 import SourcePassages from './SourcePassages'
 import type { AgentSource } from '@/lib/agent-source-records'
 import ProfilePanel from '@/components/ProfilePanel'
@@ -45,7 +46,7 @@ const LANDING_PROMPTS = [
   'What did the GHK-Cu skin study measure?',
   'Has BPC-157 been studied in humans?',
   'Which trials compared semaglutide and tirzepatide?',
-  'Which receptors does retatrutide target?',
+  'Which receptor structures are available for retatrutide?',
   'What can a trial registration tell us?',
   'What can a purity test leave unanswered?',
 ]
@@ -542,6 +543,7 @@ export default function ResearchPage() {
                 <AnswerSources.Provider value={msg.sources}>
                   <Markdown text={msg.content} variant="agent" />
                 </AnswerSources.Provider>
+                {!!msg.sources?.length && <AnswerStructures sources={msg.sources} />}
                 {idx === messages.length - 1 && !!msg.sources?.length && !loading && !limitReached && !input && (
                   <div className="mt-4 flex flex-wrap gap-2 border-t border-hairline pt-3">
                     <p className="w-full text-xs font-medium text-ink-muted">Explore the evidence</p>
