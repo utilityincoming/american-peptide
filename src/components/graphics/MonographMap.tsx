@@ -4,7 +4,6 @@ import LocalImage from '@/components/LocalImage'
 import Link from 'next/link'
 import { Maximize2 } from 'lucide-react'
 import { mapLayout } from '@/lib/map-layout'
-import { MapGraph } from './MapGraph'
 import { MapLegend } from './MapLegend'
 import { atoms } from '@/lib/map-summary'
 import { mapEntry } from '@/lib/map-entries'
@@ -12,7 +11,7 @@ import { mapHref } from '@/lib/map-comparison'
 import { collections, relatedMaps } from '@/lib/map-guides'
 import { galleryHref, galleryView } from '@/lib/map-gallery'
 import FigureDownloads from './FigureDownloads'
-import MapZoom from './MapZoom'
+import MapZoom, { MapGraph } from './MapZoom'
 
 function collectionHref(slug: string, collection: string) {
   return galleryHref({ ...galleryView(''), collection, ids: [slug] })

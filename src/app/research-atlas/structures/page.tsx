@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import { entries, names, path } from './models'
+import { deposits, fingerprint } from './fingerprint'
 import { readTrace } from './coordinates'
 import Viewer from './Viewer'
 
@@ -11,12 +12,16 @@ const description = 'Compare experimental incretin, melanocortin, growth hormone
 export const metadata: Metadata = { title, description, alternates: { canonical: path } }
 
 export default async function Structures() {
-  const models = await Promise.all(entries.map(async entry => ({
+  // The fingerprint compares all three GLP-1R deposits. Ship its small
+  // table independently of the coordinates requested by the active pair.
+  const sites = fingerprint(await Promise.all(deposits.map(async entry => ({
+    pdb: entry.pdb, trace: await readTrace(entry),
+  }))))
+  const models = entries.map(entry => ({
     ...entry, name: names[entry.slug],
     targets: Array.from(new Set(entries.filter(m => m.slug === entry.slug).map(m => m.receptor))),
     citation: { label: 'PMID ' + entry.pmid, href: 'https://pubmed.ncbi.nlm.nih.gov/' + entry.pmid + '/' },
-    trace: await readTrace(entry),
-  })))
+  }))
   const breadcrumb = breadcrumbJsonLd([{ name: 'Research atlas', path: '/research-atlas' }, { name: title, path }])
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
@@ -24,11 +29,10 @@ export default async function Structures() {
       <Link href="/research-atlas" className="reference-link">← Research atlas</Link>
       <h1 className="mt-4 font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
       <p className="mt-3 max-w-3xl leading-relaxed text-ink-muted">
-        Explore 12 experimental structures across four hormone families. Choose a pair, then select a colored
-        dot to see which receptor residues are nearby.
+        Explore 12 experimental structures across four hormone families. Choose a pair, then use the residue menus or select a colored dot to see nearby receptor residues.
       </p>
       <ResearchNav current="compare" />
-      <Viewer models={models} />
+      <Viewer models={models} sites={sites} />
       <details className="mt-5 border-t border-hairline text-sm leading-relaxed">
         <summary className="cursor-pointer py-4 font-semibold">How to read these models</summary>
         <p className="max-w-3xl">The colored trace follows the ligand. Pale traces show receptor chains, labeled with their original PDB identifiers.

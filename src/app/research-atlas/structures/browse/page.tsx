@@ -2,8 +2,7 @@ import ResearchNav from '../../workspace/ResearchNav'
 import type { Metadata } from 'next'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import AtlasTrail from '../../AtlasTrail'
-import { readTrace } from '../coordinates'
-import { browsePath, entries, path } from '../models'
+import { browsePath, path } from '../models'
 import StructureBrowser from './StructureBrowser'
 
 const title = 'Browse 3D structures'
@@ -14,17 +13,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: browsePath, type: 'website' },
 }
 
-export default async function Page() {
+export default function Page() {
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Research atlas', path: '/research-atlas' },
     { name: '3D structures', path }, { name: title, path: browsePath },
   ])
-  const previews = await Promise.all(entries.map(async entry => {
-    const trace = await readTrace(entry)
-    const backbone = trace && { peptide: trace.peptide, receptor: trace.receptor, receptorSplit: trace.receptorSplit }
-    return { pdb: entry.pdb, backbone }
-  }))
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-8 sm:py-9">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
@@ -35,7 +28,7 @@ export default async function Page() {
         Each preview fits its own frame. The comparison viewer shows both structures at the same scale.
       </p>
       <ResearchNav current="browse" />
-      <StructureBrowser previews={previews} />
+      <StructureBrowser />
       <p className="mt-6 max-w-3xl border-t border-hairline pt-4 text-sm leading-relaxed text-ink-muted">
         These previews trace modeled backbone positions. Gaps mark breaks in the coordinates.
         Resolution is the reported value for each experiment. It cannot tell you how strongly a ligand binds.
