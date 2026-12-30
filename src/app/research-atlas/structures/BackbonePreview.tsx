@@ -1,42 +1,43 @@
 'use client'
 
-import { useState } from 'react'
-import type { Trace } from './models'
-import { drawing, frame, project } from './projection'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useTrace } from './use-trace'
+import type { Entry } from './models'
 
-export type Backbone = Pick<Trace, 'peptide' | 'receptor' | 'receptorSplit'>
+const Preview = lazy(() => import('./PreviewDrawing'))
 
-export default function BackbonePreview({ trace, label, compact = false }: { trace: Backbone; label: string; compact?: boolean }) {
-  const [angle, setAngle] = useState(25)
-  const view = frame(trace, false)
-  const rotate = (v: [number, number, number]) => project(v, angle, 0, 144 / view.radius)
-  const ligand = drawing(view.peptide.map(rotate), trace.peptide)
-  const receptor = view.receptor.map(rotate)
-  const split = trace.receptorSplit
-  const twoChains = split < receptor.length
-
-  return (
-    <figure className="flex min-w-0 flex-col justify-center rounded-md bg-[#071a2a] p-3 text-[#edf6fe]">
-      <figcaption className={compact ? 'sr-only' : 'text-center text-sm font-medium'}>{label}</figcaption>
-      <svg viewBox="0 0 400 320" role="img" aria-label={label + ' backbone traces'}
-        className={'mx-auto block w-full ' + (compact ? 'max-w-52' : 'max-w-80')} fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d={drawing(receptor.slice(0, split), trace.receptor.slice(0, split))} stroke="#9fbace" strokeWidth="2.8" />
-        {twoChains && (
-          <path d={drawing(receptor.slice(split), trace.receptor.slice(split))} stroke="#c9b8ff" strokeWidth="2.8" />
+export default function BackbonePreview({ pdb, label, compact = false }: { pdb: Entry['pdb']; label: string; compact?: boolean }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const element = box.current
+    if (!element || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(rows => {
+      if (rows.some(row => row.isIntersecting)) {
+        setVisible(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '240px' })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  const { trace, retry } = useTrace(pdb, visible)
+  const placeholder = (
+    <div ref={box} className="rounded-md bg-[#071a2a] p-3 text-center text-sm text-[#edf6fe]">
+      {!compact && <p>{label}</p>}
+      <div className={'mx-auto grid aspect-[400/320] w-full place-items-center ' + (compact ? 'max-w-52' : 'max-w-80')}>
+        {trace === null ? <p role="status">Preview unavailable. Open the PDB record or try again.</p>
+          : visible && <p role="status">Loading {pdb}…</p>}
+      </div>
+      <div className="grid min-h-16 place-items-center">
+        {(!visible || trace === null) && (
+          <button type="button" className="min-h-11 underline" onClick={() => { setVisible(true); retry() }}>
+            {trace === null ? 'Retry ' : 'Load '}{pdb} preview
+          </button>
         )}
-        <path d={ligand} stroke="#071a2a" strokeWidth={twoChains ? 6 : 10} />
-        <path d={ligand} stroke="#68e0ca" strokeWidth={twoChains ? 3 : 6} />
-      </svg>
-      <p className="text-center text-xs">
-        <span className="text-[#68e0ca]">Ligand</span> · <span className="text-[#9fbace]">{twoChains ? 'GHR B' : 'Receptor'}</span>
-        {twoChains && <span className="text-[#c9b8ff]"> · GHR C</span>}
-      </p>
-      <label className="mt-1 flex min-h-11 items-center gap-3 px-1 text-sm">
-        Rotate
-        <input type="range" aria-label={compact ? 'Rotate ' + label : undefined} min="0" max="359" value={angle} aria-valuetext={angle + ' degrees'}
-          className="min-w-0 flex-1 accent-[#68e0ca]" onChange={event => setAngle(Number(event.target.value))} />
-        <span aria-hidden className="w-10 text-right tabular-nums">{angle}°</span>
-      </label>
-    </figure>
+      </div>
+    </div>
   )
+  if (!trace) return placeholder
+  return <Suspense fallback={placeholder}><Preview trace={trace} label={label} compact={compact} /></Suspense>
 }

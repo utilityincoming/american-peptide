@@ -1,22 +1,22 @@
 'use client'
 
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Save from '../workspace/Save'
 import { atlasItem } from '../workspace/collection'
 import Link from 'next/link'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
-import { comparisons, pairHref, selectedPair, timelinePath, type Entry, type Trace } from './models'
+import { comparisons, pairHref, selectedPair, timelinePath, type Entry } from './models'
+import { useTrace } from './use-trace'
 import { drawing, frame, project } from './projection'
-import { cellFor, deposits, fingerprint, siteHref, type Site } from './fingerprint'
+import { cellFor, deposits, siteHref, type Site } from './fingerprint'
 import ExportComparison from './ExportComparison'
 import ContactFingerprint from './ContactFingerprint'
 
 type Model = Entry & {
   name: string
   citation: { label: string; href: string }
-  trace: Trace | null
   targets: string[]
 }
 
@@ -31,12 +31,18 @@ function reveal(id: string) {
   })
 }
 
-export default function Viewer({ models }: { models: Model[] }) {
+export default function Viewer({ models, sites }: { models: Model[]; sites: Site[] }) {
   const search = useAtlasSearch()
-  const pair = useMemo(() => selectedPair(search).map(i => models[i]), [search, models])
-  const ids = useMemo(() => pair.map(m => m.pdb), [pair])
+  const selected = useMemo(() => selectedPair(search).map(i => models[i]), [search, models])
+  const ids = useMemo(() => selected.map(m => m.pdb), [selected])
+  const left = useTrace(ids[0], true, search)
+  const right = useTrace(ids[1], true, search)
+  const pending = left.trace === undefined || right.trace === undefined
+  const pair = useMemo(() => [
+    { ...selected[0], trace: left.trace ?? null },
+    { ...selected[1], trace: right.trace ?? null },
+  ], [selected, left.trace, right.trace])
   const eligible = ids.every(id => deposits.some(d => d.pdb === id))
-  const sites = useMemo(() => fingerprint(models), [models])
   const siteId = new URLSearchParams(search).get('site')
   const site = eligible ? sites.find(s => s.id === siteId && ids.some(id => cellFor(s, id)?.hits.length)) : undefined
   const pairUrl = pairHref(ids)
@@ -46,6 +52,12 @@ export default function Viewer({ models }: { models: Model[] }) {
   const [expanded, setExpanded] = useState(false)
   const panels = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const fullscreen = useRef<HTMLButtonElement>(null)
+  const wasExpanded = useRef(false)
+  useEffect(() => {
+    if (expanded !== wasExpanded.current) fullscreen.current?.focus()
+    wasExpanded.current = expanded
+  }, [expanded])
   const [selection, setSelection] = useState<Record<string, number>>({})
   function inspect(id: string, index: number) {
     if (site) pushAtlasView(pairUrl, true)
@@ -61,7 +73,7 @@ export default function Viewer({ models }: { models: Model[] }) {
     reveal('model-' + pdb)
   }, [ids])
   const drag = useRef<{ id: number; x: number; y: number; yaw: number; tilt: number } | null>(null)
-  const views = pair.map(m => m.trace && frame(m.trace, isolated))
+  const views = useMemo(() => pair.map(m => m.trace && frame(m.trace, isolated)), [pair, isolated])
   const scale = zoom * 144 / Math.max(1, ...views.map(v => v?.radius ?? 0))
   const ruler = scale * 10 > 110 ? (scale * 5 > 110 ? 2 : 5) : 10
   const preset = comparisons.find(c => pairHref(c.pair) === pairUrl)
@@ -111,7 +123,7 @@ export default function Viewer({ models }: { models: Model[] }) {
           : 'Custom comparison. Each model is centered independently at the same scale.')}
       </p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-hairline bg-surface py-2 text-sm">
-        <button type="button" className="reference-button min-h-11"
+        <button ref={fullscreen} type="button" className="reference-button min-h-11"
           onClick={() => {
             if (expanded) dialog.current?.close()
             else {
@@ -120,7 +132,7 @@ export default function Viewer({ models }: { models: Model[] }) {
             }
           }}>{expanded ? 'Exit fullscreen' : 'Fullscreen'}</button>
         <label className="flex min-h-11 items-center gap-2">Zoom
-          <input className="w-24" type="range" min="1" max="3" step="0.25" value={zoom}
+          <input className="min-h-11 w-24" type="range" min="1" max="3" step="0.25" value={zoom}
             aria-valuetext={zoom + ' times'} onChange={e => setZoom(Number(e.target.value))} />
           <span className="w-12 tabular-nums">{zoom}×</span>
         </label>
@@ -149,6 +161,7 @@ export default function Viewer({ models }: { models: Model[] }) {
       )}
       <div ref={panels} className="my-4 grid gap-4 md:grid-cols-2">
         {pair.map((model, lane) => {
+          const resource = lane ? right : left
           const view = views[lane]
           const trace = model.trace
           const active = selection[model.pdb] ?? Math.max(0, trace?.contacts.findIndex(list => list.length > 0) ?? 0)
@@ -256,7 +269,14 @@ export default function Viewer({ models }: { models: Model[] }) {
                     <text x="382" y="317" fontSize="13" textAnchor="end" fill="currentColor">{peptide.length} ligand Cα</text>
                   </svg>
                 ) : (
-                  <p className="grid aspect-[400/340] place-items-center p-6 text-center">Coordinates unavailable. Open the deposited model below.</p>
+                  <div className="mx-auto grid aspect-[400/340] max-w-[460px] place-items-center p-6 text-center">
+                    {resource.trace === undefined ? <p role="status">Loading {model.pdb}…</p> : (
+                      <div>
+                        <p role="status">Coordinates unavailable. Open the deposited model below.</p>
+                        <button type="button" className="min-h-11 underline" onClick={resource.retry}>Retry {model.pdb}</button>
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
               {trace && site && (
@@ -277,7 +297,7 @@ export default function Viewer({ models }: { models: Model[] }) {
                 <div className="space-y-2 border-b border-hairline p-4 text-sm">
                   <label className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold">Residue {lane ? 'B' : 'A'} · chain {model.ligand}</span>
-                    <select className="min-h-11 rounded-md border border-hairline-strong bg-surface px-3"
+                    <select className="min-h-11 max-w-full rounded-md border border-hairline-strong bg-surface px-3"
                       value={active} onChange={e => inspect(model.pdb, Number(e.target.value))}>
                       {trace.peptide.map((p, i) => (
                         <option key={p[3]} value={i}>{trace.residues[i]} {p[3]} · {trace.contacts[i].length} nearby</option>
@@ -313,15 +333,15 @@ export default function Viewer({ models }: { models: Model[] }) {
       <div className="grid items-center gap-3 text-sm sm:grid-cols-3">
         <p className="text-ink-muted">Drag either model or rotate both with the sliders.</p>
         <label className="flex min-h-11 items-center gap-3">Rotate
-          <input className="min-w-0 flex-1" type="range" min="0" max="359" value={angle.yaw} aria-valuetext={angle.yaw + ' degrees'}
+          <input className="min-h-11 min-w-0 flex-1" type="range" min="0" max="359" value={angle.yaw} aria-valuetext={angle.yaw + ' degrees'}
             onChange={e => setAngle({ ...angle, yaw: Number(e.target.value) })} />
         </label>
         <label className="flex min-h-11 items-center gap-3">Tilt
-          <input className="min-w-0 flex-1" type="range" min="-90" max="90" value={angle.tilt} aria-valuetext={angle.tilt + ' degrees'}
+          <input className="min-h-11 min-w-0 flex-1" type="range" min="-90" max="90" value={angle.tilt} aria-valuetext={angle.tilt + ' degrees'}
             onChange={e => setAngle({ ...angle, tilt: Number(e.target.value) })} />
         </label>
       </div>
-      <ExportComparison key={href} pair={pair} panels={panels} view={{ ...angle, zoom, isolated }} />
+      {!pending && <ExportComparison key={href} pair={pair} panels={panels} view={{ ...angle, zoom, isolated }} />}
       {eligible && (sites.length
         ? <ContactFingerprint sites={sites} active={site} ids={ids} onPick={pick} />
         : <p className="mt-6">No GLP-1R contact data available for the fingerprint.</p>)}

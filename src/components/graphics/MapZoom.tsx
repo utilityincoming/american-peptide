@@ -4,6 +4,10 @@ import LazyMapViewer from './LazyMapViewer'
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { MapIdentity } from '@/lib/map-summary'
 
+// Preserve the server-rendered SVG but send the layout to React once,
+// instead of serializing another element description for every atom.
+export { MapGraph } from './MapGraph'
+
 export default function MapZoom({ entry, children, elements }: {
   entry: MapIdentity
   children: ReactNode

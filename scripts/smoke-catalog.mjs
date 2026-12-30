@@ -196,8 +196,21 @@ async function checkResearchExports(page, width) {
     await file.delete()
     return content
   }
+  const requested = []
+  const track = request => {
+    const path = new URL(request.url()).pathname
+    if (path.includes('/structures/traces/')) requested.push(path.split('/').pop())
+  }
+  page.on('request', track)
   await page.goto(origin + '/research-atlas/structures?ids=8YW4,8YW3')
   await section.getByText(/8YW4 and 8YW3 .*1 shared paper/).waitFor()
+  page.off('request', track)
+  assert.deepEqual(requested.sort(), ['8YW3', '8YW4'], 'Only the selected pair should load')
+  const full = page.getByRole('button', { name: 'Fullscreen', exact: true })
+  await full.press('Enter')
+  await page.getByRole('button', { name: 'Exit fullscreen' }).and(page.locator(':focus')).waitFor()
+  await page.keyboard.press('Escape')
+  await full.and(page.locator(':focus')).waitFor()
   await assertNoOverflow(page, 'Research export')
   const csv = await save('Comparison CSV', 'csv')
   const lines = csv.trim().split('\r\n')
@@ -237,6 +250,15 @@ async function checkResearchExports(page, width) {
 }
 
 const origin = process.env.CATALOG_SMOKE_ORIGIN ?? 'http://localhost:3000'
+// Initial documents should carry the index and source links, never the
+// raw coordinates. Record pre-compression sizes separately from JS budgets.
+for (const path of ['/research-atlas/structures', '/research-atlas/structures/browse', '/catalog/retatrutide']) {
+  const response = await fetch(origin + path)
+  assert.equal(response.status, 200)
+  const body = await response.text()
+  assert(!body.includes('receptorSplit'), 'Inline trace on ' + path)
+  console.log('Initial HTML bytes', path, Buffer.byteLength(body))
+}
 // Exercise the live MCP tool and the HTTP API against the same built site.
 const mcpResponse = await fetch(origin + '/api/mcp', {
   method: 'POST',
@@ -1255,7 +1277,9 @@ try {
       assert.equal(await cards.count(), 2)
       assert(!page.url().includes('39019866'))
       const primaryCard = cardFor('8YW3')
+      await primaryCard.scrollIntoViewIfNeeded()
       const dial = primaryCard.getByRole('slider')
+      await dial.or(primaryCard.getByText(/Preview unavailable/)).waitFor()
       if (await dial.count()) {
         const line = primaryCard.locator('svg path').last()
         const before = await line.getAttribute('d')
@@ -1287,6 +1311,19 @@ try {
       await page.locator('#model-7FIM').waitFor()
       assert.equal(new URL(page.url()).hash, '#fingerprint')
       console.log('Structure browser passed at ' + viewport.width + 'px')
+      const failed = '**/structures/traces/8YW4'
+      await page.route(failed, route => route.fulfill({ status: 503, body: '' }), { times: 1 })
+      await page.goto(origin + '/research-atlas/structures?ids=8YW4,8YW3')
+      const retry = page.getByRole('button', { name: 'Retry 8YW4' })
+      await retry.waitFor()
+      await page.locator('#model-8YW4 a[href="https://www.rcsb.org/structure/8YW4"]').waitFor()
+      const [response] = await Promise.all([
+        page.waitForResponse(r => r.url().endsWith('/traces/8YW4')), retry.click(),
+      ])
+      assert.equal(response.status(), 200)
+      const payload = await response.json()
+      assert.equal(payload.pdb, '8YW4')
+      if (payload.trace) await page.locator('#model-8YW4 svg[role="img"]').waitFor()
       await checkResearchExports(page, viewport.width)
       await checkAgentStructures(page, viewport.width)
       console.log(`Catalog smoke passed at ${viewport.width}px`)

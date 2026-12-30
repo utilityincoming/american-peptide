@@ -44,6 +44,8 @@ const PAGES = [
   '/catalog/angiotensin-ii', '/catalog/desmopressin', '/catalog/octreotide', '/catalog/histrelin',
   '/research-atlas/collections', '/research-atlas/collections/incretins', '/research-atlas/collections/amylin',
   '/research-atlas', '/research-atlas/compare', '/research-atlas/gallery', '/research-atlas/questions', '/research-atlas/timeline', '/research-areas', '/research-areas/bioregulators',
+  '/research-atlas/structures', '/research-atlas/structures/browse',
+  '/research-atlas/structures/timeline', '/research-atlas/workspace',
   '/research-atlas/network', '/research-atlas/network?trial=NCT01578239', '/research-atlas/network?trial=29801010',
   '/catalog/degarelix?from=%2Fresearch-atlas%2Fnetwork%3Ftrial%3DNCT02663908', '/research-atlas/compare?ids=octreotide,lanreotide&lane=a&lib-q=tide',
   '/research-atlas/timeline?compare=semaglutide,tirzepatide',
@@ -107,10 +109,24 @@ try {
       const page = await context.newPage()
       while (queue.length) {
         const path = queue.shift()
+        if (path === '/research-atlas/workspace') {
+          // Exercise real saved records and the annotation editor in the
+          // disposable browser context. No Agent request is needed.
+          await page.goto(origin + '/research-atlas/structures/browse')
+          const card = page.getByRole('article', { name: /7KI0/ })
+          await card.getByRole('button', { name: 'Save 7KI0' }).click()
+          await card.getByRole('link', { name: /Saved · Workspace/ }).waitFor()
+        }
         const response = await page.goto(origin + path, { waitUntil: 'load' })
         if (!response?.ok()) {
           failures.push({ colorScheme, path, id: 'http-status', help: `HTTP ${response?.status()}`, nodes: [] })
           continue
+        }
+        if (path === '/research-atlas/workspace') {
+          await page.getByRole('button', { name: /Edit collection/ }).first().click()
+        }
+        if (path === '/research-atlas/structures/browse') {
+          await page.getByRole('article', { name: /7KI0/ }).scrollIntoViewIfNeeded()
         }
         // Let client islands hydrate and late data (trials, catalog) settle.
         await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {})

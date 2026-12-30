@@ -5,7 +5,7 @@ import Save from '../../workspace/Save'
 import { atlasItem } from '../../workspace/collection'
 import Link from 'next/link'
 import { useAtlasSearch, pushAtlasView } from '../../use-atlas-search'
-import BackbonePreview, { type Backbone } from '../BackbonePreview'
+import BackbonePreview from '../BackbonePreview'
 import { entries, names, pairHref, timelinePath } from '../models'
 import { browseHref, browseView, empty, facets, fingerprintHref, keys, results, toggle, type Id } from './discovery'
 
@@ -13,7 +13,7 @@ const Preview = memo(BackbonePreview)
 const field = 'min-h-11 w-full min-w-0 rounded-md border border-hairline-strong bg-panel px-2 text-base text-ink'
 const link = 'inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline'
 
-export default function StructureBrowser({ previews }: { previews: { pdb: Id; backbone: Backbone | null }[] }) {
+export default function StructureBrowser() {
   const [query, setQuery] = useState('')
   const { filters, ids } = browseView(useAtlasSearch())
   const visible = results(filters, query)
@@ -75,7 +75,6 @@ export default function StructureBrowser({ previews }: { previews: { pdb: Id; ba
         {visible.map(entry => {
           const { pdb, slug, receptor } = entry
           const selected = ids.indexOf(pdb)
-          const backbone = previews.find(p => p.pdb === pdb)?.backbone
           const contacts = fingerprintHref(entry)
           const label = names[slug] + ' · ' + receptor + ' · ' + pdb
           return (
@@ -90,9 +89,7 @@ export default function StructureBrowser({ previews }: { previews: { pdb: Id; ba
                 <span className="text-ink-muted"> · {receptor}</span>
               </h2>
               <div className="mt-auto">
-                {backbone ? <Preview trace={backbone} label={label} compact /> : (
-                  <p className="grid min-h-48 place-items-center bg-fill p-4 text-sm">Preview unavailable. Open the PDB record for this structure.</p>
-                )}
+                <Preview pdb={pdb} label={label} compact />
               </div>
               <dl className="my-3 flex flex-wrap justify-between gap-2 text-sm tabular-nums">
                 <div><dt className="text-xs text-ink-muted">Method</dt><dd>{entry.method}</dd></div>
@@ -107,8 +104,8 @@ export default function StructureBrowser({ previews }: { previews: { pdb: Id; ba
               <div className="mt-1 flex flex-wrap justify-between gap-x-2">
                 <Save item={atlasItem([pdb])} label={'Save ' + pdb} />
                 <a className={link} href={'https://pubmed.ncbi.nlm.nih.gov/' + entry.pmid + '/'}>PMID {entry.pmid} ↗</a>
-                <Link className={link} href={timelinePath + '?pdb=' + pdb} prefetch={false}>Timeline →</Link>
-                {contacts && <Link className={link} href={contacts} prefetch={false}>Fingerprint →</Link>}
+                <Link className={link} href={timelinePath + '?pdb=' + pdb} prefetch={false}>Timeline <span className="sr-only">{pdb}</span> →</Link>
+                {contacts && <Link className={link} href={contacts} prefetch={false}>Fingerprint <span className="sr-only">{pdb}</span> →</Link>}
               </div>
             </article>
           )
