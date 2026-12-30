@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { exportCollection, identity, kinds } from './collection'
+import { Annotation, Restore } from './Organize'
 import { update, useCollection } from './Save'
 
 const button = 'min-h-11 rounded-md border border-hairline-strong px-3 text-sm font-medium text-accent hover:border-accent'
@@ -11,26 +12,40 @@ export default function Collection() {
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState('')
   const [error, setError] = useState('')
+  const [group, setGroup] = useState('')
+  function clear() {
+    setQuery('')
+    setKind('')
+    setGroup('')
+    setError('')
+  }
   if (!items) return <p role="alert">Unable to read the workspace. Check browser storage. Existing data has been left untouched.</p>
+  const restore = <Restore onRestore={clear} />
   if (!items.length) return (
+    <>
+    {restore}
     <section className="rounded-xl border border-hairline bg-panel p-6">
       <h2 className="font-serif text-2xl">Start a collection</h2>
       <p className="mt-2 text-ink-muted">Save a structure or a pair from the atlas. In Peptide Agent, save a cited answer or a single source passage.</p>
     </section>
+    </>
   )
 
   const term = query.trim().toLowerCase()
-  const visible = items.filter(item => (!kind || item.kind === kind) &&
-    [item.title, item.text, ...item.links.flatMap(l => [l.title, l.url])].some(s => s.toLowerCase().includes(term)))
+  const names = [...new Set(items.map(s => s.collection || '').filter(Boolean))].sort()
+  const selected = names.includes(group) ? group : ''
+  const scoped = selected ? items.filter(s => s.collection === selected) : items
+  const visible = scoped.filter(item => (!kind || item.kind === kind) &&
+    [item.title, item.text, item.collection ?? '', item.note ?? '', ...(item.tags ?? []), ...item.links.flatMap(l => [l.title, l.url])].some(s => s.toLowerCase().includes(term)))
 
   function download(format: 'txt' | 'json') {
     if (!items) return
     try {
       const type = format === 'txt' ? 'text/plain' : 'application/json'
-      const href = URL.createObjectURL(new Blob([exportCollection(items, format)], { type: type + ';charset=utf-8' }))
+      const href = URL.createObjectURL(new Blob([exportCollection(scoped, format)], { type: type + ';charset=utf-8' }))
       const link = document.createElement('a')
       link.href = href
-      link.download = 'american-peptide-workspace.' + format
+      link.download = (selected ? 'american-peptide-collection.' : 'american-peptide-workspace.') + format
       document.body.append(link)
       link.click()
       link.remove()
@@ -43,23 +58,31 @@ export default function Collection() {
 
   return (
     <>
+      {restore}
+      <datalist id="collection-names">{names.map(name => <option key={name} value={name} />)}</datalist>
       <div className="flex flex-wrap items-center gap-2 border-y border-hairline py-4">
-        <input type="search" aria-label="Search workspace" placeholder="Search names, IDs and findings"
+        <input type="search" aria-label="Search workspace" placeholder="Search records, notes and tags"
           value={query} onChange={e => setQuery(e.target.value)}
           className="min-h-11 min-w-0 flex-[1_1_16rem] rounded-md border border-hairline-strong bg-panel px-3" />
+        <select aria-label="Collection filter" value={selected} onChange={e => setGroup(e.target.value)}
+          className="min-h-11 max-w-full rounded-md border border-hairline-strong bg-panel px-2">
+          <option value="">All collections</option>
+          {names.map(name => <option key={name} value={name}>{name}</option>)}
+        </select>
         <select aria-label="Record type" value={kind} onChange={e => setKind(e.target.value)}
           className="min-h-11 rounded-md border border-hairline-strong bg-panel px-2">
           <option value="">All types</option>
           {kinds.map(k => <option key={k}>{k}</option>)}
         </select>
-        <button className={button} onClick={() => download('txt')}>Export all TXT</button>
-        <button className={button} onClick={() => download('json')}>Export all JSON</button>
+        <button className={button} onClick={() => download('txt')}>Export {selected ? 'collection' : 'all'} TXT</button>
+        <button className={button} onClick={() => download('json')}>Export {selected ? 'collection' : 'all'} JSON</button>
       </div>
+      <p className="mt-3 text-xs text-ink-muted">Exports include notes and tags for the entire selected collection, regardless of search or type filters.</p>
       {error && <p role="alert">{error}</p>}
-      <p role="status" className="my-4 text-sm text-ink-muted">{visible.length} of {items.length} saved</p>
-      {!visible.length && <button className={button} onClick={() => { setQuery(''); setKind('') }}>Clear filters</button>}
+      <p role="status" className="my-4 text-sm text-ink-muted">{visible.length} of {scoped.length} saved</p>
+      {!visible.length && <button className={button} onClick={clear}>Clear filters</button>}
       {visible.map(item => (
-        <article key={item.saved + item.kind} className="mb-4 rounded-xl border border-hairline bg-panel p-4 wrap-anywhere sm:px-6">
+        <article key={identity(item)} className="mb-4 rounded-xl border border-hairline bg-panel p-4 wrap-anywhere sm:px-6">
           <div className="flex items-center justify-between gap-2 text-sm text-ink-muted">
             <span>{item.kind} · <time dateTime={item.saved}>{item.saved.slice(0, 10)}</time></span>
             <button className="min-h-11 hover:underline" aria-label={'Remove ' + item.title} onClick={() => {
@@ -79,6 +102,7 @@ export default function Collection() {
                 target="_blank" rel="noopener noreferrer">{link.title} ↗</a>
             ))}
           </div>
+          <Annotation item={item} onSave={clear} />
         </article>
       ))}
     </>
