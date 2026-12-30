@@ -75,6 +75,8 @@ describe('hormone–receptor comparison', () => {
     const parsed = parseTrace([...shifted, extra, hydrogen].join('\n'), entries[0])
     expect(parsed.contacts[0]).toEqual([{ index: 0, residue: 'ALA', distance: 4 }])
     expect(parsed.residues[0]).toBe('ALA')
+    expect(parsed.receptorNames).toHaveLength(310)
+    expect(parsed.receptorNames?.[5]).toBe('ALA')
     expect(parseTrace([...shifted, extra.replace('4.000', '4.001')].join('\n'), entries[0]).contacts[0]).toEqual([])
   })
 

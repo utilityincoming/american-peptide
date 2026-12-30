@@ -38,6 +38,7 @@ export type Trace = {
   peptide: Point[]
   receptor: Point[]
   receptorSplit: number
+  receptorNames?: string[] // retained for matching GLP-1R positions even outside the cutoff
   residues: string[]
   contacts: { index: number; residue: string; distance: number }[][]
 }

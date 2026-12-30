@@ -62,7 +62,10 @@ export function parseTrace(text: string, entry: Entry): Trace {
     }
     return min <= 16 ? [{ index, residue: target.name, distance: Number(Math.sqrt(min).toFixed(2)) }] : []
   }).sort((a, b) => a.distance - b.distance))
-  return { peptide, receptor, receptorSplit: partners[0].length, residues: residues.map(r => r.name), contacts }
+  return {
+    peptide, receptor, receptorSplit: partners[0].length, residues: residues.map(r => r.name), contacts,
+    ...(entry.receptor === 'GLP-1R' && { receptorNames: targets.map(r => r.name) }),
+  }
 }
 
 export async function readTrace(entry: Entry) {
