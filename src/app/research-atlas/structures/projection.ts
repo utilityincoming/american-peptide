@@ -1,4 +1,4 @@
-import type { Point, Trace } from './models'
+import { connected, type Point, type Trace } from './models'
 
 type Vec = [number, number, number]
 const diff = (a: number[], b: number[]): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
@@ -12,7 +12,7 @@ function unit(a: Vec): Vec {
   return [a[0]/n, a[1]/n, a[2]/n]
 }
 
-export function frame({ peptide, receptor }: Trace, isolated: boolean) {
+export function frame({ peptide, receptor }: Pick<Trace, 'peptide' | 'receptor'>, isolated: boolean) {
   const points = isolated ? peptide : [...peptide, ...receptor]
   const center: Vec = [0, 0, 0]
   for (const p of points) for (let k = 0; k < 3; k++) center[k] += p[k] / points.length
@@ -36,4 +36,8 @@ export function project([x, y, z]: Vec, yaw: number, tilt: number, scale: number
     y: +(160 - scale * (y * Math.cos(b) - depth * Math.sin(b))).toFixed(2),
     z: depth * Math.cos(b) + y * Math.sin(b),
   }
+}
+
+export function drawing(points: ReturnType<typeof project>[], residues: Point[]) {
+  return points.map((p, i) => (i && connected(residues[i - 1], residues[i]) ? 'L' : 'M') + p.x + ' ' + p.y).join(' ')
 }

@@ -1,3 +1,4 @@
+import ProfileStructures from '@/app/research-atlas/structures/ProfileStructures'
 import ProfileReview from './ProfileReview'
 import { profileModified } from '@/lib/profile-history'
 import ProfileComparisons from '@/components/ProfileComparisons'
@@ -520,6 +521,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <AnalyticalMassLab mw={peptide.molecularWeight} raw={peptide.sequence} name={peptide.name} slug={peptide.slug} />
             </div>
           </ResidueInspectionProvider>
+          <ProfileStructures slug={peptide.slug} />
               {(peptide.cas || peptide.uniprotId) && (
                 <dl className="mt-4 grid gap-x-6 gap-y-4 text-small sm:grid-cols-2">
                   {peptide.cas && <Row label="CAS" value={peptide.cas} mono />}

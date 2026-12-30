@@ -494,6 +494,30 @@ async function checkMonographs() {
   assert.equal(glossary.status(), 200)
   assert.equal(new URL(page.url()).pathname, '/glossary/gravimetric-analysis')
   assert.equal(await page.locator('a[href="/tools/coa-decoder#mass-lab"]').count(), 1)
+  // Every deposited structure remains reachable without hydration, even
+  // if the archive was unavailable when the preview was built.
+  for (const [slug, count] of Object.entries({
+    semaglutide: 1, tirzepatide: 2, retatrutide: 3, 'melanotan-1': 2, somatropin: 2, somatostatin: 2,
+  })) {
+    await page.goto(origin + '/catalog/' + slug)
+    const card = page.locator('section[aria-labelledby="profile-3d"]')
+    const deposits = await card.locator('a[href^="https://www.rcsb.org/structure/"]').evaluateAll(links =>
+      links.map(link => link.pathname.split('/').at(-1)))
+    assert.equal(deposits.length, count, slug)
+    assert.equal(await card.locator('a[href^="https://pubmed.ncbi.nlm.nih.gov/"]').count(), count)
+    const pairs = await card.locator('a[href^="/research-atlas/structures?ids="]').evaluateAll(links =>
+      links.map(link => new URL(link.href).searchParams.get('ids').split(',')))
+    assert.deepEqual(pairs.map(pair => pair[0]), deposits)
+    assert(pairs.every(([left, right]) => right && left !== right))
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      assert(await card.evaluate(node => {
+        const box = node.getBoundingClientRect()
+        return box.left >= 0 && box.right <= innerWidth && node.scrollWidth <= node.clientWidth + 1
+      }), slug + ' structure preview overflow at ' + width)
+    }
+  }
+  console.log('3D profile links and layout passed at 375px and 1440px')
   await page.close()
   console.log('Featured monographs and comparison passed without JavaScript at 320px, 375px and 1280px')
 }
