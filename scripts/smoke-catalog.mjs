@@ -39,6 +39,47 @@ async function checkAgentStructures(page, width) {
     await tab.close()
   }
   await compare.waitFor()
+  await page.getByRole('button', { name: 'Save citation', exact: true }).click()
+  await page.getByRole('button', { name: 'Save answer on this device' }).click()
+  await page.goto(origin + '/research-atlas/structures?ids=8YW4,8YW5')
+  await page.locator('#model-8YW4').waitFor()
+  await page.getByRole('button', { name: 'Save comparison', exact: true }).click()
+  await page.locator('#model-8YW4').getByRole('button', { name: 'Save 8YW4' }).click()
+  const [workspace] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.locator('#model-8YW4').getByRole('link', { name: /Saved · Workspace/ }).click(),
+  ])
+  try {
+    const saved = workspace.locator('main article')
+    await workspace.getByText('4 of 4 saved').waitFor()
+    await workspace.reload()
+    await workspace.getByText('4 of 4 saved').waitFor()
+    assert.equal(await saved.count(), 4)
+    await assertNoOverflow(workspace, 'Research workspace')
+    await workspace.getByRole('searchbox', { name: 'Search workspace' }).fill('8YW5')
+    await workspace.getByText('1 of 4 saved').waitFor()
+    assert.equal(await saved.getByRole('link', { name: /Compare in 3D/ }).getAttribute('href'),
+      '/research-atlas/structures?ids=8YW4,8YW5')
+    for (const format of ['JSON', 'TXT']) {
+      const [file] = await Promise.all([workspace.waitForEvent('download'),
+        workspace.getByRole('button', { name: 'Export all ' + format }).click()])
+      const data = readFileSync(await file.path(), 'utf8')
+      assert(data.includes('https://americanpeptide.com/research-atlas/structures?ids=8YW4,8YW5'))
+      assert(data.includes(content) && data.includes('Three receptor structures.'))
+      if (format === 'JSON') assert.deepEqual(JSON.parse(data).records.map(r => r.kind),
+        ['Structure', 'Comparison', 'Finding', 'Citation'])
+      await file.delete()
+    }
+    await workspace.getByRole('searchbox', { name: 'Search workspace' }).fill('')
+    await workspace.getByRole('combobox', { name: 'Record type' }).selectOption({ label: 'Structure' })
+    workspace.once('dialog', dialog => dialog.accept())
+    await saved.getByRole('button', { name: /Remove/ }).click()
+    await workspace.getByText('3 of 3 saved').waitFor()
+    await page.locator('#model-8YW4').getByRole('button', { name: 'Save 8YW4' }).waitFor()
+    console.log('Research workspace passed at ' + width + 'px')
+  } finally {
+    await workspace.close()
+  }
   console.log('Agent structural atlas passed at ' + width + 'px')
 }
 

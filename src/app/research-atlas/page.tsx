@@ -83,6 +83,7 @@ export default function ResearchAtlas() {
             <p className="max-w-3xl pb-3 leading-relaxed">{floorGuide}</p>
           </details>
           <nav aria-label="Atlas shortcuts" className="mt-1 flex flex-wrap gap-x-5 border-t border-hairline pt-1 text-sm font-medium text-accent">
+            <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/workspace" prefetch={false}>Research workspace →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href={galleryPath}>Gallery →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/questions">Research questions →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/timeline" prefetch={false}>Research timeline →</Link>
