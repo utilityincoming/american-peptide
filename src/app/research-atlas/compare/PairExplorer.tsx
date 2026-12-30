@@ -10,6 +10,7 @@ import CopyComparison from '@/components/CopyComparison'
 import { galleryComparisonHref, galleryHref, galleryPath, galleryView } from '@/lib/map-gallery'
 import { mapHref, mapPair, mapPath } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch, useScrollMemory } from '../use-atlas-search'
+import { entries as structures, pairHref } from '../structures/models'
 import { returnHref } from '@/lib/return-trail'
 import JumpRail from '@/components/MonographJumpRail'
 import { comparisonHref } from '@/lib/comparison-ids'
@@ -92,6 +93,9 @@ export default function PairExplorer({ entries, areas, papers }: {
           <div key={href} className="max-w-full rounded-md border border-hairline-strong bg-panel px-3 text-sm font-medium text-accent">
             <CopyComparison href={href} subject="map comparison" />
           </div>
+          {ids.every(id => structures.some(entry => entry.slug === id)) && (
+            <Link className="reference-link" href={pairHref(ids)} prefetch={false}>Compare in 3D →</Link>
+          )}
           <Link className="reference-button" href={comparisonHref(ids)}>Compare evidence <ArrowUpRight size={17} /></Link>
         </div>
       </AtlasHeader>
