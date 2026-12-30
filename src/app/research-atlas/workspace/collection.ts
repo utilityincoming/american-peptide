@@ -10,7 +10,7 @@ export type Item = {
   text: string
   links: Reference[]
 }
-export type Saved = Item & { saved: string }
+export type Saved = Item & { saved: string; collection?: string; note?: string; tags?: string[] }
 
 export function atlasItem(ids: string[]): Item {
   const models = ids.map(id => entries.find(e => e.pdb === id)!)
@@ -64,6 +64,10 @@ export function decode(raw: string | null): Saved[] {
   if (!Array.isArray(items) || !items.every(s => s && kinds.includes(s.kind) &&
     typeof s.saved === 'string' && Number.isFinite(Date.parse(s.saved)) &&
     typeof s.title === 'string' && typeof s.text === 'string' &&
+    (s.collection === undefined || (typeof s.collection === 'string' && s.collection.length <= 80)) &&
+    (s.note === undefined || (typeof s.note === 'string' && s.note.length <= 4000)) &&
+    (s.tags === undefined || (Array.isArray(s.tags) && s.tags.every((tag: unknown) => typeof tag === 'string') &&
+      s.tags.join(',').length <= 500)) &&
     Array.isArray(s.links) && s.links.length && s.links.every(validLink))) throw new Error('Invalid workspace')
   return items
 }
@@ -83,7 +87,49 @@ export function exportCollection(items: Saved[], format: 'txt' | 'json') {
   }))
   if (format === 'json') return JSON.stringify({ version: 1, records }, null, 2)
   return 'American Peptide · Research workspace\n\n' + records.map(r => [
-    r.kind + ' · ' + r.title, 'Saved ' + r.saved, '', r.text, '',
+    r.kind + ' · ' + r.title, 'Saved ' + r.saved,
+    ...(r.collection ? ['Collection · ' + r.collection] : []),
+    ...(r.tags?.length ? ['Tags · ' + r.tags.join(', ')] : []),
+    '', r.text, '', ...(r.note ? ['Personal note', r.note, ''] : []),
     ...r.links.map(l => l.title + ' — ' + l.url),
   ].join('\n')).join('\n\n────────────\n\n')
+}
+
+export function parseTags(input: string) {
+  return [...new Set(input.split(',').map(tag => tag.trim().toLowerCase()).filter(Boolean))]
+}
+
+// Version 1 exports store absolute URLs, while local record identity uses
+// relative paths on this site. Normalize before validation and deduplication.
+export function importRecords(raw: string): Saved[] {
+  const data = JSON.parse(raw)
+  if (data?.version !== 1 || !Array.isArray(data.records)) throw new Error('Unknown backup')
+  const records = data.records.map((r: Saved) => ({
+    kind: r.kind, saved: r.saved, title: r.title, text: r.text,
+    collection: r.collection, note: r.note, tags: r.tags,
+    links: r.links.map(({ title, url }) => {
+      if (typeof url !== 'string' || /[\s\\]/.test(url)) throw new Error('Invalid URL')
+      const path = url.replace(/^https:\/\/americanpeptide\.com\//, '/')
+      if (path.startsWith('/')) {
+        const parsed = new URL(path, 'https://americanpeptide.com')
+        if (parsed.pathname !== path.split(/[?#]/)[0] ||
+          !/^\/(?:catalog\/[\w-]+|research\/citations|research-atlas\/structures(?:\/timeline)?|research-areas\/[\w-]+|compare\/[\w-]+|synthesis)$/.test(parsed.pathname)) {
+          throw new Error('Invalid destination')
+        }
+      }
+      return { title, url: path }
+    }),
+  }))
+  return decode(JSON.stringify(records))
+}
+
+export function mergeRecords(current: Saved[], incoming: Saved[]) {
+  const seen = new Set(current.map(identity))
+  const additions = incoming.filter(item => {
+    const key = identity(item)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  return [...additions, ...current]
 }
