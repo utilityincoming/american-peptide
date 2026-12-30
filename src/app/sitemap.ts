@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/research-atlas/collections/somatostatin', priority: 0.7 },
     { path: '/research-atlas/collections/amylin', priority: 0.7 },
     { path: '/research-atlas/compare', priority: 0.7 },
+    { path: '/research-atlas/structures', priority: 0.7 },
     { path: '/glossary', priority: 0.8 },
     // ── Tools & Research ──────────────────────────────────
     { path: '/research', priority: 0.8 },
