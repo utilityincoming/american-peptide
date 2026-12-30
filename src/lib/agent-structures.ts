@@ -1,29 +1,39 @@
-import { entries, names } from '@/app/research-atlas/structures/models'
+import { names, type Entry } from '@/app/research-atlas/structures/models'
+import { resolveStructures } from '@/app/research-atlas/structures/query'
 import { papers } from '@/app/research-atlas/structures/timeline/records'
-import type { CitedRecord } from './agent-source-records'
+import { matchPeptides } from './agent-context'
+import type { AgentSource, CitedRecord } from './agent-source-records'
 import { recordUrl } from './record-links'
 
-// Resolve only curated identifiers. A named ligand alone (e.g. a trial
-// question) is insufficient. Never interpolate question text into facts.
-export function structureRecords(question: string): CitedRecord[] {
-  const tokens = new Set(question.toUpperCase().match(/[A-Z0-9]+/g))
-  const direct = entries.filter(e => tokens.has(e.pdb) ||
-    (tokens.has(e.pmid) && /\b(?:pmid|pubmed)\b/i.test(question)))
-  const structural = /\b(?:pdb|structures?|structural|complexes|complex|cryo[- ]?em|crystal|receptors?|3d)\b/i.test(question)
-  if (!direct.length && (!structural || /\b(?:pdb|pmid)\s*[:#-]?\s*\d/i.test(question))) return []
+export function atlasLookup(question: string) {
+  const { scoped, rest, matches } = resolveStructures(question, 'agent')
+  if (!scoped) return null
+  // A catalog compound outside the atlas must not turn into a receptor-only
+  // lookup. Check unconsumed words so "glucagon receptor" is not a ligand.
+  const matched = matches.length && matchPeptides(rest, 1).length ? [] : matches
+  return {
+    records: recordsFor(matched),
+    notice: matched.length ? '' : 'The current structural atlas has no matching record for this request. Other studies may exist.',
+    // Live lookups and editorial citations can point to the same multi-
+    // deposit paper. Apply the scope after source selection on every path.
+    scope(body: Record<string, unknown>) {
+      if (typeof body.content !== 'string') return body
+      return {
+        ...body,
+        content: this.notice ? this.notice + '\n\n' + body.content : body.content,
+        ...(Array.isArray(body.sources) ? { sources: body.sources.map((s: AgentSource) => ({
+          ...s, preferredPdbs: matched.filter(e => e.pmid === s.pmid || (!s.pmid && recordUrl('pmid', e.pmid) === s.url)).map(e => e.pdb),
+        })) } : {}),
+      }
+    },
+  }
+}
 
-  const text = ' ' + question.toLowerCase().replaceAll('α', 'alpha').replace(/[^a-z0-9]+/g, ' ') + ' '
-  const receptors = entries.filter(e => tokens.has(e.receptor.replace('-', '')) ||
-    text.includes(' ' + e.receptor.toLowerCase().replace('-', ' ') + ' '))
-  const ligands = entries.filter(e => {
-    const terms = [names[e.slug].toLowerCase().replace('-', ' '), e.slug.replace('-', ' ')]
-    if (e.slug === 'somatropin') terms.push('hgh', 'rhgh')
-    if (e.slug === 'melanotan-1') terms.push('ndp alpha msh', 'ndp msh', 'melanotan i')
-    if (e.slug === 'somatostatin') terms.push('sst 14')
-    return terms.some(term => text.includes(' ' + term + ' '))
-  })
-  const matched = direct.length ? direct : ligands.length
-    ? ligands.filter(e => !receptors.length || receptors.includes(e)) : receptors
+export function structureRecords(question: string) {
+  return atlasLookup(question)?.records ?? []
+}
+
+function recordsFor(matched: readonly Entry[]): CitedRecord[] {
   const pmids = [...new Set(matched.map(e => e.pmid))].slice(0, 4)
   return pmids.map(pmid => {
     const group = matched.filter(e => e.pmid === pmid)

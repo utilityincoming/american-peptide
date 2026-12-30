@@ -54,6 +54,38 @@ describe('workspace backups', () => {
     expect(mergeRecords([], [...legacy, ...legacy])).toEqual(original)
   })
 
+  it('rebuilds metadata and labels for every single deposit and ordered pair, keeping annotations', () => {
+    for (const a of entries) for (const b of entries) {
+      const item = atlasItem(a === b ? [a.pdb] : [a.pdb, b.pdb])
+      const original = [{ ...add([], item)[0], note: 'Keep', tags: ['check'], collection: 'Reading' }]
+      const edited = [{ ...original[0], title: 'Wrong receptor', text: 'Wrong resolution',
+        links: item.links.map(l => ({ ...l, title: 'Wrong PMID' })) }]
+      expect(importRecords(exportCollection(edited, 'json'))).toEqual(original)
+      expect(decode(JSON.stringify(edited))).toEqual(original)
+    }
+  })
+
+  it('rejects conflicting kinds, destinations, papers, unknown or duplicate deposits', () => {
+    const [item] = add([], atlasItem(['7XMR', '7XMS']))
+    const backup = (record: unknown) => JSON.stringify({ version: 1, records: [item, record] })
+    expect(() => importRecords(backup({ ...item, kind: 'Structure' }))).toThrow()
+    for (const [from, to] of [['?ids=7XMR,7XMS', '?ids=7XMS,7XMR'], ['35739238', '34260945'],
+      ['/7XMS', '/7XMR'], ['/7XMS', '/9XYZ']]) {
+      const links = item.links.map(l => ({ ...l, url: l.url.replace(from, to) }))
+      expect(() => importRecords(backup({ ...item, links }))).toThrow()
+    }
+  })
+
+  it('distinguishes imported excerpts and answers from verified metadata', () => {
+    for (const item of [citation(source), finding('Answer', [source])]) {
+      const [record] = importRecords(exportCollection(add([], item), 'json'))
+      expect(record.imported).toBe(true)
+      expect(record.text).toBe(item.text)
+      expect(record.links[0].title).toBe(source.url)
+      expect(exportCollection([record], 'txt').includes('Imported text')).toBe(true)
+    }
+  })
+
   it('rejects the whole file for invalid destinations, annotations or versions', () => {
     const records = add([], citation(source))
     const backup = (url: string, tags: unknown = []) => JSON.stringify({ version: 1, records: [

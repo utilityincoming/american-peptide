@@ -10,7 +10,7 @@ export type Item = {
   text: string
   links: Reference[]
 }
-export type Saved = Item & { saved: string; collection?: string; note?: string; tags?: string[] }
+export type Saved = Item & { saved: string; imported?: boolean; collection?: string; note?: string; tags?: string[] }
 
 export function atlasItem(ids: string[]): Item {
   const models = ids.map(id => entries.find(e => e.pdb === id)!)
@@ -59,9 +59,28 @@ function validLink(link: Reference) {
     && !/[\s\\]/.test(link.url)
 }
 
+// Restore scientific metadata only from the current catalog. The ordered
+// accessions, site destination and paper links must all describe one item.
+function restore(item: Saved): Saved {
+  if (item.kind !== 'Structure' && item.kind !== 'Comparison') return item
+  const ids = item.links.flatMap(link => {
+    const model = entries.find(e => link.url === 'https://www.rcsb.org/structure/' + e.pdb)
+    return model ? [model.pdb] : []
+  })
+  if (ids.length !== (item.kind === 'Structure' ? 1 : 2) || new Set(ids).size !== ids.length) {
+    throw new Error('Invalid atlas accessions')
+  }
+  const canonical = atlasItem(ids)
+  if (identity(item) !== identity(canonical)) throw new Error('Inconsistent atlas references')
+  return { ...item, ...canonical }
+}
+
+export const importNotice = 'Imported text. Check the linked sources before citing.'
+
 export function decode(raw: string | null): Saved[] {
   const items = JSON.parse(raw ?? '[]')
   if (!Array.isArray(items) || !items.every(s => s && kinds.includes(s.kind) &&
+    (s.imported === undefined || typeof s.imported === 'boolean') &&
     typeof s.saved === 'string' && Number.isFinite(Date.parse(s.saved)) &&
     typeof s.title === 'string' && typeof s.text === 'string' &&
     (s.collection === undefined || (typeof s.collection === 'string' && s.collection.length <= 80)) &&
@@ -69,7 +88,7 @@ export function decode(raw: string | null): Saved[] {
     (s.tags === undefined || (Array.isArray(s.tags) && s.tags.every((tag: unknown) => typeof tag === 'string') &&
       s.tags.join(',').length <= 500)) &&
     Array.isArray(s.links) && s.links.length && s.links.every(validLink))) throw new Error('Invalid workspace')
-  return items
+  return items.map(restore)
 }
 
 export function identity(item: Item) {
@@ -88,6 +107,7 @@ export function exportCollection(items: Saved[], format: 'txt' | 'json') {
   if (format === 'json') return JSON.stringify({ version: 1, records }, null, 2)
   return 'American Peptide · Research workspace\n\n' + records.map(r => [
     r.kind + ' · ' + r.title, 'Saved ' + r.saved,
+    ...(r.imported ? [importNotice] : []),
     ...(r.collection ? ['Collection · ' + r.collection] : []),
     ...(r.tags?.length ? ['Tags · ' + r.tags.join(', ')] : []),
     '', r.text, '', ...(r.note ? ['Personal note', r.note, ''] : []),
@@ -120,7 +140,12 @@ export function importRecords(raw: string): Saved[] {
       return { title, url: path }
     }),
   }))
-  return decode(JSON.stringify(records))
+  return decode(JSON.stringify(records)).map(item => {
+    if (item.kind !== 'Finding' && item.kind !== 'Citation') return item
+    // Free text cannot be reconstructed from a URL. Do not render a
+    // backup's arbitrary link label as if it verified an identifier.
+    return { ...item, imported: true, links: item.links.map(({ url }) => ({ title: url, url })) }
+  })
 }
 
 export function mergeRecords(current: Saved[], incoming: Saved[]) {

@@ -1,7 +1,7 @@
 import { NextRequest, after } from 'next/server'
 import { z } from 'zod'
 import { answerSources, featuredDigest, featuredRecords } from '@/lib/agent-answer-sources'
-import { structureRecords } from '@/lib/agent-structures'
+import { atlasLookup } from '@/lib/agent-structures'
 import type { CitedRecord } from '@/lib/agent-source-records'
 import { AGENT_TOOLS } from '@/lib/agent-tools'
 import { runGroundedTool } from '@/lib/agent-untrusted'
@@ -521,8 +521,9 @@ export async function POST(request: NextRequest) {
   // injected verified facts). Personalization is not grounding, so it stays.
   const userTurns = cleaned.filter(m => m.role === 'user').map(m => String(m.content))
   const question = profileQuery(lastUserText(cleaned), body.context?.page, userTurns.slice(0, -1).reverse())
-  const featured = groundingOn ? [...structureRecords(question), ...featuredRecords(question)] : []
-  const facts = groundingOn ? [catalogFactsDigest(question), featuredDigest(featured)].filter(Boolean).join('\n\n') : ''
+  const atlas = groundingOn ? atlasLookup(question) : null
+  const featured = atlas?.records ?? (groundingOn ? featuredRecords(question) : [])
+  const facts = groundingOn ? [catalogFactsDigest(question), featuredDigest(featured), atlas?.notice].filter(Boolean).join('\n\n') : ''
   const personalization = personalizationDigest(rawContext)
   const systemSuffix: SystemBlock[] = [
     ...(facts ? [{ type: 'text' as const, text: facts }] : []),
@@ -550,7 +551,7 @@ export async function POST(request: NextRequest) {
     const cached = await readAnswerCache(cacheQuestion)
     if (cached) {
       return immediateResponse(
-        { ...cached, fromCache: true, ...(truncatedInput ? { truncated: true } : {}) },
+        { ...(atlas?.scope(cached) ?? cached), fromCache: true, ...(truncatedInput ? { truncated: true } : {}) },
         await peekQuota(request, 'chat'),
         wantsStream,
         requestStarted,
@@ -589,7 +590,7 @@ export async function POST(request: NextRequest) {
   const budget = new RunBudget()
   const modelTier: ModelTier = run.allowed ? run.modelTier : 'full'
   const finalizeBody = (body: Record<string, unknown>): Record<string, unknown> => ({
-    ...body,
+    ...(atlas?.scope(body) ?? body),
     ...(truncatedInput ? { truncated: true } : {}),
     ...(run.allowed && modelTier !== 'full' ? { reducedModel: true } : {}),
   })
