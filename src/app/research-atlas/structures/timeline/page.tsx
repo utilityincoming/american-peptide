@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import AtlasTrail from '../../AtlasTrail'
-import { names, path, timelinePath } from '../models'
+import { browsePath, names, path, timelinePath } from '../models'
 import { papers, records } from './records'
 import Timeline from './Timeline'
 
@@ -28,6 +28,9 @@ export default function Page() {
         When did the paper appear, and when could readers inspect the coordinates?
         Select a structure to follow its record. Switch the date to reorder the timeline.
       </p>
+      <Link href={browsePath} prefetch={false} className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">
+        Browse 3D structures →
+      </Link>
       <Timeline />
       <section className="mt-8 border-t border-hairline pt-5 text-sm leading-relaxed">
         <h2 className="font-serif text-2xl">Reading the dates</h2>

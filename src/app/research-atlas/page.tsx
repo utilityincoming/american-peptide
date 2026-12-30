@@ -88,6 +88,7 @@ export default function ResearchAtlas() {
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/timeline" prefetch={false}>Research timeline →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/network" prefetch={false}>Research network →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research/citations">Citation explorer →</Link>
+            <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/structures/browse" prefetch={false}>Browse 3D structures →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/structures" prefetch={false}>Compare 3D structures →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/structures/timeline" prefetch={false}>Structural evidence timeline →</Link>
             <Link className="inline-flex min-h-11 items-center hover:underline" href={mapPath}>Compare molecular maps →</Link>
