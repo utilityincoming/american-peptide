@@ -148,13 +148,38 @@ export function importRecords(raw: string): Saved[] {
   })
 }
 
-export function mergeRecords(current: Saved[], incoming: Saved[]) {
-  const seen = new Set(current.map(identity))
-  const additions = incoming.filter(item => {
-    const key = identity(item)
-    if (seen.has(key)) return false
+function annotations(item: Saved) {
+  return [item.collection ?? '', item.tags ?? [], item.note ?? '']
+}
+
+// The first occurrence in the backup wins, just as it does when adding a
+// new record. Never use text, titles or labels from a duplicate to update it.
+export function reviewBackup(current: Saved[], incoming: Saved[]) {
+  const local = new Map(current.map(item => [identity(item), item]))
+  const seen = new Set<string>()
+  const additions: Saved[] = []
+  const conflicts: { local: Saved; backup: Saved }[] = []
+  for (const backup of incoming) {
+    const key = identity(backup)
+    if (seen.has(key)) continue
     seen.add(key)
-    return true
-  })
-  return [...additions, ...current]
+    const item = local.get(key)
+    if (!item) additions.push(backup)
+    else if (JSON.stringify(annotations(item)) !== JSON.stringify(annotations(backup))) {
+      conflicts.push({ local: item, backup })
+    }
+  }
+  return { additions, conflicts }
+}
+
+export function mergeRecords(current: Saved[], incoming: Saved[], replace: Set<string> = new Set()) {
+  const { additions, conflicts } = reviewBackup(current, incoming)
+  const changes = new Map(conflicts.map(({ local, backup }) => [identity(local), backup]))
+  return [...additions, ...current.map(item => {
+    const key = identity(item)
+    const backup = changes.get(key)
+    if (!backup || !replace.has(key)) return item
+    const { collection, tags, note } = backup
+    return { ...item, collection, tags, note }
+  })]
 }
