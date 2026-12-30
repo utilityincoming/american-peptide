@@ -933,6 +933,40 @@ try {
       await page.evaluate(() => document.querySelector('img[src^="/structures/"]')?.scrollIntoView())
       await page.getByRole('button', { name: /Zoom 2D/ }).waitFor({ state: 'detached' })
       assert.equal(await page.locator('img[src^="/structures/"]').count(), 0)
+      await page.goto(origin + '/research-atlas/structures')
+      const matrix = page.getByRole('region', { name: 'GLP-1R distances' })
+      if (await matrix.count()) {
+        await page.getByRole('button', { name: 'GLP-1R contacts ↓' }).click()
+        const rows = matrix.locator('tbody tr')
+        const total = await rows.count()
+        assert(total > 0)
+        if (await rows.locator('td [aria-label="Missing or unmatched"]').count() === 0) {
+          assert.equal(total, 47)
+          for (const [filter, size] of [['All three', 28], ['Two only', 9], ['One only', 10]]) {
+            await page.getByRole('button', { name: filter + ' ' + size, exact: true }).click()
+            assert.equal(await rows.count(), size)
+          }
+          await page.getByRole('button', { name: 'All three 28', exact: true }).click()
+          const pick = rows.first().getByRole('button', { name: /retatrutide/i })
+          await pick.focus()
+          await pick.press('Enter')
+          await page.locator('#model-8YW3 svg [data-site]').waitFor()
+          const selected = new URL(page.url())
+          assert.equal(selected.searchParams.get('ids'), '7KI0,8YW3')
+          assert.equal(await page.locator('svg [data-site]').count(), 2)
+          await page.reload()
+          await page.locator('#model-8YW3 svg [data-site]').waitFor()
+          assert.equal(await page.locator('#model-8YW3 svg [data-site]').getAttribute('data-site'), selected.searchParams.get('site'))
+          await page.getByRole('button', { name: 'Clear highlight' }).click()
+          assert.equal(await page.locator('svg [data-site]').count(), 0)
+        } else {
+          assert(await matrix.locator('tr[data-group="incomplete"]').count() > 0)
+        }
+        await assertNoOverflow(page, 'GLP-1R fingerprint')
+        console.log('GLP-1R fingerprint passed at ' + viewport.width + 'px')
+      } else {
+        await page.getByText('No GLP-1R contact data available for the fingerprint.').waitFor()
+      }
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
       await context.close()

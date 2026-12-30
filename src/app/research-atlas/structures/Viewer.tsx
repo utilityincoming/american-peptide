@@ -1,12 +1,14 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisons, pairHref, selectedPair, type Entry, type Trace } from './models'
 import { drawing, frame, project } from './projection'
+import { cellFor, deposits, fingerprint, siteHref, type Site } from './fingerprint'
+import ContactFingerprint from './ContactFingerprint'
 
 type Model = Entry & {
   name: string
@@ -18,26 +20,47 @@ type Model = Entry & {
 const initial = { yaw: 25, tilt: 0 }
 const colors = ['#68e0ca', '#ffab85']
 
+function reveal(id: string) {
+  requestAnimationFrame(() => {
+    const target = document.getElementById(id)
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'start' })
+  })
+}
+
 export default function Viewer({ models }: { models: Model[] }) {
-  const indexes = selectedPair(useAtlasSearch())
-  const pair = indexes.map(i => models[i])
-  const ids = pair.map(m => m.pdb)
+  const search = useAtlasSearch()
+  const pair = useMemo(() => selectedPair(search).map(i => models[i]), [search, models])
+  const ids = useMemo(() => pair.map(m => m.pdb), [pair])
+  const eligible = ids.every(id => deposits.some(d => d.pdb === id))
+  const sites = useMemo(() => fingerprint(models), [models])
+  const siteId = new URLSearchParams(search).get('site')
+  const site = eligible ? sites.find(s => s.id === siteId && ids.some(id => cellFor(s, id)?.hits.length)) : undefined
+  const pairUrl = pairHref(ids)
+  const href = site ? pairUrl + '&site=' + site.id : pairUrl
   const compounds = pair.map(m => m.slug)
   const [zoom, setZoom] = useState(1)
   const [expanded, setExpanded] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const [selection, setSelection] = useState<Record<string, number>>({})
   function inspect(id: string, index: number) {
+    if (site) pushAtlasView(pairUrl, true)
     setSelection(previous => ({ ...previous, [id]: index }))
   }
   const [angle, setAngle] = useState(initial)
-  const [isolated, setIsolated] = useState(false)
+  const [ligandOnly, setIsolated] = useState(false)
+  const isolated = ligandOnly && !site
+  const pick = useCallback((row: Site, pdb: string) => {
+    setIsolated(false)
+    const next = siteHref(ids, pdb, row)
+    if (next !== window.location.pathname + window.location.search) pushAtlasView(next)
+    reveal('model-' + pdb)
+  }, [ids])
   const drag = useRef<{ id: number; x: number; y: number; yaw: number; tilt: number } | null>(null)
   const views = pair.map(m => m.trace && frame(m.trace, isolated))
   const scale = zoom * 144 / Math.max(1, ...views.map(v => v?.radius ?? 0))
   const ruler = scale * 10 > 110 ? (scale * 5 > 110 ? 2 : 5) : 10
-  const href = pairHref(ids)
-  const preset = comparisons.find(c => pairHref(c.pair) === href)
+  const preset = comparisons.find(c => pairHref(c.pair) === pairUrl)
   const targets = Array.from(new Set(pair.flatMap(m => m.targets)))
   function projectPoint(v: [number, number, number], center: [number, number, number]) {
     // Zoom about the selected residue so it stays in the frame.
@@ -54,7 +77,8 @@ export default function Viewer({ models }: { models: Model[] }) {
     pushAtlasView(pairHref(next))
   }
 
-  function reset() {
+  function reset(next = pairUrl) {
+    if (next !== href) pushAtlasView(next, next === pairUrl)
     setAngle(initial)
     setIsolated(false)
     setZoom(1)
@@ -67,11 +91,15 @@ export default function Viewer({ models }: { models: Model[] }) {
         {comparisons.map(c => (
           <button type="button" key={c.family} aria-pressed={preset === c}
             className="min-h-11 rounded-full border border-hairline-strong px-4 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
-            onClick={() => {
-              reset()
-              if (preset !== c) pushAtlasView(pairHref(c.pair))
-            }}>{c.family}</button>
+            onClick={() => reset(pairHref(c.pair))}>{c.family}</button>
         ))}
+        {sites.length > 0 && (
+          <button type="button" className="min-h-11 px-2 text-sm font-medium text-accent hover:underline"
+            onClick={() => {
+              if (!eligible) reset(pairHref(comparisons[0].pair))
+              reveal('fingerprint')
+            }}>{eligible ? 'GLP-1R contacts ↓' : 'Open GLP-1R contacts'}</button>
+        )}
       </nav>
       <p className="mb-4 max-w-3xl text-sm leading-relaxed text-ink-muted" aria-live="polite">
         {preset?.note ?? (pair.some(m => m.receptor === 'GHR')
@@ -93,25 +121,43 @@ export default function Viewer({ models }: { models: Model[] }) {
           <span className="w-12 tabular-nums">{zoom}×</span>
         </label>
         <label className="flex min-h-11 items-center gap-2">
-          <input type="checkbox" checked={isolated} onChange={e => setIsolated(e.target.checked)} />
+          <input type="checkbox" checked={isolated} onChange={e => {
+            if (site) pushAtlasView(pairUrl, true)
+            setIsolated(e.target.checked)
+          }} />
           Ligand only
         </label>
         <button type="button" className="min-h-11 font-medium text-accent hover:underline"
-          onClick={reset}>Reset view</button>
+          onClick={() => reset()}>Reset view</button>
         <div className="text-accent sm:ml-auto"><CopyComparison key={href} href={href} subject="structure comparison" /></div>
       </div>
+      {site && (
+        <div className="flex flex-wrap items-center gap-x-5 text-sm">
+          <strong aria-live="polite">GLP-1R · R · {site.label}</strong>
+          <button type="button" className="min-h-11 text-accent hover:underline" onClick={() => reveal('fingerprint')}>
+            Back to fingerprint ↓
+          </button>
+          <button type="button" className="min-h-11 text-accent hover:underline" onClick={() => pushAtlasView(pairUrl, true)}>
+            Clear highlight
+          </button>
+        </div>
+      )}
       <div className="my-4 grid gap-4 md:grid-cols-2">
         {pair.map((model, lane) => {
           const view = views[lane]
           const trace = model.trace
           const active = selection[model.pdb] ?? Math.max(0, trace?.contacts.findIndex(list => list.length > 0) ?? 0)
           const contacts = trace?.contacts[active] ?? []
-          const rotate = (v: [number, number, number]) => projectPoint(v, view!.peptide[active])
+          const cell = site && cellFor(site, model.pdb)
+          const rotate = (v: [number, number, number]) =>
+            projectPoint(v, cell ? view!.receptor[cell.index] : view!.peptide[active])
           const peptide = view?.peptide.map(rotate) ?? []
           const receptor = view?.receptor.map(rotate) ?? []
+          const marker = cell && receptor[cell.index]
           const color = colors[lane]
           return (
-            <section key={lane} className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-panel">
+            <section key={lane} id={'model-' + model.pdb} tabIndex={-1} aria-label={model.name + ' ' + model.pdb}
+              className="min-w-0 scroll-mt-20 overflow-hidden rounded-xl border border-hairline bg-panel">
               <label className="flex items-center gap-3 p-3">
                 <span className="grid size-8 place-items-center rounded-full text-sm font-semibold text-[#081928]" style={{ background: color }}>{lane ? 'B' : 'A'}</span>
                 <span className="sr-only">Structure</span>
@@ -171,7 +217,7 @@ export default function Viewer({ models }: { models: Model[] }) {
                       <path d={drawing(peptide, model.trace.peptide)} stroke="#071a2a" strokeWidth={model.receptor === 'GHR' ? 3.5 : 7} />
                       <path d={drawing(peptide, model.trace.peptide)} stroke={color} strokeWidth={model.receptor === 'GHR' ? 1.6 : 3} />
                     </g>
-                    {!isolated && contacts.map(({ index }) => (
+                    {!isolated && !site && contacts.map(({ index }) => (
                       <g key={index} stroke="#ffe197">
                         <line x1={peptide[active].x} y1={peptide[active].y} x2={receptor[index].x} y2={receptor[index].y}
                           strokeWidth="1.7" strokeDasharray="3 2" />
@@ -184,7 +230,19 @@ export default function Viewer({ models }: { models: Model[] }) {
                         <title>{model.name} · {model.ligand} {trace?.residues[p.i]} {trace?.peptide[p.i][3]}</title>
                       </circle>
                     ))}
-                    <circle cx={peptide[active].x} cy={peptide[active].y} r="9" fill="none" stroke="white" strokeWidth="1.8" />
+                    {!site && <circle cx={peptide[active].x} cy={peptide[active].y} r="9" fill="none" stroke="white" strokeWidth="1.8" />}
+                    {marker && cell && (
+                      <g stroke="#ffe197" strokeWidth="2" data-site={site?.id}>
+                        {cell.hits.map(({ ligand }) => (
+                          <g key={ligand}>
+                            <line x1={marker.x} y1={marker.y} x2={peptide[ligand].x} y2={peptide[ligand].y} strokeDasharray="3 2" />
+                            <circle cx={peptide[ligand].x} cy={peptide[ligand].y} r="6" fill="none" />
+                          </g>
+                        ))}
+                        <circle cx={marker.x} cy={marker.y} r="10" fill="none" />
+                        <circle cx={marker.x} cy={marker.y} r="4" stroke="#071a2a" fill="#ffe197" />
+                      </g>
+                    )}
                     <path d={'M18 311v6m0 -3h' + scale * ruler + 'v-3v6'} stroke="currentColor" fill="none" />
                     <text x="18" y="302" fontSize="12" fill="currentColor">{ruler} Å</text>
                     <text x="382" y="317" fontSize="13" textAnchor="end" fill="currentColor">{peptide.length} ligand Cα</text>
@@ -193,7 +251,21 @@ export default function Viewer({ models }: { models: Model[] }) {
                   <p className="grid aspect-[400/340] place-items-center p-6 text-center">Coordinates unavailable. Open the deposited model below.</p>
                 )}
               </div>
-              {trace && (
+              {trace && site && (
+                <div className="border-b border-hairline p-4 text-sm" aria-live="polite">
+                  <p className="font-semibold">GLP-1R · R · {site.label}</p>
+                  {!cell ? <p>Position missing or unmatched.</p> : !cell.hits.length
+                    ? <p>No modeled contact within 4 Å.</p>
+                    : <ul className="mt-2 flex flex-wrap gap-2">
+                      {cell.hits.map(({ ligand, distance }) => (
+                        <li key={ligand} className="rounded-md bg-fill px-2 py-1 tabular-nums">
+                          {model.ligand} · {trace.residues[ligand]} {trace.peptide[ligand][3]} · {distance.toFixed(2)} Å
+                        </li>
+                      ))}
+                    </ul>}
+                </div>
+              )}
+              {trace && !site && (
                 <div className="space-y-2 border-b border-hairline p-4 text-sm">
                   <label className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold">Residue {lane ? 'B' : 'A'} · chain {model.ligand}</span>
@@ -239,6 +311,9 @@ export default function Viewer({ models }: { models: Model[] }) {
             onChange={e => setAngle({ ...angle, tilt: Number(e.target.value) })} />
         </label>
       </div>
+      {eligible && (sites.length
+        ? <ContactFingerprint sites={sites} active={site} ids={ids} onPick={pick} />
+        : <p className="mt-6">No GLP-1R contact data available for the fingerprint.</p>)}
       <section className="mt-7">
         <h2 className="font-serif text-3xl">Receptors in the atlas</h2>
         <p className="my-3 text-sm leading-relaxed text-ink-muted">Shown marks this complex. Listed means another structure in this atlas shows that pairing. An unlisted pairing says nothing about biological activity.</p>
