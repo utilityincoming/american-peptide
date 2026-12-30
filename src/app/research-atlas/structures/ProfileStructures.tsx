@@ -14,7 +14,7 @@ export default async function ProfileStructures({ slug }: { slug: string }) {
   const trace = await readTrace(first)
   const name = names[first.slug]
   return (
-    <section aria-labelledby="profile-3d" className="mt-6 grid items-center gap-5 rounded-2xl border border-hairline bg-panel p-4 sm:p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <section aria-labelledby="profile-3d" className="mt-6 grid items-center gap-5 rounded-md border border-hairline bg-fill p-4 sm:p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       {trace && (
         <BackbonePreview key={first.pdb} label={name + ' · ' + first.receptor + ' · ' + first.pdb}
           trace={{ peptide: trace.peptide, receptor: trace.receptor, receptorSplit: trace.receptorSplit }} />

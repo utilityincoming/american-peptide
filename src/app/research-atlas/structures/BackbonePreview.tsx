@@ -16,7 +16,7 @@ export default function BackbonePreview({ trace, label }: { trace: Backbone; lab
   const twoChains = split < receptor.length
 
   return (
-    <figure className="flex min-w-0 flex-col justify-center rounded-xl bg-[#071a2a] p-3 text-[#edf6fe]">
+    <figure className="flex min-w-0 flex-col justify-center rounded-md bg-[#071a2a] p-3 text-[#edf6fe]">
       <figcaption className="text-center text-sm font-medium">{label}</figcaption>
       <svg viewBox="0 0 400 320" role="img" aria-label={label + ' backbone traces'}
         className="mx-auto block w-full max-w-80" fill="none" strokeLinecap="round" strokeLinejoin="round">
