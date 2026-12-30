@@ -222,6 +222,16 @@ describe('cost and abuse safeguards', () => {
     expect(mocks.reserveRun).toHaveBeenCalledTimes(1)
   })
 
+  it('preserves one scope notice when replaying a cached answer', async () => {
+    vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Check additional sources.', usage })
+    const first = await (await ask('Somatostatin receptor 5 structures')).json()
+    const second = await (await ask('Somatostatin receptor 5 structures')).json()
+    expect(first.content).toContain('no matching record')
+    expect(second).toMatchObject({ fromCache: true, content: first.content })
+    expect(mocks.venice).toHaveBeenCalledTimes(1)
+  })
+
   it('keeps grounding-off eval traffic out of the shared answer cache', async () => {
     vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
     mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'Grounded answer.', usage })
@@ -417,6 +427,25 @@ describe('SSE streaming', () => {
       .filter((frame) => frame.startsWith('data: '))
       .map((frame) => JSON.parse(frame.slice(6)) as Record<string, unknown>)
   }
+
+  it('keeps exact subtypes and atlas coverage notices consistent across JSON and SSE', async () => {
+    const url = 'https://pubmed.ncbi.nlm.nih.gov/35739238/'
+    mocks.venice.mockResolvedValue({ ok: true, status: 200, usage, text: 'See [PMID 35739238](' + url + ').' })
+    for (const subtype of [2, 5]) {
+      const messages = [{ role: 'user', content: 'Somatostatin receptor ' + subtype + ' structures' }]
+      const json = await (await send({ messages })).json()
+      const done = (await events(await send({ messages, stream: true }))).at(-1)!
+      expect(done.sources).toEqual(json.sources)
+      expect(done.content).toBe(json.content)
+      if (subtype === 2) {
+        expect(json.sources).toMatchObject([{ preferredPdbs: ['7XMR'] }])
+        expect(json.sources[0].passage).not.toContain('7XMS')
+      } else {
+        expect(json.content).toContain('no matching record')
+        expect(json.sources).toEqual([])
+      }
+    }
+  })
 
   it('exposes only cited atlas papers in JSON and SSE and honors retractions', async () => {
     const url = 'https://pubmed.ncbi.nlm.nih.gov/34260945/'

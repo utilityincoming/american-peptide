@@ -92,14 +92,20 @@ async function checkAgentStructures(page, width) {
     const buffer = readFileSync(await backup.path())
     const records = JSON.parse(buffer.toString()).records
     assert.equal(records.length, 1)
+    const originalTitle = records[0].title
+    records[0].title = 'Wrong receptor'
+    records[0].text = 'Wrong method'
     assert.deepEqual(records[0].tags, ['review', 'receptor'])
     workspace.once('dialog', dialog => dialog.accept())
     await comparison.getByRole('button', { name: /Remove/ }).click()
     await workspace.getByText('2 of 2 saved').waitFor()
     for (const message of ['1 added · 0 duplicates skipped', '0 added · 1 duplicates skipped']) {
-      await workspace.locator('input[type=file]').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer })
+      await workspace.locator('input[type=file]').setInputFiles({ name: 'backup.json', mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify({ version: 1, records })) })
       await workspace.getByRole('button', { name: 'Import new records' }).click()
       await workspace.getByText(message).waitFor()
+      await workspace.getByRole('heading', { name: originalTitle }).waitFor()
+      assert.equal(await workspace.getByText('Wrong method').count(), 0)
       await workspace.getByText('3 of 3 saved').waitFor()
     }
     await workspace.getByRole('searchbox', { name: 'Search workspace' }).fill('paired records')
@@ -1169,6 +1175,15 @@ try {
       const cardFor = pdb => page.getByRole('article', { name: new RegExp(pdb) })
       assert.equal(await cards.count(), 12)
       await assertNoOverflow(page, browsePath)
+      for (const [query, ids] of [
+        ['somatostatin receptor 2', ['7XMR']], ['melanocortin 4 receptor', ['7PIV']],
+        ['GLP-1 receptor', ['7KI0', '7FIM', '8YW3']], ['7KI0 7FIM', ['7KI0', '7FIM']],
+        ['somatostatin receptor 5', []], ['afamelanotide MC3R', []],
+      ]) {
+        await term.fill(query)
+        assert.equal(await cards.count(), ids.length, query)
+        for (const id of ids) assert.equal(await cardFor(id).count(), 1, query)
+      }
       await term.fill('PMID 39019866')
       assert.equal(await cards.count(), 3)
       await library.getByRole('combobox', { name: 'Resolution up to', exact: true }).selectOption('3.00')

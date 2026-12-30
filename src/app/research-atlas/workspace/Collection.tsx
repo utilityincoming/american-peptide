@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { exportCollection, identity, kinds } from './collection'
+import { exportCollection, identity, importNotice, kinds } from './collection'
 import { Annotation, Restore } from './Organize'
 import { update, useCollection } from './Save'
 
@@ -94,11 +94,12 @@ export default function Collection() {
               } else setError('Could not remove this record.')
             }}>Remove</button>
           </div>
+          {item.imported && <p className="mb-2 text-sm font-medium">{importNotice}</p>}
           <h2 className="font-serif text-2xl leading-tight">{item.title}</h2>
           {item.text && <p className="my-3 text-sm leading-relaxed whitespace-pre-wrap">{item.text}</p>}
           <div className="flex flex-wrap gap-x-5 text-sm font-medium text-accent">
             {item.links.map(link => (
-              <a className="inline-flex min-h-11 items-center hover:underline" key={link.url} href={link.url}
+              <a className="inline-flex min-h-11 min-w-0 max-w-full items-center [overflow-wrap:anywhere] hover:underline" key={link.url} href={link.url}
                 target="_blank" rel="noopener noreferrer">{link.title} ↗</a>
             ))}
           </div>

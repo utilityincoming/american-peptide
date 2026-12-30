@@ -64,7 +64,7 @@ export default function AnswerStructures({ sources }: { sources: AgentSource[] }
       {partner && (
         <div className="mt-3">
           <p className="text-xs leading-relaxed text-ink-muted">
-            Related atlas record from a separate paper · {names[partner.other.slug]} · {partner.other.receptor} · PMID {partner.other.pmid}
+            Related atlas record from {partner.other.pmid === records[0].pmid ? 'the same' : 'a separate'} paper · {names[partner.other.slug]} · {partner.other.receptor} · PMID {partner.other.pmid}
           </p>
           <Link className={link} {...tab} prefetch={false} href={partner.href}>
             Compare {records[0].pdb} and {partner.other.pdb} in 3D ↗

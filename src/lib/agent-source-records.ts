@@ -9,7 +9,7 @@ export interface AgentSource {
   models: EvidenceModel[]
   note?: string
   pmid?: string
-  preferredPdbs?: string[] // Sort only within the structures verified for this paper.
+  preferredPdbs?: string[] // When set, restrict verified structures to these deposits.
 }
 
 export interface CitedRecord {

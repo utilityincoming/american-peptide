@@ -68,7 +68,7 @@ export default function StructureBrowser({ previews }: { previews: { pdb: Id; ba
       {!visible.length && (
         <div className="border-t border-hairline py-8">
           <h2 className="font-serif text-2xl">No matching structures</h2>
-          <p className="mt-2 text-sm text-ink-muted">Try a different term or clear the filters. Your comparison selections will stay in place.</p>
+          <p className="mt-2 text-sm text-ink-muted">No atlas record matches this search and its filters. Other studies may exist. Try a different term or clear the filters. Your comparison selections will stay in place.</p>
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

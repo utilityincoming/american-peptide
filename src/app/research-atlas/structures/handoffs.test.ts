@@ -33,7 +33,11 @@ describe('structure links', () => {
     const urls = ['39019866', '34260945', '39019866'].map(pmid => ({ url: 'https://pubmed.ncbi.nlm.nih.gov/' + pmid }))
     expect(answerStructures(urls).map(e => e.pdb)).toEqual(['8YW3', '8YW4', '8YW5', '7KI0'])
     expect(answerStructures([{ ...urls[0], preferredPdbs: ['8YW5', '7XMR'] }, urls[1]]).map(e => e.pdb))
-      .toEqual(['8YW5', '7KI0', '8YW3', '8YW4'])
+      .toEqual(['8YW5', '7KI0'])
+    expect(answerStructures([{ ...urls[0], preferredPdbs: [] }])).toEqual([])
+    const scoped = citedComparisons({ url: 'https://pubmed.ncbi.nlm.nih.gov/35739238/', preferredPdbs: ['7XMR'] })
+    expect(scoped[0].ids).toEqual(['7XMR'])
+    expect(scoped[0].related).toBe(true)
     expect(citedComparisons(urls[0]).map(p => p.related)).toEqual([false, false])
     expect(citedComparisons(urls[1])[0].related).toBe(true)
     expect(answerStructures([
