@@ -418,6 +418,23 @@ describe('SSE streaming', () => {
       .map((frame) => JSON.parse(frame.slice(6)) as Record<string, unknown>)
   }
 
+  it('exposes only cited atlas papers in JSON and SSE and honors retractions', async () => {
+    const url = 'https://pubmed.ncbi.nlm.nih.gov/34260945/'
+    const reply = { ok: true, status: 200, usage, text: 'See [PMID 34260945](' + url + ').' }
+    mocks.venice.mockResolvedValue(reply)
+    const messages = [{ role: 'user', content: 'Compare PDB 7KI0 and 7FIM' }]
+    const json = await (await send({ messages })).json()
+    expect(mocks.venice.mock.calls[0][0]).toContain('PDB 7FIM')
+    expect(json.sources).toMatchObject([{ pmid: '34260945', preferredPdbs: ['7KI0'], url, passage: expect.stringContaining('PDB 7KI0') }])
+    const done = (await events(await send({ messages, stream: true }))).at(-1)!
+    expect(done.sources).toEqual(json.sources)
+    expect((await (await send({ messages, grounding: false })).json()).sources).toEqual([])
+    mocks.venice.mockResolvedValue({ ...reply, records: [
+      { key: 'PMID:34260945', retracted: true, source: json.sources[0] },
+    ] })
+    expect((await (await send({ messages })).json()).sources).toEqual([])
+  })
+
   it('attaches the same cited source to JSON and SSE, never the other paper or a made-up PMID', async () => {
     mocks.venice.mockResolvedValue({
       ok: true, status: 200, usage, text: 'Study in rats [PMID 14554208](https://pubmed.ncbi.nlm.nih.gov/14554208/) plus PMID 99999999.',

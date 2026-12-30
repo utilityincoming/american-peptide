@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { citedComparisons, comparisonFor } from './handoffs'
+import { answerStructures, citedComparisons, comparisonFor } from './handoffs'
 import { entries, selectedPair } from './models'
 
 describe('structure links', () => {
@@ -27,6 +27,21 @@ describe('structure links', () => {
     }
     expect(citedComparisons({ url: 'https://pubmed.ncbi.nlm.nih.gov/35739238' })[0].href)
       .toBe('/research-atlas/structures?ids=7XMR,7XMS')
+  })
+
+  it('keeps source order, merges duplicate deposits and distinguishes related partners', () => {
+    const urls = ['39019866', '34260945', '39019866'].map(pmid => ({ url: 'https://pubmed.ncbi.nlm.nih.gov/' + pmid }))
+    expect(answerStructures(urls).map(e => e.pdb)).toEqual(['8YW3', '8YW4', '8YW5', '7KI0'])
+    expect(answerStructures([{ ...urls[0], preferredPdbs: ['8YW5', '7XMR'] }, urls[1]]).map(e => e.pdb))
+      .toEqual(['8YW5', '7KI0', '8YW3', '8YW4'])
+    expect(citedComparisons(urls[0]).map(p => p.related)).toEqual([false, false])
+    expect(citedComparisons(urls[1])[0].related).toBe(true)
+    expect(answerStructures([
+      { url: urls[1].url, pmid: '39019866' },
+      { url: '/catalog/tirzepatide#record-review', pmid: '39019866' },
+      { url: '/catalog/retatrutide', pmid: '39019866' },
+      { url: '/research/citations?compound=retatrutide&other=1#featured-paper', pmid: '39019866' },
+    ])).toEqual([])
   })
 
   it('ignores unrelated records, query strings and prose', () => {
