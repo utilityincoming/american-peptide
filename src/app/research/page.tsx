@@ -511,7 +511,7 @@ export default function ResearchPage() {
                   <button
                     key={s}
                     onClick={() => sendMessage(s)}
-                    className="group flex items-center justify-between gap-2 rounded-xl border border-hairline bg-fill px-3.5 py-2.5 text-left text-sm text-ink/70 transition-all hover:border-accent/25 hover:bg-fill-strong hover:text-ink"
+                    className="group flex items-center justify-between gap-2 rounded-xl border border-hairline bg-fill px-3.5 py-2.5 text-left text-sm text-ink/70 sm:min-h-16 transition-colors hover:border-accent/25 hover:bg-fill-strong hover:text-ink"
                   >
                     <span>{s}</span>
                     <Send className="h-3 w-3 flex-shrink-0 text-ink-subtle transition-colors group-hover:text-accent" />
