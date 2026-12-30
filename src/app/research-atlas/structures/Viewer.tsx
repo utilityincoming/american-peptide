@@ -5,8 +5,8 @@ import Link from 'next/link'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
-import { comparisons, connected, pairHref, selectedPair, type Entry, type Point, type Trace } from './models'
-import { frame, project } from './projection'
+import { comparisons, pairHref, selectedPair, type Entry, type Trace } from './models'
+import { drawing, frame, project } from './projection'
 
 type Model = Entry & {
   name: string
@@ -17,10 +17,6 @@ type Model = Entry & {
 
 const initial = { yaw: 25, tilt: 0 }
 const colors = ['#68e0ca', '#ffab85']
-
-function drawing(points: ReturnType<typeof project>[], residues: Point[]) {
-  return points.map((p, i) => (i && connected(residues[i - 1], residues[i]) ? 'L' : 'M') + p.x + ' ' + p.y).join(' ')
-}
 
 export default function Viewer({ models }: { models: Model[] }) {
   const indexes = selectedPair(useAtlasSearch())

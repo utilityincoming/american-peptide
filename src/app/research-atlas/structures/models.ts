@@ -20,6 +20,11 @@ export const entries = [
   { ...sst, pdb: '7XMS', receptor: 'SSTR4', pmid: '35739238', released: '2022-08-03', resolution: '2.90', length: 14 },
 ] as const
 
+export const names = {
+  semaglutide: 'Semaglutide', tirzepatide: 'Tirzepatide', retatrutide: 'Retatrutide',
+  'melanotan-1': 'Afamelanotide', somatropin: 'Human growth hormone', somatostatin: 'Somatostatin-14',
+}
+
 export const comparisons = [
   { family: 'Incretins', pair: ['7KI0', '7FIM'], note: 'Compare semaglutide and tirzepatide at GLP-1R.' },
   { family: 'Melanocortins', pair: ['7F4H', '7PIV'], note: 'Compare afamelanotide (NDP-α-MSH) at MC1R and MC4R.' },

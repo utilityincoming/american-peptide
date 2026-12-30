@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { breadcrumbJsonLd } from '@/lib/schema'
-import { entries, path } from './models'
+import { entries, names, path } from './models'
 import { readTrace } from './coordinates'
 import Viewer from './Viewer'
 
@@ -10,10 +10,6 @@ const description = 'Compare experimental incretin, melanocortin, growth hormone
 export const metadata: Metadata = { title, description, alternates: { canonical: path } }
 
 export default async function Structures() {
-  const names = {
-    semaglutide: 'Semaglutide', tirzepatide: 'Tirzepatide', retatrutide: 'Retatrutide',
-    'melanotan-1': 'Afamelanotide', somatropin: 'Human growth hormone', somatostatin: 'Somatostatin-14',
-  }
   const models = await Promise.all(entries.map(async entry => ({
     ...entry, name: names[entry.slug],
     targets: Array.from(new Set(entries.filter(m => m.slug === entry.slug).map(m => m.receptor))),

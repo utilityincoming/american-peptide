@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { citedComparisons } from '../research-atlas/structures/handoffs'
 import { ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react'
 import type { AgentSource } from '@/lib/agent-source-records'
 import { recordUrl } from '@/lib/record-links'
@@ -9,6 +11,7 @@ const badge = {
 }
 
 function Passage({ source }: { source: AgentSource }) {
+  const atlas = citedComparisons(source)
   const paper = source.pmid && recordUrl('pmid', source.pmid)
   return (
     <div className="px-4 pb-1">
@@ -27,6 +30,11 @@ function Passage({ source }: { source: AgentSource }) {
         {paper && <a href={paper} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:underline">
           PMID {source.pmid}<ArrowUpRight className="size-4" aria-hidden />
         </a>}
+        {atlas.map(pair => (
+          <Link key={pair.href} href={pair.href} prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-4">
+            Explore PDB {pair.ids.join(' and ')} in 3D →
+          </Link>
+        ))}
       </div>
     </div>
   )
