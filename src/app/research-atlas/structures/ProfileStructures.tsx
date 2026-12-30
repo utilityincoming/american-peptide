@@ -2,7 +2,7 @@ import Link from 'next/link'
 import BackbonePreview from './BackbonePreview'
 import { readTrace } from './coordinates'
 import { comparisonFor } from './handoffs'
-import { entries, names } from './models'
+import { entries, names, timelinePath } from './models'
 
 export default async function ProfileStructures({ slug }: { slug: string }) {
   const records = entries.filter(e => e.slug === slug)
@@ -46,6 +46,9 @@ export default async function ProfileStructures({ slug }: { slug: string }) {
             )
           })}
         </ul>
+        <Link href={timelinePath + '?pdb=' + first.pdb} prefetch={false} className="reference-link inline-flex min-h-11 items-center text-sm">
+          Structural evidence timeline →
+        </Link>
       </div>
     </section>
   )

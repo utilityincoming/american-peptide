@@ -44,6 +44,7 @@ export type Trace = {
 }
 
 export const path = '/research-atlas/structures'
+export const timelinePath = path + '/timeline'
 
 export function selectedPair(search: string) {
   const ids = new URLSearchParams(search).get('ids')?.split(',') ?? []
