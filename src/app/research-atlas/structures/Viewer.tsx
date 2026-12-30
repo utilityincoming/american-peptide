@@ -5,7 +5,7 @@ import Link from 'next/link'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
 import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
-import { comparisons, pairHref, selectedPair, type Entry, type Trace } from './models'
+import { comparisons, pairHref, selectedPair, timelinePath, type Entry, type Trace } from './models'
 import { drawing, frame, project } from './projection'
 import { cellFor, deposits, fingerprint, siteHref, type Site } from './fingerprint'
 import ContactFingerprint from './ContactFingerprint'
@@ -294,6 +294,7 @@ export default function Viewer({ models }: { models: Model[] }) {
                 {trace && <p className="w-full tabular-nums">Ligand coverage · {trace.peptide.length} Cα / {model.length} deposited positions</p>}
                 <a className="reference-link" href={'https://www.rcsb.org/structure/' + model.pdb}>PDB {model.pdb} ↗</a>
                 <span className="text-ink-muted">{model.method} · {model.resolution} Å · Released {model.released}</span>
+                <Link href={timelinePath + '?pdb=' + model.pdb} prefetch={false} className="reference-link">{model.pdb} timeline →</Link>
                 <Link href={'/catalog/' + model.slug} className="reference-link">{model.slug === 'somatropin' ? 'Somatropin' : model.name} profile →</Link>
               </div>
             </section>
