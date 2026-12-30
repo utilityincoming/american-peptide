@@ -1,6 +1,8 @@
 'use client'
 
 import { useCallback, useMemo, useRef, useState } from 'react'
+import Save from '../workspace/Save'
+import { atlasItem } from '../workspace/collection'
 import Link from 'next/link'
 import CopyComparison from '@/components/CopyComparison'
 import { mapHref, mapSlugs } from '@/lib/map-comparison'
@@ -131,6 +133,7 @@ export default function Viewer({ models }: { models: Model[] }) {
         </label>
         <button type="button" className="min-h-11 font-medium text-accent hover:underline"
           onClick={() => reset()}>Reset view</button>
+        <Save item={atlasItem(ids)} label="Save comparison" />
         <div className="text-accent sm:ml-auto"><CopyComparison key={href} href={href} subject="structure comparison" /></div>
       </div>
       {site && (
@@ -299,6 +302,7 @@ export default function Viewer({ models }: { models: Model[] }) {
                 {trace && <p className="w-full tabular-nums">Ligand coverage · {trace.peptide.length} Cα / {model.length} deposited positions</p>}
                 <a className="reference-link" href={'https://www.rcsb.org/structure/' + model.pdb}>PDB {model.pdb} ↗</a>
                 <span className="text-ink-muted">{model.method} · {model.resolution} Å · Released {model.released}</span>
+                <Save item={atlasItem([model.pdb])} label={'Save ' + model.pdb} />
                 <Link href={timelinePath + '?pdb=' + model.pdb} prefetch={false} className="reference-link">{model.pdb} timeline →</Link>
                 <Link href={'/catalog/' + model.slug} className="reference-link">{model.slug === 'somatropin' ? 'Somatropin' : model.name} profile →</Link>
               </div>

@@ -1,3 +1,5 @@
+import Save from '../research-atlas/workspace/Save'
+import { citation } from '../research-atlas/workspace/collection'
 import Link from 'next/link'
 import { citedComparisons } from '../research-atlas/structures/handoffs'
 import { ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react'
@@ -30,6 +32,7 @@ function Passage({ source }: { source: AgentSource }) {
         {paper && (paper !== source.url || !source.label.includes('PMID')) && <a href={paper} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:underline">
           PMID {source.pmid}<ArrowUpRight className="size-4" aria-hidden />
         </a>}
+        <Save item={citation(source)} label="Save citation" />
         {atlas.map(pair => (
           <Link key={pair.href} href={pair.href} prefetch={false} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
             {pair.ids.length > 1 ? 'Compare ' + pair.ids.join(' and ')

@@ -1,0 +1,86 @@
+'use client'
+
+import { useState } from 'react'
+import { exportCollection, identity, kinds } from './collection'
+import { update, useCollection } from './Save'
+
+const button = 'min-h-11 rounded-md border border-hairline-strong px-3 text-sm font-medium text-accent hover:border-accent'
+
+export default function Collection() {
+  const items = useCollection()
+  const [query, setQuery] = useState('')
+  const [kind, setKind] = useState('')
+  const [error, setError] = useState('')
+  if (!items) return <p role="alert">Unable to read the workspace. Check browser storage. Existing data has been left untouched.</p>
+  if (!items.length) return (
+    <section className="rounded-xl border border-hairline bg-panel p-6">
+      <h2 className="font-serif text-2xl">Start a collection</h2>
+      <p className="mt-2 text-ink-muted">Save a structure or a pair from the atlas. In Peptide Agent, save a cited answer or a single source passage.</p>
+    </section>
+  )
+
+  const term = query.trim().toLowerCase()
+  const visible = items.filter(item => (!kind || item.kind === kind) &&
+    [item.title, item.text, ...item.links.flatMap(l => [l.title, l.url])].some(s => s.toLowerCase().includes(term)))
+
+  function download(format: 'txt' | 'json') {
+    if (!items) return
+    try {
+      const type = format === 'txt' ? 'text/plain' : 'application/json'
+      const href = URL.createObjectURL(new Blob([exportCollection(items, format)], { type: type + ';charset=utf-8' }))
+      const link = document.createElement('a')
+      link.href = href
+      link.download = 'american-peptide-workspace.' + format
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(href), 30000)
+      setError('')
+    } catch {
+      setError('Could not prepare this export.')
+    }
+  }
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2 border-y border-hairline py-4">
+        <input type="search" aria-label="Search workspace" placeholder="Search names, IDs and findings"
+          value={query} onChange={e => setQuery(e.target.value)}
+          className="min-h-11 min-w-0 flex-[1_1_16rem] rounded-md border border-hairline-strong bg-panel px-3" />
+        <select aria-label="Record type" value={kind} onChange={e => setKind(e.target.value)}
+          className="min-h-11 rounded-md border border-hairline-strong bg-panel px-2">
+          <option value="">All types</option>
+          {kinds.map(k => <option key={k}>{k}</option>)}
+        </select>
+        <button className={button} onClick={() => download('txt')}>Export all TXT</button>
+        <button className={button} onClick={() => download('json')}>Export all JSON</button>
+      </div>
+      {error && <p role="alert">{error}</p>}
+      <p role="status" className="my-4 text-sm text-ink-muted">{visible.length} of {items.length} saved</p>
+      {!visible.length && <button className={button} onClick={() => { setQuery(''); setKind('') }}>Clear filters</button>}
+      {visible.map(item => (
+        <article key={item.saved + item.kind} className="mb-4 rounded-xl border border-hairline bg-panel p-4 wrap-anywhere sm:px-6">
+          <div className="flex items-center justify-between gap-2 text-sm text-ink-muted">
+            <span>{item.kind} · <time dateTime={item.saved}>{item.saved.slice(0, 10)}</time></span>
+            <button className="min-h-11 hover:underline" aria-label={'Remove ' + item.title} onClick={() => {
+              if (!window.confirm('Remove this saved ' + item.kind.toLowerCase() + '?')) return
+              if (update(list => list.filter(s => s.saved !== item.saved || identity(s) !== identity(item)))) {
+                setError('')
+                setQuery('')
+                setKind('')
+              } else setError('Could not remove this record.')
+            }}>Remove</button>
+          </div>
+          <h2 className="font-serif text-2xl leading-tight">{item.title}</h2>
+          {item.text && <p className="my-3 text-sm leading-relaxed whitespace-pre-wrap">{item.text}</p>}
+          <div className="flex flex-wrap gap-x-5 text-sm font-medium text-accent">
+            {item.links.map(link => (
+              <a className="inline-flex min-h-11 items-center hover:underline" key={link.url} href={link.url}
+                target="_blank" rel="noopener noreferrer">{link.title} ↗</a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </>
+  )
+}

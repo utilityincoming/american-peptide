@@ -1,5 +1,7 @@
 'use client'
 
+import Save from '../../workspace/Save'
+import { atlasItem } from '../../workspace/collection'
 import Link from 'next/link'
 import { useRef } from 'react'
 import CopyComparison from '@/components/CopyComparison'
@@ -63,6 +65,7 @@ function RecordDetail({ record }: { record: Structure }) {
         <a className={link} href={'https://www.rcsb.org/structure/' + record.pdb}>PDB {record.pdb} ↗</a>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <Save item={atlasItem([record.pdb])} label={'Save ' + record.pdb} />
         {pair && <Link className="reference-button min-h-11" href={pair.href} prefetch={false}>Compare in 3D →</Link>}
         <Link className={link} href={'/catalog/' + record.slug + '#profile-3d'} prefetch={false}>Compound profile →</Link>
       </div>

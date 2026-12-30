@@ -1,6 +1,8 @@
 'use client'
 
 import { memo, useState } from 'react'
+import Save from '../../workspace/Save'
+import { atlasItem } from '../../workspace/collection'
 import Link from 'next/link'
 import { useAtlasSearch, pushAtlasView } from '../../use-atlas-search'
 import BackbonePreview, { type Backbone } from '../BackbonePreview'
@@ -103,6 +105,7 @@ export default function StructureBrowser({ previews }: { previews: { pdb: Id; ba
                 {selected >= 0 ? 'Selected · ' + (selected ? 'B' : 'A') + ' ×' : ids.length === 2 ? 'Remove a selection first' : 'Select for comparison'}<span className="sr-only"> {pdb}</span>
               </button>
               <div className="mt-1 flex flex-wrap justify-between gap-x-2">
+                <Save item={atlasItem([pdb])} label={'Save ' + pdb} />
                 <a className={link} href={'https://pubmed.ncbi.nlm.nih.gov/' + entry.pmid + '/'}>PMID {entry.pmid} ↗</a>
                 <Link className={link} href={timelinePath + '?pdb=' + pdb} prefetch={false}>Timeline →</Link>
                 {contacts && <Link className={link} href={contacts} prefetch={false}>Fingerprint →</Link>}

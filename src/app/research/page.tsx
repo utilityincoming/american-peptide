@@ -3,6 +3,8 @@
 import { useState, useRef, useEffect, useCallback, useReducer } from 'react'
 import { Send, SquarePen } from 'lucide-react'
 import { PeptideAgentIcon } from '@/components/ResearchToolIcons'
+import Save from '../research-atlas/workspace/Save'
+import { finding } from '../research-atlas/workspace/collection'
 import Link from 'next/link'
 import Markdown, { preloadMarkdown } from '@/components/markdown/Markdown'
 import { AnswerSources } from '@/components/markdown/AgentCitation'
@@ -496,6 +498,7 @@ export default function ResearchPage() {
               </div>
 
               <p className="mt-3 text-xs text-ink-subtle">{freeHint}</p>
+              <Link href="/research-atlas/workspace" prefetch={false} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">Research workspace →</Link>
             </div>
 
             {/* Primary CTA — the input leads on the landing. */}
@@ -543,7 +546,12 @@ export default function ResearchPage() {
                 <AnswerSources.Provider value={msg.sources}>
                   <Markdown text={msg.content} variant="agent" />
                 </AnswerSources.Provider>
-                {!!msg.sources?.length && <AnswerStructures sources={msg.sources} />}
+                {!!msg.sources?.length && (
+                  <>
+                    <AnswerStructures sources={msg.sources} />
+                    <Save item={finding(msg.content, msg.sources)} label="Save answer on this device" />
+                  </>
+                )}
                 {idx === messages.length - 1 && !!msg.sources?.length && !loading && !limitReached && !input && (
                   <div className="mt-4 flex flex-wrap gap-2 border-t border-hairline pt-3">
                     <p className="w-full text-xs font-medium text-ink-muted">Explore the evidence</p>
