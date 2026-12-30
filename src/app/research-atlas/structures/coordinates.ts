@@ -7,13 +7,13 @@ export function parseTrace(text: string, entry: Entry): Trace {
   const atoms = new Map<string, Point[]>()
   const names = new Map<string, string>()
   const peptide: Point[] = []
-  const receptor: Point[] = []
+  const partners = Array.from(entry.chains, () => [] as Point[])
   for (const line of text.split('\n')) {
     if (line.startsWith('ENDMDL')) break
     if (!/^(ATOM  |HETATM)/.test(line) || ![' ', 'A'].includes(line[16])) continue
     const element = line.slice(76, 78).trim()
     if (!element || ['H', 'D'].includes(element) || line[26] !== ' ' || Number(line.slice(54, 60)) <= 0) continue
-    const chain = line[21] === 'P' ? peptide : line[21] === 'R' ? receptor : null
+    const chain = line[21] === entry.ligand ? peptide : partners[entry.chains.indexOf(line[21])]
     if (!chain) continue
     const fields = [line.slice(30, 38), line.slice(38, 46), line.slice(46, 54), line.slice(22, 26)]
     if (fields.some(v => !v.trim() || !Number.isFinite(Number(v)))) throw Error('Invalid coordinate')
@@ -31,10 +31,13 @@ export function parseTrace(text: string, entry: Entry): Trace {
     }
     chain.push(point)
   }
-  if (peptide.length < 20 || peptide.length > entry.length || receptor.length < 250 || receptor.length > 500) {
+  const minLigand = entry.family === 'Incretins' ? 20 : Math.ceil(entry.length * 0.6)
+  const minReceptor = entry.receptor === 'GHR' ? 150 : 250
+  if (peptide.length < minLigand || peptide.length > entry.length ||
+      partners.some(chain => chain.length < minReceptor || chain.length > 500)) {
     throw Error('Unexpected chain coverage')
   }
-  for (const chain of [peptide, receptor]) {
+  for (const chain of [peptide, ...partners]) {
     if (chain.filter((p, i) => i && connected(chain[i - 1], p)).length < chain.length * 0.85) {
       throw Error('Disconnected backbone')
     }
@@ -46,8 +49,11 @@ export function parseTrace(text: string, entry: Entry): Trace {
     const name = names.get(key)!
     return { name, points: atoms.get(key + ':' + name)! }
   }
-  const targets = receptor.map(p => group('R', p))
-  const residues = peptide.map(p => group('P', p))
+  // Different receptor chains can reuse residue numbers. Preserve identity
+  // through the distance calculation and never join their rendered traces.
+  const receptor = partners.flat()
+  const targets = partners.flatMap((chain, i) => chain.map(p => group(entry.chains[i], p)))
+  const residues = peptide.map(p => group(entry.ligand, p))
   const contacts = residues.map(source => targets.flatMap((target, index) => {
     let min = Infinity
     for (const a of source.points) for (const b of target.points) {
@@ -56,7 +62,7 @@ export function parseTrace(text: string, entry: Entry): Trace {
     }
     return min <= 16 ? [{ index, residue: target.name, distance: Number(Math.sqrt(min).toFixed(2)) }] : []
   }).sort((a, b) => a.distance - b.distance))
-  return { peptide, receptor, residues: residues.map(r => r.name), contacts }
+  return { peptide, receptor, receptorSplit: partners[0].length, residues: residues.map(r => r.name), contacts }
 }
 
 export async function readTrace(entry: Entry) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { connected, entries, pairHref, selectedPair, type Point } from './models'
+import { comparisons, connected, entries, pairHref, selectedPair, type Point } from './models'
 import { parseTrace } from './coordinates'
 import { frame, project } from './projection'
 
@@ -14,7 +14,7 @@ function fixture(id = '7KI0') {
   ].join('\n')
 }
 
-describe('incretin comparison', () => {
+describe('hormone–receptor comparison', () => {
   it('restores distinct supported pairs in the selected order', () => {
     for (const [a, first] of entries.entries()) for (const [b, second] of entries.entries()) {
       if (a === b) continue
@@ -25,6 +25,37 @@ describe('incretin comparison', () => {
     expect(selectedPair('?ids=8YW4,8YW5')).toEqual([4, 5])
     expect(selectedPair('?ids=tirzepatide,tirzepatide')).toEqual([0, 1])
     expect(selectedPair('?ids=unknown,retatrutide')).toEqual([0, 1])
+  })
+
+  it('keeps family presets, structure links and 2D map handoffs distinct', () => {
+    for (const c of comparisons) {
+      const indexes = selectedPair('?ids=' + c.pair.join(','))
+      expect(indexes.map(i => entries[i].pdb)).toEqual(c.pair)
+      for (const i of indexes) expect(entries[i].family).toBe(c.family)
+    }
+    const pair = selectedPair('?ids=melanotan-1,somatostatin')
+    expect(pair.map(i => entries[i].slug)).toEqual(['melanotan-1', 'somatostatin'])
+  })
+
+  it('accepts only the configured ligand chain for short peptides', () => {
+    const sst = entries.find(m => m.pdb === '7XMR')!
+    const source = fixture(sst.pdb).split('\n').filter((_, i) => i < 15 || i > 28).join('\n')
+    expect(() => parseTrace(source, sst)).toThrow()
+    expect(parseTrace(source.replaceAll('ALA P', 'ALA L'), sst).peptide).toHaveLength(14)
+  })
+
+  it('retains two independent receptor copies even with identical residue numbers', () => {
+    const growth = entries.find(m => m.pdb === '1HWG')!
+    const lines = fixture(growth.pdb).split('\n')
+    const ligand = lines.slice(29, 220).map(l => l.replace('ALA R', 'ALA A'))
+    const domain = lines.slice(29, 224)
+    const one = [lines[0], ...ligand, ...domain.map(l => l.replace('ALA R', 'ALA B'))]
+    expect(() => parseTrace(one.join('\n'), growth)).toThrow()
+    const both = [...one, ...domain.map(l => l.replace('ALA R', 'ALA C'))]
+    const result = parseTrace(both.join('\n'), growth)
+    expect(result.receptorSplit).toBe(195)
+    expect(result.receptor).toHaveLength(390)
+    expect(result.contacts[0].slice(0, 2).map(c => c.index)).toEqual([0, 195])
   })
 
   it('requires the right entry and both backbones', () => {
