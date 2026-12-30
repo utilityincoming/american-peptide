@@ -3,6 +3,58 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { assertNoOverflow } from './lib/overflow.mjs'
 
+async function checkResearchExports(page, width) {
+  const section = page.getByRole('region', { name: 'Research export' })
+  const save = async (name, ext) => {
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      section.getByRole('button', { name, exact: true }).click(),
+    ])
+    assert.equal(file.suggestedFilename(), 'american-peptide-8YW4-8YW3.' + ext)
+    const content = readFileSync(await file.path(), 'utf8')
+    await file.delete()
+    return content
+  }
+  await page.goto(origin + '/research-atlas/structures?ids=8YW4,8YW3')
+  await section.getByText(/8YW4 and 8YW3 .*1 shared paper/).waitFor()
+  await assertNoOverflow(page, 'Research export')
+  const csv = await save('Comparison CSV', 'csv')
+  const lines = csv.trim().split('\r\n')
+  assert.equal(lines.length, 3)
+  assert(lines[1].startsWith('"A","8YW4","Retatrutide","GIPR"'))
+  assert(lines[2].startsWith('"B","8YW3","Retatrutide","GLP-1R"'))
+  const bib = await save('BibTeX', 'bib')
+  assert.equal(bib.match(/@article/g).length, 1)
+  assert(bib.includes('PMID 39019866. PDB 8YW4, 8YW3'))
+  const ris = await save('RIS', 'ris')
+  assert.equal(ris.match(/TY  - JOUR/g).length, 1)
+  assert(ris.includes('DO  - 10.1038/s41421-024-00700-0'))
+  const figure = section.getByRole('button', { name: 'Figure SVG' })
+  if (await figure.isEnabled()) {
+    await page.getByRole('checkbox', { name: 'Ligand only' }).check()
+    await page.getByRole('slider', { name: 'Rotate', exact: true }).press('ArrowRight')
+    const paths = await page.locator('#model-8YW4 svg path, #model-8YW3 svg path').evaluateAll(
+      nodes => nodes.map(p => p.getAttribute('d')))
+    const svg = await save('Figure SVG', 'svg')
+    const result = await page.evaluate(source => {
+      const doc = new DOMParser().parseFromString(source, 'image/svg+xml')
+      return {
+        invalid: doc.querySelectorAll('parsererror, script, foreignObject, image, [href], [class]').length,
+        panels: doc.querySelectorAll('svg > svg').length,
+        paths: Array.from(doc.querySelectorAll('svg > svg path'), p => p.getAttribute('d')),
+      }
+    }, svg)
+    assert.equal(result.invalid, 0)
+    assert.equal(result.panels, 2)
+    assert.deepEqual(result.paths, paths)
+    assert(svg.includes('Rotation 26°') && svg.includes('Ligand backbones only'))
+    assert(svg.includes('PDB 8YW4') && svg.includes('PDB 8YW3'))
+  } else {
+    await section.getByText(/requires both coordinate sets/).waitFor()
+  }
+  console.log('Research downloads passed at ' + width + 'px')
+}
+
 const origin = process.env.CATALOG_SMOKE_ORIGIN ?? 'http://localhost:3000'
 // Exercise the live MCP tool and the HTTP API against the same built site.
 const mcpResponse = await fetch(origin + '/api/mcp', {
@@ -1045,6 +1097,7 @@ try {
       await page.locator('#model-7FIM').waitFor()
       assert.equal(new URL(page.url()).hash, '#fingerprint')
       console.log('Structure browser passed at ' + viewport.width + 'px')
+      await checkResearchExports(page, viewport.width)
       console.log(`Catalog smoke passed at ${viewport.width}px`)
     } finally {
       await context.close()

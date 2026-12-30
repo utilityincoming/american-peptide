@@ -8,6 +8,7 @@ import { pushAtlasView, useAtlasSearch } from '../use-atlas-search'
 import { comparisons, pairHref, selectedPair, timelinePath, type Entry, type Trace } from './models'
 import { drawing, frame, project } from './projection'
 import { cellFor, deposits, fingerprint, siteHref, type Site } from './fingerprint'
+import ExportComparison from './ExportComparison'
 import ContactFingerprint from './ContactFingerprint'
 
 type Model = Entry & {
@@ -41,6 +42,7 @@ export default function Viewer({ models }: { models: Model[] }) {
   const compounds = pair.map(m => m.slug)
   const [zoom, setZoom] = useState(1)
   const [expanded, setExpanded] = useState(false)
+  const panels = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [selection, setSelection] = useState<Record<string, number>>({})
   function inspect(id: string, index: number) {
@@ -142,7 +144,7 @@ export default function Viewer({ models }: { models: Model[] }) {
           </button>
         </div>
       )}
-      <div className="my-4 grid gap-4 md:grid-cols-2">
+      <div ref={panels} className="my-4 grid gap-4 md:grid-cols-2">
         {pair.map((model, lane) => {
           const view = views[lane]
           const trace = model.trace
@@ -175,6 +177,9 @@ export default function Viewer({ models }: { models: Model[] }) {
               <div className="bg-[#071a2a] text-[#edf6fe]">
                 {model.trace && view ? (
                   <svg viewBox="0 0 400 340" role="img" aria-label={model.name + (isolated ? ' ligand backbone' : ' bound to ' + model.receptor) + ', PDB ' + model.pdb}
+                    data-focus={site
+                      ? 'GLP-1R · R · ' + site.label + (!cell ? ' (unmatched)' : !cell.hits.length ? ' (no contact)' : '')
+                      : 'Selected · ' + model.ligand + ' · ' + model.trace.residues[active] + ' ' + model.trace.peptide[active][3]}
                     className={'mx-auto block w-full cursor-grab touch-pan-y select-none active:cursor-grabbing ' + (expanded ? 'max-h-[65dvh]' : 'max-w-[460px]')}
                     onPointerDown={e => {
                       if (!e.isPrimary || e.button !== 0) return
@@ -312,6 +317,7 @@ export default function Viewer({ models }: { models: Model[] }) {
             onChange={e => setAngle({ ...angle, tilt: Number(e.target.value) })} />
         </label>
       </div>
+      <ExportComparison key={href} pair={pair} panels={panels} view={{ ...angle, zoom, isolated }} />
       {eligible && (sites.length
         ? <ContactFingerprint sites={sites} active={site} ids={ids} onPick={pick} />
         : <p className="mt-6">No GLP-1R contact data available for the fingerprint.</p>)}
