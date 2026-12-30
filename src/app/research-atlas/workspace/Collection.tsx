@@ -1,26 +1,35 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { exportCollection, identity, importNotice, kinds } from './collection'
 import { Annotation, Restore } from './Organize'
+import { emptyView } from './view'
+import { setView, useView } from './use-view'
+import { useScrollMemory } from '../use-atlas-search'
 import { update, useCollection } from './Save'
 
 const button = 'min-h-11 rounded-md border border-hairline-strong px-3 text-sm font-medium text-accent hover:border-accent'
 
 export default function Collection() {
   const items = useCollection()
-  const [query, setQuery] = useState('')
-  const [kind, setKind] = useState('')
+  const view = useView()
+  const { query, kind, group } = view ?? emptyView
   const [error, setError] = useState('')
-  const [group, setGroup] = useState('')
+  const [message, setMessage] = useState('')
+  useScrollMemory(!!view && !!items?.length)
+  // A collection disappears if its last record moves or is removed.
+  useEffect(() => {
+    if (view && items && group && !items.some(item => item.collection === group)) {
+      setView({ ...view, group: '' })
+    }
+  }, [view, items, group])
   function clear() {
-    setQuery('')
-    setKind('')
-    setGroup('')
+    setView(emptyView)
+    setMessage('')
     setError('')
   }
   if (!items) return <p role="alert">Unable to read the workspace. Check browser storage. Existing data has been left untouched.</p>
-  const restore = <Restore onRestore={clear} />
+  const restore = <Restore items={items} />
   if (!items.length) return (
     <>
     {restore}
@@ -37,6 +46,11 @@ export default function Collection() {
   const scoped = selected ? items.filter(s => s.collection === selected) : items
   const visible = scoped.filter(item => (!kind || item.kind === kind) &&
     [item.title, item.text, item.collection ?? '', item.note ?? '', ...(item.tags ?? []), ...item.links.flatMap(l => [l.title, l.url])].some(s => s.toLowerCase().includes(term)))
+
+  function filter(change: Partial<typeof emptyView>) {
+    setView({ query, kind, group: selected, ...change })
+    setMessage('')
+  }
 
   function download(format: 'txt' | 'json') {
     if (!items) return
@@ -62,14 +76,14 @@ export default function Collection() {
       <datalist id="collection-names">{names.map(name => <option key={name} value={name} />)}</datalist>
       <div className="flex flex-wrap items-center gap-2 border-y border-hairline py-4">
         <input type="search" aria-label="Search workspace" placeholder="Search records, notes and tags"
-          value={query} onChange={e => setQuery(e.target.value)}
+          value={query} onChange={e => filter({ query: e.target.value })}
           className="min-h-11 min-w-0 flex-[1_1_16rem] rounded-md border border-hairline-strong bg-panel px-3" />
-        <select aria-label="Collection filter" value={selected} onChange={e => setGroup(e.target.value)}
+        <select aria-label="Collection filter" value={selected} onChange={e => filter({ group: e.target.value })}
           className="min-h-11 max-w-full rounded-md border border-hairline-strong bg-panel px-2">
           <option value="">All collections</option>
           {names.map(name => <option key={name} value={name}>{name}</option>)}
         </select>
-        <select aria-label="Record type" value={kind} onChange={e => setKind(e.target.value)}
+        <select aria-label="Record type" value={kind} onChange={e => filter({ kind: e.target.value })}
           className="min-h-11 rounded-md border border-hairline-strong bg-panel px-2">
           <option value="">All types</option>
           {kinds.map(k => <option key={k}>{k}</option>)}
@@ -79,8 +93,12 @@ export default function Collection() {
       </div>
       <p className="mt-3 text-xs text-ink-muted">Exports include notes and tags for the entire selected collection, regardless of search or type filters.</p>
       {error && <p role="alert">{error}</p>}
-      <p role="status" className="my-4 text-sm text-ink-muted">{visible.length} of {scoped.length} saved</p>
-      {!visible.length && <button className={button} onClick={clear}>Clear filters</button>}
+      <div className="my-3 flex flex-wrap items-center justify-between gap-x-4 text-sm">
+        <p role="status" className="text-ink-muted">{visible.length} of {scoped.length} saved</p>
+        {(query || kind || selected) && <button className={button} onClick={clear}>Clear filters</button>}
+      </div>
+      <p role="status" className="text-sm text-ink-muted">{message}</p>
+      {!visible.length && <p className="my-4">No saved records match these filters.</p>}
       {visible.map(item => (
         <article key={identity(item)} className="mb-4 rounded-xl border border-hairline bg-panel p-4 wrap-anywhere sm:px-6">
           <div className="flex items-center justify-between gap-2 text-sm text-ink-muted">
@@ -89,8 +107,7 @@ export default function Collection() {
               if (!window.confirm('Remove this saved ' + item.kind.toLowerCase() + '?')) return
               if (update(list => list.filter(s => s.saved !== item.saved || identity(s) !== identity(item)))) {
                 setError('')
-                setQuery('')
-                setKind('')
+                setMessage('Record removed.')
               } else setError('Could not remove this record.')
             }}>Remove</button>
           </div>
@@ -103,7 +120,7 @@ export default function Collection() {
                 target="_blank" rel="noopener noreferrer">{link.title} ↗</a>
             ))}
           </div>
-          <Annotation item={item} onSave={clear} />
+          <Annotation item={item} onSave={() => setMessage('Changes saved.')} />
         </article>
       ))}
     </>

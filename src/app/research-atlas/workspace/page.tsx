@@ -1,3 +1,4 @@
+import ResearchNav from './ResearchNav'
 import Link from 'next/link'
 import Collection from './Collection'
 import { workspace } from './collection'
@@ -17,11 +18,7 @@ export default function Page() {
         Saved in this browser on this device. Anyone using this browser profile can see these records.
         Export a copy before clearing site data.
       </p>
-      <nav aria-label="Find research" className="my-4 flex flex-wrap gap-x-5 text-sm font-medium text-accent">
-        <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/structures/browse" prefetch={false}>Browse structures →</Link>
-        <Link className="inline-flex min-h-11 items-center hover:underline" href="/research-atlas/structures" prefetch={false}>Compare in 3D →</Link>
-        <Link className="inline-flex min-h-11 items-center hover:underline" href="/research" prefetch={false}>Peptide Agent →</Link>
-      </nav>
+      <ResearchNav current="workspace" />
       <Collection />
     </div>
   )

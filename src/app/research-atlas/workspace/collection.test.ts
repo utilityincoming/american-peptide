@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { entries } from '../structures/models'
-import { importRecords, mergeRecords, parseTags, add, atlasItem, citation, decode, exportCollection, finding } from './collection'
+import { emptyView, readView } from './view'
+import { identity, reviewBackup, importRecords, mergeRecords, parseTags, add, atlasItem, citation, decode, exportCollection, finding } from './collection'
 
 const source = { title: 'Study', passage: 'Excerpt', label: 'Summary', models: [],
   url: '/catalog/retatrutide#record-review', pmid: '39019866' }
@@ -96,5 +97,31 @@ describe('workspace backups', () => {
     }
     expect(() => importRecords(backup('/catalog/retatrutide', [42]))).toThrow()
     expect(() => importRecords(JSON.stringify({ version: 2, records }))).toThrow()
+  })
+})
+
+describe('workspace continuity', () => {
+  it('restores valid tab filters and ignores invalid state', () => {
+    const view = { query: 'two receptors', group: 'Reading', kind: 'Comparison' }
+    expect(readView(JSON.stringify(view))).toEqual(view)
+    expect(readView('bad')).toEqual(emptyView)
+    expect(readView(JSON.stringify({ query: 1, group: {}, kind: 'Other' }))).toEqual(emptyView)
+  })
+
+  it('requires an explicit choice for each duplicate and updates annotations only', () => {
+    const local = add(add([], citation(source)), atlasItem(['7XMR']))
+      .map(item => ({ ...item, note: 'Local', tags: ['mine'], collection: 'Reading' }))
+    const incoming = local.map(item => ({ ...item, note: 'Backup', tags: ['new'], collection: 'Review',
+      saved: '2024-01-01', title: 'Wrong title', text: 'Wrong text' }))
+    const [extra] = add([], atlasItem(['7FIM']))
+    const file = [extra, ...incoming, incoming[0]]
+    const { additions, conflicts } = reviewBackup(local, file)
+    expect(additions).toEqual([extra])
+    expect(conflicts).toHaveLength(2)
+    expect(mergeRecords(local, file)).toEqual([extra, ...local])
+    const next = mergeRecords(local, file, new Set([identity(local[1])]))
+    expect(next).toEqual([extra, local[0], { ...local[1], note: 'Backup', tags: ['new'], collection: 'Review' }])
+    expect(reviewBackup(next, file).conflicts).toHaveLength(1)
+    expect(reviewBackup(local, local).conflicts).toHaveLength(0)
   })
 })

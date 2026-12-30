@@ -1,3 +1,4 @@
+import ResearchNav from '../../workspace/ResearchNav'
 import type { Metadata } from 'next'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import AtlasTrail from '../../AtlasTrail'
@@ -33,6 +34,7 @@ export default async function Page() {
         Rotate a hormone–receptor complex or select two for a side-by-side view.
         Each preview fits its own frame. The comparison viewer shows both structures at the same scale.
       </p>
+      <ResearchNav current="browse" />
       <StructureBrowser previews={previews} />
       <p className="mt-6 max-w-3xl border-t border-hairline pt-4 text-sm leading-relaxed text-ink-muted">
         These previews trace modeled backbone positions. Gaps mark breaks in the coordinates.

@@ -1,7 +1,8 @@
+import ResearchNav from '../workspace/ResearchNav'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { breadcrumbJsonLd } from '@/lib/schema'
-import { browsePath, entries, names, path, timelinePath } from './models'
+import { entries, names, path } from './models'
 import { readTrace } from './coordinates'
 import Viewer from './Viewer'
 
@@ -26,10 +27,7 @@ export default async function Structures() {
         Explore 12 experimental structures across four hormone families. Choose a pair, then select a colored
         dot to see which receptor residues are nearby.
       </p>
-      <div className="flex flex-wrap gap-x-5 text-sm font-medium text-accent">
-        <Link href={browsePath} prefetch={false} className="inline-flex min-h-11 items-center hover:underline">Browse 3D structures →</Link>
-        <Link href={timelinePath} prefetch={false} className="inline-flex min-h-11 items-center hover:underline">Structural evidence timeline →</Link>
-      </div>
+      <ResearchNav current="compare" />
       <Viewer models={models} />
       <details className="mt-5 border-t border-hairline text-sm leading-relaxed">
         <summary className="cursor-pointer py-4 font-semibold">How to read these models</summary>
