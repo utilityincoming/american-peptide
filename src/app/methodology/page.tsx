@@ -307,9 +307,10 @@ export default function MethodologyPage() {
             </div>
 
             <p className="mt-6 text-sm leading-relaxed text-ink/65">
-              No supplier on the site carries a commission, there is no paid
-              placement, and the score is computed identically for everyone.
-              There is no other revenue either.
+              Commission counts for zero. Some outbound supplier links are
+              affiliate links, and we may earn a commission if you buy. There is
+              no paid placement, and the score is computed identically for
+              everyone.
             </p>
           </section>
 

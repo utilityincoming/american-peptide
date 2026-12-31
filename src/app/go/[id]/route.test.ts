@@ -1,12 +1,9 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 
-// The outbound chokepoint. Since 2026-12-18 no vendor has an affiliate deal, so
-// against the live VENDORS data every /go/<id> — including the retired partner
-// ids still printed in old links — lands on the catalog. The redirect logic is
-// kept (and exercised below against a fixture partner) so a hostile ?p= can
-// never become an open redirect if the scaffold is ever used again.
-// Analytics are stubbed; `after` runs its callback inline so a store error
-// would surface here.
+// The outbound chokepoint. Active partners 302 to their referral URL. Inactive
+// and retired ids land on the catalog. A hostile ?p= can never become an open
+// redirect. Analytics are stubbed; `after` runs its callback inline so a store
+// error would surface here.
 
 vi.mock('@/lib/referrals', () => ({
   recordReferralClick: vi.fn(async () => {}),
@@ -46,7 +43,7 @@ async function go(route: Route, id: string, query = '') {
   return { status: res.status, location: res.headers.get('location') }
 }
 
-describe('/go/<id> against live data (no commissions)', () => {
+describe('/go/<id> against live data', () => {
   let route: Route
   let VENDORS: typeof import('@/lib/vendors').VENDORS
   let COMMUNITY: typeof import('@/lib/community')
@@ -57,13 +54,20 @@ describe('/go/<id> against live data (no commissions)', () => {
     COMMUNITY = await import('@/lib/community')
   })
 
-  it('has no active affiliate partner', () => {
-    expect(VENDORS.filter((v) => v.affiliate?.active)).toEqual([])
+  it('sends each active partner to its referral URL', async () => {
+    const active = VENDORS.filter((v) => v.affiliate?.active && v.affiliate.url)
+    expect(active.map((v) => v.id).sort()).toEqual(['absim-peptides', 'biolongevity-labs', 'paramount-peptides'])
+    for (const v of active) {
+      expect(await go(route, v.id), v.id).toEqual({
+        status: 302,
+        location: new URL(v.affiliate!.url!).href,
+      })
+    }
   })
 
-  it('sends every vendor id, retired partner id, and unknown id to the catalog', async () => {
-    const ids = [...VENDORS.map((v) => v.id), 'amino-club', 'biolongevity-labs', 'no-such-vendor']
-    for (const id of ids) {
+  it('sends inactive, retired, and unknown ids to the catalog', async () => {
+    const inactive = VENDORS.filter((v) => !v.affiliate?.active).map((v) => v.id)
+    for (const id of [...inactive, 'amino-club', 'no-such-vendor']) {
       for (const q of ['', '?p=bpc-157']) {
         expect(await go(route, id, q), `${id}${q}`).toEqual({ status: 302, location: `${ORIGIN}/catalog` })
       }

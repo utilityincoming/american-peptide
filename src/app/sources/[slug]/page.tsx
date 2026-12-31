@@ -15,8 +15,8 @@ import { fitTitle } from '@/lib/page-meta'
 const SITE = 'https://americanpeptide.com'
 
 // A sourcing page earns its place only where at least two directory vendors
-// carry the compound. The directory is Paramount Peptides and ABSIM Peptides,
-// so a compound either of them does not list has no page.
+// carry the compound. The directory is the scored suppliers in vendorsRanked(),
+// so a compound fewer than two of them list has no page.
 // Only those pages are prerendered. Any other catalog compound is answered on
 // demand with a permanent (308) redirect to its monograph: many such URLs were
 // indexed while the directory was wider, and a redirect hands their search

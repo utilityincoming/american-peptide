@@ -12,7 +12,7 @@ const PATH = '/vendors'
 export const metadata: Metadata = {
   title: 'Peptide Vendor Reviews — Is It Legit?',
   description:
-    'Independent reviews of US research-peptide vendors, scored on the evidence and policies they publish. No commissions, no paid placement.',
+    'Independent reviews of US research-peptide vendors, scored on the evidence and policies they publish. Scores ignore commission. Some outbound links are affiliate links.',
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'peptide vendor reviews',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: [SITE_SHARE_IMAGE],
     title: 'Peptide Vendor Reviews — Is It Legit?',
     description:
-      'Independent reviews of US research-peptide vendors, scored on the evidence and policies they publish. No commissions, no paid placement.',
+      'Independent reviews of US research-peptide vendors, scored on the evidence and policies they publish. Scores ignore commission. Some outbound links are affiliate links.',
     url: `${SITE}${PATH}`,
     type: 'website',
   },
@@ -98,8 +98,8 @@ export default function VendorsIndexPage() {
           <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             An independent review of each research-peptide vendor we list — scored
             on the same public 100-point standard as the rest of the site, on the
-            testing evidence and buyer-protection policies they publish. No commission. No paid
-            placement. No ranking by relationship.
+            testing evidence and buyer-protection policies they publish. Scores
+            ignore commission. No paid placement. No ranking by relationship.
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Checking whether a vendor is legit? Each review shows what its score
@@ -144,9 +144,10 @@ export default function VendorsIndexPage() {
               never buy a better number, or a better band.
             </p>
             <blockquote className="mb-8 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">
-              On independence. No commissions, no paid placement, no other revenue. Every supplier
-              on this page was assessed the same way, and the score arithmetic is
-              published so you can check it.
+              On independence. Scores ignore commission. Some outbound links are
+              affiliate links, and we may earn a commission if you buy. There is
+              no paid placement. Every supplier on this page was assessed the
+              same way, and the score arithmetic is published so you can check it.
             </blockquote>
             <VendorDirectory vendors={vendors} />
 

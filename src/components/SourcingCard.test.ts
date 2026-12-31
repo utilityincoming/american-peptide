@@ -7,8 +7,8 @@ import { getVendorsForPeptide, trustScore } from '@/lib/vendors'
 
 // The theme pages' "Where to source" card uses the same outbound block as the
 // vendor profiles and /sources rows (VendorOutbound): a leaving-site note, a
-// plain link to the vendor's site, the COA link when the vendor publishes one,
-// rel="noopener" only, and no shop or affiliate copy.
+// /go referral link, the COA link when the vendor publishes one, sponsored
+// rel, and the FTC disclosure. No shop copy.
 
 const bestFor = (slugs: string[]) =>
   slugs.flatMap((s) => getVendorsForPeptide(s)).sort((a, b) => trustScore(b) - trustScore(a))[0]
@@ -26,10 +26,10 @@ describe('SourcingCard', () => {
     expect(html).toContain(`${trustScore(best)}/100 · Certificates not verified`)
 
     const text = html.replace(/<[^>]*>/g, '')
-    expect(text).not.toMatch(/\bShop\b|affiliate|sponsored|coupon|Featured|Referral code/i)
-    for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
-      expect(tag).toMatch(/ rel="noopener"/)
-    }
+    expect(text).not.toMatch(/\bShop\b|coupon|Featured|Referral code/i)
+    expect(text).toContain('Affiliate disclosure')
+    expect(html).toContain(`href="/go/${best.id}"`)
+    expect(html).toMatch(/rel="sponsored nofollow noopener"/)
   })
 
   it('attributes testing signals to the supplier', () => {

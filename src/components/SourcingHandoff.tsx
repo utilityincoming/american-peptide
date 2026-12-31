@@ -59,8 +59,8 @@ export default function SourcingHandoff({ page, className = '' }: { page: ThemeP
       </h2>
       <p className="text-sm leading-relaxed text-ink-subtle">
         {countWord(suppliers)} US supplier{suppliers === 1 ? ' is' : 's are'} scored against a public
-        100-point standard, on the testing evidence and buyer-protection policies they publish. No
-        commissions, no paid placement.
+        100-point standard, on the testing evidence and buyer-protection policies they publish. Scores
+        ignore commission. Some outbound links are affiliate links. No paid placement.
       </p>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
         {handoff.kind === 'compound' ? (
