@@ -2,8 +2,7 @@ import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { NextRequest } from 'next/server'
 import { FIXTURE_VENDOR } from '@/lib/fixtures/vendor'
 
-// No vendor has a live affiliate deal any more (see src/lib/vendors.ts), so the
-// reporting path is exercised against the live data plus an active fixture vendor.
+// The reporting path is exercised against the live data plus an active fixture vendor.
 // The suite runs with isolate: false, so the mock is applied before a fresh
 // import of the route rather than hoisted (a hoisted vi.mock is ignored when an
 // earlier file in the same worker already loaded @/lib/vendors).

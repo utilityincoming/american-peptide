@@ -23,6 +23,7 @@ const pages = async () => {
     vendors: renderToStaticMarkup(VendorsPage()),
     paramount: await review('paramount-peptides'),
     absim: await review('absim-peptides'),
+    biolongevity: await review('biolongevity-labs'),
     us: renderToStaticMarkup(UsPeptidesPage()),
     methodology: renderToStaticMarkup(MethodologyPage()),
     sources: renderToStaticMarkup(SourcesPage()),
@@ -45,39 +46,43 @@ const outboundBlocks = (html: string) =>
     coa: block.includes('Check their COA page'),
   }))
 
-describe('commission-free vendor pages', () => {
-  it('keeps the directory, profiles, and methodology free of affiliate CTAs', async () => {
+describe('affiliate vendor pages', () => {
+  it('routes scored suppliers through referral links and discloses commission', async () => {
     const rendered = await pages()
     const html = Object.values(rendered).join('\n')
-    expect(html).not.toMatch(/affiliate|coupon|discount|Shop /i)
-    expect(html).not.toMatch(/rel="[^"]*nofollow|rel="[^"]*sponsored/)
-    const outbound = [...html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)].map((m) => m[0])
-    for (const tag of outbound) {
-      if (tag.includes('paramount') || tag.includes('absim')) {
-        expect(tag).toMatch(/rel="noopener"/)
-        expect(tag).not.toMatch(/nofollow|sponsored|noreferrer/)
-      }
-    }
-    expect(rendered.vendors).toContain('Independent reviews · 2 scored')
+    expect(html).not.toMatch(/coupon|discount|Shop /i)
+    expect(html).toMatch(/Affiliate disclosure/)
+    expect(html).toMatch(/commission/i)
+    expect(rendered.vendors).toContain('Independent reviews · 3 scored')
+    expect(rendered.vendors).toContain('75/100 · Certificates not verified · BioLongevity Labs · Publishes per-batch COAs')
     expect(rendered.vendors).toContain('70/100 · Certificates not verified · Paramount Peptides · Publishes per-batch COAs')
     expect(rendered.vendors).toContain('40/100 · Certificates not verified · ABSIM Peptides · Vendor-claimed testing')
     expect(rendered.vendors.match(/On independence\./g)).toHaveLength(1)
-    expect(rendered.us).toContain('2 US suppliers scored')
+    expect(rendered.us).toContain('3 US suppliers scored')
+    expect(rendered.us).toContain('href="/go/absim-peptides"')
+    expect(rendered.us).toContain('href="/go/paramount-peptides"')
+    expect(rendered.us).toContain('href="/go/biolongevity-labs"')
     expect(rendered.us).not.toContain('Amino Club')
     expect(rendered.us).not.toContain('Peptide Pro')
     expect(rendered.methodology).not.toMatch(/\d+ vendors currently/)
     expect(rendered.methodology).toContain('Commission / payment')
-    expect(rendered.methodology).toContain('No supplier on the site carries a commission')
+    expect(rendered.methodology).toContain('Commission counts for zero')
     expect(rendered.methodology).not.toContain('Featured partner')
     expect(rendered.sources).toContain('href="/catalog"')
     expect(rendered.sources).not.toContain('leaderboard')
     expect(rendered.vendors).toContain('max-w-[320px]')
     expect(rendered.paramount).toContain('Visit Paramount Peptides')
+    expect(rendered.paramount).toContain('href="/go/paramount-peptides"')
     expect(rendered.paramount).toContain('Check their COA page')
     expect(rendered.paramount).toContain('href="https://paramountpeptides.com/coa/"')
     expect(rendered.absim).toContain('Visit ABSIM Peptides')
+    expect(rendered.absim).toContain('href="/go/absim-peptides"')
     expect(rendered.absim).not.toContain('Check their COA page')
     expect(rendered.absim).toContain('scores 40 of 100')
+    expect(rendered.biolongevity).toContain('Visit BioLongevity Labs')
+    expect(rendered.biolongevity).toContain('href="/go/biolongevity-labs"')
+    expect(rendered.biolongevity).toContain('Check their COA page')
+    expect(rendered.biolongevity).toContain('href="https://biolongevitylabs.com/coa"')
     expect(rendered.vendors).toContain('>13<')
     expect(rendered.paramount).toContain('13 compounds from our catalog')
     expect(rendered.absim).toContain('19 compounds from our catalog')
@@ -98,8 +103,8 @@ describe('commission-free vendor pages', () => {
   })
 
   it('renders the reviewer byline from one source, with no brackets (item 2)', async () => {
-    const { vendors, paramount, absim } = await pages()
-    for (const html of [vendors, paramount, absim]) {
+    const { vendors, paramount, absim, biolongevity } = await pages()
+    for (const html of [vendors, paramount, absim, biolongevity]) {
       expect(html).toContain(`Reviewed by ${EDITORIAL_LEAD}, ${EDITORIAL_CREDENTIAL}`)
       const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ')
       expect(text).not.toMatch(/\[[^\]]*\]/)
@@ -110,6 +115,7 @@ describe('commission-free vendor pages', () => {
     for (const [id, title] of [
       ['paramount-peptides', 'Paramount Peptides Review'],
       ['absim-peptides', 'ABSIM Peptides Review'],
+      ['biolongevity-labs', 'BioLongevity Labs Review'],
     ]) {
       const { meta, review } = await profile(id)
       expect(meta.title).toBe(title)
@@ -136,11 +142,11 @@ describe('commission-free vendor pages', () => {
   })
 
   it('prints the certificate caveat beside every rendered score', async () => {
-    const { vendors, us, paramount, absim } = await pages()
+    const { vendors, us, paramount, absim, biolongevity } = await pages()
     const bpc = renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: 'bpc-157' }) }))
-    for (const [name, html] of Object.entries({ vendors, us, paramount, absim, bpc })) {
+    for (const [name, html] of Object.entries({ vendors, us, paramount, absim, biolongevity, bpc })) {
       const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
-      const scores = [...text.matchAll(/\b(?:70|40) ?(?:\/ ?100|of 100)/g)]
+      const scores = [...text.matchAll(/\b(?:75|70|40) ?(?:\/ ?100|of 100)/g)]
       expect(scores.length, name).toBeGreaterThanOrEqual(2)
       for (const m of scores) {
         expect(text.slice(m.index, m.index + 70), `${name}: ${m[0]}`).toMatch(/certificates not verified/i)
@@ -149,7 +155,7 @@ describe('commission-free vendor pages', () => {
   })
 
   it('has no profile for a supplier that is not listed', async () => {
-    expect(generateStaticParams().map((p) => p.id)).toEqual(['paramount-peptides', 'absim-peptides'])
+    expect(generateStaticParams().map((p) => p.id)).toEqual(['biolongevity-labs', 'paramount-peptides', 'absim-peptides'])
     const thrown = await VendorReviewPage({ params: Promise.resolve({ id: 'amino-club' }) }).catch((e: { digest?: string }) => e)
     expect((thrown as { digest?: string }).digest).toMatch(/^NEXT_HTTP_ERROR_FALLBACK;404/)
   })
@@ -180,18 +186,19 @@ describe('commission-free vendor pages', () => {
   })
 
   it('reads the profile meta line from the vendor shipping field (item 6)', async () => {
-    const { paramount, absim } = await pages()
+    const { paramount, absim, biolongevity } = await pages()
     const meta = (html: string) => html.match(/<p class="mt-4 text-sm text-ink-subtle">(.*?)<\/p>/)?.[1].replace(/<[^>]*>/g, '')
     expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Certificates not verified · Publishes per-batch COAs')
     expect(meta(absim)).toBe('Ships to US · 40/100 · Certificates not verified · Vendor-claimed testing')
+    expect(meta(biolongevity)).toBe('Ships to the US, plus a limited set of countries including Canada. · 75/100 · Certificates not verified · Publishes per-batch COAs')
   })
 
   it('sets the /us-peptides title and description (item 7)', () => {
     expect(SUBPAGE_TITLE_TEMPLATE.replace('%s', String(usMetadata.title))).toBe(
-      'Where to Buy US Research Peptides — 2 Suppliers Scored | AmericanPeptide',
+      'Where to Buy US Research Peptides — 3 Suppliers Scored | AmericanPeptide',
     )
     expect(usMetadata.description).toBe(
-      '2 US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.',
+      '3 US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. Scores ignore commission. Some outbound links are affiliate links.',
     )
   })
 
@@ -233,35 +240,40 @@ describe('commission-free vendor pages', () => {
     expect(testing / policies).toBeCloseTo(45 / 55)
   })
 
-  it('gives every outbound vendor link rel="noopener" and nothing else (item 8)', async () => {
+  it('gives affiliate Visit links sponsored nofollow and keeps COA lookups editorial', async () => {
     const rendered = await pages()
     const sourcing = await Promise.all(
       PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map(async (p) =>
         renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: p.slug }) })),
       ),
     )
-    expect(sourcing).toHaveLength(7)
-    const hosts = VENDORS.map((v) => new URL(v.url).hostname)
+    expect(sourcing.length).toBeGreaterThan(7)
     let checked = 0
     for (const html of [...Object.values(rendered), ...sourcing]) {
+      for (const [tag] of html.matchAll(/<a [^>]*href="\/go\/[^"]+"[^>]*>/g)) {
+        checked++
+        expect(tag).toMatch(/rel="sponsored nofollow noopener"/)
+      }
       for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
         const href = new URL(tag.match(/href="([^"]*)"/)![1].replace(/&amp;/g, '&'))
-        if (!hosts.includes(href.hostname)) continue
+        if (!/coa/i.test(href.pathname)) continue
         checked++
-        if (tag.includes('target="_blank"')) expect(tag).toMatch(/ rel="noopener"/)
+        expect(tag).toMatch(/ rel="noopener"/)
         expect(tag).not.toMatch(/nofollow|sponsored|noreferrer/)
       }
     }
     expect(checked).toBeGreaterThan(0)
   })
 
-  it('gives the sourcing pages the profile outbound block and no affiliate copy', async () => {
+  it('gives the sourcing pages the profile outbound block and an affiliate disclosure', async () => {
     const slugs = PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map((p) => p.slug)
-    expect(slugs.sort()).toEqual(['bpc-157', 'epitalon', 'ghk-cu', 'ipamorelin', 'mots-c', 'tb-500', 'tesamorelin'])
+    expect(slugs).toEqual(expect.arrayContaining(['bpc-157', 'epitalon', 'ghk-cu', 'ipamorelin', 'mots-c', 'tb-500', 'tesamorelin']))
+    expect(slugs.length).toBeGreaterThan(7)
     for (const slug of slugs) {
       const html = renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug }) }))
       const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, '')
-      expect(text, slug).not.toMatch(/\bShop\b|Affiliate disclosure|affiliate|sponsored|coupon|paid partner/i)
+      expect(text, slug).not.toMatch(/\bShop\b|coupon|paid partner/i)
+      expect(text, slug).toContain('Affiliate disclosure')
       expect(text, slug).toContain('Each vendor sits at its honest tier, strongest evidence first, and nothing is pinned above its band.')
       expect(text, slug).toMatch(/ sources, tiered by what backs the claim/)
       for (const v of VENDORS.filter((x) => html.includes(`>${x.name}<`))) {
@@ -289,6 +301,7 @@ describe('commission-free vendor pages', () => {
     const pagesWithBlocks = [
       { slug: 'paramount-profile', html: rendered.paramount },
       { slug: 'absim-profile', html: rendered.absim },
+      { slug: 'biolongevity-profile', html: rendered.biolongevity },
       ...sourcing,
     ]
     let blocksSeen = 0
@@ -298,10 +311,11 @@ describe('commission-free vendor pages', () => {
       for (const block of blocks) {
         blocksSeen++
         expect(new Set(block.hrefs).size, `${slug} ${block.hrefs}`).toBe(block.hrefs.length)
-        const vendor = VENDORS.find((v) => v.url === block.hrefs[0])!
+        const vendor = VENDORS.find((v) => `/go/${v.id}` === block.hrefs[0] || v.url === block.hrefs[0])!
         expect(vendor, slug).toBeDefined()
+        const visit = vendor.affiliate?.active ? `/go/${vendor.id}` : vendor.url
         expect(block.coa, `${slug} ${vendor.id}`).toBe(Boolean(vendor.coaUrl))
-        expect(block.hrefs, `${slug} ${vendor.id}`).toEqual(vendor.coaUrl ? [vendor.url, vendor.coaUrl] : [vendor.url])
+        expect(block.hrefs, `${slug} ${vendor.id}`).toEqual(vendor.coaUrl ? [visit, vendor.coaUrl] : [visit])
       }
       // One block per vendor row: no vendor's block renders twice on a page.
       const firstHrefs = blocks.map((b) => b.hrefs[0])

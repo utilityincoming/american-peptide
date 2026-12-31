@@ -1,12 +1,17 @@
 import Link from 'next/link'
+import AffiliateDisclosure from '@/components/AffiliateDisclosure'
+import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
 import {
   certificateCaveat,
   getVendorsForPeptide,
+  isAffiliate,
   shipsToLabel,
   signalEvidence,
   trustScore,
+  vendorHref,
+  vendorRel,
   vendorTier,
   VENDOR_TIERS,
   type Vendor,
@@ -32,7 +37,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
           Coverage counts public catalog entries with a source card. A match does not guarantee stock.
         </p>
         <div className="overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
-          <table aria-labelledby="vendor-comparison" className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
+          <table aria-labelledby="vendor-comparison" className="w-full min-w-[52rem] text-left text-xs leading-relaxed">
             <colgroup>
               <col />
               <col />
@@ -41,10 +46,11 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
               <col />
               <col className="w-[320px]" />
               <col />
+              <col />
             </colgroup>
             <thead className="bg-fill text-ink-subtle">
               <tr>
-                {['Vendor', 'Score', 'Independent testing', 'Batch COAs', 'Catalog entries', 'Shipping', 'COA lookup'].map((label) => (
+                {['Vendor', 'Score', 'Independent testing', 'Batch COAs', 'Catalog entries', 'Shipping', 'COA lookup', 'Supplier'].map((label) => (
                   <th key={label} scope="col" className="p-3 font-medium">{label}</th>
                 ))}
               </tr>
@@ -74,6 +80,16 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                       <span className="block max-w-[320px] truncate" title={shipping}>{shipping}</span>
                     </td>
                     <td className="p-3">{COA_LOOKUP[v.id] ?? '[COA lookup]'}</td>
+                    <td className="p-3">
+                      <a
+                        href={vendorHref(v)}
+                        target="_blank"
+                        rel={vendorRel(v)}
+                        className="font-medium text-accent underline underline-offset-2"
+                      >
+                        Visit
+                      </a>
+                    </td>
                   </tr>
                 )
               })}
@@ -100,11 +116,13 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                     Read review →
                   </Link>
                 </p>
+                <VendorOutbound vendor={v} className="mt-4" />
               </article>
             )
           })}
         </div>
       </section>
+      {vendors.some(isAffiliate) && <AffiliateDisclosure className="mt-6" />}
     </>
   )
 }

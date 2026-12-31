@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     ? `Where to Buy US Research Peptides — ${SUPPLIER_COUNT} Supplier${SUPPLIER_COUNT === 1 ? '' : 's'} Scored`
     : 'Where to Buy US Research Peptides',
   description:
-    `${SUPPLIER_COUNT || ''} US research-peptide supplier${SUPPLIER_COUNT === 1 ? '' : 's'} scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no sponsored slots.`.trim(),
+    `${SUPPLIER_COUNT || ''} US research-peptide supplier${SUPPLIER_COUNT === 1 ? '' : 's'} scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. Scores ignore commission. Some outbound links are affiliate links.`.trim(),
   alternates: { canonical: `${SITE}${PATH}` },
   keywords: [
     'US research peptide suppliers',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     images: [SITE_SHARE_IMAGE],
     title: HEADLINE,
     description:
-      'US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish, never on commission.',
+      'US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. Scores ignore commission.',
     url: `${SITE}${PATH}`,
     type: 'article',
   },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'The US Peptide Sourcing Standard | AmericanPeptide.com',
     description:
-      'US suppliers scored on the testing evidence and buyer-protection policies they publish, never on commission.',
+      'US suppliers scored on the testing evidence and buyer-protection policies they publish. Scores ignore commission.',
   },
 }
 
@@ -102,7 +102,7 @@ const STANDARD = [
     key: 'commission',
     pts: 0,
     label: 'Commission / payment',
-    body: '',
+    body: 'A commission never adds points. Some outbound links are affiliate links, and that never changes a score.',
     color: 'var(--ink-subtle)',
   },
 ]
@@ -130,7 +130,7 @@ const FAQS = [
   },
   {
     q: 'Does AmericanPeptide sell peptides?',
-    a: 'No. AmericanPeptide.com does not sell peptides or take orders. There is no commission, no placement fee, and no sponsored slot on this page, so the only thing that moves a score is what the supplier publishes.',
+    a: 'No. AmericanPeptide.com does not sell peptides or take orders. Some outbound supplier links are affiliate links, and we may earn a commission if you buy. Ranking and scores ignore commission; the only thing that moves a score is what the supplier publishes. There is no paid placement.',
   },
   {
     q: 'Is it legal to buy research peptides?',
@@ -147,7 +147,7 @@ export default function UsSuppliersPage() {
     '@type': 'WebPage',
     headline: HEADLINE,
     description:
-      'US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish, never on commission.',
+      'US research-peptide suppliers scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. Scores ignore commission.',
     url: `${SITE}${PATH}`,
     isPartOf: { '@type': 'WebSite', name: 'AmericanPeptide.com', url: SITE },
     audience: {
@@ -176,6 +176,18 @@ export default function UsSuppliersPage() {
     })),
   }
 
+  const itemListLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: HEADLINE,
+    itemListElement: vendors.map((v, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: v.name,
+      url: `${SITE}/vendors/${v.id}`,
+    })),
+  }
+
   return (
     <div className="min-h-screen bg-surface text-ink">
       <script
@@ -190,6 +202,12 @@ export default function UsSuppliersPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
+      {count > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
+        />
+      )}
 
       {/* ── Breadcrumb ── */}
       <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 md:px-6">
@@ -226,11 +244,20 @@ export default function UsSuppliersPage() {
           <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
             AmericanPeptide does not sell peptides. We score every US supplier we
             list against a public 100-point standard, on the testing evidence and
-            buyer-protection policies they publish, never on commission.
+            buyer-protection policies they publish. Scores ignore commission.
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Testing evidence counts for {TESTING_POINTS} points and policies for{' '}
             {POLICY_POINTS}. We do not verify where any supplier manufactures.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
+            <a href="#vendor-comparison" className="font-medium text-accent underline underline-offset-2">
+              Compare the scored suppliers
+            </a>
+            {' · '}
+            <a href="#scoring-standard" className="font-medium text-accent underline underline-offset-2">
+              How scoring works
+            </a>
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
             Wondering where to buy quality research peptides? Start with suppliers
@@ -293,7 +320,7 @@ export default function UsSuppliersPage() {
 
             {/* The Standard — collapsible. The directory leads; the full rubric
                 sits below for readers who want the scoring detail. */}
-            <section>
+            <section id="scoring-standard">
               <details className="group rounded-xl border border-hairline bg-fill">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5">
                   <div>
@@ -404,7 +431,8 @@ export default function UsSuppliersPage() {
                 <strong className="text-ink/60">Research reference only.</strong>{' '}
                 AmericanPeptide.com is not a store, a manufacturer, or a medical
                 provider. Supplier listings are independent third parties scored
-                on published transparency signals. This page does not constitute
+                on published transparency signals. Some outbound links are
+                affiliate links; ranking ignores commission. This page does not constitute
                 medical, legal, or purchasing advice, or an offer for sale of any
                 compound. Compounds referenced are framed for laboratory research;
                 several are not approved for human use.

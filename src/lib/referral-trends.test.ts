@@ -2,8 +2,8 @@ import { expect, it } from 'vitest'
 import { referralTrends } from './referrals'
 import { VENDORS } from './vendors'
 
-// No vendor has a live affiliate deal any more (see src/lib/vendors.ts), so the
-// trend maths runs on one partner passed in explicitly.
+// Trend maths is exercised on one partner passed in explicitly, independent of
+// which live vendors currently carry an affiliate deal.
 const partner = VENDORS.find((v) => v.id === 'peptide-pro')!
 
 it('separates adjacent UTC periods across year boundaries', () => {
