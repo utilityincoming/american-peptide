@@ -11,6 +11,7 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
+import { reviewHistory, testingCoverage } from './evidence-gap'
 import ScoreEvidence from './ScoreEvidence'
 import EvidenceMatrix, { type Entry } from './EvidenceMatrix'
 import {
@@ -124,6 +125,7 @@ function indexEntry(v: Vendor): Entry {
   const testing = score - policies
   const catalog = LISTED_PEPTIDES.filter(p => getVendorsForPeptide(p.slug).includes(v)).length
   return {
+    coverage: testingCoverage(v),
     id: v.id, name: v.name, score, caveat: certificateCaveat(v), testing, policies, catalog,
     evidence: {
       'Testing points': `${testing} / ${TESTING_POINTS}`,
@@ -291,8 +293,17 @@ export default function UsSuppliersPage() {
                     <div>
                       <h3 className="mb-2 font-semibold">What the supplier publishes</h3>
                       <p>{EDITORIAL_BODIES[v.id] || v.blurb}</p>
-                      <h3 className="mb-2 mt-5 font-semibold">What we could check</h3>
-                      <p>{v.sourceReview?.finding || 'No review recorded.'}</p>
+                      <h3 id={`history-${v.id}`} tabIndex={-1} className="mb-3 mt-5 scroll-mt-24 font-semibold">Review history</h3>
+                      <ol className="space-y-4 border-l border-hairline-strong pl-4">
+                        {reviewHistory(v).map(event => (
+                          <li key={event.date + event.kind}>
+                            <time className="font-mono text-xs text-accent">{event.date}</time>
+                            <span className="ml-2 font-medium">{event.kind}</span>
+                            <p className="text-ink-subtle">{event.note}</p>
+                          </li>
+                        ))}
+                      </ol>
+                      {!v.sourceReview && <p>No current supplier review recorded.</p>}
                       <p className="mt-3 text-ink-subtle">{shippingLabel(v)}</p>
                       <Link href={`/vendors/${v.id}`} className="mt-3 inline-block text-accent underline underline-offset-4">Read full review →</Link>
                     </div>

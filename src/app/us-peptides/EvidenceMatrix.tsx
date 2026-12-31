@@ -3,6 +3,8 @@
 import { useState, useSyncExternalStore } from 'react'
 import { POLICY_POINTS, TESTING_POINTS } from '@/lib/vendor-trust'
 
+import type { testingCoverage } from './evidence-gap'
+
 export type Entry = {
   id: string
   name: string
@@ -11,6 +13,7 @@ export type Entry = {
   testing: number
   policies: number
   evidence: Record<string, string>
+  coverage: ReturnType<typeof testingCoverage>
   catalog: number
 }
 
@@ -37,6 +40,7 @@ function subscribe(update: () => void) {
 export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
   const narrow = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
   const [pair, setPair] = useState([0, 1])
+  const [excludeClaims, setExcludeClaims] = useState(false)
   const [different, setDifferent] = useState(false)
   const [order, setOrder] = useState('score')
   const paired = narrow && entries.length > 2
@@ -140,6 +144,55 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
         Vendor-stated means the supplier makes the claim. Undocumented means we found no supporting statement.
         Follow a score to see which policy terms earned points. Catalog entries count source cards and do not indicate stock.
       </p>
+      <section aria-labelledby="gap-heading" className="mt-8 rounded-xl border border-hairline bg-fill p-4 md:p-6">
+        <h2 id="gap-heading" className="text-2xl font-semibold tracking-tight">The Evidence Gap</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed">
+          How much of each score rests on testing claims? Each mark represents one criterion.
+          A checked certificate only supports the criteria the reviewer could confirm.
+        </p>
+        <label className="my-4 flex min-h-11 cursor-pointer items-center gap-3 border-y border-hairline py-3 text-sm font-medium">
+          <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={excludeClaims}
+            onChange={event => setExcludeClaims(event.target.checked)} />
+          Exclude testing claims without a checked supporting report
+        </label>
+        <p className="mb-5 text-sm text-ink-subtle">
+          This scenario keeps policy points unchanged. Official scores and rankings stay the same.
+        </p>
+        <div className="grid gap-5 md:grid-cols-3">
+          {shown.map(({ id, name, score, coverage }) => (
+            <article key={id} className="min-w-0 rounded-lg border border-hairline bg-surface p-4">
+              <h3 className="font-semibold">{name}</h3>
+              <p className="mt-3 text-xs font-medium uppercase tracking-wider text-ink-subtle">
+                {excludeClaims ? 'Hypothetical score' : 'Official score'}
+              </p>
+              <p className="my-1 text-3xl font-semibold tabular-nums">
+                {excludeClaims ? score - coverage.excluded : score}
+                <span className="text-sm font-normal"> / 100</span>
+              </p>
+              <p className="text-xs text-ink-subtle">{coverage.checked ? 'Certificate checked' : 'Certificates not verified'}</p>
+              <p className="my-3 text-sm font-medium">
+                {coverage.excluded} {excludeClaims ? 'points removed' : 'points from claims alone'}
+              </p>
+              <ul className="space-y-2 border-t border-hairline pt-3 text-sm">
+                {coverage.checks.map(c => (
+                  <li key={c.label} className="flex items-start gap-2">
+                    <span aria-hidden className={`mt-1.5 size-2.5 shrink-0 rounded-full ${c.status === 'Report-backed'
+                      ? 'bg-accent' : c.status === 'Claim only' ? 'bg-[var(--hue-orange)]' : 'border border-ink-subtle'}`} />
+                    <span>{c.label} · {c.points} pts<span className="block text-xs text-ink-subtle">{c.status}</span></span>
+                  </li>
+                ))}
+              </ul>
+              <a href={`#history-${id}`} className="mt-2 inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">
+                Review history ↓
+              </a>
+            </article>
+          ))}
+        </div>
+        <p role="status" className="sr-only">
+          {excludeClaims ? 'Hypothetical scores' : 'Official scores'} · {shown.map(e =>
+            e.name + ' ' + (excludeClaims ? e.score - e.coverage.excluded : e.score)).join(', ')}
+        </p>
+      </section>
     </section>
   )
 }
