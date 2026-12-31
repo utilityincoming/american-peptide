@@ -277,9 +277,9 @@ export default function UsSuppliersPage() {
       </section>
 
       <div className="mx-auto max-w-5xl px-6 py-12 md:px-10">
-        <div className="grid gap-16 lg:grid-cols-[1fr_280px]">
+        <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_280px]">
           {/* ── Main column ── */}
-          <div className="space-y-16">
+          <div className="min-w-0 space-y-16">
             {/* Why domestic */}
             <section>
               <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
@@ -441,7 +441,7 @@ export default function UsSuppliersPage() {
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
+          <aside className="min-w-0 space-y-6 lg:sticky lg:top-6 lg:self-start">
             {/* Scoring summary */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
               <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
