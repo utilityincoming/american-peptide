@@ -1,0 +1,117 @@
+'use client'
+
+import { useState, useSyncExternalStore } from 'react'
+import { POLICY_POINTS, TESTING_POINTS } from '@/lib/vendor-trust'
+
+export type Entry = {
+  id: string
+  name: string
+  score: number
+  caveat: string | null
+  testing: number
+  policies: number
+  evidence: Record<string, string>
+  catalog: number
+}
+
+const query = '(max-width: 767px)'
+function subscribe(update: () => void) {
+  const media = window.matchMedia(query)
+  media.addEventListener('change', update)
+  return () => media.removeEventListener('change', update)
+}
+
+export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
+  const narrow = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
+  const [pair, setPair] = useState([0, 1])
+  const [different, setDifferent] = useState(false)
+  const [order, setOrder] = useState('score')
+  const paired = narrow && entries.length > 2
+  const shown = paired ? pair.map(i => entries[i]) : [...entries]
+  if (!paired) {
+    if (order === 'name') shown.sort((a, b) => a.name.localeCompare(b.name, 'en'))
+    if (order === 'catalog') shown.sort((a, b) => b.catalog - a.catalog)
+  }
+  const rows = Object.keys(entries[0].evidence).filter(label =>
+    !different || new Set(shown.map(e => e.evidence[label])).size > 1
+  )
+  const select = 'min-h-11 min-w-0 rounded-lg border border-hairline-strong bg-surface px-2 text-sm'
+  return (
+    <section aria-labelledby="vendor-comparison">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6">
+        <h2 id="vendor-comparison" className="scroll-mt-24 text-2xl font-semibold tracking-tight">Compare evidence</h2>
+        {entries.length > 1 && (
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+            <input type="checkbox" checked={different} onChange={e => setDifferent(e.target.checked)} className="size-4 accent-accent" />
+            Show differences only
+          </label>
+        )}
+        {!paired && (
+          <select className={select} value={order} onChange={e => setOrder(e.target.value)} aria-label="Sort suppliers">
+            <option value="score">Highest score</option>
+            <option value="name">Name A–Z</option>
+            <option value="catalog">Most catalog entries</option>
+          </select>
+        )}
+      </div>
+      {paired && (
+        <div className="mb-4 grid grid-cols-2 gap-2">
+          {pair.map((selected, slot) => (
+            <select key={slot} aria-label={`Supplier ${slot + 1}`} className={select} value={selected}
+              onChange={e => setPair(pair.map((n, i) => i === slot ? Number(e.target.value) : n))}>
+              {entries.map((e, i) => <option key={e.id} value={i} disabled={pair[1 - slot] === i}>{e.name}</option>)}
+            </select>
+          ))}
+        </div>
+      )}
+      <p className="sr-only" role="status">{shown.map(e => e.name).join(', ')} · {rows.length} evidence rows</p>
+      <table aria-labelledby="vendor-comparison" className="w-full table-fixed border-separate border-spacing-0 text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
+        <thead>
+          <tr>
+            <th scope="col" className="sticky top-0 z-10 w-[30%] border-y border-hairline bg-surface py-3 text-ink-subtle md:w-1/4">Supplier</th>
+            {shown.map(e => (
+              <th key={e.id} scope="col" className="sticky top-0 z-10 border-y border-hairline bg-surface px-1 py-2 md:px-4">
+                <a className="inline-flex min-h-8 items-center text-accent underline underline-offset-4" href={`#record-${e.id}`}
+                  onClick={() => {
+                    const dossier = document.getElementById(`record-${e.id}`)?.closest("details")
+                    if (dossier) dossier.open = true
+                  }}>{e.name}</a>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="align-top">
+            <th scope="row" className="py-4 pr-1 font-medium">Transparency score</th>
+            {shown.map(e => (
+              <td key={e.id} className="px-1 py-3 md:px-4">
+                <strong className="text-2xl font-semibold tracking-tight tabular-nums sm:text-4xl">{e.score}</strong>/100
+                {e.caveat && <span className="mt-1 block text-xs text-ink-subtle">{e.caveat}</span>}
+                <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-fill-strong" aria-hidden>
+                  <span className="bg-accent" style={{ width: e.testing + '%' }} />
+                  <span className="bg-[var(--hue-orange)]" style={{ width: e.policies + '%' }} />
+                </div>
+              </td>
+            ))}
+          </tr>
+          {rows.map(label => (
+            <tr key={label} className="even:bg-fill">
+              <th scope="row" className="py-3 pr-1 font-medium">{label}</th>
+              {shown.map(e => <td key={e.id} className="px-1 py-3 tabular-nums md:px-4">{e.evidence[label]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!rows.length && <p className="py-4 text-sm">No differences in the evidence rows.</p>}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline py-4 text-sm">
+        <span><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-accent" />Testing · {TESTING_POINTS} possible</span>
+        <span><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-[var(--hue-orange)]" />Policies · {POLICY_POINTS} possible</span>
+        <a href="#scoring-standard" className="text-accent underline underline-offset-4">How scoring works</a>
+      </div>
+      <p className="text-sm leading-relaxed text-ink-subtle">
+        Vendor-stated means the supplier makes the claim. Undocumented means we found no supporting statement.
+        Catalog entries count source cards and do not indicate stock.
+      </p>
+    </section>
+  )
+}
