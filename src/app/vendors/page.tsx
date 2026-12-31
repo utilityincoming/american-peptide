@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ShieldCheck, ArrowRight, ArrowUpRight, FlaskConical } from 'lucide-react'
 import VendorDirectory from '@/components/VendorDirectory'
 import { vendorsRanked } from '@/lib/vendors'
 import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, latestReviewedMonth } from '@/lib/vendor-editorial'
@@ -75,106 +74,46 @@ export default function VendorsIndexPage() {
         <span className="truncate text-sm font-medium">Vendor reviews</span>
       </header>
 
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-            <ShieldCheck className="h-3 w-3" />
-            Independent reviews · {vendors.length} scored
-          </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            {'Peptide vendor '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
-              reviews
-            </span>
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            An independent review of each research-peptide vendor we list — scored
-            on the same public 100-point standard as the rest of the site, on the
-            testing evidence and buyer-protection policies they publish. Scores
-            ignore commission. No paid placement. No ranking by relationship.
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
-            Checking whether a vendor is legit? Each review shows what its score
-            rests on: the third-party testing, certificates and per-batch testing
-            it states, and its refund and reship policies.
-          </p>
-          <p className="mt-3 text-xs text-ink-subtle">
-            Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
-          </p>
-          <p className="mt-3 text-xs text-ink-subtle">
-            Research reference only. AmericanPeptide does not sell peptides and is
-            distinct from the former American Peptide Company.
-          </p>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-4xl px-6 py-12 md:px-10">
+      <div className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
         {vendors.length === 0 ? (
-          <div className="rounded-xl border border-accent/20 bg-accent/[0.05] p-6">
-            <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10">
-              <FlaskConical className="h-4 w-4 text-accent" />
-            </div>
-            <p className="mb-1 text-sm font-semibold text-accent">Reference edition</p>
-            <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
-              This edition is a research reference only — no vendor listings.
-              AmericanPeptide never sells peptides; the scored vendor reviews are
-              available on the web.
-            </p>
-            <Link
-              href="/catalog"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#7EE0B5] px-4 py-2.5 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
-            >
+          <>
+            <h1 className="text-3xl font-semibold tracking-tight">Peptide vendor reviews</h1>
+            <p className="mt-5 font-semibold">Reference edition</p>
+            <p className="mt-2 text-ink-muted">This research edition omits supplier listings.</p>
+            <Link href="/catalog" className="mt-3 inline-flex min-h-11 items-center text-accent underline">
               Browse catalog
-              <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
+          </>
         ) : (
           <>
-            <p className="mb-6 text-sm leading-relaxed text-ink-subtle">
-              Ranked by transparency score, strongest first. Each review breaks down
-              exactly how the score is earned — and what to watch for. A supplier can
-              never buy a better number, or a better band.
-            </p>
-            <blockquote className="mb-8 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">
-              On independence. Scores ignore commission. Some outbound links are
-              affiliate links, and we may earn a commission if you buy. There is
-              no paid placement. Every supplier on this page was assessed the
-              same way, and the score arithmetic is published so you can check it.
-            </blockquote>
+            <header className="mb-8 grid items-end gap-6 border-b border-hairline pb-7 lg:grid-cols-[2fr_1fr]">
+              <div>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--atlantic-tide)]">
+                  Independent reviews · {vendors.length} scored
+                </p>
+                <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+                  Peptide vendor reviews
+                </h1>
+                <p className="mt-4 max-w-xl leading-relaxed text-ink-muted">
+                  Find a supplier’s testing claims, certificate lookup and shipping limits.
+                  Open the full review to see the sources and what we could confirm.
+                </p>
+                <p className="mt-4 text-sm text-ink-subtle">
+                  Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
+                </p>
+              </div>
+              <nav aria-label="Supplier research" className="grid justify-items-start border-l-2 border-[var(--atlantic-tide)] pl-4 text-sm text-accent underline-offset-4">
+                <Link href="/us-peptides#vendor-comparison" className="inline-flex min-h-11 items-center underline">Compare evidence side by side</Link>
+                <Link href="/us-peptides#scoring-standard" className="inline-flex min-h-11 items-center underline">How scoring works</Link>
+                <Link href="/tools/coa-decoder" className="inline-flex min-h-11 items-center underline">Decode a certificate of analysis</Link>
+              </nav>
+            </header>
             <VendorDirectory vendors={vendors} />
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {[
-                { href: '/us-peptides', label: 'The scored directory', icon: <ShieldCheck className="h-3.5 w-3.5" /> },
-                { href: '/methodology', label: 'How the score works', icon: <ArrowUpRight className="h-3.5 w-3.5" /> },
-                { href: '/tools/coa-decoder', label: 'Decode a COA', icon: <FlaskConical className="h-3.5 w-3.5" /> },
-              ].map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-fill px-3 py-2 text-xs font-medium text-ink/70 transition-colors hover:border-accent/30 hover:text-accent"
-                >
-                  {l.icon}
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-
-            <p className="mt-8 text-xs leading-relaxed text-ink-subtle">
-              Research reference only. AmericanPeptide.com is not a store, a
-              manufacturer, or a medical provider. This page scores independent
-              third-party vendors on published transparency signals. Trust flags are
-              set only from the vendor&rsquo;s own published claims, not from personal
-              inspection.
-              Nothing here is medical, legal, or purchasing advice, or an offer for sale.
+            <p className="mt-8 max-w-3xl border-t border-hairline pt-5 text-sm leading-relaxed text-ink-subtle">
+              Research reference only. AmericanPeptide does not sell peptides and is distinct from
+              the former American Peptide Company. Scores describe public documentation.
+              They do not establish product quality or manufacturing origin. Nothing here is medical,
+              legal or purchasing advice or an offer for sale.
             </p>
           </>
         )}

@@ -14,6 +14,19 @@ export type Entry = {
   catalog: number
 }
 
+// Catalog counts and review dates are useful context, not testing or policy signals.
+const rowGroup: Record<string, 'testing' | 'policy'> = {
+  'Testing points': 'testing',
+  'Independent testing': 'testing',
+  'Lab named by supplier': 'testing',
+  'Certificate of analysis (COA)': 'testing',
+  'Batch COAs': 'testing',
+  'COA lookup': 'testing',
+  'Policy points': 'policy',
+  'Reship policy': 'policy',
+  'Refund policy': 'policy',
+}
+
 const query = '(max-width: 767px)'
 function subscribe(update: () => void) {
   const media = window.matchMedia(query)
@@ -32,14 +45,14 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
     if (order === 'name') shown.sort((a, b) => a.name.localeCompare(b.name, 'en'))
     if (order === 'catalog') shown.sort((a, b) => b.catalog - a.catalog)
   }
-  const rows = Object.keys(entries[0].evidence).filter(label =>
-    !different || new Set(shown.map(e => e.evidence[label])).size > 1
-  )
+  const rows = Object.keys(entries[0].evidence)
+    .map(label => ({ label, differs: shown.some(e => e.evidence[label] !== shown[0].evidence[label]) }))
+    .filter(row => !different || row.differs)
   const select = 'min-h-11 min-w-0 rounded-lg border border-hairline-strong bg-surface px-2 text-sm'
   return (
     <section aria-labelledby="vendor-comparison">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6">
-        <h2 id="vendor-comparison" className="scroll-mt-24 text-2xl font-semibold tracking-tight">Compare evidence</h2>
+        <h2 id="vendor-comparison" tabIndex={-1} className="scroll-mt-[calc(var(--app-header-h,4rem)+1rem)] text-2xl font-semibold tracking-tight">Compare evidence</h2>
         {entries.length > 1 && (
           <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
             <input type="checkbox" checked={different} onChange={e => setDifferent(e.target.checked)} className="size-4 accent-accent" />
@@ -68,10 +81,10 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
       <table aria-labelledby="vendor-comparison" className="w-full table-fixed border-separate border-spacing-0 text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
         <thead>
           <tr>
-            <th scope="col" className="sticky top-0 z-10 w-[30%] border-y border-hairline bg-surface py-3 text-ink-subtle md:w-1/4">Supplier</th>
+            <th scope="col" className="sticky top-[var(--app-header-h,4rem)] z-10 w-[30%] border-y border-hairline bg-surface py-3 text-ink-subtle md:w-1/4">Supplier</th>
             {shown.map(e => (
-              <th key={e.id} scope="col" className="sticky top-0 z-10 border-y border-hairline bg-surface px-1 py-2 md:px-4">
-                <a className="inline-flex min-h-8 items-center text-accent underline underline-offset-4" href={`#record-${e.id}`}
+              <th key={e.id} scope="col" className="sticky top-[var(--app-header-h,4rem)] z-10 border-y border-hairline bg-surface px-1 py-2 md:px-4">
+                <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={`#record-${e.id}`}
                   onClick={() => {
                     const dossier = document.getElementById(`record-${e.id}`)?.closest("details")
                     if (dossier) dossier.open = true
@@ -88,8 +101,8 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
                 <strong className="text-2xl font-semibold tracking-tight tabular-nums sm:text-4xl">{e.score}</strong>/100
                 {e.caveat && <span className="mt-1 block text-xs text-ink-subtle">{e.caveat}</span>}
                 <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-fill-strong" aria-hidden>
-                  <span className="bg-accent" style={{ width: e.testing + '%' }} />
-                  <span className="bg-[var(--hue-orange)]" style={{ width: e.policies + '%' }} />
+                  <span className="bg-[var(--atlantic-tide)]" style={{ width: e.testing + '%' }} />
+                  <span className="bg-[var(--accent-terra)]" style={{ width: e.policies + '%' }} />
                 </div>
                 <a href={`#score-${e.id}`} aria-label={`Explain score for ${e.name}`}
                   className="mt-1 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
@@ -98,18 +111,29 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
               </td>
             ))}
           </tr>
-          {rows.map(label => (
-            <tr key={label} className="even:bg-fill">
-              <th scope="row" className="py-3 pr-1 font-medium">{label}</th>
-              {shown.map(e => <td key={e.id} className="px-1 py-3 tabular-nums md:px-4">{e.evidence[label]}</td>)}
-            </tr>
-          ))}
+          {rows.map(({ label, differs }) => {
+            const group = differs ? rowGroup[label] : undefined
+            const edge = group === 'testing' ? 'border-[var(--atlantic-tide)]'
+              : group === 'policy' ? 'border-[var(--accent-terra)]' : 'border-transparent'
+            return (
+              <tr key={label} className="even:bg-fill">
+                <th scope="row" className="py-3 pr-1 font-medium" data-difference={group}>
+                  <span className={`block border-l-2 pl-2 ${edge}`}>
+                    {label}
+                    {group && <span className="sr-only"> (differs across suppliers)</span>}
+                  </span>
+                </th>
+                {shown.map(e => <td key={e.id} className="px-1 py-3 tabular-nums md:px-4">{e.evidence[label]}</td>)}
+              </tr>
+            )
+          })}
         </tbody>
       </table>
       {!rows.length && <p className="py-4 text-sm">No differences in the evidence rows.</p>}
       <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline py-4 text-sm">
-        <span><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-accent" />Testing · {TESTING_POINTS} possible</span>
-        <span><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-[var(--hue-orange)]" />Policies · {POLICY_POINTS} possible</span>
+        <span><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-[var(--atlantic-tide)]" />Testing · {TESTING_POINTS} possible</span>
+        <span><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-[var(--accent-terra)]" />Policies · {POLICY_POINTS} possible</span>
+        <span className="text-ink-muted">A line marks a difference in testing or policy.</span>
         <a href="#scoring-standard" className="text-accent underline underline-offset-4">How scoring works</a>
       </div>
       <p className="text-sm leading-relaxed text-ink-subtle">

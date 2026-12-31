@@ -1194,6 +1194,38 @@ try {
       assert.equal(await page.locator('a[href="/go/paramount-peptides"]').count() > 0, true)
       assert.equal(await page.locator('a[href="/go/biolongevity-labs"]').count() > 0, true)
       await assertNoOverflow(page, '/vendors')
+      const vendorsTable = page.getByRole('table', { name: 'Compare vendors' })
+      assert(await vendorsTable.evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+      assert.equal(await vendorsTable.locator('tbody tr').count(), 3)
+      if (viewport.width < 768) {
+        assert.equal(await row.evaluate(el => getComputedStyle(el).display), 'grid')
+      }
+
+      await page.getByRole('link', { name: 'Explain score for Paramount Peptides' }).click()
+      await page.locator('#score-paramount-peptides').waitFor()
+      const compareGuide = page.locator('footer.site-shell a[href="#vendor-comparison"]')
+      await compareGuide.click()
+      await page.waitForURL('**/us-peptides#vendor-comparison')
+      const comparisonTable = page.getByRole('table', { name: 'Compare evidence' })
+      await comparisonTable.locator('th[data-difference="testing"]').first().waitFor()
+      assert(await comparisonTable.locator('th[data-difference="policy"]').count() > 0)
+      const differences = page.getByRole('checkbox', { name: 'Show differences only' })
+      await differences.check()
+      if (viewport.width < 768) {
+        await page.getByRole('combobox', { name: 'Supplier 2' }).selectOption({ label: 'ABSIM Peptides' })
+      }
+      await comparisonTable.evaluate(table => window.scrollBy(0, table.getBoundingClientRect().top + 45))
+      await page.waitForFunction(() => {
+        const mast = document.querySelector('header.site-shell').getBoundingClientRect()
+        const names = document.querySelector('table[aria-labelledby="vendor-comparison"] thead th').getBoundingClientRect()
+        return Math.abs(names.top - mast.bottom) <= 2
+      })
+      await compareGuide.click()
+      assert(await differences.isChecked())
+      if (viewport.width < 768) {
+        assert.equal(await page.getByRole('combobox', { name: 'Supplier 2' }).locator('option:checked').innerText(), 'ABSIM Peptides')
+      }
+      await assertNoOverflow(page, '/us-peptides')
       // A missing pinned diagram must leave the fallback without a broken zoom control.
       await page.route('**/structures/*.png', route => route.abort())
       await page.goto(origin + '/catalog/5-amino-1mq')

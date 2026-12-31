@@ -6,9 +6,20 @@
 
 export default function AffiliateDisclosure({
   className = '',
+  directory = false,
 }: {
   className?: string
+  directory?: boolean
 }) {
+  if (directory) {
+    return (
+      <p className={`border-l-2 border-[var(--accent-terra)] pl-4 text-sm leading-relaxed text-ink-muted ${className}`}>
+        <strong className="text-ink">On independence.</strong> Scores ignore commission. There is no paid placement.
+        {' '}<strong className="text-ink">Affiliate disclosure.</strong> AmericanPeptide does not sell peptides.
+        We may earn a commission if you buy through supplier links, at no extra cost to you.
+      </p>
+    )
+  }
   return (
     <p className={`text-xs leading-relaxed text-ink-subtle ${className}`}>
       <span className="font-semibold text-ink">Affiliate disclosure.</span>{' '}
