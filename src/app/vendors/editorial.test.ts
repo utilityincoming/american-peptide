@@ -228,12 +228,24 @@ describe('affiliate vendor pages', () => {
     expect(flat(methodology)).toContain('45 points for testing evidence and 55 points for buyer-protection policies')
   })
 
-  it('reads the profile meta line from the vendor shipping field (item 6)', async () => {
-    const { paramount, absim, biolongevity } = await pages()
-    const meta = (html: string) => html.match(/<p class="mt-4 text-sm text-ink-subtle">(.*?)<\/p>/)?.[1].replace(/<[^>]*>/g, '')
-    expect(meta(paramount)).toBe('US and Puerto Rico only. · 70/100 · Certificates not verified · Publishes per-batch COAs')
-    expect(meta(absim)).toBe('Ships to US · 40/100 · Certificates not verified · Vendor-claimed testing')
-    expect(meta(biolongevity)).toBe('Ships to the US, plus a limited set of countries including Canada. · 75/100 · Certificates not verified · Publishes per-batch COAs')
+  it('uses one score summary and the same five evidence decisions as the Index', async () => {
+    const { paramount, absim, biolongevity, us, vendors } = await pages()
+    for (const [html, id, score, tier, shipping] of [
+      [paramount, 'paramount-peptides', 70, 'Publishes per-batch COAs', 'US and Puerto Rico only.'],
+      [absim, 'absim-peptides', 40, 'Vendor-claimed testing', 'Ships to US'],
+      [biolongevity, 'biolongevity-labs', 75, 'Publishes per-batch COAs', 'Ships to the US, plus a limited set of countries including Canada.'],
+    ] as const) {
+      const header = html.split('Transparency score')[1].split('</header>')[0].replace(/<[^>]*>/g, '')
+      expect(header).toContain(`${score}/100Certificates not verified${tier}${shipping}`)
+      const rows = (page: string) => page.split(`id="score-${id}"`)[1].split('<dl')[1].split('</dl>')[0]
+      expect(rows(html)).toBe(rows(us))
+      expect(html).toContain('href="/vendors#field-guide"')
+      expect(html).not.toContain('· not published')
+    }
+    expect(paramount).toContain('without guaranteeing replacement')
+    expect(biolongevity).toContain('Returns excluded')
+    expect(vendors).toContain('id="field-guide"')
+    expect(vendors).toContain('fictional records')
   })
 
   it('sets the /us-peptides title and description (item 7)', () => {
