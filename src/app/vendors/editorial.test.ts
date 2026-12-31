@@ -54,9 +54,19 @@ describe('affiliate vendor pages', () => {
     expect(html).toMatch(/Affiliate disclosure/)
     expect(html).toMatch(/commission/i)
     expect(rendered.vendors).toContain('Independent reviews · 3 scored')
-    expect(rendered.vendors).toContain('75/100 · Certificates not verified · BioLongevity Labs · Publishes per-batch COAs')
-    expect(rendered.vendors).toContain('70/100 · Certificates not verified · Paramount Peptides · Publishes per-batch COAs')
-    expect(rendered.vendors).toContain('40/100 · Certificates not verified · ABSIM Peptides · Vendor-claimed testing')
+    const records = [...rendered.vendors.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1])
+    expect(records).toHaveLength(3)
+    for (const [name, score, tier, id] of [
+      ['BioLongevity Labs', 75, 'Publishes per-batch COAs', 'biolongevity-labs'],
+      ['Paramount Peptides', 70, 'Publishes per-batch COAs', 'paramount-peptides'],
+      ['ABSIM Peptides', 40, 'Vendor-claimed testing', 'absim-peptides'],
+    ] as const) {
+      const record = records.find(block => block.includes(`>${name}</h3>`))
+      expect(record).toContain(`${score}/100 · Certificates not verified · ${tier}`)
+      expect(record).toContain(`href="/us-peptides#score-${id}"`)
+      expect(record).toContain(`href="/vendors/${id}"`)
+      expect(record).toContain(VENDORS.find(v => v.id === id)!.sourceReview!.checkedAt)
+    }
     expect(rendered.vendors.match(/On independence\./g)).toHaveLength(1)
     expect(rendered.us).toContain('3 US suppliers scored')
     expect(rendered.us).toContain('href="/go/absim-peptides"')

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import styles from './VendorDirectory.module.css'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
@@ -25,98 +26,94 @@ export function shippingLabel(v: Vendor): string {
   return v.shippingRestrictions || shipsToLabel(v) || 'Undocumented'
 }
 
-/** Compare table and per-vendor blocks shared by /vendors and /us-peptides. */
+const columns = ['Vendor', 'Score', 'Independent testing', 'Batch COAs', 'Catalog matches', 'Shipping', 'COA lookup']
+
+/** One table in reading order. On small screens each row becomes a labeled record. */
 export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
   return (
     <>
-      <section className="mb-8">
-        <h2 id="vendor-comparison" className="mb-2 text-xl font-semibold">
-          Compare vendors
-        </h2>
-        <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
-          Coverage counts public catalog entries with a source card. A match does not guarantee stock.
+      <section className="mb-12">
+        <h2 id="vendor-comparison" className="scroll-mt-24 text-2xl font-semibold tracking-tight">Compare vendors</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+          Vendors appear in order of transparency score. Catalog matches count entries in our
+          reference associated with a supplier. They do not indicate stock.
         </p>
-        {vendors.some(isAffiliate) && <AffiliateDisclosure className="mb-4" />}
-        <div className="max-w-full overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
-          <table aria-labelledby="vendor-comparison" className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
-            <colgroup>
-              <col />
-              <col />
-              <col />
-              <col />
-              <col />
-              <col />
-              <col />
-            </colgroup>
-            <thead className="bg-fill text-ink-subtle">
-              <tr>
-                {['Vendor', 'Score', 'Independent testing', 'Batch COAs', 'Catalog entries', 'Shipping', 'COA lookup'].map((label) => (
-                  <th key={label} scope="col" className="p-3 font-medium">{label}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {vendors.map((v) => {
-                const shipping = shippingLabel(v)
-                return (
-                  <tr key={v.id} className="border-t border-hairline align-top">
-                    <th scope="row" className="p-3 font-semibold">
-                      <Link href={`/vendors/${v.id}`} className="inline-flex min-h-6 items-center text-accent hover:underline">
-                        {v.name}
-                      </Link>
-                      <a
-                        href={vendorHref(v)}
-                        target="_blank"
-                        rel={vendorRel(v)}
-                        className="mt-1 inline-flex min-h-6 items-center text-xs font-medium text-accent underline underline-offset-2"
-                      >
-                        Visit
-                      </a>
-                    </th>
-                    <td className="p-3 tabular-nums">
-                      {trustScore(v)}/100
-                      {certificateCaveat(v) && (
-                        <span className="block text-ink-muted">{certificateCaveat(v)}</span>
-                      )}
+        {vendors.some(isAffiliate) && <AffiliateDisclosure directory className="my-5 max-w-3xl" />}
+        <table aria-labelledby="vendor-comparison" className={styles.directory}>
+          <thead>
+            <tr>
+              {columns.map(label => <th key={label} scope="col">{label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {vendors.map(v => {
+              const caveat = certificateCaveat(v)
+              const values = [
+                signalEvidence(v, 'thirdPartyTested'),
+                v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented',
+                catalogEntries(v),
+                shippingLabel(v),
+                COA_LOOKUP[v.id] ?? 'Undocumented',
+              ]
+              return (
+                <tr key={v.id}>
+                  <th scope="row">
+                    <Link className={styles.name} href={`/vendors/${v.id}`}>{v.name}</Link>
+                    <a href={vendorHref(v)} target="_blank" rel={vendorRel(v)}
+                      aria-label={`Visit ${v.name} (opens in a new tab)`} className={styles.visit}>
+                      Visit
+                    </a>
+                  </th>
+                  <td>
+                    <span aria-hidden className={styles.label}>{columns[1]}</span>
+                    <div>
+                      <strong className="text-xl tabular-nums">{trustScore(v)}</strong>/100
+                      {caveat && <span className={styles.caveat}>{caveat}</span>}
+                    </div>
+                  </td>
+                  {values.map((value, i) => (
+                    <td key={columns[i + 2]}>
+                      <span aria-hidden className={styles.label}>{columns[i + 2]}</span>
+                      <span>{value}</span>
                     </td>
-                    <td className="p-3">{signalEvidence(v, 'thirdPartyTested')}</td>
-                    <td className="p-3">
-                      {v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented'}
-                    </td>
-                    <td className="p-3 tabular-nums">{catalogEntries(v)}</td>
-                    <td className="p-3 whitespace-normal">{shipping}</td>
-                    <td className="p-3">{COA_LOOKUP[v.id] ?? '[COA lookup]'}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+                  ))}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold">Vendor testing, coverage and COA access</h2>
-        <div className="space-y-8">
-          {vendors.map((v) => {
-            const tier = VENDOR_TIERS.find((t) => t.id === vendorTier(v))
-            return (
-              <article key={v.id}>
-                <p className="text-sm font-semibold text-ink">
-                  {[`${trustScore(v)}/100`, certificateCaveat(v), v.name, tier?.label].filter(Boolean).join(' · ')}
+        <h2 className="mb-4 text-2xl font-semibold tracking-tight">Vendor testing, coverage and COA access</h2>
+        {vendors.map(v => {
+          const tier = VENDOR_TIERS.find(t => t.id === vendorTier(v))
+          return (
+            <article key={v.id} className="grid items-start gap-5 border-t border-hairline py-7 lg:grid-cols-[3fr_2fr] lg:gap-10">
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight">{v.name}</h3>
+                <p className="mt-2 text-sm font-medium">
+                  {[`${trustScore(v)}/100`, certificateCaveat(v), tier?.label].filter(Boolean).join(' · ')}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-subtle">
-                  {EDITORIAL_BODIES[v.id] ?? '[editorial body]'}
-                </p>
-                <p className="mt-2">
-                  <Link href={`/vendors/${v.id}`} className="text-sm font-medium text-accent underline underline-offset-2">
-                    Read review →
+                {v.sourceReview && (
+                  <p className="mt-1 text-sm text-ink-subtle">
+                    Source reviewed <time dateTime={v.sourceReview.checkedAt}>{v.sourceReview.checkedAt}</time>
+                  </p>
+                )}
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{EDITORIAL_BODIES[v.id] ?? v.blurb}</p>
+                <div className="mt-2 flex flex-wrap gap-x-6 text-sm font-medium text-accent underline-offset-4">
+                  <Link href={`/vendors/${v.id}`} className="inline-flex min-h-11 items-center underline">
+                    Read review →<span className="sr-only"> for {v.name}</span>
                   </Link>
-                </p>
-                <VendorOutbound vendor={v} className="mt-4" />
-              </article>
-            )
-          })}
-        </div>
+                  <a href={`/us-peptides#score-${v.id}`} className="inline-flex min-h-11 items-center underline">
+                    Explain score<span className="sr-only"> for {v.name}</span>
+                  </a>
+                </div>
+              </div>
+              <VendorOutbound vendor={v} />
+            </article>
+          )
+        })}
       </section>
     </>
   )
