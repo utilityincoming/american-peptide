@@ -295,7 +295,9 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/absim-peptides',
-      url: 'https://absimpeptides.com/?ref=americanpeptide',
+      // `campaign=ampep` is a reporting tag for the partner's dashboard; it rides
+      // alongside the referral param, which is what earns the commission.
+      url: 'https://absimpeptides.com/?ref=americanpeptide&campaign=ampep',
       active: true,
     },
     notes:
@@ -370,7 +372,7 @@ export const VENDORS: Vendor[] = [
     affiliate: {
       trackedPath: '/go/paramount-peptides',
       // paramountpeptides.com 301s to paramount-online.com and keeps ?ref=.
-      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE',
+      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&campaign=ampep',
       active: true,
     },
     notes:
@@ -418,7 +420,7 @@ export const VENDORS: Vendor[] = [
     },
     affiliate: {
       trackedPath: '/go/biolongevity-labs',
-      url: 'https://biolongevitylabs.com/r/americanpeptide',
+      url: 'https://biolongevitylabs.com/r/americanpeptide?campaign=ampep',
       active: true,
     },
     notes:
