@@ -303,6 +303,7 @@ if (process.env.NEXT_PUBLIC_PLATFORM === 'android') {
     assert.equal(await page.locator('a[href^="/go/"]').count(), 0)
     await page.goto(origin + '/catalog/bpc-157')
     assert.equal(await page.locator('a[href^="/go/"]').count(), 0)
+    assert.equal(await page.locator('footer.site-shell a[href="/us-peptides"]').count(), 0)
   } finally {
     await browser.close()
   }
@@ -801,8 +802,15 @@ try {
       for (const name of ['Explore', 'Research tools', 'Company']) {
         assert.equal(await footer.getByRole('navigation', { name: 'Footer · ' + name, exact: true }).count(), 1)
       }
-      assert.equal(await footer.getByRole('link', { name: 'Privacy' }).getAttribute('href'), '/privacy')
-      assert.match(await footer.innerText(), /for research and education only and does not provide medical advice/)
+      const company = footer.getByRole('navigation', { name: 'Footer · Company', exact: true })
+      assert.equal(await company.getByRole('link', { name: 'Privacy policy', exact: true }).getAttribute('href'), '/privacy')
+      assert.equal(await footer.locator('a[href*="github.com"]').count(), 0)
+      const supplierGuide = footer.getByRole('link', { name: 'Looking to buy peptides? Compare U.S. suppliers', exact: true })
+      assert.equal(await supplierGuide.getAttribute('href'), '/us-peptides')
+      const footerCopy = await footer.innerText()
+      assert.match(footerCopy, /© \d{4} American Peptide/)
+      assert.match(footerCopy, /Research and education only/)
+      assert.match(footerCopy, /No medical advice/)
       assert(await footer.locator('a').evaluateAll(links => links.every(link => link.getBoundingClientRect().height >= 44)))
       const search = page.getByRole('searchbox', { name: 'Search name, alias, or sequence' })
       const searchBox = await search.boundingBox()
