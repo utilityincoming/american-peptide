@@ -117,6 +117,24 @@ describe('affiliate vendor pages', () => {
     }
   })
 
+  it('links each score to five traceable decisions and preserves the review limits', async () => {
+    const { us } = await pages()
+    for (const v of VENDORS.filter(v => us.includes(`id="record-${v.id}"`))) {
+      expect(us).toContain(`href="#score-${v.id}"`)
+      const panel = us.split(`id="score-${v.id}"`)[1].split('</section>')[0]
+      expect(panel).toContain(v.sourceReview!.checkedAt)
+      expect(panel).toContain(CERTIFICATES_NOT_VERIFIED)
+      expect(panel.match(/<dt /g)).toHaveLength(5)
+      for (const [key, pts] of Object.entries(TRUST_WEIGHTS)) {
+        expect(panel).toContain(`${v.trust[key as keyof typeof TRUST_WEIGHTS] ? pts : 0} / ${pts} pts`)
+      }
+      expect(panel).not.toContain('/go/')
+    }
+    expect(us).toContain('No direct source linked')
+    expect(us).toContain('https://paramountpeptides.com/return-refund-policy/')
+    expect(us).toContain('https://biolongevitylabs.com/faqs')
+  })
+
   it('renders the reviewer byline from one source, with no brackets (item 2)', async () => {
     const { vendors, paramount, absim, biolongevity } = await pages()
     for (const html of [vendors, paramount, absim, biolongevity]) {

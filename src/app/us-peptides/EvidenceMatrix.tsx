@@ -91,6 +91,10 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
                   <span className="bg-accent" style={{ width: e.testing + '%' }} />
                   <span className="bg-[var(--hue-orange)]" style={{ width: e.policies + '%' }} />
                 </div>
+                <a href={`#score-${e.id}`} aria-label={`Explain score for ${e.name}`}
+                  className="mt-1 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                  Explain score
+                </a>
               </td>
             ))}
           </tr>
@@ -110,7 +114,7 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
       </div>
       <p className="text-sm leading-relaxed text-ink-subtle">
         Vendor-stated means the supplier makes the claim. Undocumented means we found no supporting statement.
-        Catalog entries count source cards and do not indicate stock.
+        Follow a score to see which policy terms earned points. Catalog entries count source cards and do not indicate stock.
       </p>
     </section>
   )
