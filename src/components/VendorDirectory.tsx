@@ -61,14 +61,14 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                 return (
                   <tr key={v.id} className="border-t border-hairline align-top">
                     <th scope="row" className="p-3 font-semibold">
-                      <Link href={`/vendors/${v.id}`} className="text-accent hover:underline">
+                      <Link href={`/vendors/${v.id}`} className="inline-flex min-h-6 items-center text-accent hover:underline">
                         {v.name}
                       </Link>
                       <a
                         href={vendorHref(v)}
                         target="_blank"
                         rel={vendorRel(v)}
-                        className="mt-1 block text-xs font-medium text-accent underline underline-offset-2"
+                        className="mt-1 inline-flex min-h-6 items-center text-xs font-medium text-accent underline underline-offset-2"
                       >
                         Visit
                       </a>
