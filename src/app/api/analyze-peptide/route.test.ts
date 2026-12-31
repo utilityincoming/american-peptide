@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { meter, reserveRun } from '@/lib/agent-quota'
 import { POST } from './route'
 
 const mocks = vi.hoisted(() => ({ refund: vi.fn(), releaseGlobal: vi.fn() }))
@@ -46,11 +47,48 @@ describe('analysis cost ladder', () => {
     const body = await response.json()
     expect(body).toMatchObject({ provider: 'reference', reducedModel: true })
     expect(body.quota.remaining).toBe(5)
-    expect(body.content).toContain('Deterministic reference analysis')
+    expect(body.content).toContain('paused because the site is near its daily limit')
     expect(body.content).toContain('Net charge at pH 7.4')
     expect(body.content).toContain('GRAVY')
     expect(mocks.refund).toHaveBeenCalledTimes(1)
     expect(mocks.releaseGlobal).toHaveBeenCalledTimes(1)
     expect(fetch).not.toHaveBeenCalled()
+  })
+})
+
+describe('analysis without a usable model answer', () => {
+  const analyze = async (reply: unknown) => {
+    vi.mocked(reserveRun).mockResolvedValueOnce({
+      allowed: true, modelTier: 'full', quota: null, setCookie: null, refund: mocks.refund, releaseGlobal: mocks.releaseGlobal,
+    } as unknown as Awaited<ReturnType<typeof reserveRun>>)
+    vi.mocked(meter).mockClear()
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json(reply))
+    const response = await POST(new NextRequest('https://americanpeptide.com/api/analyze-peptide', {
+      method: 'POST',
+      body: JSON.stringify({ sequence: 'GEPPPGKPADDAGLV' }),
+    }))
+    expect(response.status).toBe(200)
+    return response.json()
+  }
+
+  it.each([
+    ['a refusal', { content: [], stop_reason: 'refusal' }],
+    ['a refusal with partial text', { content: [{ type: 'text', text: 'Partial' }], stop_reason: 'refusal' }],
+    ['a cut-off answer', { content: [{ type: 'text', text: 'Half an' }], stop_reason: 'max_tokens' }],
+  ])('labels the reference honestly after %s', async (_name, reply) => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+    const body = await analyze(reply)
+    expect(body.provider).toBe('reference')
+    expect(body.content).toContain("AI analysis wasn't available for this sequence.")
+    expect(body.content).not.toMatch(/paused|limit|cost/i)
+    expect(body.content).toContain('Net charge at pH 7.4')
+    expect(meter).toHaveBeenCalledWith('analyze', expect.objectContaining({ 'provider:reference': 1, 'no_answer:anthropic': 1 }))
+    expect(meter).not.toHaveBeenCalledWith('analyze', expect.objectContaining({ answered: 1 }))
+  })
+
+  it('serves and counts a real model answer', async () => {
+    const body = await analyze({ content: [{ type: 'text', text: 'Model analysis.' }], stop_reason: 'end_turn' })
+    expect(body).toEqual({ content: 'Model analysis.' })
+    expect(meter).toHaveBeenCalledWith('analyze', expect.objectContaining({ answered: 1 }))
   })
 })
