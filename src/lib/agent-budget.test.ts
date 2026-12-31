@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
-import { RunBudget, budgetLimits } from './agent-budget'
+import { RunBudget, budgetLimits, modelTimeoutMs } from './agent-budget'
 
 const limits = { deadlineMs: 1000, maxTokens: 100, maxToolCalls: 2 }
 
@@ -11,6 +11,14 @@ describe('RunBudget', () => {
     vi.stubEnv('AGENT_TOKEN_BUDGET', 'lots')
     vi.stubEnv('AGENT_MAX_TOOL_CALLS', '-3')
     expect(budgetLimits()).toEqual({ deadlineMs: 5000, maxTokens: 150_000, maxToolCalls: 12 })
+  })
+
+  it('gives one model call long enough to finish an answer, within the request deadline', () => {
+    // Measured final-answer calls run 9–15 s; 8 s cut most of them off.
+    expect(modelTimeoutMs()).toBe(30_000)
+    expect(modelTimeoutMs()).toBeLessThan(budgetLimits().deadlineMs)
+    vi.stubEnv('AGENT_MODEL_TIMEOUT_MS', '12000')
+    expect(modelTimeoutMs()).toBe(12_000)
   })
 
   it('stops model calls once the token budget is spent', () => {

@@ -40,6 +40,15 @@ export function budgetLimits(): BudgetLimits {
   }
 }
 
+/**
+ * How long one model call may take before the ladder moves on. Calls are not
+ * streamed, so this must cover the whole reply (thinking included), not the
+ * first byte. RunBudget's deadline still bounds the request as a whole.
+ */
+export function modelTimeoutMs(): number {
+  return envInt('AGENT_MODEL_TIMEOUT_MS', 30_000)
+}
+
 export type BudgetReason = 'deadline' | 'tokens' | 'tool_calls'
 
 export const TOOL_BUDGET_SPENT =

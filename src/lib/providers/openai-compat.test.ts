@@ -125,6 +125,17 @@ describe('runOpenAiCompatAgent request budget', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
+  it('aborts a hung model call at the per-call limit without spending the request budget', async () => {
+    vi.stubEnv('AGENT_MODEL_TIMEOUT_MS', '20')
+    fetchMock.mockImplementation((_url: unknown, init: RequestInit) => new Promise((_resolve, reject) => {
+      init.signal!.addEventListener('abort', () => reject(init.signal!.reason))
+    }))
+    const r = await runOpenAiCompatAgent(provider, 'sys', msgs, { budget: new RunBudget() })
+    vi.unstubAllEnvs()
+    // No budget reason: the ladder may still try the next provider.
+    expect(r).toMatchObject({ ok: false, status: 0, budget: undefined })
+  })
+
   const modelBodies = () =>
     fetchMock.mock.calls
       .filter(([url]) => String(url).startsWith('https://example.test'))

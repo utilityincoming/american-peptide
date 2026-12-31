@@ -5,7 +5,7 @@ import { atlasLookup } from '@/lib/agent-structures'
 import type { CitedRecord } from '@/lib/agent-source-records'
 import { AGENT_TOOLS } from '@/lib/agent-tools'
 import { runGroundedTool } from '@/lib/agent-untrusted'
-import { RunBudget, type BudgetReason } from '@/lib/agent-budget'
+import { RunBudget, modelTimeoutMs, type BudgetReason } from '@/lib/agent-budget'
 import { readJsonCapped, JsonTooLarge } from '@/lib/json-capped'
 import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
 import { synthesisDigest } from '@/lib/synthesis'
@@ -47,7 +47,6 @@ const MAX_TOOL_ROUNDS = 3 // cap the agentic loop
 const MAX_MESSAGES = 40 // trailing turns kept
 const MAX_MSG_CHARS = 2000 // per-message hard cap
 const MAX_TOTAL_CHARS = 60000 // whole-conversation hard cap
-const MODEL_TIMEOUT_MS = 8000 // per model call; abort a hung upstream connection
 const MAX_BODY_BYTES = 256 * 1024 // whole request body; 60k chars of history is well under this as JSON
 const MAX_RAW_MESSAGES = 200 // more than this is not a conversation; reject before trimming to MAX_MESSAGES
 const DEBUG = process.env.AGENT_DEBUG === '1'
@@ -196,7 +195,7 @@ async function callModel(
       },
       // Abort a hung connection so it can fail over / degrade instead of
       // stalling the serverless function to its platform limit.
-      opts.budget ? opts.budget.callSignal(MODEL_TIMEOUT_MS) : AbortSignal.timeout(MODEL_TIMEOUT_MS),
+      opts.budget ? opts.budget.callSignal(modelTimeoutMs()) : AbortSignal.timeout(modelTimeoutMs()),
     )
   } catch (err) {
     // Network error or client-side timeout — no HTTP response. status 0 is
@@ -804,6 +803,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
       groundedToolText = v.toolText ?? ''
     } else {
       hadUpstreamError = hadUpstreamError || !v.ok
+      void meter('chat', { 'no_answer:venice': 1 })
       console.warn(`[chat] venice primary unavailable (${v.status}): ${v.errorText?.slice(0, 300)}`)
     }
   }
@@ -823,6 +823,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
       if (DEBUG) console.log(`[chat] answered by grok model ${g.model}`)
     } else {
       hadUpstreamError = hadUpstreamError || !g.ok
+      void meter('chat', { 'no_answer:grok': 1 })
       console.warn(`[chat] grok failover unavailable (${g.status}): ${g.errorText?.slice(0, 300)}`)
     }
   }
@@ -841,6 +842,7 @@ async function composeAnswer(ctx: ComposeCtx, onTool: (name: string) => void): P
       groundedToolText = a.toolText
     } else {
       hadUpstreamError = hadUpstreamError || a.upstreamError
+      void meter('chat', { 'no_answer:anthropic': 1 })
     }
   }
 

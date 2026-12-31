@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Raised the per-call model limit for Peptide Agent and sequence analysis from 8s to 30s. Final answers routinely take 9–15s, so the old limit cut them off and served the reference fallback. Usage metering now counts each provider that returns no answer as `no_answer:<provider>`.
+- Environment — added optional `AGENT_MODEL_TIMEOUT_MS` (default 30000).
 - Rejoined the environment variable table and verified the daily allowance client still uses `/api/pass`.
 
 ## 6.3.1 — 2026-12-28
