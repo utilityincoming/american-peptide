@@ -239,9 +239,9 @@ describe('coveredByBroadCatalog', () => {
 
 describe('affiliate links (live VENDORS data)', () => {
   const REFERRALS: Record<string, string> = {
-    'absim-peptides': 'https://absimpeptides.com/?ref=americanpeptide',
-    'paramount-peptides': 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE',
-    'biolongevity-labs': 'https://biolongevitylabs.com/r/americanpeptide',
+    'absim-peptides': 'https://absimpeptides.com/?ref=americanpeptide&campaign=ampep',
+    'paramount-peptides': 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&campaign=ampep',
+    'biolongevity-labs': 'https://biolongevitylabs.com/r/americanpeptide?campaign=ampep',
   }
 
   it.each(Object.entries(REFERRALS))('%s routes through /go to the referral URL', (id, url) => {
