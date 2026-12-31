@@ -276,48 +276,49 @@ export default function UsSuppliersPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-6 py-12 md:px-10">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
+        {/* Why domestic — full content width so the three cards stay on one line. */}
+        <section className="mb-16">
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+            Why domestic sourcing
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { title: 'No customs', body: 'US parcels skip import.' },
+              { title: 'US law', body: 'US sellers answer to it.' },
+              { title: 'Shorter trip', body: 'Less mail distance.' },
+            ].map((c) => (
+              <div key={c.title} className="rounded-xl border border-hairline-strong bg-[var(--surface-elevated)] p-5">
+                <p className="text-sm font-semibold text-ink">{c.title}</p>
+                <p className="mt-1 text-sm text-ink-muted">{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* The Directory — full content width so the comparison table is not
+            squeezed beside the 280px sidebar. */}
+        <section className="mb-16">
+          {count === 0 ? (
+            <ReferenceEdition />
+          ) : (
+            <>
+              <VendorDirectory vendors={vendors} />
+              <p className="mt-6 flex items-start gap-2 rounded-lg border border-hairline bg-fill p-3 text-[11px] leading-relaxed text-ink-subtle">
+                <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
+                <span>
+                  Trust flags are set only from a supplier&rsquo;s own published
+                  claims, not from personal inspection. Always request and match
+                  the COA for your specific lot before any use.
+                </span>
+              </p>
+            </>
+          )}
+        </section>
+
         <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_280px]">
           {/* ── Main column ── */}
           <div className="min-w-0 space-y-16">
-            {/* Why domestic */}
-            <section>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                Why domestic sourcing
-              </h2>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {[
-                  { title: 'No customs', body: 'A US-to-US parcel skips import.' },
-                  { title: 'US law', body: 'A US seller answers to it.' },
-                  { title: 'Shorter trip', body: 'Less distance in the mail.' },
-                ].map((c) => (
-                  <div key={c.title} className="rounded-xl border border-hairline-strong bg-[var(--surface-elevated)] p-5">
-                    <p className="text-sm font-semibold text-ink">{c.title}</p>
-                    <p className="mt-1 text-sm text-ink-muted">{c.body}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* The Directory */}
-            <section>
-              {count === 0 ? (
-                <ReferenceEdition />
-              ) : (
-                <>
-                  <VendorDirectory vendors={vendors} />
-                  <p className="mt-6 flex items-start gap-2 rounded-lg border border-hairline bg-fill p-3 text-[11px] leading-relaxed text-ink-subtle">
-                    <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
-                    <span>
-                      Trust flags are set only from a supplier&rsquo;s own published
-                      claims, not from personal inspection. Always request and match
-                      the COA for your specific lot before any use.
-                    </span>
-                  </p>
-                </>
-              )}
-            </section>
-
             {/* The Standard — collapsible. The directory leads; the full rubric
                 sits below for readers who want the scoring detail. */}
             <section id="scoring-standard">
