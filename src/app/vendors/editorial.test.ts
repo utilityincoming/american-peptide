@@ -104,8 +104,16 @@ describe('affiliate vendor pages', () => {
 
   it('renders the directory heading once (item 1)', async () => {
     const { vendors, us } = await pages()
-    for (const html of [vendors, us]) {
-      expect(html.match(/Vendor testing, coverage and COA access/g)).toHaveLength(1)
+    expect(vendors.match(/Vendor testing, coverage and COA access/g)).toHaveLength(1)
+    expect(us.match(/>Supplier dossiers</g)).toHaveLength(1)
+    expect(us.match(/>Compare evidence</g)).toHaveLength(1)
+    expect(us.indexOf('Compare evidence')).toBeLessThan(us.indexOf('Supplier dossiers'))
+    expect(us).toContain('Show differences only')
+    expect(us).toContain('Testing points')
+    expect(us).toContain('Policy points')
+    for (const id of ['biolongevity-labs', 'paramount-peptides', 'absim-peptides']) {
+      expect(us).toContain(`href="#record-${id}"`)
+      expect(us).toContain(`id="record-${id}"`)
     }
   })
 

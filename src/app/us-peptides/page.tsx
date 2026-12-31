@@ -1,16 +1,25 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  ShieldCheck,
   ArrowRight,
   FlaskConical,
   AlertCircle,
   ChevronRight,
-  Scale,
 } from 'lucide-react'
-import VendorDirectory from '@/components/VendorDirectory'
+import { shippingLabel } from '@/components/VendorDirectory'
+import AffiliateDisclosure from '@/components/AffiliateDisclosure'
+import VendorOutbound from '@/components/VendorOutbound'
+import { LISTED_PEPTIDES } from '@/lib/peptides'
+import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
+import EvidenceMatrix, { type Entry } from './EvidenceMatrix'
 import {
   vendorsRanked,
+  certificateCaveat,
+  getVendorsForPeptide,
+  isAffiliate,
+  signalEvidence,
+  trustScore,
+  type Vendor,
   POLICY_POINTS,
   TESTING_POINTS,
   TRUST_WEIGHTS,
@@ -107,7 +116,29 @@ const STANDARD = [
   },
 ]
 
-const WEIGHT_TOTAL = STANDARD.reduce((sum, row) => sum + row.pts, 0)
+function indexEntry(v: Vendor): Entry {
+  const score = trustScore(v)
+  const policies = (v.trust.refundPolicy ? TRUST_WEIGHTS.refundPolicy : 0)
+    + (v.trust.reshipPolicy ? TRUST_WEIGHTS.reshipPolicy : 0)
+  const testing = score - policies
+  const catalog = LISTED_PEPTIDES.filter(p => getVendorsForPeptide(p.slug).includes(v)).length
+  return {
+    id: v.id, name: v.name, score, caveat: certificateCaveat(v), testing, policies, catalog,
+    evidence: {
+      'Testing points': `${testing} / ${TESTING_POINTS}`,
+      'Policy points': `${policies} / ${POLICY_POINTS}`,
+      'Independent testing': signalEvidence(v, 'thirdPartyTested'),
+      'Lab named by supplier': v.trust.namedLab || 'Undocumented',
+      'Certificate of analysis (COA)': signalEvidence(v, 'coaOnFile'),
+      'Batch COAs': signalEvidence(v, 'perBatchTesting'),
+      'COA lookup': COA_LOOKUP[v.id] || 'Undocumented',
+      'Reship policy': signalEvidence(v, 'reshipPolicy'),
+      'Refund policy': signalEvidence(v, 'refundPolicy'),
+      'Catalog entries': String(catalog),
+      'Source reviewed': v.sourceReview?.checkedAt || 'Undated',
+    },
+  }
+}
 
 const FAQS = [
   // Sourcing & verification first — the questions researchers actually search —
@@ -141,6 +172,9 @@ const FAQS = [
 export default function UsSuppliersPage() {
   const vendors = vendorsRanked() // [] on the reference-only Play (TWA) build
   const count = vendors.length
+
+  const entries = vendors.map(indexEntry)
+  const checked = vendors.filter(v => v.sourceReview?.certificatesChecked).length
 
   const webPageLd = {
     '@context': 'https://schema.org',
@@ -218,110 +252,62 @@ export default function UsSuppliersPage() {
         <span className="truncate text-sm font-medium">{BREADCRUMB}</span>
       </header>
 
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-            <ShieldCheck className="h-3 w-3" />
-            {count} US suppliers scored
+      <div className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
+        <section className="mb-8 grid items-end gap-5 border-b border-hairline pb-7 lg:grid-cols-[2fr_1fr]">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">The American Peptide Transparency Index</p>
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">{HEADLINE}</h1>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-subtle">
+              Testing evidence counts for {TESTING_POINTS} points and policies for {POLICY_POINTS}.
+              Scores describe public documentation. They do not establish product quality or manufacturing origin.
+            </p>
           </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-            US-Based Suppliers,{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
-              Scored on What They Publish
-            </span>
-          </h1>
-          <p className="mb-3 text-base font-semibold text-ink">Earned in daylight, not claimed in forums.</p>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-subtle md:text-lg">
-            AmericanPeptide does not sell peptides. We score every US supplier we
-            list against a public 100-point standard, on the testing evidence and
-            buyer-protection policies they publish. Scores ignore commission.
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
-            Testing evidence counts for {TESTING_POINTS} points and policies for{' '}
-            {POLICY_POINTS}. We do not verify where any supplier manufactures.
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
-            <a href="#vendor-comparison" className="font-medium text-accent underline underline-offset-2">
-              Compare the scored suppliers
-            </a>
-            {' · '}
-            <a href="#scoring-standard" className="font-medium text-accent underline underline-offset-2">
-              How scoring works
-            </a>
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle">
-            Wondering where to buy quality research peptides? Start with suppliers
-            whose certificates name an independent lab and match the batch on the
-            vial, then check the{' '}
-            <Link href="/vendors" className="font-medium text-accent underline underline-offset-2">
-              vendor reviews
-            </Link>{' '}
-            and{' '}
-            <Link href="/tools/coa-decoder" className="font-medium text-accent underline underline-offset-2">
-              decode a COA
-            </Link>{' '}
-            yourself. AmericanPeptide is distinct from the former American Peptide
-            Company.
-          </p>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
-        {/* Why domestic — full content width so the three cards stay on one line. */}
-        <section className="mb-16">
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-            Why domestic sourcing
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              { title: 'No customs', body: 'US parcels skip import.' },
-              { title: 'US law', body: 'US sellers answer to it.' },
-              { title: 'Shorter trip', body: 'Less mail distance.' },
-            ].map((c) => (
-              <div key={c.title} className="rounded-xl border border-hairline-strong bg-[var(--surface-elevated)] p-5">
-                <p className="text-sm font-semibold text-ink">{c.title}</p>
-                <p className="mt-1 text-sm text-ink-muted">{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* The Directory — full content width so the comparison table is not
-            squeezed beside the 280px sidebar. */}
-        <section className="mb-16">
-          {count === 0 ? (
-            <ReferenceEdition />
-          ) : (
-            <>
-              <VendorDirectory vendors={vendors} />
-              <p className="mt-6 flex items-start gap-2 rounded-lg border border-hairline bg-fill p-3 text-[11px] leading-relaxed text-ink-subtle">
-                <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-subtle" />
-                <span>
-                  Trust flags are set only from a supplier&rsquo;s own published
-                  claims, not from personal inspection. Always request and match
-                  the COA for your specific lot before any use.
-                </span>
-              </p>
-            </>
+          {count > 0 && (
+            <div className="border-l-2 border-accent pl-4 text-sm leading-relaxed">
+              <p className="font-semibold">{count} US suppliers scored</p>
+              <p>Certificates checked for {checked} of {count} suppliers</p>
+              <Link href="/tools/coa-decoder" className="inline-block py-1 text-accent underline underline-offset-4">Decode a COA →</Link>
+            </div>
           )}
         </section>
+
+        {count === 0 ? <ReferenceEdition /> : (
+          <>
+            <EvidenceMatrix entries={entries} />
+            <section className="my-12">
+              <h2 className="mb-3 text-2xl font-semibold tracking-tight">Supplier dossiers</h2>
+              {vendors.some(isAffiliate) && <AffiliateDisclosure className="mb-5" />}
+              {vendors.map((v, i) => (
+                <details key={v.id} className="group border-t border-hairline last:border-b">
+                  <summary id={`record-${v.id}`} className="flex min-h-16 scroll-mt-24 cursor-pointer list-none items-center gap-3 py-4">
+                    <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="flex-1 font-semibold md:text-xl">{v.name}</span>
+                    <span className="text-xs text-ink-subtle">{v.sourceReview?.checkedAt}</span>
+                    <ChevronRight aria-hidden className="size-4 shrink-0 group-open:rotate-90" />
+                  </summary>
+                  <div className="grid items-start gap-6 pb-7 text-sm leading-relaxed md:grid-cols-[3fr_2fr]">
+                    <div>
+                      <h3 className="mb-2 font-semibold">What the supplier publishes</h3>
+                      <p>{EDITORIAL_BODIES[v.id] || v.blurb}</p>
+                      <h3 className="mb-2 mt-5 font-semibold">What we could check</h3>
+                      <p>{v.sourceReview?.finding || 'No review recorded.'}</p>
+                      <p className="mt-3 text-ink-subtle">{shippingLabel(v)}</p>
+                      <Link href={`/vendors/${v.id}`} className="mt-3 inline-block text-accent underline underline-offset-4">Read full review →</Link>
+                    </div>
+                    <VendorOutbound vendor={v} />
+                  </div>
+                </details>
+              ))}
+            </section>
+          </>
+        )}
 
         <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_280px]">
           {/* ── Main column ── */}
           <div className="min-w-0 space-y-16">
             {/* The Standard — collapsible. The directory leads; the full rubric
                 sits below for readers who want the scoring detail. */}
-            <section id="scoring-standard">
+            <section id="scoring-standard" className="scroll-mt-24">
               <details className="group rounded-xl border border-hairline bg-fill">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5">
                   <div>
@@ -329,10 +315,7 @@ export default function UsSuppliersPage() {
                       How scoring works — the 100-point standard
                     </h2>
                     <p className="mt-1 text-sm leading-relaxed text-ink-subtle">
-                      One transparent scale, built from the signals that actually
-                      protect a researcher: {TESTING_POINTS} points for testing evidence
-                      and {POLICY_POINTS} for reship and refund policies. A supplier can
-                      never buy a better score.
+                      Five criteria determine the score. Commission contributes zero points.
                     </p>
                   </div>
                   <ChevronRight className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-open:rotate-90" />
@@ -351,7 +334,7 @@ export default function UsSuppliersPage() {
                   </div>
                   <div className="mb-6 flex justify-between text-[10px] font-medium text-ink-subtle">
                     <span>0</span>
-                    <span>100 points</span>
+                    <span><strong>{TESTING_POINTS + POLICY_POINTS}</strong> points</span>
                   </div>
 
                   <div className="space-y-3">
@@ -375,7 +358,7 @@ export default function UsSuppliersPage() {
                   </div>
 
                   {/* Tiers */}
-                  <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
                     {VENDOR_TIERS.map((tier) => (
                       <div
                         key={tier.id}
@@ -442,30 +425,24 @@ export default function UsSuppliersPage() {
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="min-w-0 space-y-6 lg:sticky lg:top-6 lg:self-start">
-            {/* Scoring summary */}
-            <div className="rounded-xl border border-hairline bg-fill p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                How the score works
-              </p>
-              <div className="space-y-2.5">
-                {STANDARD.map((s) => (
-                  <div key={s.key} className="flex items-center gap-2.5">
-                    <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-sm"
-                      style={{ backgroundColor: s.color }}
-                    />
-                    <span className="flex-1 text-xs text-ink/60">{s.label}</span>
-                    <span className="text-xs font-semibold text-ink-subtle">{s.pts}</span>
+          <aside className="min-w-0 space-y-6">
+            <section>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                Why domestic sourcing
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  { title: 'No customs', body: 'US parcels skip import.' },
+                  { title: 'US law', body: 'US sellers answer to it.' },
+                  { title: 'Shorter trip', body: 'Less mail distance.' },
+                ].map((c) => (
+                  <div key={c.title} className="rounded-xl border border-hairline-strong bg-[var(--surface-elevated)] p-5">
+                    <p className="text-sm font-semibold text-ink">{c.title}</p>
+                    <p className="mt-1 text-sm text-ink-muted">{c.body}</p>
                   </div>
                 ))}
-                <div className="mt-1 flex items-center gap-2.5 border-t border-hairline pt-2.5">
-                  <span className="h-2.5 w-2.5 shrink-0" />
-                  <span className="flex-1 text-xs font-semibold text-ink/70">Total</span>
-                  <span className="text-xs font-bold text-accent">{WEIGHT_TOTAL}</span>
-                </div>
               </div>
-            </div>
+            </section>
 
             {/* Related */}
             <div className="rounded-xl border border-hairline bg-fill p-5">
