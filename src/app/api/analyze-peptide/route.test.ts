@@ -59,9 +59,11 @@ describe('analysis cost ladder', () => {
 describe('analysis without a usable model answer', () => {
   const analyze = async (reply: unknown) => {
     vi.mocked(reserveRun).mockResolvedValueOnce({
-      allowed: true, modelTier: 'full', quota: null, setCookie: null, refund: mocks.refund, releaseGlobal: mocks.releaseGlobal,
+      allowed: true, modelTier: 'full', quota: { limit: 5, remaining: 3, period: 'day', resetsAt: '2026-12-26T00:00:00Z' }, setCookie: null, refund: mocks.refund, releaseGlobal: mocks.releaseGlobal,
     } as unknown as Awaited<ReturnType<typeof reserveRun>>)
     vi.mocked(meter).mockClear()
+    mocks.refund.mockClear()
+    mocks.releaseGlobal.mockClear()
     vi.mocked(fetch).mockResolvedValueOnce(Response.json(reply))
     const response = await POST(new NextRequest('https://americanpeptide.com/api/analyze-peptide', {
       method: 'POST',
@@ -75,7 +77,7 @@ describe('analysis without a usable model answer', () => {
     ['a refusal', { content: [], stop_reason: 'refusal' }],
     ['a refusal with partial text', { content: [{ type: 'text', text: 'Partial' }], stop_reason: 'refusal' }],
     ['a cut-off answer', { content: [{ type: 'text', text: 'Half an' }], stop_reason: 'max_tokens' }],
-  ])('labels the reference honestly after %s', async (_name, reply) => {
+  ])('labels the reference honestly and returns the daily use after %s', async (_name, reply) => {
     vi.spyOn(console, 'error').mockImplementationOnce(() => {})
     const body = await analyze(reply)
     expect(body.provider).toBe('reference')
@@ -84,11 +86,17 @@ describe('analysis without a usable model answer', () => {
     expect(body.content).toContain('Net charge at pH 7.4')
     expect(meter).toHaveBeenCalledWith('analyze', expect.objectContaining({ 'provider:reference': 1, 'no_answer:anthropic': 1 }))
     expect(meter).not.toHaveBeenCalledWith('analyze', expect.objectContaining({ answered: 1 }))
+    expect(mocks.refund).toHaveBeenCalledTimes(1)
+    expect(body.quota.remaining).toBe(4)
+    // The model was called, so the site-wide ceiling still counts the run.
+    expect(mocks.releaseGlobal).not.toHaveBeenCalled()
   })
 
-  it('serves and counts a real model answer', async () => {
+  it('serves, counts and charges for a real model answer', async () => {
     const body = await analyze({ content: [{ type: 'text', text: 'Model analysis.' }], stop_reason: 'end_turn' })
-    expect(body).toEqual({ content: 'Model analysis.' })
+    expect(body).toMatchObject({ content: 'Model analysis.', quota: { remaining: 3 } })
+    expect(body.provider).toBeUndefined()
+    expect(mocks.refund).not.toHaveBeenCalled()
     expect(meter).toHaveBeenCalledWith('analyze', expect.objectContaining({ answered: 1 }))
   })
 })
