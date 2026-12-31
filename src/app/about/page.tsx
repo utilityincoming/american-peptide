@@ -158,8 +158,9 @@ export default function AboutPage() {
               <div className="space-y-2">
                 <h3 className="text-base font-semibold text-ink">Commercial relationships</h3>
                 <p>
-                  We hold no inventory and process no orders. We receive no supplier commissions
-                  and offer no paid placement. There is no other revenue. Our <Link className="text-accent underline" href="/vendors">supplier directory</Link> uses
+                  We hold no inventory and process no orders. Some outbound supplier
+                  links are affiliate links, and we may earn a commission if you buy.
+                  Ranking ignores commission, and we offer no paid placement. Our <Link className="text-accent underline" href="/vendors">supplier directory</Link> uses
                   the same published criteria for every entry. A listing does not establish
                   the quality of a particular batch.
                 </p>

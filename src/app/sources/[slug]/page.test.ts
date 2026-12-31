@@ -26,7 +26,7 @@ describe('/sources/<slug>', () => {
     )
   })
 
-  it.each(['semaglutide', 'tirzepatide', 'retatrutide', 'nad-plus', 'pt-141'])(
+  it.each(['semaglutide', 'tirzepatide', 'retatrutide', 'follistatin', 'thymalin'])(
     'permanently redirects retired %s to its monograph',
     async (slug) => {
       expect(hasSourcingPage(slug)).toBe(false)

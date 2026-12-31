@@ -49,7 +49,7 @@ export const STATIC_FAQS: Faq[] = [
     id: 'buy-peptides',
     question: 'Can I buy peptides here?',
     answer:
-      'No — AmericanPeptide.com does not sell peptides or take orders; our role is to help you evaluate a source, not to be one. We publish the chemistry, the evidence, and the criteria that separate a trustworthy vendor from a questionable one, so wherever you buy you can judge it on its COA, third-party testing, and purity. Where we point you to an outside vendor, it is a plain link to its own site: no supplier pays us a commission or a referral fee, and no placement is for sale. The ranking comes only from published transparency signals.',
+      'No — AmericanPeptide.com does not sell peptides or take orders; our role is to help you evaluate a source, not to be one. We publish the chemistry, the evidence, and the criteria that separate a trustworthy vendor from a questionable one, so wherever you buy you can judge it on its COA, third-party testing, and purity. Some outbound supplier links are affiliate links, and we may earn a commission if you buy. Ranking comes only from published transparency signals, and no placement is for sale.',
     cta: { label: 'Browse the catalog', href: '/catalog' },
   },
   {

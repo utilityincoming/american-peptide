@@ -1,12 +1,17 @@
 import Link from 'next/link'
+import AffiliateDisclosure from '@/components/AffiliateDisclosure'
+import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
 import {
   certificateCaveat,
   getVendorsForPeptide,
+  isAffiliate,
   shipsToLabel,
   signalEvidence,
   trustScore,
+  vendorHref,
+  vendorRel,
   vendorTier,
   VENDOR_TIERS,
   type Vendor,
@@ -31,7 +36,8 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
         <p className="mb-4 text-sm leading-relaxed text-ink-subtle">
           Coverage counts public catalog entries with a source card. A match does not guarantee stock.
         </p>
-        <div className="overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
+        {vendors.some(isAffiliate) && <AffiliateDisclosure className="mb-4" />}
+        <div className="max-w-full overflow-x-auto rounded-xl border border-hairline" tabIndex={0} role="region" aria-labelledby="vendor-comparison">
           <table aria-labelledby="vendor-comparison" className="w-full min-w-[46rem] text-left text-xs leading-relaxed">
             <colgroup>
               <col />
@@ -39,7 +45,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
               <col />
               <col />
               <col />
-              <col className="w-[320px]" />
+              <col />
               <col />
             </colgroup>
             <thead className="bg-fill text-ink-subtle">
@@ -55,9 +61,17 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                 return (
                   <tr key={v.id} className="border-t border-hairline align-top">
                     <th scope="row" className="p-3 font-semibold">
-                      <Link href={`/vendors/${v.id}`} className="text-accent hover:underline">
+                      <Link href={`/vendors/${v.id}`} className="inline-flex min-h-6 items-center text-accent hover:underline">
                         {v.name}
                       </Link>
+                      <a
+                        href={vendorHref(v)}
+                        target="_blank"
+                        rel={vendorRel(v)}
+                        className="mt-1 inline-flex min-h-6 items-center text-xs font-medium text-accent underline underline-offset-2"
+                      >
+                        Visit
+                      </a>
                     </th>
                     <td className="p-3 tabular-nums">
                       {trustScore(v)}/100
@@ -70,9 +84,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                       {v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented'}
                     </td>
                     <td className="p-3 tabular-nums">{catalogEntries(v)}</td>
-                    <td className="w-[320px] max-w-[320px] p-3">
-                      <span className="block max-w-[320px] truncate" title={shipping}>{shipping}</span>
-                    </td>
+                    <td className="p-3 whitespace-normal">{shipping}</td>
                     <td className="p-3">{COA_LOOKUP[v.id] ?? '[COA lookup]'}</td>
                   </tr>
                 )
@@ -100,6 +112,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                     Read review →
                   </Link>
                 </p>
+                <VendorOutbound vendor={v} className="mt-4" />
               </article>
             )
           })}

@@ -412,8 +412,9 @@ export default async function VendorReviewPage({
         <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">
           <strong className="text-ink/60">Research reference only.</strong>{' '}
           AmericanPeptide.com is not a store, a manufacturer, or a medical provider.
-          No commission and no paid placement; the score is earned from published
-          signals only. Trust flags are set from the vendor&rsquo;s own published
+          Scores ignore commission, and there is no paid placement; the score is
+          earned from published signals only. Some outbound links are affiliate
+          links. Trust flags are set from the vendor&rsquo;s own published
           claims, not from personal inspection.
         </section>
       </div>

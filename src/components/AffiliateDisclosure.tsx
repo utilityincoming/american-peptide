@@ -10,14 +10,12 @@ export default function AffiliateDisclosure({
   className?: string
 }) {
   return (
-    <p className={`text-micro leading-relaxed text-ink-faint ${className}`}>
-      <span className="font-semibold text-ink-faint">Affiliate disclosure.</span>{' '}
+    <p className={`text-xs leading-relaxed text-ink-subtle ${className}`}>
+      <span className="font-semibold text-ink">Affiliate disclosure.</span>{' '}
       AmericanPeptide does not sell peptides. This is an independent third-party
-      vendor, and we may earn a commission if you register or buy through this
-      link — at no extra cost to you. Listing and ranking are based on published
-      transparency signals, never on commission; where a card is labeled
-      “Featured partner,” that placement is paid, and it buys position rather
-      than a better score.
+      vendor, and we may earn a commission if you buy through this link, at no
+      extra cost to you. Listing and ranking are based on published transparency
+      signals, never on commission. There is no paid placement.
     </p>
   )
 }

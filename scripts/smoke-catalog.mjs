@@ -303,6 +303,7 @@ if (process.env.NEXT_PUBLIC_PLATFORM === 'android') {
     assert.equal(await page.locator('a[href^="/go/"]').count(), 0)
     await page.goto(origin + '/catalog/bpc-157')
     assert.equal(await page.locator('a[href^="/go/"]').count(), 0)
+    assert.equal(await page.locator('footer.site-shell a[href="/us-peptides"]').count(), 0)
   } finally {
     await browser.close()
   }
@@ -801,8 +802,15 @@ try {
       for (const name of ['Explore', 'Research tools', 'Company']) {
         assert.equal(await footer.getByRole('navigation', { name: 'Footer · ' + name, exact: true }).count(), 1)
       }
-      assert.equal(await footer.getByRole('link', { name: 'Privacy' }).getAttribute('href'), '/privacy')
-      assert.match(await footer.innerText(), /for research and education only and does not provide medical advice/)
+      const company = footer.getByRole('navigation', { name: 'Footer · Company', exact: true })
+      assert.equal(await company.getByRole('link', { name: 'Privacy policy', exact: true }).getAttribute('href'), '/privacy')
+      assert.equal(await footer.locator('a[href*="github.com"]').count(), 0)
+      const supplierGuide = footer.getByRole('link', { name: 'Looking to buy peptides? Compare U.S. suppliers', exact: true })
+      assert.equal(await supplierGuide.getAttribute('href'), '/us-peptides')
+      const footerCopy = await footer.innerText()
+      assert.match(footerCopy, /© \d{4} American Peptide/)
+      assert.match(footerCopy, /Research and education only/)
+      assert.match(footerCopy, /No medical advice/)
       assert(await footer.locator('a').evaluateAll(links => links.every(link => link.getBoundingClientRect().height >= 44)))
       const search = page.getByRole('searchbox', { name: 'Search name, alias, or sequence' })
       const searchBox = await search.boundingBox()
@@ -968,7 +976,7 @@ try {
       // A catalog monograph lists no suppliers: no vendor links, no "Shop"
       // buttons, no sourcing section, no affiliate disclosure or paid badge.
       assert.equal(await page.locator('#sources').count(), 0)
-      assert.equal(await page.locator('main a[href*="absimpeptides.com"], main a[href*="paramountpeptides.com"]').count(), 0)
+      assert.equal(await page.locator('main a[href*="absimpeptides.com"], main a[href*="paramountpeptides.com"], main a[href*="biolongevitylabs.com"]').count(), 0)
       assert.equal(await page.getByRole('link', { name: /^Shop / }).count(), 0)
       assert.equal(await page.locator('a[href*="/go/"], a[href*="ref=americanpeptide"]').count(), 0)
       assert.equal(await page.getByText('Affiliate disclosure.', { exact: true }).count(), 0)
@@ -1179,8 +1187,12 @@ try {
       const row = page.getByRole('row', { name: /Paramount Peptides/ })
       assert.equal(await row.getByRole('cell', { name: 'Vendor-stated' }).count(), 2)
       assert(await row.getByRole('cell', { name: 'By product or batch number' }).isVisible())
+      assert.equal(await page.getByRole('row', { name: /BioLongevity Labs/ }).count(), 1)
       assert.equal(await page.getByRole('row', { name: /Peptide Pro|Amino Club/ }).count(), 0)
-      assert.equal(await page.getByRole('link', { name: 'Read review →' }).count(), 2)
+      assert.equal(await page.getByRole('link', { name: 'Read review →' }).count(), 3)
+      assert.equal(await page.locator('a[href="/go/absim-peptides"]').count() > 0, true)
+      assert.equal(await page.locator('a[href="/go/paramount-peptides"]').count() > 0, true)
+      assert.equal(await page.locator('a[href="/go/biolongevity-labs"]').count() > 0, true)
       await assertNoOverflow(page, '/vendors')
       // A missing pinned diagram must leave the fallback without a broken zoom control.
       await page.route('**/structures/*.png', route => route.abort())

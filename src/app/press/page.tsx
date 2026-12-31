@@ -434,7 +434,8 @@ export default function PressPage() {
                 body: (
                   <>
                     The agent, the catalog, the calculators, and the COA decoder are usable with no
-                    account. No paid tier, no affiliate revenue, no paid placement.
+                    account. No paid tier and no paid placement. Some outbound
+                    supplier links are affiliate links.
                   </>
                 ),
               },
