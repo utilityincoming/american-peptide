@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
+import { BrandMark } from '@/components/BrandMark'
 import Link from 'next/link'
 import {
   BadgeCheck,
   Check,
   Code2,
   Mail,
-  Newspaper,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -87,23 +87,6 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   )
 }
 
-function PeptideMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" className={className} role="img" aria-label="AmericanPeptide chain mark">
-      <polyline points="6,27 13,19 21,27 29,18 35,25" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="13" y1="19" x2="13" y2="11" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" opacity="0.7" />
-      <line x1="29" y1="18" x2="29" y2="10" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" opacity="0.7" />
-      <circle cx="6" cy="27" r="2.6" fill="currentColor" />
-      <circle cx="13" cy="19" r="3.4" fill="currentColor" />
-      <circle cx="21" cy="27" r="3.4" fill="currentColor" />
-      <circle cx="29" cy="18" r="3.4" fill="currentColor" />
-      <circle cx="35" cy="25" r="2.6" fill="currentColor" />
-      <circle cx="13" cy="11" r="2.2" fill="currentColor" opacity="0.7" />
-      <circle cx="29" cy="10" r="2.2" fill="currentColor" opacity="0.7" />
-    </svg>
-  )
-}
-
 const stats = [
   { value: catalogCount, label: 'Cited peptide monographs' },
   { value: categoryCount, label: 'Research categories' },
@@ -115,56 +98,19 @@ const stats = [
 export default function PressPage() {
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* ── Breadcrumb ── */}
-      <header className="flex items-center gap-2 border-b border-hairline px-4 py-3 text-sm md:px-6">
-        <span className="flex items-center gap-1.5 font-medium">
-          <Newspaper className="h-4 w-4 text-accent" />
-          Press &amp; Media Kit
-        </span>
-      </header>
-
-      {/* ── Masthead / hero ── */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#7EE0B5] opacity-[0.08] blur-[120px]"
-        />
-        <div className="relative mx-auto max-w-5xl">
-          <div className="mb-6 flex items-center gap-3">
-            <PeptideMark className="h-8 w-8 text-accent" />
-            <span className="font-display text-lg font-bold tracking-tight">
-              AmericanPeptide<span className="font-medium text-ink-subtle">.com</span>
-            </span>
-          </div>
-
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-accent/25 bg-accent/[0.08] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7EE0B5] opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#7EE0B5]" />
-            </span>
-            Media kit · Updated December 2026
-          </div>
-
-          <h1 className="max-w-[16ch] text-4xl font-bold leading-[1.03] tracking-tight md:text-6xl">
-            The trust layer for{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
-              peptide research.
-            </span>
+      <section className="relative isolate overflow-hidden border-b border-hairline px-6 py-14 md:px-10">
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 bg-[url('/atlantic-contours.svg')] bg-cover opacity-30 md:block" />
+        <div className="mx-auto max-w-5xl">
+          <p className="text-micro text-accent">American Peptide</p>
+          <h1 className="mt-4 font-serif text-4xl font-medium leading-tight tracking-tight md:text-6xl">
+            Press and media kit
           </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/60">
-            AmericanPeptide.com pulls the scattered public record of peptide science into one place a
-            person <span className="text-ink">or an AI agent</span> can read, cite, and reason over.
-            Research-grade, not medical. <span className="text-ink">Every source, in the open.</span>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">
+            American Peptide is an independent research reference. Readers can compare peptide structures, review studies and follow citations to the original records.
           </p>
+          <a href="#brand-assets" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+            Get the logo, colors and social card
+          </a>
 
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-ink-subtle">
             <span>Independent reference &amp; AI agent</span>
@@ -184,10 +130,10 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>Positioning</Eyebrow>
-          <h2 className="mt-4 max-w-3xl text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 className="mt-4 max-w-3xl text-2xl font-serif font-medium tracking-tight md:text-3xl">
             Peptide science, made legible and honest.
           </h2>
-          <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink/65">
+          <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink-muted">
             <p>
               Most peptide information online sits at one of two extremes: dense primary literature
               written for specialists, or marketing copy written to sell. The accurate, sourced,
@@ -208,7 +154,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>Boilerplate</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">Copy-ready descriptions.</h2>
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">Copy-ready descriptions.</h2>
           <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             Three lengths for press, partner decks, and directory listings. Lift them verbatim.
           </p>
@@ -226,7 +172,7 @@ export default function PressPage() {
                   </span>
                   <CopyButton text={bp.text} />
                 </div>
-                <p className={`text-[15px] leading-relaxed ${bp.muted ? 'text-ink/70' : 'text-ink'}`}>
+                <p className={`text-[15px] leading-relaxed ${bp.muted ? 'text-ink-muted' : 'text-ink'}`}>
                   {bp.text}
                 </p>
               </div>
@@ -239,7 +185,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>At a glance</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">The fact sheet.</h2>
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">The fact sheet.</h2>
           <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
             Every figure below is verifiable on the live site - the catalog, comparisons, and glossary
             are all public.
@@ -248,10 +194,10 @@ export default function PressPage() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {stats.map((s) => (
               <div key={s.label} className="rounded-xl border border-hairline bg-panel p-5">
-                <div className="font-display text-3xl font-bold leading-none tracking-tight text-accent md:text-4xl">
+                <div className="font-serif text-3xl font-bold leading-none tracking-tight text-accent md:text-4xl">
                   {s.value}
                 </div>
-                <div className="mt-2.5 text-xs leading-snug text-ink/60">{s.label}</div>
+                <div className="mt-2.5 text-xs leading-snug text-ink-muted">{s.label}</div>
               </div>
             ))}
           </div>
@@ -331,7 +277,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>The remit</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">
             What it is, and what it isn&apos;t.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
@@ -351,7 +297,7 @@ export default function PressPage() {
                   'Hands-on bench tools: reconstitution and blend calculators, a COA decoder, a sequence design lab.',
                   'A published transparency standard for grading how openly a source shows its work.',
                 ].map((li) => (
-                  <li key={li} className="flex gap-2.5 text-sm leading-relaxed text-ink/65">
+                  <li key={li} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2.4} />
                     {li}
                   </li>
@@ -368,7 +314,7 @@ export default function PressPage() {
                   'Not a black box - outputs are hypotheses, with sources shown.',
                   'Not affiliated with the NIH, NLM, NCBI, or any government agency - those are public databases it cites.',
                 ].map((li) => (
-                  <li key={li} className="flex gap-3 text-sm leading-relaxed text-ink/60">
+                  <li key={li} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/70" />
                     {li}
                   </li>
@@ -383,7 +329,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>Why it&apos;s different</Eyebrow>
-          <h2 className="mt-4 max-w-3xl text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 className="mt-4 max-w-3xl text-2xl font-serif font-medium tracking-tight md:text-3xl">
             Four things a competitor can&apos;t clone by writing more content.
           </h2>
 
@@ -445,7 +391,7 @@ export default function PressPage() {
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 </div>
                 <h3 className="text-[1.05rem] font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">{body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{body}</p>
               </div>
             ))}
           </div>
@@ -456,7 +402,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>The Standard</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">
             How a source earns its score.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
@@ -469,7 +415,7 @@ export default function PressPage() {
               <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
                 Trust score composition
               </span>
-              <span className="font-display text-lg font-bold">
+              <span className="font-serif text-lg font-bold">
                 out of <span className="text-accent tabular-nums">{standardTotal}</span> points
               </span>
             </div>
@@ -495,7 +441,7 @@ export default function PressPage() {
                 <div key={s.key} className="flex items-baseline gap-2.5 text-[13.5px]">
                   <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ background: s.color }} />
                   <span className="w-8 shrink-0 font-mono text-ink tabular-nums">{TRUST_WEIGHTS[s.key]}</span>
-                  <span className="text-ink/60">
+                  <span className="text-ink-muted">
                     <b className="font-medium text-ink">{s.label}</b> — {s.note}
                   </span>
                 </div>
@@ -506,7 +452,7 @@ export default function PressPage() {
               <span className="shrink-0 rounded-full border border-amber-500/40 bg-amber-500/[0.08] px-2.5 py-1 font-mono text-[11px] tracking-wide text-accent-amber">
                 Commission +0
               </span>
-              <p className="text-[13.5px] leading-relaxed text-ink/60">
+              <p className="text-[13.5px] leading-relaxed text-ink-muted">
                 No supplier pays us a commission or buys a placement, so only published testing evidence and policies move a score. Accurate
                 pages rank the most transparent source first because it earned it - no thumb on the
                 scale.{' '}
@@ -523,7 +469,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>Audience</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">Who it&apos;s for.</h2>
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">Who it&apos;s for.</h2>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {[
@@ -546,7 +492,7 @@ export default function PressPage() {
             ].map((a) => (
               <div key={a.h} className="rounded-2xl border border-hairline bg-panel p-5">
                 <h3 className="text-[0.98rem] font-semibold">{a.h}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink/60">{a.b}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{a.b}</p>
               </div>
             ))}
           </div>
@@ -556,8 +502,8 @@ export default function PressPage() {
       {/* ── Brand assets ── */}
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
-          <Eyebrow>Brand assets</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
+          <div id="brand-assets" className="scroll-mt-24"><Eyebrow>Brand assets</Eyebrow></div>
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">
             Palette, type, and the mark.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] text-ink-subtle">
@@ -571,17 +517,17 @@ export default function PressPage() {
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
                 Mark &amp; wordmark
               </span>
-              <div className="mt-4 flex items-center gap-4 border-b border-hairline pb-5">
-                <PeptideMark className="h-10 w-10 text-accent" />
-                <span className="font-display text-xl font-bold tracking-tight">
-                  AmericanPeptide<span className="font-medium text-ink-subtle">.com</span>
-                </span>
+              <div className="mt-4 border-b border-hairline pb-5">
+                <BrandMark className="w-fit" />
               </div>
-              <p className="mt-4 text-[13px] leading-relaxed text-ink/60">
-                A peptide backbone with two side chains - the residue-and-bond motif that runs through
-                the site&apos;s hero and figures. Set the wordmark in Space Grotesk; keep the mark in
-                verdigris on a dark ground, or in ink on light. Give it clear space equal to one node.
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                The Atlantic crest pairs three coral nodes with a wave. Keep the crest and Spectral wordmark together with one node of clear space. Use the darker colors on ivory.
               </p>
+              <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-semibold text-accent underline underline-offset-4">
+                <a className="py-3" href="/american-peptide.svg" download>Logo for navy (SVG)</a>
+                <a className="py-3" href="/favicon-light.svg" download>Crest for ivory (SVG)</a>
+                <a className="py-3" href={SITE_SHARE_IMAGE.url} download="american-peptide.png">Social card (PNG)</a>
+              </div>
             </div>
 
             {/* Palette */}
@@ -589,15 +535,15 @@ export default function PressPage() {
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
                 Color · click to copy
               </span>
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <HexSwatch name="Basalt surface" hex="#0E1512" />
-                <HexSwatch name="Deep well" hex="#070B09" />
-                <HexSwatch name="Verdigris accent" hex="#7EE0B5" />
-                <HexSwatch name="Verdigris light" hex="#D2FBE6" />
-                <HexSwatch name="Indigo" hex="#818CF8" />
-                <HexSwatch name="Blue" hex="#60A5FA" />
-                <HexSwatch name="Purple" hex="#A78BFA" />
-                <HexSwatch name="Amber" hex="#E0A23D" />
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
+                <HexSwatch name="Navy" hex="#0A1A2B" />
+                <HexSwatch name="Ivory" hex="#FFFDF7" />
+                <HexSwatch name="Coral" hex="#FF9B83" />
+                <HexSwatch name="Seafoam" hex="#86E3CF" />
+                <HexSwatch name="Ink" hex="#112F50" />
+                <HexSwatch name="Teal" hex="#006A64" />
+                <HexSwatch name="Deep coral" hex="#BB442F" />
+                <HexSwatch name="Deep sea" hex="#00675F" />
               </div>
             </div>
 
@@ -609,11 +555,11 @@ export default function PressPage() {
               <div className="mt-4 space-y-5">
                 <div>
                   <div className="flex justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-subtle">
-                    <span>Display — Space Grotesk</span>
-                    <span>600 / 700 · -0.02em</span>
+                    <span>Wordmark — Spectral</span>
+                    <span>500 · -0.045em</span>
                   </div>
-                  <div className="mt-2 font-display text-3xl font-bold tracking-tight">
-                    Made legible and honest.
+                  <div className="mt-2 font-serif text-3xl font-medium tracking-[-.045em]">
+                    American Peptide
                   </div>
                 </div>
                 <div className="border-t border-hairline pt-5">
@@ -621,7 +567,7 @@ export default function PressPage() {
                     <span>Body — Geist</span>
                     <span>400 / 500</span>
                   </div>
-                  <p className="mt-2 text-base leading-relaxed text-ink/70">
+                  <p className="mt-2 text-base leading-relaxed text-ink-muted">
                     Accurate, sourced, and plainly explained. The middle ground between primary
                     literature and marketing copy, written for an audience that already knows the field.
                   </p>
@@ -645,7 +591,7 @@ export default function PressPage() {
       <section className="border-b border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
           <Eyebrow>Voice &amp; messaging</Eyebrow>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 className="mt-4 text-2xl font-serif font-medium tracking-tight md:text-3xl">
             Lines you can quote, and how it speaks.
           </h2>
 
@@ -656,7 +602,7 @@ export default function PressPage() {
                 className="flex gap-3 border-l-2 border-accent py-1.5 pl-5 pr-2"
               >
                 <Quote className="mt-1 h-4 w-4 shrink-0 text-accent" strokeWidth={2} />
-                <p className="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                <p className="font-serif text-lg font-medium leading-snug tracking-tight text-ink">
                   {q}
                 </p>
               </blockquote>
@@ -665,7 +611,7 @@ export default function PressPage() {
 
           <div className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {VOICE_NOTES.map((n) => (
-              <div key={n} className="flex gap-2.5 text-sm leading-relaxed text-ink/60">
+              <div key={n} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2.2} />
                 {n}
               </div>
@@ -680,11 +626,11 @@ export default function PressPage() {
           <div className="relative overflow-hidden rounded-3xl border border-hairline-strong bg-panel p-8 md:p-10">
             <div
               aria-hidden
-              className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full bg-[#7EE0B5] opacity-[0.08] blur-[110px]"
+              className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full bg-accent opacity-[0.08] blur-[110px]"
             />
             <div className="relative">
               <Eyebrow>Contact</Eyebrow>
-              <h2 className="mt-4 flex items-center gap-2.5 text-2xl font-bold tracking-tight md:text-3xl">
+              <h2 className="mt-4 flex items-center gap-2.5 text-2xl font-serif font-medium tracking-tight md:text-3xl">
                 <Mail className="h-5 w-5 text-accent" />
                 For interviews, data access, and partnership.
               </h2>

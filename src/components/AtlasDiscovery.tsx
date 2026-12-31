@@ -1,3 +1,4 @@
+import { AtlanticMolecule } from './AtlanticMolecule'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { mapBase, mapHref, mapSlugs } from '@/lib/map-comparison'
@@ -21,24 +22,29 @@ function Structure({ slug }: { slug: string }) {
 export function FeaturedComparison() {
   const pair = isomers.map(mapEntry)
   return (
-    <Link href={mapHref(isomers)} className="grid items-center gap-5 rounded-xl border border-hairline bg-wash p-4 hover:border-accent sm:p-7 md:grid-cols-2 lg:gap-10 lg:p-9">
+    <section aria-labelledby="isomer-title" className="grid items-center gap-7 border-t border-hairline pt-10 md:grid-cols-2 lg:gap-14">
       <div>
-        <p className="reference-label">Featured comparison</p>
-        <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight text-balance sm:text-4xl">Same mass. Different molecule.</h2>
+        <p className="reference-label">Isomer comparison</p>
+        <h2 id="isomer-title" className="mt-3 font-serif text-3xl leading-tight tracking-tight text-balance sm:text-4xl">Same mass. Different molecules.</h2>
         <p className="mt-3 max-w-md leading-relaxed text-ink-muted">
-          Anserine and balenine share a molecular mass of {pair[0].mass} Da. See where the methyl group attaches to the histidine ring in each structure.
+          Anserine and balenine share a molecular mass of {pair[0].mass} Da. The circled methyl carbon attaches to a different nitrogen in each histidine ring.
         </p>
-        <span className="reference-button mt-5">Compare the isomers <ArrowRight size={16} aria-hidden /></span>
+        <div className="mt-4 flex flex-wrap gap-x-6 text-sm font-semibold text-accent">
+          <Link href={mapHref(isomers)} className="inline-flex min-h-11 items-center gap-2 hover:underline">
+            Compare the isomers <ArrowRight size={16} aria-hidden />
+          </Link>
+          <Link href="/explore" prefetch={false} className="inline-flex min-h-11 items-center hover:underline">Explore structures and evidence</Link>
+        </div>
       </div>
-      <div className="grid grid-cols-2 divide-x divide-[#d7dbd7] overflow-hidden rounded-lg border border-hairline bg-[#fffcf4] text-[#0c2942]">
-        {pair.map(({ slug, name }) => (
-          <div key={slug} className="min-w-0 py-3 text-center font-serif text-lg sm:text-xl">
-            <Structure slug={slug} />
-            <span aria-hidden="true">{name}</span>
-          </div>
+      <div className="grid grid-cols-2 gap-3">
+        {pair.map(entry => (
+          <figure key={entry.slug} className="min-w-0 text-center">
+            <AtlanticMolecule entry={entry} />
+            <figcaption className="font-medium">{entry.name}</figcaption>
+          </figure>
         ))}
       </div>
-    </Link>
+    </section>
   )
 }
 
