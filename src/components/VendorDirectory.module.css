@@ -1,0 +1,90 @@
+.directory {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.directory th, .directory td {
+  padding: 1rem .5rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.directory thead th {
+  position: sticky;
+  top: var(--app-header-h, 4rem);
+  z-index: 1;
+  background: var(--surface);
+  border-top: 2px solid var(--atlantic-tide);
+  color: var(--ink-muted);
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+@media (width >= 64rem) {
+  .directory tbody th { width: 17%; }
+  .directory td:nth-child(2) { width: 15%; }
+  .directory td:nth-child(6) { width: 20%; }
+}
+.directory tr:hover { background: var(--fill); }
+
+.name, .visit {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.name {
+  color: var(--atlantic-tide);
+  font: 500 1.125rem/1.25 var(--font-spectral), Georgia, serif;
+}
+
+.visit { font-weight: 500; }
+.label { display: none; }
+.caveat { display: block; color: var(--ink-muted); }
+
+@media (width < 64rem) {
+  .directory, .directory tbody { display: block; overflow-wrap: anywhere; }
+  /* Keep the column headers available to assistive technology. */
+  .directory thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .directory tbody tr {
+    display: grid;
+    margin-bottom: 1.5rem;
+  }
+  .directory tbody th {
+    position: sticky;
+    top: var(--app-header-h, 4rem);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: .375rem .75rem;
+    background: var(--surface);
+    border-top: 2px solid var(--atlantic-tide);
+  }
+  .directory tbody td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: baseline;
+    width: 100%;
+    padding: .625rem .75rem;
+    gap: .75rem;
+  }
+  .label { display: block; color: var(--ink-muted); }
+  .directory td:nth-child(even) { background: var(--fill); }
+}

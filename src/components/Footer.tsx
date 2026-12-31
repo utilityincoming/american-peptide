@@ -2,6 +2,7 @@ import { Spectral } from 'next/font/google'
 import { IS_APP_BUILD } from '@/lib/platform'
 import Link from '@/components/HoverPrefetchLink'
 import { BrandMark } from './BrandMark'
+import SupplierGuideLink from './SupplierGuideLink'
 import styles from './Footer.module.css'
 
 const italic = Spectral({ weight: '500', style: 'italic', subsets: ['latin'], preload: false })
@@ -41,14 +42,14 @@ export default function Footer() {
   return (
     <footer className={`site-shell ${styles.footer}`}>
       {!IS_APP_BUILD && (
-        <Link href="/us-peptides" className={styles.guide}>
+        <SupplierGuideLink className={styles.guide}>
           <span className={`site-shell-container ${styles.guideBody}`}>
             <span className={styles.question}>
               Looking to <em className={italic.className}>buy peptides?</em>
             </span>
             <span className={styles.action}>Compare U.S. suppliers</span>
           </span>
-        </Link>
+        </SupplierGuideLink>
       )}
       <div className="site-shell-container">
         <div className={styles.directory}>
