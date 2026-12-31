@@ -343,7 +343,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Study material', a: 'BPC-157', b: 'TB-500 and its breakdown products' },
       { dim: 'Evidence base', a: 'Mostly animal studies and small uncontrolled human reports', b: 'Preclinical studies of the fragment and its metabolites' },
       { dim: 'FDA approval', a: 'None', b: 'None' },
-      { dim: 'WADA status', a: 'Prohibited (S0/S2 context)', b: 'Prohibited (S2)' },
+      { dim: 'WADA status', a: 'Prohibited (S0)', b: 'Prohibited (S2)' },
     ],
     columnSections: [
       {
@@ -1398,7 +1398,7 @@ export const COMPARISONS: Comparison[] = [
     bSlug: 'tirzepatide',
     aName: 'CagriSema',
     bName: 'Tirzepatide',
-    aPill: 'Amylin + GLP-1 · investigational',
+    aPill: 'Amylin + GLP-1 · FDA approved',
     bPill: 'GIP/GLP-1R · FDA approved',
     metaTitle:
       'CagriSema vs Tirzepatide — Combo vs Single',
@@ -1411,11 +1411,11 @@ export const COMPARISONS: Comparison[] = [
       'amylin GLP-1 vs GIP GLP-1',
       'next-gen obesity drugs',
     ],
-    updated: '2026-09-01',
+    updated: '2026-12-31',
     breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
     headline: 'two peptides combined versus one dual-receptor molecule',
     intro: [
-      'CagriSema and tirzepatide are two different answers to the same question — how to beat semaglutide on weight. Tirzepatide engineers a second receptor (GIP) into one molecule; CagriSema instead co-formulates two peptides (amylin plus semaglutide). One is FDA-approved and one is investigational, and their trial numbers land close enough that the design philosophy is the real story.',
+      'CagriSema and tirzepatide are two different answers to the same question — how to beat semaglutide on weight. Tirzepatide engineers a second receptor (GIP) into one molecule; CagriSema instead co-formulates two peptides (amylin plus semaglutide). Both are FDA-approved for weight management: tirzepatide as Zepbound in 2023 and CagriSema as Glemway in December 2026.',
     ],
     atAGlance: [
       { dim: 'What it is', a: 'Fixed combination of two peptides', b: 'One synthetic dual-agonist molecule' },
@@ -1423,7 +1423,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Developer', a: 'Novo Nordisk', b: 'Eli Lilly' },
       { dim: 'Dosing', a: 'Once weekly (injectable)', b: 'Once weekly (injectable)' },
       { dim: 'Mean weight change in separate trials', a: '−20.4% (REDEFINE 1 · 68 weeks)', b: weightSummary('tirzepatide') },
-      { dim: 'Approval status', a: 'Investigational (Phase 3 REDEFINE)', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
+      { dim: 'Approval status', a: 'FDA approved (Glemway, December 2026)', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
       { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: '39-aa peptide, ' + catalogMass('tirzepatide') },
       { dim: 'Maturity of evidence', a: 'Phase 3 program reporting', b: 'Multiple completed Phase 3 + CV/OSA data' },
     ],
@@ -1444,13 +1444,13 @@ export const COMPARISONS: Comparison[] = [
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'REDEFINE 1 found greater mean weight loss with CagriSema than with either component alone. It did not include a tirzepatide arm. Comparing its average with SURMOUNT-1 cannot establish equivalence or superiority, or predict an individual outcome.',
+        'REDEFINE 1 found greater mean weight loss with CagriSema than with either component alone. It did not include a tirzepatide arm, so its average cannot be ranked against SURMOUNT-1. The open-label REDEFINE 4 trial compared the two directly, and CagriSema did not show non-inferiority to tirzepatide.',
       ],
     },
     faqs: [
       { q: 'What is the difference between CagriSema and tirzepatide?', a: 'Tirzepatide is one synthetic molecule that activates two receptors (GIP and GLP-1). CagriSema is a fixed combination of two separate peptides — cagrilintide (an amylin analog) and semaglutide (a GLP-1 agonist). Both aim to exceed semaglutide’s weight loss, by different means: engineering one multi-receptor molecule versus combining two.' },
-      { q: 'Which produces more weight loss?', a: 'REDEFINE 1 followed participants for 68 weeks and SURMOUNT-1 for 72 weeks. Neither trial directly compared CagriSema and tirzepatide, so these results cannot establish which produces greater weight loss.' },
-      { q: 'Is CagriSema FDA-approved?', a: 'No. CagriSema is investigational and in the Phase 3 REDEFINE program. Tirzepatide is FDA-approved as Mounjaro (type 2 diabetes) and Zepbound (weight management).' },
+      { q: 'Which produces more weight loss?', a: 'REDEFINE 1 followed participants for 68 weeks and SURMOUNT-1 for 72 weeks. Neither compared the two drugs. REDEFINE 4 did: over 84 weeks in 809 adults, weight fell by 23.0% with CagriSema and 25.5% with tirzepatide, and CagriSema did not show non-inferiority.' },
+      { q: 'Is CagriSema FDA-approved?', a: 'Yes. The FDA approved it as Glemway on December 17, 2026 for weight management. Tirzepatide is FDA-approved as Mounjaro (type 2 diabetes) and Zepbound (weight management).' },
       { q: 'Why did CagriSema “disappoint” if it beat semaglutide?', a: 'It clearly beat semaglutide and cagrilintide alone, confirming the combination works. The disappointment was relative to expectations — the market had anticipated ~25% weight loss, and ~20.4% fell short of that bar while still being a strong absolute result. This page is a research and educational reference.' },
     ],
     relatedAreas: ['weight-loss'],
@@ -1465,12 +1465,12 @@ export const COMPARISONS: Comparison[] = [
     bSlug: 'retatrutide',
     aName: 'CagriSema',
     bName: 'Retatrutide',
-    aPill: 'Amylin + GLP-1 · investigational',
+    aPill: 'Amylin + GLP-1 · FDA approved',
     bPill: 'Triple agonist · investigational',
     metaTitle:
       'CagriSema vs Retatrutide — Combo vs Triple',
     metaDescription:
-      'Research comparison of CagriSema (cagrilintide + semaglutide) and retatrutide (GIP/GLP-1/glucagon triple agonist) — the two leading next-generation obesity candidates, reached by opposite strategies. ~20% vs ~24%, cross-trial. Cited.',
+      'Research comparison of CagriSema (cagrilintide + semaglutide) and retatrutide (GIP/GLP-1/glucagon triple agonist) — two next-generation obesity drugs built on opposite strategies. ~20% vs ~24%, cross-trial. Cited.',
     keywords: [
       'cagrisema vs retatrutide',
       'retatrutide vs cagrisema',
@@ -1478,7 +1478,7 @@ export const COMPARISONS: Comparison[] = [
       'amylin combination vs triple agonist',
       'novo vs lilly obesity',
     ],
-    updated: '2026-09-01',
+    updated: '2026-12-31',
     breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
     headline: 'the combination versus the triple agonist',
     intro: [
@@ -1490,7 +1490,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Developer', a: 'Novo Nordisk', b: 'Eli Lilly (LY3437943)' },
       { dim: 'Mean weight change in separate trials', a: '−20.4% (REDEFINE 1 · 68 weeks)', b: '−24.2% (Phase 2 · 12 mg · 48 weeks)' },
       { dim: 'Extra vs GLP-1', a: 'Amylin — a separate satiety pathway', b: 'GIP (insulinotropic) + glucagon (energy expenditure, liver fat)' },
-      { dim: 'Approval status', a: 'Investigational (Phase 3 REDEFINE)', b: 'Investigational (Phase 3 TRIUMPH)' },
+      { dim: 'Approval status', a: 'FDA approved (Glemway, December 2026)', b: 'Investigational (Phase 3 TRIUMPH)' },
       { dim: 'Molecular identity', a: 'No single formula — a co-formulation', b: 'Single peptide, ' + catalogMass('retatrutide') },
       { dim: 'Maturity of evidence', a: 'Phase 3 reporting', b: 'Phase 3 results reported in TRIUMPH-4' },
     ],
@@ -1524,18 +1524,18 @@ export const COMPARISONS: Comparison[] = [
     trials: [
       { name: 'REDEFINE 1', arm: 'CagriSema', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change (obesity)', result: '−20.4% vs −3.0% (placebo)', note: 'Beat semaglutide (−14.9%) and cagrilintide (−11.5%) alone' },
       retatrutidePhase2,
-      { name: 'Phase 3 programs', arm: 'REDEFINE (Novo) · TRIUMPH (Lilly)', duration: 'Ongoing', endpoint: 'Confirmatory efficacy/safety', result: 'Reporting — neither FDA-approved', note: 'Head-to-head trials between them have not been run' },
+      { name: 'Phase 3 programs', arm: 'REDEFINE (Novo) · TRIUMPH (Lilly)', duration: 'Ongoing', endpoint: 'Confirmatory efficacy/safety', result: 'CagriSema FDA-approved in December 2026; retatrutide not approved', note: 'Head-to-head trials between them have not been run' },
     ],
     verdict: {
       title: 'What the evidence supports — and what it doesn’t',
       paragraphs: [
-        'REDEFINE 1 compared CagriSema with its components and placebo. The phase 2 retatrutide study compared several doses with placebo. Neither study tested the two investigational compounds against each other.',
+        'REDEFINE 1 compared CagriSema with its components and placebo. The phase 2 retatrutide study compared several doses with placebo. Neither study tested the two against each other.',
       ],
     },
     faqs: [
       { q: 'What is the difference between CagriSema and retatrutide?', a: 'CagriSema is a combination of two peptides — cagrilintide (amylin) and semaglutide (GLP-1). Retatrutide is a single molecule that activates three receptors — GIP, GLP-1, and glucagon. CagriSema adds a separate satiety pathway (amylin); retatrutide adds insulinotropic (GIP) and energy-expenditure/liver-fat (glucagon) mechanisms.' },
       { q: 'Which causes more weight loss?', a: 'REDEFINE 1 measured mean weight change at 68 weeks. The phase 2 retatrutide results shown here are from 48 weeks. Comparing those figures cannot establish which compound produces greater weight loss.' },
-      { q: 'Are either approved?', a: 'No. Both are investigational and in Phase 3 — CagriSema in Novo Nordisk’s REDEFINE program, retatrutide in Eli Lilly’s TRIUMPH program. Neither is FDA-approved.' },
+      { q: 'Are either approved?', a: 'CagriSema is. The FDA approved it as Glemway on December 17, 2026. Retatrutide is still investigational, in Eli Lilly’s Phase 3 TRIUMPH program.' },
       { q: 'What does the glucagon arm give retatrutide that CagriSema lacks?', a: 'Glucagon-receptor agonism is studied for increased energy expenditure and hepatic (liver) fat reduction — effects that neither GLP-1 nor amylin provide directly. CagriSema’s advantage is being buildable from two already well-characterized peptides. This page is a research and educational reference.' },
     ],
     relatedAreas: ['weight-loss'],

@@ -19,9 +19,9 @@ import SourcingHandoff from '@/components/SourcingHandoff'
 const SITE = 'https://americanpeptide.com'
 
 export const metadata: Metadata = {
-  title: 'BPC-157 — Mechanism, Evidence & Synthesis',
+  title: 'BPC-157: What It Is, Mechanism & Evidence',
   description:
-    'Comprehensive research reference for BPC-157 (Body Protective Compound 157) — proposed VEGFR2/nitric-oxide/growth-factor mechanisms, preclinical evidence summary, synthesis quality context, and comparison with TB-500.',
+    'What BPC-157 is derived from, how it is thought to work, and what tendon and human studies show. A plain guide to the evidence, its limits and its US legal status.',
   alternates: { canonical: `${SITE}/bpc-157` },
   keywords: [
     'BPC-157',
@@ -100,9 +100,9 @@ const EVIDENCE_TABLE = [
   },
   {
     context: 'Human clinical evidence',
-    model: '—',
-    finding: 'No controlled human trials completed',
-    quality: 'None',
+    model: '30 people across three studies',
+    finding: 'Symptom improvement reported without a control group; judged poor quality (PMID 42885452)',
+    quality: 'Very low certainty',
   },
 ]
 
@@ -129,7 +129,7 @@ const VS_TB500 = [
   },
   {
     dim: 'Sport status',
-    bpc: 'WADA-prohibited (S2 peptide hormones)',
+    bpc: 'WADA-prohibited (S0 non-approved substances)',
     tb: 'WADA-prohibited (S2)',
   },
   {
@@ -139,7 +139,7 @@ const VS_TB500 = [
   },
   {
     dim: 'Evidence level',
-    bpc: 'Preclinical only',
+    bpc: 'Mostly preclinical; three small uncontrolled human reports',
     tb: 'Preclinical only',
   },
 ]
@@ -154,8 +154,16 @@ const FAQS = [
     a: 'Several mechanisms have been proposed, none fully established in humans. The most cited involve upregulation of the VEGFR2 receptor (promoting angiogenesis), modulation of endothelial nitric-oxide synthase (eNOS), and interactions with PDGF and EGF signaling pathways. These are based on cell-culture and rodent experiments; the operative mechanism in humans, if any, is unknown.',
   },
   {
+    q: 'What is BPC-157 derived from?',
+    a: 'It is a synthetic 15-amino-acid piece of a larger protein, called body protection compound (BPC), that was isolated from human gastric juice. Laboratories make the peptide by chemical synthesis. It is not extracted from stomach fluid.',
+  },
+  {
+    q: 'Does BPC-157 repair tendons?',
+    a: 'It has in rats, not in controlled human studies. In one study, rats with a cut Achilles tendon recovered strength and function better with BPC-157 than with saline (PMID 14554208). A separate group found that it helped rat tendon cells survive stress and migrate (PMID 21030672). Neither result shows that it heals tendons in people.',
+  },
+  {
     q: 'What tissues and conditions has BPC-157 been studied in?',
-    a: 'Preclinical research contexts include tendon and ligament repair (transection and crush models), gastrointestinal protection (ulcer and IBD models), skeletal muscle repair, and angiogenesis. There are no completed, controlled human clinical trials.',
+    a: 'Preclinical research contexts include tendon and ligament repair (transection and crush models), gastrointestinal protection (ulcer and IBD models), skeletal muscle repair, and angiogenesis. Human reports are limited to three small studies without control groups.',
   },
   {
     q: 'How does BPC-157 differ from TB-500?',
@@ -163,7 +171,7 @@ const FAQS = [
   },
   {
     q: 'Is BPC-157 banned in sport?',
-    a: 'Yes — BPC-157 is prohibited by the World Anti-Doping Agency (WADA) under category S2 (Peptide Hormones and Related Substances). This is regardless of whether human efficacy has been established.',
+    a: 'Yes — BPC-157 is prohibited by the World Anti-Doping Agency (WADA) under category S0, non-approved substances. The category covers drugs with no current approval for human therapeutic use.',
   },
   {
     q: 'Why does synthesis quality matter for BPC-157?',
@@ -171,15 +179,15 @@ const FAQS = [
   },
   {
     q: 'Did the FDA approve BPC-157 in 2026?',
-    a: 'No. BPC-157 is not FDA-approved. HHS included BPC-157 acetate in its October 2026 interim enforcement policy for section 503A. That policy has specific conditions and does not add BPC-157 to the final bulks list or establish safety or efficacy.',
+    a: 'No. BPC-157 is not FDA-approved. A final HHS enforcement policy announced on December 23, 2026 covers BPC-157 acetate compounded by state-licensed pharmacies for individual prescriptions, under set conditions. It excludes material labeled “research use only”. The policy does not add BPC-157 to the 503A bulks list or show that it is safe or effective.',
   },
   {
     q: 'Are there completed human clinical trials of BPC-157?',
-    a: 'No published, peer-reviewed randomised controlled trial has reported efficacy for any indication in humans. Early-phase safety work in inflammatory bowel disease has been referenced for years but is not available as a completed randomised trial with published results. The evidence base remains overwhelmingly preclinical, and the regulatory movement in 2026 did not change that — an advisory committee recommendation reflects a judgment about compounding access, not new efficacy data.',
+    a: 'No controlled trial has been published. A 2026 systematic review found three human studies with 30 participants in total: knee injections, bladder instillation for interstitial cystitis, and a two-person intravenous safety pilot. None had a control group, and the reviewers rated the certainty of evidence as very low (PMID 42885452). ClinicalTrials.gov also lists a phase 2 trial in hamstring strain and a phase 1 trial after rotator cuff surgery, without results as of December 2026.',
   },
   {
     q: 'What does the evidence base for BPC-157 look like overall?',
-    a: 'The evidence base is almost entirely preclinical. Studies span multiple tissue contexts and consistently report positive findings in rodent models — which has driven significant research interest — but no controlled human clinical trials have been completed. The translation from rodent to human remains unproven, and any use in humans is outside approved medical practice.',
+    a: 'It is almost entirely preclinical. Rodent studies in several tissues report positive findings, much of it from one research group, but no controlled human trial has been published. The translation from rodent to human remains unproven, and any use in humans is outside approved medical practice.',
   },
 ]
 
@@ -264,7 +272,7 @@ export default function BPC157Page() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.08] px-3 py-1 text-[11px] font-medium text-amber-400">
               <ShieldAlert className="h-3 w-3" />
-              Preclinical only — no human trials
+              Mostly preclinical — no controlled human trials
             </span>
           </div>
           <h1 className="mb-4 mt-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
@@ -276,9 +284,16 @@ export default function BPC157Page() {
           <p className="max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
             Body Protective Compound 157 is a synthetic 15-amino-acid
             peptide derived from a cytoprotective protein in human gastric
-            juice. It is the most studied non-approved tissue-repair research
-            peptide, with a substantial preclinical literature and no
-            completed human clinical trials.
+            juice. Most of its evidence comes from rats and cell cultures.
+            No controlled human trial has been published.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-subtle md:text-base">
+            This guide explains the research. For the sequence, formula, mass
+            and source records, see the{' '}
+            <Link href="/catalog/bpc-157" className="text-accent underline underline-offset-4">
+              BPC-157 data record
+            </Link>
+            .
           </p>
           <ThemeByline page="bpc-157" />
         </div>
@@ -316,8 +331,11 @@ export default function BPC157Page() {
                 <p>
                   It is not approved by the FDA or any major regulatory
                   agency for any indication. It is prohibited by the World
-                  Anti-Doping Agency (WADA). Its status in the compounding
-                  pharmacy context has been contested.
+                  Anti-Doping Agency (WADA).{' '}
+                  <a href="#compounding" className="text-accent underline underline-offset-4">
+                    Its US compounding status
+                  </a>{' '}
+                  changed in December 2026.
                 </p>
               </div>
             </section>
@@ -359,7 +377,7 @@ export default function BPC157Page() {
                 Evidence summary
               </h2>
               <p className="mb-5 text-xs text-ink-subtle">
-                All completed studies are in cell or animal models
+                Mostly cell and animal models. The human reports are small and uncontrolled.
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] text-sm">
@@ -384,7 +402,7 @@ export default function BPC157Page() {
                         <td className="py-3">
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                              row.quality === 'None'
+                              row.quality === 'Very low certainty'
                                 ? 'bg-red-500/10 text-red-400'
                                 : 'bg-amber-500/10 text-amber-400'
                             }`}
@@ -396,6 +414,47 @@ export default function BPC157Page() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+            </section>
+
+            {/* Tendon repair */}
+            <section>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                BPC-157 and tendon repair
+              </h2>
+              <div className="space-y-4 text-sm leading-relaxed text-ink/65">
+                <p>
+                  Tendon injury is one of the most cited uses in BPC-157
+                  research. In a{' '}
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/14554208/" className="text-accent underline underline-offset-4">
+                    2003 study
+                  </a>
+                  , rats with a cut Achilles tendon regained more strength and
+                  limb function with daily BPC-157 than with saline over 14
+                  days. A{' '}
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/21030672/" className="text-accent underline underline-offset-4">
+                    later study by a different group
+                  </a>{' '}
+                  found that it helped rat tendon cells survive stress and
+                  migrate, but did not directly make them multiply.
+                </p>
+                <p>
+                  Human evidence is thin. A{' '}
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/42885452/" className="text-accent underline underline-offset-4">
+                    2026 systematic review
+                  </a>{' '}
+                  found one study of joint injections, in 16 people with knee
+                  pain and no control group, and no completed tendon trial. Two
+                  registered trials cover related injuries:{' '}
+                  <a href="https://clinicaltrials.gov/study/NCT07437547" className="text-accent underline underline-offset-4">
+                    hamstring strain
+                  </a>{' '}
+                  (phase 2) and{' '}
+                  <a href="https://clinicaltrials.gov/study/NCT07803250" className="text-accent underline underline-offset-4">
+                    recovery after rotator cuff surgery
+                  </a>{' '}
+                  (phase 1).
+                </p>
               </div>
             </section>
 
@@ -476,8 +535,9 @@ export default function BPC157Page() {
             </section>
 
             <CompoundingStatus
+              id="compounding"
               slugs={['bpc-157', 'tb-500', 'kpv', 'ghk-cu']}
-              intro="The October 2026 HHS policy covers specific forms of BPC-157, TB-500 and KPV under limited conditions. FDA evaluates GHK-Cu separately by route."
+              intro="A final HHS enforcement policy announced on December 23, 2026 covers specific forms of BPC-157, TB-500 and KPV. It applies only to state-licensed pharmacies that meet its conditions, and it excludes material labeled “research use only”. FDA evaluates GHK-Cu separately by route."
             />
 
             <SourcingHandoff page="bpc-157" />
@@ -507,7 +567,7 @@ export default function BPC157Page() {
 
             {/* Disclaimer */}
             <ThemeDisclaimer
-              note="BPC-157 is not approved for any medical use. The evidence base is preclinical; controlled human efficacy data do not exist."
+              note="BPC-157 is not approved for any medical use. The evidence base is preclinical; no controlled human trial has been published."
             />
           </div>
 

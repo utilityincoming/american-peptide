@@ -101,4 +101,4 @@ Retrieved 2026-12-10; 40 of 5829 results, Best Match order. Not yet attached to 
 [^2]: The Saxenda and generic liraglutide labels state 3751.2 Da. The average mass of C172H265N43O51 with IUPAC standard atomic weights is 3751.26; the label rounds from a different atomic-weight table.
 [^3]: Not yet verified against a primary source. Catalog annotation: Lys26 palmitoylated, Arg34.
 [^4]: Terminal state not verified against a primary source.
-[^5]: FDA lists liraglutide injection presentations with current shortage status. Availability varies by presentation. Check the current FDA record before relying on this snapshot. Reviewed 2026-12-13.
+[^5]: FDA lists liraglutide injection presentations with current shortage status. Availability varies by presentation. Check the current FDA record before relying on this snapshot. Reviewed 2026-12-31.

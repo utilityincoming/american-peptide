@@ -641,6 +641,12 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               <p className="text-body text-ink wrap-anywhere">
                 {peptide.description}
               </p>
+              {peptide.slug === 'bpc-157' && (
+                <p className="mt-3 text-body text-ink-muted">
+                  This page holds the data record. For how BPC-157 is thought to work and what the studies show, read the{' '}
+                  <Link className="text-accent underline underline-offset-4" href="/bpc-157">BPC-157 guide</Link>.
+                </p>
+              )}
             </Block>
 
             <ProfileComparisons peptide={peptide} guides={headToHeads}
@@ -651,9 +657,6 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 <EvidenceLine record={evidenceSnapshot(record)} />
                 {atlasSlug && <Link className="reference-link mt-3" href={'/research-atlas?compound=' + atlasSlug}>Explore {peptide.name} in the atlas</Link>}
                 <p className="mt-2 text-sm text-ink-muted">Counts cover the saved records only. Registration and phase do not establish efficacy.</p>
-                {peptide.slug === 'bpc-157' && (
-                  <Link className="reference-link mt-3" href="/bpc-157">BPC-157 guide to mechanism and evidence</Link>
-                )}
                 {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
                   <Link className="reference-link mt-3" href="/thymosin-beta-4">How thymosin β4 differs from the TB-500 fragment</Link>
                 )}

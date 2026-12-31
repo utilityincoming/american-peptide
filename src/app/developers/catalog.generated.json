@@ -3,7 +3,7 @@
   "license": "CC BY 4.0",
   "attribution": "AmericanPeptide.com",
   "documentation": "https://americanpeptide.com/developers",
-  "generated": "2026-12-14T00:38:21.118Z",
+  "generated": "2026-12-31T22:52:35.847Z",
   "filters": {
     "category": null,
     "area": "weight-loss",
@@ -114,7 +114,7 @@
       "label": "Peptide Hormone Synthesis"
     }
   ],
-  "count": 4,
+  "count": 5,
   "peptides": [
     {
       "slug": "semaglutide",
@@ -300,6 +300,83 @@
       "uniprotId": null,
       "fdaApproved": true,
       "url": "https://americanpeptide.com/catalog/tirzepatide"
+    },
+    {
+      "slug": "cagrisema",
+      "name": "CagriSema",
+      "aliases": [
+        "Cagrilintide/semaglutide",
+        "cagrilintide + semaglutide"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "categoryLabels": [
+        "Metabolic"
+      ],
+      "researchAreas": [
+        "Obesity",
+        "Type 2 diabetes",
+        "Combination metabolic therapy",
+        "Cardiovascular outcomes"
+      ],
+      "researchAreaGuides": [
+        {
+          "slug": "weight-loss",
+          "label": "Weight Loss & Metabolic Health",
+          "url": "https://americanpeptide.com/research-areas/weight-loss"
+        }
+      ],
+      "shortDescription": "Novo Nordisk’s fixed once-weekly combination of cagrilintide (amylin) + semaglutide (GLP-1) — 20.4%–22.7% mean weight loss in Phase 3, FDA-approved as Glemway in December 2026.",
+      "description": "CagriSema is not a single molecule but a fixed-dose combination of two peptides already in this catalog: cagrilintide, a long-acting amylin analog, and semaglutide, the GLP-1 agonist. Novo Nordisk pairs two distinct satiety pathways in one once-weekly injection. The Phase 3 REDEFINE program reported 20.4%–22.7% mean weight reduction at 68 weeks (NEJM 2025), and the FDA approved the combination as Glemway on December 17, 2026.",
+      "background": [
+        "CagriSema is a combination product, and that is the whole point of it. Rather than engineer a single peptide that hits several receptors — the multi-agonist route taken by tirzepatide and retatrutide — Novo Nordisk co-formulates two of its existing peptides: the amylin analog cagrilintide and the GLP-1 agonist semaglutide. Both suppress appetite, but through different receptor systems (amylin/calcitonin complexes versus the GLP-1 receptor), so combining them is studied for additive weight effect from a single weekly injection.",
+        "The Phase 3 REDEFINE program delivered the largest data package ever assembled for a combination obesity therapy. REDEFINE-1 (Garvey et al., NEJM 2025, NCT05567796) reported 20.4% mean weight reduction at 68 weeks regardless of adherence — 22.7% among participants who stayed on treatment — versus 3.0% on placebo, with 40.4% of adherent participants losing ≥25% of body weight and 23.1% losing ≥30%. REDEFINE-2 (NEJM 2025), in adults with overweight/obesity and type 2 diabetes, reported −13.7% versus −3.4% placebo. REDEFINE-3, a cardiovascular-outcomes trial, is ongoing. REDEFINE 4 (2026) then tested it directly against tirzepatide in an open-label trial of 809 adults over 84 weeks: CagriSema reduced mean body weight by 23.0% against 25.5% for tirzepatide (20.2% versus 23.6% under the treatment-regimen estimand) and did not meet its primary endpoint of non-inferiority.",
+        "Because it is a co-formulation, CagriSema has no molecular formula or sequence of its own — its properties are those of its two components, each documented on its own monograph here. The FDA approved it as Glemway on December 17, 2026 (NDA 220573), for reducing excess body weight and maintaining the reduction long term in adults with obesity, or with overweight and a weight-related condition. Novo Nordisk describes it as the only approved weight-management therapy that combines a GLP-1 and an amylin analog, and planned a US launch in early January 2027. Novo’s single-molecule successor, amycretin, pursues the same two pathways in one peptide."
+      ],
+      "keyResearch": [
+        "Two-pathway combination — pairs semaglutide (GLP-1) with cagrilintide (amylin) to engage two distinct satiety systems in one weekly injection.",
+        "REDEFINE-1 (NEJM 2025) — 20.4% mean weight reduction at 68 weeks (22.7% with treatment adherence) versus 3.0% placebo; ~40% of adherent participants lost ≥25%, and ~23% lost ≥30%.",
+        "REDEFINE-2 (NEJM 2025) — −13.7% versus −3.4% placebo in adults with type 2 diabetes; half of participants with obesity crossed below the obesity BMI threshold in REDEFINE-1.",
+        "Not a single molecule — a fixed-dose co-formulation; its chemistry is that of its two component peptides, each catalogued separately here.",
+        "REDEFINE 4 (2026, open-label, n=809, 84 weeks) — 23.0% versus 25.5% for tirzepatide (20.2% versus 23.6% treatment-regimen); non-inferiority not met.",
+        "Regulatory status — FDA-approved as Glemway on December 17, 2026 (NDA 220573). Its own effect on cardiovascular events has not been established; the outcomes trial (REDEFINE-3) is ongoing."
+      ],
+      "faqs": [
+        {
+          "q": "What is CagriSema?",
+          "a": "CagriSema is Novo Nordisk’s fixed once-weekly combination of two peptides — cagrilintide (an amylin analog) and semaglutide (a GLP-1 agonist) — for weight management, sold as Glemway. Phase 3 reported 20.4%–22.7% mean weight reduction at 68 weeks. The FDA approved it on December 17, 2026."
+        },
+        {
+          "q": "How much weight do people lose on CagriSema?",
+          "a": "REDEFINE-1 (NEJM 2025): 20.4% mean at 68 weeks regardless of adherence, 22.7% among those who stayed on treatment, versus 3.0% placebo. About 40% of adherent participants lost ≥25% of body weight and 23% lost ≥30%. REDEFINE-2 (with type 2 diabetes): 13.7% versus 3.4%. Trial means, not individual predictions."
+        },
+        {
+          "q": "Is CagriSema a single peptide?",
+          "a": "No — it is a co-formulation of two separate peptides (cagrilintide and semaglutide), each with its own monograph here, so it has no single molecular formula or sequence."
+        },
+        {
+          "q": "How does CagriSema compare with tirzepatide and retatrutide?",
+          "a": "Tirzepatide is one molecule hitting two receptors (GIP + GLP-1, ~22.5% mean weight loss in SURMOUNT-1); retatrutide is one molecule hitting three (adds glucagon, ~28.7% in its first Phase 3 readout). CagriSema reaches a similar range by combining two molecules (GLP-1 + amylin) instead. The one direct comparison, REDEFINE 4 (2026), reported 23.0% for CagriSema against 25.5% for tirzepatide and did not show non-inferiority; there is no head-to-head against retatrutide."
+        },
+        {
+          "q": "What are the side effects of CagriSema?",
+          "a": "In REDEFINE trials the most common adverse events were gastrointestinal — nausea, vomiting, diarrhea, constipation — mostly during dose escalation and mostly mild to moderate, consistent with both component classes. This page is a research reference, not medical advice."
+        },
+        {
+          "q": "Is CagriSema FDA approved, and what is its brand name?",
+          "a": "Yes. The FDA approved CagriSema on December 17, 2026 under the brand name Glemway (NDA 220573). Novo Nordisk said it expected US availability in early January 2027. The approval covers Glemway only, not vials sold as CagriSema or cagrilintide."
+        }
+      ],
+      "mechanism": "Co-agonism across two complementary satiety systems: semaglutide activates the GLP-1 receptor while cagrilintide activates amylin and calcitonin receptor complexes — additive appetite suppression and slowed gastric emptying from one weekly injection.",
+      "molecularWeight": null,
+      "molecularFormula": null,
+      "sequence": null,
+      "cas": null,
+      "pubchemCid": null,
+      "uniprotId": null,
+      "fdaApproved": true,
+      "url": "https://americanpeptide.com/catalog/cagrisema"
     },
     {
       "slug": "liraglutide",

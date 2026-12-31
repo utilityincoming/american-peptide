@@ -8,6 +8,12 @@ import type { Faq } from '@/lib/faqs'
 // water volume, insulin-syringe units, per-compound applicability).
 export const RECON_FAQS: Faq[] = [
   {
+    id: 'how-to-calculate',
+    question: 'How do I calculate peptide reconstitution?',
+    answer:
+      'Divide the peptide in the vial (mg) by the liquid you add (mL). The result is the concentration in mg/mL. For example, 5 mg mixed with 2 mL gives 2.5 mg/mL, or 2,500 mcg/mL. To find the volume that holds a given amount, divide that amount by the concentration.',
+  },
+  {
     id: 'bac-water-amount',
     question: 'How much bacteriostatic water should I add to a peptide vial?',
     answer:
@@ -26,6 +32,18 @@ export const RECON_FAQS: Faq[] = [
     answer:
       'Yes. The math is the same for any lyophilized peptide supplied by vial weight — semaglutide, tirzepatide, retatrutide, BPC-157, TB-500, and the rest — because reconstitution is just peptide mass divided by the water you add. Enter the vial size in mg and your dose in mcg, and it handles the conversion.',
     cta: { label: 'Browse the peptide catalog', href: '/catalog' },
+  },
+  {
+    id: 'semaglutide-10mg',
+    question: 'How does the water volume change a 10 mg semaglutide vial?',
+    answer:
+      'Adding 1 mL gives 10 mg/mL, 2 mL gives 5 mg/mL and 3 mL gives about 3.33 mg/mL. The vial still holds 10 mg in every case. These are laboratory figures, not dosing instructions. Approved semaglutide injections come ready-mixed and are never reconstituted.',
+  },
+  {
+    id: 'dilute',
+    question: 'How do I dilute a peptide solution to a lower concentration?',
+    answer:
+      'Use C1 × V1 = C2 × V2. Multiply the concentration you want by the final volume, then divide by the concentration you have. That is the volume of stock to use, and diluent makes up the rest. For 1 mL at 1 mg/mL from a 5 mg/mL stock, use 0.2 mL of stock and 0.8 mL of diluent.',
   },
   {
     id: 'bac-vs-sterile-water',

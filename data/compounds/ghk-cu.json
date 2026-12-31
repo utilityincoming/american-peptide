@@ -47,8 +47,8 @@
     "value": "route-specific",
     "detail": "FDA lists GHK-Cu in 503A Category 1 only for non-injectable routes. The nomination for injectable use was withdrawn. Category 1 indicates ongoing evaluation.",
     "since": "2026-05-14",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
     "source": "https://www.fda.gov/media/94155/download"
   },
   "trials": {

@@ -1,22 +1,23 @@
 // U.S. peptide compounding, board, and pharmacy-shipping tracker.
 //
 // Informational snapshot for the /status dashboard. Federal entries follow the
-// same distinctions as lib/regulatory-503a.ts: an HHS interim policy is not FDA
-// approval, Category 1 is not a final bulks-list rule, and shortage resolution
+// same distinctions as lib/regulatory-503a.ts: an HHS enforcement policy is not
+// FDA approval, a proposed rule is not a final one, Category 1 is not a final bulks-list rule, and shortage resolution
 // restores copy restrictions. State rows are licensing and board postures, not
 // legal advice. Citation URLs point at the issuing agency or a placeholder
 // marked for independent verification.
 
-export const STATUS_VERIFIED = '2026-12-13'
+export const STATUS_VERIFIED = '2026-12-31'
 export const STATUS_VERIFIED_LABEL = 'Dec 2026'
 
 export type StatusTone = 'permitted' | 'conditional' | 'restricted' | 'unverified'
 
 export type FederalPathway =
   | 'fda-approved'
-  | 'hhs-oct-2026'
+  | 'hhs-policy'
   | 'category-1'
   | 'category-2'
+  | 'proposed-exclusion'
   | 'shortage-ended'
   | 'ineligible'
   | 'ruo'
@@ -29,7 +30,7 @@ export type BoardPosture =
 export type DirectoryFilter =
   | 'all'
   | 'fda-approved'
-  | 'hhs-oct-2026'
+  | 'hhs-policy'
   | 'category-1'
   | 'restricted'
 
@@ -129,17 +130,31 @@ export const POSTURE_LABEL: Record<BoardPosture, string> = {
 
 export const FEDERAL_LABEL: Record<FederalPathway, string> = {
   'fda-approved': 'FDA Approved',
-  'hhs-oct-2026': 'HHS Oct 2026 Policy',
+  'hhs-policy': 'HHS 503A Policy',
   'category-1': 'Category 1',
   'category-2': 'Category 2',
+  'proposed-exclusion': 'Proposed Off List',
   'shortage-ended': 'Shortage Ended',
   ineligible: 'Ineligible',
   ruo: 'RUO / Unapproved',
 }
 
+// HHS's own PDFs refuse automated requests. The substances and conditions follow
+// McDermott's analysis of the final policy; the routes are those of the October
+// 2026 Appendix B and still need checking against the final text.
+const HHS_FINAL: SourceRef = {
+  label: 'McDermott Will & Schulte — Final HHS peptide policy',
+  url: 'https://www.mcdermottlaw.com/insights/hhs-finalizes-enforcement-discretion-policy-for-503a-peptide-compounding-by-pharmacies/',
+}
+
 const HHS_APPENDIX_B: SourceRef = {
-  label: 'HHS — Interim peptide policy, Appendix B',
+  label: 'HHS — October 2026 interim policy, Appendix B',
   url: 'https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf',
+}
+
+const FDA_PROPOSED_RULE: SourceRef = {
+  label: 'FDA — Proposed 503A bulks list rule',
+  url: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound',
 }
 
 const FDA_CAT1: SourceRef = {
@@ -174,20 +189,46 @@ function hhsPeptide(
 ): PeptideRule {
   return {
     ...partial,
-    federalStatus: 'hhs-oct-2026',
-    federalLabel: 'HHS Oct 2026 Policy',
+    federalStatus: 'hhs-policy',
+    federalLabel: 'HHS 503A Policy',
     eligible503A: true,
     eligible503B: false,
     patientSpecificRx: true,
     shipping: { coldChain: COLD_LYO, carriers: CARRIER_RX },
     source: {
-      ...HHS_APPENDIX_B,
-      effectiveDate: '2026-10-30',
+      ...HHS_FINAL,
+      effectiveDate: '2026-12-23',
       reason:
-        'HHS Appendix B names this form for interim 503A enforcement discretion under specified conditions. The listing is not FDA approval and does not add the substance to the final 503A bulks list.',
+        'The final HHS policy covers this form when a state-licensed pharmacy meets its conditions. It is not FDA approval and does not add the substance to the 503A bulks list. The route shown is from the October 2026 Appendix B; check the current HHS policy for route limits.',
     },
-    lastUpdated: '2026-10-30',
-    directoryTags: ['hhs-oct-2026'],
+    lastUpdated: '2026-12-23',
+    directoryTags: ['hhs-policy'],
+  }
+}
+
+function proposedOffList(
+  partial: Pick<PeptideRule, 'id' | 'name' | 'form' | 'route'> & { substances: string; vote: string; note?: string },
+): PeptideRule {
+  const { substances, vote, note, ...rest } = partial
+  return {
+    ...rest,
+    salt: partial.form,
+    displayLabel: `${partial.name} (Compounded)`,
+    federalStatus: 'proposed-exclusion',
+    federalLabel: 'Proposed Off List',
+    allowedFormRoute: `FDA proposes not to include ${substances} on the 503A bulks list. It is not on the list today.`,
+    eligible503A: false,
+    eligible503B: false,
+    patientSpecificRx: false,
+    caveat: `This is a proposed rule, not a final one. Comments close February 16, 2027.${note ? ` ${note}` : ''}`,
+    shipping: { coldChain: COLD_LYO, carriers: CARRIER_RX },
+    source: {
+      ...FDA_PROPOSED_RULE,
+      effectiveDate: '2026-12-15',
+      reason: `FDA’s advisory committee voted against inclusion on ${vote}, and FDA proposed the same outcome on December 15, 2026. The final HHS enforcement policy does not cover this substance.`,
+    },
+    lastUpdated: '2026-12-15',
+    directoryTags: ['restricted'],
   }
 }
 
@@ -199,7 +240,7 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     salt: 'Acetate',
     route: 'SubQ / Oral',
     displayLabel: 'BPC-157 (Acetate - SubQ/Oral)',
-    allowedFormRoute: 'BPC-157 acetate, subcutaneous or oral, under the HHS interim 503A conditions.',
+    allowedFormRoute: 'BPC-157 acetate under the final HHS 503A conditions. Route tracked from the October 2026 appendix: subcutaneous or oral.',
     caveat: 'HHS discretion covers the acetate form only. Other salts, research-chemical vials, and 503B office-stock are outside the policy.',
   }),
   hhsPeptide({
@@ -209,7 +250,7 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     salt: 'Acetate',
     route: 'SubQ',
     displayLabel: 'TB-500 (Acetate - SubQ)',
-    allowedFormRoute: 'TB-500 acetate, subcutaneous, under the HHS interim 503A conditions.',
+    allowedFormRoute: 'TB-500 acetate under the final HHS 503A conditions. Route tracked from the October 2026 appendix: subcutaneous.',
     caveat: 'TB-500 is not an FDA-approved drug. Discretion is limited to the named acetate form and 503A patient-specific compounding.',
   }),
   hhsPeptide({
@@ -219,8 +260,8 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     salt: 'Free base',
     route: 'Intranasal',
     displayLabel: 'Semax (Free Base - Intranasal)',
-    allowedFormRoute: 'Semax free base, intranasal, under the HHS interim 503A conditions.',
-    caveat: 'The interim policy names the free base and intranasal route. Injectable or salt forms are not covered by Appendix B.',
+    allowedFormRoute: 'Semax free base under the final HHS 503A conditions. Route tracked from the October 2026 appendix: intranasal.',
+    caveat: 'The policy covers the free base, not its salts. An analysis of the final policy notes that its syringe-only device rule is hard to square with intranasal use.',
   }),
   hhsPeptide({
     id: 'mots-c-acetate',
@@ -229,7 +270,7 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     salt: 'Acetate',
     route: 'SubQ',
     displayLabel: 'MOTS-c (Acetate - SubQ)',
-    allowedFormRoute: 'MOTS-c acetate, subcutaneous, under the HHS interim 503A conditions.',
+    allowedFormRoute: 'MOTS-c acetate under the final HHS 503A conditions. Route tracked from the October 2026 appendix: subcutaneous.',
     caveat: 'MOTS-c remains unapproved. 503A compounding still needs a patient-specific prescription and a licensed pharmacy.',
   }),
   hhsPeptide({
@@ -239,7 +280,7 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     salt: 'Acetate',
     route: 'Topical / Oral',
     displayLabel: 'KPV (Acetate - Topical/Oral)',
-    allowedFormRoute: 'KPV acetate, topical or oral, under the HHS interim 503A conditions.',
+    allowedFormRoute: 'KPV acetate under the final HHS 503A conditions. Route tracked from the October 2026 appendix: topical or oral.',
     caveat: 'Injectable KPV is outside the named topical/oral routes in this tracker snapshot.',
   }),
   hhsPeptide({
@@ -249,7 +290,7 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     salt: 'Acetate',
     route: 'SubQ',
     displayLabel: 'Epitalon (Acetate - SubQ)',
-    allowedFormRoute: 'Epitalon acetate, subcutaneous, under the HHS interim 503A conditions.',
+    allowedFormRoute: 'Epitalon acetate under the final HHS 503A conditions. Route tracked from the October 2026 appendix: subcutaneous.',
     caveat: 'Epitalon is unapproved. The HHS listing does not authorize research-chemical sales labeled for human use.',
   }),
   {
@@ -298,6 +339,12 @@ export const PEPTIDE_RULES: PeptideRule[] = [
     lastUpdated: '2026-05-14',
     directoryTags: ['restricted'],
   },
+  proposedOffList({ id: 'ipamorelin-compounded', name: 'Ipamorelin', form: 'Free base / acetate', route: 'Any', substances: 'ipamorelin (free base) or ipamorelin acetate', vote: 'October 29, 2024' }),
+  proposedOffList({ id: 'cjc-1295-compounded', name: 'CJC-1295', form: 'All reviewed forms, with and without DAC', route: 'Any', substances: 'any of the five CJC-1295 forms it reviewed, with or without DAC,', vote: 'December 4, 2024' }),
+  proposedOffList({ id: 'aod-9604-compounded', name: 'AOD-9604', form: 'Free base / acetate', route: 'Any', substances: 'AOD-9604 (free base) or AOD-9604 acetate', vote: 'December 4, 2024' }),
+  proposedOffList({ id: 'thymosin-alpha-1-compounded', name: 'Thymosin alpha-1', form: 'Free base / acetate', route: 'Any', substances: 'thymosin alpha-1 (free base) or thymosin alpha-1 acetate', vote: 'December 4, 2024' }),
+  proposedOffList({ id: 'kisspeptin-10-compounded', name: 'Kisspeptin-10', form: 'Kisspeptin-10', route: 'Any', substances: 'kisspeptin-10', vote: 'October 29, 2024' }),
+  proposedOffList({ id: 'mk-677-compounded', name: 'MK-677 (ibutamoren)', form: 'Mesylate', route: 'Oral', substances: 'ibutamoren mesylate', vote: 'October 29, 2024', note: 'MK-677 is a small molecule, not a peptide.' }),
   {
     id: 'semaglutide-approved',
     name: 'Semaglutide',
@@ -611,14 +658,14 @@ const KEY_STATES: Record<string, Partial<StateRule> & Pick<StateRule, 'code'>> =
     licensingNotes: [
       'Kentucky requires a nonresident pharmacy permit to ship prescriptions into the Commonwealth.',
       'Sterile compounding into Kentucky is tracked as requiring sterile authorization.',
-      'November 2026 Board of Pharmacy action restricts HHS-policy peptides even where the federal interim policy would otherwise apply.',
+      'November 2026 Board of Pharmacy action restricts HHS-policy peptides even where the federal HHS policy would otherwise apply.',
     ],
     boardActions: [
       {
         date: '2026-11-12',
         title: 'Board of Pharmacy restriction on HHS-policy peptides',
         detail:
-          'Kentucky’s November 2026 board update is tracked as restricting compounding and shipment of the six HHS Appendix B peptides into Kentucky pending further board action. Verify the current board notice before relying on this snapshot.',
+          'Kentucky’s November 2026 board update is tracked as restricting compounding and shipment of the six HHS-policy peptides into Kentucky pending further board action. Verify the current board notice before relying on this snapshot.',
       },
     ],
     peptideOverrides: Object.fromEntries(
@@ -630,7 +677,7 @@ const KEY_STATES: Record<string, Partial<StateRule> & Pick<StateRule, 'code'>> =
             badge: 'State Board Restricted',
             where:
               'Kentucky Board of Pharmacy’s November 2026 update is tracked as restricting these HHS-policy peptides. A nonresident pharmacy permit and sterile authorization still apply to any other Rx shipment.',
-            why: 'State board restriction dated 2026-11-12 overrides the federal HHS interim pathway for Kentucky destinations in this tracker.',
+            why: 'State board restriction dated 2026-11-12 overrides the federal HHS pathway for Kentucky destinations in this tracker.',
           },
         ],
       ),
@@ -683,7 +730,7 @@ const KEY_STATES: Record<string, Partial<StateRule> & Pick<StateRule, 'code'>> =
         date: '2026-07-09',
         title: 'Nonresident sterile authorization confirmed as a shipping check',
         detail:
-          'Ohio is tracked as requiring sterile authorization for out-of-state sterile compounds. No Ohio board restriction on the HHS Appendix B peptides is recorded in this December 2026 snapshot.',
+          'Ohio is tracked as requiring sterile authorization for out-of-state sterile compounds. No Ohio board restriction on the HHS-policy peptides is recorded in this December 2026 snapshot.',
       },
     ],
   },
@@ -697,12 +744,32 @@ export const STATE_RULES: StateRule[] = US_STATES.map(({ code, name }) => {
 
 export const CHANGELOG: ChangelogEvent[] = [
   {
+    id: 'hhs-final-dec-2026',
+    date: '2026-12-23',
+    scope: 'federal',
+    title: 'HHS finalizes its enforcement policy for six peptides',
+    summary:
+      'The final policy keeps the six peptides from October but covers state-licensed pharmacies only, not physicians or federal facilities. It adds sourcing, reporting and labeling conditions, and excludes material labeled “research use only”. It can be revisited at any time and is not FDA approval. HHS announced it at 91 FR 85409.',
+    peptides: ['bpc-157-acetate', 'tb-500-acetate', 'semax-free-base', 'mots-c-acetate', 'kpv-acetate', 'epitalon-acetate'],
+    source: HHS_FINAL,
+  },
+  {
+    id: 'fda-503a-proposed-dec-2026',
+    date: '2026-12-15',
+    scope: 'federal',
+    title: 'FDA proposes keeping ipamorelin, CJC-1295 and others off the 503A list',
+    summary:
+      'The proposed rule would leave 17 substances off the 503A bulks list, including forms of ipamorelin, CJC-1295, AOD-9604, thymosin alpha-1 and kisspeptin-10, plus MK-677. It would add oral melatonin and oral 5-HTP. Comments close February 16, 2027.',
+    peptides: ['ipamorelin-compounded', 'cjc-1295-compounded', 'aod-9604-compounded', 'thymosin-alpha-1-compounded', 'kisspeptin-10-compounded', 'mk-677-compounded'],
+    source: FDA_PROPOSED_RULE,
+  },
+  {
     id: 'hhs-oct-2026',
     date: '2026-10-30',
     scope: 'federal',
     title: 'HHS interim enforcement discretion for six peptides',
     summary:
-      'HHS Appendix B names BPC-157 acetate, TB-500 acetate, Semax free base, MOTS-c acetate, KPV acetate, and epitalon acetate for interim 503A enforcement discretion under specified form and route conditions. The policy is not FDA approval.',
+      'HHS Appendix B names BPC-157 acetate, TB-500 acetate, Semax free base, MOTS-c acetate, KPV acetate, and epitalon acetate for interim 503A enforcement discretion under specified form and route conditions. A final policy followed on December 23, 2026.',
     peptides: ['bpc-157-acetate', 'tb-500-acetate', 'semax-free-base', 'mots-c-acetate', 'kpv-acetate', 'epitalon-acetate'],
     source: HHS_APPENDIX_B,
   },
@@ -829,10 +896,11 @@ export function federalTone(status: FederalPathway): StatusTone {
   switch (status) {
     case 'fda-approved':
       return 'permitted'
-    case 'hhs-oct-2026':
+    case 'hhs-policy':
     case 'category-1':
       return 'conditional'
     case 'category-2':
+    case 'proposed-exclusion':
     case 'shortage-ended':
     case 'ineligible':
       return 'restricted'
@@ -845,12 +913,14 @@ export function federalBadge(peptide: PeptideRule): string {
   switch (peptide.federalStatus) {
     case 'fda-approved':
       return 'FDA Approved'
-    case 'hhs-oct-2026':
+    case 'hhs-policy':
       return 'Conditional (503A Only)'
     case 'category-1':
       return 'Conditional (Category 1)'
     case 'category-2':
       return 'Category 2 Restricted'
+    case 'proposed-exclusion':
+      return 'Not on 503A List'
     case 'shortage-ended':
       return 'Shortage Ended — Copies Restricted'
     case 'ineligible':
@@ -873,7 +943,7 @@ function defaultWhere(state: StateRule): string {
 
 function defaultWho(peptide: PeptideRule, state: StateRule): string {
   const facility = peptide.eligible503A
-    ? '503A patient-specific compounding is the tracked federal pathway; 503B office-stock is not covered.'
+    ? '503A patient-specific compounding by a licensed pharmacy is the tracked federal pathway; 503B office-stock is not covered.'
     : peptide.federalStatus === 'fda-approved'
       ? 'Dispense the FDA-approved product through a licensed pharmacy. Compounding a copy is a different legal question.'
       : 'Neither 503A nor 503B is tracked as an eligible compounding pathway for this entry.'

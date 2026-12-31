@@ -88,7 +88,7 @@ const Approval = z.strictObject({
 })
 
 export const COMPOUNDING_VALUES = [
-  'interim-policy',
+  'hhs-policy',
   'outside-policy',
   'route-specific',
   'current-shortage',
@@ -99,6 +99,7 @@ export const COMPOUNDING_VALUES = [
   'removed-pending-rulemaking',
   'pcac-recommended',
   'pcac-declined',
+  'proposed-exclusion',
   'approved-drug',
   'not-nominated',
 ] as const

@@ -44,8 +44,8 @@
   "compoundingStatus": {
     "value": "discontinued-product",
     "detail": "Drugs@FDA lists all Geref products under NDA 019863 and NDA 020443 as discontinued. This marketing status alone does not determine 503A eligibility.",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
     "source": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA019863+OR+application_number:NDA020443&limit=2"
   },
   "trials": {

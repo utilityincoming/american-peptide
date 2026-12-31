@@ -602,7 +602,7 @@ export const introductions = new Map<string, Introduction>([
   }],
   ['cagrilintide', {
     family: 'Long-acting amylin analogue',
-    summary: 'Researchers study cagrilintide in relation to appetite and body weight, both alone and in combination with semaglutide.',
+    summary: 'Cagrilintide mimics amylin, a hormone that signals fullness. It is not a GLP-1, but researchers often study it with semaglutide.',
     study: 'Human trial',
     evidence: 'A 26-week phase 2 trial compared changes in body weight across groups receiving cagrilintide, liraglutide or placebo.',
     pmid: '34798060',

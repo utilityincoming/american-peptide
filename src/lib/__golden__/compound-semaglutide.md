@@ -101,4 +101,4 @@ Retrieved 2026-12-10; 40 of 6098 results, Best Match order. Not yet attached to 
 [^1]: Corroborated by FDA label (DailyMed).
 [^2]: Repository value; PubChem also lists 250685-44-0, 910467-59-3.
 [^3]: Notation: One-letter; Aib written as A. Modification positions per the FDA label; residue composition verified against the PubChem molecular formula. Corroborated by FDA label (DailyMed).
-[^4]: FDA resolved the semaglutide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products. Reviewed 2026-12-13.
+[^4]: FDA resolved the semaglutide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products. Reviewed 2026-12-31.
