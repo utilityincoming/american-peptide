@@ -11,6 +11,7 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
+import ScoreEvidence from './ScoreEvidence'
 import EvidenceMatrix, { type Entry } from './EvidenceMatrix'
 import {
   vendorsRanked,
@@ -132,8 +133,8 @@ function indexEntry(v: Vendor): Entry {
       'Certificate of analysis (COA)': signalEvidence(v, 'coaOnFile'),
       'Batch COAs': signalEvidence(v, 'perBatchTesting'),
       'COA lookup': COA_LOOKUP[v.id] || 'Undocumented',
-      'Reship policy': signalEvidence(v, 'reshipPolicy'),
-      'Refund policy': signalEvidence(v, 'refundPolicy'),
+      'Reship policy': v.trust.reshipPolicy ? signalEvidence(v, 'reshipPolicy') : 'No points',
+      'Refund policy': v.trust.refundPolicy ? signalEvidence(v, 'refundPolicy') : 'No points',
       'Catalog entries': String(catalog),
       'Source reviewed': v.sourceReview?.checkedAt || 'Undated',
     },
@@ -285,6 +286,7 @@ export default function UsSuppliersPage() {
                     <span className="text-xs text-ink-subtle">{v.sourceReview?.checkedAt}</span>
                     <ChevronRight aria-hidden className="size-4 shrink-0 group-open:rotate-90" />
                   </summary>
+                  <ScoreEvidence vendor={v} />
                   <div className="grid items-start gap-6 pb-7 text-sm leading-relaxed md:grid-cols-[3fr_2fr]">
                     <div>
                       <h3 className="mb-2 font-semibold">What the supplier publishes</h3>
