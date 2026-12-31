@@ -45,7 +45,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
               <col />
               <col />
               <col />
-              <col className="w-[220px]" />
+              <col />
               <col />
             </colgroup>
             <thead className="bg-fill text-ink-subtle">
@@ -61,14 +61,14 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                 return (
                   <tr key={v.id} className="border-t border-hairline align-top">
                     <th scope="row" className="p-3 font-semibold">
-                      <Link href={`/vendors/${v.id}`} className="text-accent hover:underline">
+                      <Link href={`/vendors/${v.id}`} className="inline-flex min-h-6 items-center text-accent hover:underline">
                         {v.name}
                       </Link>
                       <a
                         href={vendorHref(v)}
                         target="_blank"
                         rel={vendorRel(v)}
-                        className="mt-1 block text-xs font-medium text-accent underline underline-offset-2"
+                        className="mt-1 inline-flex min-h-6 items-center text-xs font-medium text-accent underline underline-offset-2"
                       >
                         Visit
                       </a>
@@ -84,9 +84,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                       {v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented'}
                     </td>
                     <td className="p-3 tabular-nums">{catalogEntries(v)}</td>
-                    <td className="w-[220px] max-w-[220px] p-3">
-                      <span className="block max-w-[220px] truncate" title={shipping}>{shipping}</span>
-                    </td>
+                    <td className="p-3 whitespace-normal">{shipping}</td>
                     <td className="p-3">{COA_LOOKUP[v.id] ?? '[COA lookup]'}</td>
                   </tr>
                 )
@@ -120,7 +118,6 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
           })}
         </div>
       </section>
-      {vendors.some(isAffiliate) && <AffiliateDisclosure className="mt-6" />}
     </>
   )
 }
