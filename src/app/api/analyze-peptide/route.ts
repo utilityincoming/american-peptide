@@ -21,14 +21,20 @@ const analyzeBody = z.object({
     .refine((value) => Object.keys(value).length <= 24).optional(),
 })
 
-function referenceAnalysis(sequence: string, pH: number): string {
+// Why the reader is seeing the calculated reference instead of a model's analysis.
+const REFERENCE_NOTE = {
+  ceiling: 'AI analysis is paused because the site is near its daily limit.',
+  noAnswer: "AI analysis wasn't available for this sequence.",
+} as const
+
+function referenceAnalysis(sequence: string, pH: number, why: keyof typeof REFERENCE_NOTE): string {
   const codes = sequence.split('')
   const stats = sequenceStats(codes)
   const difficulty = synthesisDifficulty(codes)
   const flags = difficulty.flags.slice(0, 5).map((flag) => `- **${flag.label}:** ${flag.detail}`).join('\n')
   return [
     '**Snapshot**',
-    `Deterministic reference analysis for a ${stats.length}-residue sequence. Model-backed analysis is paused as the shared daily cost ceiling approaches.`,
+    `${REFERENCE_NOTE[why]} These are calculated reference values for the ${stats.length}-residue sequence.`,
     '',
     '**Charge & solubility**',
     `- Average mass: ${stats.mass.toFixed(2)} Da`,
@@ -114,7 +120,7 @@ export async function POST(request: NextRequest) {
       remaining: Math.min(run.quota.limit, run.quota.remaining + 1),
     }
     return Response.json({
-      content: referenceAnalysis(sequence, body.pH ?? 7.4),
+      content: referenceAnalysis(sequence, body.pH ?? 7.4, 'ceiling'),
       provider: 'reference',
       reducedModel: true,
       ...(quota ? { quota } : {}),
@@ -184,22 +190,23 @@ Rules:
       const textBlock = Array.isArray(data.content)
         ? data.content.find((b: { type?: string }) => b?.type === 'text')
         : null
-      // A cut-off answer (thinking ate max_tokens) is worse than no answer:
-      // serve the deterministic reference instead of half an analysis.
-      const usable = !isUnusableStop(data.stop_reason) && typeof textBlock?.text === 'string' && textBlock.text.trim()
+      // A cut-off answer (thinking ate max_tokens) or whatever text precedes a
+      // refusal is worse than no answer: serve the deterministic
+      // reference, and say so, instead of half an analysis.
+      const usable = !isUnusableStop(data.stop_reason) && data.stop_reason !== 'refusal' && typeof textBlock?.text === 'string' && textBlock.text.trim()
       if (!usable) {
         console.error(`[analyze] model ${model} returned no usable text (stop_reason=${data.stop_reason})`)
       }
-      const content = usable ? textBlock.text : referenceAnalysis(sequence, body.pH ?? 7.4)
+      const content = usable ? textBlock.text : referenceAnalysis(sequence, body.pH ?? 7.4, 'noAnswer')
       void meter('analyze', {
-        answered: 1,
+        ...(usable ? { answered: 1 } : { 'provider:reference': 1, 'no_answer:anthropic': 1 }),
         'tokens_in:anthropic':
           (data.usage?.input_tokens ?? 0) +
           (data.usage?.cache_creation_input_tokens ?? 0) +
           (data.usage?.cache_read_input_tokens ?? 0),
         'tokens_out:anthropic': data.usage?.output_tokens ?? 0,
       })
-      return Response.json({ content, ...(run.quota ? { quota: run.quota } : {}) }, { headers })
+      return Response.json({ content, ...(usable ? {} : { provider: 'reference' }), ...(run.quota ? { quota: run.quota } : {}) }, { headers })
     }
     await run.refund()
     return Response.json({ error: 'AI analysis service returned an error.' }, { status: 502, headers })
