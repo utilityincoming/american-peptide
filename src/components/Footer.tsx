@@ -1,12 +1,17 @@
+import { Spectral } from 'next/font/google'
+import { IS_APP_BUILD } from '@/lib/platform'
 import Link from '@/components/HoverPrefetchLink'
 import { BrandMark } from './BrandMark'
+import styles from './Footer.module.css'
+
+const italic = Spectral({ weight: '500', style: 'italic', subsets: ['latin'], preload: false })
 
 const GROUPS = [
   {
     title: 'Explore',
     links: [
-      { href: '/', label: 'Home' },
-      { href: '/catalog', label: 'Catalog' },
+      { href: '/catalog', label: 'Peptide catalog' },
+      { href: '/research-atlas', label: 'Research atlas' },
       { href: '/status', label: 'Peptide status' },
       { href: '/comparison-guides', label: 'Comparison guides' },
     ],
@@ -14,62 +19,65 @@ const GROUPS = [
   {
     title: 'Research tools',
     links: [
-      { href: '/tools/reconstitution-calculator', label: 'Reconstitution Calculator' },
+      { href: '/research', label: 'Peptide Agent' },
+      { href: '/tools/reconstitution-calculator', label: 'Reconstitution calculator' },
       { href: '/data', label: 'Download data' },
-      { href: 'https://github.com/utilityincoming/american-peptide', label: 'Source on GitHub' },
       { href: '/developers', label: 'Developers / API' },
     ],
   },
   {
     title: 'Company',
-    inlineOnMobile: true,
+    wideOnMobile: true,
     links: [
-      { href: '/about', label: 'About' },
+      { href: '/about', label: 'About us' },
       { href: '/methodology', label: 'Methodology' },
       { href: '/about/contact', label: 'Contact' },
+      { href: '/privacy', label: 'Privacy policy' },
     ],
   },
 ]
 
-const footerLink = 'inline-flex min-h-11 w-fit items-center text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:underline'
-
 export default function Footer() {
   return (
-    <footer className="site-shell border-t-[3px] border-[var(--hue-mint)] bg-surface pt-7 pb-4 lg:pt-11">
+    <footer className={`site-shell ${styles.footer}`}>
+      {!IS_APP_BUILD && (
+        <Link href="/us-peptides" className={styles.guide}>
+          <span className={`site-shell-container ${styles.guideBody}`}>
+            <span className={styles.question}>
+              Looking to <em className={italic.className}>buy peptides?</em>
+            </span>
+            <span className={styles.action}>Compare U.S. suppliers</span>
+          </span>
+        </Link>
+      )}
       <div className="site-shell-container">
-        <div className="grid grid-cols-[1fr_1.3fr] gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-[2.75fr_0.85fr_1.3fr_0.8fr] lg:gap-x-10">
-          <div className="col-span-full lg:col-span-1">
-            <BrandMark className="min-h-11 w-fit" />
-            <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-muted">
-              Explore peptide science through cited references, research tools, and AI-assisted
-              summaries. Check summaries against the original sources and validate computational
-              predictions independently before relying on them in your research.
-            </p>
+        <div className={styles.directory}>
+          <div className={styles.identity}>
+            <BrandMark className={styles.brand} />
+            <p>Trace a peptide from its amino acid sequence to the studies that tested it.</p>
           </div>
-          {GROUPS.map(({ title, links, inlineOnMobile }) => (
-            <nav key={title} aria-label={`Footer · ${title}`} className={inlineOnMobile
-              ? 'col-span-full border-t border-hairline-strong pt-3 sm:col-span-1 sm:border-0 sm:pt-0'
-              : 'min-w-0'}>
-              <h2 className={`flex min-h-11 items-center font-serif text-lg font-semibold text-accent ${inlineOnMobile ? 'max-sm:sr-only' : ''}`}>
-                {title}
-              </h2>
-              <ul className={inlineOnMobile ? 'flex flex-wrap gap-x-5 text-sm sm:block' : 'text-sm'}>
+          {GROUPS.map(({ title, links, wideOnMobile }) => (
+            <nav
+              key={title}
+              aria-label={`Footer · ${title}`}
+              className={wideOnMobile ? styles.company : undefined}
+            >
+              <h2>{title}</h2>
+              <ul>
                 {links.map(({ href, label }) => (
                   <li key={href}>
-                    <Link href={href} className={footerLink}>{label}</Link>
+                    <Link href={href}>{label}</Link>
                   </li>
                 ))}
               </ul>
             </nav>
           ))}
         </div>
-        <div className="mt-3 flex flex-col gap-2 border-t border-hairline-strong pt-4 text-sm text-ink-muted sm:mt-7 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-          <p>AmericanPeptide is for research and education only and does not provide medical advice.</p>
-          <div className="flex flex-wrap items-center justify-between gap-x-5">
-            <Link href="/privacy" className={footerLink}>Privacy</Link>
-            <p>© 2026 American Peptide</p>
-          </div>
-        </div>
+        <p className={styles.legal}>
+          <span>© {new Date().getUTCFullYear()} American Peptide</span>
+          <span>Research and education only</span>
+          <span>No medical advice</span>
+        </p>
       </div>
     </footer>
   )
