@@ -15,12 +15,11 @@
 import type { CitedRecord } from '@/lib/agent-source-records'
 import { AGENT_TOOLS } from '@/lib/agent-tools'
 import { runGroundedTool } from '@/lib/agent-untrusted'
-import type { BudgetReason, RunBudget } from '@/lib/agent-budget'
+import { modelTimeoutMs, type BudgetReason, type RunBudget } from '@/lib/agent-budget'
 import { routedFetch, type Route } from './gateway'
 
 const MAX_TOKENS = 1200 // shared agent output cap
 const MAX_TOOL_ROUNDS = 3 // cap the agentic loop
-const TIMEOUT_MS = 8000 // abort a hung upstream so the route can fail over
 
 // AGENT_TOOLS is Anthropic-shaped ({ name, description, input_schema }); these
 // providers want OpenAI's ({ type:'function', function:{ name, description, parameters } }).
@@ -125,7 +124,7 @@ export async function runOpenAiCompatAgent(
           ...(useTools ? { tools: OAI_TOOLS, tool_choice: forceText ? 'none' : 'auto' } : {}),
           ...(provider.extraBody ?? {}),
         },
-        opts.budget ? opts.budget.callSignal(TIMEOUT_MS) : AbortSignal.timeout(TIMEOUT_MS),
+        opts.budget ? opts.budget.callSignal(modelTimeoutMs()) : AbortSignal.timeout(modelTimeoutMs()),
       )
     } catch (err) {
       // Network error / client-side timeout — no HTTP response. status 0 tells

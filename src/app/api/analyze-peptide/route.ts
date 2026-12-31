@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { rateLimit, clientKey, tooManyRequests } from '@/lib/rate-limit'
+import { modelTimeoutMs } from '@/lib/agent-budget'
 import { MODELS, shouldFailover, isUnusableStop } from '@/lib/models'
 import { anthropicRoutes, routedFetch } from '@/lib/providers/gateway'
 import { reserveRun, meter, isOwnerBypass, isSameOriginBrowser, isLikelyBot } from '@/lib/agent-quota'
@@ -149,7 +150,7 @@ Rules:
 - When comparing to known peptides, frame as similarity/precedent, never as a claim that the design IS that peptide.
 - Output clean markdown. No preamble like "Great question."`
 
-  const signal = AbortSignal.timeout(8_000)
+  const signal = AbortSignal.timeout(modelTimeoutMs())
   try {
     // Try each model in the failover chain; advance only on a retryable
     // upstream failure (model unavailable, overload, 5xx).

@@ -4,6 +4,7 @@ import { expectedStudies } from '@/lib/featured-studies.fixture'
 import featured from '@/app/research/citations/featured.json'
 import { MODELS } from '@/lib/models'
 import { resetGatewayBreaker } from '@/lib/providers/gateway'
+import { meter } from '@/lib/agent-quota'
 import { POST } from './route'
 
 const mocks = vi.hoisted(() => ({
@@ -96,6 +97,28 @@ describe('chat provider failover', () => {
     expect(await response.json()).toMatchObject({ provider: 'anthropic' })
     expect(fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).model)).toEqual(MODELS.slice(0, 2))
     expect(mocks.grok).toHaveBeenCalledBefore(fetchMock)
+  })
+
+  it('moves to the next Anthropic model when one hangs past the per-call limit', async () => {
+    vi.stubEnv('AGENT_MODEL_TIMEOUT_MS', '20')
+    const fetchMock = vi.mocked(fetch)
+      .mockImplementationOnce((_url, init) => new Promise((_resolve, reject) => {
+        init!.signal!.addEventListener('abort', () => reject(init!.signal!.reason))
+      }))
+      .mockResolvedValueOnce(Response.json({
+        content: [{ type: 'text', text: 'A certificate documents the assay.' }],
+        stop_reason: 'end_turn',
+      }))
+    expect(await (await ask()).json()).toMatchObject({ provider: 'anthropic' })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('meters each provider that gave no answer', async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 401 }))
+    await ask()
+    for (const provider of ['venice', 'grok', 'anthropic']) {
+      expect(meter).toHaveBeenCalledWith('chat', { [`no_answer:${provider}`]: 1 })
+    }
   })
 
   it('sends the Anthropic rung through Vercel AI Gateway when a gateway key is set', async () => {
