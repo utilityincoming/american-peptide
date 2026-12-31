@@ -6,10 +6,10 @@
 // together — the same discipline as lib/evidence and the verification manifest.
 
 /** Editorial review date for everything in this file. Drives the visible stamp. */
-export const REGULATORY_REVIEWED = '2026-12-13'
+export const REGULATORY_REVIEWED = '2026-12-31'
 
 export type CompoundingStatus =
-  | 'interim-policy'
+  | 'hhs-policy'
   | 'outside-policy'
   | 'route-specific'
   | 'current-shortage'
@@ -20,6 +20,7 @@ export type CompoundingStatus =
   | 'removed-pending-rulemaking'
   | 'pcac-recommended'
   | 'pcac-declined'
+  | 'proposed-exclusion'
   | 'approved-drug'
   | 'not-nominated'
 
@@ -31,14 +32,14 @@ export interface StatusStyle {
 }
 
 export const STATUS_STYLES: Record<CompoundingStatus, StatusStyle> = {
-  'interim-policy': {
+  'hhs-policy': {
     label: 'Conditional HHS enforcement discretion',
-    meaning: 'The interim policy covers only the specified forms and circumstances.',
+    meaning: 'The final policy covers only the specified forms, made by state-licensed pharmacies under its conditions.',
     tone: 'amber',
   },
   'outside-policy': {
-    label: 'Outside the HHS interim peptide policy',
-    meaning: 'The substance is absent from Appendix A.',
+    label: 'Outside the HHS peptide policy',
+    meaning: 'The substance is not among the six the policy covers.',
     tone: 'neutral',
   },
   'route-specific': {
@@ -91,6 +92,12 @@ export const STATUS_STYLES: Record<CompoundingStatus, StatusStyle> = {
       'PCAC recommended against adding the substance to the 503A bulks list.',
     tone: 'red',
   },
+  'proposed-exclusion': {
+    label: 'FDA proposes to keep off the 503A bulks list',
+    meaning:
+      'A proposed rule open for comment, not a final decision. The substance is not on the list today.',
+    tone: 'red',
+  },
   'approved-drug': {
     label: 'FDA-approved drug',
     meaning:
@@ -122,19 +129,29 @@ export const FDA_CAT2 = {
   url: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks',
 }
 
-const HHS_INTERIM = {
-  label: 'HHS — Interim peptide policy, Appendices A and B',
-  url: 'https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf',
+// The Federal Register notice (FR Doc. 2026-26219) announces the final policy but
+// does not name the substances, so entries cite an analysis that does. HHS's own
+// PDF refuses automated requests and has not been read for this file.
+const HHS_FINAL = {
+  label: 'McDermott Will & Schulte — Final HHS peptide policy',
+  url: 'https://www.mcdermottlaw.com/insights/hhs-finalizes-enforcement-discretion-policy-for-503a-peptide-compounding-by-pharmacies/',
 }
+
+const FDA_PROPOSED_RULE = {
+  label: 'FDA — Proposed 503A bulks list rule, December 15, 2026',
+  url: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound',
+}
+
+/** Announced in the Federal Register on December 23, 2026 (91 FR 85409). */
+const hhsDetail = (substance: string) =>
+  `HHS announced its final 503A enforcement policy on December 23, 2026. It covers ${substance} made by state-licensed pharmacies under specified conditions, including limits on form and route. It does not grant FDA approval or add the substance to the 503A bulks list.`
+
+const proposedDetail = (substance: string, vote: string) =>
+  `FDA proposed on December 15, 2026 not to include ${substance} on the 503A bulks list. Comments close February 16, 2027. ${vote}`
 
 const FDA_GLP1_COMPOUNDING = {
   label: 'FDA — Clarifying policies for compounders as GLP-1 supply stabilizes',
   url: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize',
-}
-
-const PCAC_DEC_2024 = {
-  label: 'FDA — Pharmacy Compounding Advisory Committee, December 4, 2024',
-  url: 'https://www.fda.gov/media/185642/download',
 }
 
 export const REGULATORY: RegulatoryEntry[] = [
@@ -142,29 +159,26 @@ export const REGULATORY: RegulatoryEntry[] = [
   {
     slug: 'bpc-157',
     name: 'BPC-157',
-    status: 'interim-policy',
-    detail:
-      'HHS identifies BPC-157 acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+    status: 'hhs-policy',
+    detail: hhsDetail('BPC-157 acetate'),
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
   {
     slug: 'tb-500',
     name: 'TB-500',
-    status: 'interim-policy',
-    detail:
-      'HHS identifies TB-500 acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+    status: 'hhs-policy',
+    detail: hhsDetail('TB-500 acetate'),
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
   {
     slug: 'kpv',
     name: 'KPV',
-    status: 'interim-policy',
-    detail:
-      'HHS identifies KPV acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+    status: 'hhs-policy',
+    detail: hhsDetail('KPV acetate'),
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
   {
     slug: 'ghk-cu',
@@ -181,79 +195,69 @@ export const REGULATORY: RegulatoryEntry[] = [
   {
     slug: 'mots-c',
     name: 'MOTS-c',
-    status: 'interim-policy',
-    detail:
-      'HHS identifies MOTS-c acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+    status: 'hhs-policy',
+    detail: hhsDetail('MOTS-c acetate'),
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
   {
     slug: 'semax',
     name: 'Semax',
-    status: 'interim-policy',
-    detail:
-      'HHS identifies Semax free base in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+    status: 'hhs-policy',
+    detail: hhsDetail('Semax free base'),
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
   {
     slug: 'epitalon',
     name: 'Epitalon',
-    status: 'interim-policy',
-    detail:
-      'HHS identifies epitalon acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+    status: 'hhs-policy',
+    detail: hhsDetail('epitalon acetate'),
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
   {
     slug: 'dsip',
     name: 'DSIP',
     status: 'outside-policy',
     detail:
-      'Neither DSIP nor its synonym emideltide appears in Appendix A of the HHS interim peptide policy. An advisory vote does not authorize compounding.',
-    since: '2026-10-30',
-    source: HHS_INTERIM,
+      'DSIP (emideltide) is not among the six peptides covered by the final HHS policy announced December 23, 2026. An advisory vote does not authorize compounding.',
+    since: '2026-12-23',
+    source: HHS_FINAL,
   },
 
   // ── GH axis — the class that moved the other way ──────────────────────────
   {
     slug: 'ipamorelin',
     name: 'Ipamorelin',
-    status: 'pcac-declined',
-    detail:
-      'The committee voted against adding ipamorelin free base and ipamorelin acetate to the 503A bulks list. The vote is advisory.',
-    since: '2024-10-29',
-    source: {
-      label: 'FDA — October 2024 committee minutes',
-      url: 'https://www.fda.gov/media/185412/download',
-    },
+    status: 'proposed-exclusion',
+    detail: proposedDetail('ipamorelin (free base) or ipamorelin acetate', 'FDA’s advisory committee voted against inclusion on October 29, 2024.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
   },
   {
     slug: 'cjc-1295-no-dac',
     name: 'CJC-1295 (no DAC)',
-    status: 'pcac-declined',
-    detail:
-      'FDA proposed that the CJC-1295 salts and free bases, with and without DAC, not be included on the 503A bulks list. PCAC voted against inclusion on December 4, 2024.',
-    since: '2024-12-04',
-    source: PCAC_DEC_2024,
+    status: 'proposed-exclusion',
+    detail: proposedDetail('CJC-1295 (free base) or CJC-1295 acetate', 'FDA’s advisory committee voted against inclusion on December 4, 2024.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
   },
   {
     slug: 'cjc-1295-with-dac',
     name: 'CJC-1295 (DAC)',
-    status: 'pcac-declined',
-    detail:
-      'Covered by the same December 4, 2024 review and vote as the no-DAC form.',
-    since: '2024-12-04',
-    source: PCAC_DEC_2024,
+    status: 'proposed-exclusion',
+    detail: proposedDetail('CJC-1295 DAC as the free base, acetate or trifluoroacetate', 'FDA’s advisory committee voted against inclusion on December 4, 2024.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
   },
   {
     slug: 'mk-677',
     name: 'MK-677',
-    status: 'category-2',
-    detail:
-      'FDA listed ibutamoren mesylate in Category 2 for 503B on December 29, 2022 and for 503A on September 29, 2023.',
-    since: '2022-12-29',
-    source: FDA_CAT2,
+    status: 'proposed-exclusion',
+    detail: proposedDetail('ibutamoren mesylate', 'FDA’s advisory committee voted against inclusion on October 29, 2024. FDA has also listed it in Category 2 for 503B since December 2022.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
   },
   {
     slug: 'ghrp-2',
@@ -276,11 +280,10 @@ export const REGULATORY: RegulatoryEntry[] = [
   {
     slug: 'aod-9604',
     name: 'AOD-9604',
-    status: 'pcac-declined',
-    detail:
-      'The committee voted against including AOD-9604 free base and acetate on the 503A bulks list.',
-    since: '2024-12-04',
-    source: PCAC_DEC_2024,
+    status: 'proposed-exclusion',
+    detail: proposedDetail('AOD-9604 (free base) or AOD-9604 acetate', 'FDA’s advisory committee voted against inclusion on December 4, 2024.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
   },
   {
     slug: 'tesamorelin',
@@ -350,12 +353,20 @@ export const REGULATORY: RegulatoryEntry[] = [
 
   // ── Other ─────────────────────────────────────────────────────────────────
   {
+    slug: 'thymosin-alpha-1',
+    name: 'Thymosin Alpha-1',
+    status: 'proposed-exclusion',
+    detail: proposedDetail('thymosin alpha-1 (free base) or thymosin alpha-1 acetate', 'FDA’s advisory committee voted against inclusion on December 4, 2024.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
+  },
+  {
     slug: 'kisspeptin-10',
     name: 'Kisspeptin-10',
-    status: 'category-2',
-    detail: 'Remains on the Category 2 list for 503A compounding.',
-    since: '2023-09-29',
-    source: FDA_CAT2,
+    status: 'proposed-exclusion',
+    detail: proposedDetail('kisspeptin-10', 'FDA’s advisory committee voted against inclusion on October 29, 2024.'),
+    since: '2026-12-15',
+    source: FDA_PROPOSED_RULE,
   },
 ]
 

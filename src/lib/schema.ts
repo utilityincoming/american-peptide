@@ -38,7 +38,7 @@ function organizationNode() {
     description:
       'An AI-assisted research platform and open reference for peptide science — distinct from the defunct reagent supplier American Peptide Company.',
     disambiguatingDescription:
-      'Independent peptide science reference and computational research platform at https://americanpeptide.com (not a chemical storefront, pharmacy, or the former American Peptide Company reagent manufacturer).',
+      'Independent peptide science reference and computational research platform at https://americanpeptide.com (not a chemical storefront, pharmacy, the supplier American Peptides, or the former American Peptide Company reagent manufacturer).',
     logo: {
       '@type': 'ImageObject',
       url: `${SITE}/apple-touch-icon.png`,

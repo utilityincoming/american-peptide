@@ -100,4 +100,4 @@ Retrieved 2026-12-10; 40 of 2901 results, Best Match order. Not yet attached to 
 
 [^1]: Corroborated by FDA label (DailyMed).
 [^2]: Notation: One-letter; Aib written as A. Aib positions, C-terminal amide and Lys20 linker per the FDA label; residue composition verified against the PubChem molecular formula. Corroborated by FDA label (DailyMed).
-[^3]: FDA resolved the tirzepatide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products. Reviewed 2026-12-13.
+[^3]: FDA resolved the tirzepatide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products. Reviewed 2026-12-31.

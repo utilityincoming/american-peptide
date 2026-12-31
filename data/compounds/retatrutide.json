@@ -47,8 +47,8 @@
   "compoundingStatus": {
     "value": "ineligible",
     "detail": "FDA states that retatrutide cannot be used in compounding under federal law. It has no FDA-approved drug product.",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
     "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss"
   },
   "trials": {

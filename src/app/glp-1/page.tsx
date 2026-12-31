@@ -98,7 +98,7 @@ const AGONISTS = [
   {
     slug: 'cagrilintide',
     name: 'Cagrilintide',
-    brands: 'CagriSema (combo)',
+    brands: 'Glemway (with semaglutide)',
     targets: 'Amylin / CGRP-R',
     class: 'Amylin analog',
     fda: false,
@@ -111,10 +111,10 @@ const AGONISTS = [
   {
     slug: 'cagrisema',
     name: 'CagriSema',
-    brands: 'Cagrilintide + semaglutide',
+    brands: 'Glemway',
     targets: 'Amylin + GLP-1R',
     class: 'Fixed-dose combination',
-    fda: false,
+    fda: true,
     weightLoss: '~20%',
     trial: 'REDEFINE 1',
     halfLife: '~168 h',
@@ -282,7 +282,7 @@ const FAQS: { q: string; a: string; link?: { text: string; href: string } }[] = 
   },
   {
     q: 'Are these peptides legal to research?',
-    a: 'FDA-approved compounds (semaglutide, tirzepatide) are approved prescription medications with defined regulatory pathways. Investigational compounds (retatrutide, cagrilintide) remain in clinical trials. This platform is a research reference for scientists, researchers, formulators, and educators studying the mechanisms and evidence base of these compounds — it is not a medical device and does not constitute treatment, dosing, or purchasing advice.',
+    a: 'FDA-approved products (semaglutide, tirzepatide, and cagrilintide with semaglutide as Glemway) are prescription medications with defined regulatory pathways. Investigational compounds such as retatrutide remain in clinical trials. This platform is a research reference for scientists, researchers, formulators, and educators studying the mechanisms and evidence base of these compounds — it is not a medical device and does not constitute treatment, dosing, or purchasing advice.',
   },
   {
     q: 'Why are GLP-1 peptides complex to synthesize?',
@@ -303,7 +303,7 @@ const FAQS: { q: string; a: string; link?: { text: string; href: string } }[] = 
   },
   {
     q: 'How does CagriSema compare with tirzepatide head-to-head?',
-    a: 'REDEFINE 4 is the direct comparison — an open-label randomised trial of 809 adults with obesity and comorbidities over 84 weeks. CagriSema reduced mean body weight by 23.0% against 25.5% for tirzepatide, and did not meet its primary endpoint of non-inferiority. Under the treatment-regimen estimand the figures were 20.2% and 23.6%. CagriSema is not FDA-approved; Novo Nordisk submitted a New Drug Application in December 2025.',
+    a: 'REDEFINE 4 is the direct comparison — an open-label randomised trial of 809 adults with obesity and comorbidities over 84 weeks. CagriSema reduced mean body weight by 23.0% against 25.5% for tirzepatide, and did not meet its primary endpoint of non-inferiority. Under the treatment-regimen estimand the figures were 20.2% and 23.6%. The FDA approved CagriSema as Glemway on December 17, 2026.',
   },
   {
     q: 'What is the incretin axis?',

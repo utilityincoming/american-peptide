@@ -37,12 +37,12 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "value": "pcac-declined",
-    "detail": "FDA proposed that the CJC-1295 salts and free bases, with and without DAC, not be included on the 503A bulks list. PCAC voted against inclusion on December 4, 2024.",
-    "since": "2024-12-04",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
-    "source": "https://www.fda.gov/media/185642/download"
+    "value": "proposed-exclusion",
+    "detail": "FDA proposed on December 15, 2026 not to include CJC-1295 (free base) or CJC-1295 acetate on the 503A bulks list. Comments close February 16, 2027. FDA’s advisory committee voted against inclusion on December 4, 2024.",
+    "since": "2026-12-15",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
+    "source": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=CJC-1295+OR+%22no+DAC%22+OR+%22Modified+GRF+%281-29%29%22+OR+%22Mod+GRF+1-29%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

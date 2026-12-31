@@ -37,12 +37,12 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "value": "interim-policy",
-    "detail": "HHS identifies BPC-157 acetate in Appendix B. Its interim 503A policy applies only under specified conditions, including restrictions on form and route. It does not grant FDA approval or add the substance to the final bulks list.",
-    "since": "2026-10-30",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
-    "source": "https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf"
+    "value": "hhs-policy",
+    "detail": "HHS announced its final 503A enforcement policy on December 23, 2026. It covers BPC-157 acetate made by state-licensed pharmacies under specified conditions, including limits on form and route. It does not grant FDA approval or add the substance to the 503A bulks list.",
+    "since": "2026-12-23",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
+    "source": "https://www.mcdermottlaw.com/insights/hhs-finalizes-enforcement-discretion-policy-for-503a-peptide-compounding-by-pharmacies/"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=BPC-157+OR+%22BPC+157%22+OR+BPC157+OR+%22PL+14736%22+OR+PL-14736&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

@@ -38,11 +38,11 @@
   },
   "compoundingStatus": {
     "value": "outside-policy",
-    "detail": "Neither DSIP nor its synonym emideltide appears in Appendix A of the HHS interim peptide policy. An advisory vote does not authorize compounding.",
-    "since": "2026-10-30",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
-    "source": "https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf"
+    "detail": "DSIP (emideltide) is not among the six peptides covered by the final HHS policy announced December 23, 2026. An advisory vote does not authorize compounding.",
+    "since": "2026-12-23",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
+    "source": "https://www.mcdermottlaw.com/insights/hhs-finalizes-enforcement-discretion-policy-for-503a-peptide-compounding-by-pharmacies/"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=DSIP+OR+%22Delta+Sleep-Inducing+Peptide%22&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

@@ -22,7 +22,7 @@ export function fitTitle(full: string): string {
 export const HOME_META = {
   title: 'American Peptide | Research Peptides, Data & Evidence',
   description:
-    'Explore 100+ research peptide profiles, compare molecular data and review evidence from published studies and clinical trials with links to original sources.',
+    'An independent peptide reference, not a shop. Explore 100+ research peptide profiles, compare molecular data and review evidence linked to original sources.',
 }
 
 const FEATURED = new Set([
@@ -37,6 +37,7 @@ const FEATURED = new Set([
 ])
 
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
+  cagrilintide: 'Cagrilintide is a long-acting amylin analog, not a GLP-1. Compare it with pramlintide, review trial results and see its approval status as part of Glemway.',
   apitegromab: 'Review apitegromab (SRK-015), a myostatin antibody. Compare SMA motor function trials with separate research on lean mass during weight loss.',
   insulin: 'Explore the two-chain structure of human insulin, its role in glucose regulation and the source records behind the catalog entry.',
   dulaglutide: 'Explore dulaglutide as a GLP-1 receptor agonist, its fusion protein structure and the published research behind its clinical outcomes.',
@@ -56,7 +57,7 @@ const MONOGRAPH_DESCRIPTION: Record<string, string> = {
   retatrutide:
     'Retatrutide targets GIP, GLP-1 and glucagon receptors. TRIUMPH-4 reported 28.7% mean weight loss at 12 mg. Research sourcing requires a batch-specific COA.',
   'bpc-157':
-    'Review the BPC-157 sequence, proposed tissue repair mechanisms, and the scope of cited preclinical studies in an open peptide research reference.',
+    'BPC-157 data record: 15-residue sequence, formula, molecular weight, PubChem entry, registered trials and saved PubMed papers, each linked to its source.',
   'tb-500':
     'Explore the TB-500 sequence, its relationship to thymosin beta-4, and cited notes on actin-related research. Includes links to calculator and COA tools.',
   'ghk-cu':
@@ -77,6 +78,8 @@ const REFERENCE_TITLES: Partial<Record<string, string>> = {
   'nad-plus': 'NAD+ — Structure and biological function',
   orforglipron: 'Orforglipron — Structure and mechanism',
   insulin: 'Human insulin — Structure and function',
+  cagrilintide: 'Cagrilintide — Long-acting amylin analog',
+  'bpc-157': 'BPC-157 — Sequence, mass and records',
   dulaglutide: 'Dulaglutide — GLP-1 receptor research',
   carbetocin: 'Carbetocin — Oxytocin analogue studies',
   desmopressin: 'Desmopressin — V2 receptor research',

@@ -96,7 +96,7 @@ describe('directory and search helpers', () => {
   it('filters the directory by federal pathway', () => {
     const approved = PEPTIDE_RULES.filter((p) => matchesDirectoryFilter(p, 'fda-approved'))
     expect(approved.every((p) => p.federalStatus === 'fda-approved')).toBe(true)
-    const hhs = PEPTIDE_RULES.filter((p) => matchesDirectoryFilter(p, 'hhs-oct-2026'))
+    const hhs = PEPTIDE_RULES.filter((p) => matchesDirectoryFilter(p, 'hhs-policy'))
     expect(hhs).toHaveLength(6)
     const restricted = PEPTIDE_RULES.filter((p) => matchesDirectoryFilter(p, 'restricted'))
     expect(restricted.some((p) => p.id === 'tirzepatide-compounded')).toBe(true)

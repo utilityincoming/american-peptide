@@ -9,7 +9,7 @@ const url = `${SITE}/tools/reconstitution-calculator`
 
 const title = 'Peptide Reconstitution Calculator'
 
-const description = 'Calculate peptide concentration in mcg/mL and convert a research sample volume between U-100 syringe units and mL using vial mass and diluent volume.'
+const description = 'Work out bacteriostatic water volume, concentration and U-100 syringe units for any peptide vial, with worked semaglutide and dilution examples.'
 
 export const metadata: Metadata = {
   title,
@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     'peptide dilution calculator',
     'BAC water peptide',
     'peptide mixing calculator',
+    'semaglutide reconstitution calculator',
   ],
   openGraph: {
     title,

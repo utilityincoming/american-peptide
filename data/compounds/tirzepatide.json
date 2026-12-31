@@ -50,8 +50,8 @@
     "value": "copy-of-approved",
     "detail": "FDA resolved the tirzepatide injection shortage. The shortage-related period of enforcement discretion ended. Section 503A restricts regular or inordinate compounding of essentially identical copies of commercially available products.",
     "since": "2024-12-19",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
     "source": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"
   },
   "trials": {

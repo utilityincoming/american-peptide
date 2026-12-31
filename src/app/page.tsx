@@ -50,6 +50,11 @@ export default function HomePage() {
             <p className="mt-4 max-w-lg leading-relaxed text-pretty text-ink-muted sm:text-lg">
               Compare structures and trace each profile back to its published studies.
             </p>
+            <p className="mt-3 max-w-lg border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink-muted">
+              We’re an independent reference. We don’t sell peptides, and we’re not connected to the supplier American
+              Peptides.{' '}
+              <Link className="text-accent underline underline-offset-4" href="#faq">See common questions</Link>
+            </p>
             <HomeSearch floors={floors}>
               <nav aria-label="Research shortcuts" className="home-links">
                 <Link href="/catalog">Browse catalog</Link>

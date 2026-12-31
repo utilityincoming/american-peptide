@@ -108,4 +108,4 @@ Retrieved 2026-12-10; 40 of 229 results, Best Match order. Not yet attached to s
 [^2]: WHO Proposed INN List 128, p. 1051. Also deposited in PubChem CID 171390338. No independent CAS Registry check.
 [^3]: Notation: WHO one-letter backbone. A represents Aib at 2 and 20. L represents 2-methyl-L-leucine at 13. WHO Proposed INN List 128, p. 1051. FDA GSRS UNII NOP2Y096GV confirms the backbone. The sponsor has not published an FDA-approved label. PubChem holds a deposited structure (pubchem:171390338). Corroborated by FDA substance registry (GSRS).
 [^4]: Drugs@FDA (openFDA) returned no application for this active ingredient.
-[^5]: FDA states that retatrutide cannot be used in compounding under federal law. It has no FDA-approved drug product. Reviewed 2026-12-13.
+[^5]: FDA states that retatrutide cannot be used in compounding under federal law. It has no FDA-approved drug product. Reviewed 2026-12-31.

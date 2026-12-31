@@ -26,10 +26,10 @@
   },
   "approvalStatus": {
     "value": "not-approved",
-    "asOf": "2026-12-10",
-    "reviewBy": "2027-12-10",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-12-31",
     "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22CAGRILINTIDE%22&limit=100",
-    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+    "note": "Drugs@FDA lists cagrilintide only in Glemway (NDA220573), a fixed combination with semaglutide approved December 17, 2026. It lists no product containing cagrilintide alone."
   },
   "compoundingStatus": {
     "unavailable": true,

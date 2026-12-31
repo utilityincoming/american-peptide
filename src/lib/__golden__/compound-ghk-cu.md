@@ -80,4 +80,4 @@ Retrieved 2026-12-10; 40 of 108 results, Best Match order. Not yet attached to s
 [^4]: This CID is an anionic deposit of the copper complex; see the molecular-formula note.
 [^5]: PubChem synonym Gly-His-Lys.
 [^6]: Drugs@FDA (openFDA) returned no application for this active ingredient.
-[^7]: FDA lists GHK-Cu in 503A Category 1 only for non-injectable routes. The nomination for injectable use was withdrawn. Category 1 indicates ongoing evaluation. Reviewed 2026-12-13.
+[^7]: FDA lists GHK-Cu in 503A Category 1 only for non-injectable routes. The nomination for injectable use was withdrawn. Category 1 indicates ongoing evaluation. Reviewed 2026-12-31.

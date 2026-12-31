@@ -14,7 +14,7 @@ import {
 const FILTERS: { id: DirectoryFilter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'fda-approved', label: 'FDA Approved' },
-  { id: 'hhs-oct-2026', label: 'HHS Oct 2026 Policy' },
+  { id: 'hhs-policy', label: 'HHS 503A Policy' },
   { id: 'category-1', label: 'Category 1' },
   { id: 'restricted', label: 'Restricted / High Risk' },
 ]

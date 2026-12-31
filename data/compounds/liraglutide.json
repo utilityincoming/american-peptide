@@ -52,8 +52,8 @@
   "compoundingStatus": {
     "value": "current-shortage",
     "detail": "FDA lists liraglutide injection presentations with current shortage status. Availability varies by presentation. Check the current FDA record before relying on this snapshot.",
-    "asOf": "2026-12-13",
-    "reviewBy": "2027-02-11",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
     "source": "https://api.fda.gov/drug/shortages.json?search=generic_name:liraglutide&limit=50"
   },
   "trials": {
