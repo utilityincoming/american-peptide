@@ -72,16 +72,17 @@ describe('catalog counts', () => {
     const md = llmsIndexMarkdown()
     const sourced = PEPTIDES.filter((p) => hasSourcingPage(p.slug)).map((p) => p.slug)
     const scored = vendorsRanked().length
-    expect(sourced).toEqual(['bpc-157', 'tb-500', 'ghk-cu', 'ipamorelin', 'tesamorelin', 'mots-c', 'epitalon'])
-    expect(scored).toBe(2)
+    expect(sourced.length).toBeGreaterThan(7)
+    expect(sourced).toEqual(expect.arrayContaining(['bpc-157', 'tb-500', 'ghk-cu', 'ipamorelin', 'tesamorelin', 'mots-c', 'epitalon']))
+    expect(scored).toBe(3)
     const section = md.slice(md.indexOf('## Sourcing'), md.indexOf('## API & data'))
     expect(md.indexOf('## Guides & reference')).toBeLessThan(md.indexOf('## Sourcing'))
-    expect(section).toContain('[Vendor directory](https://americanpeptide.com/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement, no other revenue.')
-    expect(section).toContain('[US sourcing standard](https://americanpeptide.com/us-peptides): the public 100-point standard and the two suppliers scored against it.')
+    expect(section).toContain('[Vendor directory](https://americanpeptide.com/vendors): independent reviews of US research-peptide vendors, scored on the testing evidence and buyer-protection policies they publish. Scores ignore commission. Some outbound links are affiliate links. No paid placement.')
+    expect(section).toContain('[US sourcing standard](https://americanpeptide.com/us-peptides): the public 100-point standard and the three suppliers scored against it.')
     expect(section).toContain('[Source index](https://americanpeptide.com/sources): compounds with a ranked field of sources, tiered by evidence.')
     expect(section).toContain(`Per-compound source pages at https://americanpeptide.com/sources/{slug}: ${sourced.join(', ')}.`)
     expect(md).not.toContain('every US supplier scored against it')
-    expect(md).toContain('the public 100-point standard and the two suppliers scored against it, on the testing evidence and buyer-protection policies they publish.')
+    expect(md).toContain('the public 100-point standard and the three suppliers scored against it, on the testing evidence and buyer-protection policies they publish.')
   })
 
   it('has no catalog count typed into copy as a literal', () => {

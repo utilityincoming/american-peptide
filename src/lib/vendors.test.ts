@@ -64,11 +64,13 @@ describe('TRUST_WEIGHTS', () => {
 })
 
 describe('trustScore', () => {
-  it('scores the two live vendors to their published values', () => {
+  it('scores the live directory vendors to their published values', () => {
     const paramount = VENDORS.find((v) => v.id === 'paramount-peptides')!
     const absim = VENDORS.find((v) => v.id === 'absim-peptides')!
+    const biolongevity = VENDORS.find((v) => v.id === 'biolongevity-labs')!
     expect(trustScore(paramount)).toBe(70)
     expect(trustScore(absim)).toBe(40)
+    expect(trustScore(biolongevity)).toBe(75)
   })
 
   it('scores full testing evidence plus a reship policy at 75', () => {
@@ -155,6 +157,7 @@ describe('certificateCaveat', () => {
     expect(VENDORS.map((v) => [v.id, v.sourceReview?.certificatesChecked])).toEqual([
       ['absim-peptides', false],
       ['paramount-peptides', false],
+      ['biolongevity-labs', false],
       ['peptide-pro', false],
     ])
   })
@@ -210,6 +213,7 @@ describe('shipsToLabel', () => {
 
 it('ranks the editorial directory by score, strongest first', () => {
   expect(vendorsRanked().map((v) => [v.id, trustScore(v)])).toEqual([
+    ['biolongevity-labs', 75],
     ['paramount-peptides', 70],
     ['absim-peptides', 40],
   ])
@@ -233,16 +237,29 @@ describe('coveredByBroadCatalog', () => {
   })
 })
 
-describe('no commissions (live VENDORS data)', () => {
-  // The directory and /methodology state that no supplier carries a commission
-  // and nothing is a paid placement. Hold the data to that.
-  it.each(VENDORS.map((v) => [v.id, v] as const))('%s has no affiliate deal and no paid slot', (_id, v) => {
-    expect(v.affiliate).toBeUndefined()
+describe('affiliate links (live VENDORS data)', () => {
+  const REFERRALS: Record<string, string> = {
+    'absim-peptides': 'https://absimpeptides.com/?ref=americanpeptide',
+    'paramount-peptides': 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE',
+    'biolongevity-labs': 'https://biolongevitylabs.com/r/americanpeptide',
+  }
+
+  it.each(Object.entries(REFERRALS))('%s routes through /go to the referral URL', (id, url) => {
+    const v = VENDORS.find((vendor) => vendor.id === id)!
+    expect(v.affiliate).toMatchObject({ active: true, trackedPath: `/go/${id}`, url })
     expect(v.spotlight).toBeUndefined()
     expect(v.spotlightNote).toBeUndefined()
+    expect(isAffiliate(v)).toBe(true)
+    expect(vendorHref(v)).toBe(`/go/${id}`)
+    expect(vendorRel(v)).toBe('sponsored nofollow noopener')
+  })
+
+  it('keeps Peptide Pro off the affiliate program and out of the directory', () => {
+    const v = VENDORS.find((vendor) => vendor.id === 'peptide-pro')!
+    expect(v.affiliate).toBeUndefined()
+    expect(v.directoryListed).toBe(false)
     expect(isAffiliate(v)).toBe(false)
     expect(vendorHref(v)).toBe(v.url)
-    expect(vendorRel(v)).not.toMatch(/sponsored/)
   })
 
   it('has no featured partner on any compound', () => {

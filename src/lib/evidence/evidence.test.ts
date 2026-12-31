@@ -258,10 +258,10 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     expect(ghk.hasSourcingPage).toBe(true)
     expect(ghk.identityTier).toBeNull()
     expect(ghk.identityClaims).toEqual([])
-    expect(ghk.topSourceTier).toBe('vendor_reported')
+    expect(ghk.topSourceTier).toBe('third_party')
     expect(ghk.sourcingFloor).toBeNull()
-    expect(ghk.tierCounts).toEqual({ vendor_reported: 2 })
-    expect(ghk.sources.map((s) => s.vendor.id)).toEqual(['paramount-peptides', 'absim-peptides'])
+    expect(ghk.tierCounts).toEqual({ third_party: 1, vendor_reported: 2 })
+    expect(ghk.sources.map((s) => s.vendor.id)).toEqual(['biolongevity-labs', 'paramount-peptides', 'absim-peptides'])
   })
 
   it('lets any compound opt into 3P / VEN / COMM badges via verified vendor records while keeping unreconciled compounds cleanly unpopulated', () => {
@@ -269,7 +269,7 @@ describe('generalized GHK-Cu compound source reconciliation', () => {
     const igf = reconcileCompoundSources('igf-1-lr3')
     expect(igf.isReconciled).toBe(true)
     expect(igf.sourcingFloor).toBeNull()
-    expect(igf.tierCounts).toEqual({ vendor_reported: 1 })
+    expect(igf.tierCounts).toEqual({ third_party: 1, vendor_reported: 1 })
 
     // A compound we name no supplier for reconciles to nothing.
     const cagri = reconcileCompoundSources('cagrilintide')
@@ -568,6 +568,7 @@ describe('audit-evidence CLI & schema-0.1.1 validation', () => {
     expect(reviewQueue.certificates).toEqual([
       { vendor: 'absim-peptides', status: 'Undated certificate' },
       { vendor: 'paramount-peptides', status: 'Lot-specific certificate' },
+      { vendor: 'biolongevity-labs', status: 'Lot-specific certificate' },
       { vendor: 'peptide-pro', status: 'Lot-specific certificate' },
     ])
     const vendor = VENDORS.find(v => v.trust.perBatchTesting)!

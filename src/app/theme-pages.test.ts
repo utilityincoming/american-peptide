@@ -86,8 +86,8 @@ describe('theme pages', () => {
         expect(html[page]).toMatch(/href="\/sources"/)
       }
     }
-    expect(visible(html['bpc-157'])).toContain('2 suppliers carry BPC-157')
-    expect(visible(html['thymosin-beta-4'])).toContain('2 suppliers carry TB-500')
+    expect(visible(html['bpc-157'])).toContain('3 suppliers carry BPC-157')
+    expect(visible(html['thymosin-beta-4'])).toContain('3 suppliers carry TB-500')
   })
 
   it('names and links no supplier on /glp-1, only the scoring standard', () => {
@@ -106,7 +106,7 @@ describe('theme pages', () => {
   it('states the scoring basis as testing evidence and policies', () => {
     for (const page of THEME_PAGES) {
       expect(visible(html[page]).replace(/\s+/g, ' '), page).toContain(
-        'scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. No commissions, no paid placement.',
+        'scored against a public 100-point standard, on the testing evidence and buyer-protection policies they publish. Scores ignore commission. Some outbound links are affiliate links. No paid placement.',
       )
     }
   })
@@ -120,11 +120,16 @@ describe('theme pages', () => {
     expect(h.indexOf('data-theme-disclaimer')).toBeGreaterThan(h.indexOf('data-sourcing-handoff='))
   })
 
-  it('keeps the rendered output free of affiliate, shop, coupon and stale names', () => {
+  it('discloses affiliate links and keeps shop, coupon and stale names off theme pages', () => {
     for (const page of THEME_PAGES) {
       const h = html[page]
-      expect(visible(h)).not.toMatch(/affiliate|coupon|\bShop\b|ClinicalPulse/i)
-      expect(h).not.toMatch(/rel="[^"]*(nofollow|sponsored)/)
+      expect(visible(h)).not.toMatch(/coupon|\bShop\b|ClinicalPulse/i)
+      if (h.includes('/go/')) {
+        expect(visible(h)).toMatch(/commission/i)
+        expect(h).toMatch(/rel="sponsored nofollow noopener"/)
+      } else {
+        expect(h).not.toMatch(/rel="[^"]*(nofollow|sponsored)/)
+      }
     }
   })
 

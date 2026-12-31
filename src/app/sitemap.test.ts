@@ -108,8 +108,13 @@ it('omits /buy, which permanently redirects to /vendors', () => {
   expect(urls.filter((u) => u === `${SITE}/buy` || u.startsWith(`${SITE}/buy/`))).toEqual([])
 })
 
-it('lists exactly the seven ranked /sources pages', () => {
+it('lists every ranked /sources page from the scored directory', () => {
   expect(urls.filter((u) => u.startsWith(`${SITE}/sources/`)).sort()).toEqual(
-    ['bpc-157', 'epitalon', 'ghk-cu', 'ipamorelin', 'mots-c', 'tb-500', 'tesamorelin'].map((s) => `${SITE}/sources/${s}`),
+    [
+      'aod-9604', 'ara-290', 'bpc-157', 'cardiogen', 'cjc-1295-no-dac', 'dsip',
+      'epitalon', 'foxo4-dri', 'ghk-cu', 'igf-1-lr3', 'ipamorelin', 'kpv',
+      'mots-c', 'nad-plus', 'pt-141', 'selank', 'semax', 'sermorelin', 'ss-31',
+      'tb-500', 'tesamorelin', 'thymogen', 'thymosin-alpha-1',
+    ].map((s) => `${SITE}/sources/${s}`),
   )
 })

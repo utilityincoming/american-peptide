@@ -1,17 +1,19 @@
 import { ArrowUpRight } from 'lucide-react'
-import type { Vendor } from '@/lib/vendors'
+import AffiliateDisclosure from '@/components/AffiliateDisclosure'
+import { isAffiliate, vendorHref, vendorRel, type Vendor } from '@/lib/vendors'
 
 /**
- * The editorial outbound block for a vendor: a leaving-the-site note, a plain
- * link to the vendor's own site and, when the vendor publishes one, a link to
- * its certificate lookup (vendor.coaUrl). Without a coaUrl the block is the
- * single homepage button: no second link to the same URL. Shared by the vendor
- * profile (/vendors/{id}) and each row of /sources/{slug}. Links are plain
- * editorial, rel="noopener" only.
+ * The outbound block for a vendor: a leaving-the-site note, a link to the
+ * supplier and, when the vendor publishes one, a link to its certificate
+ * lookup (vendor.coaUrl). Active affiliate links go through /go/<id>, carry
+ * rel="sponsored nofollow", and show the FTC disclosure. Shared by the vendor
+ * profile (/vendors/{id}), /sources/{slug} rows, and the scored directory.
  */
 export default function VendorOutbound({ vendor, className }: { vendor: Vendor; className?: string }) {
-  const href = vendor.url
-  const coaHref = vendor.coaUrl && vendor.coaUrl !== href ? vendor.coaUrl : undefined
+  const href = vendorHref(vendor)
+  const rel = vendorRel(vendor)
+  const affiliate = isAffiliate(vendor)
+  const coaHref = vendor.coaUrl && vendor.coaUrl !== vendor.url ? vendor.coaUrl : undefined
   return (
     <section className={`rounded-2xl border border-hairline bg-fill p-6 text-center${className ? ` ${className}` : ''}`}>
       <p className="mx-auto mb-4 max-w-md text-xs leading-relaxed text-ink-subtle">
@@ -21,7 +23,7 @@ export default function VendorOutbound({ vendor, className }: { vendor: Vendor; 
       <a
         href={href}
         target="_blank"
-        rel="noopener"
+        rel={rel}
         className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-opacity hover:opacity-90"
       >
         Visit {vendor.name} ↗
@@ -34,6 +36,7 @@ export default function VendorOutbound({ vendor, className }: { vendor: Vendor; 
           </a>
         </p>
       )}
+      {affiliate && <AffiliateDisclosure className="mx-auto mt-4 max-w-md text-left" />}
     </section>
   )
 }

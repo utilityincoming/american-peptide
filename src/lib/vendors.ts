@@ -11,12 +11,12 @@
 // vendor actually publishes, with the source noted inline; anything unconfirmed
 // goes in `notes` rather than into a flag.
 //
-// NO COMMISSIONS (since 2026-12-18): no vendor carries an affiliate deal or a
-// paid placement, and every outbound link is the vendor's plain homepage. The
-// `affiliate` and `spotlight` fields below are dormant scaffolding — leave them
-// unset. Setting either reintroduces a commission and contradicts the
-// "no commission, no paid placement" statements on /methodology, /vendors and
-// /us-peptides (pinned by src/app/vendors/editorial.test.ts).
+// AFFILIATE LINKS (restored 2026-12-31): ABSIM, Paramount and BioLongevity
+// carry active referral links. Outbound "Visit" anchors go through /go/<id>,
+// which 302s to the referral URL. Ranking and trustScore() still ignore
+// commission. `spotlight` stays unset — paid placement is a separate lever
+// and is not in use. Every surface that renders an active affiliate link
+// must show the FTC disclosure and rel="sponsored nofollow".
 
 import { IS_APP_BUILD } from '@/lib/platform'
 import { goUrl } from '@/lib/redirect-origin'
@@ -293,6 +293,11 @@ export const VENDORS: Vendor[] = [
       reshipPolicy: false, // no reship guarantee; carrier-claim process only, and porch theft explicitly disclaimed
       refundPolicy: true, // published Refunds and Returns policy (wrong item / defect / damage, within 7 days)
     },
+    affiliate: {
+      trackedPath: '/go/absim-peptides',
+      url: 'https://absimpeptides.com/?ref=americanpeptide',
+      active: true,
+    },
     notes:
       'Ordering requires an account; returns are accepted within 7 days with photos.',
   },
@@ -362,8 +367,62 @@ export const VENDORS: Vendor[] = [
       reshipPolicy: false, // no reship/lost-package guarantee stated
       refundPolicy: true, // guarantee: a failing independent HPLC refunds the order + shipping (and the test fee)
     },
+    affiliate: {
+      trackedPath: '/go/paramount-peptides',
+      // paramountpeptides.com 301s to paramount-online.com and keeps ?ref=.
+      url: 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE',
+      active: true,
+    },
     notes:
       'Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
+  },
+  {
+    id: 'biolongevity-labs',
+    name: 'BioLongevity Labs',
+    url: 'https://biolongevitylabs.com',
+    sourceReview: {
+      checkedAt: '2026-12-31',
+      finding:
+        'The public COA library lists batch certificates and names AV Analytics as the current independent lab. We have not opened a matching lot report on file.',
+      certificatesChecked: false,
+    },
+    blurb:
+      'US research-peptide supplier. BioLongevity says every batch is tested by an independent laboratory, publishes batch certificates in a public COA library, and reships when the carrier confirms a lost package.',
+    // Standalone catalog compounds and historically mapped blends listed on the
+    // public shop (checked 2026-12-31). Coded incretins, capsules/sprays and
+    // off-catalog bioregulators are not mapped. Out-of-stock listings that still
+    // have a product page stay in the coverage set; a match does not guarantee stock.
+    peptides: [
+      'bpc-157', 'tb-500', 'ghk-cu', 'ipamorelin', 'cjc-1295-no-dac',
+      'tesamorelin', 'sermorelin', 'ghrp-2', 'ghrp-6', 'mots-c', 'ss-31',
+      'nad-plus', 'aod-9604', 'epitalon', 'semax', 'selank', 'dsip', 'pt-141',
+      'kpv', 'thymosin-alpha-1', 'ara-290', 'melanotan-1', 'melanotan-2',
+      'igf-1-lr3', 'foxo4-dri', '5-amino-1mq', 'll-37', 'vip', 'kisspeptin-10',
+      'oxytocin', 'cardiogen', 'cartalax', 'cortagen', 'pancragen', 'pinealon',
+      'prostamax', 'testagen', 'vesugen', 'vilon', 'thymogen',
+      'glow', 'bpc-157-tb-500', 'cjc-1295-ipamorelin', 'tesamorelin-ipamorelin',
+      'apelin-13',
+    ],
+    shipsTo: ['us', 'ca'],
+    shippingRestrictions: 'Ships to the US, plus a limited set of countries including Canada.',
+    coaUrl: 'https://biolongevitylabs.com/coa',
+    trust: {
+      // FAQ, /coa, /coa-process and /quality, checked 2026-12-31. Not independently
+      // confirmed by opening a lot report.
+      coaOnFile: true, // public COA library, searchable by compound or batch
+      thirdPartyTested: true, // AV Analytics named; SafeCert Labs and BioRegen also named
+      perBatchTesting: true, // "batch specific, not product specific"
+      namedLab: 'AV Analytics',
+      reshipPolicy: true, // carrier-confirmed non-delivery reshipped at no cost
+      refundPolicy: false, // shipped research compounds are not returnable
+    },
+    affiliate: {
+      trackedPath: '/go/biolongevity-labs',
+      url: 'https://biolongevitylabs.com/r/americanpeptide',
+      active: true,
+    },
+    notes:
+      'Research compounds are not returnable. Damaged or mismatched shipments are handled by support. Match the batch certificate in the COA library before use.',
   },
   {
     id: 'peptide-pro',

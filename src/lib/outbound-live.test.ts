@@ -42,7 +42,10 @@ async function check(link: Link): Promise<Outcome> {
   await res.body?.cancel()
   const final = new URL(res.url || link.url)
   if (res.status === 404 || res.status === 410) return { kind: 'broken', reason: `HTTP ${res.status}` }
-  if (bareHost(final) !== bareHost(new URL(link.url))) return { kind: 'broken', reason: `redirected off-host to ${final.host}` }
+  const allowedHosts = new Set([bareHost(new URL(link.url))])
+  // Paramount's public host 301s to the checkout host and keeps the referral query.
+  if (allowedHosts.has('paramountpeptides.com')) allowedHosts.add('paramount-online.com')
+  if (!allowedHosts.has(bareHost(final))) return { kind: 'broken', reason: `redirected off-host to ${final.host}` }
   if (link.slug && final.pathname.replace(/\/+$/, '') === '') return { kind: 'broken', reason: 'deep link lands on the homepage' }
   if (!res.ok) return { kind: 'unverified', reason: `HTTP ${res.status}${res.headers.get('server') ? ` (${res.headers.get('server')})` : ''}` }
   return { kind: 'ok', status: res.status, final: final.href }

@@ -193,9 +193,10 @@ describe('compute tools', () => {
     expect(pkRefusal.scope_note).toBe(CANONICAL_CALC_SCOPE_NOTE)
   })
 
-  it('ranks BPC-157 from the two-vendor editorial directory, with the caveat beside each score', () => {
+  it('ranks BPC-157 from the scored editorial directory, with the caveat beside each score', () => {
     const body = JSON.parse(computeVendorRank({ name: 'BPC-157' }))
     expect(body.vendors.map((v: Record<string, unknown>) => [v.name, v.trustScore, v.certificates, v.tier])).toEqual([
+      ['BioLongevity Labs', 75, 'Certificates not verified', 'Publishes per-batch COAs'],
       ['Paramount Peptides', 70, 'Certificates not verified', 'Publishes per-batch COAs'],
       ['ABSIM Peptides', 40, 'Certificates not verified', 'Vendor-claimed testing'],
     ])
