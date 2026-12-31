@@ -5,11 +5,10 @@
   text-align: left;
   font-size: .875rem;
   line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 
 .directory th, .directory td {
-  padding: 1rem .625rem;
+  padding: 1rem .5rem;
   vertical-align: top;
   border-bottom: 1px solid var(--hairline);
 }
@@ -52,7 +51,7 @@
 .caveat { display: block; color: var(--ink-muted); }
 
 @media (width < 64rem) {
-  .directory, .directory tbody { display: block; }
+  .directory, .directory tbody { display: block; overflow-wrap: anywhere; }
   /* Keep the column headers available to assistive technology. */
   .directory thead {
     position: absolute;
