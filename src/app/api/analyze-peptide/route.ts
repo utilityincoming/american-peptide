@@ -110,20 +110,22 @@ export async function POST(request: NextRequest) {
         )
   }
 
+  // The allowance to report once this run's use has been given back.
+  const refundedQuota = run.quota && {
+    ...run.quota,
+    remaining: Math.min(run.quota.limit, run.quota.remaining + 1),
+  }
+
   // SOFT_1 removes Claude from every model-backed route. Analysis has no
   // Venice/Grok rung, so it degrades deterministically instead of spending.
   if (run.modelTier !== 'full') {
     await run.refund()
     await run.releaseGlobal()
-    const quota = run.quota && {
-      ...run.quota,
-      remaining: Math.min(run.quota.limit, run.quota.remaining + 1),
-    }
     return Response.json({
       content: referenceAnalysis(sequence, body.pH ?? 7.4, 'ceiling'),
       provider: 'reference',
       reducedModel: true,
-      ...(quota ? { quota } : {}),
+      ...(refundedQuota ? { quota: refundedQuota } : {}),
     }, { headers })
   }
 
@@ -196,7 +198,11 @@ Rules:
       const usable = !isUnusableStop(data.stop_reason) && data.stop_reason !== 'refusal' && typeof textBlock?.text === 'string' && textBlock.text.trim()
       if (!usable) {
         console.error(`[analyze] model ${model} returned no usable text (stop_reason=${data.stop_reason})`)
+        // No model answer, so no charge to the visitor. The site-wide ceiling
+        // keeps counting the run: the call was billed, and that bounds retries.
+        await run.refund()
       }
+      const quota = usable ? run.quota : refundedQuota
       const content = usable ? textBlock.text : referenceAnalysis(sequence, body.pH ?? 7.4, 'noAnswer')
       void meter('analyze', {
         ...(usable ? { answered: 1 } : { 'provider:reference': 1, 'no_answer:anthropic': 1 }),
@@ -206,7 +212,7 @@ Rules:
           (data.usage?.cache_read_input_tokens ?? 0),
         'tokens_out:anthropic': data.usage?.output_tokens ?? 0,
       })
-      return Response.json({ content, ...(usable ? {} : { provider: 'reference' }), ...(run.quota ? { quota: run.quota } : {}) }, { headers })
+      return Response.json({ content, ...(usable ? {} : { provider: 'reference' }), ...(quota ? { quota } : {}) }, { headers })
     }
     await run.refund()
     return Response.json({ error: 'AI analysis service returned an error.' }, { status: 502, headers })
