@@ -8,7 +8,7 @@ import CitationExportBar from '@/components/CitationExportBar'
 import { formatBenchValue, parseBenchNumber, parseBenchQuery, serializeBenchQuery } from '@/lib/bench-calculator'
 import SyringePrecisionSvg from '@/components/SyringePrecisionSvg'
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLoadOnHydrate } from '@/lib/use-hydrated'
 import { AgentQuestion } from '@/components/AgentQuestion'
 import Link from 'next/link'
@@ -28,7 +28,11 @@ const DOSE_PRESETS = [100, 250, 500, 1000, 2000, 2500, 5000]
 const REF_VIALS = [2, 5, 10]
 const REF_WATERS = [1, 2, 3, 5]
 
-export default function ReconstitutionCalculator({ peptides }: { peptides: PeptideRef[] }) {
+export default function ReconstitutionCalculator({ peptides, children }: {
+  peptides: PeptideRef[]
+  /** Server-rendered worked examples, kept out of the client bundle. */
+  children?: ReactNode
+}) {
   const getPeptideBySlug = useMemo(() => refLookup(peptides), [peptides])
   const [source, setSource] = useState<ToolState>({})
   const [vialMg, setVialMg] = useState('5')
@@ -310,6 +314,8 @@ export default function ReconstitutionCalculator({ peptides }: { peptides: Pepti
           </p>
           <ReferenceTable currentVial={calc.vial} currentWater={calc.water} />
         </section>
+
+        {children}
 
         {/* ── Literacy: choosing water volume ── explains the one judgement call
             the calculator can't make for the reader. Pure prose, no new math. */}

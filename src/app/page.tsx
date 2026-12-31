@@ -117,6 +117,11 @@ export default async function HomePage() {
             <p className="mt-4 max-w-lg leading-relaxed text-pretty text-ink-muted sm:text-lg">
               Find a peptide by name, alias or sequence. Compare structures and explore the studies behind each profile.
             </p>
+            <p className="mt-3 max-w-lg border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink-muted">
+              We’re an independent reference. We don’t sell peptides, and we’re not connected to the supplier American
+              Peptides.{' '}
+              <Link className="text-accent underline underline-offset-4" href="#faq">See common questions</Link>
+            </p>
             <HomeSearch floors={floors}>
               <nav aria-label="Research shortcuts" className="home-links">
                 <Link href="/catalog"><strong>{CATALOG_COUNT}</strong> profiles</Link>

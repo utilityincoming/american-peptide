@@ -37,8 +37,12 @@
     "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
   },
   "compoundingStatus": {
-    "unavailable": true,
-    "reason": "No 503A compounding review on file."
+    "value": "proposed-exclusion",
+    "detail": "FDA proposed on December 15, 2026 not to include thymosin alpha-1 (free base) or thymosin alpha-1 acetate on the 503A bulks list. Comments close February 16, 2027. FDA’s advisory committee voted against inclusion on December 4, 2024.",
+    "since": "2026-12-15",
+    "asOf": "2026-12-31",
+    "reviewBy": "2027-03-01",
+    "source": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound"
   },
   "trials": {
     "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22Thymosin+Alpha-1%22+OR+Thymalfasin+OR+Zadaxin&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName&pageSize=1000&countTotal=true",

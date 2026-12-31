@@ -103,7 +103,8 @@ export function resolveSource(source: string): SourceRef {
   if ((m = source.match(/^computed:(.+)$/)))
     return { label: `Computed: ${m[1].replace(/\bpubchem:(\d+)/g, 'PubChem CID $1')}` }
   if (source.startsWith('repo:')) return { label: 'AmericanPeptide catalog (no primary source on file)' }
-  if (source.startsWith('https://www.hhs.gov/')) return { label: 'HHS interim policy', href: source }
+  if (source.startsWith('https://www.mcdermottlaw.com/')) return { label: 'Final HHS policy (McDermott analysis)', href: source }
+  if (source.startsWith('https://www.federalregister.gov/documents/2026/12/15/2026-25439/')) return { label: 'FDA proposed rule (Federal Register)', href: source }
   if (source.startsWith('https://api.fda.gov/drug/shortages')) return { label: 'FDA drug shortages', href: source }
   if (source.startsWith('https://api.fda.gov/drug/drugsfda')) return { label: 'Drugs@FDA (openFDA)', href: source }
   if (source.startsWith('https://cdn.who.int/')) return { label: 'WHO Proposed INN List 128, p. 1051', href: source }

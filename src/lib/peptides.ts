@@ -544,16 +544,16 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'Cagrilintide',
     categories: ['metabolic'],
     shortDescription:
-      'Long-acting amylin analog — Novo Nordisk’s answer to GLP-1 from a second satiety pathway, studied alone and as half of CagriSema. Phase 3 monotherapy reported ~11.8% mean weight loss.',
+      'Long-acting amylin analog, not a GLP-1. It activates a separate satiety pathway and is approved only in combination with semaglutide, as Glemway (CagriSema).',
     description:
-      'Cagrilintide is a 37-amino-acid acylated analog of amylin — the satiety hormone co-secreted with insulin — engineered for once-weekly dosing. Developed by Novo Nordisk, it reported ~11.8% mean weight reduction over 68 weeks as Phase 3 monotherapy, and pairs with semaglutide in the fixed combination CagriSema, where Phase 3 REDEFINE-1 reported 20.4%–22.7% mean weight reduction. It is investigational; Novo filed CagriSema with the FDA in December 2025.',
+      'Cagrilintide is a 37-amino-acid acylated analog of amylin — the satiety hormone co-secreted with insulin — engineered for once-weekly dosing. Developed by Novo Nordisk, it reported ~11.8% mean weight reduction over 68 weeks as Phase 3 monotherapy, and pairs with semaglutide in the fixed combination CagriSema, where Phase 3 REDEFINE-1 reported 20.4%–22.7% mean weight reduction. The FDA approved that combination as Glemway on December 17, 2026. No product containing cagrilintide alone is approved.',
     mechanism:
       'Amylin and calcitonin receptor agonism (distinct from the GLP-1 receptor) → central satiety signaling, slowed gastric emptying, reduced food intake — a complementary appetite pathway to GLP-1.',
     researchAreas: ['Obesity', 'Combination metabolic therapy', 'Type 2 diabetes'],
     background: [
       'Cagrilintide is a long-acting, acylated analog of amylin — the 37-residue pancreatic hormone co-secreted with insulin after meals that signals satiety to the hindbrain and slows gastric emptying. Where GLP-1 agonists work through the GLP-1 receptor, cagrilintide works through amylin and calcitonin receptor complexes — a genuinely separate appetite pathway, which is precisely what makes it interesting as a combination partner. A fatty-acid chain extends its half-life for once-weekly dosing, and the native amylin tendency to aggregate into amyloid fibrils has been engineered out.',
       'As monotherapy it has moved through the clinic quickly. The Phase 2 dose-ranging trial (Lau et al., Lancet 2021, PMID 34798060) reported dose-dependent weight reductions up to ~10.8% at 26 weeks at the 4.5 mg dose — exceeding the liraglutide 3.0 mg comparator arm. In September 2025 Novo Nordisk reported Phase 3 monotherapy results: ~11.8% mean weight reduction over 68 weeks versus ~2.3% on placebo.',
-      'Its main role, though, is as one half of CagriSema — the fixed once-weekly combination with semaglutide that pairs the amylin and GLP-1 pathways. The Phase 3 REDEFINE program (NEJM 2025) reported 20.4%–22.7% mean weight reduction at 68 weeks, and Novo Nordisk filed CagriSema for FDA approval in December 2025, guiding to a decision in the fourth quarter of 2026. In the open-label REDEFINE 4 head-to-head (2026), CagriSema reduced weight by 23.0% against 25.5% for tirzepatide and did not meet non-inferiority. Cagrilintide itself remains investigational everywhere; other long-acting amylin agonists — petrelintide and eloralintide — are now in late-stage development alongside it.',
+      'Its main role, though, is as one half of CagriSema — the fixed once-weekly combination with semaglutide that pairs the amylin and GLP-1 pathways. The Phase 3 REDEFINE program (NEJM 2025) reported 20.4%–22.7% mean weight reduction at 68 weeks, and the FDA approved CagriSema as Glemway on December 17, 2026. In the open-label REDEFINE 4 head-to-head (2026), CagriSema reduced weight by 23.0% against 25.5% for tirzepatide and did not meet non-inferiority. Cagrilintide on its own remains investigational; other long-acting amylin agonists — petrelintide and eloralintide — are now in late-stage development alongside it.',
     ],
     keyResearch: [
       'Amylin pathway — agonism at amylin/calcitonin receptor complexes, a satiety system distinct from GLP-1 — the mechanistic basis for combining the two.',
@@ -561,36 +561,52 @@ const SEED_PEPTIDES: Peptide[] = [
       'Combination therapy — with semaglutide as CagriSema, Phase 3 REDEFINE-1 reported 20.4%–22.7% mean weight reduction at 68 weeks (NEJM 2025).',
       'Half-life engineering — acylation supports a once-weekly profile; fibril-forming aggregation of native amylin is engineered out.',
       'Head-to-head — in REDEFINE 4 (2026, open-label, n=809, 84 weeks) CagriSema reduced weight by 23.0% versus 25.5% for tirzepatide and missed non-inferiority.',
-      'Regulatory status — investigational; the CagriSema combination was filed with the FDA in December 2025, with Novo Nordisk guiding to a decision in Q4 2026.',
+      'Regulatory status — approved only in combination with semaglutide, as Glemway (NDA 220573, December 17, 2026). Cagrilintide alone is investigational.',
     ],
     faqs: [
       {
         q: 'What is cagrilintide?',
-        a: 'Cagrilintide is an investigational long-acting amylin analog from Novo Nordisk, dosed once weekly. As Phase 3 monotherapy it reported ~11.8% mean weight reduction over 68 weeks; it is better known as the amylin half of the combination CagriSema (with semaglutide).',
+        a: 'Cagrilintide is a long-acting synthetic version of amylin, a hormone the pancreas releases with insulin after meals. Novo Nordisk developed it as a once-weekly injection for weight management. It is approved only in combination with semaglutide, as Glemway (CagriSema).',
+      },
+      {
+        q: 'Is cagrilintide a GLP-1?',
+        a: 'No. Cagrilintide is an amylin analog. It acts on amylin and calcitonin receptors, while GLP-1 drugs such as semaglutide act on the GLP-1 receptor. The two are often mentioned together because CagriSema combines cagrilintide with semaglutide.',
+      },
+      {
+        q: 'How does cagrilintide compare with pramlintide?',
+        a: 'Both are amylin analogs. Pramlintide (Symlin) is short-acting and is injected before meals alongside insulin to treat diabetes. It was approved in 2005 and is now being discontinued. Cagrilintide carries a fatty-acid chain that extends its action enough for one injection a week, and it was developed for obesity.',
+      },
+      {
+        q: 'What does cagrilintide do?',
+        a: 'It activates amylin receptors in the brain, which increases fullness and reduces food intake. In mice lacking two amylin receptor components, RAMP1 and RAMP3, it was less effective at lowering body weight (PMID 40609154).',
+      },
+      {
+        q: 'How does cagrilintide affect blood glucose?',
+        a: 'Amylin slows stomach emptying and lowers glucagon after meals. In a 32-week Phase 2 trial of 92 adults with type 2 diabetes, HbA1c fell by 0.9 percentage points with cagrilintide alone, 1.8 with semaglutide and 2.2 with both (PMID 37364590). Cagrilintide is not approved to treat diabetes.',
+      },
+      {
+        q: 'Is cagrilintide FDA approved?',
+        a: 'Not on its own. The FDA approved it on December 17, 2026 as one half of Glemway, a fixed combination with semaglutide (NDA 220573). Drugs@FDA lists no product containing cagrilintide alone.',
+      },
+      {
+        q: 'What is the brand name for cagrilintide?',
+        a: 'Glemway is the US brand name for cagrilintide combined with semaglutide. The combination was called CagriSema during development. Cagrilintide alone has no brand name.',
+      },
+      {
+        q: 'How does cagrilintide compare with tirzepatide and retatrutide?',
+        a: 'They act on different receptors. Cagrilintide targets amylin receptors, tirzepatide targets GIP and GLP-1, and retatrutide targets GIP, GLP-1 and glucagon. No trial listed here compares cagrilintide alone with either. In REDEFINE 4, CagriSema reduced weight by 23.0% against 25.5% for tirzepatide and did not show non-inferiority.',
       },
       {
         q: 'How much weight do people lose on cagrilintide alone?',
-        a: 'Phase 2 (Lancet 2021): up to ~10.8% mean at 26 weeks at the highest dose. Phase 3 monotherapy results reported in 2025: ~11.8% mean over 68 weeks versus ~2.3% on placebo. Trial population means, not individual predictions.',
-      },
-      {
-        q: 'What is CagriSema?',
-        a: 'CagriSema is the investigational fixed once-weekly combination of cagrilintide (amylin) and semaglutide (GLP-1) — two complementary satiety pathways in one injection. Phase 3 reported 20.4%–22.7% mean weight reduction at 68 weeks; it was filed with the FDA in December 2025.',
-      },
-      {
-        q: 'How does amylin differ from GLP-1?',
-        a: 'Both are gut/pancreatic satiety hormones, but they act on different receptors: amylin works through amylin and calcitonin receptor complexes in the hindbrain, while GLP-1 acts through the GLP-1 receptor. Because the pathways are distinct, engaging both is additive — the rationale for CagriSema.',
+        a: 'In the 26-week Phase 2 trial, mean loss reached 10.8% at the highest dose against 3.0% on placebo (PMID 34798060). Phase 3 results reported in 2025 showed about 11.8% over 68 weeks against about 2.3% on placebo. These are trial averages, not individual predictions.',
       },
       {
         q: 'What are the side effects of cagrilintide?',
-        a: 'In trials the most common adverse events were gastrointestinal — nausea, vomiting, constipation — mostly mild to moderate and concentrated during dose escalation, broadly similar to the GLP-1 class. This page is a research reference, not medical advice.',
-      },
-      {
-        q: 'Is cagrilintide approved?',
-        a: 'No — it is investigational everywhere. The CagriSema combination (cagrilintide + semaglutide) was filed with the FDA in December 2025 with a decision expected in 2026; standalone cagrilintide has no announced filing.',
+        a: 'Nausea, constipation, diarrhea and injection-site reactions were the most common in the Phase 2 trial. Between 41% and 63% of participants on cagrilintide had gastrointestinal effects, against 32% on placebo (PMID 34798060). This page is a research reference, not medical advice.',
       },
       {
         q: 'Is cagrilintide a peptide?',
-        a: 'Yes — a 37-residue analog of human amylin (~4,409 Da, C194H312N54O59S2) carrying a fatty-acid chain for albumin binding and sequence edits that prevent the amyloid-fibril aggregation native amylin is known for.',
+        a: 'Yes. It is a 37-residue analog of human amylin (about 4,409 Da, C194H312N54O59S2) with a fatty-acid chain that binds albumin. Its sequence was changed to prevent the clumping that native amylin is known for.',
       },
     ],
     molecularWeight: 4409.07,
@@ -603,17 +619,18 @@ const SEED_PEPTIDES: Peptide[] = [
     name: 'CagriSema',
     aliases: ['Cagrilintide/semaglutide', 'cagrilintide + semaglutide'],
     categories: ['metabolic'],
+    fdaApproved: true, // Glemway, NDA220573, approved 2026-12-17
     shortDescription:
-      'Novo Nordisk’s fixed once-weekly combination of cagrilintide (amylin) + semaglutide (GLP-1) — 20.4%–22.7% mean weight loss in Phase 3, filed with the FDA in December 2025.',
+      'Novo Nordisk’s fixed once-weekly combination of cagrilintide (amylin) + semaglutide (GLP-1) — 20.4%–22.7% mean weight loss in Phase 3, FDA-approved as Glemway in December 2026.',
     description:
-      'CagriSema is not a single molecule but a fixed-dose combination of two peptides already in this catalog: cagrilintide, a long-acting amylin analog, and semaglutide, the GLP-1 agonist. Novo Nordisk pairs two distinct satiety pathways in one once-weekly injection. The Phase 3 REDEFINE program reported 20.4%–22.7% mean weight reduction at 68 weeks (NEJM 2025), and Novo filed for FDA approval in December 2025, with a decision expected in 2026.',
+      'CagriSema is not a single molecule but a fixed-dose combination of two peptides already in this catalog: cagrilintide, a long-acting amylin analog, and semaglutide, the GLP-1 agonist. Novo Nordisk pairs two distinct satiety pathways in one once-weekly injection. The Phase 3 REDEFINE program reported 20.4%–22.7% mean weight reduction at 68 weeks (NEJM 2025), and the FDA approved the combination as Glemway on December 17, 2026.',
     mechanism:
       'Co-agonism across two complementary satiety systems: semaglutide activates the GLP-1 receptor while cagrilintide activates amylin and calcitonin receptor complexes — additive appetite suppression and slowed gastric emptying from one weekly injection.',
     researchAreas: ['Obesity', 'Type 2 diabetes', 'Combination metabolic therapy', 'Cardiovascular outcomes'],
     background: [
       'CagriSema is a combination product, and that is the whole point of it. Rather than engineer a single peptide that hits several receptors — the multi-agonist route taken by tirzepatide and retatrutide — Novo Nordisk co-formulates two of its existing peptides: the amylin analog cagrilintide and the GLP-1 agonist semaglutide. Both suppress appetite, but through different receptor systems (amylin/calcitonin complexes versus the GLP-1 receptor), so combining them is studied for additive weight effect from a single weekly injection.',
       'The Phase 3 REDEFINE program delivered the largest data package ever assembled for a combination obesity therapy. REDEFINE-1 (Garvey et al., NEJM 2025, NCT05567796) reported 20.4% mean weight reduction at 68 weeks regardless of adherence — 22.7% among participants who stayed on treatment — versus 3.0% on placebo, with 40.4% of adherent participants losing ≥25% of body weight and 23.1% losing ≥30%. REDEFINE-2 (NEJM 2025), in adults with overweight/obesity and type 2 diabetes, reported −13.7% versus −3.4% placebo. REDEFINE-3, a cardiovascular-outcomes trial, is ongoing. REDEFINE 4 (2026) then tested it directly against tirzepatide in an open-label trial of 809 adults over 84 weeks: CagriSema reduced mean body weight by 23.0% against 25.5% for tirzepatide (20.2% versus 23.6% under the treatment-regimen estimand) and did not meet its primary endpoint of non-inferiority.',
-      'Because it is a co-formulation, CagriSema has no molecular formula or sequence of its own — its properties are those of its two components, each documented on its own monograph here. Novo Nordisk submitted the FDA application in December 2025 — the first once-weekly GLP-1/amylin combination to reach filing — with Novo Nordisk guiding to a decision in the fourth quarter of 2026. It was not approved anywhere as of this page’s last review in November 2026. Novo’s single-molecule successor, amycretin, pursues the same two pathways in one peptide.',
+      'Because it is a co-formulation, CagriSema has no molecular formula or sequence of its own — its properties are those of its two components, each documented on its own monograph here. The FDA approved it as Glemway on December 17, 2026 (NDA 220573), for reducing excess body weight and maintaining the reduction long term in adults with obesity, or with overweight and a weight-related condition. Novo Nordisk describes it as the only approved weight-management therapy that combines a GLP-1 and an amylin analog, and planned a US launch in early January 2027. Novo’s single-molecule successor, amycretin, pursues the same two pathways in one peptide.',
     ],
     keyResearch: [
       'Two-pathway combination — pairs semaglutide (GLP-1) with cagrilintide (amylin) to engage two distinct satiety systems in one weekly injection.',
@@ -621,12 +638,12 @@ const SEED_PEPTIDES: Peptide[] = [
       'REDEFINE-2 (NEJM 2025) — −13.7% versus −3.4% placebo in adults with type 2 diabetes; half of participants with obesity crossed below the obesity BMI threshold in REDEFINE-1.',
       'Not a single molecule — a fixed-dose co-formulation; its chemistry is that of its two component peptides, each catalogued separately here.',
       'REDEFINE 4 (2026, open-label, n=809, 84 weeks) — 23.0% versus 25.5% for tirzepatide (20.2% versus 23.6% treatment-regimen); non-inferiority not met.',
-      'Regulatory status — filed with the FDA in December 2025 (first GLP-1/amylin combination filing); decision guided for Q4 2026. Cardiovascular-outcomes trial (REDEFINE-3) ongoing.',
+      'Regulatory status — FDA-approved as Glemway on December 17, 2026 (NDA 220573). Its own effect on cardiovascular events has not been established; the outcomes trial (REDEFINE-3) is ongoing.',
     ],
     faqs: [
       {
         q: 'What is CagriSema?',
-        a: 'CagriSema is Novo Nordisk’s fixed once-weekly combination of two peptides — cagrilintide (an amylin analog) and semaglutide (a GLP-1 agonist) — for weight management. Phase 3 reported 20.4%–22.7% mean weight reduction at 68 weeks; it was filed with the FDA in December 2025.',
+        a: 'CagriSema is Novo Nordisk’s fixed once-weekly combination of two peptides — cagrilintide (an amylin analog) and semaglutide (a GLP-1 agonist) — for weight management, sold as Glemway. Phase 3 reported 20.4%–22.7% mean weight reduction at 68 weeks. The FDA approved it on December 17, 2026.',
       },
       {
         q: 'How much weight do people lose on CagriSema?',
@@ -645,8 +662,8 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'In REDEFINE trials the most common adverse events were gastrointestinal — nausea, vomiting, diarrhea, constipation — mostly during dose escalation and mostly mild to moderate, consistent with both component classes. This page is a research reference, not medical advice.',
       },
       {
-        q: 'When will CagriSema be approved?',
-        a: 'Novo Nordisk filed the FDA application in December 2025 — the first once-weekly GLP-1/amylin combination to reach filing — with a decision guided for the fourth quarter of 2026. It had not been approved as of November 2026; anything sold as CagriSema outside an approved product is outside any regulated channel.',
+        q: 'Is CagriSema FDA approved, and what is its brand name?',
+        a: 'Yes. The FDA approved CagriSema on December 17, 2026 under the brand name Glemway (NDA 220573). Novo Nordisk said it expected US availability in early January 2027. The approval covers Glemway only, not vials sold as CagriSema or cagrilintide.',
       },
     ],
     synthesisNotes:
@@ -1240,20 +1257,20 @@ const SEED_PEPTIDES: Peptide[] = [
     ],
     faqs: [
       {
-        q: 'What is BPC-157?',
-        a: 'BPC-157 is a synthetic 15-amino-acid peptide derived from a protein in gastric juice, studied in preclinical models for tissue repair and cytoprotection.',
+        q: 'What is the amino acid sequence of BPC-157?',
+        a: 'GEPPPGKPADDAGLV, a linear chain of 15 residues: Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val. The PubChem record has a free amine at the start and a free acid at the end.',
       },
       {
-        q: 'What is BPC-157 studied for?',
-        a: 'Research contexts include tendon, ligament, and muscle repair, gastrointestinal protection, and angiogenesis — almost entirely in cell and animal models.',
+        q: 'What are the molecular weight and formula of BPC-157?',
+        a: 'The free peptide has the formula C62H98N16O22 and an average molecular weight of 1,419.5 g/mol (PubChem CID 9941957). An acetate salt weighs more, so check which form a certificate of analysis reports.',
+      },
+      {
+        q: 'How many human studies of BPC-157 are there?',
+        a: 'A 2026 systematic review found three, with 30 participants in total and no control groups (PMID 42885452). The trials listed on this page are registrations, not results.',
       },
       {
         q: 'Is BPC-157 FDA approved?',
-        a: 'No. BPC-157 is not approved for any medical use and the evidence base is preclinical. This page is a research and educational reference only.',
-      },
-      {
-        q: 'What is the proposed mechanism?',
-        a: 'Cell and rodent studies point to VEGFR2 activation and up-regulation (PMID 27847966) and to nitric-oxide and growth-factor pathways, though the mechanism is not established, and none of it has been shown in humans.',
+        a: 'No. BPC-157 is not approved for any medical use. The specification table shows its current compounding status and the source.',
       },
     ],
     molecularWeight: 1419.5,
@@ -4169,7 +4186,7 @@ const SEED_PEPTIDES: Peptide[] = [
       'Sleep — one small double-blind, placebo-controlled study in 14 adults with chronic insomnia (PMID 3622582); not replicated at scale.',
       'Weak sleep-factor hypothesis — no gene, precursor or receptor identified, and some analogues, not DSIP itself, promoted slow-wave sleep in animal work (PMID 16539679).',
       'Other reported effects — a 1986 review covers non-sleep effects and a possible, unestablished adrenergic mechanism (Graf & Kastin, Peptides 1986, PMID 3550726).',
-      'Regulatory — HHS does not list DSIP (emideltide) in its October 2026 interim peptide policy. DSIP has no FDA approval.',
+      'Regulatory — DSIP (emideltide) is not among the six peptides in the final HHS enforcement policy of December 2026. DSIP has no FDA approval.',
     ],
     faqs: [
       {
@@ -5340,11 +5357,11 @@ const SEED_PEPTIDES: Peptide[] = [
     background: [
       'Insulin is famous; the hormone the beta cell co-secretes with it is not. Amylin (islet amyloid polypeptide) is released in the same secretory granules and handles the parts of glucose control insulin does not: it puts a brake on gastric emptying so nutrients arrive more slowly, it suppresses the inappropriate glucagon that drives post-meal sugar spikes, and it signals fullness to the brain. In effect amylin and insulin are a co-secreted pair, much as glucagon is insulin’s counter-hormone.',
       'The molecule has a notorious second identity. Human amylin is amyloidogenic — it misfolds and aggregates into the islet amyloid deposits found in type 2 diabetes, which is both a manufacturing headache and a disease-relevant feature. That stickiness is why the native hormone cannot simply be bottled: pramlintide swaps three residues (prolines that block aggregation) to create a stable, soluble analog usable as an injectable adjunct to insulin in type 1 and type 2 diabetes.',
-      'The forward-looking story is obesity. Because amylin signaling curbs appetite through a pathway distinct from the incretins, long-acting amylin analogs — led by cagrilintide — are being combined with GLP-1 drugs (e.g. cagrilintide plus semaglutide) and are posting some of the largest weight-loss figures in current trials. Amylin is a hormone that spent decades as insulin’s overlooked partner and is now a primary target in its own right.',
+      'The forward-looking story is obesity. Because amylin signaling curbs appetite through a pathway distinct from the incretins, long-acting amylin analogs are being combined with GLP-1 drugs. The first such combination, cagrilintide plus semaglutide, was FDA-approved as Glemway in December 2026. Amylin is a hormone that spent decades as insulin’s overlooked partner and is now a primary target in its own right.',
     ],
     keyResearch: [
       'Diabetes adjunct — pramlintide, the stabilized analog, is used with mealtime insulin in type 1 and type 2 diabetes to blunt post-meal glucose and aid weight control.',
-      'Obesity — long-acting analogs (cagrilintide) combined with GLP-1 agonists are among the most effective weight-loss combinations in development.',
+      'Obesity — cagrilintide, a long-acting analog, is FDA-approved in combination with semaglutide (Glemway, December 2026). Other long-acting analogs are in trials.',
       'Satiety and gastric emptying — slows stomach emptying and suppresses glucagon, complementing insulin rather than duplicating it.',
       'Islet amyloid — native human amylin aggregates into the amyloid deposits characteristic of type 2 diabetes, the reason a substituted analog is required.',
       'Receptor biology — signals through calcitonin-receptor/RAMP complexes, linking it mechanistically to the calcitonin family.',
