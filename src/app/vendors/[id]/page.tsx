@@ -1,18 +1,12 @@
 import { certificateStatus } from '@/lib/evidence/from-vendors'
-import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, reviewedMonth } from '@/lib/vendor-editorial'
+import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
 import { shippingLabel } from '@/components/VendorDirectory'
 import VendorOutbound from '@/components/VendorOutbound'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import {
-  ShieldCheck,
-  Check,
-  Minus,
-  Info,
-  ArrowRight,
-  Package,
-} from 'lucide-react'
+import { ArrowRight, Package } from 'lucide-react'
+import ScoreEvidence from '../../us-peptides/ScoreEvidence'
 import {
   certificateCaveat,
   getVendor,
@@ -20,8 +14,6 @@ import {
   vendorsRanked,
   trustScore,
   vendorTier,
-  trustSignals,
-  signalEvidence,
   hasSourcingPage,
   VENDOR_TIERS,
   type Vendor,
@@ -87,8 +79,6 @@ export async function generateMetadata({
   }
 }
 
-const A = 'var(--hue-green)'
-
 export default async function VendorReviewPage({
   params,
 }: {
@@ -102,14 +92,9 @@ export default async function VendorReviewPage({
   const score = trustScore(v)
   const tier = vendorTier(v)
   const tierMeta = VENDOR_TIERS.find((t) => t.id === tier)!
-  const signals = trustSignals(v)
   const caveat = certificateCaveat(v)
-  const reviewed = reviewedMonth(v.sourceReview?.checkedAt)
-
-  // Data-driven verdict — composed from what the vendor actually earns, so a new
-  // vendor gets an honest summary without hand-written prose. The per-vendor
-  // nuance lives in v.notes, which is authored from their own published terms.
-  const verdictLead = `${v.name} scores ${score} of 100 on our Standard${caveat ? ` (${caveat.toLowerCase()})` : ''}, placing it in the “${tierMeta.label}” tier. ${v.blurb}`
+  const summary = EDITORIAL_BODIES[v.id] ?? v.blurb
+  const verdictLead = `${v.name} scores ${score} of 100 on our Standard${caveat ? ` (${caveat.toLowerCase()})` : ''}. ${summary}`
 
   // Compounds it carries: broad-catalog vendors ('all') get a framing + catalog
   // link; explicit lists render as monograph chips, sourcing pages flagged.
@@ -181,132 +166,24 @@ export default async function VendorReviewPage({
         <span className="truncate text-sm font-medium">{v.name}</span>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-hairline px-6 py-14 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(126,224,181,0.08) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="relative mx-auto grid max-w-4xl gap-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div className="mx-auto max-w-5xl space-y-9 px-4 py-8 md:px-10 md:py-12">
+        <header className="grid gap-6 border-b border-hairline pb-7 md:grid-cols-[1fr_15rem]">
           <div>
-            <div className="mb-5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
-                <ShieldCheck className="h-3 w-3" />
-                Independent review
-              </span>
-            </div>
-            <h1 className="mb-3 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-              {v.name} review
-            </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-ink-subtle md:text-base">
-              {verdictLead}
-            </p>
-            <p className="mt-4 text-sm text-ink-subtle">
-              {shippingLabel(v)} · <strong className="font-semibold text-ink">{score}/100</strong> · {caveat && `${caveat} · `}{tierMeta.label}
-            </p>
-            <p className="mt-2 text-xs text-ink-subtle">
-              Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL} · Last reviewed {reviewed}
-            </p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--atlantic-tide)]">Independent review</p>
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{v.name} review</h1>
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-muted">{summary}</p>
+            <p className="mt-4 text-sm text-ink-subtle">Reviewed by {EDITORIAL_LEAD}, {EDITORIAL_CREDENTIAL}</p>
           </div>
-
-          {/* Score badge */}
-          <div className="flex shrink-0 flex-col items-center rounded-2xl border border-hairline bg-fill px-8 py-6">
-            <div className="flex items-baseline gap-0.5">
-              <span className="text-5xl font-bold text-accent">{score}</span>
-              <span className="text-lg font-medium text-ink-subtle">/100</span>
-            </div>
-            <p className="mt-1 text-[11px] uppercase tracking-wider text-ink-subtle">The Standard</p>
-            {caveat && <p className="mt-1 text-xs text-ink-muted">{caveat}</p>}
-            <span className="mt-3 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1 text-[11px] font-medium text-accent">
-              {tierMeta.label}
-            </span>
+          <div className="border-l-2 border-[var(--atlantic-tide)] pl-5">
+            <p className="text-sm font-medium">Transparency score</p>
+            <p className="my-2 tabular-nums"><strong className="text-5xl font-semibold">{score}</strong>/100</p>
+            <p className="text-sm font-medium">{caveat || 'Certificate reviewed'}</p>
+            <p className="mt-1 text-sm text-ink-muted">{tierMeta.label}</p>
+            <p className="mt-3 text-sm text-ink-muted">{shippingLabel(v)}</p>
           </div>
-        </div>
-      </section>
+        </header>
+        <ScoreEvidence vendor={v} profile />
 
-      <div className="mx-auto max-w-4xl space-y-12 px-6 py-12 md:px-10">
-        {/* Verdict */}
-        <section className="rounded-2xl border border-accent/15 bg-accent/[0.04] p-6">
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
-            The verdict
-          </h2>
-          <p className="text-sm leading-relaxed text-ink/70">{verdictLead}</p>
-          {v.notes && (
-            <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-ink-subtle">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" strokeWidth={2} />
-              <span>{v.notes}</span>
-            </p>
-          )}
-        </section>
-
-        {/* Scorecard */}
-        <section>
-          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-            How the {score}/100 breaks down{caveat && ` · ${caveat}`}
-          </h2>
-          <p className="mb-5 text-sm leading-relaxed text-ink-subtle">
-            Every point is earned from a transparency signal {v.name} publishes —
-            weighted by what actually protects a researcher. A vendor cannot buy a
-            better score;{' '}
-            <Link href="/methodology" className="text-accent underline underline-offset-2">
-              the Standard
-            </Link>{' '}
-            is the same for everyone.
-          </p>
-
-          {/* Segmented bar: earned segments colored, missing ones faint */}
-          <div className="mb-6 flex h-3.5 w-full overflow-hidden rounded-full border border-hairline-strong">
-            {signals.map((s) => (
-              <div
-                key={s.key}
-                style={{
-                  width: `${s.pts}%`,
-                  backgroundColor: s.earned ? s.color : 'transparent',
-                  opacity: s.earned ? 1 : 0.12,
-                  boxShadow: s.earned ? 'none' : 'inset 0 0 0 999px rgba(148,163,184,0.25)',
-                }}
-                title={`${s.label} — ${s.pts} pts ${s.earned ? '(earned)' : '(not published)'}`}
-              />
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            {signals.map((s) => (
-              <div
-                key={s.key}
-                className={`flex items-start gap-3 rounded-xl border p-4 ${s.earned ? 'border-hairline bg-fill' : 'border-dashed border-hairline'}`}
-              >
-                <div
-                  className="mt-0.5 flex h-7 w-11 shrink-0 items-center justify-center rounded-md text-xs font-bold"
-                  style={{
-                    backgroundColor: s.earned ? `color-mix(in srgb, ${s.color} 10%, transparent)` : 'rgba(148,163,184,0.10)',
-                    color: s.earned ? s.color : 'var(--ink-subtle)',
-                  }}
-                >
-                  {s.pts}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-1.5 text-sm font-semibold text-ink/90">
-                    {s.earned ? (
-                      <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} />
-                    ) : (
-                      <Minus className="h-3.5 w-3.5 text-ink-subtle" strokeWidth={2.5} />
-                    )}
-                    {s.label}
-                    <span className="text-[10px] font-normal uppercase tracking-wide text-ink-subtle">
-                      · {s.earned ? signalEvidence(v, s.key) : 'not published'}
-                    </span>
-                  </p>
-                  <p className="text-xs leading-relaxed text-ink-subtle">{s.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <p className="reference-panel mb-4">
           {v.sourceReview && (
@@ -330,12 +207,11 @@ export default async function VendorReviewPage({
         <section>
           <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
             <Package className="h-3.5 w-3.5 text-accent" />
-            What {v.name} carries
+            Catalog matches for {v.name}
           </h2>
           {v.peptides === 'all' || !carried ? (
             <p className="text-sm leading-relaxed text-ink-subtle">
-              A broad research-peptide catalog — {v.name} stocks the mainstream
-              research-peptide market rather than a short list.{' '}
+              This supplier has broad catalog coverage. A match does not confirm current stock.{' '}
               <Link href="/catalog" className="text-accent underline underline-offset-2">
                 Browse the catalog
               </Link>{' '}
@@ -357,7 +233,7 @@ export default async function VendorReviewPage({
                   <Link
                     key={slug}
                     href={`/catalog/${slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-fill px-3 py-1.5 text-xs font-medium text-ink/70 transition-colors hover:border-accent/30 hover:text-accent"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-fill px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
                   >
                     {hasSourcingPage(slug) && <span className="text-accent">·</span>}
                     {p.name}
@@ -393,14 +269,14 @@ export default async function VendorReviewPage({
         <section className="flex flex-wrap gap-3">
           {[
             { href: '/vendors', label: 'All vendor reviews' },
-            { href: '/us-peptides', label: 'The scored directory' },
+            { href: '/vendors#field-guide', label: 'Vendor Field Guide' },
             { href: '/methodology', label: 'How the score works — the Standard' },
             { href: '/tools/coa-decoder', label: 'Decode a COA' },
           ].map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-fill px-3 py-2 text-xs font-medium text-ink/70 transition-colors hover:border-accent/30 hover:text-accent"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-fill px-3 py-2 text-xs font-medium text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
             >
               {l.label}
               <ArrowRight className="h-3 w-3" />
@@ -410,12 +286,10 @@ export default async function VendorReviewPage({
 
         {/* Disclaimer */}
         <section className="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-5 text-xs leading-relaxed text-ink-subtle">
-          <strong className="text-ink/60">Research reference only.</strong>{' '}
+          <strong className="text-ink-muted">Research reference only.</strong>{' '}
           AmericanPeptide.com is not a store, a manufacturer, or a medical provider.
-          Scores ignore commission, and there is no paid placement; the score is
-          earned from published signals only. Some outbound links are affiliate
-          links. Trust flags are set from the vendor&rsquo;s own published
-          claims, not from personal inspection.
+          Scores reflect published documentation. They do not establish product quality or manufacturing origin.
+          Some links earn commission. Payment has no effect on scores or placement.
         </section>
       </div>
     </div>
@@ -435,13 +309,12 @@ function VendorRow({ v }: { v: Vendor }) {
     >
       <div
         className="flex h-11 w-14 shrink-0 flex-col items-center justify-center rounded-lg"
-        style={{ backgroundColor: `color-mix(in srgb, ${A} 7%, transparent)` }}
       >
         <span className="text-lg font-bold text-accent">{score}</span>
         <span className="text-[8px] uppercase tracking-wide text-ink-subtle">/100</span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-ink/85 transition-colors group-hover:text-ink">
+        <p className="text-sm font-semibold text-ink-muted transition-colors group-hover:text-ink">
           {v.name}
         </p>
         <p className="text-xs text-ink-subtle">
