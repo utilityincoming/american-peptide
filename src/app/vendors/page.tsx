@@ -1,3 +1,4 @@
+import VendorFieldGuide from './VendorFieldGuide'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import VendorDirectory from '@/components/VendorDirectory'
@@ -105,10 +106,12 @@ export default function VendorsIndexPage() {
               <nav aria-label="Supplier research" className="grid justify-items-start border-l-2 border-[var(--atlantic-tide)] pl-4 text-sm text-accent underline-offset-4">
                 <Link href="/us-peptides#vendor-comparison" className="inline-flex min-h-11 items-center underline">Compare evidence side by side</Link>
                 <Link href="/us-peptides#scoring-standard" className="inline-flex min-h-11 items-center underline">How scoring works</Link>
+                <a href="#field-guide" className="inline-flex min-h-11 items-center underline">Try the Vendor Field Guide ↓</a>
                 <Link href="/tools/coa-decoder" className="inline-flex min-h-11 items-center underline">Decode a certificate of analysis</Link>
               </nav>
             </header>
             <VendorDirectory vendors={vendors} />
+            <VendorFieldGuide />
             <p className="mt-8 max-w-3xl border-t border-hairline pt-5 text-sm leading-relaxed text-ink-subtle">
               Research reference only. AmericanPeptide does not sell peptides and is distinct from
               the former American Peptide Company. Scores describe public documentation.

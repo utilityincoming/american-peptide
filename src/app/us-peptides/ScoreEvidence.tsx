@@ -2,7 +2,7 @@ import {
   certificateCaveat, signalEvidence, TRUST_RUBRIC, type TrustSignalKey, type Vendor,
 } from '@/lib/vendors'
 
-type PolicyNote = { credited: boolean, reason: string, url?: string }
+type PolicyNote = { credited: boolean, exclusion?: string, reason: string, url?: string }
 type PolicyKey = 'reshipPolicy' | 'refundPolicy'
 
 // These links are reading aids. The dated supplier record alone determines points.
@@ -16,6 +16,7 @@ const policies: Record<string, Partial<Record<PolicyKey, PolicyNote>>> = {
     },
     refundPolicy: {
       credited: false,
+      exclusion: 'Returns excluded',
       reason: 'The supplier excludes shipped research compounds from returns.',
       url: 'https://biolongevitylabs.com/faqs',
     },
@@ -50,7 +51,7 @@ function explain(v: Vendor, key: TrustSignalKey) {
   if (key === 'refundPolicy' || key === 'reshipPolicy') {
     const note = policies[v.id]?.[key]
     if (note && note.credited === credited) {
-      return { ...note, status: credited ? status : 'No qualifying guarantee' }
+      return { ...note, status: credited ? status : (note.exclusion ?? 'No qualifying guarantee') }
     }
     return { status, reason: credited ? 'The record lists a qualifying policy.' : 'No qualifying policy is recorded.' }
   }
@@ -77,14 +78,15 @@ function explain(v: Vendor, key: TrustSignalKey) {
   }
 }
 
-export default function ScoreEvidence({ vendor }: { vendor: Vendor }) {
+export default function ScoreEvidence({ vendor, profile = false }: { vendor: Vendor, profile?: boolean }) {
+  const Heading = profile ? 'h2' : 'h3'
   const gaps = TRUST_RUBRIC.filter(row => !vendor.trust[row.key])
   const title = `score-${vendor.id}`
   return (
     <section aria-labelledby={title} className="mb-6 rounded-xl border border-hairline bg-fill p-4 md:p-6">
-      <h3 id={title} tabIndex={-1} className="scroll-mt-24 text-xl font-semibold tracking-tight">
+      <Heading id={title} tabIndex={-1} className="scroll-mt-24 text-xl font-semibold tracking-tight">
         Evidence behind the score · {vendor.name}
-      </h3>
+      </Heading>
       <p className="mt-2 text-sm leading-relaxed text-ink-subtle">
         {vendor.sourceReview ? <>Supplier review <time>{vendor.sourceReview.checkedAt}</time></> : 'Review date unavailable'}
         {' · '}{certificateCaveat(vendor) || 'Certificate reviewed'}
@@ -127,8 +129,8 @@ export default function ScoreEvidence({ vendor }: { vendor: Vendor }) {
           ? gaps.map(row => `${row.label} (${row.pts})`).join(' · ')
           : 'None'}
       </p>
-      <a href="#vendor-comparison" className="mt-3 inline-flex min-h-8 items-center text-sm text-accent underline underline-offset-4">
-        Back to comparison ↑
+      <a href={profile ? '/us-peptides#vendor-comparison' : '#vendor-comparison'} className="mt-3 inline-flex min-h-8 items-center text-sm text-accent underline underline-offset-4">
+        {profile ? 'Compare all suppliers →' : 'Back to comparison ↑'}
       </a>
     </section>
   )
