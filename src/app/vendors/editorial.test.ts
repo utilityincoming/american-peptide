@@ -104,7 +104,7 @@ describe('affiliate vendor pages', () => {
     expect(rendered.paramount).toContain('13 compounds from our catalog')
     expect(rendered.absim).toContain('19 compounds from our catalog')
     expect(rendered.vendors).toContain('>19<')
-    expect(rendered.vendors).toContain('US and Puerto Rico only.')
+    expect(rendered.vendors).toContain('US shipping only.')
     expect(rendered.us).toContain('Commission / payment weighs 0')
     const weights = Object.values(TRUST_WEIGHTS).reduce((sum, n) => sum + n, 0)
     expect(weights).toBe(100)
@@ -197,6 +197,29 @@ describe('affiliate vendor pages', () => {
     }
   })
 
+  it('separates dated document review from certificate verification and scoring', async () => {
+    const { vendors, us, biolongevity, paramount, absim } = await pages()
+    for (const [id, page] of [
+      ['biolongevity-labs', biolongevity], ['paramount-peptides', paramount], ['absim-peptides', absim],
+    ] as const) {
+      expect(us).toContain(`href="/vendors/${id}#paper-trail"`)
+      const trail = page.split('aria-labelledby="paper-trail"')[1].split('What remains unknown')[0]
+      expect(trail.match(/<li /g)).toHaveLength(6)
+      expect(trail).toContain('2026-12-31')
+      expect(trail).toContain('Unresolved')
+      expect(trail).not.toContain('/go/')
+      expect(page).toContain('What remains unknown')
+      expect(page.includes('id="certificate-review"')).toBe(id === 'biolongevity-labs')
+    }
+    expect(vendors).toContain('href="/vendors/biolongevity-labs#certificate-review"')
+    expect(biolongevity).toContain('biol2502210002ARA290-1.pdf')
+    expect(biolongevity).toContain('99.44%')
+    expect(biolongevity).toContain('We did not authenticate')
+    expect(us).toContain('Certificates checked for 0 of 3 suppliers')
+    expect(paramount).not.toContain('FedEx 2Day')
+    expect(absim).toContain('Attempted source')
+  })
+
   it('has no profile for a supplier that is not listed', async () => {
     expect(generateStaticParams().map((p) => p.id)).toEqual(['biolongevity-labs', 'paramount-peptides', 'absim-peptides'])
     const thrown = await VendorReviewPage({ params: Promise.resolve({ id: 'amino-club' }) }).catch((e: { digest?: string }) => e)
@@ -231,7 +254,7 @@ describe('affiliate vendor pages', () => {
   it('uses one score summary and the same five evidence decisions as the Index', async () => {
     const { paramount, absim, biolongevity, us, vendors } = await pages()
     for (const [html, id, score, tier, shipping] of [
-      [paramount, 'paramount-peptides', 70, 'Publishes per-batch COAs', 'US and Puerto Rico only.'],
+      [paramount, 'paramount-peptides', 70, 'Publishes per-batch COAs', 'US shipping only.'],
       [absim, 'absim-peptides', 40, 'Vendor-claimed testing', 'Ships to US'],
       [biolongevity, 'biolongevity-labs', 75, 'Publishes per-batch COAs', 'Ships to the US, plus a limited set of countries including Canada.'],
     ] as const) {
@@ -341,7 +364,7 @@ describe('affiliate vendor pages', () => {
       const blocks = outboundBlocks(html)
       expect(blocks.length, slug).toBe(text.match(/This link leaves AmericanPeptide/g)?.length)
       expect(text.match(/Check their COA page/g)?.length ?? 0, slug).toBe(blocks.filter((b) => b.coa).length)
-      if (text.includes('Paramount Peptides')) expect(text, slug).toContain('US and Puerto Rico only.')
+      if (text.includes('Paramount Peptides')) expect(text, slug).toContain('US shipping only.')
       if (text.includes('ABSIM Peptides')) expect(text, slug).toContain('Ships to US')
     }
     const { vendors } = await pages()
