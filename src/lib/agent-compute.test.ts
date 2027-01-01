@@ -197,7 +197,7 @@ describe('compute tools', () => {
     const body = JSON.parse(computeVendorRank({ name: 'BPC-157' }))
     expect(body.vendors.map((v: Record<string, unknown>) => [v.name, v.trustScore, v.certificates, v.tier])).toEqual([
       ['BioLongevity Labs', 75, 'Certificates not verified', 'Publishes per-batch COAs'],
-      ['Paramount Peptides', 70, 'Certificates not verified', 'Publishes per-batch COAs'],
+      ['Paramount Peptides', 70, 'One BPC-157 report checked', 'Publishes per-batch COAs'],
       ['ABSIM Peptides', 40, 'Certificates not verified', 'Vendor-claimed testing'],
     ])
     expect(body.sourcesPage).toBe('https://americanpeptide.com/sources/bpc-157')

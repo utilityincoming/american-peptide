@@ -159,7 +159,7 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
           This scenario keeps policy points unchanged. Official scores and rankings stay the same.
         </p>
         <div className="grid gap-5 md:grid-cols-3">
-          {shown.map(({ id, name, score, coverage }) => (
+          {shown.map(({ id, name, score, caveat, coverage }) => (
             <article key={id} className="min-w-0 rounded-lg border border-hairline bg-surface p-4">
               <h3 className="font-semibold">{name}</h3>
               <p className="mt-3 text-xs font-medium uppercase tracking-wider text-ink-subtle">
@@ -169,7 +169,7 @@ export default function EvidenceMatrix({ entries }: { entries: Entry[] }) {
                 {excludeClaims ? score - coverage.excluded : score}
                 <span className="text-sm font-normal"> / 100</span>
               </p>
-              <p className="text-xs text-ink-subtle">{coverage.checked ? 'Certificate checked' : 'Certificates not verified'}</p>
+              <p className="text-xs text-ink-subtle">{caveat || 'Certificate checked'}</p>
               <p className="my-3 text-sm font-medium">
                 {coverage.excluded} {excludeClaims ? 'points removed' : 'points from claims alone'}
               </p>
