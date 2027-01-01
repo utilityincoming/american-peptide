@@ -33,6 +33,7 @@ describe('Atlantic', () => {
       renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: {} as AppRouterInstance }, page))
     const home = render(Home())
     expect(home).toMatch(/href="\/explore#faq"[^>]*>See common questions/)
+    expect(home.replace(/<[^>]*>/g, '')).toContain('See common questions or see which site is which.')
     for (const [, id] of home.matchAll(/href="#([^"]+)"/g)) expect(home, `#${id}`).toContain(`id="${id}"`)
     expect(render(await Explore())).toContain('id="faq"')
   })

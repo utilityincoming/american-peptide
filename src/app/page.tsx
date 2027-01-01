@@ -54,7 +54,8 @@ export default function HomePage() {
               We’re an independent reference. We don’t sell peptides, and we’re not connected to the supplier American
               Peptides.{' '}
               <Link className="text-accent underline underline-offset-4" href="/explore#faq">See common questions</Link>
-              <Link className="text-accent underline underline-offset-4" href="/american-peptides">See which site is which</Link>
+              {' or '}
+              <Link className="text-accent underline underline-offset-4" href="/american-peptides">see which site is which</Link>.
             </p>
             <HomeSearch floors={floors}>
               <nav aria-label="Research shortcuts" className="home-links">
