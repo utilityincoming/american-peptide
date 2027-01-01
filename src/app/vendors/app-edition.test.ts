@@ -1,8 +1,17 @@
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-vi.mock('@/lib/platform', async (load) => ({ ...(await load<typeof import('@/lib/platform')>()), IS_APP_BUILD: true }))
+// Test files share loaded modules (isolate: false), so load the page afresh as
+// the Android build, then drop that copy before another file can pick it up.
+beforeEach(() => {
+  vi.resetModules()
+  vi.doMock('@/lib/platform', async (load) => ({ ...(await load<typeof import('@/lib/platform')>()), IS_APP_BUILD: true }))
+})
+afterEach(() => {
+  vi.doUnmock('@/lib/platform')
+  vi.resetModules()
+})
 
 it('shows the Android edition the sentence the production check looks for', async () => {
   const { default: VendorsPage } = await import('./page')
