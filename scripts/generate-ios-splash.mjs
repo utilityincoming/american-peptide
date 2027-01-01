@@ -18,7 +18,7 @@ const pub = join(root, 'public')
 const outDir = join(pub, 'splash')
 mkdirSync(outDir, { recursive: true })
 
-const SURFACE = '#121C18'
+const SURFACE = '#0A1A2B'
 const devices = JSON.parse(
   readFileSync(join(root, 'src', 'lib', 'ios-splash-devices.json'), 'utf8'),
 )

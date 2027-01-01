@@ -337,8 +337,9 @@ header.site-shell button[aria-label^="Switch to"] { border-radius: 50%; }
 /* Keep the same mast and compact search control across reading themes. */
 @media (max-width: 374px) {
   header.site-shell .atlantic-brand { gap: .25rem; }
-  header.site-shell .atlantic-brand > span { font-size: .95rem; }
+  header.site-shell .atlantic-brand > span:last-child { font-size: .95rem; }
   header.site-shell .atlantic-brand svg { width: 1.5rem; }
+  header.site-shell .atlantic-brand-rule { display: none; }
   header.site-shell .site-shell-container > div { gap: .25rem; }
 }
 .home-specimen {

@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#121C18",
-  "theme_color": "#121C18",
+  "background_color": "#0A1A2B",
+  "theme_color": "#0A1A2B",
   "categories": ["medical", "education", "productivity"],
   "icons": [
     {

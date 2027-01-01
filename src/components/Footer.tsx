@@ -55,7 +55,10 @@ export default function Footer() {
       <div className="site-shell-container">
         <div className={styles.directory}>
           <div className={styles.identity}>
-            <BrandMark className={styles.brand} />
+            <div className={styles.lockup}>
+              <BrandMark className={styles.brand} />
+              <p className={styles.tagline}>Independent scientific reference</p>
+            </div>
             <p>Trace a peptide from its amino acid sequence to the studies that tested it.</p>
           </div>
           {GROUPS.map(({ title, links, wideOnMobile }) => (
