@@ -5,7 +5,6 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import SpotlightComparison from '@/components/SpotlightComparison'
 import VendorOutbound from '@/components/VendorOutbound'
 import {
-  certificateCaveat,
   getSpotlightVendor,
   getVendorsForPeptide,
   hasSourcingPage,
@@ -72,7 +71,6 @@ export default function SourcingCard({
   const featured = Boolean(spotlight && spotlight.id === best.id)
   const tier = VENDOR_TIERS.find((t) => t.id === vendorTier(best))!
   const t = best.trust
-  const caveat = certificateCaveat(best)
   // Testing signals are the supplier's own statements, so they read as such and
   // carry the info mark, not the check that a published policy gets.
   const signals: { text: string; stated?: boolean }[] = []
@@ -127,7 +125,7 @@ export default function SourcingCard({
 
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         <span className="rounded-full border border-hairline-strong px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
-          {trustScore(best)}/100{caveat && ` · ${caveat}`}
+          Transparency score · {trustScore(best)}/100
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-fill px-2 py-0.5 text-[10px] font-medium text-ink-subtle">
           <ShieldCheck className="h-3 w-3" style={{ color: accent }} />

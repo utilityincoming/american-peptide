@@ -1224,6 +1224,8 @@ try {
       const compareGuide = page.locator('footer.site-shell a[href="#vendor-comparison"]')
       await compareGuide.click()
       await page.waitForURL('**/us-peptides#vendor-comparison')
+      assert.equal(await page.locator('a[href="/vendors#investigations"]').count(), 1)
+      assert.equal(await page.getByText(/Certificates checked for|The Evidence Gap|Exclude testing claims/).count(), 0)
       const comparisonTable = page.getByRole('table', { name: 'Compare evidence' })
       await comparisonTable.locator('th[data-difference="testing"]').first().waitFor()
       assert(await comparisonTable.locator('th[data-difference="policy"]').count() > 0)

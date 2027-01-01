@@ -9,7 +9,6 @@ import { notFound } from 'next/navigation'
 import { ArrowRight, Package } from 'lucide-react'
 import ScoreEvidence from '../../us-peptides/ScoreEvidence'
 import {
-  certificateCaveat,
   getVendor,
   listedPeptides,
   vendorsRanked,
@@ -42,18 +41,9 @@ export async function generateMetadata({
   const v = getVendor(id)
   if (!v) return {}
   const path = `/vendors/${v.id}`
-  // The score travels to search results and share cards without its caveat, so
-  // keep it out of metadata while a scope caveat still applies.
-  const caveat = certificateCaveat(v)
-  const scored = `${trustScore(v)}/100`
-  const basis = 'the testing evidence and buyer-protection policies it publishes'
-  const description = caveat
-    ? `An independent review of ${v.name}, based on ${basis}. ${caveat}.`
-    : `An independent review of ${v.name}, scored ${scored} on ${basis}.`
+  const description = `Review of ${v.name} with dated sources, published testing claims, shipping terms and refund policies.`
   return {
-    // A scored title may pass the 60-character SERP budget fitTitle enforces
-    // elsewhere, so profiles read alike.
-    title: caveat ? `${v.name} Review` : `${v.name} Review — Trust Score ${scored}`,
+    title: `${v.name} Review`,
     description,
     alternates: { canonical: `${SITE}${path}` },
     keywords: [
@@ -67,7 +57,7 @@ export async function generateMetadata({
     ],
     openGraph: {
       images: [SITE_SHARE_IMAGE],
-      title: caveat ? `${v.name} Review` : `${v.name} Review — Scored ${scored} on the Standard`,
+      title: `${v.name} Review`,
       description,
       url: `${SITE}${path}`,
       type: 'article',
@@ -93,9 +83,7 @@ export default async function VendorReviewPage({
   const score = trustScore(v)
   const tier = vendorTier(v)
   const tierMeta = VENDOR_TIERS.find((t) => t.id === tier)!
-  const caveat = certificateCaveat(v)
   const summary = EDITORIAL_BODIES[v.id] ?? v.blurb
-  const verdictLead = `${v.name} scores ${score} of 100 on our Standard${caveat ? ` (${caveat.toLowerCase()})` : ''}. ${summary}`
 
   // Compounds it carries: broad-catalog vendors ('all') get a framing + catalog
   // link; explicit lists render as monograph chips, sourcing pages flagged.
@@ -122,19 +110,7 @@ export default async function VendorReviewPage({
       name: 'AmericanPeptide.com',
       url: SITE,
     },
-    // A single lot match cannot support a machine-readable supplier rating.
-    ...(caveat
-      ? {}
-      : {
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: score,
-            bestRating: 100,
-            worstRating: 0,
-            alternateName: tierMeta.label,
-          },
-        }),
-    reviewBody: verdictLead,
+    reviewBody: summary,
     url: `${SITE}/vendors/${v.id}`,
     publisher: { '@type': 'Organization', name: 'AmericanPeptide.com', url: SITE },
   }
@@ -178,7 +154,6 @@ export default async function VendorReviewPage({
           <div className="border-l-2 border-[var(--atlantic-tide)] pl-5">
             <p className="text-sm font-medium">Transparency score</p>
             <p className="my-2 tabular-nums"><strong className="text-5xl font-semibold">{score}</strong>/100</p>
-            <p className="text-sm font-medium">{caveat || 'Certificate reviewed'}</p>
             <p className="mt-1 text-sm text-ink-muted">{tierMeta.label}</p>
             <p className="mt-3 text-sm text-ink-muted">{shippingLabel(v)}</p>
             {hasTrail(v.id) && <a href="#paper-trail" className="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">Follow the paper trail ↓</a>}
@@ -193,7 +168,7 @@ export default async function VendorReviewPage({
               <span className="mt-1 block">{v.sourceReview.finding}</span>
             </span>
           )}
-          <strong>{caveat && v.trust.coaOnFile && 'Supplier states: '}{certificate}.</strong>{' '}
+          <strong>{v.trust.coaOnFile && 'Supplier states: '}{certificate}.</strong>{' '}
           {certificate === 'Lot-specific certificate' && 'A report covers one batch. Match the lot number and issue date before interpreting its results.'}
           {certificate === 'Undated certificate' && 'The report has no verified issue date. Its recency is unknown.'}
           {certificate === 'No certificate on file' && 'We have no report on file to substantiate a purity claim.'}
@@ -321,7 +296,7 @@ function VendorRow({ v }: { v: Vendor }) {
           {v.name}
         </p>
         <p className="text-xs text-ink-subtle">
-          {[certificateCaveat(v), tierMeta.label].filter(Boolean).join(' · ')}
+          {tierMeta.label}
         </p>
       </div>
       <ArrowRight className="h-4 w-4 shrink-0 text-ink-subtle transition-all group-hover:translate-x-0.5 group-hover:text-accent" />

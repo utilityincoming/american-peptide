@@ -12,12 +12,11 @@ import AffiliateDisclosure from '@/components/AffiliateDisclosure'
 import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
-import { reviewHistory, testingCoverage } from './evidence-gap'
+import { reviewHistory } from './evidence-gap'
 import ScoreEvidence from './ScoreEvidence'
 import EvidenceMatrix, { type Entry } from './EvidenceMatrix'
 import {
   vendorsRanked,
-  certificateCaveat,
   getVendorsForPeptide,
   isAffiliate,
   signalEvidence,
@@ -126,8 +125,7 @@ function indexEntry(v: Vendor): Entry {
   const testing = score - policies
   const catalog = LISTED_PEPTIDES.filter(p => getVendorsForPeptide(p.slug).includes(v)).length
   return {
-    coverage: testingCoverage(v),
-    id: v.id, name: v.name, score, caveat: certificateCaveat(v), testing, policies, catalog,
+    id: v.id, name: v.name, score, testing, policies, catalog,
     evidence: {
       'Testing points': `${testing} / ${TESTING_POINTS}`,
       'Policy points': `${policies} / ${POLICY_POINTS}`,
@@ -178,7 +176,6 @@ export default function UsSuppliersPage() {
   const count = vendors.length
 
   const entries = vendors.map(indexEntry)
-  const checked = vendors.filter(v => v.sourceReview?.certificatesChecked).length
 
   const webPageLd = {
     '@context': 'https://schema.org',
@@ -269,8 +266,7 @@ export default function UsSuppliersPage() {
           {count > 0 && (
             <div className="border-l-2 border-accent pl-4 text-sm leading-relaxed">
               <p className="font-semibold">{count} US suppliers scored</p>
-              <p>Certificates checked for {checked} of {count} suppliers</p>
-              <p className="mt-1 max-w-xs text-ink-muted">A match covers the named sample only. It cannot establish testing across a catalog.</p>
+              <Link href="/vendors#investigations" className="block py-1 text-accent underline underline-offset-4">Read source investigations →</Link>
               <Link href="/tools/coa-decoder" className="inline-block py-1 text-accent underline underline-offset-4">Decode a COA →</Link>
             </div>
           )}

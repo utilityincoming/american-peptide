@@ -1,21 +1,4 @@
-import { TRUST_WEIGHTS, type Vendor } from '@/lib/vendors'
-
-const criteria = [
-  ['thirdPartyTested', 'Independent testing'],
-  ['coaOnFile', 'COA availability'],
-  ['perBatchTesting', 'Batch matching'],
-] as const
-
-export function testingCoverage(v: Vendor) {
-  const checked = v.sourceReview?.certificatesChecked === true
-  const checks = criteria.map(([key, label]) => {
-    const supported = checked && v.trust.reportBackedChecks?.includes(key)
-    const status = !v.trust[key] ? 'Undocumented' : supported ? 'Report-backed' : 'Claim only'
-    return { label, status, points: TRUST_WEIGHTS[key] }
-  })
-  const excluded = checks.reduce((sum, c) => sum + (c.status === 'Claim only' ? c.points : 0), 0)
-  return { checked, checks, excluded }
-}
+import type { Vendor } from '@/lib/vendors'
 
 type Event = { date: string, kind: string, note: string }
 

@@ -94,13 +94,6 @@ export interface Vendor {
   sourceReview?: {
     checkedAt: string
     finding: string
-    /**
-     * True only when `finding` records that we opened one of the supplier's
-     * certificates. A lookup page, a certificate list or a promise to email one
-     * is not enough. While false, every surface that prints the score prints
-     * CERTIFICATES_NOT_VERIFIED beside it (see certificateCaveat).
-     */
-    certificatesChecked: boolean
     /** A sample-level match must not imply general coverage or unlock a supplier rating. */
     lotReport?: { lot: string, code: string, lab: string, url: string }
   }
@@ -207,15 +200,6 @@ export function trustSignals(
   return TRUST_RUBRIC.map((r) => ({ ...r, earned: Boolean(v.trust[r.key]) }))
 }
 
-/** Printed beside the score wherever it renders, until we have opened a certificate. */
-export const CERTIFICATES_NOT_VERIFIED = 'Certificates not verified'
-
-/** The caveat a vendor's score must carry, including the limits of a single sample match. */
-export function certificateCaveat(v: Vendor): string | null {
-  if (!v.sourceReview?.certificatesChecked) return CERTIFICATES_NOT_VERIFIED
-  return v.sourceReview.lotReport ? 'One BPC-157 report checked' : null
-}
-
 /** Evidence for a criterion, independent of the points awarded for it. */
 export function signalEvidence(vendor: Vendor, key: TrustSignalKey) {
   if (!vendor.trust[key]) return 'Undocumented'
@@ -269,7 +253,6 @@ export const VENDORS: Vendor[] = [
     sourceReview: {
       checkedAt: '2026-12-16',
       finding: 'The storefront returned HTTP 403. We could not verify current certificates.',
-      certificatesChecked: false,
     },
     blurb:
       'US research-peptide supplier. ABSIM says every product listing carries a certificate of analysis and that its manufacturing is cGMP-compliant. It offers free US shipping over $200.',
@@ -314,7 +297,6 @@ export const VENDORS: Vendor[] = [
     sourceReview: {
       checkedAt: '2026-12-31',
       finding: 'We opened both pages of the BPC-157 certificate. Accumark’s record GT6Y-MM3H matched lot BPC10N062226. We did not examine a physical vial or any other lot.',
-      certificatesChecked: true,
       lotReport: paramountReport,
     },
     blurb:
@@ -365,9 +347,7 @@ export const VENDORS: Vendor[] = [
     // Confirmed on the vendor's own site 2026-12-18.
     coaUrl: 'https://paramountpeptides.com/coa/',
     trust: {
-      // The one matching record establishes availability only. Keep namedLab
-      // unset here so that unrelated compounds cannot inherit the lab attribution.
-      reportBackedChecks: ['coaOnFile'],
+      // The Accumark match describes one sample in sourceReview only.
       coaOnFile: true, // COAs "searchable by product or batch number"
       thirdPartyTested: true, // "Every batch undergoes independent third-party testing"
       perBatchTesting: true, // per-batch, COAs keyed to the batch number
@@ -392,7 +372,6 @@ export const VENDORS: Vendor[] = [
       checkedAt: '2026-12-31',
       finding:
         'The public COA library lists batch certificates and names AV Analytics as the current independent lab. The historical Ara-290 PDF reviewed separately could not be matched to a production lot.',
-      certificatesChecked: false,
     },
     blurb:
       'US research-peptide supplier. BioLongevity says every batch is tested by an independent laboratory, publishes batch certificates in a public COA library, and reships when the carrier confirms a lost package.',
@@ -439,7 +418,6 @@ export const VENDORS: Vendor[] = [
     sourceReview: {
       checkedAt: '2026-12-16',
       finding: 'The site lists product certificates and says it emails a certificate with each order. Check that its lot number matches the sample.',
-      certificatesChecked: false, // saw the certificate list; the finding records no certificate opened
     },
     blurb:
       'For researchers 21+ only. Peptide Pro reports independent testing for each lot. Reshipment requires paid package protection.',

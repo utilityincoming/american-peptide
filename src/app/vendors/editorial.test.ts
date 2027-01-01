@@ -11,7 +11,7 @@ import MethodologyPage from '../methodology/page'
 import SourcesPage from '../sources/page'
 import SourcePage from '../sources/[slug]/page'
 import { PEPTIDES } from '@/lib/peptides'
-import { CERTIFICATES_NOT_VERIFIED, TRUST_WEIGHTS, VENDORS, hasSourcingPage } from '@/lib/vendors'
+import { TRUST_WEIGHTS, VENDORS, hasSourcingPage } from '@/lib/vendors'
 import { STATIC_FAQS } from '@/lib/faqs'
 import { llmsIndexMarkdown } from '@/lib/llms'
 import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD } from '@/lib/vendor-editorial'
@@ -46,7 +46,6 @@ const outboundBlocks = (html: string) =>
     coa: block.includes('Check their COA page'),
   }))
 
-const scope = (id: string) => id === 'paramount-peptides' ? 'One BPC-157 report checked' : CERTIFICATES_NOT_VERIFIED
 
 describe('affiliate vendor pages', () => {
   it('routes scored suppliers through referral links and discloses commission', async () => {
@@ -64,7 +63,7 @@ describe('affiliate vendor pages', () => {
       ['ABSIM Peptides', 40, 'Vendor-claimed testing', 'absim-peptides'],
     ] as const) {
       const record = records.find(block => block.includes(`>${name}</h3>`))
-      expect(record).toContain(`${score}/100 · ${scope(id)} · ${tier}`)
+      expect(record).toContain(`${score}/100 · ${tier}`)
       expect(record).toContain(`href="/us-peptides#score-${id}"`)
       expect(record).toContain(`href="/vendors/${id}"`)
       expect(record).toContain(VENDORS.find(v => v.id === id)!.sourceReview!.checkedAt)
@@ -97,7 +96,7 @@ describe('affiliate vendor pages', () => {
     expect(rendered.absim).toContain('Visit ABSIM Peptides')
     expect(rendered.absim).toContain('href="/go/absim-peptides"')
     expect(rendered.absim).not.toContain('Check their COA page')
-    expect(rendered.absim).toContain('scores 40 of 100')
+    expect(rendered.absim).toContain('Transparency score')
     expect(rendered.biolongevity).toContain('Visit BioLongevity Labs')
     expect(rendered.biolongevity).toContain('href="/go/biolongevity-labs"')
     expect(rendered.biolongevity).toContain('Check their COA page')
@@ -116,7 +115,7 @@ describe('affiliate vendor pages', () => {
 
   it('renders the directory heading once (item 1)', async () => {
     const { vendors, us } = await pages()
-    expect(vendors.match(/Vendor testing, coverage and COA access/g)).toHaveLength(1)
+    expect(vendors.match(/Vendor reviews and sources/g)).toHaveLength(1)
     expect(us.match(/>Supplier dossiers</g)).toHaveLength(1)
     expect(us.match(/>Compare evidence</g)).toHaveLength(1)
     expect(us.indexOf('Compare evidence')).toBeLessThan(us.indexOf('Supplier dossiers'))
@@ -135,7 +134,7 @@ describe('affiliate vendor pages', () => {
       expect(us).toContain(`href="#score-${v.id}"`)
       const panel = us.split(`id="score-${v.id}"`)[1].split('</section>')[0]
       expect(panel).toContain(v.sourceReview!.checkedAt)
-      expect(panel).toContain(scope(v.id))
+      expect(panel).toContain('Individual reports do not change the score.')
       expect(panel.match(/<dt /g)).toHaveLength(5)
       for (const [key, pts] of Object.entries(TRUST_WEIGHTS)) {
         expect(panel).toContain(`${v.trust[key as keyof typeof TRUST_WEIGHTS] ? pts : 0} / ${pts} pts`)
@@ -156,7 +155,7 @@ describe('affiliate vendor pages', () => {
     }
   })
 
-  it('keeps a scope-limited score out of the profile title, descriptions and structured rating', async () => {
+  it('keeps the transparency score out of the profile title, descriptions and structured rating', async () => {
     for (const [id, title] of [
       ['paramount-peptides', 'Paramount Peptides Review'],
       ['absim-peptides', 'ABSIM Peptides Review'],
@@ -165,38 +164,22 @@ describe('affiliate vendor pages', () => {
       const { meta, review } = await profile(id)
       expect(meta.title).toBe(title)
       expect(JSON.stringify(meta)).not.toMatch(/\d+\/100|scored \d/i)
-      expect(meta.description).toContain(scope(id))
+      expect(meta.description).toContain('dated sources')
       expect(review['@type']).toBe('Review')
       expect(review).not.toHaveProperty('reviewRating')
-      expect(review.reviewBody).toContain(`(${scope(id).toLowerCase()})`)
+      expect(review.reviewBody).not.toMatch(/scores? \d+ of 100|\d+\/100/i)
     }
   })
 
-  it('restores the score to the title and rating when the score has no scope caveat', async () => {
-    const review = VENDORS.find((v) => v.id === 'absim-peptides')!.sourceReview!
-    review.certificatesChecked = true
-    try {
-      const { meta, review: ld, html } = await profile('absim-peptides')
-      expect(meta.title).toBe('ABSIM Peptides Review — Trust Score 40/100')
-      expect(meta.description).toContain('scored 40/100')
-      expect(ld.reviewRating).toMatchObject({ '@type': 'Rating', ratingValue: 40, bestRating: 100 })
-      expect(html.split('Compare with other vendors')[0]).not.toMatch(/certificates not verified/i)
-    } finally {
-      review.certificatesChecked = false
-    }
-  })
-
-  it('prints the certificate caveat beside every rendered score', async () => {
+  it('keeps document evidence without supplier verification labels or alternative scores', async () => {
     const { vendors, us, paramount, absim, biolongevity } = await pages()
-    const bpc = renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: 'bpc-157' }) }))
-    for (const [name, html] of Object.entries({ vendors, us, paramount, absim, biolongevity, bpc })) {
-      const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
-      const scores = [...text.matchAll(/\b(?:75|70|40) ?(?:\/ ?100|of 100)/g)]
-      expect(scores.length, name).toBeGreaterThanOrEqual(2)
-      for (const m of scores) {
-        expect(text.slice(m.index, m.index + 70).toLowerCase(), `${name}: ${m[0]}`).toContain(scope(m[0].startsWith('70') ? 'paramount-peptides' : 'other').toLowerCase())
-      }
+    const source = renderToStaticMarkup(await SourcePage({ params: Promise.resolve({ slug: 'bpc-157' }) }))
+    for (const html of [vendors, us, paramount, absim, biolongevity, source]) {
+      expect(html).not.toMatch(/Certificates checked for|Certificates not verified|One BPC-157 report checked|Certificate checked|The Evidence Gap|Hypothetical score|Exclude testing claims/i)
     }
+    expect(us).toContain('href="/vendors#investigations"')
+    expect(us).toContain('Review history')
+    expect(us).toContain('Show differences only')
   })
 
   it('separates dated document review from certificate verification and scoring', async () => {
@@ -218,7 +201,6 @@ describe('affiliate vendor pages', () => {
     expect(biolongevity).toContain('biol2502210002ARA290-1.pdf')
     expect(biolongevity).toContain('99.44%')
     expect(biolongevity).toContain('We did not authenticate')
-    expect(us).toContain('Certificates checked for 1 of 3 suppliers')
     expect(paramount).toContain('BPC10N062226')
     expect(paramount).toContain('accuverify_code=GT6Y-MM3H')
     expect(paramount).toContain('99.443%')
@@ -269,7 +251,7 @@ describe('affiliate vendor pages', () => {
       [biolongevity, 'biolongevity-labs', 75, 'Publishes per-batch COAs', 'Ships to the US, plus a limited set of countries including Canada.'],
     ] as const) {
       const header = html.split('Transparency score')[1].split('</header>')[0].replace(/<[^>]*>/g, '')
-      expect(header).toContain(`${score}/100${scope(id)}${tier}${shipping}`)
+      expect(header).toContain(`${score}/100${tier}${shipping}`)
       const rows = (page: string) => page.split(`id="score-${id}"`)[1].split('<dl')[1].split('</dl>')[0]
       expect(rows(html)).toBe(rows(us))
       expect(html).toContain('href="/vendors#field-guide"')

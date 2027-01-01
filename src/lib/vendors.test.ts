@@ -16,8 +16,6 @@ import {
   vendorsByTier,
   vendorsRanked,
   coveredByBroadCatalog,
-  certificateCaveat,
-  CERTIFICATES_NOT_VERIFIED,
   listedPeptides,
   POLICY_POINTS,
   TESTING_POINTS,
@@ -145,23 +143,11 @@ describe('compounds with no supplier listed', () => {
   })
 })
 
-describe('certificateCaveat', () => {
-  it('holds until a source review records a certificate we opened', () => {
-    expect(certificateCaveat(mkVendor())).toBe(CERTIFICATES_NOT_VERIFIED)
-    const review = { checkedAt: '2026-12-16', finding: '' }
-    expect(certificateCaveat(mkVendor({ sourceReview: { ...review, certificatesChecked: false } }))).toBe('Certificates not verified')
-    expect(certificateCaveat(mkVendor({ sourceReview: { ...review, certificatesChecked: true } }))).toBeNull()
-  })
-
-  it('records the single lab-matched certificate while preserving a scope caveat', () => {
-    expect(certificateCaveat(VENDORS.find(v => v.id === 'paramount-peptides')!)).toBe('One BPC-157 report checked')
-    expect(VENDORS.map((v) => [v.id, v.sourceReview?.certificatesChecked])).toEqual([
-      ['absim-peptides', false],
-      ['paramount-peptides', true],
-      ['biolongevity-labs', false],
-      ['peptide-pro', false],
-    ])
-  })
+it('keeps the lot record separate from supplier-wide claims', () => {
+  const vendor = VENDORS.find(v => v.id === 'paramount-peptides')!
+  expect(vendor.sourceReview?.lotReport?.code).toBe('GT6Y-MM3H')
+  expect(signalEvidence(vendor, 'coaOnFile')).toBe('Vendor-stated')
+  expect(trustScore(vendor)).toBe(70)
 })
 
 describe('canSpotlight', () => {
