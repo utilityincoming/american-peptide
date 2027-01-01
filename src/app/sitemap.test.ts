@@ -18,7 +18,7 @@ const urlSet = new Set(urls)
 
 describe('sitemap', () => {
   it('declares the brand trust pages (loosely-linked but indexable)', () => {
-    for (const path of ['/about', '/about/contact', '/privacy']) {
+    for (const path of ['/about', '/about/contact', '/privacy', '/american-peptides']) {
       expect(urlSet.has(`${SITE}${path}`)).toBe(true)
     }
   })

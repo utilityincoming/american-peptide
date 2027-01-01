@@ -134,7 +134,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
       types: { 'text/markdown': `${url}.md` },
     },
     openGraph: {
-      images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: `${peptide.name} — structure, trials and sourcing evidence` }],
+      images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: `${peptide.name} — American Peptide profile` }],
       title,
       description,
       url,

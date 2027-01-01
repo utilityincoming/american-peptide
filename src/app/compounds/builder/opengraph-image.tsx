@@ -11,7 +11,6 @@ export default async function Image() {
       eyebrow: 'Cited peptide research',
       title: 'PeptideForge',
       subtitle: 'Explore peptide sequences and properties.',
-      residues: 7,
     }),
     { ...size, fonts: await loadOgFonts() },
   )

@@ -2,12 +2,14 @@
 
 ## Unreleased
 
+- Added `/compare/cagrisema-vs-semaglutide` (Glemway and Wegovy, with direct results from REDEFINE 1, REDEFINE 5 and REIMAGINE 2) and `/compare/cagrilintide-vs-pramlintide`. Comparison pages can now list sources other than trial papers, such as FDA labels. CagriSema and pramlintide now list their receptor targets, so the shared-target panel no longer says none is documented.
 - Policy pages now describe the final HHS enforcement policy for six peptides (announced December 23, 2026) and FDA's December 15 proposal to keep ipamorelin, CJC-1295, AOD-9604, kisspeptin-10, thymosin alpha-1 and MK-677 off the 503A bulks list. Compounding records were re-reviewed on December 31, 2026.
 - CagriSema is recorded as FDA-approved (Glemway, NDA220573, December 17, 2026). Cagrilintide alone stays not approved. The cagrilintide page now answers whether it is a GLP-1 and how it compares with pramlintide.
 - Corrected two CagriSema comparisons that said no direct trial against tirzepatide existed. REDEFINE 4 compared them.
 - `/bpc-157` is now the plain guide and `/catalog/bpc-157` the data record. Corrected its anti-doping category (WADA S0, not S2) and its claim that no human studies exist: there are three small uncontrolled ones.
 - The reconstitution calculator has worked examples for semaglutide, bacteriostatic water and dilution, with FDA's dosing-error warning.
 - The homepage says the site is independent, sells nothing and isn't connected to American Peptides.
+- Added `/american-peptides`, a name guide for people who searched the plural “American Peptides”. It separates this research reference from the americanpeptides.us store, the listed americanpeptides.com domain, and the former American Peptide Company. Catalog searches for those names point to the guide. The homepage and catalog headings use the plural “research peptides”.
 - A sequence analysis that ends without a usable model answer no longer uses one of the visitor's daily analyses. It still counts toward the site-wide ceiling.
 - Sequence analysis no longer says it is paused for cost when the model declined or gave no usable answer. It says AI analysis wasn't available for that sequence, and usage metering counts it as `provider:reference` and `no_answer:anthropic`, not `answered`.
 - Raised the per-call model limit for Peptide Agent and sequence analysis from 8s to 30s. Final answers routinely take 9–15s, so the old limit cut them off and served the reference fallback. Usage metering now counts each provider that returns no answer as `no_answer:<provider>`.

@@ -126,7 +126,7 @@ export default function HomeSearch({ floors, lookup, children }: SearchProps) {
           <Search className="ml-2 hidden size-5 shrink-0 text-[#526c77] sm:block" aria-hidden />
           <label htmlFor={fieldId} className="sr-only">{external ? 'Compound name for PubChem' : lookup ? 'Search the catalog' : 'Peptide name, alias, sequence, tool or topic'}</label>
           <input id={fieldId} ref={input} name={external ? undefined : 'q'} type="search" required
-            maxLength={external ? 200 : undefined} placeholder={external ? 'Compound name' : 'Name, sequence or tool'}
+            maxLength={external ? 200 : undefined} placeholder={external ? 'Compound name' : lookup ? 'Name, sequence or tool' : 'Name, alias or sequence'}
             className="min-h-12 min-w-0 flex-1 px-1 text-base placeholder:text-[#526c77] sm:px-2"
             autoComplete="off" aria-keyshortcuts={lookup ? undefined : 'Control+K Meta+K'}
             value={query} onFocus={focusSearch} onChange={event => {
@@ -149,16 +149,6 @@ export default function HomeSearch({ floors, lookup, children }: SearchProps) {
           </div>
         )}
       </form>
-      {!lookup && <div className="home-examples mt-2 flex flex-wrap items-center gap-x-3 text-sm text-ink-muted sm:gap-x-4">
-        Try
-        {['Semaglutide', 'Clinical Trials', 'COA Decoder'].map(name => (
-          <button key={name} className="min-h-11 font-semibold text-accent underline underline-offset-4" onClick={() => {
-            setQuery(name)
-            input.current?.focus()
-            focusSearch()
-          }}>{name}</button>
-        ))}
-      </div>}
       {children}
     </div>
   )

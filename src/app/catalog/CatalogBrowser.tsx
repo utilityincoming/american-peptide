@@ -36,6 +36,7 @@ import {
   type SyntheticFeature,
   type SynthesisDifficulty,
 } from '@/lib/peptide-taxonomy'
+import { matchesNameGuideQuery, NAME_GUIDE_PATH } from '@/lib/name-guide'
 import DiscoveryControls from '@/components/DiscoveryControls'
 import { approvalFilters, discoveryQuery, discoveryValues, matchesDiscovery, structureQuery, type DiscoveryFields } from '@/lib/catalog-discovery'
 import EvidenceLine from '@/components/EvidenceLine'
@@ -302,7 +303,7 @@ export default function CatalogBrowser({
           <BrandGlyph className="catalog-crest" />
           <div>
             <p className="directory-label">Research library</p>
-            <h1>Research peptide catalog</h1>
+            <h1>Research peptides catalog</h1>
           </div>
         </div>
         <p className="max-w-xl leading-relaxed text-pretty text-ink-muted">
@@ -864,7 +865,13 @@ function EmptyState({ query, suggestions, onClear }: {
           </ul>
         </nav>
       )}
-      {query && query.length <= 200 && (
+      {matchesNameGuideQuery(query) && (
+        <p className="mt-4 text-sm text-ink-muted">
+          That search is a site name, not a catalog compound.{' '}
+          <Link href={NAME_GUIDE_PATH} className="reference-link">See which site is which</Link>
+        </p>
+      )}
+      {query && query.length <= 200 && !matchesNameGuideQuery(query) && (
         <div className="mt-5">
           <p className="mb-3 text-sm text-ink-muted">For a compound name, you can send this search to PubChem (NIH).</p>
           <button type="button" className="min-h-11 max-w-full rounded-lg bg-[#10545a] px-4 py-2 text-sm font-semibold text-white wrap-anywhere hover:underline"

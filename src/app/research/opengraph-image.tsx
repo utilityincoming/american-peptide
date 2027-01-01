@@ -11,7 +11,6 @@ export default async function Image() {
       eyebrow: 'Cited peptide research',
       title: 'Peptide Agent',
       subtitle: 'Cited answers from research sources.',
-      residues: 5,
     }),
     { ...size, fonts: await loadOgFonts() },
   )

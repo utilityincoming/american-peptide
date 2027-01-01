@@ -27,6 +27,7 @@ const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/
 // One page per template, plus the long-form landing pages that carry custom
 // colours. Add a path here when a new kind of page ships.
 const PAGES = [
+  '/explore',
   '/', '/research', '/workspace', '/research-workspace', '/trials',
   // Each research-workspace tab, with data so the charts render.
   '/research-workspace?tool=compare&ids=bpc-157,tb-500,semaglutide',
@@ -34,7 +35,7 @@ const PAGES = [
   '/research/citations', '/research/citations?compound=liraglutide',
   '/catalog', '/catalog?q=smaglutide', '/catalog/bpc-157', '/catalog/ghk-cu', '/catalog/semaglutide', '/catalog/igf-1',
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
-  '/compare/bpc-157-vs-tb-500', '/compounds', '/compounds/builder',
+  '/compare/bpc-157-vs-tb-500', '/compare/cagrisema-vs-semaglutide', '/compounds', '/compounds/builder',
   '/glossary', '/glossary/dose-response', '/sources', '/sources/bpc-157',
   '/research-atlas/collections/gnrh', '/research-atlas/collections/vasopressin', '/research-atlas/collections/somatostatin',
   '/research-atlas/compare?ids=anserine,balenine', '/catalog/secretin-16129665', '/catalog/sincalide',
@@ -55,7 +56,7 @@ const PAGES = [
   '/tools/tracker', '/tools/lab',
   '/learn', '/learn/evidence-hierarchy', '/synthesis', '/methodology',
   '/bpc-157', '/glp-1', '/melanocortin', '/muscle-preservation', '/immune-peptides',
-  '/about', '/about/contact', '/developers', '/press',
+  '/about', '/about/contact', '/american-peptides', '/developers', '/press',
 ]
 const args = process.argv.slice(2)
 const pages = args.includes('--crawl') ? await crawl() : args.length ? args : PAGES

@@ -69,6 +69,8 @@ export interface Comparison {
   tables?: CompareTable[]
   verdict?: { title: string; paragraphs: string[] }
   faqs: { q: string; a: string }[]
+  /** Sources other than the trials' PubMed records, such as FDA labels. */
+  sources?: { label: string; url: string }[]
   /** Research-area slugs — feed EvidenceContext + cross-links. */
   relatedAreas?: string[]
   /** JSON-LD Drug entries for `about`. */
@@ -1390,6 +1392,186 @@ export const COMPARISONS: Comparison[] = [
     about: [
       { name: 'BPC-157', alternateName: 'Body Protective Compound 157' },
       { name: 'GHK-Cu', alternateName: 'Copper Tripeptide-1' },
+    ],
+  },
+  {
+    slug: 'cagrisema-vs-semaglutide',
+    aSlug: 'cagrisema',
+    bSlug: 'semaglutide',
+    aName: 'CagriSema',
+    bName: 'Semaglutide',
+    aPill: 'Amylin + GLP-1 · FDA approved',
+    bPill: 'GLP-1R · FDA approved',
+    metaTitle:
+      'CagriSema (Glemway) vs Semaglutide',
+    metaDescription:
+      'Glemway adds cagrilintide to the semaglutide in Wegovy. Compare weight loss in the same trials, blood sugar, side effects and FDA-approved uses, with sources.',
+    keywords: [
+      'cagrisema vs semaglutide',
+      'glemway vs wegovy',
+      'glemway vs semaglutide',
+      'cagrilintide and semaglutide',
+      'REDEFINE 1 results',
+    ],
+    updated: '2027-01-01',
+    breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
+    headline: 'Glemway and Wegovy, compared in the same trials',
+    intro: [
+      'CagriSema, sold as Glemway, is semaglutide with a second peptide added: cagrilintide, an amylin analog. Semaglutide alone is sold as Wegovy for weight management. Because three phase 3 trials tested them side by side, this is a direct comparison, not one pieced together from separate studies.',
+    ],
+    atAGlance: [
+      { dim: 'What it is', a: 'Semaglutide and cagrilintide in one weekly injection', b: 'Semaglutide alone' },
+      { dim: 'Acts on', a: 'GLP-1, amylin and calcitonin receptors', b: 'GLP-1 receptor' },
+      { dim: 'US brand', a: 'Glemway', b: 'Wegovy (weight) · Ozempic, Rybelsus (type 2 diabetes)' },
+      { dim: 'First US approval for weight', a: 'December 17, 2026', b: '2021' },
+      { dim: 'Approved for weight in', a: 'Adults', b: 'Adults and children aged 12 or older (injection)' },
+      { dim: 'Approved to lower heart risk', a: 'No, effect not established', b: 'Yes, in adults with heart disease and obesity or overweight' },
+      { dim: 'Forms', a: 'Weekly injection', b: 'Weekly injection or daily tablet' },
+      { dim: 'Mean weight change in REDEFINE 1 at 68 weeks', a: '−20.4%', b: '−14.9%' },
+      { dim: 'Lost 20% or more in REDEFINE 1', a: '53.5%', b: '26.6%' },
+      { dim: 'Nausea in REDEFINE 1', a: '55%', b: '44%' },
+    ],
+    proseSections: [
+      {
+        title: 'What cagrilintide adds',
+        paragraphs: [
+          'Semaglutide copies GLP-1, a gut hormone that reduces appetite. Cagrilintide copies amylin, a pancreatic hormone that also reduces appetite but through different receptors. Glemway combines them in equal amounts, up to 2.4 mg of each.',
+          'In REDEFINE 1, people taking both lost 5.5 percentage points more body weight on average than people taking semaglutide 2.4 mg alone. They also lost 9.1 points more than people taking cagrilintide alone.',
+        ],
+      },
+      {
+        title: 'Side effects in the same trial',
+        paragraphs: [
+          'Stomach and bowel effects were common with both. In REDEFINE 1, nausea affected 55% of people on Glemway and 44% on semaglutide. Vomiting was 26% and 23%. Diarrhea was about the same, at 25% and 26%.',
+          'Fatigue (29% and 19%) and injection site reactions (12% and 3%) were also more common with Glemway. Both labels carry a boxed warning about thyroid C-cell tumors seen in rodents.',
+        ],
+      },
+      {
+        title: 'What these trials do not show',
+        paragraphs: [
+          'The Glemway label says its effect on heart attack, stroke and cardiovascular death has not been established. That benefit has been shown for semaglutide alone.',
+          'These trials used semaglutide at doses up to 2.4 mg. Semaglutide is also approved at 7.2 mg (Wegovy HD), which none of them tested against Glemway.',
+        ],
+      },
+    ],
+    trials: [
+      { name: 'REDEFINE 1', arm: 'CagriSema vs semaglutide vs cagrilintide vs placebo', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change, no diabetes (FDA label, intention-to-treat)', result: '−20.4% vs −14.9% (semaglutide) vs −11.3% (cagrilintide) vs −2.8% (placebo)', note: 'The difference from semaglutide was 5.5 percentage points (95% CI 4.3 to 6.7). The published paper reports −3.0% for placebo under its own analysis.', pmid: '40544433' },
+      { name: 'REDEFINE 5', arm: 'CagriSema vs semaglutide (Japan and Taiwan)', n: '331', duration: '68 wk', endpoint: 'Mean body-weight change, assuming continued treatment', result: '−18.4% vs −11.9% (semaglutide)', note: 'About a quarter of participants had type 2 diabetes.', pmid: '42009015' },
+      { name: 'REIMAGINE 2', arm: 'CagriSema vs semaglutide (type 2 diabetes)', n: '2713', duration: '68 wk', endpoint: 'Mean HbA1c change at 2.4 mg, efficacy estimand', result: '−1.91 vs −1.75 percentage points (semaglutide)', note: 'A statistically significant but small difference of 0.16 points. Glemway is not approved to treat diabetes.', pmid: '42251859' },
+    ],
+    verdict: {
+      title: 'What the evidence supports',
+      paragraphs: [
+        'Adding cagrilintide to semaglutide 2.4 mg produced more weight loss in two direct phase 3 trials, with somewhat more nausea and fatigue in the larger one. The extra effect on blood sugar was small. Semaglutide alone has more approved uses, including lowering the risk of heart attack and stroke in adults with heart disease and obesity or overweight.',
+      ],
+    },
+    faqs: [
+      { q: 'Is Glemway the same as Wegovy?', a: 'No. Wegovy contains semaglutide. Glemway contains semaglutide and a second peptide, cagrilintide. Novo Nordisk makes both, and the Glemway label advises against using it with any other GLP-1 drug, including other semaglutide products.' },
+      { q: 'Does CagriSema cause more weight loss than semaglutide?', a: 'In direct trials, yes. In REDEFINE 1, mean loss was 20.4% with CagriSema and 14.9% with semaglutide 2.4 mg after 68 weeks. In REDEFINE 5, it was 18.4% and 11.9%. These are averages, not predictions for one person.' },
+      { q: 'Does CagriSema lower blood sugar more than semaglutide?', a: 'Slightly. In REIMAGINE 2, HbA1c fell by 1.91 percentage points with CagriSema and 1.75 with semaglutide 2.4 mg in adults with type 2 diabetes. Glemway is approved for weight management, not for diabetes.' },
+      { q: 'Does Glemway have more side effects than semaglutide?', a: 'Some were more common. In REDEFINE 1, nausea affected 55% on Glemway and 44% on semaglutide, and fatigue 29% and 19%. Diarrhea was about equal, and indigestion and belching were less common with Glemway.' },
+      { q: 'Is Glemway available in the US?', a: 'The FDA approved it on December 17, 2026, and Novo Nordisk said it expected US availability in early January 2027. This page is a research and educational reference, not medical advice.' },
+    ],
+    sources: [
+      { label: 'Glemway prescribing information (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e' },
+      { label: 'Wegovy prescribing information (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b' },
+      { label: 'Novo Nordisk approval announcement, December 2026', url: 'https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=922643' },
+    ],
+    relatedAreas: ['weight-loss'],
+    about: [
+      { name: 'CagriSema', alternateName: 'Glemway' },
+      { name: 'Semaglutide', alternateName: 'Wegovy' },
+    ],
+  },
+  {
+    slug: 'cagrilintide-vs-pramlintide',
+    aSlug: 'cagrilintide',
+    bSlug: 'pramlintide',
+    aName: 'Cagrilintide',
+    bName: 'Pramlintide',
+    aPill: 'Long-acting amylin analog',
+    bPill: 'Short-acting amylin analog',
+    metaTitle:
+      'Cagrilintide vs Pramlintide (Symlin)',
+    metaDescription:
+      'Both copy the hormone amylin. Pramlintide lasts under an hour and was approved for diabetes; cagrilintide lasts about a week and was developed for weight loss.',
+    keywords: [
+      'cagrilintide vs pramlintide',
+      'pramlintide vs cagrilintide',
+      'long-acting amylin analog',
+      'symlin vs cagrilintide',
+      'amylin analogs compared',
+    ],
+    updated: '2027-01-01',
+    breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
+    headline: 'two amylin analogs, one weekly and one at mealtimes',
+    intro: [
+      'Cagrilintide and pramlintide both copy amylin, a hormone the pancreas releases with insulin. Neither is a GLP-1. They differ mainly in how long they last, and that shaped what each one is used for. No trial has compared them directly in people.',
+    ],
+    atAGlance: [
+      { dim: 'Half-life', a: 'About 1 week', b: 'About 50 minutes' },
+      { dim: 'How often in studies and labeling', a: 'Once a week', b: 'Before major meals' },
+      { dim: 'Developed for', a: 'Weight management', b: 'Diabetes, alongside mealtime insulin' },
+      { dim: 'Change from human amylin', a: 'Modified sequence plus a fatty-acid chain', b: 'Three amino acids swapped for proline' },
+      { dim: 'Receptors', a: 'Amylin and calcitonin receptors', b: 'Mainly amylin receptors' },
+      { dim: 'FDA status', a: 'Approved only with semaglutide, as Glemway (December 2026)', b: 'Approved in 2005 as Symlin; now listed as discontinued' },
+      { dim: 'Mean weight loss beyond placebo', a: '8.5 percentage points at 68 weeks (REDEFINE 1)', b: '3.7% at 16 weeks (phase 2, completers)' },
+      { dim: 'Main safety concern on the label', a: 'No label for cagrilintide alone', b: 'Boxed warning: severe low blood sugar when used with insulin' },
+      massRow('cagrilintide', 'pramlintide'),
+    ],
+    proseSections: [
+      {
+        title: 'Why one lasts a week',
+        paragraphs: [
+          'Human amylin clumps into fibrils, so neither drug is a plain copy. Pramlintide replaces three amino acids with proline, which makes it far less likely to clump. It still clears quickly, with a half-life of 48 to 55 minutes on its label, so it is injected before meals.',
+          'Cagrilintide also has a fatty-acid chain that binds albumin, a protein in the blood. More than 99% of it travels bound this way, which slows its removal and gives it a half-life of about a week.',
+        ],
+      },
+      {
+        title: 'Different receptor profiles',
+        paragraphs: [
+          'Amylin receptors are built from the calcitonin receptor plus a helper protein. Laboratory work describes pramlintide as selective for amylin receptors, while cagrilintide also activates the calcitonin receptor on its own (PMID 33727283). Whether that difference matters in people has not been tested directly.',
+        ],
+      },
+      {
+        title: 'Different uses',
+        paragraphs: [
+          'Pramlintide was approved for people with type 1 or type 2 diabetes who use mealtime insulin and still miss their glucose targets. Taken with insulin, it raises the risk of severe low blood sugar. The FDA now lists its products as discontinued, with a marketing end date of January 31, 2027.',
+          'Cagrilintide was developed for obesity. The FDA has approved it only as half of Glemway, combined with semaglutide.',
+        ],
+      },
+    ],
+    trials: [
+      { name: 'REDEFINE 1, cagrilintide arm', arm: 'Cagrilintide 2.4 mg weekly', n: '302 (cagrilintide)', duration: '68 wk', endpoint: 'Mean body-weight change (FDA label, intention-to-treat)', result: '−11.3% vs −2.8% (placebo)', note: 'Adults with obesity or overweight and no diabetes.', pmid: '40544433' },
+      { name: 'Cagrilintide phase 2', arm: 'Five weekly doses', n: '706', duration: '26 wk', endpoint: 'Mean body-weight change, assuming continued treatment', result: '−6.0% to −10.8% vs −3.0% (placebo)', pmid: '34798060' },
+      { name: 'Pramlintide in obesity, 2007', arm: 'Before meals, three times a day', n: '204', duration: '16 wk', endpoint: 'Placebo-corrected body-weight change in completers', result: '−3.7%', note: 'Doses were higher than in earlier diabetes studies. Pramlintide was never approved for weight loss.', pmid: '17504894' },
+      { name: 'Pramlintide in obesity, 2008', arm: 'Six regimens plus lifestyle program', n: '411', duration: '4 months, then an 8-month extension', endpoint: 'Placebo-corrected body-weight change at 12 months in two regimens', result: '−5.6% and −6.8%', note: 'Only 146 people could be evaluated at 12 months.', pmid: '18753666' },
+    ],
+    verdict: {
+      title: 'What the evidence supports',
+      paragraphs: [
+        'Pramlintide showed that copying amylin can reduce appetite and weight, but it had to be injected several times a day. Cagrilintide keeps the idea and lasts about a week. Weight loss looks larger in the cagrilintide studies, but they differed in length, population and analysis, so the numbers cannot be ranked against each other.',
+      ],
+    },
+    faqs: [
+      { q: 'What is the difference between cagrilintide and pramlintide?', a: 'Mostly how long they last. Pramlintide clears in hours and is injected before meals. Cagrilintide has a fatty-acid chain that keeps it in the blood for about a week, so it is injected weekly. Pramlintide was approved for diabetes, and cagrilintide was developed for weight management.' },
+      { q: 'Is cagrilintide or pramlintide a GLP-1?', a: 'Neither is. Both are amylin analogs. Cagrilintide is often discussed with GLP-1 drugs because Glemway combines it with semaglutide, which is one.' },
+      { q: 'Is pramlintide still available?', a: 'It is being withdrawn in the US. Drugs@FDA lists Symlin as discontinued, and the FDA product directory gives January 31, 2027 as the marketing end date for SymlinPen.' },
+      { q: 'Can cagrilintide replace pramlintide for diabetes?', a: 'It is not approved for that. Cagrilintide is approved only with semaglutide, as Glemway, for weight management. No trial has tested it as a substitute for pramlintide. Anyone affected by the withdrawal should ask their diabetes team.' },
+      { q: 'Which causes more weight loss?', a: 'No trial has compared them. Against placebo, cagrilintide showed about 8.5 percentage points more loss at 68 weeks, and pramlintide about 3.7% at 16 weeks. The studies were too different to rank. This page is a research and educational reference.' },
+    ],
+    sources: [
+      { label: 'Glemway prescribing information (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e' },
+      { label: 'SymlinPen prescribing information (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff' },
+      { label: 'Symlin approval history, NDA 021332 (Drugs@FDA)', url: 'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021332' },
+      { label: 'SymlinPen marketing end date, products 0310-6615 and 0310-6627 (FDA NDC Directory)', url: 'https://dps.fda.gov/ndc' },
+      { label: 'Development of cagrilintide, J Med Chem 2021 (PMID 34288673)', url: 'https://pubmed.ncbi.nlm.nih.gov/34288673/' },
+      { label: 'Cagrilintide receptor pharmacology, 2021 (PMID 33727283)', url: 'https://pubmed.ncbi.nlm.nih.gov/33727283/' },
+    ],
+    relatedAreas: ['weight-loss'],
+    about: [
+      { name: 'Cagrilintide' },
+      { name: 'Pramlintide', alternateName: 'Symlin' },
     ],
   },
   {

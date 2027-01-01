@@ -30,8 +30,8 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
       aria-label={done ? 'Copied to clipboard' : label}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
         done
-          ? 'border-accent bg-[#7EE0B5] text-[#0E1512]'
-          : 'border-hairline-strong text-ink/60 hover:border-accent hover:text-ink'
+          ? 'border-accent bg-accent text-surface'
+          : 'border-hairline-strong text-ink-muted hover:border-accent hover:text-ink'
       }`}
     >
       {done ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -61,8 +61,8 @@ export function HexSwatch({ name, hex }: { name: string; hex: string }) {
       className="group overflow-hidden rounded-xl border border-hairline bg-surface-deep text-left transition-colors hover:border-accent"
     >
       <span className="block h-12 w-full" style={{ background: hex }} />
-      <span className="flex items-center justify-between gap-2 px-3 py-2">
-        <span className="text-xs text-ink/80">{name}</span>
+      <span className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+        <span className="text-xs text-ink-muted">{name}</span>
         <span className={`font-mono text-[11px] uppercase ${done ? 'text-accent' : 'text-ink-subtle'}`}>
           {done ? 'Copied' : hex}
         </span>

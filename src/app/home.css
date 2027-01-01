@@ -15,7 +15,7 @@ html.light .home .atlantic-band {
   mask-image:
     radial-gradient(ellipse 44% 10rem at top right, black, transparent),
     linear-gradient(to top, black, transparent 2rem);
-  opacity: .58;
+  opacity: .36;
   pointer-events: none;
 }
 @media (min-width: 768px) {
@@ -45,9 +45,7 @@ html.light .home .atlantic-band {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 18px;
-  border-top: 1px solid var(--hairline);
-  padding-top: 12px;
+  margin-top: 8px;
   font-size: 15px;
 }
 .home-links a {
@@ -55,11 +53,10 @@ html.light .home .atlantic-band {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--ink-muted);
+  color: var(--tide);
+  font-weight: 600;
 }
-.home-links a + a { margin-left: 5%; }
-.home-links a:last-child { margin-left:auto; color:var(--tide); font-weight:600; }
-.home-links strong { color:var(--ink); font: 500 1.6rem var(--font-spectral), Georgia, serif; }
+.home-links a:last-child { margin-left: auto; }
 .home-links a:hover { text-decoration: underline; }
 .atlas-plate {
   --atom-c: #edf6ff;
@@ -111,12 +108,10 @@ html.light .atlas-plate {
 }
 @media (max-width: 940px) {
   .atlas-plate { padding:10px 12px 2px; }
-  .home-links { font-size:14px; margin-top:6px; padding-top:4px; }
-  .home-links strong { font-size:1.25rem; }
+  .home-links { font-size:14px; }
 }
 @media (max-width: 370px) {
   .home-links svg { display:none; }
-  .home-links a + a { margin-left:8px; }
   .home #home-title { font-size:10vw; }
 }
 .home-research {
@@ -128,19 +123,6 @@ html.light .home-research {
   --tide: #00675f;
   --sun: #b44632;
   --plate: url('/graphics/research/pressure-light.svg');
-}
-html.light body:has(.home, .directory-band) header.site-shell {
-  --crest-coral: #bb442f;
-  --crest-wave: #00675f;
-  --surface: #fffdf7;
-  --panel: #fff;
-  --ink: #102e45;
-  --ink-muted: #36556a;
-  --ink-subtle: #415c70;
-  --accent: #00675f;
-  --hairline: #c5d5da;
-  --fill: #102e4508;
-  --fill-strong: #102e451a;
 }
 .home-research :is(h2,h3,h4) {
   font-family: var(--font-spectral), Georgia, serif;
@@ -236,8 +218,6 @@ html.light body:has(.home, .directory-band) header.site-shell {
   .home-research .study-context {font-size:1rem;}
 }
 @media(max-width: 370px) {
-  body:has(.home) .atlantic-brand {gap:.3rem;}
-  body:has(.home) .atlantic-brand > span { font-size:.94rem; }
   .home-research .research-row {grid-template-columns:1fr 3.3rem;}
   .home-research .kicker::before { width:1rem; }
 }
@@ -320,25 +300,22 @@ html.light .home .agent-panel {
 #atlas details[open] > summary .atlas-more,
 #atlas details:not([open]) > summary .atlas-less { display:none; }
 @media (min-width: 768px) and (max-width: 920px) {
-  body:has(.home) header nav[aria-label="Primary"] a { padding-inline:.42rem; }
+  header nav[aria-label="Primary"] a { padding-inline:.42rem; }
 }
 @media (min-width: 980px) {
   .research-lead h3 { font-size:clamp(2.4rem,3.55vw,3rem); text-wrap:balance; }
 }
 @media (max-width: 350px) {
-  body:has(.home) header .site-shell-container { padding-inline:.65rem; }
+  header .site-shell-container { padding-inline:.65rem; }
   .home-links { font-size: .8125rem; }
   .home-research .kicker { gap:.4rem; letter-spacing:.045em; }
 }
 
 /* Keep one search target while the hero field is on screen. */
 body:has(#home-search:not([data-away])) .home-search-trigger { display: none; }
-.home-navigation {
-  column-gap: clamp(.3rem, .8vw, 1rem);
-}
-body:has(.home) header.site-shell button[aria-controls="site-mobile-nav"],
-body:has(.home) header.site-shell button[aria-label^="Switch to"] { border-radius: 50%; }
-.home .home-intro { max-width: 78rem; }
+header.site-shell button[aria-controls="site-mobile-nav"],
+header.site-shell button[aria-label^="Switch to"] { border-radius: 50%; }
+.home #home-title, .home #home-guides, .home #isomer-title { font-family: var(--font-spectral), Georgia, serif; }
 .home .home-intro .search-field:focus-within { outline: 3px solid var(--tide); outline-offset: 2px; }
 .home .home-intro form input:focus-visible { outline: none; }
 .home .home-intro form button:focus-visible { outline-color: #10545a; }
@@ -349,12 +326,29 @@ body:has(.home) header.site-shell button[aria-label^="Switch to"] { border-radiu
     color-mix(in srgb, var(--surface) 64%, transparent);
 }
 @media (max-width: 420px) {
-  .home-examples { gap: 0 .65rem; font-size: .8125rem; }
   .home .home-intro form input { font-size: 1rem; }
 }
 @media (max-width: 365px) {
   #compare-peptides label { padding-inline: .375rem; }
   #compare-peptides select { font-size: .875rem; }
-  .home-examples { gap: 0 .45rem; font-size: .75rem; }
   .home .home-intro form button { padding-inline: .5rem; }
+}
+
+/* Keep the same mast and compact search control across reading themes. */
+@media (max-width: 374px) {
+  header.site-shell .atlantic-brand { gap: .25rem; }
+  header.site-shell .atlantic-brand > span { font-size: .95rem; }
+  header.site-shell .atlantic-brand svg { width: 1.5rem; }
+  header.site-shell .site-shell-container > div { gap: .25rem; }
+}
+.home-specimen {
+  background:
+    radial-gradient(circle, transparent 40%, var(--dot) 40% 40.35%, transparent 40.35% 51%, var(--dot) 51% 51.35%, transparent 51.35%),
+    radial-gradient(var(--dot) .85px, transparent 1px) center / 17px 17px;
+  --dot: #afdcff28;
+}
+html.light .home-specimen { --dot: #2d657922; }
+.home-specimen svg { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .home-specimen { max-width: min(72vw, 20rem); margin: auto; }
 }

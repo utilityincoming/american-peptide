@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { AppRouterContext, type AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import HomePage from '../page'
+import ExplorePage from '../explore/page'
 import VendorsPage from './page'
 import VendorReviewPage, { generateMetadata, generateStaticParams } from './[id]/page'
 import UsPeptidesPage, { metadata as usMetadata } from '../us-peptides/page'
@@ -302,9 +302,9 @@ describe('affiliate vendor pages', () => {
     expect(none.description).toMatch(/^US research-peptide suppliers scored/)
   })
 
-  it('shows the point split, not a verification claim, in the home page graphic', async () => {
+  it('shows the point split, not a verification claim, in the Explore graphic', async () => {
     const html = renderToStaticMarkup(
-      createElement(AppRouterContext.Provider, { value: {} as AppRouterInstance }, await HomePage()),
+      createElement(AppRouterContext.Provider, { value: {} as AppRouterInstance }, await ExplorePage()),
     )
     const figure = html.match(/The US sourcing standard<\/h2>[\s\S]*?(<figure[\s\S]*?<\/figure>)/)![1]
     expect(figure).toContain('The 100-point score: 45 points for testing evidence, 55 for buyer-protection policies.')

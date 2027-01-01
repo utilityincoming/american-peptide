@@ -16,7 +16,6 @@ export default async function Image({ params }: { params: Promise<{ pair: string
   return new ImageResponse(ogImage({
     eyebrow: 'Research comparison',
     title: `${comparison.aName} vs ${comparison.bName}`,
-    subtitle: comparison.metaDescription,
-    chips: [comparison.aPill, comparison.bPill],
+    footer: 'Comparison guide',
   }), { ...size, fonts: await loadOgFonts() })
 }

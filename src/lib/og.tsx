@@ -1,303 +1,79 @@
-import { SequenceWave } from '@/components/graphics/SequenceWave'
-import type { ReactElement } from 'react'
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-
-// Shared Open Graph image layout (1200×630) for AmericanPeptide.com. Satori-safe:
-// flexbox + inline styles + simple inline SVG. Used by the opengraph-image route
-// segments (site default + per-molecule catalog pages). Next also serves this as
-// the twitter:image when no twitter-image is present.
-//
-// Every card carries the brand molecule mark and a peptide-chain "signature"
-// drawn from the subject, so catalog entries are visually distinct in a feed
-// (node count tracks residue count) rather than identical text templates.
+import { AtlanticMolecule } from '@/components/AtlanticMolecule'
+import type { mapEntry } from './map-entries'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
-const BRAND = '#7EE0B5'
-
-// Satori's gradient/color parser is strict — use rgba(), never 8-digit hex.
-function rgba(hex: string, a: number): string {
-  const n = parseInt(hex.replace('#', ''), 16)
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`
+async function fonts() {
+  const [spectral, labels, greek] = await Promise.all([
+    readFile(new URL('./fonts/Spectral-Medium.ttf', import.meta.url)),
+    readFile(new URL('./fonts/SpaceGrotesk-400.woff', import.meta.url)),
+    readFile(new URL('./fonts/GreekLabels.woff', import.meta.url)),
+  ])
+  return [
+    { name: 'Spectral', data: spectral, weight: 500 as const, style: 'normal' as const },
+    { name: 'Space Grotesk', data: labels, weight: 400 as const, style: 'normal' as const },
+    { name: 'Greek Labels', data: greek, weight: 400 as const, style: 'normal' as const },
+  ]
 }
 
-// Category → accent, so a feed of cards is visually sortable. Mirrors the
-// token accents (teal / indigo / blue / purple / amber) used in the UI.
-const CATEGORY_ACCENT: Record<string, string> = {
-  metabolic: '#7EE0B5',
-  'growth-hormone': '#D2FBE6',
-  'healing-repair': '#60A5FA',
-  cognitive: '#818CF8',
-  longevity: '#A78BFA',
-  cosmetic: '#F0ABFC',
-  reproductive: '#F472B6',
-  immune: '#A6F0CC',
-  mitochondrial: '#E0A23D',
-  bioregulator: '#38BDF8',
-  'peptide-hormone': '#7EE0B5',
-}
-
-export function categoryAccent(category?: string): string {
-  return (category && CATEGORY_ACCENT[category]) || BRAND
-}
-
-// ── Embedded display font ───────────────────────────────────────────────────
-// Space Grotesk (the site's display face), so share cards match the site type
-// instead of Satori's generic sans. Loaded once and cached; on any failure we
-// return [] and ImageResponse falls back to its built-in font.
-let fontsPromise: Promise<{ name: string; data: Buffer; weight: 400 | 700; style: 'normal' }[]> | null =
-  null
-
+let pending: ReturnType<typeof fonts> | undefined
 export function loadOgFonts() {
-  if (!fontsPromise) {
-    // `new URL(..., import.meta.url)` so webpack traces and bundles the font
-    // files into the route's serverless output (a runtime cwd path would not be
-    // traced and would 404 on deploy).
-    fontsPromise = Promise.all([
-      readFile(new URL('./fonts/SpaceGrotesk-400.woff', import.meta.url)),
-      readFile(new URL('./fonts/SpaceGrotesk-700.woff', import.meta.url)),
-      readFile(new URL('./fonts/GreekLabels.woff', import.meta.url)),
-    ])
-      .then(
-        ([r, b, greek]) =>
-          [
-            { name: 'Space Grotesk', data: r, weight: 400 as const, style: 'normal' as const },
-            { name: 'Space Grotesk', data: b, weight: 700 as const, style: 'normal' as const },
-            { name: 'Greek Labels', data: greek, weight: 400 as const, style: 'normal' as const },
-          ],
-      )
-      .catch(() => [])
-  }
-  return fontsPromise
+  return pending ??= fonts()
 }
 
-// A peptide chain drawn as an SVG zig-zag. Node count tracks `residues` (capped),
-// so each molecule gets a recognizable silhouette. Solid fills only (no SVG
-// gradients) to stay inside Satori's reliable subset.
-function Molecule({
-  residues,
-  accent,
-  width,
-  height,
-}: {
-  residues: number
-  accent: string
-  width: number
-  height: number
-}) {
-  const count = Math.max(3, Math.min(residues, 13))
-  const stepX = width / count
-  const amp = height * 0.17
-  const nodes = Array.from({ length: count }, (_, i) => ({
-    x: Math.round(stepX * (i + 0.5)),
-    y: Math.round(height / 2 + (i % 2 === 0 ? -amp : amp)),
-  }))
-  const r = Math.max(6, Math.round(stepX * 0.26))
-  return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg">
-      <polyline
-        points={nodes.map((n) => `${n.x},${n.y}`).join(' ')}
-        fill="none"
-        stroke={accent}
-        strokeWidth="4"
-        strokeOpacity={0.55}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {nodes.map((n, i) => (
-        <circle key={i} cx={n.x} cy={n.y} r={r} fill="#121C18" stroke={accent} strokeWidth="4" />
-      ))}
-    </svg>
-  )
+function artwork(name: string) {
+  const data = readFileSync(`${process.cwd()}/public/${name}.svg`, 'base64')
+  return 'url(data:image/svg+xml;base64,' + data + ')'
 }
 
-// Outlined Spectral wordmark keeps the social cards independent of web fonts.
-let crest: string | undefined
+const contours = artwork('atlantic-contours')
+const wordmark = artwork('american-peptide')
+const navy = '#0a1a2b'
+const tide = '#86e3cf'
+const serif = '"Spectral", "Greek Labels", "Space Grotesk"'
 
-export function ShareWordmark() {
-  crest ??= readFileSync(`${process.cwd()}/src/lib/american-peptide.svg`, 'base64')
-  return (
-    <div
-      style={{
-        width: 351,
-        height: 58,
-        backgroundImage: `url(data:image/svg+xml;base64,${crest})`,
-        backgroundSize: 'contain',
-        backgroundRepeat: 'no-repeat',
-      }}
-    />
-  )
-}
-
-function Chip({ children, accent }: { children: string; accent: string }) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        padding: '8px 16px',
-        borderRadius: 10,
-        border: `1px solid ${rgba(accent, 0.33)}`,
-        backgroundColor: rgba(accent, 0.1),
-        color: 'rgba(255,255,255,0.82)',
-        fontSize: 24,
-      }}
-    >
-      {children}
-    </div>
-  )
-}
-
-export async function glassBackground() {
-  const image = await readFile(new URL('../../public/glass-chain.jpg', import.meta.url))
-  return 'data:image/jpeg;base64,' + image.toString('base64')
-}
-
-export function ogImage({
-  eyebrow,
-  title,
-  subtitle,
-  accent = BRAND,
-  sequence,
-  residues,
-  chips = [],
-  glass,
-}: {
+type Card = {
   eyebrow: string
   title: string
   subtitle?: string
-  accent?: string
-  /** Catalog: single-letter sequence, shown as a structural fingerprint. */
-  sequence?: string
-  /** Catalog: residue count — drives the molecule silhouette. */
-  residues?: number
-  /** Catalog: short fact chips (residues, weight, FDA). */
-  chips?: string[]
-  glass?: string
-}): ReactElement {
-  const nodeCount = residues ?? 6
-  const sequencePreview = !glass && sequence?.slice(0, 24)
-  const clipped = Boolean(sequence && sequence.length > 24)
+  footer?: string
+  entry?: ReturnType<typeof mapEntry>
+}
 
+export function ogImage({ eyebrow, title, subtitle, entry, footer = 'Research use only' }: Card) {
+  const width = entry ? 565 : 1010
+  const size = Math.min(92, Math.max(42, Math.floor(width / (0.51 * title.length))))
   return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '72px',
-        backgroundColor: '#121C18',
-        color: '#F4F8F6',
-        fontFamily: '"Space Grotesk", "Greek Labels", sans-serif',
-      }}
-    >
-      {glass ? (
-        <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex' }}>
-          <div style={{ position: 'absolute', right: 0, width: 945, height: 630, backgroundImage: `url(${glass})` }} />
-          <div style={{ position: 'absolute', width: 1200, height: 630,
-            backgroundImage: 'linear-gradient(90deg, #0A100E 35%, rgba(10,16,14,0.9) 48%, rgba(10,16,14,0) 74%)' }} />
-          <div style={{ position: 'absolute', bottom: 0, width: 1200, height: 220,
-            backgroundImage: 'linear-gradient(0deg, #0A100E 0%, rgba(10,16,14,0.82) 50%, rgba(10,16,14,0) 100%)' }} />
-          <div style={{ position: 'absolute', right: 50, bottom: 43, display: 'flex' }}>
-            <SequenceWave sequence={sequence} width={470} />
+    <div style={{ ...OG_SIZE, position: 'relative', display: 'flex', flexDirection: 'column',
+      padding: '62px 72px', backgroundColor: navy, color: '#fffdf7', fontFamily: 'Space Grotesk' }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, ...OG_SIZE, opacity: 0.64,
+        backgroundImage: contours, backgroundSize: '1200px 630px', backgroundRepeat: 'no-repeat' }} />
+      <div style={{ position: 'absolute', top: 0, left: 0, ...OG_SIZE,
+        backgroundImage: 'linear-gradient(90deg, #0a1a2b 0%, rgba(10,26,43,0.9) 42%, rgba(10,26,43,0.05) 100%)' }} />
+      <div style={{ width: 430, height: 71, backgroundImage: wordmark,
+        backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }} />
+      <div style={{ display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', width }}>
+          <div style={{ display: 'flex', alignItems: 'center', textTransform: 'uppercase',
+            fontSize: 21, letterSpacing: 3, color: tide, marginBottom: 15 }}>
+            <div style={{ width: 48, height: 3, marginRight: 16, backgroundColor: '#ff9b83' }} />
+            {eyebrow}
           </div>
-        </div>
-      ) : (
-        <div style={{ position: 'absolute', right: 48, bottom: 106, display: 'flex', opacity: 0.22 }}>
-          <Molecule residues={nodeCount} accent={accent} width={560} height={300} />
-        </div>
-      )}
-
-      <ShareWordmark />
-
-      {/* Body */}
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div
-          style={{
-            display: 'flex',
-            fontSize: 24,
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            color: accent,
-            marginBottom: 22,
-          }}
-        >
-          {eyebrow}
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            fontSize: glass ? 86 : title.length > 44 ? 56 : 72,
-            fontWeight: 700,
-            lineHeight: 1.04,
-            letterSpacing: '-0.03em',
-            maxWidth: glass ? 640 : 940,
-          }}
-        >
-          {title}
-        </div>
-
-        {sequencePreview && (
-          <div style={{ display: 'flex', marginTop: 22, gap: 5 }}>
-            {Array.from(sequencePreview, (code, index) => (
-              <div key={index} style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 32,
-                height: 38,
-                borderRadius: 5,
-                border: `1px solid ${accent}`,
-                backgroundColor: '#1A2822',
-                color: accent,
-                fontSize: 20,
-                fontWeight: 700,
-              }}>{code}</div>
-            ))}
-            {clipped && <div style={{ display: 'flex', alignItems: 'center', color: accent, fontSize: 22 }}>…</div>}
-          </div>
-        )}
-
-        {subtitle && !sequencePreview && (
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 30,
-              lineHeight: 1.35,
-              color: '#F4F8F6',
-              marginTop: 26,
-              maxWidth: glass ? 600 : 900,
-            }}
-          >
+          <div style={{ display: 'flex', fontFamily: serif, fontSize: size, fontWeight: 500,
+            lineHeight: 1.08, letterSpacing: -size * 0.045, wordBreak: 'break-word' }}>{title}</div>
+          {subtitle && <div style={{ display: 'flex', fontFamily: serif, fontWeight: 500, color: tide,
+            fontSize: subtitle.length < 22 ? 90 : 39, lineHeight: 1.12, letterSpacing: subtitle.length < 22 ? -4 : -1 }}>
             {subtitle}
-          </div>
-        )}
-
-        {chips.length > 0 && (
-          <div style={{ display: 'flex', gap: 14, marginTop: 28, ...glass && { flexWrap: 'wrap', maxWidth: 620 } }}>
-            {chips.map((c) => (
-              <Chip key={c} accent={accent}>
-                {c}
-              </Chip>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Footer */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', fontSize: 26, color: '#B0BCB6' }}>
-          {glass ? 'RESEARCH USE ONLY' : 'AmericanPeptide.com'}
+          </div>}
         </div>
-        {!glass && <div style={{ display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.35)' }}>
-          Cited · chemistry-grade
-        </div>}
+        {entry && <AtlanticMolecule entry={entry} share />}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 21,
+        borderTop: '2px solid #354a5b', fontSize: 23, color: '#dce6f0' }}>
+        <span>americanpeptide.com</span><span>{footer}</span>
       </div>
     </div>
   )

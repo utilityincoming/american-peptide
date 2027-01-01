@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/learn/compatibility', priority: 0.8 },
     { path: '/learn/evidence-hierarchy', priority: 0.8 },
     { path: '/synthesis', priority: 0.8 },
+    { path: '/explore', priority: 0.7 },
     { path: '/research-areas', priority: 0.8 },
     { path: '/research-atlas', priority: 0.8 },
     { path: '/research-atlas/gallery', priority: 0.7 },
@@ -97,6 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // change rarely, so they carry an honest changeFrequency rather than the
     // cluster default.
     { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/american-peptides', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/about/contact', priority: 0.4, changeFrequency: 'monthly' },
     { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
     // /press is discoverable here (sitemap only, no footer link) rather than
