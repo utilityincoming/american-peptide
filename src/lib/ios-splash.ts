@@ -8,16 +8,16 @@
 // module adds types + the asset/media derivation used by src/app/layout.tsx to
 // emit the <link rel="apple-touch-startup-image"> tags.
 //
-// Portrait only — the dominant launch orientation. The dark surface (#121C18)
-// matches the app's dark theme and the manifest background_color, so the iOS
-// splash, the Android splash, and first paint all share one colour.
+// Portrait only — the dominant launch orientation. The dark surface (#0A1A2B)
+// matches the Atlantic navy masthead and the manifest background_color, so the
+// iOS splash, the Android splash, and first paint all share one colour.
 //
 // px size = w * ratio  ×  h * ratio.  Regenerate after editing the JSON:
 //   node scripts/generate-ios-splash.mjs
 
 import devices from './ios-splash-devices.json'
 
-export const SPLASH_SURFACE = '#121C18'
+export const SPLASH_SURFACE = '#0A1A2B'
 
 export type SplashDevice = {
   /** Reference device(s) — for humans, not used at runtime. */

@@ -9,6 +9,7 @@ const pub = fileURLToPath(new URL('../public/', import.meta.url))
 const favicon = readFileSync(join(pub, 'favicon.svg'), 'utf8')
 const maskable = readFileSync(join(pub, 'maskable.svg'), 'utf8')
 const light = (svg) => svg
+  .replaceAll('#0a1a2b', '#fffdf7')
   .replaceAll('#0b1e30', '#fffdf7')
   .replaceAll('#ff9b83', '#bb442f')
   .replaceAll('#86e3cf', '#00675f')
