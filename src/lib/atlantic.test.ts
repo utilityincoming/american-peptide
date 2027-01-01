@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { AppRouterContext, type AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import Home from '@/app/page'
+import Explore from '@/app/explore/page'
 import Press from '@/app/press/page'
 import homeCard from '@/app/opengraph-image'
 import profileCard from '@/app/catalog/[slug]/opengraph-image'
@@ -25,6 +26,15 @@ describe('Atlantic', () => {
     expect(html).toContain('/research-atlas/compare?ids=anserine,balenine')
     expect(html).toContain('href="/explore"')
     expect(html).not.toContain('FAQPage')
+  })
+
+  it('links the homepage independence notice to the FAQ on /explore', async () => {
+    const render = (page: ReturnType<typeof Home>) =>
+      renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: {} as AppRouterInstance }, page))
+    const home = render(Home())
+    expect(home).toMatch(/href="\/explore#faq"[^>]*>See common questions/)
+    for (const [, id] of home.matchAll(/href="#([^"]+)"/g)) expect(home, `#${id}`).toContain(`id="${id}"`)
+    expect(render(await Explore())).toContain('id="faq"')
   })
 
   it('keeps the Atlantic crest in press, the downloadable wordmark and platform icons', () => {

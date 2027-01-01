@@ -53,7 +53,7 @@ export default function HomePage() {
             <p className="mt-3 max-w-lg border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink-muted">
               We’re an independent reference. We don’t sell peptides, and we’re not connected to the supplier American
               Peptides.{' '}
-              <Link className="text-accent underline underline-offset-4" href="#faq">See common questions</Link>
+              <Link className="text-accent underline underline-offset-4" href="/explore#faq">See common questions</Link>
             </p>
             <HomeSearch floors={floors}>
               <nav aria-label="Research shortcuts" className="home-links">

@@ -218,7 +218,7 @@ export default async function ExplorePage() {
             <Link href="/us-peptides" className={`${textLink} mt-2`}>Explore the standard <ArrowRight aria-hidden="true" className="size-4" /></Link>
           </section>
 
-          <section id="faq" aria-labelledby="home-faq">
+          <section id="faq" aria-labelledby="home-faq" className="scroll-mt-24">
             <h2 id="home-faq" className="mb-4 text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
             <FaqAccordion items={STATIC_FAQS} />
             <DynamicFaqs />
