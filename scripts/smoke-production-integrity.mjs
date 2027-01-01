@@ -33,8 +33,8 @@ assert.deepEqual([...new Set(listings(directory.links).map(l => l.url.href))].so
   [...vendors.keys()].map(id => web + '/vendors/' + id).sort(), 'Unexpected supplier directory')
 
 const app = await page(android + '/vendors')
-assert.match(app.text, /\b0 scored\b/i)
-assert.match(app.text, /no vendor listings/i)
+// The sentence src/app/vendors/page.tsx shows when an edition has no suppliers.
+assert.match(app.text, /This research edition omits supplier listings\./)
 assert.deepEqual(listings(app.links), [], 'Android exposes a supplier listing')
 
 for (const [id, dest] of vendors) {
