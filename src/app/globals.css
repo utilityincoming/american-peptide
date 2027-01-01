@@ -756,7 +756,13 @@ html.light {
   height: auto;
   flex: none;
 }
-.atlantic-brand > span {
+.atlantic-brand-rule {
+  width: 1px;
+  height: 1.15em;
+  flex: none;
+  background: var(--hairline-strong);
+}
+.atlantic-brand > span:last-child {
   font: 500 clamp(1.05rem, 2.1vw, 1.65rem)/1.1 var(--font-spectral), Georgia, serif;
   letter-spacing: -.045em;
 }

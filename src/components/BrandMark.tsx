@@ -28,6 +28,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <Link href="/" className={`atlantic-brand flex items-center text-ink transition-opacity hover:opacity-90 ${className ?? ''}`}>
       <BrandGlyph />
+      <span className="atlantic-brand-rule" aria-hidden="true" />
       <span>American Peptide</span>
     </Link>
   )

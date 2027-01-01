@@ -44,8 +44,10 @@ describe('Atlantic', () => {
     const outline = glyph.match(/<path d="([^"]+)"/)![1]
     expect(html).toContain(outline)
     expect(html).toContain('href="/american-peptide.svg"')
+    expect(html).toContain('href="/american-peptide-ivory.svg"')
+    expect(html).toContain('Independent scientific reference')
     expect(html).not.toMatch(/Verdigris|Basalt surface|chain mark|Space Grotesk/)
-    for (const file of ['american-peptide', 'maskable', 'favicon', 'favicon-light']) {
+    for (const file of ['american-peptide', 'american-peptide-ivory', 'maskable', 'favicon', 'favicon-light']) {
       expect(readFileSync('public/' + file + '.svg', 'utf8')).toContain(outline)
     }
   })

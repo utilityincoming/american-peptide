@@ -519,13 +519,18 @@ export default function PressPage() {
               </span>
               <div className="mt-4 border-b border-hairline pb-5">
                 <BrandMark className="w-fit" />
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+                  Independent scientific reference
+                </p>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-                The Atlantic crest pairs three coral nodes with a wave. Keep the crest and Spectral wordmark together with one node of clear space. Use the darker colors on ivory.
+                The Atlantic crest pairs three coral nodes with a wave. Keep the crest, hairline, and Spectral wordmark together with one node of clear space. Use the darker colors on ivory. Browser and app icons sit the crest on a navy or ivory tile.
               </p>
               <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-semibold text-accent underline underline-offset-4">
                 <a className="py-3" href="/american-peptide.svg" download>Logo for navy (SVG)</a>
-                <a className="py-3" href="/favicon-light.svg" download>Crest for ivory (SVG)</a>
+                <a className="py-3" href="/american-peptide-ivory.svg" download>Logo for ivory (SVG)</a>
+                <a className="py-3" href="/favicon.svg" download>Icon for navy (SVG)</a>
+                <a className="py-3" href="/favicon-light.svg" download>Icon for ivory (SVG)</a>
                 <a className="py-3" href={SITE_SHARE_IMAGE.url} download="american-peptide.png">Social card (PNG)</a>
               </div>
             </div>

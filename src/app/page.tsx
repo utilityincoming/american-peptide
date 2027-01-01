@@ -42,7 +42,7 @@ export default function HomePage() {
         <div className={`${container} home-intro grid items-center gap-7 py-7 md:grid-cols-[1.03fr_1fr] md:gap-8 lg:gap-14 lg:py-14`}>
           <div className="min-w-0">
             <p className="flex items-center gap-3 text-micro text-accent">
-              <span className="h-0.5 w-8 bg-[#ec8668]" />Peptide catalog
+              <span className="h-0.5 w-8 bg-[#ec8668]" />Independent scientific reference
             </p>
             <h1 id="home-title" className="mt-4 font-serif text-[clamp(2rem,8.5vw,3rem)] leading-[1.04] tracking-tight md:text-[clamp(2.25rem,4.2vw,3.75rem)]">
               Research peptides database <span className="text-accent">and comparison tools</span>
