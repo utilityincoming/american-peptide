@@ -117,7 +117,7 @@ export default function VendorsIndexPage() {
             <VendorFieldGuide />
             <p className="mt-8 max-w-3xl border-t border-hairline pt-5 text-sm leading-relaxed text-ink-subtle">
               Research reference only. AmericanPeptide does not sell peptides and is distinct from
-              the former American Peptide Company. Scores describe public documentation.
+              the supplier American Peptides and the former American Peptide Company. Scores describe public documentation.
               They do not establish product quality or manufacturing origin. Nothing here is medical,
               legal or purchasing advice or an offer for sale.
             </p>

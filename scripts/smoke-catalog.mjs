@@ -796,7 +796,7 @@ try {
       await page.goto(origin + '/catalog')
       await page.getByRole('button', { name: 'I understand', exact: true }).click()
 
-      await page.getByRole('heading', { name: 'Research peptide catalog' }).waitFor()
+      await page.getByRole('heading', { name: 'Research peptides catalog' }).waitFor()
       await assertNoOverflow(page, '/catalog')
       const footer = page.locator('footer.site-shell')
       for (const name of ['Explore', 'Research tools', 'Company']) {
