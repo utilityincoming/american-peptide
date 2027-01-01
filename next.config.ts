@@ -59,6 +59,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: '/glossary/gravymode', destination: '/glossary/gravimetric-analysis', permanent: true },
+      { source: '/americanpeptides', destination: '/american-peptides', permanent: true },
+      { source: '/american-peptide-company', destination: '/american-peptides', permanent: true },
       { source: '/calculator', destination: '/tools/reconstitution-calculator', permanent: true },
       // 301, not Next's default 308 for permanent: the retired /buy URL is the
       // one link we want every crawler and audit tool to read as a plain move.
