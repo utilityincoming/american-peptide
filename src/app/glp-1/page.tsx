@@ -827,6 +827,16 @@ export default function GLP1Page() {
                     sub: 'Compare mechanisms and clinical evidence',
                   },
                   {
+                    href: '/compare/cagrisema-vs-semaglutide',
+                    label: 'CagriSema (Glemway) vs Semaglutide',
+                    sub: 'What adding cagrilintide changed in direct trials',
+                  },
+                  {
+                    href: '/compare/cagrilintide-vs-pramlintide',
+                    label: 'Cagrilintide vs Pramlintide',
+                    sub: 'Two amylin analogs, weekly and mealtime',
+                  },
+                  {
                     href: '/learn/evidence-hierarchy',
                     label: 'Evidence Hierarchy',
                     sub: 'How to weigh clinical study results',

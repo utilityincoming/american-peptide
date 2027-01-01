@@ -401,6 +401,19 @@ export default async function ComparePage({ params }: RouteParams) {
               </section>
             )}
 
+            {c.sources && (
+              <section>
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-subtle">Sources</h2>
+                <ul className="space-y-2 text-sm leading-relaxed">
+                  {c.sources.map((s) => (
+                    <li key={s.url}>
+                      <a className="text-accent underline underline-offset-2" href={s.url}>{s.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <AgentPrompt
               context={{ kind: 'comparison', slug: c.slug }}
               heading={`Ask the Agent: ${c.aName} vs ${c.bName}`}
