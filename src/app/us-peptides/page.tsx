@@ -1,3 +1,4 @@
+import { hasTrail } from '../vendors/PaperTrail'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
@@ -269,6 +270,7 @@ export default function UsSuppliersPage() {
             <div className="border-l-2 border-accent pl-4 text-sm leading-relaxed">
               <p className="font-semibold">{count} US suppliers scored</p>
               <p>Certificates checked for {checked} of {count} suppliers</p>
+              <p className="mt-1 max-w-xs text-ink-muted">Reading a historical PDF alone cannot verify a current lot.</p>
               <Link href="/tools/coa-decoder" className="inline-block py-1 text-accent underline underline-offset-4">Decode a COA →</Link>
             </div>
           )}
@@ -306,6 +308,9 @@ export default function UsSuppliersPage() {
                       {!v.sourceReview && <p>No current supplier review recorded.</p>}
                       <p className="mt-3 text-ink-subtle">{shippingLabel(v)}</p>
                       <Link href={`/vendors/${v.id}`} className="mt-3 inline-block text-accent underline underline-offset-4">Read full review →</Link>
+                      {hasTrail(v.id) && (
+                        <Link href={`/vendors/${v.id}#paper-trail`} className="ml-4 inline-flex min-h-11 items-center text-accent underline underline-offset-4">The Paper Trail<span className="sr-only"> for {v.name}</span> →</Link>
+                      )}
                     </div>
                     <VendorOutbound vendor={v} />
                   </div>

@@ -1,3 +1,4 @@
+import PaperTrail, { hasTrail } from '../PaperTrail'
 import { certificateStatus } from '@/lib/evidence/from-vendors'
 import { EDITORIAL_CREDENTIAL, EDITORIAL_LEAD, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
 import { shippingLabel } from '@/components/VendorDirectory'
@@ -180,10 +181,10 @@ export default async function VendorReviewPage({
             <p className="text-sm font-medium">{caveat || 'Certificate reviewed'}</p>
             <p className="mt-1 text-sm text-ink-muted">{tierMeta.label}</p>
             <p className="mt-3 text-sm text-ink-muted">{shippingLabel(v)}</p>
+            {hasTrail(v.id) && <a href="#paper-trail" className="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">Follow the paper trail ↓</a>}
           </div>
         </header>
         <ScoreEvidence vendor={v} profile />
-
 
         <p className="reference-panel mb-4">
           {v.sourceReview && (
@@ -199,6 +200,8 @@ export default async function VendorReviewPage({
           {certificate === 'Dated certificate' && <span>Issued <time dateTime={v.trust.coaDate}>{v.trust.coaDate}</time>. Results apply only to the tested sample.</span>}
           {' '}<Link href="/methodology#evidence-dates" className="text-accent underline">How evidence dates work</Link>
         </p>
+
+        <PaperTrail id={v.id} />
 
         {/* CTA */}
         <VendorOutbound vendor={v} />
