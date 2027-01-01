@@ -73,8 +73,8 @@ function Investigation() {
       </details>
       <p className="max-w-2xl text-sm text-ink-muted">We did not authenticate the PDF with SafeCert, retest the material or verify a current lot. This review adds no points.</p>
       <div className="mt-2 flex flex-wrap gap-x-6">
-        <a href={pdf} className={link}>Read the supplier-hosted PDF ↗</a>
-        <a href={bio} className={link}>Lab history ↗</a>
+        <a href={pdf} rel="noopener" className={link}>Read the supplier-hosted PDF ↗</a>
+        <a href={bio} rel="noopener" className={link}>Lab history ↗</a>
         <Link href="/catalog/ara-290" className={link}>Ara-290 record →</Link>
       </div>
     </section>
@@ -110,7 +110,7 @@ export default function PaperTrail({ id }: { id: string }) {
                 </span>
               </summary>
               <p className="text-sm leading-relaxed">{finding}</p>
-              <a href={source} className={link} rel="nofollow">{id === 'absim-peptides' ? 'Attempted source' : 'View source'}<span className="sr-only"> for {label}</span> ↗</a>
+              <a href={source} className={link} rel="noopener">{id === 'absim-peptides' ? 'Attempted source' : 'View source'}<span className="sr-only"> for {label}</span> ↗</a>
             </details>
           </li>
         ))}
