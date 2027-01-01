@@ -1,4 +1,5 @@
 import StudyLinks from '@/components/StudyLinks'
+import StudyCorrection from '@/components/StudyCorrection'
 import { comparisonHref } from '@/lib/comparison-ids'
 import { RESEARCH_AREAS, getAreasForPeptide } from '@/lib/research-areas'
 import ComparisonEvidence from '@/components/ComparisonEvidence'
@@ -320,6 +321,7 @@ export default async function ComparePage({ params }: RouteParams) {
                         {t.pmid && <a className="ml-2 text-accent underline" href={`https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/`}>PMID {t.pmid}</a>}
                         {t.note && (c.incretinFigures || t.pmid ? <span className="mt-1 block">{t.note}</span> : ` — ${t.note}`)}
                       </p>
+                      {t.pmid && <StudyCorrection pmid={t.pmid} />}
                       {t.estimatesHref && (
                         <Link href={t.estimatesHref} className="mt-2 inline-block text-sm text-accent underline underline-offset-2">
                           Why estimates differ in {t.name}

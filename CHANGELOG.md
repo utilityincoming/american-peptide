@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The CagriSema profile names Glemway in its title and search aliases, and adds REDEFINE 5, REIMAGINE 2, REDEFINE 9 and side-effect rates from the FDA label. REDEFINE 1 figures now match across comparison pages, and the cagrilintide profile explains why 11.3% and 11.8% both appear for the same group. Comparison trial cards show PubMed correction notices.
 - Added `/compare/cagrisema-vs-semaglutide` (Glemway and Wegovy, with direct results from REDEFINE 1, REDEFINE 5 and REIMAGINE 2) and `/compare/cagrilintide-vs-pramlintide`. Comparison pages can now list sources other than trial papers, such as FDA labels. CagriSema and pramlintide now list their receptor targets, so the shared-target panel no longer says none is documented.
 - Policy pages now describe the final HHS enforcement policy for six peptides (announced December 23, 2026) and FDA's December 15 proposal to keep ipamorelin, CJC-1295, AOD-9604, kisspeptin-10, thymosin alpha-1 and MK-677 off the 503A bulks list. Compounding records were re-reviewed on December 31, 2026.
 - CagriSema is recorded as FDA-approved (Glemway, NDA220573, December 17, 2026). Cagrilintide alone stays not approved. The cagrilintide page now answers whether it is a GLP-1 and how it compares with pramlintide.

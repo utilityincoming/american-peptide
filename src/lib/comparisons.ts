@@ -100,6 +100,16 @@ function weightSummary(slug: string) {
   return percent(study.rows[1].value) + ' (' + trialCaption(study) + ')'
 }
 
+// Figures from the Glemway label, Table 3. The paper's treatment-policy analysis gives
+// −11.5% for cagrilintide and −3.0% for placebo in the same trial.
+const redefine1: CompareTrial = {
+  name: 'REDEFINE 1', arm: 'CagriSema vs semaglutide vs cagrilintide vs placebo', n: '3417', duration: '68 wk',
+  endpoint: 'Mean body-weight change, no diabetes (FDA label, intention-to-treat)',
+  result: '−20.4% vs −14.9% (semaglutide) vs −11.3% (cagrilintide) vs −2.8% (placebo)',
+  note: 'CagriSema beat semaglutide by 5.5 percentage points (95% CI 4.3 to 6.7). The published paper used a slightly different analysis and reports −11.5% for cagrilintide and −3.0% for placebo.',
+  pmid: '40544433',
+}
+
 const retatrutidePhase2: CompareTrial = {
   name: 'Retatrutide Phase 2', arm: 'Retatrutide 12 mg', n: '338', duration: '48 wk',
   endpoint: 'Least-squares mean body-weight change', result: '−24.2% vs −2.1% (placebo)',
@@ -1455,7 +1465,7 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     trials: [
-      { name: 'REDEFINE 1', arm: 'CagriSema vs semaglutide vs cagrilintide vs placebo', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change, no diabetes (FDA label, intention-to-treat)', result: '−20.4% vs −14.9% (semaglutide) vs −11.3% (cagrilintide) vs −2.8% (placebo)', note: 'The difference from semaglutide was 5.5 percentage points (95% CI 4.3 to 6.7). The published paper reports −3.0% for placebo under its own analysis.', pmid: '40544433' },
+      redefine1,
       { name: 'REDEFINE 5', arm: 'CagriSema vs semaglutide (Japan and Taiwan)', n: '331', duration: '68 wk', endpoint: 'Mean body-weight change, assuming continued treatment', result: '−18.4% vs −11.9% (semaglutide)', note: 'About a quarter of participants had type 2 diabetes.', pmid: '42009015' },
       { name: 'REIMAGINE 2', arm: 'CagriSema vs semaglutide (type 2 diabetes)', n: '2713', duration: '68 wk', endpoint: 'Mean HbA1c change at 2.4 mg, efficacy estimand', result: '−1.91 vs −1.75 percentage points (semaglutide)', note: 'A statistically significant but small difference of 0.16 points. Glemway is not approved to treat diabetes.', pmid: '42251859' },
     ],
@@ -1593,7 +1603,7 @@ export const COMPARISONS: Comparison[] = [
       'amylin GLP-1 vs GIP GLP-1',
       'next-gen obesity drugs',
     ],
-    updated: '2026-12-31',
+    updated: '2027-01-01',
     breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
     headline: 'two peptides combined versus one dual-receptor molecule',
     intro: [
@@ -1619,7 +1629,7 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     trials: [
-      { name: 'REDEFINE 1', arm: 'CagriSema vs sema 2.4 vs cagri 2.4', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change (obesity, no diabetes)', result: '−20.4% vs −14.9% (sema) vs −11.5% (cagri) vs −3.0% (placebo)', note: 'Treatment-policy estimand; up to −22.7% under full adherence' },
+      redefine1,
       weightTrial('tirzepatide', 'Tirzepatide'),
       { name: 'REDEFINE 2', arm: 'CagriSema (type 2 diabetes)', n: '1206', duration: '68 wk', endpoint: 'Mean body-weight change', result: '−13.7% vs −3.4% (placebo)', note: 'Diabetes population — smaller loss, as expected for the class' },
     ],
@@ -1660,7 +1670,7 @@ export const COMPARISONS: Comparison[] = [
       'amylin combination vs triple agonist',
       'novo vs lilly obesity',
     ],
-    updated: '2026-12-31',
+    updated: '2027-01-01',
     breadcrumb: { label: 'GLP-1 Peptides', href: '/glp-1' },
     headline: 'the combination versus the triple agonist',
     intro: [
@@ -1704,7 +1714,7 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     trials: [
-      { name: 'REDEFINE 1', arm: 'CagriSema', n: '3417', duration: '68 wk', endpoint: 'Mean body-weight change (obesity)', result: '−20.4% vs −3.0% (placebo)', note: 'Beat semaglutide (−14.9%) and cagrilintide (−11.5%) alone' },
+      redefine1,
       retatrutidePhase2,
       { name: 'Phase 3 programs', arm: 'REDEFINE (Novo) · TRIUMPH (Lilly)', duration: 'Ongoing', endpoint: 'Confirmatory efficacy/safety', result: 'CagriSema FDA-approved in December 2026; retatrutide not approved', note: 'Head-to-head trials between them have not been run' },
     ],
