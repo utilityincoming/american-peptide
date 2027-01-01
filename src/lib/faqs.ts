@@ -43,7 +43,7 @@ export const STATIC_FAQS: Faq[] = [
     question: 'Is this the same as American Peptides or American Peptide Company?',
     answer:
       'No. AmericanPeptide.com is an independent research reference. We are not connected to the supplier American Peptides or to the former reagent maker American Peptide Company, and we do not hold orders, accounts or shipping details for either. If you bought from a supplier, contact it through the details on your receipt.',
-    cta: { label: 'More about us', href: '/about' },
+    cta: { label: 'See which site is which', href: '/american-peptides' },
   },
   {
     id: 'made-in-usa',

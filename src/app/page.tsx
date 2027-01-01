@@ -45,7 +45,7 @@ export default function HomePage() {
               <span className="h-0.5 w-8 bg-[#ec8668]" />Peptide catalog
             </p>
             <h1 id="home-title" className="mt-4 font-serif text-[clamp(2rem,8.5vw,3rem)] leading-[1.04] tracking-tight md:text-[clamp(2.25rem,4.2vw,3.75rem)]">
-              Peptide research database <span className="text-accent">and comparison tools</span>
+              Research peptides database <span className="text-accent">and comparison tools</span>
             </h1>
             <p className="mt-4 max-w-lg leading-relaxed text-pretty text-ink-muted sm:text-lg">
               Compare structures and trace each profile back to its published studies.
@@ -54,6 +54,7 @@ export default function HomePage() {
               We’re an independent reference. We don’t sell peptides, and we’re not connected to the supplier American
               Peptides.{' '}
               <Link className="text-accent underline underline-offset-4" href="/explore#faq">See common questions</Link>
+              <Link className="text-accent underline underline-offset-4" href="/american-peptides">See which site is which</Link>
             </p>
             <HomeSearch floors={floors}>
               <nav aria-label="Research shortcuts" className="home-links">

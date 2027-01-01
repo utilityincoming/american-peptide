@@ -9,4 +9,12 @@ describe('next.config redirects', () => {
     expect(buy[0]).toMatchObject({ destination: '/vendors', statusCode: 301 })
     expect(buy[0]).not.toHaveProperty('permanent')
   })
+
+  it('sends plural and former-company name paths to the name guide', async () => {
+    const rules = (await nextConfig.redirects?.()) ?? []
+    expect(rules).toEqual(expect.arrayContaining([
+      expect.objectContaining({ source: '/americanpeptides', destination: '/american-peptides', permanent: true }),
+      expect.objectContaining({ source: '/american-peptide-company', destination: '/american-peptides', permanent: true }),
+    ]))
+  })
 })

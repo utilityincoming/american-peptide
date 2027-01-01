@@ -98,6 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // change rarely, so they carry an honest changeFrequency rather than the
     // cluster default.
     { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/american-peptides', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/about/contact', priority: 0.4, changeFrequency: 'monthly' },
     { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
     // /press is discoverable here (sitemap only, no footer link) rather than
