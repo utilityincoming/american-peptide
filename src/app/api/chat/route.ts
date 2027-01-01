@@ -32,6 +32,7 @@ import {
 
 import { chunkForStream, toolLabel } from '@/lib/agent-stream'
 import { directCalculatorAnswer } from '@/lib/agent-direct'
+import { guideAnswer } from '@/lib/agent-guides'
 import { readAnswerCache, writeAnswerCache } from '@/lib/agent-answer-cache'
 import { verifyTurnstile } from '@/lib/turnstile'
 
@@ -535,7 +536,7 @@ export async function POST(request: NextRequest) {
 
   // Deterministic questions and exact cached answers resolve before any model
   // reservation or provider call. They never consume a daily model allowance.
-  const direct = directCalculatorAnswer(lastUserText(cleaned))
+  const direct = guideAnswer(lastUserText(cleaned)) ?? directCalculatorAnswer(lastUserText(cleaned))
   if (direct) {
     return immediateResponse(
       { role: 'assistant', ...direct, provider: 'calculator', ...(truncatedInput ? { truncated: true } : {}) },

@@ -399,8 +399,8 @@ export default function ReconstitutionCalculator({ peptides, children }: {
             <li className="flex gap-3">
               <Step n={7} />
               <span>
-                Note the date of reconstitution — most reconstituted peptides are stable for
-                4–6 weeks refrigerated.
+                Write the date on the vial. Opened multi-dose vials are discarded within 28 days
+                unless the manufacturer gives another date.
               </span>
             </li>
           </ol>
@@ -420,7 +420,7 @@ export default function ReconstitutionCalculator({ peptides, children }: {
               <span className="mt-0.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent/60" />
               <span>
                 <span className="font-medium text-ink/85">Reconstituted:</span> refrigerated
-                at 2–8°C, use within 4–6 weeks.
+                at 2–8°C. Shelf life varies by peptide, so follow the product’s stability data.
               </span>
             </li>
             <li className="flex gap-2">
@@ -436,7 +436,7 @@ export default function ReconstitutionCalculator({ peptides, children }: {
               <span>
                 <span className="font-medium text-ink/85">Bacteriostatic vs. sterile
                 water:</span> bacteriostatic water contains ~0.9% benzyl alcohol, a
-                preservative that allows repeated entry over weeks; sterile water has no
+                preservative that slows bacterial growth in a vial entered more than once; sterile water has no
                 preservative and is single-use.
               </span>
             </li>
