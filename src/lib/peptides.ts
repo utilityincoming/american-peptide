@@ -552,12 +552,12 @@ const SEED_PEPTIDES: Peptide[] = [
     researchAreas: ['Obesity', 'Combination metabolic therapy', 'Type 2 diabetes'],
     background: [
       'Cagrilintide is a long-acting, acylated analog of amylin — the 37-residue pancreatic hormone co-secreted with insulin after meals that signals satiety to the hindbrain and slows gastric emptying. Where GLP-1 agonists work through the GLP-1 receptor, cagrilintide works through amylin and calcitonin receptor complexes — a genuinely separate appetite pathway, which is precisely what makes it interesting as a combination partner. A fatty-acid chain extends its half-life for once-weekly dosing, and the native amylin tendency to aggregate into amyloid fibrils has been engineered out.',
-      'As monotherapy it has moved through the clinic quickly. The Phase 2 dose-ranging trial (Lau et al., Lancet 2021, PMID 34798060) reported dose-dependent weight reductions up to ~10.8% at 26 weeks at the 4.5 mg dose — exceeding the liraglutide 3.0 mg comparator arm. In September 2025 Novo Nordisk reported Phase 3 monotherapy results: ~11.8% mean weight reduction over 68 weeks versus ~2.3% on placebo.',
+      'As monotherapy it has moved through the clinic quickly. The Phase 2 dose-ranging trial (Lau et al., Lancet 2021, PMID 34798060) reported dose-dependent weight reductions up to ~10.8% at 26 weeks at the 4.5 mg dose — exceeding the liraglutide 3.0 mg comparator arm. The Phase 3 data come from the cagrilintide-only group of REDEFINE 1, where 302 adults took 2.4 mg weekly for 68 weeks. Mean weight reduction was 11.3% versus 2.8% on placebo in the FDA label, and 11.8% versus 2.3% in Novo Nordisk’s estimate for people who stayed on treatment.',
       'Its main role, though, is as one half of CagriSema — the fixed once-weekly combination with semaglutide that pairs the amylin and GLP-1 pathways. The Phase 3 REDEFINE program (NEJM 2025) reported 20.4%–22.7% mean weight reduction at 68 weeks, and the FDA approved CagriSema as Glemway on December 17, 2026. In the open-label REDEFINE 4 head-to-head (2026), CagriSema reduced weight by 23.0% against 25.5% for tirzepatide and did not meet non-inferiority. Cagrilintide on its own remains investigational; other long-acting amylin agonists — petrelintide and eloralintide — are now in late-stage development alongside it.',
     ],
     keyResearch: [
       'Amylin pathway — agonism at amylin/calcitonin receptor complexes, a satiety system distinct from GLP-1 — the mechanistic basis for combining the two.',
-      'Monotherapy weight reduction — Phase 2 (Lancet 2021) reported up to ~10.8% at 26 weeks; Phase 3 (reported 2025) reported ~11.8% mean over 68 weeks versus ~2.3% placebo.',
+      'Monotherapy weight reduction — Phase 2 (Lancet 2021) reported up to ~10.8% at 26 weeks; the cagrilintide-only group of REDEFINE 1 (Phase 3) lost 11.3% over 68 weeks versus 2.8% on placebo (FDA label), or 11.8% versus 2.3% assuming continued treatment.',
       'Combination therapy — with semaglutide as CagriSema, Phase 3 REDEFINE-1 reported 20.4%–22.7% mean weight reduction at 68 weeks (NEJM 2025).',
       'Half-life engineering — acylation supports a once-weekly profile; fibril-forming aggregation of native amylin is engineered out.',
       'Head-to-head — in REDEFINE 4 (2026, open-label, n=809, 84 weeks) CagriSema reduced weight by 23.0% versus 25.5% for tirzepatide and missed non-inferiority.',
@@ -598,7 +598,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'How much weight do people lose on cagrilintide alone?',
-        a: 'In the 26-week Phase 2 trial, mean loss reached 10.8% at the highest dose against 3.0% on placebo (PMID 34798060). Phase 3 results reported in 2025 showed about 11.8% over 68 weeks against about 2.3% on placebo. These are trial averages, not individual predictions.',
+        a: 'In the 26-week Phase 2 trial, mean loss reached 10.8% at the highest dose against 3.0% on placebo (PMID 34798060). In REDEFINE 1, the group taking cagrilintide alone lost 11.3% over 68 weeks against 2.8% on placebo, according to the Glemway label. Novo Nordisk’s figure of 11.8% assumes everyone stayed on treatment. These are trial averages, not individual predictions.',
       },
       {
         q: 'What are the side effects of cagrilintide?',
@@ -617,7 +617,7 @@ const SEED_PEPTIDES: Peptide[] = [
   {
     slug: 'cagrisema',
     name: 'CagriSema',
-    aliases: ['Cagrilintide/semaglutide', 'cagrilintide + semaglutide'],
+    aliases: ['Glemway', 'Cagrilintide/semaglutide', 'cagrilintide + semaglutide'],
     categories: ['metabolic'],
     fdaApproved: true, // Glemway, NDA220573, approved 2026-12-17
     shortDescription:
@@ -630,6 +630,7 @@ const SEED_PEPTIDES: Peptide[] = [
     background: [
       'CagriSema is a combination product, and that is the whole point of it. Rather than engineer a single peptide that hits several receptors — the multi-agonist route taken by tirzepatide and retatrutide — Novo Nordisk co-formulates two of its existing peptides: the amylin analog cagrilintide and the GLP-1 agonist semaglutide. Both suppress appetite, but through different receptor systems (amylin/calcitonin complexes versus the GLP-1 receptor), so combining them is studied for additive weight effect from a single weekly injection.',
       'The Phase 3 REDEFINE program delivered the largest data package ever assembled for a combination obesity therapy. REDEFINE-1 (Garvey et al., NEJM 2025, NCT05567796) reported 20.4% mean weight reduction at 68 weeks regardless of adherence — 22.7% among participants who stayed on treatment — versus 3.0% on placebo, with 40.4% of adherent participants losing ≥25% of body weight and 23.1% losing ≥30%. REDEFINE-2 (NEJM 2025), in adults with overweight/obesity and type 2 diabetes, reported −13.7% versus −3.4% placebo. REDEFINE-3, a cardiovascular-outcomes trial, is ongoing. REDEFINE 4 (2026) then tested it directly against tirzepatide in an open-label trial of 809 adults over 84 weeks: CagriSema reduced mean body weight by 23.0% against 25.5% for tirzepatide (20.2% versus 23.6% under the treatment-regimen estimand) and did not meet its primary endpoint of non-inferiority.',
+      'Three Phase 3 trials compare CagriSema directly with semaglutide. In REDEFINE 1, weight fell by 20.4% with CagriSema and 14.9% with semaglutide 2.4 mg. REDEFINE 5 (PMID 42009015), in 331 adults in Japan and Taiwan, reported 18.4% against 11.9% at 68 weeks, assuming continued treatment. REIMAGINE 2 (PMID 42251859), in adults with type 2 diabetes, measured blood sugar: HbA1c fell by 1.91 percentage points against 1.75 at the 2.4 mg doses, a small but statistically significant difference. Lower doses have also been tested. In REDEFINE 9 (PMID 43033821), 309 adults without diabetes lost 20.7% on 1.7 mg of each peptide and 21.0% on 1.0 mg of each, against 2.0% on placebo, by the efficacy estimand.',
       'Because it is a co-formulation, CagriSema has no molecular formula or sequence of its own — its properties are those of its two components, each documented on its own monograph here. The FDA approved it as Glemway on December 17, 2026 (NDA 220573), for reducing excess body weight and maintaining the reduction long term in adults with obesity, or with overweight and a weight-related condition. Novo Nordisk describes it as the only approved weight-management therapy that combines a GLP-1 and an amylin analog, and planned a US launch in early January 2027. Novo’s single-molecule successor, amycretin, pursues the same two pathways in one peptide.',
     ],
     keyResearch: [
@@ -637,6 +638,8 @@ const SEED_PEPTIDES: Peptide[] = [
       'REDEFINE-1 (NEJM 2025) — 20.4% mean weight reduction at 68 weeks (22.7% with treatment adherence) versus 3.0% placebo; ~40% of adherent participants lost ≥25%, and ~23% lost ≥30%.',
       'REDEFINE-2 (NEJM 2025) — −13.7% versus −3.4% placebo in adults with type 2 diabetes; half of participants with obesity crossed below the obesity BMI threshold in REDEFINE-1.',
       'Not a single molecule — a fixed-dose co-formulation; its chemistry is that of its two component peptides, each catalogued separately here.',
+      'Against semaglutide — REDEFINE 5 (2026, n=331, 68 weeks) reported −18.4% versus −11.9% in Japan and Taiwan (PMID 42009015). REIMAGINE 2 (2026, n=2,713) reported HbA1c changes of −1.91 versus −1.75 percentage points in type 2 diabetes (PMID 42251859).',
+      'Lower doses — REDEFINE 9 (n=309, 68 weeks) reported −20.7% at 1.7 mg of each peptide and −21.0% at 1.0 mg of each, versus −2.0% with placebo (PMID 43033821).',
       'REDEFINE 4 (2026, open-label, n=809, 84 weeks) — 23.0% versus 25.5% for tirzepatide (20.2% versus 23.6% treatment-regimen); non-inferiority not met.',
       'Regulatory status — FDA-approved as Glemway on December 17, 2026 (NDA 220573). Its own effect on cardiovascular events has not been established; the outcomes trial (REDEFINE-3) is ongoing.',
     ],
@@ -650,6 +653,10 @@ const SEED_PEPTIDES: Peptide[] = [
         a: 'REDEFINE-1 (NEJM 2025): 20.4% mean at 68 weeks regardless of adherence, 22.7% among those who stayed on treatment, versus 3.0% placebo. About 40% of adherent participants lost ≥25% of body weight and 23% lost ≥30%. REDEFINE-2 (with type 2 diabetes): 13.7% versus 3.4%. Trial means, not individual predictions.',
       },
       {
+        q: 'Is CagriSema better than semaglutide for weight loss?',
+        a: 'In direct trials, average weight loss was greater with CagriSema. REDEFINE 1 reported 20.4% against 14.9% for semaglutide 2.4 mg at 68 weeks, and REDEFINE 5 reported 18.4% against 11.9%. Semaglutide alone has more approved uses, including lowering the risk of heart attack and stroke in some adults. That benefit has not been established for CagriSema.',
+      },
+      {
         q: 'Is CagriSema a single peptide?',
         a: 'No — it is a co-formulation of two separate peptides (cagrilintide and semaglutide), each with its own monograph here, so it has no single molecular formula or sequence.',
       },
@@ -659,7 +666,7 @@ const SEED_PEPTIDES: Peptide[] = [
       },
       {
         q: 'What are the side effects of CagriSema?',
-        a: 'In REDEFINE trials the most common adverse events were gastrointestinal — nausea, vomiting, diarrhea, constipation — mostly during dose escalation and mostly mild to moderate, consistent with both component classes. This page is a research reference, not medical advice.',
+        a: 'Mostly stomach and bowel effects. In REDEFINE 1, the Glemway label lists nausea in 55% of people (13% on placebo), constipation in 31%, vomiting in 26% and diarrhea in 25%. Fatigue affected 29%. The label carries a boxed warning about thyroid C-cell tumors seen in rodents. This page is a research reference, not medical advice.',
       },
       {
         q: 'Is CagriSema FDA approved, and what is its brand name?',

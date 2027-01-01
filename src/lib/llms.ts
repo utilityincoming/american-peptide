@@ -11,6 +11,7 @@
 // of the tokens, with the canonical URL and CC BY 4.0 attribution embedded in
 // every document — so content that travels keeps pointing home.
 
+import { correctionReview } from './correction-reviews'
 import { publicationLabel } from './literature-review'
 import { AI_USE_LINE } from './ai-posture'
 import { hasSourcingPage, vendorsRanked } from './vendors'
@@ -214,6 +215,11 @@ export function researchAreaMarkdown(a: ResearchArea): string {
 
 // ── Comparison → markdown ────────────────────────────────────────────────────
 
+function correctionNote(pmid: string): string | undefined {
+  const review = correctionReview(pmid)
+  return review && `${review.href ? `[Correction](${review.href})` : 'Correction'}: ${review.summary}`
+}
+
 export function comparisonMarkdown(c: Comparison): string {
   const canonical = `${API_SITE}/compare/${c.slug}`
   const lines: string[] = []
@@ -236,6 +242,7 @@ export function comparisonMarkdown(c: Comparison): string {
         const notes = [
           t.note,
           t.pmid && `[PMID ${t.pmid}](https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/)`,
+          t.pmid && correctionNote(t.pmid),
           t.estimatesHref && `[Why estimates differ](${API_SITE}${t.estimatesHref})`,
         ].filter(Boolean).join(' ')
         return `| ${trial} | ${t.arm} | ${t.endpoint ?? ''} | ${t.result} | ${notes} |`

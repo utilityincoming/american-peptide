@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { getComparison } from './comparisons'
+import { COMPARISONS, getComparison } from './comparisons'
 import { comparisonMarkdown } from './llms'
 import { SERP_TITLE_LIMIT, SUBPAGE_TITLE_TEMPLATE } from './page-meta'
 
@@ -27,4 +27,11 @@ it('does not rank cagrilintide against pramlintide across separate trials', () =
   expect(text).toContain('No trial has compared them directly in people')
   expect(text).toContain('cannot be ranked')
   expect(text).toContain('Approved only with semaglutide')
+})
+
+it('reports REDEFINE 1 identically on every page and flags the corrected trial', () => {
+  const cards = COMPARISONS.flatMap(c => c.trials ?? []).filter(t => t.name === 'REDEFINE 1')
+  expect(cards).toHaveLength(3)
+  expect(new Set(cards.map(t => t.result)).size).toBe(1)
+  expect(comparisonMarkdown(getComparison('cagrisema-vs-semaglutide')!)).toContain('[Correction](https://pubmed.ncbi.nlm.nih.gov/42320507/)')
 })
