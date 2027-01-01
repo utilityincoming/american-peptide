@@ -24,13 +24,14 @@ async function page(url) {
   const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
   const links = [...markup.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
     .map(([, href, label]) => ({ url: new URL(href, url), label: label.replace(/<[^>]*>/g, '').trim() }))
-  return { links, text: markup.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ') }
+  return { links, markup, text: markup.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ') }
 }
 
 const directory = await page(web + '/vendors')
 const listings = links => links.filter(link => /^\/vendors\/[^/]+\/?$/.test(link.url.pathname))
 assert.deepEqual([...new Set(listings(directory.links).map(l => l.url.href))].sort(),
-  [...vendors.keys()].map(id => web + '/vendors/' + id).sort(), 'Unexpected supplier directory')
+  [...vendors.keys()].flatMap(id => [web + '/vendors/' + id, web + '/vendors/' + id + '#certificate-review']).sort(),
+  'Unexpected supplier directory or investigation links')
 
 const app = await page(android + '/vendors')
 // The sentence src/app/vendors/page.tsx shows when an edition has no suppliers.
@@ -40,6 +41,7 @@ assert.deepEqual(listings(app.links), [], 'Android exposes a supplier listing')
 for (const [id, dest] of vendors) {
   const path = '/vendors/' + id
   const detail = await page(web + path)
+  assert.match(detail.markup, /id="certificate-review"/, path + ' needs an investigation target')
   const visits = detail.links.filter(link => /^Visit\b/i.test(link.label))
   assert.deepEqual(visits.map(link => link.url.pathname), ['/go/' + id], path + ' needs a /go referral link')
   const redirect = await request(web + '/go/' + id, 302)

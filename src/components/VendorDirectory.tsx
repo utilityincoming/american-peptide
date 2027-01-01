@@ -5,7 +5,6 @@ import VendorOutbound from '@/components/VendorOutbound'
 import { LISTED_PEPTIDES } from '@/lib/peptides'
 import { COA_LOOKUP, EDITORIAL_BODIES } from '@/lib/vendor-editorial'
 import {
-  certificateCaveat,
   getVendorsForPeptide,
   isAffiliate,
   shipsToLabel,
@@ -47,7 +46,6 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
           </thead>
           <tbody>
             {vendors.map(v => {
-              const caveat = certificateCaveat(v)
               const values = [
                 signalEvidence(v, 'thirdPartyTested'),
                 v.trust.coaOnFile ? signalEvidence(v, 'perBatchTesting') : 'Undocumented',
@@ -68,7 +66,6 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
                     <span aria-hidden className={styles.label}>{columns[1]}</span>
                     <div>
                       <strong className="text-xl tabular-nums">{trustScore(v)}</strong>/100
-                      {caveat && <span className={styles.caveat}>{caveat}</span>}
                     </div>
                   </td>
                   {values.map((value, i) => (
@@ -85,7 +82,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
       </section>
 
       <section>
-        <h2 className="mb-4 text-2xl font-semibold tracking-tight">Vendor testing, coverage and COA access</h2>
+        <h2 className="mb-4 text-2xl font-semibold tracking-tight">Vendor reviews and sources</h2>
         {vendors.map(v => {
           const tier = VENDOR_TIERS.find(t => t.id === vendorTier(v))
           return (
@@ -93,7 +90,7 @@ export default function VendorDirectory({ vendors }: { vendors: Vendor[] }) {
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight">{v.name}</h3>
                 <p className="mt-2 text-sm font-medium">
-                  {[`${trustScore(v)}/100`, certificateCaveat(v), tier?.label].filter(Boolean).join(' · ')}
+                  {[`${trustScore(v)}/100`, tier?.label].filter(Boolean).join(' · ')}
                 </p>
                 {v.sourceReview && (
                   <p className="mt-1 text-sm text-ink-subtle">

@@ -7,7 +7,7 @@ export const FIXTURE_VENDOR = {
   id: 'fixture-labs',
   name: 'Fixture Labs',
   url: 'https://fixture.example',
-  sourceReview: { checkedAt: '2026-12-01', finding: 'Opened a sample certificate.', certificatesChecked: true },
+  sourceReview: { checkedAt: '2026-12-01', finding: 'Opened a sample certificate.' },
   blurb: 'Fixture supplier.',
   peptides: 'all',
   shipsTo: ['us'],

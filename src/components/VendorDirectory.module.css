@@ -48,7 +48,6 @@
 
 .visit { font-weight: 500; }
 .label { display: none; }
-.caveat { display: block; color: var(--ink-muted); }
 
 @media (width < 64rem) {
   .directory, .directory tbody { display: block; overflow-wrap: anywhere; }

@@ -29,7 +29,6 @@ import {
 } from '@/lib/pharmacokinetics'
 import { reconstitute, solveWaterForDraw } from '@/lib/reconstitution'
 import {
-  certificateCaveat,
   getVendorsForPeptide,
   hasSourcingPage,
   trustScore,
@@ -654,7 +653,6 @@ export function computeVendorRank(input: Record<string, unknown>): string {
   const vendors = getVendorsForPeptide(peptide.slug).slice(0, 5).map((v) => ({
     name: v.name,
     trustScore: trustScore(v),
-    certificates: certificateCaveat(v) ?? 'Certificate checked',
     tier: VENDOR_TIERS.find((t) => t.id === vendorTier(v))!.label,
     purityPct: currentPurity(v) ?? null,
     coaOnFile: v.trust.coaOnFile,
@@ -667,7 +665,7 @@ export function computeVendorRank(input: Record<string, unknown>): string {
     scope_note: CANONICAL_CALC_SCOPE_NOTE,
     note: UNSOURCED_SLUGS.includes(peptide.slug)
       ? 'This site names no supplier for this compound. Do not suggest one.'
-      : 'Ranked by published transparency signals only. The testing fields are what each supplier states, not our findings. Quote the certificates field beside any score. Not a quality guarantee and not ordered by commission.',
+      : 'Ranked by published transparency signals only. The testing fields are what each supplier states, not our findings. Not a quality guarantee and not ordered by commission.',
     name: peptide.name,
     slug: peptide.slug,
     sourcesPage: hasSourcingPage(peptide.slug) ? `${API_SITE}/sources/${peptide.slug}` : null,

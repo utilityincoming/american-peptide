@@ -203,7 +203,7 @@ export const AGENT_TOOLS: AgentTool[] = [
   {
     name: 'rank_vendors',
     description:
-      'Rank directory vendors for a catalog peptide by the site trust score (COA, third-party testing, reship, refund). Call this when the user asks where to source a compound or which vendor ranks higher. Quote only vendors and scores this tool returns, with the certificates field beside each score. An empty list means the site names no supplier for that compound.',
+      'Rank directory vendors for a catalog peptide by the site trust score (COA, third-party testing, reship, refund). Call this when the user asks where to source a compound or which vendor ranks higher. Quote only vendors and scores this tool returns. Explain that scores describe published documentation and cannot establish product quality. An empty list means the site names no supplier for that compound.',
     input_schema: {
       type: 'object',
       properties: {

@@ -4,7 +4,7 @@
 
 export const EDITORIAL_BODIES: Record<string, string> = {
   'paramount-peptides':
-    'Offers certificate lookup by product or batch number. Check the batch number and assay date on the report. The shipping policy allows carrier changes. Independent testing is stated, but the lab is not named on public pages.',
+    'Offers certificate lookup by product or batch number. Check the batch number and assay date on the report. The shipping policy allows carrier changes. One BPC-157 report matches Accumark’s record. Other lots remain unconfirmed.',
   'absim-peptides':
     'ABSIM says it publishes a certificate of analysis on every product listing and that its manufacturing is cGMP-compliant. We have verified neither. Its points come from the stated certificates and a published refund policy. The earlier record describes a seven-day claims window with photos. It identifies no independent lab or guaranteed reshipment. Current terms remain unconfirmed.',
   'biolongevity-labs':

@@ -1,6 +1,6 @@
 import { Check, Info } from 'lucide-react'
 import AffiliateDisclosure from '@/components/AffiliateDisclosure'
-import { certificateCaveat, isAffiliate } from '@/lib/vendors'
+import { isAffiliate } from '@/lib/vendors'
 import { shippingLabel } from '@/components/VendorDirectory'
 import VendorOutbound from '@/components/VendorOutbound'
 import { certificateStatus, currentPurity, reconcileCompoundSources } from '@/lib/evidence/from-vendors'
@@ -74,11 +74,8 @@ export default function SourceComparison({ slug }: { slug: string }) {
                           className="block text-[11px] tabular-nums text-ink-subtle"
                           title="Transparency score — the within-tier sort key"
                         >
-                          {score}/100
+                          Transparency · {score}/100
                         </span>
-                        {certificateCaveat(v) && (
-                          <span className="block text-[11px] text-ink-muted">{certificateCaveat(v)}</span>
-                        )}
                         {ships && (
                           <span className="mt-0.5 block text-[10px] text-ink-subtle">{ships}</span>
                         )}
@@ -98,7 +95,7 @@ export default function SourceComparison({ slug }: { slug: string }) {
                       ) : (
                         <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
                           <Info className="h-3 w-3 shrink-0" strokeWidth={2} />
-                          {certificateCaveat(v) && t.coaOnFile && 'Supplier states: '}
+                          {t.coaOnFile && 'Supplier states: '}
                           {claim.provenance.retrieved_at ? 'Certificate needs review' : certificateStatus(v)}. Check the dated report for the specific lot.
                         </span>
                       )}

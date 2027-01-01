@@ -1,5 +1,5 @@
 import {
-  certificateCaveat, signalEvidence, TRUST_RUBRIC, type TrustSignalKey, type Vendor,
+  signalEvidence, TRUST_RUBRIC, type TrustSignalKey, type Vendor,
 } from '@/lib/vendors'
 
 type PolicyNote = { credited: boolean, exclusion?: string, reason: string, url?: string }
@@ -46,6 +46,7 @@ const policies: Record<string, Partial<Record<PolicyKey, PolicyNote>>> = {
 }
 
 function explain(v: Vendor, key: TrustSignalKey) {
+  const report = v.sourceReview?.lotReport
   const credited = v.trust[key]
   const status = signalEvidence(v, key)
   if (key === 'refundPolicy' || key === 'reshipPolicy') {
@@ -67,12 +68,14 @@ function explain(v: Vendor, key: TrustSignalKey) {
   }
   return {
     status,
-    url: v.coaUrl,
+    url: key === 'coaOnFile' && report ? report.url : v.coaUrl,
     reason: {
-      thirdPartyTested: v.trust.namedLab
-        ? `The supplier names ${v.trust.namedLab} as its outside laboratory.`
-        : 'The supplier reports outside testing. The record names no laboratory.',
-      coaOnFile: 'The supplier reports that certificates are available.',
+      thirdPartyTested: report
+        ? `${report.lab} appears on one report. We have not established independent testing across the catalog.`
+        : v.trust.namedLab
+          ? `The supplier names ${v.trust.namedLab} as its outside laboratory.`
+          : 'The supplier reports outside testing. The record names no laboratory.',
+      coaOnFile: report ? `Report ${report.code} matches lot ${report.lot}.` : 'The supplier reports that certificates are available.',
       perBatchTesting: 'The supplier reports testing each batch separately.',
     }[key],
   }
@@ -89,10 +92,9 @@ export default function ScoreEvidence({ vendor, profile = false }: { vendor: Ven
       </Heading>
       <p className="mt-2 text-sm leading-relaxed text-ink-subtle">
         {vendor.sourceReview ? <>Supplier review <time>{vendor.sourceReview.checkedAt}</time></> : 'Review date unavailable'}
-        {' · '}{certificateCaveat(vendor) || 'Certificate reviewed'}
       </p>
       <p className="mt-2 text-sm leading-relaxed">
-        Points reflect what the supplier publishes. A claim can earn all available points before a certificate is checked.
+        Points reflect the testing information and policies the supplier publishes. Individual reports do not change the score.
         Source links open current pages, which may have changed since the review.
       </p>
       <dl className="my-4 divide-y divide-hairline border-y border-hairline">

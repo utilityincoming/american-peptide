@@ -23,7 +23,8 @@ describe('SourcingCard', () => {
     const best = bestFor(slugs)
     expect(best).toBeDefined()
     expect(html).toContain(renderToStaticMarkup(createElement(VendorOutbound, { vendor: best })))
-    expect(html).toContain(`${trustScore(best)}/100 · Certificates not verified`)
+    expect(html).toContain(`Transparency score · ${trustScore(best)}/100`)
+    expect(html).not.toMatch(/Certificates not verified|report checked/i)
 
     const text = html.replace(/<[^>]*>/g, '')
     expect(text).not.toMatch(/\bShop\b|coupon|Featured|Referral code/i)
