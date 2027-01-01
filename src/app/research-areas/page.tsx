@@ -83,7 +83,7 @@ export default function ResearchAreasPage() {
           label={`Research guides / ${areas.length} areas · ${totalEntries} catalog entries`}
           actions={<Link href="/research-atlas" className="reference-button"><Compass size={17} /> Explore atlas</Link>}>
           <Link className="reference-link" href="/comparison-guides">Browse comparison guides</Link> or
-          {' '}<Link className="reference-link" href="/#recently-verified">see recently verified records</Link>.
+          {' '}<Link className="reference-link" href="/explore#recently-verified">see recently verified records</Link>.
           {' '}Each guide covers the underlying biology, the peptide classes involved and links to matching catalog entries.
         </ReferenceHeader>
         <nav aria-label="Research starting points" className="mb-8 grid gap-4 border-y border-hairline py-5 sm:grid-cols-3">

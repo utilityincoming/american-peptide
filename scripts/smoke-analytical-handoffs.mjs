@@ -15,11 +15,12 @@ try {
     await link.press('Enter')
   }
 
-  await visit('/')
+  await visit('/explore')
   const families = page.getByRole('region', { name: 'Explore by family' })
   const familyLinks = families.locator('a[href*="gallery?collection="]')
   assert.equal(await familyLinks.count(), 4)
-  const homeLinks = await familyLinks.evaluateAll(links => links.map(link => link.href))
+  const exploreLinks = await familyLinks.evaluateAll(links => links.map(link => link.href))
+  await visit('/')
   await follow(page.getByRole('link', { name: /Compare the isomers/ }))
   await page.getByText(/The methyl group attaches/).waitFor()
   assert.equal(new URL(page.url()).searchParams.get('ids'), 'anserine,balenine')
@@ -35,7 +36,7 @@ try {
   assert.equal(await browse.locator('a[href*="gallery?area="]:visible').count(), 4)
   await area.press('ArrowRight')
   const atlasLinks = browse.locator('a[href*="gallery?collection="]:visible')
-  assert.deepEqual(await atlasLinks.evaluateAll(links => links.map(link => link.href)), homeLinks)
+  assert.deepEqual(await atlasLinks.evaluateAll(links => links.map(link => link.href)), exploreLinks)
   await browse.getByRole('radio', { name: 'Molecular family' }).press('ArrowRight')
   assert(await browse.locator('a[href*="gallery?floor="]:visible').count() > 0)
   await browse.getByRole('radio', { name: 'Evidence floor' }).press('ArrowLeft')

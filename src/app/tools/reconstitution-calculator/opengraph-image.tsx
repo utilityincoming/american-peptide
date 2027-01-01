@@ -11,7 +11,6 @@ export default async function Image() {
       eyebrow: 'Cited peptide research',
       title: 'Reconstitution Calculator',
       subtitle: 'A bench reference for research.',
-      residues: 6,
     }),
     { ...size, fonts: await loadOgFonts() },
   )

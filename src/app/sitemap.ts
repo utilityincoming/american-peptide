@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/learn/compatibility', priority: 0.8 },
     { path: '/learn/evidence-hierarchy', priority: 0.8 },
     { path: '/synthesis', priority: 0.8 },
+    { path: '/explore', priority: 0.7 },
     { path: '/research-areas', priority: 0.8 },
     { path: '/research-atlas', priority: 0.8 },
     { path: '/research-atlas/gallery', priority: 0.7 },

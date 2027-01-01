@@ -11,7 +11,6 @@ export default async function Image() {
       eyebrow: 'Cited peptide research',
       title: 'Peptide Clinical Trials',
       subtitle: 'Search the registry and interpret study endpoints.',
-      residues: 8,
     }),
     { ...size, fonts: await loadOgFonts() },
   )

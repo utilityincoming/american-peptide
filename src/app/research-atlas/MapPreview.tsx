@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import { Maximize2 } from 'lucide-react'
+import LocalImage from '@/components/LocalImage'
 import type { Molecule } from '@/lib/map-summary'
 
 export default function MapPreview({ entry: m, eager, onOpen }: {
@@ -15,7 +15,7 @@ export default function MapPreview({ entry: m, eager, onOpen }: {
           <Maximize2 size={14} /> Enlarge
         </span>
         <span className="relative block aspect-[420/280] w-full max-w-[344px] overflow-hidden">
-          <Image unoptimized loading={eager ? 'eager' : 'lazy'} src={m.path + '-map.svg'} width={420} height={540} alt={`Molecular map of ${m.name}, PubChem CID ${m.cid}`} className="absolute -top-[35.714%] w-full" />
+          <LocalImage loading={eager ? 'eager' : 'lazy'} src={m.path + '-map.svg'} width={420} height={540} alt={`Molecular map of ${m.name}, PubChem CID ${m.cid}`} className="absolute -top-[35.714%] w-full" />
         </span>
       </button>
       {m.slug === 'ghk-cu' && <span className="pointer-events-none absolute bottom-1 left-4 text-xs">Anion map · Neutral mass</span>}
