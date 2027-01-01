@@ -5,9 +5,9 @@ import { edgeHeaders, isEdgeChallenge, edgeChallengeMessage } from './smoke-edge
 const web = 'https://americanpeptide.com'
 const android = 'https://app.americanpeptide.com'
 const vendors = new Map([
-  ['biolongevity-labs', 'https://biolongevitylabs.com/r/americanpeptide'],
-  ['paramount-peptides', 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE'],
-  ['absim-peptides', 'https://absimpeptides.com/?ref=americanpeptide'],
+  ['biolongevity-labs', 'https://biolongevitylabs.com/r/americanpeptide?campaign=ampep'],
+  ['paramount-peptides', 'https://paramountpeptides.com/?ref=AMERICANPEPTIDE&campaign=ampep'],
+  ['absim-peptides', 'https://absimpeptides.com/?ref=americanpeptide&campaign=ampep'],
 ])
 
 async function request(url, status) {
