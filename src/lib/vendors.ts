@@ -355,7 +355,7 @@ export const VENDORS: Vendor[] = [
     //   bioregulators:   epitalon, cardiogen, thymogen, thymalin, thymosin-alpha-1
     //   hormone/sexual:  pt-141, melanotan-2, kisspeptin-10, gonadorelin
     shipsTo: ['us'],
-    shippingRestrictions: 'US and Puerto Rico only.',
+    shippingRestrictions: 'US shipping only.',
     // "Certificate of Analysis Lookup": search by lot number or product name.
     // Confirmed on the vendor's own site 2026-12-18.
     coaUrl: 'https://paramountpeptides.com/coa/',
@@ -376,7 +376,7 @@ export const VENDORS: Vendor[] = [
       active: true,
     },
     notes:
-      'Ships FedEx 2Day to the US and Puerto Rico only. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
+      'The shipping policy allows carrier substitutions. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
   },
   {
     id: 'biolongevity-labs',
@@ -385,7 +385,7 @@ export const VENDORS: Vendor[] = [
     sourceReview: {
       checkedAt: '2026-12-31',
       finding:
-        'The public COA library lists batch certificates and names AV Analytics as the current independent lab. We have not opened a matching lot report on file.',
+        'The public COA library lists batch certificates and names AV Analytics as the current independent lab. The historical Ara-290 PDF reviewed separately could not be matched to a production lot.',
       certificatesChecked: false,
     },
     blurb:

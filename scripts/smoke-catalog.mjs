@@ -1244,6 +1244,24 @@ try {
         assert.equal(await page.getByRole('combobox', { name: 'Supplier 2' }).locator('option:checked').innerText(), 'ABSIM Peptides')
       }
       await assertNoOverflow(page, '/us-peptides')
+      for (const supplier of ['biolongevity-labs', 'paramount-peptides', 'absim-peptides']) {
+        const path = '/vendors/' + supplier
+        await page.goto(origin + path)
+        await page.locator('a[href="#paper-trail"]').click()
+        const trail = page.locator('section[aria-labelledby="paper-trail"]')
+        const evidence = trail.locator('ol details')
+        assert.equal(await evidence.count(), 6)
+        for (const step of await evidence.all()) {
+          await step.locator('summary').click()
+          await step.locator('p').waitFor()
+          assert.match(await step.locator('a').getAttribute('href'), /^https:\/\//)
+        }
+        if (supplier === 'biolongevity-labs') {
+          await trail.getByText('Trace the number on page 1').click()
+          await trail.getByText(/The accession field/).waitFor()
+        }
+        await assertNoOverflow(page, path)
+      }
       // A missing pinned diagram must leave the fallback without a broken zoom control.
       await page.route('**/structures/*.png', route => route.abort())
       await page.goto(origin + '/catalog/5-amino-1mq')
