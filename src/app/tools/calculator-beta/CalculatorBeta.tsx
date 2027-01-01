@@ -1,6 +1,7 @@
 'use client'
 
 import { ToolHeader } from '@/components/ReferenceHeader'
+import StabilityNote from '@/components/StabilityNote'
 
 import { fmt, parsePositive } from '@/lib/calculator-input'
 
@@ -727,11 +728,12 @@ export default function CalculatorBeta({
             <li className="flex gap-2">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400" />
               <span>
-                <span className="font-medium text-ink/85">Never freeze</span> reconstituted
-                peptides.
+                <span className="font-medium text-ink/85">Repeated freeze–thaw is the risk</span>{' '}
+                — freeze in single-use portions, if at all.
               </span>
             </li>
           </ul>
+        <StabilityNote slug={loaded?.slug ?? hydratedPeptide?.slug} className="mt-4" />
         </section>
 
         <section className="mb-10">

@@ -74,6 +74,6 @@ export const RECON_FAQS: Faq[] = [
     id: 'can-you-freeze',
     question: 'Can reconstituted peptides be frozen?',
     answer:
-      'Reconstituted peptide solution should not be frozen — a freeze–thaw cycle forms ice crystals that can break the peptide and damage its activity. Keep the mixed solution refrigerated at 2–8°C. Freezing is generally reserved for long-term storage of the dry lyophilized powder, not the dissolved solution.',
+      'The documented risk is repeated freezing and thawing: each cycle forms ice crystals that can damage the peptide. Laboratories that do freeze a solution split it into single-use portions first, so none is thawed twice. Folded proteins such as growth hormone are not frozen in solution at all, and their labels say so. Dry lyophilized powder is far less sensitive, which is why long-term storage is usually kept as powder.',
   },
 ]

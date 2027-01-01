@@ -4,6 +4,7 @@ import { profileModified } from '@/lib/profile-history'
 import ProfileComparisons from '@/components/ProfileComparisons'
 import { DiscoveryView } from '@/components/DiscoveryAnalytics'
 import StudyLinks from '@/components/StudyLinks'
+import StabilityNote from '@/components/StabilityNote'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 import ReturnTrail from '@/components/atlas/ReturnTrail'
 import { MonographTitle, introductions } from './AtlanticHero'
@@ -768,6 +769,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                 </dl>
               )}
+              <StabilityNote slug={peptide.slug} className="mt-4" />
               <p className="mt-4 text-small text-ink-muted">
                 <span className="font-semibold text-ink">Don&apos;t judge a vial by its cake.</span>{' '}
                 A fluffy, good-looking lyophilized powder reflects bulking agents and freeze-drying

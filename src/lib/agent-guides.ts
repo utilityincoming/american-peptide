@@ -1,6 +1,7 @@
 // Written, cited answers to the two handling questions our own pages suggest.
 // Only whole questions match: anything with extra detail goes to the model ladder.
 import { PEPTIDES } from './peptides'
+import { BASIS_LABEL, fragileNote, labelWindows } from './peptide-stability'
 import type { AgentSource } from './agent-source-records'
 import type { DirectAnswer } from './agent-direct'
 
@@ -45,7 +46,29 @@ const STORAGE_SOURCES: AgentSource[] = [
   },
 ]
 
-function storageAnswer(name?: string, approved = false): string {
+// Most compounds add nothing here: a warning is only worth printing when it is
+// specific, and the silence is what keeps the rare ones legible.
+function specifics(slug?: string): string {
+  if (!slug) return ''
+  const lines: string[] = []
+  const fragile = fragileNote(slug)
+  if (fragile) {
+    const cited = fragile.citations
+      .map(citation => `[${BASIS_LABEL[citation.basis].toLowerCase()}](${citation.url})`)
+      .join(', ')
+    lines.push(`**This one is an exception.** ${fragile.reason} ${fragile.care} (${cited})`)
+  }
+  const labels = labelWindows(slug)
+  if (labels.length) {
+    lines.push(
+      ['**What approved products say.** Their windows were set for one tested formulation and do not carry over to research material:',
+        ...labels.map(label => `- [${label.product}](${label.url}): ${label.window}`)].join('\n'),
+    )
+  }
+  return lines.length ? '\n\n' + lines.join('\n\n') : ''
+}
+
+function storageAnswer(name?: string, approved = false, slug?: string): string {
   const opening = name
     ? `There isn't one shelf life to rely on for reconstituted ${name}.`
     : `There isn't one shelf life that fits every reconstituted peptide.`
@@ -55,7 +78,7 @@ function storageAnswer(name?: string, approved = false): string {
 - **Temperature:** follow the product's instructions. Without them, laboratories commonly keep solutions at 2–8 °C, away from light. Cold slows breakdown but doesn't stop it.
 - **Freezing:** avoid repeated freezing and thawing, which can make some peptides clump or lose activity.
 - **The 28-day limit is about contamination.** [CDC cites a standard](https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html) for discarding an opened multi-dose vial within 28 days unless the manufacturer gives another date. It doesn't show that a peptide stays intact for 28 days.
-- **Bacteriostatic water has limits.** Its preservative slows bacterial growth. It doesn't make a solution sterile.
+- **Bacteriostatic water has limits.** Its preservative slows bacterial growth. It doesn't make a solution sterile.${specifics(slug)}
 
 A clear solution can still have broken down or be contaminated. Cloudiness, particles or a color change are reasons to discard it.
 
@@ -79,7 +102,7 @@ export function guideAnswer(question: string): DirectAnswer | null {
       ?? PEPTIDES.find(p => p.aliases?.some(alias => alias.toLowerCase() === named))
     if (peptide) {
       return {
-        content: storageAnswer(`[${peptide.name}](/catalog/${peptide.slug})`, peptide.fdaApproved),
+        content: storageAnswer(`[${peptide.name}](/catalog/${peptide.slug})`, peptide.fdaApproved, peptide.slug),
         sources: STORAGE_SOURCES,
       }
     }
