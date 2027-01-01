@@ -248,6 +248,8 @@ export function comparisonMarkdown(c: Comparison): string {
     lines.push(`## ${s.title}`, '', ...s.paragraphs.flatMap((p) => [p, '']))
   }
 
+  if (c.sources) lines.push('## Sources', '', ...c.sources.map((s) => `- [${s.label}](${s.url})`), '')
+
   lines.push(attributionFooter(canonical))
   return lines.join('\n')
 }

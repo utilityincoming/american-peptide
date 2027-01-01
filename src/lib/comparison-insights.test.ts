@@ -32,6 +32,9 @@ it('compares the full selection without treating a proposed receptor as establis
   expect(trio.phases).toEqual(['Phase 3 · Retatrutide', 'Phase 4 · Semaglutide, Tirzepatide'])
   expect(comparisonInsights(['tesamorelin', 'sermorelin']).shared).toEqual(['GHRH receptor'])
   expect(comparisonInsights(['tesamorelin', 'cjc-1295-no-dac']).shared).toEqual([])
+  expect(comparisonInsights(['cagrisema', 'semaglutide']).shared).toEqual(['GLP-1R'])
+  expect(comparisonInsights(['cagrisema', 'tirzepatide']).shared).toEqual(['GLP-1R'])
+  expect(comparisonInsights(['cagrilintide', 'pramlintide']).shared).toEqual(['Amylin receptor'])
 })
 
 it('reports gaps for the affected compound only', () => {

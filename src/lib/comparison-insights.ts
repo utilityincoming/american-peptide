@@ -6,6 +6,9 @@ import { incretinFor } from './incretins'
 
 // Only curated receptor assignments count. A text match can describe an indirect effect.
 export function receptorTargets(slug: string) {
+  // Neither has an atlas entry. Sources: Glemway label, section 12.1, and PMID 33727283 (pramlintide is amylin-receptor selective).
+  if (slug === 'cagrisema') return ['GLP-1R', 'Amylin receptor', 'Calcitonin receptor']
+  if (slug === 'pramlintide') return ['Amylin receptor']
   const entry = homeAtlas.find(item => item.slug === slug)
   if (!entry || entry.status !== 'Established') return []
   const incretin = incretinFor(slug)
