@@ -1256,9 +1256,17 @@ try {
           await step.locator('p').waitFor()
           assert.match(await step.locator('a').getAttribute('href'), /^https:\/\//)
         }
-        if (supplier === 'biolongevity-labs') {
-          await trail.getByText('Trace the number on page 1').click()
-          await trail.getByText(/The accession field/).waitFor()
+        const investigation = trail.locator('section[aria-labelledby="certificate-review"]')
+        await investigation.locator('summary').click()
+        await investigation.locator('details p').waitFor()
+        if (supplier === 'paramount-peptides') {
+          await investigation.getByText('GT6Y-MM3H', { exact: true }).waitFor()
+          assert.equal(await investigation.locator('a').count(), 4)
+        } else if (supplier === 'absim-peptides') {
+          await investigation.getByText(/The suffix 20260423-01/).waitFor()
+          assert.equal(await investigation.locator('a').count(), 3)
+        } else {
+          await investigation.getByText(/The accession field/).waitFor()
         }
         await assertNoOverflow(page, path)
       }

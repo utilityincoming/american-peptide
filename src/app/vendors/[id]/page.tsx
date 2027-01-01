@@ -43,7 +43,7 @@ export async function generateMetadata({
   if (!v) return {}
   const path = `/vendors/${v.id}`
   // The score travels to search results and share cards without its caveat, so
-  // it appears there only once we have opened one of the vendor's certificates.
+  // keep it out of metadata while a scope caveat still applies.
   const caveat = certificateCaveat(v)
   const scored = `${trustScore(v)}/100`
   const basis = 'the testing evidence and buyer-protection policies it publishes'
@@ -122,7 +122,7 @@ export default async function VendorReviewPage({
       name: 'AmericanPeptide.com',
       url: SITE,
     },
-    // No machine-readable rating until we have opened one of its certificates.
+    // A single lot match cannot support a machine-readable supplier rating.
     ...(caveat
       ? {}
       : {

@@ -106,13 +106,28 @@ export default function VendorsIndexPage() {
               <nav aria-label="Supplier research" className="grid justify-items-start border-l-2 border-[var(--atlantic-tide)] pl-4 text-sm text-accent underline-offset-4">
                 <Link href="/us-peptides#vendor-comparison" className="inline-flex min-h-11 items-center underline">Compare evidence side by side</Link>
                 <Link href="/us-peptides#scoring-standard" className="inline-flex min-h-11 items-center underline">How scoring works</Link>
-                {vendors.some(v => v.id === 'biolongevity-labs') && (
-                  <Link href="/vendors/biolongevity-labs#certificate-review" className="inline-flex min-h-11 items-center underline">Which lot does 99.44% describe?</Link>
-                )}
                 <a href="#field-guide" className="inline-flex min-h-11 items-center underline">Try the Vendor Field Guide ↓</a>
                 <Link href="/tools/coa-decoder" className="inline-flex min-h-11 items-center underline">Decode a certificate of analysis</Link>
               </nav>
             </header>
+            <section aria-labelledby="investigations" className="mb-10">
+              <h2 id="investigations" className="mb-3 text-xl font-semibold">Source investigations</h2>
+              <div className="grid gap-3 md:grid-cols-3">
+                {[
+                  ['biolongevity-labs', 'Which lot does 99.44% describe?'],
+                  ['paramount-peptides', 'Two pages. One sample.'],
+                  ['absim-peptides', 'Is that a lot number?'],
+                ].map(([id, title]) => {
+                  const vendor = vendors.find(v => v.id === id)
+                  return vendor && (
+                    <Link key={id} href={`/vendors/${id}#certificate-review`} className="border-t-2 border-[var(--atlantic-tide)] bg-fill p-4 hover:underline">
+                      <span className="mb-1 block text-xs text-ink-muted">{vendor.name}</span>
+                      <span className="font-medium text-accent">{title} →</span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </section>
             <VendorDirectory vendors={vendors} />
             <VendorFieldGuide />
             <p className="mt-8 max-w-3xl border-t border-hairline pt-5 text-sm leading-relaxed text-ink-subtle">

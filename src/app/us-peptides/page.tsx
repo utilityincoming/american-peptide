@@ -132,7 +132,7 @@ function indexEntry(v: Vendor): Entry {
       'Testing points': `${testing} / ${TESTING_POINTS}`,
       'Policy points': `${policies} / ${POLICY_POINTS}`,
       'Independent testing': signalEvidence(v, 'thirdPartyTested'),
-      'Lab named by supplier': v.trust.namedLab || 'Undocumented',
+      'Lab named by supplier': v.sourceReview?.lotReport ? `${v.sourceReview.lotReport.lab} (one sample)` : v.trust.namedLab || 'Undocumented',
       'Certificate of analysis (COA)': signalEvidence(v, 'coaOnFile'),
       'Batch COAs': signalEvidence(v, 'perBatchTesting'),
       'COA lookup': COA_LOOKUP[v.id] || 'Undocumented',
@@ -270,7 +270,7 @@ export default function UsSuppliersPage() {
             <div className="border-l-2 border-accent pl-4 text-sm leading-relaxed">
               <p className="font-semibold">{count} US suppliers scored</p>
               <p>Certificates checked for {checked} of {count} suppliers</p>
-              <p className="mt-1 max-w-xs text-ink-muted">Reading a historical PDF alone cannot verify a current lot.</p>
+              <p className="mt-1 max-w-xs text-ink-muted">A match covers the named sample only. It cannot establish testing across a catalog.</p>
               <Link href="/tools/coa-decoder" className="inline-block py-1 text-accent underline underline-offset-4">Decode a COA →</Link>
             </div>
           )}

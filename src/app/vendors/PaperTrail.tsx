@@ -1,9 +1,15 @@
+import { paramountReport as report } from '@/lib/vendor-report'
 import Link from 'next/link'
 
 const pdf = 'https://cms.biolongevitylabs.com/wp-content/uploads/2025/02/biol2502210002ARA290-1.pdf'
 const bio = 'https://biolongevitylabs.com/faqs'
 const paramount = 'https://paramount-online.com/'
 const absim = 'https://absimpeptides.com/'
+const listing = paramount + 'product/bpc-157-10mg/'
+const scans = 'https://pub-cb3d4687564a4e98995db8819c6ff1b7.r2.dev/coa/wm/paramount-peptides/'
+const guide = absim + 'blog/how-to-read-peptide-certificate-of-analysis/'
+const sermorelin = absim + 'product/sermorelin-10mg/'
+const tesamorelin = absim + 'product/tesamorelin-10mg/'
 const date = '2026-12-31'
 const link = 'inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4'
 
@@ -26,25 +32,96 @@ const trails: Record<string, Trail> = {
   'paramount-peptides': {
     steps: [
       ['Manufacturer', 'Supplier-stated', 'Paramount describes US manufacture. The homepage does not identify a production site for a specific lot.', paramount],
-      ['Testing lab', 'Supplier-stated', 'Paramount describes outside testing. The statement reviewed does not identify the laboratory for a specific sample.', paramount],
-      ['Certificate', 'Documented', 'The public lookup accepts a product name or lot number. We inspected the lookup interface only.', paramount + 'coa/'],
-      ['Lot match', 'Unresolved', 'No submitted sample or vial label was available to compare with a report in this review.', paramount + 'coa/'],
+      ['Testing lab', 'Documented', 'Accumark’s record identifies Paramount as the client for this BPC-157 sample.', report.url],
+      ['Certificate', 'Documented', 'The listing connects two certificate pages through a common sample code.', listing],
+      ['Lot match', 'Documented', 'The lot on the listing matches the lab record. No physical vial was available for comparison.', report.url],
       ['Distribution', 'Unresolved', 'The policy describes US shipping and allows carrier changes. It does not identify the dispatch site for a particular unit.', paramount + 'shipping-policy/'],
       ['Storefront', 'Documented', 'The Paramount Peptides lookup link redirected to paramount-online.com during review. A redirect alone cannot establish legal ownership.', 'https://paramountpeptides.com/coa/'],
     ],
-    missing: 'Who tested the sample, and where did it ship from? Look for a lab-issued report with a matching lot and a dispatch record tied to that shipment.',
+    missing: 'Which units came from that production run? Matching vial labels, batch release records and a dispatch manifest would connect a shipment to this lot.',
   },
   'absim-peptides': {
     steps: [
       ['Manufacturer', 'Unresolved', 'The earlier review recorded a manufacturing standards claim. It did not establish a facility for any lot.', absim + 'faq/'],
       ['Testing lab', 'Unresolved', 'The existing record names no independent testing laboratory. We could not recheck the FAQ.', absim + 'faq/'],
-      ['Certificate', 'Supplier-stated', 'The December 16 record describes certificates on product listings. We could not confirm current availability.', absim],
+      ['Certificate', 'Supplier-stated', 'The indexed guide describes batch-specific reports. We could not inspect the two corresponding certificates.', guide],
       ['Lot match', 'Unresolved', 'We had no accessible report and matching sample label to compare.', absim],
       ['Distribution', 'Unresolved', 'The earlier record lists US delivery. The point of dispatch remains unknown in this review.', absim + 'shipping-policy/'],
-      ['Storefront', 'Unresolved', 'The December 16 check recorded an HTTP 403 response. Our latest attempt also could not retrieve the homepage. This says nothing about access for other visitors.', absim],
+      ['Storefront', 'Unresolved', 'The live Sermorelin listing showed an entry declaration. We did not proceed beyond it.', sermorelin],
     ],
-    missing: 'Which records are available today? A dated product listing, an accessible report naming the lab and a matching lot label would let us revisit the earlier claims.',
+    missing: 'How do the two SKUs map to production lots? A supplier cross-reference and a lab-issued report for each lot would let us compare the identifiers.',
   },
+}
+
+function ParamountInvestigation() {
+  return (
+    <section aria-labelledby="certificate-review" className="border-l-2 border-[var(--accent-terra)] bg-fill p-5 md:p-7">
+      <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Certificate investigation · 02</p>
+      <h3 id="certificate-review" tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-semibold">Two pages. One sample.</h3>
+      <p className="mt-3 max-w-2xl leading-relaxed">
+        Paramount lists a BPC-157 lot. Accumark Labs files the report under a separate sample code.
+        On December 31, 2026, we entered that code at Accumark and matched the client, lot, dates and analytical results.
+      </p>
+      <dl className="my-5 grid gap-5 border-y border-hairline py-5 text-sm sm:grid-cols-2">
+        <div><dt>Paramount · Lot</dt><dd className="mt-1 font-mono text-lg font-semibold">{report.lot}</dd></div>
+        <div><dt>Accumark · Sample</dt><dd className="mt-1 font-mono text-lg font-semibold">{report.code}</dd></div>
+        <div><dt className="font-semibold">Page 1 · Quantity and purity</dt>
+          <dd>The sample size field says 10.0 mg. The measured quantity is 11.36 mg. The report gives 99.443% purity for this sample. Those figures answer three different questions.</dd>
+        </div>
+        <div><dt className="font-semibold">Page 2 · Screening</dt>
+          <dd>The second page repeats the sample code. It reports passes for endotoxin and rapid sterility screening. It gives no numerical endotoxin measurement.</dd>
+        </div>
+      </dl>
+      <details>
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent">Follow the sample code</summary>
+        <p className="my-3 max-w-2xl text-sm leading-relaxed">
+          Start with the lot on the listing. Find it on page 1, then follow the sample code across both pages to the lab record.
+          Accumark lists Paramount as the client, receipt on July 2, 2026 and publication on July 7.
+          Only certificate availability gains documentary support. One result cannot establish routine independent testing or matching for every batch.
+        </p>
+      </details>
+      <p className="text-sm text-ink-muted">We did not handle or retest a vial. The record cannot identify the contents of another unit.</p>
+      <div className="mt-2 flex flex-wrap gap-x-5">
+        <a className={link} rel="noopener" href={listing}>Supplier listing ↗</a>
+        <a className={link} rel="noopener" href={scans + '71c92dff9bf241c2938276a4bb9f31ed.webp'}>Page 1 ↗</a>
+        <a className={link} rel="noopener" href={scans + '6f6606cc9a05400c835306b74318d90e.webp'}>Page 2 ↗</a>
+        <a className={link} rel="noopener" href={report.url}>Accumark record ↗</a>
+      </div>
+    </section>
+  )
+}
+
+function AbsimInvestigation() {
+  return (
+    <section aria-labelledby="certificate-review" className="border-l-2 border-[var(--accent-terra)] bg-fill p-5 md:p-7">
+      <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Source investigation · 03</p>
+      <h3 id="certificate-review" tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-semibold">Is that a lot number?</h3>
+      <p className="mt-3 max-w-2xl leading-relaxed">
+        ABSIM’s September 21, 2026 guide asks readers to compare the batch number on a report with the product listing.
+        On December 31 we examined indexed copies of the guide and two listings. Both listings label these identifiers as stock keeping units (SKUs).
+      </p>
+      <dl className="my-5 grid gap-5 border-y border-hairline py-5 text-sm sm:grid-cols-2">
+        <div><dt>Sermorelin · 10 mg</dt><dd className="mt-1 font-mono text-lg font-semibold">SER10<span className="underline decoration-2 underline-offset-4">20260423-01</span></dd></div>
+        <div><dt>Tesamorelin · 10 mg</dt><dd className="mt-1 font-mono text-lg font-semibold">TESA10<span className="underline decoration-2 underline-offset-4">20260423-01</span></dd></div>
+      </dl>
+      <details>
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent">Compare the underlined digits</summary>
+        <p className="my-3 max-w-2xl text-sm leading-relaxed">
+          The suffix 20260423-01 appears on two different products. A shared suffix alone establishes neither a common lot nor a test date.
+          To link a vial to a test, look for an explicit lot field on both the label and a dated report identifying the same compound and issuing lab.
+        </p>
+      </details>
+      <p className="max-w-2xl text-sm text-ink-muted">
+        The live Sermorelin page required an age and purchase-purpose declaration. We stopped there.
+        We could not inspect a matching certificate for either listing. Its availability remains unresolved.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-x-5">
+        <a className={link} rel="noopener" href={guide}>ABSIM’s guide ↗</a>
+        <a className={link} rel="noopener" href={sermorelin}>Sermorelin listing ↗</a>
+        <a className={link} rel="noopener" href={tesamorelin}>Tesamorelin listing ↗</a>
+      </div>
+    </section>
+  )
 }
 
 function Investigation() {
@@ -110,12 +187,14 @@ export default function PaperTrail({ id }: { id: string }) {
                 </span>
               </summary>
               <p className="text-sm leading-relaxed">{finding}</p>
-              <a href={source} className={link} rel="noopener">{id === 'absim-peptides' ? 'Attempted source' : 'View source'}<span className="sr-only"> for {label}</span> ↗</a>
+              <a href={source} className={link} rel="noopener">{id === 'absim-peptides' && source !== guide && source !== sermorelin ? 'Attempted source' : 'View source'}<span className="sr-only"> for {label}</span> ↗</a>
             </details>
           </li>
         ))}
       </ol>
       {id === 'biolongevity-labs' && <Investigation />}
+      {id === 'paramount-peptides' && <ParamountInvestigation />}
+      {id === 'absim-peptides' && <AbsimInvestigation />}
       <div className="max-w-2xl">
         <h3 className="text-xl font-semibold">What remains unknown</h3>
         <p className="mt-2 leading-relaxed text-ink-muted">{missing}</p>

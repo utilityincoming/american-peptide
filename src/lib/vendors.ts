@@ -1,3 +1,4 @@
+import { paramountReport } from './vendor-report'
 // Vendor / affiliate directory for AmericanPeptide.com
 //
 // Forward-compatible scaffold for an affiliate-backed "where to source" layer.
@@ -100,6 +101,8 @@ export interface Vendor {
      * CERTIFICATES_NOT_VERIFIED beside it (see certificateCaveat).
      */
     certificatesChecked: boolean
+    /** A sample-level match must not imply general coverage or unlock a supplier rating. */
+    lotReport?: { lot: string, code: string, lab: string, url: string }
   }
   /** One-line positioning. */
   blurb: string
@@ -207,9 +210,10 @@ export function trustSignals(
 /** Printed beside the score wherever it renders, until we have opened a certificate. */
 export const CERTIFICATES_NOT_VERIFIED = 'Certificates not verified'
 
-/** The caveat a vendor's score must carry, or null once a certificate was checked. */
+/** The caveat a vendor's score must carry, including the limits of a single sample match. */
 export function certificateCaveat(v: Vendor): string | null {
-  return v.sourceReview?.certificatesChecked ? null : CERTIFICATES_NOT_VERIFIED
+  if (!v.sourceReview?.certificatesChecked) return CERTIFICATES_NOT_VERIFIED
+  return v.sourceReview.lotReport ? 'One BPC-157 report checked' : null
 }
 
 /** Evidence for a criterion, independent of the points awarded for it. */
@@ -308,9 +312,10 @@ export const VENDORS: Vendor[] = [
     name: 'Paramount Peptides',
     url: 'https://paramountpeptides.com',
     sourceReview: {
-      checkedAt: '2026-12-16',
-      finding: 'The site offers a certificate lookup by product or batch. A homepage purity claim cannot verify a specific lot.',
-      certificatesChecked: false, // found the lookup page; the finding records no certificate opened
+      checkedAt: '2026-12-31',
+      finding: 'We opened both pages of the BPC-157 certificate. Accumark’s record GT6Y-MM3H matched lot BPC10N062226. We did not examine a physical vial or any other lot.',
+      certificatesChecked: true,
+      lotReport: paramountReport,
     },
     blurb:
       'This US research-peptide supplier offers a certificate lookup by product or batch number. Check the batch number and assay date on the report.',
@@ -360,10 +365,11 @@ export const VENDORS: Vendor[] = [
     // Confirmed on the vendor's own site 2026-12-18.
     coaUrl: 'https://paramountpeptides.com/coa/',
     trust: {
-      // Set only from Paramount's own published claims (homepage + searchable
-      // test-results / guarantee copy). Not independently confirmed.
+      // The one matching record establishes availability only. Keep namedLab
+      // unset here so that unrelated compounds cannot inherit the lab attribution.
+      reportBackedChecks: ['coaOnFile'],
       coaOnFile: true, // COAs "searchable by product or batch number"
-      thirdPartyTested: true, // "Every batch undergoes independent third-party testing" (lab unnamed — see notes)
+      thirdPartyTested: true, // "Every batch undergoes independent third-party testing"
       perBatchTesting: true, // per-batch, COAs keyed to the batch number
       purityPct: 99, // "≥99% purity by HPLC"
       reshipPolicy: false, // no reship/lost-package guarantee stated
@@ -376,7 +382,7 @@ export const VENDORS: Vendor[] = [
       active: true,
     },
     notes:
-      'The shipping policy allows carrier substitutions. Independent testing is stated but the lab is not named on the public pages; verify the COA for your batch number before use.',
+      'The shipping policy allows carrier substitutions. The Accumark record covers one submitted BPC-157 sample.',
   },
   {
     id: 'biolongevity-labs',

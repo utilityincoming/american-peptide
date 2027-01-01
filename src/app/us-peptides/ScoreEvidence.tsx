@@ -46,6 +46,7 @@ const policies: Record<string, Partial<Record<PolicyKey, PolicyNote>>> = {
 }
 
 function explain(v: Vendor, key: TrustSignalKey) {
+  const report = v.sourceReview?.certificatesChecked ? v.sourceReview.lotReport : undefined
   const credited = v.trust[key]
   const status = signalEvidence(v, key)
   if (key === 'refundPolicy' || key === 'reshipPolicy') {
@@ -67,12 +68,14 @@ function explain(v: Vendor, key: TrustSignalKey) {
   }
   return {
     status,
-    url: v.coaUrl,
+    url: key === 'coaOnFile' && report ? report.url : v.coaUrl,
     reason: {
-      thirdPartyTested: v.trust.namedLab
-        ? `The supplier names ${v.trust.namedLab} as its outside laboratory.`
-        : 'The supplier reports outside testing. The record names no laboratory.',
-      coaOnFile: 'The supplier reports that certificates are available.',
+      thirdPartyTested: report
+        ? `${report.lab} appears on one report. We have not established independent testing across the catalog.`
+        : v.trust.namedLab
+          ? `The supplier names ${v.trust.namedLab} as its outside laboratory.`
+          : 'The supplier reports outside testing. The record names no laboratory.',
+      coaOnFile: report ? `Report ${report.code} matches lot ${report.lot}.` : 'The supplier reports that certificates are available.',
       perBatchTesting: 'The supplier reports testing each batch separately.',
     }[key],
   }

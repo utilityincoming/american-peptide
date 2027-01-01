@@ -46,6 +46,8 @@ const outboundBlocks = (html: string) =>
     coa: block.includes('Check their COA page'),
   }))
 
+const scope = (id: string) => id === 'paramount-peptides' ? 'One BPC-157 report checked' : CERTIFICATES_NOT_VERIFIED
+
 describe('affiliate vendor pages', () => {
   it('routes scored suppliers through referral links and discloses commission', async () => {
     const rendered = await pages()
@@ -62,7 +64,7 @@ describe('affiliate vendor pages', () => {
       ['ABSIM Peptides', 40, 'Vendor-claimed testing', 'absim-peptides'],
     ] as const) {
       const record = records.find(block => block.includes(`>${name}</h3>`))
-      expect(record).toContain(`${score}/100 · Certificates not verified · ${tier}`)
+      expect(record).toContain(`${score}/100 · ${scope(id)} · ${tier}`)
       expect(record).toContain(`href="/us-peptides#score-${id}"`)
       expect(record).toContain(`href="/vendors/${id}"`)
       expect(record).toContain(VENDORS.find(v => v.id === id)!.sourceReview!.checkedAt)
@@ -133,7 +135,7 @@ describe('affiliate vendor pages', () => {
       expect(us).toContain(`href="#score-${v.id}"`)
       const panel = us.split(`id="score-${v.id}"`)[1].split('</section>')[0]
       expect(panel).toContain(v.sourceReview!.checkedAt)
-      expect(panel).toContain(CERTIFICATES_NOT_VERIFIED)
+      expect(panel).toContain(scope(v.id))
       expect(panel.match(/<dt /g)).toHaveLength(5)
       for (const [key, pts] of Object.entries(TRUST_WEIGHTS)) {
         expect(panel).toContain(`${v.trust[key as keyof typeof TRUST_WEIGHTS] ? pts : 0} / ${pts} pts`)
@@ -154,7 +156,7 @@ describe('affiliate vendor pages', () => {
     }
   })
 
-  it('keeps an unverified score out of the profile title, descriptions and structured rating', async () => {
+  it('keeps a scope-limited score out of the profile title, descriptions and structured rating', async () => {
     for (const [id, title] of [
       ['paramount-peptides', 'Paramount Peptides Review'],
       ['absim-peptides', 'ABSIM Peptides Review'],
@@ -163,21 +165,21 @@ describe('affiliate vendor pages', () => {
       const { meta, review } = await profile(id)
       expect(meta.title).toBe(title)
       expect(JSON.stringify(meta)).not.toMatch(/\d+\/100|scored \d/i)
-      expect(meta.description).toContain(CERTIFICATES_NOT_VERIFIED)
+      expect(meta.description).toContain(scope(id))
       expect(review['@type']).toBe('Review')
       expect(review).not.toHaveProperty('reviewRating')
-      expect(review.reviewBody).toContain('(certificates not verified)')
+      expect(review.reviewBody).toContain(`(${scope(id).toLowerCase()})`)
     }
   })
 
-  it('restores the score to the title and rating once a certificate was checked', async () => {
-    const review = VENDORS.find((v) => v.id === 'paramount-peptides')!.sourceReview!
+  it('restores the score to the title and rating when the score has no scope caveat', async () => {
+    const review = VENDORS.find((v) => v.id === 'absim-peptides')!.sourceReview!
     review.certificatesChecked = true
     try {
-      const { meta, review: ld, html } = await profile('paramount-peptides')
-      expect(meta.title).toBe('Paramount Peptides Review — Trust Score 70/100')
-      expect(meta.description).toContain('scored 70/100')
-      expect(ld.reviewRating).toMatchObject({ '@type': 'Rating', ratingValue: 70, bestRating: 100 })
+      const { meta, review: ld, html } = await profile('absim-peptides')
+      expect(meta.title).toBe('ABSIM Peptides Review — Trust Score 40/100')
+      expect(meta.description).toContain('scored 40/100')
+      expect(ld.reviewRating).toMatchObject({ '@type': 'Rating', ratingValue: 40, bestRating: 100 })
       expect(html.split('Compare with other vendors')[0]).not.toMatch(/certificates not verified/i)
     } finally {
       review.certificatesChecked = false
@@ -192,7 +194,7 @@ describe('affiliate vendor pages', () => {
       const scores = [...text.matchAll(/\b(?:75|70|40) ?(?:\/ ?100|of 100)/g)]
       expect(scores.length, name).toBeGreaterThanOrEqual(2)
       for (const m of scores) {
-        expect(text.slice(m.index, m.index + 70), `${name}: ${m[0]}`).toMatch(/certificates not verified/i)
+        expect(text.slice(m.index, m.index + 70).toLowerCase(), `${name}: ${m[0]}`).toContain(scope(m[0].startsWith('70') ? 'paramount-peptides' : 'other').toLowerCase())
       }
     }
   })
@@ -209,14 +211,22 @@ describe('affiliate vendor pages', () => {
       expect(trail).toContain('Unresolved')
       expect(trail).not.toContain('/go/')
       expect(page).toContain('What remains unknown')
-      expect(page.includes('id="certificate-review"')).toBe(id === 'biolongevity-labs')
+      expect(page).toContain('id="certificate-review"')
+      expect(vendors).toContain(`href="/vendors/${id}#certificate-review"`)
     }
     expect(vendors).toContain('href="/vendors/biolongevity-labs#certificate-review"')
     expect(biolongevity).toContain('biol2502210002ARA290-1.pdf')
     expect(biolongevity).toContain('99.44%')
     expect(biolongevity).toContain('We did not authenticate')
-    expect(us).toContain('Certificates checked for 0 of 3 suppliers')
+    expect(us).toContain('Certificates checked for 1 of 3 suppliers')
+    expect(paramount).toContain('BPC10N062226')
+    expect(paramount).toContain('accuverify_code=GT6Y-MM3H')
+    expect(paramount).toContain('99.443%')
+    expect(paramount).toContain('11.36 mg')
     expect(paramount).not.toContain('FedEx 2Day')
+    expect(absim).toContain('purchase-purpose declaration')
+    expect(absim).not.toContain('GT6Y-MM3H')
+    expect(absim.replace(/<[^>]+>/g, '')).toContain('SER1020260423-01')
     expect(absim).toContain('Attempted source')
   })
 
@@ -259,7 +269,7 @@ describe('affiliate vendor pages', () => {
       [biolongevity, 'biolongevity-labs', 75, 'Publishes per-batch COAs', 'Ships to the US, plus a limited set of countries including Canada.'],
     ] as const) {
       const header = html.split('Transparency score')[1].split('</header>')[0].replace(/<[^>]*>/g, '')
-      expect(header).toContain(`${score}/100Certificates not verified${tier}${shipping}`)
+      expect(header).toContain(`${score}/100${scope(id)}${tier}${shipping}`)
       const rows = (page: string) => page.split(`id="score-${id}"`)[1].split('<dl')[1].split('</dl>')[0]
       expect(rows(html)).toBe(rows(us))
       expect(html).toContain('href="/vendors#field-guide"')

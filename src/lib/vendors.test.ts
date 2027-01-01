@@ -153,10 +153,11 @@ describe('certificateCaveat', () => {
     expect(certificateCaveat(mkVendor({ sourceReview: { ...review, certificatesChecked: true } }))).toBeNull()
   })
 
-  it('applies to every live vendor: no recorded finding shows an opened certificate', () => {
+  it('records the single lab-matched certificate while preserving a scope caveat', () => {
+    expect(certificateCaveat(VENDORS.find(v => v.id === 'paramount-peptides')!)).toBe('One BPC-157 report checked')
     expect(VENDORS.map((v) => [v.id, v.sourceReview?.certificatesChecked])).toEqual([
       ['absim-peptides', false],
-      ['paramount-peptides', false],
+      ['paramount-peptides', true],
       ['biolongevity-labs', false],
       ['peptide-pro', false],
     ])
