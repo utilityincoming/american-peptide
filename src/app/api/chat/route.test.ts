@@ -234,6 +234,14 @@ describe('cost and abuse safeguards', () => {
     expect(mocks.venice).not.toHaveBeenCalled()
   })
 
+  it('answers the suggested certificate question before reserving a model run', async () => {
+    const response = await ask('How do I read a peptide certificate of analysis?')
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ provider: 'calculator', role: 'assistant' })
+    expect(mocks.reserveRun).not.toHaveBeenCalled()
+    expect(mocks.venice).not.toHaveBeenCalled()
+  })
+
   it('serves an exact single-turn answer from cache without another model run', async () => {
     vi.stubEnv('AGENT_ANSWER_CACHE', 'on')
     mocks.venice.mockResolvedValue({ ok: true, status: 200, text: 'A cached answer.', usage })

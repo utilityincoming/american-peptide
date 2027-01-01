@@ -50,13 +50,13 @@ export const RECON_FAQS: Faq[] = [
     question:
       'What is the difference between bacteriostatic water and sterile water for reconstitution?',
     answer:
-      'Bacteriostatic water contains about 0.9% benzyl alcohol, a preservative that suppresses bacterial growth so a vial can be entered repeatedly over several weeks. Sterile water has no preservative and is intended for single use — once a vial is opened it offers no protection against contamination. For a multi-dose peptide vial that will be drawn from over time, bacteriostatic water is the volume this calculator assumes.',
+      'Bacteriostatic water contains about 0.9% benzyl alcohol, a preservative that suppresses bacterial growth in a vial that is entered more than once. Sterile water has no preservative and is intended for single use — once a vial is opened it offers no protection against contamination. For a multi-dose peptide vial that will be drawn from over time, bacteriostatic water is the volume this calculator assumes.',
   },
   {
     id: 'how-long-reconstituted-lasts',
     question: 'How long does a reconstituted peptide last in the refrigerator?',
     answer:
-      'Most reconstituted research peptides are generally cited as stable for roughly 4–6 weeks when stored refrigerated at 2–8°C, protected from light, and mixed with bacteriostatic water. Exact stability is compound-specific and depends on purity, temperature, and handling, so label the vial with the reconstitution date and treat the window as a guideline, not a guarantee. Lyophilized (undissolved) powder lasts far longer — often many months to years — which is why peptides ship as powder and are reconstituted only when needed.',
+      'There is no single shelf life. It depends on the peptide, concentration, pH, diluent and temperature, so go by stability data for the exact product. Keep the solution at 2–8°C unless the product says otherwise, protect it from light and write the date on the vial. CDC cites a standard for discarding an opened multi-dose vial within 28 days unless the manufacturer gives another date. That limit is about contamination. It does not show that the peptide stays intact for 28 days. Dry powder generally lasts longer, which is why many peptides ship that way.',
   },
   {
     id: 'why-not-shake',

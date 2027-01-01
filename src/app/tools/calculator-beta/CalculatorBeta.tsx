@@ -699,8 +699,8 @@ export default function CalculatorBeta({
             <li className="flex gap-3">
               <Step n={7} />
               <span>
-                Note the date of reconstitution — most reconstituted peptides are stable for
-                4–6 weeks refrigerated.
+                Write the date on the vial. Opened multi-dose vials are discarded within 28 days
+                unless the manufacturer gives another date.
               </span>
             </li>
           </ol>
@@ -721,7 +721,7 @@ export default function CalculatorBeta({
               <span className="mt-0.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent/60" />
               <span>
                 <span className="font-medium text-ink/85">Reconstituted:</span> refrigerated
-                at 2–8°C, use within 4–6 weeks.
+                at 2–8°C. Shelf life varies by peptide, so follow the product’s stability data.
               </span>
             </li>
             <li className="flex gap-2">
