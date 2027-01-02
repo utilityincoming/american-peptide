@@ -45,6 +45,20 @@ describe('storage facts for the few compounds that have them', () => {
   })
 })
 
+describe('the catalog keeps time pressure to the cited cases', () => {
+  // Urgency in a storage field is a stability claim. It needs the same backing
+  // as a warning, or the catalog drifts back to hurrying people for no reason.
+  const URGENCY = /use (?:it )?(?:promptly|quickly)|short window|short-lived|used? immediately|for later use|not kept/i
+
+  it('never hurries a compound with nothing to cite', () => {
+    const offenders = PEPTIDES
+      .filter(p => [p.storage, p.handling].some(text => text && URGENCY.test(text)))
+      .filter(p => !hasStabilityNote(p.slug))
+      .map(p => p.slug)
+    expect(offenders).toEqual([])
+  })
+})
+
 describe('the agent reflects the same facts', () => {
   it('adds the exception and the label windows where they exist', () => {
     expect(ask('Glucagon')).toContain('This one is an exception')
