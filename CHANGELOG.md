@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Play Store compound screenshots show semaglutide, an FDA-approved drug, in place of enicepatide.
 - Enicepatide comparisons now give both weight estimates for each drug. They had set enicepatide's efficacy estimate beside the lower estimates that count people who stopped treatment, which made it look further ahead.
 - Comparison guides fit both compounds in the summary table on phones. The second column used to sit off screen.
 - Play Store and install-prompt screenshots now show the phone and tablet layouts. They had captured the desktop layout shrunk to phone size.
