@@ -9,7 +9,6 @@
 - Added `/compare/enicepatide-vs-tirzepatide` and `/compare/enicepatide-vs-semaglutide`. Both pages keep the Phase 2 poster figures beside the approved comparators and refuse to rank those separate trials. Direct comparisons are registered as NCT07889648 and NCT07988188.
 - `design/marks-style.md` now lists the Atlantic palette. Squash merges should use the finished pull request title.
 - Rewrote `/american-peptides` as American Peptide’s own reading of the phrase. The page no longer lists or links other businesses. Homepage, About, FAQ, and catalog recovery now point to that essay.
-
 - Text on `/research` no longer jumps on Linux when the web fonts load. Fallback fonts now match the real ones in size there too.
 - Added `/catalog/enicepatide` (CT-388), Roche's Phase 3 GIP and GLP-1 agonist. The page shows both Phase 2 estimands, labels poster and company-release results, and withholds the Chemistry verified badge because PubChem has no compound record. Its molecular map is drawn from the WHO INN structure.
 - Catalog storage fields no longer hurry people without a reason: "use quickly" and "within a short window" are gone from the compounds with nothing to cite, and a test now blocks urgency wording unless the compound carries a cited stability note. hMG keeps its prompt-use wording, which the Menopur label states.
@@ -30,9 +29,9 @@
 - Raised the per-call model limit for Peptide Agent and sequence analysis from 8s to 30s. Final answers routinely take 9–15s, so the old limit cut them off and served the reference fallback. Usage metering now counts each provider that returns no answer as `no_answer:<provider>`.
 - Environment — added optional `AGENT_MODEL_TIMEOUT_MS` (default 30000).
 - Rejoined the environment variable table and verified the daily allowance client still uses `/api/pass`.
-- Files changed — branding, storage, CagriSema, compounding policy, agent timeouts, enicepatide, comparison pages, listing screenshots and guide heroes (#593, #600–#610, and this follow-up).
+- Files changed — branding, storage, CagriSema, compounding policy, agent timeouts, enicepatide, comparison pages, listing screenshots, guide heroes and the American peptides essay (#593, #600–#611, and this follow-up).
 - Environment — no variables added or removed beyond `AGENT_MODEL_TIMEOUT_MS`.
-- Rollback — revert this follow-up, then #610 through #593 in reverse order if the 6.4 set must come off `main`.
+- Rollback — revert this follow-up, then #611 through #593 in reverse order if the 6.4 set must come off `main`.
 
 ## 6.3.1 — 2026-12-28
 
