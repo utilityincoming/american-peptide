@@ -31,7 +31,7 @@ const GROUPS = [
     wideOnMobile: true,
     links: [
       { href: '/about', label: 'About us' },
-      { href: '/american-peptides', label: 'Name guide' },
+      { href: '/american-peptides', label: 'American peptides' },
       { href: '/methodology', label: 'Methodology' },
       { href: '/about/contact', label: 'Contact' },
       { href: '/privacy', label: 'Privacy policy' },

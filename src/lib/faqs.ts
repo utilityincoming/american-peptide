@@ -40,10 +40,10 @@ export const STATIC_FAQS: Faq[] = [
   },
   {
     id: 'american-peptides',
-    question: 'Is this the same as American Peptides or American Peptide Company?',
+    question: 'What does American peptides mean on this site?',
     answer:
-      'No. AmericanPeptide.com is an independent research reference. We are not connected to the supplier American Peptides or to the former reagent maker American Peptide Company, and we do not hold orders, accounts or shipping details for either. If you bought from a supplier, contact it through the details on your receipt.',
-    cta: { label: 'See which site is which', href: '/american-peptides' },
+      'It means American Peptide, the company that publishes this research catalog, and the compounds in that catalog. We do not sell peptides or hold orders. If you placed an order with a seller, use the name on your receipt.',
+    cta: { label: 'Read what American peptides means', href: '/american-peptides' },
   },
   {
     id: 'made-in-usa',
