@@ -232,14 +232,14 @@ export default async function ComparePage({ params }: RouteParams) {
             <section>
               <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">At a glance</h2>
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="At a glance">
-                <table className="w-full min-w-[480px] text-sm">
+                <table className="w-full text-sm wrap-anywhere sm:min-w-[480px]">
                   <ComparisonHeader a={c.aName} b={c.bName} />
                   <tbody className="divide-y divide-hairline">
                     {c.atAGlance.map((row) => (
                       <tr key={row.dim} className="hover:bg-fill">
-                        <td className="py-3 pr-6 text-xs font-medium text-ink-subtle">{row.dim}</td>
-                        <td className="py-3 pr-6 text-sm text-ink/70">{row.a}</td>
-                        <td className="py-3 text-sm text-ink/70">{row.b}</td>
+                        <td className="py-3 pr-3 text-xs sm:pr-6 font-medium text-ink-subtle">{row.dim}</td>
+                        <td className="w-[37%] py-3 pr-3 text-sm text-ink/70 sm:w-auto sm:pr-6">{row.a}</td>
+                        <td className="w-[37%] py-3 text-sm text-ink/70 sm:w-auto">{row.b}</td>
                       </tr>
                     ))}
                   </tbody>
