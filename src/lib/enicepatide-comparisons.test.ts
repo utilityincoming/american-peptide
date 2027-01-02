@@ -11,6 +11,8 @@ it.each(slugs)('keeps %s within search-result limits and cites the pending recor
   expect(c.metaDescription.length).toBeLessThanOrEqual(160)
   const markdown = comparisonMarkdown(c)
   expect(markdown).toContain('cannot be ranked')
+  expect(markdown).toContain('type 2 diabetes')
+  expect(markdown).toContain('HbA1c')
   expect(markdown).toContain('CID pending')
   expect(markdown).toContain('SID 518139746')
   for (const source of c.sources!) expect(markdown).toContain(`[${source.label}](${source.url})`)
@@ -22,6 +24,9 @@ it('does not rank enicepatide against tirzepatide or semaglutide across separate
     expect(text).toContain('cannot be ranked')
     expect(text).toContain('No head-to-head trial has reported')
     expect(text).toMatch(/NCT07889648|NCT07988188/)
+    expect(text).toContain('type 2 diabetes')
+    expect(text).toContain('HbA1c')
+    expect(text).not.toMatch(/until NCT0\d+ reports/)
   }
 })
 

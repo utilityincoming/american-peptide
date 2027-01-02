@@ -68,4 +68,11 @@ describe('enicepatide', () => {
     expect(md).toContain('SID 518139746')
     expect(md).toContain('WHO Recommended INN List 95')
   })
+
+  it('says the registered head-to-heads are type 2 diabetes trials', () => {
+    const compare = questions.find(item => item.q.includes('tirzepatide'))
+    expect(compare?.a).toContain('type 2 diabetes')
+    expect(compare?.a).toContain('HbA1c')
+    expect(compare?.a).toContain('will not rank the obesity poster')
+  })
 })

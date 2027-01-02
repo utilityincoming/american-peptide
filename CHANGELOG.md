@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Enicepatide comparison pages now describe NCT07889648 and NCT07988188 as type 2 diabetes HbA1c trials. Those studies will not rank the Phase 2 obesity poster against SURMOUNT-1 or STEP 1.
+- About, `/research`, the research-use gate, the contact form, and leftover tool controls now use Atlantic action colours in place of mint fills.
+
 ## 6.4 — 2027-01-01
 
 - Recaptured PWA install screenshots, Play Store listing shots and the feature graphic from the live Atlantic interface. Listing art no longer shows the old mint homepage or a 116 catalog count.

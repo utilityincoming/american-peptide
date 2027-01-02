@@ -231,11 +231,11 @@ export default function AboutPage() {
                 href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-accent/20 bg-gradient-to-br from-[#7EE0B5]/[0.08] to-transparent p-6 transition-colors hover:border-accent/40"
+                className="group flex flex-col justify-between rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.08] to-transparent p-6 transition-colors hover:border-accent/40"
               >
                 <div>
                   <div className="mb-3 flex items-center gap-3">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#7EE0B5] text-[#0E1512]">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-action text-surface">
                       <Send className="h-5 w-5" strokeWidth={2} />
                     </div>
                     <div>
@@ -268,11 +268,11 @@ export default function AboutPage() {
                 href="https://x.com/USPeptide"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-accent/20 bg-gradient-to-br from-[#7EE0B5]/[0.08] to-transparent p-6 transition-colors hover:border-accent/40"
+                className="group flex flex-col justify-between rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.08] to-transparent p-6 transition-colors hover:border-accent/40"
               >
                 <div>
                   <div className="mb-3 flex items-center gap-3">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#7EE0B5] text-[#0E1512]">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-action text-surface">
                       <svg
                         viewBox="0 0 24 24"
                         fill="currentColor"
@@ -321,7 +321,7 @@ export default function AboutPage() {
               </div>
               <Link
                 href="/about/contact"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:opacity-90"
               >
                 Get in touch
                 <ArrowRight className="h-4 w-4" />

@@ -611,7 +611,7 @@ function InteractionLab({ initialSlug, blendCatalog }: { initialSlug?: string; b
         <button
           onClick={add}
           disabled={!pick}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#7EE0B5] px-3 py-2 text-sm font-semibold text-[#0E1512] hover:bg-[#A6F0CC] disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-action px-3 py-2 text-sm font-semibold text-surface hover:opacity-90 disabled:opacity-40"
         >
           <Plus className="h-4 w-4" /> Add
         </button>

@@ -212,14 +212,14 @@ export default function ResearchUseGate() {
                 ref={confirmRef}
                 type="button"
                 onClick={confirmModal}
-                className="w-full rounded-md bg-[#7EE0B5] px-5 py-3 text-small font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+                className="w-full rounded-md bg-action px-5 py-3 text-small font-semibold text-surface transition-colors hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 I understand — continue
               </button>
               <button
                 type="button"
                 onClick={cancelModal}
-                className="w-full rounded-md px-5 py-2.5 text-small font-medium text-ink-faint transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EE0B5]/60"
+                className="w-full rounded-md px-5 py-2.5 text-small font-medium text-ink-faint transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Not now
               </button>

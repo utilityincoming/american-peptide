@@ -403,7 +403,7 @@ export default function ResearchPage() {
             onClick={() => sendMessage(input)}
             disabled={!input.trim() || loading || limitReached}
             aria-label="Send message"
-            className={`flex flex-shrink-0 items-center justify-center rounded-xl bg-[#7EE0B5] text-[#0E1512] transition-all hover:bg-[#A6F0CC] hover:shadow-[0_0_20px_rgba(126,224,181,0.3)] disabled:cursor-not-allowed disabled:opacity-25 ${
+            className={`flex flex-shrink-0 items-center justify-center rounded-xl bg-action text-surface transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-25 ${
               hero ? 'h-9 w-9' : 'h-8 w-8'
             }`}
           >
