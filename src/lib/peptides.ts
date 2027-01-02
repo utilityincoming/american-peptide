@@ -854,7 +854,7 @@ const SEED_PEPTIDES: Peptide[] = [
     pubchemCid: 45588096,
     fdaApproved: true,
     storage:
-      'Lyophilized reference material: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and use promptly. The methionine at position 14 is prone to oxidation.',
+      'Lyophilized reference material: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C The methionine at position 14 is a known oxidation site.',
     handling:
       'Reconstitute gently — swirl rather than shake. Minimize air exposure and freeze–thaw cycles to limit methionine oxidation.',
   },
@@ -5901,7 +5901,7 @@ const SEED_PEPTIDES: Peptide[] = [
     synthesisNotes:
       'This is a physical mixture, not a single molecule. BPC-157 and TB-500 are each synthesized and purified separately, so there is no combined synthesis and no single purity number — a meaningful certificate shows a separate identity and purity assay for each peptide plus the amount of each in the vial. Two peptides sharing one lyophilized cake and one solution also raise stability and compatibility questions a single-peptide product does not.',
     storage:
-      'Store lyophilized, frozen, and protected from light; once reconstituted, keep refrigerated and use within a short window. A blend is only as stable as its least stable component.',
+      'Store lyophilized, frozen, and protected from light; once reconstituted, keep refrigerated and protected from light. A blend is only as stable as its least stable component.',
     handling:
       'Handle as two peptides in one vial: reconstitute gently without vortexing, and read any certificate as needing per-component identity and purity data rather than a single blended figure.',
   },
@@ -5937,7 +5937,7 @@ const SEED_PEPTIDES: Peptide[] = [
     synthesisNotes:
       'A physical mixture, not a single molecule. CJC-1295 (no DAC) and Ipamorelin are synthesized and purified separately, so there is no combined synthesis and no single purity number — a real certificate gives each peptide its own identity and purity assay and states how much of each is present. Co-dissolving two peptides also adds stability questions a single-peptide vial does not have.',
     storage:
-      'Store lyophilized, frozen, and protected from light; after reconstitution keep refrigerated and use within a short window. The blend is only as stable as its least stable component.',
+      'Store lyophilized, frozen, and protected from light; after reconstitution keep refrigerated and protected from light. The blend is only as stable as its least stable component.',
     handling:
       'Reconstitute gently and treat the certificate as needing per-component data — identity, purity, and content for both the GHRH analog and the secretagogue — rather than one blended figure.',
   },
@@ -6080,7 +6080,7 @@ const SEED_PEPTIDES: Peptide[] = [
     synthesisNotes:
       'A physical mixture of two separately made peptides — Tesamorelin (a stabilized 44-residue GHRH analog) and Ipamorelin (a short pentapeptide secretagogue). Tesamorelin is the harder, longer synthesis of the two; the blend has no combined purity number, so a real certificate assays each peptide on its own and states the amount of each. Pooling a long and a short peptide in one solution also raises stability questions a single-peptide vial does not.',
     storage:
-      'Store lyophilized, frozen, and protected from light; after reconstitution keep refrigerated and use within a short window. The longer GHRH analog is the more fragile component.',
+      'Store lyophilized, frozen, and protected from light; after reconstitution keep refrigerated and protected from light. The longer GHRH analog is the more fragile component.',
     handling:
       'Reconstitute gently without vortexing. Read any certificate as two separate assays — identity, purity, and content for both the GHRH analog and the secretagogue — not one blended figure.',
   },
@@ -6153,7 +6153,7 @@ const SEED_PEPTIDES: Peptide[] = [
     molecularFormula: 'C40H50N8O10',
     syntheticFeatures: ['D-amino acid', 'C-terminal amide'],
     storage:
-      'Store lyophilized, frozen, and protected from light; keep reconstituted peptide refrigerated and use within a short window. As a potent opioid research reagent, it also warrants controlled, labeled, restricted-access storage.',
+      'Store lyophilized, frozen, and protected from light; keep reconstituted peptide refrigerated and protected from light. As a potent opioid research reagent, it also warrants controlled, labeled, restricted-access storage.',
     handling:
       'Handle as a high-potency compound with appropriate PPE, and verify the D-Ala2 configuration by analysis — an all-L impurity is a different, less stable molecule than dermorphin.',
   },
@@ -6189,7 +6189,7 @@ const SEED_PEPTIDES: Peptide[] = [
       { q: 'Is it approved?', a: 'No. This page is a research and educational reference, not medical advice.' },
     ],
     storage:
-      'Store lyophilized, frozen, and protected from light; keep reconstituted peptide cold and use quickly. A long, partly hydrophobic peptide is prone to aggregation in solution.',
+      'Store lyophilized, frozen, and protected from light; keep reconstituted peptide cold and protected from light. A long, partly hydrophobic peptide is prone to aggregation in solution.',
     handling:
       'Reconstitute gently; the hydrophobic membrane-residency segment can make full dissolution difficult, and a certificate should confirm the full-length construct, not just the p53 fragment.',
   },
@@ -6225,7 +6225,7 @@ const SEED_PEPTIDES: Peptide[] = [
       { q: 'Is it approved?', a: 'No. This page is a research and educational reference, not medical advice.' },
     ],
     storage:
-      'Store lyophilized, frozen, and protected from light; refrigerate reconstituted peptide and use within a short window. A short peptide in solution degrades faster than its lyophilized form.',
+      'Store lyophilized, frozen, and protected from light; refrigerate reconstituted peptide and keep it dark. A short peptide in solution degrades faster than its lyophilized form.',
     handling:
       'Reconstitute gently without vortexing. With a seven-residue sequence, confirm identity by mass spectrometry — short peptides are easy to make incorrectly and easy to mislabel.',
   },
@@ -6440,7 +6440,7 @@ const SEED_PEPTIDES: Peptide[] = [
       { q: 'Is it approved?', a: 'No — it is a research compound, not FDA-approved. This page is a research and educational reference.' },
     ],
     storage:
-      'Store lyophilized, frozen, and protected from light; keep reconstituted peptide cold and use within a short window. The PEG conjugate is sensitive to the same heat and agitation stresses as the underlying peptide.',
+      'Store lyophilized, frozen, and protected from light; keep reconstituted peptide cold and protected from light. The PEG conjugate is sensitive to the same heat and agitation stresses as the underlying peptide.',
     handling:
       'Reconstitute gently without vortexing. Identity work should characterize the PEG conjugate — attachment site and PEG size — not just the MGF peptide backbone.',
   },
