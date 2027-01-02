@@ -215,10 +215,10 @@ export default function ImmunePeptidesPage() {
             Immune Modulation Cluster
           </div>
 
-          <h1 className="mb-5 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+          <h1 className="mb-5 font-serif text-4xl font-medium leading-tight tracking-tight md:text-5xl">
             Immune Peptides
             <br />
-            <span className="bg-gradient-to-r from-[var(--accent-blue)] via-[var(--accent-blue)] to-[var(--accent-blue)] bg-clip-text text-transparent">
+            <span className="text-accent">
               Research Overview
             </span>
           </h1>
