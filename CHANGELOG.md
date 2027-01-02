@@ -8,6 +8,8 @@
 - Guide, learn, glossary, methodology and developer heroes now use the Spectral masthead and solid Atlantic accent in place of mint gradient titles.
 - Added `/compare/enicepatide-vs-tirzepatide` and `/compare/enicepatide-vs-semaglutide`. Both pages keep the Phase 2 poster figures beside the approved comparators and refuse to rank those separate trials. Direct comparisons are registered as NCT07889648 and NCT07988188.
 - `design/marks-style.md` now lists the Atlantic palette. Squash merges should use the finished pull request title.
+- Rewrote `/american-peptides` as American Peptide’s own reading of the phrase. The page no longer lists or links other businesses. Homepage, About, FAQ, and catalog recovery now point to that essay.
+
 - Text on `/research` no longer jumps on Linux when the web fonts load. Fallback fonts now match the real ones in size there too.
 - Added `/catalog/enicepatide` (CT-388), Roche's Phase 3 GIP and GLP-1 agonist. The page shows both Phase 2 estimands, labels poster and company-release results, and withholds the Chemistry verified badge because PubChem has no compound record. Its molecular map is drawn from the WHO INN structure.
 - Catalog storage fields no longer hurry people without a reason: "use quickly" and "within a short window" are gone from the compounds with nothing to cite, and a test now blocks urgency wording unless the compound carries a cited stability note. hMG keeps its prompt-use wording, which the Menopur label states.

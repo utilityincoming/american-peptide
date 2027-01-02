@@ -277,7 +277,7 @@ export function llmsIndexMarkdown(): string {
     `> AI-powered peptide research reference: a PubChem-enriched catalog of ${CATALOG_COUNT} research peptides, indication guides, head-to-head comparisons, clinical-trial intelligence, and an open CC BY 4.0 JSON API.`,
     '',
     `All catalog data is licensed ${API_LICENSE} with attribution to ${API_ATTRIBUTION}. Every peptide page has a markdown twin at /catalog/{slug}.md, and the whole catalog is available as one document at /llms-full.txt. This is a research platform, not a medical device — content describes published research, not clinical recommendations.`,
-    `AmericanPeptide.com is not the supplier American Peptides (americanpeptides.us) and is not the former American Peptide Company. Name guide: ${API_SITE}/american-peptides.`,
+    `American Peptide is the company behind AmericanPeptide.com. What the phrase American peptides means here: ${API_SITE}/american-peptides.`,
     AI_USE_LINE,
     '',
   )
@@ -369,7 +369,7 @@ export function llmsIndexMarkdown(): string {
     `- [Design Lab](${API_SITE}/tools/design-lab): sequence properties (MW, pI, net charge, GRAVY, ε280).`,
     `- [Research Workspace](${API_SITE}/research-workspace): compare 2–4 catalog peptides, scan ClinicalTrials.gov, and explore a sequence.`,
     `- [Methodology](${API_SITE}/methodology): PubChem verification & evidence-tier standard.`,
-    `- [Name guide](${API_SITE}/american-peptides): which similarly named peptide sites are which, including the American Peptides store.`,
+    `- [American peptides](${API_SITE}/american-peptides): what the phrase means on this site — the company, the compounds, and the U.S. context.`,
     '',
   )
 
@@ -402,7 +402,7 @@ export function siteIndexDigest(): string {
   for (const c of COMPARISONS) {
     lines.push(`- ${c.aName} vs ${c.bName} -> ${API_SITE}/compare/${c.slug}`)
   }
-  lines.push('', `Name guide -> ${API_SITE}/american-peptides`)
+  lines.push('', `American peptides -> ${API_SITE}/american-peptides`)
   return lines.join('\n')
 }
 

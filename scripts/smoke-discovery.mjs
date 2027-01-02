@@ -224,7 +224,7 @@ async function apexPages() {
   requiredLinks.set('/research-areas/muscle-lean-mass', ['/muscle-preservation', '/catalog/apitegromab'])
   requiredLinks.set('/data', ['/catalog', '/compounds#reference-profiles', '/sitemap.xml'])
   requiredLinks.set('/about', ['/methodology#evidence-dates', '/vendors', '/about/contact', '/american-peptides'])
-  requiredLinks.set('/american-peptides', ['/catalog', '/research', '/tools/coa-decoder', '/us-peptides'])
+  requiredLinks.set('/american-peptides', ['/catalog', '/status', '/learn/evidence-hierarchy', '/tools/coa-decoder', '/us-peptides'])
   requiredLinks.set('/', ['/american-peptides'])
   requiredLinks.set('/trials', ['/learn/evidence-hierarchy', ...trialTerms.map(term => '/glossary/' + term)])
   for (const term of trialTerms) requiredLinks.set('/glossary/' + term, ['/trials#reading-a-trial'])
