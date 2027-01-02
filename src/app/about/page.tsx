@@ -108,8 +108,8 @@ export default function AboutPage() {
             AmericanPeptide.com is a U.S.-based research database. Our team brings together
             chemical identifiers, published research and clinical trial records so readers
             can check a claim against its source. We also offer AI-assisted research tools.
-            This site is not the American Peptides store.{' '}
-            <Link href="/american-peptides" className="text-accent underline">See which site is which</Link>.
+            American Peptide is the company on this site.{' '}
+            <Link href="/american-peptides" className="text-accent underline">Read what American peptides means</Link>.
           </p>
         </div>
       </section>

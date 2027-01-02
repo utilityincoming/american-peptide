@@ -10,7 +10,7 @@ describe('next.config redirects', () => {
     expect(buy[0]).not.toHaveProperty('permanent')
   })
 
-  it('sends plural and former-company name paths to the name guide', async () => {
+  it('sends plural and former-company name paths to the American peptides essay', async () => {
     const rules = (await nextConfig.redirects?.()) ?? []
     expect(rules).toEqual(expect.arrayContaining([
       expect.objectContaining({ source: '/americanpeptides', destination: '/american-peptides', permanent: true }),

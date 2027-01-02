@@ -867,8 +867,8 @@ function EmptyState({ query, suggestions, onClear }: {
       )}
       {matchesNameGuideQuery(query) && (
         <p className="mt-4 text-sm text-ink-muted">
-          That search is a site name, not a catalog compound.{' '}
-          <Link href={NAME_GUIDE_PATH} className="reference-link">See which site is which</Link>
+          That search is a name or category phrase, not a catalog compound.{' '}
+          <Link href={NAME_GUIDE_PATH} className="reference-link">Read what American peptides means</Link>
         </p>
       )}
       {query && query.length <= 200 && !matchesNameGuideQuery(query) && (
