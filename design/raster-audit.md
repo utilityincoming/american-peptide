@@ -4,33 +4,33 @@ Baseline: PR 257 on main. This table covers every tracked raster file and the kn
 
 | File or family | Rendered slot | Desktop display | Mobile display | Intrinsic px | Format | Bytes | Flags |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
-| `play-assets/feature-graphic.png` | Play Store feature graphic | Store-controlled | Store-controlled | 1024×500 | PNG | 93717 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/screenshots/1-home.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 188337 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/screenshots/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 205129 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/screenshots/3-reconstitution-calculator.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 179103 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/screenshots/4-coa-decoder.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 171667 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/screenshots/5-research-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 205388 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/screenshots/6-peptide-detail.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 201745 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/1-overview.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 898692 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 838565 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/3-depth.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 936130 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/4-design-lab.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 645562 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/5-beta-calc.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 770623 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/6-blend.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 739826 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/7-trials.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 802770 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet10/8-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 540357 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet7/1-trust.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 446478 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet7/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 353566 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet7/3-depth.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 424309 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet7/4-calculator.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 301430 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet7/5-coa.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 258487 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots-tablet7/6-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 261746 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots/1-trust.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 394689 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 427685 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots/3-depth.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 453166 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots/4-calculator.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 369967 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots/5-coa.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 350959 | Fixed artwork; no dark alternate or repository-defined alt |
-| `play-assets/store-screenshots/6-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 405263 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/feature-graphic.png` | Play Store feature graphic | Store-controlled | Store-controlled | 1024×500 | PNG | 51543 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/screenshots/1-home.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 172308 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/screenshots/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 88083 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/screenshots/3-reconstitution-calculator.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 82168 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/screenshots/4-coa-decoder.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 39666 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/screenshots/5-research-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 30261 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/screenshots/6-peptide-detail.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 133932 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/1-overview.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 249272 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 133397 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/3-depth.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 184914 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/4-design-lab.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 97873 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/5-beta-calc.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 124324 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/6-blend.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 115543 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/7-trials.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 153282 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet10/8-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 2000×3000 | PNG | 35025 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet7/1-trust.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 217601 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet7/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 107056 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet7/3-depth.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 155092 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet7/4-calculator.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 95837 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet7/5-coa.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 43559 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots-tablet7/6-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1600×2400 | PNG | 32649 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots/1-trust.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 172308 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots/2-catalog.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 88083 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots/3-depth.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 133932 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots/4-calculator.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 82168 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots/5-coa.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 39666 | Fixed artwork; no dark alternate or repository-defined alt |
+| `play-assets/store-screenshots/6-agent.png` | Play Store listing screenshot | Store-controlled | Store-controlled | 1080×2160 | PNG | 30261 | Fixed artwork; no dark alternate or repository-defined alt |
 | `public/android-chrome-192x192.png` | PWA install icon / shortcut | OS-managed, 192px source | OS-managed, 192px source | 192×192 | PNG | 7778 | Single theme; required platform raster; decorative |
 | `public/android-chrome-512x512.png` | PWA install icon / shortcut | OS-managed, 512px source | OS-managed, 512px source | 512×512 | PNG | 29502 | Single theme; required platform raster; decorative |
 | `public/apple-touch-icon-152x152.png` | iOS touch icon | — | OS-managed, 152px source | 152×152 | PNG | 5184 | Single theme; required platform raster; decorative |
@@ -41,9 +41,9 @@ Baseline: PR 257 on main. This table covers every tracked raster file and the kn
 | `public/favicon.ico` | Browser tab icon fallback | Typically 16 CSS px | Typically 16 CSS px | 16×16, 32×32 | ICO | 5430 | Single theme; SVG preferred; 16px fallback is 1× at 16 CSS px |
 | `public/maskable-192x192.png` | PWA install icon (maskable) | OS-managed, 192px source | OS-managed, 192px source | 192×192 | PNG | 6826 | Single theme; required platform raster; decorative |
 | `public/maskable-512x512.png` | PWA install icon (maskable) | OS-managed, 512px source | OS-managed, 512px source | 512×512 | PNG | 24728 | Single theme; required platform raster; decorative |
-| `public/screenshots/screenshot-narrow-catalog.png` | PWA install manifest screenshot | — | Install dialog | 1080×1920 | PNG | 102292 | Single theme; manifest label supplied; check current UI |
-| `public/screenshots/screenshot-narrow-home.png` | PWA install manifest screenshot | — | Install dialog | 1080×1920 | PNG | 207321 | Single theme; manifest label supplied; check current UI |
-| `public/screenshots/screenshot-wide-home.png` | PWA install manifest screenshot | Install dialog | — | 1920×1080 | PNG | 116334 | Single theme; manifest label supplied; check current UI |
+| `public/screenshots/screenshot-narrow-catalog.png` | PWA install manifest screenshot | — | Install dialog | 1080×1920 | PNG | 79388 | Single theme; manifest label supplied; check current UI |
+| `public/screenshots/screenshot-narrow-home.png` | PWA install manifest screenshot | — | Install dialog | 1080×1920 | PNG | 169416 | Single theme; manifest label supplied; check current UI |
+| `public/screenshots/screenshot-wide-home.png` | PWA install manifest screenshot | Install dialog | — | 1920×1080 | PNG | 207994 | Single theme; manifest label supplied; check current UI |
 | `public/splash/apple-splash-1125x2436.png` | iOS standalone portrait launch | — | 375×812 CSS px (3×) | 1125×2436 | PNG | 18365 | Dark only; device DPR matched; decorative |
 | `public/splash/apple-splash-1170x2532.png` | iOS standalone portrait launch | — | 390×844 CSS px (3×) | 1170×2532 | PNG | 19194 | Dark only; device DPR matched; decorative |
 | `public/splash/apple-splash-1179x2556.png` | iOS standalone portrait launch | — | 393×852 CSS px (3×) | 1179×2556 | PNG | 19859 | Dark only; device DPR matched; decorative |
