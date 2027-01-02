@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Enicepatide comparison evidence panels now list GLP-1R and GIP-R. The tirzepatide pair shares both receptors; the semaglutide pair shares GLP-1R.
 - Enicepatide comparison pages now describe NCT07889648 and NCT07988188 as type 2 diabetes HbA1c trials. Those studies will not rank the Phase 2 obesity poster against SURMOUNT-1 or STEP 1.
 - About, `/research`, the research-use gate, the contact form, and leftover tool controls now use Atlantic action colours in place of mint fills.
 

@@ -6,9 +6,10 @@ import { incretinFor } from './incretins'
 
 // Only curated receptor assignments count. A text match can describe an indirect effect.
 export function receptorTargets(slug: string) {
-  // Neither has an atlas entry. Sources: Glemway label, section 12.1, and PMID 33727283 (pramlintide is amylin-receptor selective).
+  // These have no atlas entry. Sources: Glemway label, section 12.1; PMID 33727283 (pramlintide is amylin-receptor selective); Mol Metab 2026, PMID 41319798 (enicepatide is a dual GLP-1/GIP agonist).
   if (slug === 'cagrisema') return ['GLP-1R', 'Amylin receptor', 'Calcitonin receptor']
   if (slug === 'pramlintide') return ['Amylin receptor']
+  if (slug === 'enicepatide') return ['GLP-1R', 'GIP-R']
   const entry = homeAtlas.find(item => item.slug === slug)
   if (!entry || entry.status !== 'Established') return []
   const incretin = incretinFor(slug)

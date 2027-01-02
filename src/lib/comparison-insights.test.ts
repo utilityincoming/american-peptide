@@ -35,6 +35,8 @@ it('compares the full selection without treating a proposed receptor as establis
   expect(comparisonInsights(['cagrisema', 'semaglutide']).shared).toEqual(['GLP-1R'])
   expect(comparisonInsights(['cagrisema', 'tirzepatide']).shared).toEqual(['GLP-1R'])
   expect(comparisonInsights(['cagrilintide', 'pramlintide']).shared).toEqual(['Amylin receptor'])
+  expect(comparisonInsights(['enicepatide', 'tirzepatide']).shared).toEqual(['GLP-1R', 'GIP-R'])
+  expect(comparisonInsights(['enicepatide', 'semaglutide']).shared).toEqual(['GLP-1R'])
 })
 
 it('reports gaps for the affected compound only', () => {
