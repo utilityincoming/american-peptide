@@ -16,6 +16,7 @@ import { AlertTriangle, ArrowRight, Link2, ClipboardCopy, Sparkles } from 'lucid
 import OfflineStatus from '@/components/OfflineStatus'
 import FaqAccordion from '@/components/FaqAccordion'
 import { RECON_FAQS } from './faqs'
+import StabilityNote from '@/components/StabilityNote'
 import { mgToMcg, reconstitute } from '@/lib/reconstitution'
 import PresetReview from '@/components/PresetReview'
 import { RECON_PRESETS } from '@/lib/reconstitution-presets'
@@ -443,8 +444,10 @@ export default function ReconstitutionCalculator({ peptides, children }: {
             <li className="flex gap-2">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-400" />
               <span>
-                <span className="font-medium text-ink/85">Never freeze</span> reconstituted
-                peptides — a freeze–thaw cycle can shear the peptide and destroy activity.
+                <span className="font-medium text-ink/85">Repeated freeze–thaw is the risk</span>{' '}
+                — each cycle can damage the peptide. Where a solution is frozen at all, it is
+                split into single-use portions so none is thawed twice. Folded proteins are not
+                frozen in solution.
               </span>
             </li>
             <li className="flex gap-2">
@@ -456,6 +459,7 @@ export default function ReconstitutionCalculator({ peptides, children }: {
               </span>
             </li>
           </ul>
+          <StabilityNote slug={compoundCtx?.slug} className="mt-4" />
         </section>
 
         {/* ── FAQ ── long-tail question capture; FAQPage JSON-LD ships from

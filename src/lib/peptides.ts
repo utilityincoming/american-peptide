@@ -196,7 +196,7 @@ const SEED_PEPTIDES: Peptide[] = [
     synthesisNotes:
       'Beyond its 31-residue chain, semaglutide carries a fatty-diacid side chain on a linker — extra synthetic steps that each add cost and another opportunity for impurities to form. Genuine material is purified to a defined spec and documented on a certificate of analysis, never judged by appearance.',
     storage:
-      'Lyophilized: store frozen and protected from light; stable for extended periods. Reconstituted: refrigerate at 2–8 °C and use within weeks, not months.',
+      'Lyophilized: store frozen and protected from light; stable for extended periods. Reconstituted: refrigerate at 2–8 °C, protected from light.',
     handling:
       'Reconstitute gently — swirl rather than shake, since agitation can shear the peptide. Protect from heat and minimize freeze–thaw cycles.',
   },
@@ -328,7 +328,7 @@ const SEED_PEPTIDES: Peptide[] = [
     synthesisNotes:
       'At 39 residues with a fatty-acid chain and a dual-receptor design, tirzepatide is a long, demanding synthesis — more coupling cycles mean more deletion and truncation impurities for purification to remove. Its length is exactly why a credible purity figure and an actual chromatogram matter here.',
     storage:
-      'Lyophilized: keep frozen and shielded from light. Reconstituted: store at 2–8 °C and use within weeks.',
+      'Lyophilized: keep frozen and shielded from light. Reconstituted: store at 2–8 °C, protected from light.',
     handling:
       'Swirl to dissolve rather than shaking; keep away from heat and minimize repeated freeze–thaw.',
   },
@@ -410,7 +410,7 @@ const SEED_PEPTIDES: Peptide[] = [
     molecularWeight: 4731.42,
     molecularFormula: 'C221H342N46O68',
     storage:
-      'Lyophilized: keep frozen and shielded from light. Reconstituted: store at 2–8 °C and use within weeks — like the rest of the acylated incretin class, the fatty-acid tail does not protect against slow degradation in solution.',
+      'Lyophilized: keep frozen and shielded from light. Reconstituted: store at 2–8 °C. Like the rest of the acylated incretin class, the fatty-acid tail does not protect against slow degradation in solution.',
     handling:
       'Swirl gently to dissolve rather than shaking; protect from heat and light and minimize freeze–thaw cycles.',
   },
@@ -1285,7 +1285,7 @@ const SEED_PEPTIDES: Peptide[] = [
     synthesisNotes:
       'At 15 residues BPC-157 is a comparatively short synthesis, which makes it cheap to produce — and cheap to fake. The short, low-cost sequence is exactly why the market is flooded with under-characterized material; a batch-specific certificate of analysis is the only way to tell real from filler.',
     storage:
-      'Lyophilized: store frozen and protected from light for long-term stability. Reconstituted: refrigerate at 2–8 °C and use within weeks.',
+      'Lyophilized: store frozen and protected from light for long-term stability. Reconstituted: refrigerate at 2–8 °C, protected from light.',
     handling:
       'Reconstitute gently and avoid shaking; protect from heat, light, and repeated freeze–thaw.',
   },
@@ -1332,7 +1332,7 @@ const SEED_PEPTIDES: Peptide[] = [
     ],
     sequence: 'LKKTETQ',
     storage:
-      'Lyophilized: store frozen and protected from light for long-term stability. Reconstituted: refrigerate at 2–8 °C and use within weeks.',
+      'Lyophilized: store frozen and protected from light for long-term stability. Reconstituted: refrigerate at 2–8 °C, protected from light.',
     handling:
       'Reconstitute gently and avoid shaking; protect from heat, light, and repeated freeze–thaw.',
   },
@@ -1486,7 +1486,7 @@ const SEED_PEPTIDES: Peptide[] = [
     molecularFormula: 'C14H22CuN6O4',
     cas: '89030-95-5',
     storage:
-      'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and use within weeks; copper complexes are light- and oxidation-sensitive.',
+      'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and keep dark; copper complexes are light- and oxidation-sensitive.',
     handling:
       'Reconstitute gently; protect from light and air, since the copper(II) complex is prone to oxidation. The characteristic blue color indicates copper binding but is not a substitute for assay.',
   },
@@ -1539,7 +1539,7 @@ const SEED_PEPTIDES: Peptide[] = [
     cas: '682809-81-0',
     pubchemCid: 168431292,
     storage:
-      'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and use within weeks; copper complexes are light- and oxidation-sensitive.',
+      'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and keep dark; copper complexes are light- and oxidation-sensitive.',
     handling:
       'Reconstitute gently; protect from light and air, since the copper(II) complex is prone to oxidation.',
   },
@@ -2139,7 +2139,7 @@ const SEED_PEPTIDES: Peptide[] = [
     molecularWeight: 2868.2,
     uniprotId: 'P05019',
     storage:
-      'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and use within weeks; minimize freeze–thaw.',
+      'Lyophilized: store frozen and protected from light. Reconstituted: refrigerate at 2–8 °C and minimize freeze–thaw.',
     handling:
       'Reconstitute gently and avoid shaking; protect from heat and light. PEGylated forms (PEG-MGF) are handled similarly but differ in half-life.',
   },

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Storage guidance is now exception-based. A short, cited list covers the compounds that genuinely keep badly in solution (glucagon, insulin, growth hormone, copper peptides, elabela) and the few with real in-use windows on FDA labels; everything else gets no stability claim at all. Removes the unsourced "use within weeks" line from the catalog's storage fields.
 - New Year brand refresh: the Atlantic lockup adds a hairline between crest and wordmark, browser icons sit the crest on navy or ivory tiles, the About hero uses the same Spectral masthead as the rest of the site, and installed-app splash screens use Atlantic navy instead of the old basalt surface.
 - Peptide Agent answers two questions our pages suggest, reading a certificate of analysis and storing a reconstituted peptide, from written, cited text. They need no model call and use none of the daily allowance. The calculators no longer claim 4–6 weeks of stability, which had no source.
 - The CagriSema profile names Glemway in its title and search aliases, and adds REDEFINE 5, REIMAGINE 2, REDEFINE 9 and side-effect rates from the FDA label. REDEFINE 1 figures now match across comparison pages, and the cagrilintide profile explains why 11.3% and 11.8% both appear for the same group. Comparison trial cards show PubMed correction notices.
