@@ -54,6 +54,7 @@ import c_elabela from '../../data/compounds/elabela.json'
 import c_eloralintide from '../../data/compounds/eloralintide.json'
 import c_emugrobart from '../../data/compounds/emugrobart.json'
 import c_endoluten from '../../data/compounds/endoluten.json'
+import c_enicepatide from '../../data/compounds/enicepatide.json'
 import c_epitalon from '../../data/compounds/epitalon.json'
 import c_epo from '../../data/compounds/epo.json'
 import c_exenatide from '../../data/compounds/exenatide.json'
@@ -223,6 +224,7 @@ export const RAW_COMPOUND_RECORDS: Record<string, unknown> = {
   'eloralintide': c_eloralintide,
   'emugrobart': c_emugrobart,
   'endoluten': c_endoluten,
+  'enicepatide': c_enicepatide,
   'epitalon': c_epitalon,
   'epo': c_epo,
   'exenatide': c_exenatide,

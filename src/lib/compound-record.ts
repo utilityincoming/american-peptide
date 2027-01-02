@@ -118,6 +118,8 @@ const Trial = z.strictObject({
   phases: z.array(z.string().min(1)).min(1),
   status: z.string().min(1),
   conditions: z.array(z.string()),
+  /** Optional study name, enrollment and timepoint, from the same registry snapshot. */
+  detail: z.string().min(1).optional(),
   retrieved: isoDate,
 })
 
@@ -145,6 +147,13 @@ export const CompoundRecord = z.strictObject({
   sequence: z.union([Sequence, Unavailable]),
   approvalStatus: z.union([Approval, Unavailable]),
   compoundingStatus: z.union([Compounding, Unavailable]),
+  /** Further sourced identifiers and measurements, printed after the fixed rows on every surface. */
+  identifiers: z.array(z.strictObject({
+    label: z.string().min(1),
+    value: z.string().min(1),
+    source: z.string().min(1),
+    note: z.string().min(1).optional(),
+  })).optional(),
   // A snapshot of a live registry: the registry entry stays the authority.
   // An empty `items` is a recorded fact ("no registered trials found").
   trials: z.strictObject({

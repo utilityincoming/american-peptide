@@ -8,12 +8,12 @@ import { plateSchematic, schematicMarkup, THUMB_DUST_RADIUS } from '../src/lib/t
 
 const colors = {
   C: ['Carbon', '#0c2942'], N: ['Nitrogen', '#00769a'], O: ['Oxygen', '#c4344a'],
-  P: ['Phosphorus', '#79429b'], S: ['Sulfur', '#997400'], Cu: ['Copper', '#b36319'], Cl: ['Chlorine', '#387d46'],
+  P: ['Phosphorus', '#79429b'], S: ['Sulfur', '#997400'], Cu: ['Copper', '#b36319'], Cl: ['Chlorine', '#387d46'], F: ['Fluorine', '#5f7a00'],
 }
 
 function geometry(sdf, cid, formula) {
   const lines = sdf.split(/\r?\n/)
-  assert.equal(lines[0].trim(), String(cid))
+  assert.equal(lines[0].split(' ')[0].trim(), String(cid))
   assert.match(lines[3], /V2000/)
   const n = Number(lines[3].slice(0, 3))
   const m = Number(lines[3].slice(3, 6))
@@ -111,14 +111,21 @@ function draw({ points, bonds, coordination }, thumb) {
   return `<g data-atoms="${points.length}"><path d="${path(bonds)}" stroke="#486c82" stroke-width="${Math.max(thumb ? 0.3 : 0.85, radius * 0.5).toFixed(2)}"/>${dashed}${circles.join('')}</g>${annotation}`
 }
 
-const slugs = process.argv.includes('--monograph-only') ? ['nad-plus']
+// No PubChem compound exists for these. The V2000 file is drawn from the named
+// WHO structure and checked in; see docs/atlas-figures.md.
+const pending = {
+  enicepatide: { id: 'WHO-INN', label: 'CID pending · SID 518139746', source: 'WHO Recommended INN List 95, p. 71 · CID pending · https://pubchem.ncbi.nlm.nih.gov/substance/518139746' },
+}
+const slugs = process.argv.includes('--pending') ? Object.keys(pending)
+  : process.argv.includes('--monograph-only') ? ['nad-plus']
   : process.argv.includes('--expanded') ? expandedMaps : atlasSlugs
 for (const slug of slugs) {
   const record = JSON.parse(readFileSync(`data/compounds/${slug}.json`, 'utf8'))
-  const cid = record.pubchemCid.value
+  const draft = pending[slug]
+  const cid = draft ? draft.id : record.pubchemCid.value
   const formula = record.molecularFormula.value
-  const model = geometry(readFileSync(join(process.argv[2], cid + '.sdf'), 'utf8'), cid, formula)
-  const source = `PubChem CID ${cid} · https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`
+  const model = geometry(readFileSync(join(process.argv[2], (draft ? slug : cid) + '.sdf'), 'utf8'), cid, formula)
+  const source = draft ? draft.source : `PubChem CID ${cid} · https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`
   const legend = Object.entries(colors).filter(([e]) => model.points.some(atom => atom.element === e))
     .map(([, [label, color]], i) => `<circle cx="${29 + i * 95}" cy="402" r="4" fill="${color}"/><text x="${39 + i * 95}" y="407" font-size="14">${label}</text>`).join('')
   const note = slug === 'ghk-cu' ? 'Anion map · Neutral mass · Dashed Cu–N contacts' : 'Heavy atoms · Bond order and stereochemistry omitted'
@@ -141,7 +148,7 @@ ${legend}
 <text x="23" y="449" font-size="18" font-family="monospace" font-weight="700">${formula}</text>
 <text x="397" y="449" text-anchor="end" fill="#006988" font-size="17" font-weight="700">${record.molecularWeight.value} Da</text>
 <text x="23" y="469" font-size="13">${note}</text>
-<text x="23" y="502" font-size="14" font-weight="700">PubChem CID ${cid} · Not to scale</text>
+<text x="23" y="502" font-size="14" font-weight="700">${draft ? draft.label : 'PubChem CID ' + cid} · Not to scale</text>
 <text x="23" y="524" font-size="12" fill="#006988">Research use only · AmericanPeptide.com</text></g>`}
 </svg>
 `
