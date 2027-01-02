@@ -65,9 +65,8 @@ try {
 }
 scores.sort((a, b) => a - b)
 console.log('Research CLS median', scores[2], 'maximum', scores[4])
-// Same unchanged /research build, 500 ms font delay, different fallback metrics.
-// Ubuntu CI measured 0.01737 median and 0.02218 peak (font swaps can coalesce).
-// Windows Chrome measured 0.00524 median and 0.00577 peak.
-const [medianLimit, peakLimit] = process.platform === 'linux' ? [0.023, 0.025] : [0.006, 0.010]
+// Fallback fonts are size-matched on every platform (globals.css covers Linux), so only
+// small glyph-width differences remain: about 0.004 on Linux, 0.005 on Windows.
+const [medianLimit, peakLimit] = process.platform === 'linux' ? [0.010, 0.015] : [0.006, 0.010]
 assert.ok(scores[2] <= medianLimit, 'Research median CLS exceeds ' + medianLimit)
 assert.ok(scores[4] <= peakLimit, 'Research single-run CLS exceeds ' + peakLimit)

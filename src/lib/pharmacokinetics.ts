@@ -61,6 +61,7 @@ export const PK_RECORDS: PkRecord[] = [
   { slug: 'liraglutide', label: 'Liraglutide', halfLifeHours: h(12, 14), sourceNote: 'FDA label (Victoza/Saxenda): ~13 h', classes: ['glp1'] },
   { slug: 'tirzepatide', label: 'Tirzepatide', halfLifeHours: h(115, 125), sourceNote: 'FDA label (Mounjaro): ~5 days', classes: ['glp1', 'gip'] },
   { slug: 'retatrutide', label: 'Retatrutide', halfLifeHours: h(144, 168), sourceNote: 'Phase-II PK reports: ~6 days (once-weekly)', classes: ['glp1', 'gip', 'glucagon'] },
+  { slug: 'enicepatide', label: 'Enicepatide', halfLifeHours: h(123, 151), sourceNote: 'Phase-I human PK (PMID 41319798): group means of 123–151 h', classes: ['glp1', 'gip'] },
   { slug: 'cagrilintide', label: 'Cagrilintide', halfLifeHours: h(159, 195), sourceNote: 'Phase-I PK: ~7–8 days (once-weekly)', classes: ['amylin'] },
   { slug: 'cagrisema', label: 'CagriSema', halfLifeHours: h(150, 184), sourceNote: 'Semaglutide + cagrilintide co-formulation, once-weekly', classes: ['glp1', 'amylin'] },
   { slug: 'mazdutide', label: 'Mazdutide', halfLifeHours: h(120, 168), sourceNote: 'GLP-1/glucagon dual agonist, once-weekly PK reports', classes: ['glp1', 'glucagon'] },

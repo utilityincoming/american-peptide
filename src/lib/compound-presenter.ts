@@ -33,7 +33,7 @@ export interface SourceRef {
 }
 
 export interface SpecRow {
-  key: FieldKey | 'nTerm' | 'cTerm' | 'residueMods'
+  key: FieldKey | 'nTerm' | 'cTerm' | 'residueMods' | `identifier:${string}`
   label: string
   /** Exactly what every surface prints for this field. */
   display: string
@@ -53,6 +53,7 @@ export interface TrialItem {
   phases: string
   status: string
   conditions: string
+  detail?: string
 }
 
 export interface TrialGroup {
@@ -107,7 +108,12 @@ export function resolveSource(source: string): SourceRef {
   if (source.startsWith('https://www.federalregister.gov/documents/2026/12/15/2026-25439/')) return { label: 'FDA proposed rule (Federal Register)', href: source }
   if (source.startsWith('https://api.fda.gov/drug/shortages')) return { label: 'FDA drug shortages', href: source }
   if (source.startsWith('https://api.fda.gov/drug/drugsfda')) return { label: 'Drugs@FDA (openFDA)', href: source }
+  if (source.startsWith('https://cdn.who.int/') && source.includes('/rl95.pdf')) return { label: 'WHO Recommended INN List 95, p. 71', href: source }
+  if (source.startsWith('https://cdn.who.int/') && source.includes('/pl133.pdf')) return { label: 'WHO Proposed INN List 133, p. 515', href: source }
   if (source.startsWith('https://cdn.who.int/')) return { label: 'WHO Proposed INN List 128, p. 1051', href: source }
+  if ((m = source.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/$/))) return { label: `PMID ${m[1]}`, href: source }
+  if ((m = source.match(/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/(PMC\d+)\/$/))) return { label: m[1], href: source }
+  if ((m = source.match(/^https:\/\/pubchem\.ncbi\.nlm\.nih\.gov\/substance\/(\d+)$/))) return { label: `PubChem SID ${m[1]}`, href: source }
   if (source.startsWith('https://gsrs.ncats.nih.gov/')) return { label: 'FDA substance registry (GSRS)', href: source }
   if (source.startsWith('https://')) {
     const host = new URL(source).hostname.replace(/^www\./, '')
@@ -154,7 +160,10 @@ export function presentCompound(record: CompoundRecord): CompoundView {
   type Field = NonNullable<CompoundRecord[FieldKey]>
   const row = (key: FieldKey, label: string, field: Field, display: (f: never) => string, opts: { mono?: boolean; href?: (f: never) => string | undefined; value?: (f: never) => string } = {}) => {
     if (isUnavailable(field)) {
-      spec.push({ key, label, display: UNAVAILABLE_TEXT, unavailable: true, mono: false, footnote: note(field.note ? `${field.reason} ${field.note}` : field.reason) })
+      // A deposited substance with no compound page is a gap at PubChem, not a secret.
+      const pending = key === 'pubchemCid' && record.identifiers?.some(item => item.label === 'PubChem substance')
+      const display = pending ? 'None (CID pending)' : UNAVAILABLE_TEXT
+      spec.push({ key, label, display, unavailable: true, mono: false, footnote: note(field.note ? `${field.reason} ${field.note}` : field.reason) })
       return
     }
     const f = field as never
@@ -225,6 +234,19 @@ export function presentCompound(record: CompoundRecord): CompoundView {
     href: () => incretinFor(record.slug) ? '/glp-1#compounding-503a' : undefined,
   })
 
+  for (const item of record.identifiers ?? []) {
+    spec.push({
+      key: `identifier:${item.label}`,
+      label: item.label,
+      display: item.value,
+      value: item.value,
+      unavailable: false,
+      mono: false,
+      source: resolveSource(item.source),
+      ...(item.note ? { footnote: note(item.note) } : {}),
+    })
+  }
+
   const items = record.trials.items
   const groups = new Map<string, TrialItem[]>()
   for (const t of items) {
@@ -237,6 +259,7 @@ export function presentCompound(record: CompoundRecord): CompoundView {
       phases: t.phases.map((p) => PHASE_LABEL[p] ?? p).join(' / '),
       status: statusLabel(t.status),
       conditions: t.conditions.join(', '),
+      ...(t.detail ? { detail: t.detail } : {}),
     })
     groups.set(key, list)
   }
@@ -345,7 +368,7 @@ export function compoundMarkdown(view: CompoundView): string {
     for (const g of t.groups) {
       lines.push(`### ${g.label}`, '')
       for (const tr of g.trials) {
-        const meta = [tr.phases, tr.status, tr.conditions].filter(Boolean).join(' · ')
+        const meta = [tr.detail, tr.phases, tr.status, tr.conditions].filter(Boolean).join(' · ')
         lines.push(`- [${tr.nctId}](${tr.href}) — ${tr.title} (${meta})`)
       }
       lines.push('')

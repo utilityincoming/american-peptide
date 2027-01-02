@@ -53,7 +53,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'obstructive sleep apnea',
       'cardiovascular risk',
     ],
-    featuredSlugs: ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide', 'cagrisema'],
+    featuredSlugs: ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide', 'cagrisema', 'enicepatide'],
     relatedCategories: ['metabolic'],
     faqs: [
       {

@@ -6,6 +6,7 @@
   --P: #d9a5ff;
   --Cu: #ffa96c;
   --Cl: #9bd96b;
+  --F: #e3e36a;
   --bond: #7895aa;
 }
 
@@ -17,5 +18,6 @@ html.light .map-palette {
   --P: #79429b;
   --Cu: #b9551d;
   --Cl: #387d46;
+  --F: #5f7a00;
   --bond: #69869a;
 }

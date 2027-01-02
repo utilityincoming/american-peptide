@@ -52,7 +52,8 @@ describe.runIf(!!BASE)(`HTML ↔ .md ↔ JSON over HTTP (${BASE ?? 'PARITY_BASE_
         const row = md.split('\n').find((l) => l.startsWith(`| ${label} | `))
         const cell = row?.split(' | ')[1].replace(/ \[\^\d+\]$/, '').replace(/^\[(.*)\]\(.*\)$/, '$1')
         if (isUnavailable(field)) {
-          expect(cell, `${slug}.${key} md`).toBe(UNAVAILABLE_TEXT)
+          expect(cell, `${slug}.${key} md`).toBe(
+            key === 'pubchemCid' && slug === 'enicepatide' ? 'None (CID pending)' : UNAVAILABLE_TEXT)
           expect(ldValue, `${slug}.${key} HTML JSON-LD`).toBeUndefined()
         } else {
           const json = String(field.value)

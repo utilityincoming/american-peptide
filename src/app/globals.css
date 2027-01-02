@@ -290,6 +290,41 @@ html.theme-ready body * {
   }
 }
 
+/* next/font's size-matched fallbacks, for Linux. Same metrics as the ones it generates
+   for Arial and Times New Roman, which Liberation matches width for width. */
+@font-face {
+  font-family: 'Geist Fallback Linux';
+  src: local('Liberation Sans'), local('LiberationSans');
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback Linux';
+  src: local('Liberation Sans'), local('LiberationSans');
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback Linux';
+  src: local('Liberation Sans'), local('LiberationSans');
+  ascent-override: 89.71%;
+  descent-override: 26.62%;
+  line-gap-override: 0%;
+  size-adjust: 109.69%;
+}
+@font-face {
+  font-family: 'Spectral Fallback Linux';
+  src: local('Liberation Serif'), local('LiberationSerif');
+  ascent-override: 96.46%;
+  descent-override: 42.17%;
+  line-gap-override: 0%;
+  size-adjust: 109.78%;
+}
+
 /* Heading typeface — the "Survey" serif (Spectral), rolled out site-wide for a
    document-of-record authority. Falls back to the display sans, then system
    serif. Utility classes like `tracking-[...]` still override letter-spacing

@@ -4,6 +4,7 @@ import type { incretins } from './incretins'
 export interface MonographQuestion {
   q: string
   a: string
+  basis?: string
   sources?: { label: string; href: string }[]
 }
 

@@ -21,8 +21,11 @@ import { THEME_INIT_SCRIPT } from '@/lib/theme-init-script'
 import { SPLASH_DEVICES, splashAsset } from '@/lib/ios-splash'
 import { IS_APP_BUILD } from '@/lib/platform'
 
+// next/font sizes its fallbacks from Arial and Times New Roman, which Chrome on Linux
+// does not find. The "Fallback Linux" faces in globals.css cover that case.
 const geistSans = Geist({
   variable: '--font-geist-sans',
+  fallback: ['Geist Fallback Linux'],
   subsets: ['latin'],
 })
 
@@ -30,12 +33,14 @@ const geistSans = Geist({
 // neither is preloaded: each loads when a page uses it, with a size-matched fallback.
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
+  fallback: ['Geist Mono Fallback Linux'],
   subsets: ['latin'],
   preload: false,
 })
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
+  fallback: ['Space Grotesk Fallback Linux'],
   subsets: ['latin'],
   weight: ['500', '600', '700'],
   preload: false,
@@ -44,6 +49,7 @@ const spaceGrotesk = Space_Grotesk({
 // "Survey" display face — a humanist serif for the document-of-record feel.
 const spectral = Spectral({
   variable: '--font-spectral',
+  fallback: ['Spectral Fallback Linux'],
   subsets: ['latin'],
   weight: ['400', '500', '600'],
 })

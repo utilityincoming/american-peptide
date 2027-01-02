@@ -134,8 +134,8 @@ describe('compounds with no supplier listed', () => {
     for (const v of VENDORS) expect(listedPeptides(v)).not.toContain(slug)
   })
 
-  it('covers exactly those four and leaves every other listing alone', () => {
-    expect(UNSOURCED_SLUGS).toHaveLength(4)
+  it('covers exactly those five and leaves every other listing alone', () => {
+    expect(UNSOURCED_SLUGS).toHaveLength(5)
     const paramount = VENDORS.find((v) => v.id === 'paramount-peptides')!
     expect(listedPeptides(paramount)).toHaveLength(13)
     for (const slug of listedPeptides(paramount)) expect(getVendorsForPeptide(slug)).toContain(paramount)

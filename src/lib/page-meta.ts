@@ -38,6 +38,7 @@ const FEATURED = new Set([
 
 const MONOGRAPH_DESCRIPTION: Record<string, string> = {
   cagrisema: 'Glemway (CagriSema) combines semaglutide and cagrilintide. See weight-loss results against semaglutide and tirzepatide, side effects and FDA approval details.',
+  enicepatide: 'Review enicepatide (CT-388), a Phase 3 GIP and GLP-1 agonist. See weight-loss results under both estimands, side effects and source quality.',
   cagrilintide: 'Cagrilintide is a long-acting amylin analog, not a GLP-1. Compare it with pramlintide, review trial results and see its approval status as part of Glemway.',
   apitegromab: 'Review apitegromab (SRK-015), a myostatin antibody. Compare SMA motor function trials with separate research on lean mass during weight loss.',
   insulin: 'Explore the two-chain structure of human insulin, its role in glucose regulation and the source records behind the catalog entry.',
@@ -80,6 +81,7 @@ const REFERENCE_TITLES: Partial<Record<string, string>> = {
   orforglipron: 'Orforglipron — Structure and mechanism',
   insulin: 'Human insulin — Structure and function',
   cagrisema: 'CagriSema (Glemway) — Trials and approval',
+  enicepatide: 'Enicepatide (CT-388) — Trial data',
   cagrilintide: 'Cagrilintide — Long-acting amylin analog',
   'bpc-157': 'BPC-157 — Sequence, mass and records',
   dulaglutide: 'Dulaglutide — GLP-1 receptor research',

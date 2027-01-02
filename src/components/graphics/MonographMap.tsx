@@ -6,7 +6,7 @@ import { Maximize2 } from 'lucide-react'
 import { mapLayout } from '@/lib/map-layout'
 import { MapLegend } from './MapLegend'
 import { atoms } from '@/lib/map-summary'
-import { mapEntry } from '@/lib/map-entries'
+import { mapEntry, pendingMapEntry } from '@/lib/map-entries'
 import { mapHref } from '@/lib/map-comparison'
 import { collections, relatedMaps } from '@/lib/map-guides'
 import { galleryHref, galleryView } from '@/lib/map-gallery'
@@ -18,7 +18,9 @@ function collectionHref(slug: string, collection: string) {
 }
 
 export function MonographMap({ slug, captionId, interactive, caption }: { slug: string; captionId?: string; interactive?: boolean; caption?: string }) {
-  const { name, path, formula, mass, cid } = mapEntry(slug)
+  const entry = pendingMapEntry(slug) ?? mapEntry(slug)
+  const { name, path, formula, mass, cid } = entry
+  const pending = entry.cid === null ? entry : undefined
   const layout = mapLayout(readFileSync(join(process.cwd(), 'public', path + '-map.svg'), 'utf8'))
   const elements = interactive ? atoms.map(([symbol, label]) => ({
     symbol, label, count: layout.points.filter(point => point.symbol === symbol).length,
@@ -29,11 +31,13 @@ export function MonographMap({ slug, captionId, interactive, caption }: { slug: 
         <div className="map-palette monograph-map overflow-hidden rounded-md border border-hairline">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-panel px-3 py-2 sm:px-4 sm:py-3">
             <span className="text-micro text-ink-muted">{caption && <b className="journal-index">Fig. 1</b>} Molecular map</span>
-            <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="inline-flex min-h-11 items-center text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>
+            {pending
+              ? <a href={'https://pubchem.ncbi.nlm.nih.gov/substance/' + pending.substance} className="inline-flex min-h-11 items-center text-sm font-medium text-accent tabular-nums hover:underline">CID pending · SID {pending.substance} ↗</a>
+              : <a href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid} className="inline-flex min-h-11 items-center text-sm font-medium text-accent tabular-nums hover:underline">PubChem CID {cid} ↗</a>}
           </div>
-          <MapZoom entry={{ slug, name, path, formula, mass, cid }} elements={elements}>
+          <MapZoom entry={pending ?? { slug, name, path, formula, mass, cid: cid! }} elements={elements}>
             <svg className="block w-full" viewBox="0 0 480 280" role="img"
-              aria-label={name + ' heavy atom connectivity from PubChem'}>
+              aria-label={name + ' heavy atom connectivity from ' + (pending ? pending.drawnFrom : 'PubChem')}>
               <g transform={`translate(240 140) scale(${layout.fit / layout.unit})`}>
                 <MapGraph layout={layout} interactive={interactive} />
               </g>
@@ -49,6 +53,7 @@ export function MonographMap({ slug, captionId, interactive, caption }: { slug: 
       {caption && (
         <figcaption id={captionId} className="journal-caption">
           <strong>{caption}.</strong> <MapNotes slug={slug} inline />
+          {pending && <> Drawn from <a className="underline" href={pending.drawnFromHref}>{pending.drawnFrom}</a>. PubChem holds an FDA-deposited substance record and no compound record, so the Chemistry verified badge is withheld until a CID exists.</>}
         </figcaption>
       )}
       {!captionId && <figcaption className="text-sm leading-relaxed text-ink-muted"><MapNotes slug={slug} /></figcaption>}

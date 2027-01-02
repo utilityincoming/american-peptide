@@ -3,9 +3,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Download, Minus, Plus, X } from 'lucide-react'
 import { MapLegend } from '@/components/graphics/MapLegend'
-import type { MapIdentity } from '@/lib/map-summary'
+import type { AnyMapIdentity } from '@/lib/map-summary'
 
-export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; onClose: () => void; monograph?: boolean }) {
+export function MapViewer({ entry, onClose, monograph }: { entry: AnyMapIdentity; onClose: () => void; monograph?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
   const [zoom, setZoom] = useState(1)
@@ -40,7 +40,9 @@ export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; o
       className="fixed inset-0 m-auto max-h-[94dvh] w-[min(96vw,1000px)] overscroll-contain rounded-lg border border-hairline bg-panel text-ink backdrop:bg-black/70">
       <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div>
-          <a className="reference-label hover:underline" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid}>PubChem CID {entry.cid} ↗</a>
+          {entry.cid === null
+            ? <a className="reference-label hover:underline" href={'https://pubchem.ncbi.nlm.nih.gov/substance/' + entry.substance}>CID pending · SID {entry.substance} ↗</a>
+            : <a className="reference-label hover:underline" href={'https://pubchem.ncbi.nlm.nih.gov/compound/' + entry.cid}>PubChem CID {entry.cid} ↗</a>}
           <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{entry.name}</h2>
         </div>
         <button aria-label="Close map" className="reference-link" onClick={() => dialog.current?.close()}><X size={20} /></button>
@@ -49,7 +51,7 @@ export function MapViewer({ entry, onClose, monograph }: { entry: MapIdentity; o
         <div ref={viewport} tabIndex={0} role="region" aria-label="Enlarged structure"
           className="mx-auto aspect-[420/280] w-full max-w-[72dvh] overflow-auto overscroll-contain focus-visible:-outline-offset-4">
           <div className="relative aspect-[420/280] overflow-hidden" style={{ width: zoom * 100 + '%' }}>
-            <Image src={asset} width={420} height={540} unoptimized alt={`Molecular map of ${entry.name}, PubChem CID ${entry.cid}`} className="absolute -top-[35.714%] w-full" />
+            <Image src={asset} width={420} height={540} unoptimized alt={`Molecular map of ${entry.name}, ${entry.cid === null ? 'drawn from ' + entry.drawnFrom : 'PubChem CID ' + entry.cid}`} className="absolute -top-[35.714%] w-full" />
           </div>
         </div>
       </div>

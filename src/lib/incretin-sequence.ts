@@ -2,8 +2,9 @@
 import semaglutide from '../../data/compounds/semaglutide.json'
 import tirzepatide from '../../data/compounds/tirzepatide.json'
 import retatrutide from '../../data/compounds/retatrutide.json'
+import enicepatide from '../../data/compounds/enicepatide.json'
 
-const records = [semaglutide, tirzepatide, retatrutide]
+const records = [semaglutide, tirzepatide, retatrutide, enicepatide]
 
 export function sequenceLabels(slug: string) {
   const sequence = records.find((record) => record.slug === slug)?.sequence

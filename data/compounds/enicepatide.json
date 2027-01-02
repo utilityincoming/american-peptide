@@ -1,0 +1,318 @@
+{
+  "slug": "enicepatide",
+  "name": "Enicepatide",
+  "lastVerified": "2027-01-02",
+  "molecularFormula": {
+    "value": "C226H345FN48O67",
+    "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/rl95.pdf#page=57",
+    "corroboratedBy": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl133.pdf#page=65",
+    "note": "WHO Recommended INN List 95 (2026) and Proposed INN List 133 (2025), p. 515. An independent rebuild of the named structure gives the same formula. FDA GSRS prints a different calculated formula and flags it as questionable because two residues are entered as X."
+  },
+  "molecularWeight": {
+    "value": 4825.44,
+    "unit": "g/mol",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12771327/",
+    "note": "The INN lists give a formula and no molecular weight. The Phase 1 paper reports 4825.4 g/mol, and a reagent supplier lists 4825.44. Abridged standard atomic weights applied to the WHO formula give 4825.51."
+  },
+  "cas": {
+    "value": "2869147-44-2",
+    "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/pl133.pdf#page=65",
+    "corroboratedBy": "https://gsrs.ncats.nih.gov/api/v1/substances/3672a486-d12c-44b0-9806-f8d983e033fd"
+  },
+  "pubchemCid": {
+    "unavailable": true,
+    "reason": "CID pending. PubChem holds an FDA-deposited substance record (SID 518139746) and no compound record.",
+    "note": "Checked 2027-01-02. Three later substance deposits also have no linked compound. CID 2777600 matches the text “CT-388” but is an unrelated chemical."
+  },
+  "sequence": {
+    "value": "AEGTFTSDYSIALDKIAQKAFVQWLIAGGPSSGAPPPS",
+    "notation": "WHO one-letter backbone. A represents β-alanine at 1 and Aib at 12. K at 19 carries the side chain.",
+    "modifications": {
+      "nTerm": "N-[2-(3-cyano-5-fluorophenyl)-2-methylpropanoyl] cap on β-alanine 1",
+      "cTerm": "serinamide (Ser38-NH2)",
+      "residues": [
+        "β-alanine at 1",
+        "Aib12",
+        {
+          "local": 19,
+          "reference": null,
+          "acylation": "C20 fatty diacid via γGlu–2×AEEA linker"
+        }
+      ]
+    },
+    "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/rl95.pdf#page=57",
+    "corroboratedBy": "https://gsrs.ncats.nih.gov/api/v1/substances/3672a486-d12c-44b0-9806-f8d983e033fd",
+    "note": "WHO counts 38 positions with β-alanine as the first. FDA GSRS UNII MTP9QR7GYF uses the same numbering and writes positions 1 and 12 as X."
+  },
+  "approvalStatus": {
+    "value": "not-approved",
+    "asOf": "2027-01-02",
+    "reviewBy": "2028-01-02",
+    "source": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ENICEPATIDE%22&limit=50",
+    "note": "Drugs@FDA (openFDA) returned no application for this active ingredient."
+  },
+  "compoundingStatus": {
+    "unavailable": true,
+    "reason": "No 503A compounding review on file.",
+    "note": "FDA’s statement on unapproved GLP-1 drugs (content current December 18, 2026) does not name enicepatide."
+  },
+  "identifiers": [
+    {
+      "label": "INN status",
+      "value": "Recommended INN (List 95, 2026)",
+      "source": "https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/rl95.pdf#page=57",
+      "note": "Published first as Proposed INN List 133 in 2025."
+    },
+    {
+      "label": "UNII",
+      "value": "MTP9QR7GYF",
+      "source": "https://gsrs.ncats.nih.gov/api/v1/substances/3672a486-d12c-44b0-9806-f8d983e033fd"
+    },
+    {
+      "label": "PubChem substance",
+      "value": "SID 518139746",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/substance/518139746",
+      "note": "A substance record is a depositor’s entry. It does not verify the chemistry."
+    },
+    {
+      "label": "ATC code",
+      "value": "None assigned",
+      "source": "https://atcddd.fhi.no/atc_ddd_index/",
+      "note": "No entry found when searched on 2027-01-02."
+    },
+    {
+      "label": "Elimination half-life",
+      "value": "123–151 h",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/41319798/",
+      "note": "Range of group means in the Phase 1 trial."
+    }
+  ],
+  "trials": {
+    "query": "https://clinicaltrials.gov/api/v2/studies?query.intr=enicepatide+OR+%22CT-388%22+OR+RO7795068&fields=NCTId%2CBriefTitle%2CPhase%2COverallStatus%2CCondition%2CInterventionName%2CEnrollmentCount&pageSize=1000&countTotal=true",
+    "retrieved": "2027-01-02",
+    "matched": 14,
+    "selection": "Interventions filtered to the compound; highest phase first, then most recently registered; capped at 25.",
+    "items": [
+      {
+        "nctId": "NCT08002787",
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide in Participants With Type 2 Diabetes and Inadequate Glycemic Control With Diet and Exercise Alone",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "detail": "ENI-SPIRE-1 · 300 participants",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT08002761",
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide in Participants With Type 2 Diabetes and Inadequate Glycemic Control on Insulin With or Without Oral Glucose-Lowering Medications",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "detail": "ENI-SPIRE-4 · 360 participants",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07999927",
+        "title": "A Clinical Study Testing Enicepatide in Participants Living With Overweight or Obesity and Heart Failure With Reduced Ejection Fraction",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Heart Failure With Reduced Ejection Fraction"
+        ],
+        "detail": "Enith-rEF · 4,450 participants · heart failure outcomes",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07988188",
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide Versus Semaglutide in Participants With Type 2 Diabetes and Inadequate Blood Sugar Control on Insulin and/or Oral Glucose-Lowering Medications",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "detail": "ENI-SPIRE-3 · 948 participants · against semaglutide · primary outcome at week 52",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07918846",
+        "title": "A Clinical Study Testing Enicepatide in Participants Living With Overweight or Obesity and Cardiovascular Disease",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Cardiovascular Disease"
+        ],
+        "detail": "Enith-MACE · 8,200 participants · cardiovascular outcomes",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07889648",
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide Versus Tirzepatide in Participants With Type 2 Diabetes and Inadequate Blood Sugar Control on Oral Glucose-Lowering Medications",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "detail": "ENI-SPIRE-2 · 948 participants · open-label against tirzepatide · primary outcome at week 72",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07670416",
+        "title": "A Study to Evaluate the Effects of Enicepatide in Participants With Obesity or Overweight, With or Without Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Type 2 Diabetes Mellitus (T2DM)"
+        ],
+        "detail": "300 participants · primary outcome at week 52",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07351058",
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide (RO7795068) in Participants With Obesity or Overweight and Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight",
+          "Type 2 Diabetes Mellitus"
+        ],
+        "detail": "ENITH-2 · 1,600 participants · primary outcome at week 72",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07351045",
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide (RO7795068) in Participants With Obesity or Overweight Without Type 2 Diabetes",
+        "phases": [
+          "PHASE3"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "detail": "ENITH-1 · 2,000 participants · primary outcome at week 72",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07589686",
+        "title": "A Dose-Finding Study of Petrelintide With Enicepatide (RO7795068) in Adults With Obesity or Overweight",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "RECRUITING",
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "detail": "ZYNERGY · 486 participants · with petrelintide · primary outcome at week 40",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT06628362",
+        "title": "A Study of Enicepatide (CT-388) in Participants Who Are Overweight or Obese With Type 2 Diabetes Mellitus",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Overweight or Obese",
+          "Type 2 Diabetes Mellitus (T2DM)"
+        ],
+        "detail": "CT-388-104 · 447 enrolled · 48-week results in a company release only",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT06525935",
+        "title": "A Study of Enicepatide (CT-388) in Participants With Obesity or Overweight With at Least One Weight-Related Comorbidity",
+        "phases": [
+          "PHASE2"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "detail": "CT388-103 · 469 enrolled · 48-week results presented at ADA 2026, not journal-published",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT07626515",
+        "title": "A Study to Evaluate Safety, Tolerability, and Pharmacokinetics of Enicepatide in Generally Healthy Adult Chinese Participants",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "conditions": [
+          "Healthy Participants"
+        ],
+        "detail": "36 participants · healthy adults in China",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "nctId": "NCT04838405",
+        "title": "A Study of CT-388 in Otherwise Healthy Overweight and Obese Adults and Patients With Type 2 Diabetes Mellitus",
+        "phases": [
+          "PHASE1"
+        ],
+        "status": "COMPLETED",
+        "conditions": [
+          "Diabetes"
+        ],
+        "detail": "First-in-human · 129 enrolled",
+        "retrieved": "2027-01-02"
+      }
+    ]
+  },
+  "pmids": {
+    "query": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22CT-388%22%5Btiab%5D+OR+enicepatide%5Btiab%5D+OR+RO7795068%5Btiab%5D&sort=relevance&retmax=40&retmode=json",
+    "retrieved": "2027-01-02",
+    "total": 3,
+    "selection": "PubMed Best Match order; capped at 40. Compound-level only: not yet attached to specific claims.",
+    "items": [
+      {
+        "pmid": "41319798",
+        "title": "Effects of CT-388, a once-weekly signaling-biased dual GLP-1/GIP receptor agonist, on weight loss and glycemic control in preclinical models and participants with obesity.",
+        "year": "2026",
+        "journal": "Molecular metabolism",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "pmid": "34176426",
+        "title": "Emerging glucagon-like peptide 1 receptor agonists for the treatment of obesity.",
+        "year": "2021",
+        "journal": "Expert opinion on emerging drugs",
+        "retrieved": "2027-01-02"
+      },
+      {
+        "pmid": "42768195",
+        "title": "Future GLP-1 receptor co-agonists and their cardiac effects.",
+        "year": "2026",
+        "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+        "retrieved": "2027-01-02"
+      }
+    ]
+  }
+}

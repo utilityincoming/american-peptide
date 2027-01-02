@@ -32,6 +32,7 @@ export type SyntheticFeature =
   | 'Multiple disulfides'
   | 'C-terminal amide'
   | 'N-terminal acetylation'
+  | 'N-terminal cap'
   | 'Fatty-acid acylation'
   | 'Albumin-binding linker'
   | 'Cyclic / lactam'

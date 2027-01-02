@@ -16,9 +16,13 @@ export type Molecule = {
   nct?: string
 }
 
-export const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['P', 'Phosphorus', '#79429b'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319'], ['Cl', 'Chlorine', '#387d46']]
+export const atoms = [['C', 'Carbon', '#0c2942'], ['N', 'Nitrogen', '#00769a'], ['O', 'Oxygen', '#c4344a'], ['P', 'Phosphorus', '#79429b'], ['S', 'Sulfur', '#997400'], ['Cu', 'Copper', '#b36319'], ['Cl', 'Chlorine', '#387d46'], ['F', 'Fluorine', '#5f7a00']]
 
 export type MapIdentity = Pick<Molecule, 'slug' | 'name' | 'path' | 'cid' | 'formula' | 'mass'>
+
+/** A map drawn from a nomenclature record while PubChem has no compound page. */
+export type PendingMapIdentity = Omit<MapIdentity, 'cid'> & { cid: null; substance: number; drawnFrom: string; drawnFromHref: string }
+export type AnyMapIdentity = MapIdentity | PendingMapIdentity
 
 export const phase = (m: Molecule) => stages.find(([id]) => id === m.evidence.stage)![1]
 

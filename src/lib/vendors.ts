@@ -499,7 +499,7 @@ export function coveredByBroadCatalog(slug: string): boolean {
  * listedPeptides drops them from vendor profiles so the counts there match the
  * directory's.
  */
-export const UNSOURCED_SLUGS: readonly string[] = ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide']
+export const UNSOURCED_SLUGS: readonly string[] = ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide', 'enicepatide']
 
 /** The compounds a vendor's explicit list covers on this site, without UNSOURCED_SLUGS. */
 export function listedPeptides(v: Vendor): string[] | 'all' {

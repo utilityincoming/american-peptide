@@ -99,7 +99,7 @@ export default function CompoundDossier({ view, compare, embedded = false }: {
                       <li key={t.nctId}>
                         <a href={t.href} className="font-mono text-accent underline underline-offset-2" rel="noopener">{t.nctId}</a>{' '}
                         <span className="text-ink">{t.title}</span>{' '}
-                        <span className="text-small text-ink-muted">({[t.phases, t.status, t.conditions].filter(Boolean).join(' · ')})</span>
+                        <span className="text-small text-ink-muted">({[t.detail, t.phases, t.status, t.conditions].filter(Boolean).join(' · ')})</span>
                       </li>
                     ))}
                   </ul>
