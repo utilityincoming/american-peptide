@@ -5,6 +5,7 @@
 // fabricated; sourcing lives in the separate trust-ranked vendor directory.
 
 import { incretinSequence } from './incretin-sequence'
+import { questions as enicepatideQuestions } from './enicepatide'
 export * from './peptide-taxonomy'
 import {
   BROWSE_SPOTLIGHT,
@@ -35,7 +36,7 @@ export interface Peptide {
   /** Notable research findings — research-framed bullets. */
   keyResearch?: string[]
   /** Per-peptide FAQs — rendered as an accordion and emitted as FAQPage schema. */
-  faqs?: { q: string; a: string }[]
+  faqs?: { q: string; a: string; basis?: string; sources?: { label: string; href: string }[] }[]
   molecularWeight?: number // Daltons
   molecularFormula?: string
   sequence?: string
@@ -959,6 +960,48 @@ const SEED_PEPTIDES: Peptide[] = [
       'Stored refrigerated (2–8 °C), protected from light and freezing, not shaken; investigational handling per trial protocol.',
     handling:
       'A large antibody conjugate sensitive to freezing, heat and agitation, which can cause aggregation.',
+  },
+  {
+    slug: 'enicepatide',
+    name: 'Enicepatide',
+    aliases: ['CT-388', 'RO7795068', 'RG6640'],
+    categories: ['metabolic'],
+    shortDescription:
+      'Investigational once-weekly GIP and GLP-1 receptor agonist from Roche, in Phase 3 for obesity and type 2 diabetes. Most of its clinical results have not been published in a journal.',
+    description:
+      'Enicepatide (CT-388) activates the GLP-1 and GIP receptors and was designed to favor cAMP signaling over β-arrestin-2. In a 48-week Phase 2 trial in adults with obesity and no diabetes, the highest arm lost 22.7% of body weight against 0.2% on placebo under the efficacy estimand. The treatment-regimen estimand, which counts people who stopped, gives a placebo-adjusted 18.3 points. Those results come from a congress poster. The one primary journal article covers laboratory work, animals and Phase 1. Enicepatide is not FDA-approved.',
+    mechanism:
+      'Enicepatide activates GLP-1R and GIPR, with cell-assay potency about 28-fold higher at GLP-1R. It recruits little β-arrestin-2 and causes less receptor internalization than the native hormones. A C20 fatty diacid binds albumin, which supports weekly administration in trials. Longer activity from reduced desensitization is a hypothesis. No trial has tested it against an unbiased comparator.',
+    researchAreas: ['Obesity', 'Type 2 diabetes', 'Cardiovascular outcomes', 'MASH'],
+    background: [
+      'Carmot Therapeutics discovered CT-388 by screening changes to a dual GLP-1/GIP peptide scaffold. Roche agreed to buy the company in December 2023 for $2.7 billion up front and up to $400 million in milestones, and closed the deal on 29 January 2024.',
+      'The design rests on biased agonism. After a receptor is activated, β-arrestin often shuts its signal down and pulls it into the cell. A compound that signals through cAMP without recruiting β-arrestin might act for longer. Cell assays support the first step, with low recruitment and little internalization. The evidence stops there. No clinical trial has isolated the contribution of bias to weight loss or tolerability.',
+      'Three Carmot molecules are easily confused. CT-388 is enicepatide. CT-996 is an oral small-molecule GLP-1 receptor agonist. CT-868 (acmopatide) was a separate daily injectable that Roche dropped in 2026 before Phase 3.',
+    ],
+    keyResearch: [
+      'Signal bias (cell assays, PMID 41319798) — cAMP EC50 of 0.087 nM at GLP-1R and 2.47 nM at GIPR. β-arrestin-2 recruitment reached about 4% and 28% of the maximum.',
+      'Phase 1b (company release, 24 weeks) — 18.8% placebo-adjusted weight loss, with no estimand named.',
+      'Phase 2 in obesity (NCT06525935, congress poster, n=467, 48 weeks) — −22.7% in the highest arm versus −0.2% on placebo under the efficacy estimand. The treatment-regimen difference was 18.3 points (95% CI 14.9 to 21.6).',
+      'Phase 2 in type 2 diabetes (NCT06628362, company release, n=447, 48 weeks) — HbA1c fell 2.65 points from 8.1% and weight fell 15.5% in the highest arm. The release gives no placebo result for either.',
+      'Safety in the Phase 2 obesity trial — gastrointestinal events in 47–65% of treated groups versus 28% on placebo. Serious events ran 1–5% and none occurred on placebo.',
+      'Publication status — neither Phase 2 trial had a journal article on 2027-01-02.',
+    ],
+    faqs: enicepatideQuestions,
+    molecularWeight: 4825.44,
+    molecularFormula: 'C226H345FN48O67',
+    sequence: incretinSequence('enicepatide', 'β-Ala1 and Aib12 as Ala; capped N-terminus'),
+    cas: '2869147-44-2',
+    fdaApproved: false,
+    storage:
+      'No product label or published stability study gives storage conditions. Follow the certificate supplied with a research batch.',
+    handling:
+      'Record the batch, diluent and final volume. General peptide practice is to limit light, heat and repeated freeze–thaw cycles, but this has not been tested publicly for enicepatide.',
+    story: {
+      design: 'The target is a 38-residue chain with β-alanine at 1, Aib at 12 and an amide at Ser38. An aromatic cap sits on the N-terminus.',
+      assembly: 'Solid-phase synthesis would build the chain from Ser38 back to the cap, with the C20 diacid and its linker attached at Lys19. Roche has not published its process.',
+      purification: 'Preparative HPLC has to separate deletion sequences and products missing the cap or side chain.',
+      qc: 'Mass spectrometry is checked against 4,825.44 Da. With no PubChem compound record, identity also needs comparison with the WHO structure.',
+    },
   },
   {
     slug: 'petrelintide',

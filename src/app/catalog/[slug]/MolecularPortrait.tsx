@@ -22,10 +22,10 @@ const trials: Record<string, { otherArms: Arm[], note: string }> = {
   },
 }
 
-function WeightChange({ arms, weeks }: { arms: Arm[], weeks: number }) {
+export function WeightChange({ arms, weeks, analysis }: { arms: Arm[], weeks: number, analysis?: string }) {
   return (
     <div className="portrait-chart">
-      <p>Mean body weight change at {weeks} weeks</p>
+      <p>Mean body weight change at {weeks} weeks{analysis && ' · ' + analysis}</p>
       <ul>
         {arms.map(([label, change]) => (
           <li key={label}>
@@ -56,7 +56,7 @@ function Seal({ x, y, label, tone, radius = 32 }: {
   )
 }
 
-function Receptors({ name, targets }: { name: string, targets: string[] }) {
+export function Receptors({ name, targets, caption }: { name: string, targets: string[], caption?: string }) {
   const positions = targets.length === 1 ? [120] : targets.length === 2 ? [65, 175] : [41, 120, 199]
   return (
     <figure className="portrait-plate" data-portrait="receptors">
@@ -82,7 +82,7 @@ function Receptors({ name, targets }: { name: string, targets: string[] }) {
         <circle cx="98" cy="120" r="78" fill="none" stroke="currentColor" strokeWidth="6" strokeDasharray="1 11.25" opacity=".55" />
         <Seal x={98} y={120} label={name} tone="currentColor" radius={66} />
       </svg>
-      <figcaption>Lines identify receptor targets. They do not indicate potency or binding geometry.</figcaption>
+      <figcaption>{caption ?? 'Lines identify receptor targets. They do not indicate potency or binding geometry.'}</figcaption>
     </figure>
   )
 }

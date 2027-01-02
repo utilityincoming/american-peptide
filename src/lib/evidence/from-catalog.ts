@@ -1,6 +1,8 @@
 import { getPeptideBySlug, type Peptide } from '@/lib/peptides'
 import { getPk, halfLifeMidpoint } from '@/lib/pharmacokinetics'
 import { catalogVerification } from '@/lib/catalog-verification'
+import { isUnavailable } from '@/lib/compound-record'
+import { getCompoundRecord } from '@/lib/compound-records'
 import { molecularFormulaClaim, molecularWeightClaim } from './index'
 import {
   SCHEMA_VERSION,
@@ -36,6 +38,28 @@ export const CATALOG_RESEARCH_CURATED_AT = '2026-11-23'
 export { publishedPresetClaims, provenanceFromReconPresets, reconPresetFor, reconPresetClaims } from './recon-preset-claims'
 import { reconPresetFor, publishedPresetClaims } from './recon-preset-claims'
 
+/**
+ * Identity claims for a compound with no PubChem CID: the WHO INN formula and
+ * the FDA GSRS identifier. They do not stand in for the PubChem cross-check.
+ */
+function nomenclatureClaims(slug: string): Claim[] {
+  const record = getCompoundRecord(slug)
+  const unii = record?.identifiers?.find(item => item.label === 'UNII')
+  if (!record || !unii || isUnavailable(record.molecularFormula)) return []
+  const claim = (field: string, value: string, source_name: string, source_url: string): Claim => ({
+    field, value, tier: 'reference', freshness: 'current', estimate_kind: 'identity',
+    scope_note: SCOPE_NOTES.reference,
+    provenance: {
+      source_type: 'registry', source_name, source_url,
+      retrieved_at: record.lastVerified, method: 'registry lookup', schema_version: SCHEMA_VERSION,
+    },
+  })
+  return [
+    claim('molecular_formula', record.molecularFormula.value, 'WHO INN', record.molecularFormula.source),
+    claim('unii', unii.value, 'FDA GSRS', unii.source),
+  ]
+}
+
 /** Identity claims (molecular weight, formula) for a verified compound. */
 export function identityClaims(peptide: Pick<Peptide, 'slug'>): Claim[] {
   const rec = catalogVerification(getPeptideBySlug(peptide.slug))
@@ -44,6 +68,7 @@ export function identityClaims(peptide: Pick<Peptide, 'slug'>): Claim[] {
   const mf = molecularFormulaClaim(rec)
   if (mw) out.push(mw)
   if (mf) out.push(mf)
+  if (!rec) out.push(...nomenclatureClaims(peptide.slug))
   return out
 }
 

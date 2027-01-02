@@ -63,6 +63,10 @@ The comparison view at `/research-atlas/compare` combines 20 existing illustrate
 
 The highest registered phase filter uses the saved ClinicalTrials.gov records. It describes the available study records, not evidence quality, efficacy or approval. Mass bars share one linear scale. The molecular maps are independently fitted to their frames.
 
+## Maps without a PubChem CID
+
+`data/structures/enicepatide.sdf` is a V2000 file drawn from the structure named in WHO Recommended INN List 95 (C226H345FN48O67, 342 heavy atoms, 351 bonds). Run `node --experimental-strip-types scripts/atlas-maps.mjs data/structures --pending` to rebuild its map. The figure says "CID pending" and cites the PubChem substance record. It stays outside the atlas comparison set and never supports the Chemistry verified badge. Move it to the PubChem path once a CID exists, and check connectivity against the deposit.
+
 ## Catalog 2D structures
 
 The separate structure card uses the original 600 × 600 PubChem PNG from `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{CID}/PNG?image_size=600x600`. The CID filename under `public/structures` follows the verified catalog identity. Keep the reviewed Apelin-13 WebP and custom sequence diagrams separate. Live compound search can request structures outside the catalog.

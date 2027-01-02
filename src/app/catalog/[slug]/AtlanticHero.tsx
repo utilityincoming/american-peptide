@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import { molecularPortrait } from './MolecularPortrait'
+import { posterStudies } from './PosterStudies'
 import StudyCorrection from '@/components/StudyCorrection'
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, ChartNoAxesColumn, Info, Microscope } from 'lucide-react'
@@ -10,7 +12,7 @@ import { isUnavailable, type CompoundRecord } from '@/lib/compound-record'
 import type { CompoundView } from '@/lib/compound-presenter'
 import { catalogClaims, isLoadBearing } from '@/lib/evidence/from-catalog'
 
-type Introduction = {
+export type Introduction = {
   family: string
   summary: string
   study: string
@@ -1487,7 +1489,8 @@ export function MonographTitle({ intro, record, view, facts, verification, child
   if (!intro) return <div className="mx-auto max-w-6xl">{children}{verification}</div>
 
   const { slug, compoundingStatus } = record
-  const reading = readings.get(intro.pmid)
+  const poster = posterStudies.get(slug)
+  const reading = poster ?? readings.get(intro.pmid)
   const paper = record.pmids.items.find(item => item.pmid === intro.pmid)
   const approval = view.spec.find(row => row.key === 'approvalStatus')
   const policy = view.spec.find(row => row.key === 'compoundingStatus')
@@ -1506,10 +1509,10 @@ export function MonographTitle({ intro, record, view, facts, verification, child
     </dl>
   )
   const results = studyResults.get(intro.pmid)
-  const methods = studyMethods.get(intro.pmid)
-  const caption = reading && methods && figureTitles.get(slug)
-  const portrait = caption ? molecularPortrait(record, intro.pmid) : undefined
-  const source = 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
+  const methods = poster?.methods ?? studyMethods.get(intro.pmid)
+  const caption = poster?.caption ?? (reading && methods && figureTitles.get(slug))
+  const portrait = poster?.portrait ?? (caption ? molecularPortrait(record, intro.pmid) : undefined)
+  const source = poster?.source.href ?? 'https://pubmed.ncbi.nlm.nih.gov/' + intro.pmid + '/'
   const map = <MonographMap slug={slug} captionId="map-notes" interactive={Boolean(caption)} caption={caption} />
   return (
     <div className="mx-auto max-w-6xl" data-reader={caption ? slug : undefined} data-reading={reading ? 'featured' : undefined}>
@@ -1533,7 +1536,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           {caption && reading ? (
             <div className="study-reading" role="group" aria-label="Featured evidence">
               <div className="study-byline">
-                <span className="text-micro"><BookOpen size={16} aria-hidden /> Featured paper</span>
+                <span className="text-micro"><BookOpen size={16} aria-hidden /> Featured {poster ? 'poster' : 'paper'}</span>
                 <span>{reading.design}</span>
               </div>
               <p className="study-subject">{reading.subject}</p>
@@ -1549,7 +1552,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
                     {results ? results.map(([subject, observation]) => (
                       <span key={subject} className="study-result"><strong>{subject}</strong> {observation}</span>
                     )) : portrait?.note ?? reading.finding}{' '}
-                    <sup><a href={source} className="reader-ref" aria-label={'[1] Open cited paper on PubMed, PMID ' + intro.pmid}>[1]</a></sup>
+                    <sup><a href={source} className="reader-ref" aria-label={poster ? '[1] Open ' + poster.source.label : '[1] Open cited paper on PubMed, PMID ' + intro.pmid}>[1]</a></sup>
                   </dd>
                 </div>
                 <div className="study-limit">
@@ -1559,7 +1562,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
               </dl>
               <div className="study-citation">
                 <span>[1] {reading.citation}</span>
-                <a href={source} title={paper?.title}>{(portrait || results) && 'PubMed · '}PMID {intro.pmid} <ArrowUpRight size={15} aria-hidden /></a>
+                <a href={source} title={paper?.title}>{poster ? poster.source.label : <>{(portrait || results) && 'PubMed · '}PMID {intro.pmid}</>} <ArrowUpRight size={15} aria-hidden /></a>
               </div>
               <StudyCorrection pmid={intro.pmid} />
               <div className="journal-jumps">
@@ -1609,6 +1612,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
         <div>
           <p className="text-micro text-accent">US regulatory status</p>
           <p>{isUnavailable(compoundingStatus) ? compoundingStatus.reason : compoundingStatus.detail}</p>
+          {poster && <p>{poster.regulatory}</p>}
           {(slug === 'melanotan-2' || slug === 'll-37') && (
             <p>
               FDA lists {view.name} among withdrawn nominations and describes potential safety risks in its{' '}
@@ -1618,7 +1622,9 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           <div className="flex flex-wrap gap-x-4 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
             {approval?.source?.href && <a href={approval.source.href}>Drugs@FDA ↗</a>}
             {policy?.source?.href && <a href={policy.source.href}>{policy.source.label === 'FDA drug shortages' ? policy.source.label : policy.label + ' source'} ↗</a>}
+            {poster && <a href={poster.policy.href}>{poster.policy.label} ↗</a>}
           </div>
+          {poster && <p className="text-small text-ink-muted">Policy checked <time dateTime={record.lastVerified}>{record.lastVerified}</time></p>}
           {!isUnavailable(compoundingStatus) && compoundingStatus.asOf && (
             <p className="text-small text-ink-muted">Policy checked <time dateTime={compoundingStatus.asOf}>{compoundingStatus.asOf}</time></p>
           )}
@@ -1628,6 +1634,7 @@ export function MonographTitle({ intro, record, view, facts, verification, child
           {slug === 'nad-plus' && <p>PubChem CID 5892 represents nadide. Other protonation states have different charges and masses.</p>}
           {!caption && <p><MapNotes slug={slug} inline /></p>}
           {mapSlugs.has(slug) && <MapCollections slug={slug} />}
+          {poster && <p>This map is outside the atlas comparison set until PubChem assigns a CID. <Link className="reference-link" href="/research-atlas/collections/incretins">Incretin maps →</Link></p>}
         </div>
       </div>
       <div className="atlantic-footer">

@@ -74,10 +74,12 @@ function attributionFooter(canonical: string): string {
   ].join('\n')
 }
 
-function faqBlock(faqs: { q: string; a: string }[]): string[] {
+function faqBlock(faqs: NonNullable<Peptide['faqs']>): string[] {
   const lines: string[] = []
   for (const f of faqs) {
     lines.push(`### ${f.q}`, '', f.a, '')
+    if (f.basis) lines.push(`Evidence: ${f.basis}`, '')
+    if (f.sources?.length) lines.push(`Sources: ${f.sources.map(s => `[${s.label}](<${s.href}>)`).join(', ')}`, '')
   }
   return lines
 }

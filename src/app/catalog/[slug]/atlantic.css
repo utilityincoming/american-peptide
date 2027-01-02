@@ -416,7 +416,7 @@ html.light .monograph > .atlantic-hero:has([data-reader]) {
   box-shadow: inset 0 0 0 1px var(--reader-rule);
   border-radius: .5rem;
 }
-:is([data-reader="semaglutide"], [data-reader="tirzepatide"], [data-reader="retatrutide"], [data-reader="cagrilintide"], [data-reader="liraglutide"]) .monograph-map svg[role="img"] path { vector-effect: non-scaling-stroke; stroke-width: 1.18px; }
+:is([data-reader="semaglutide"], [data-reader="tirzepatide"], [data-reader="retatrutide"], [data-reader="cagrilintide"], [data-reader="liraglutide"], [data-reader="enicepatide"]) .monograph-map svg[role="img"] path { vector-effect: non-scaling-stroke; stroke-width: 1.18px; }
 [data-reader] .monograph-map .map-legend { padding: .4rem 0 .8rem; border-bottom: 1px solid var(--reader-rule); }
 [data-reader] .map-legend button { border-radius: .35rem; }
 .journal-caption { color: var(--reader-muted); padding: .85rem 0 1rem; font-size: .94rem; line-height: 1.5; text-wrap: pretty; }

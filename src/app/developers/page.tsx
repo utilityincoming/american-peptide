@@ -7,8 +7,8 @@ import { SITE_SHARE_IMAGE } from '@/lib/share-image'
 
 import example from './catalog.generated.json'
 
-if (CATALOG_COUNT !== 116) {
-  throw new Error(`Expected 116 listed catalog records, found ${CATALOG_COUNT}. Review the release before building.`)
+if (CATALOG_COUNT !== 117) {
+  throw new Error(`Expected 117 listed catalog records, found ${CATALOG_COUNT}. Review the release before building.`)
 }
 
 const SITE = 'https://americanpeptide.com'

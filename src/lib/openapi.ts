@@ -297,7 +297,15 @@ export function openApiSpec() {
         Faq: {
           type: 'object',
           required: ['q', 'a'],
-          properties: { q: { type: 'string' }, a: { type: 'string' } },
+          properties: {
+            q: { type: 'string' },
+            a: { type: 'string' },
+            basis: { type: 'string', description: 'Evidence tier and source format behind the answer' },
+            sources: {
+              type: 'array',
+              items: { type: 'object', properties: { label: { type: 'string' }, href: { type: 'string' } } },
+            },
+          },
         },
         Peptide: {
           type: 'object',

@@ -8,6 +8,10 @@ import StabilityNote from '@/components/StabilityNote'
 import { inspectSequence } from '@/lib/sequence-visualizer'
 import ReturnTrail from '@/components/atlas/ReturnTrail'
 import { MonographTitle, introductions } from './AtlanticHero'
+import { posterStudies } from './PosterStudies'
+import * as Enicepatide from './EnicepatideModules'
+import { sources as enicepatideSources } from '@/lib/enicepatide'
+import { hasPendingMap } from '@/lib/map-entries'
 import { MapCollections, MonographMap, RelatedStructures } from '@/components/graphics/MonographMap'
 import { formulaParts } from '@/lib/chemical-formula'
 import { mapSlugs } from '@/lib/map-comparison'
@@ -154,7 +158,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const record = recordOf(peptide.slug)
   const view = presentCompound(record)
   const art = monographArt(peptide)
-  const hasMap = mapSlugs.has(peptide.slug)
+  const inAtlas = mapSlugs.has(peptide.slug)
+  const hasMap = inAtlas || hasPendingMap(peptide.slug)
+  const enicepatide = peptide.slug === 'enicepatide'
   const atlasSlug = hasAtlasFigures(peptide.slug) ? peptide.slug : null
   const incretin = incretinFor(peptide.slug)
   const approval = view.spec.find(row => row.key === 'approvalStatus')
@@ -179,7 +185,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
   const areas = getAreasForPeptide(peptide)
   const latest = await getLatestResearch(peptide)
   // Fall back to listed registry entries when the live feed is empty.
-  const recentTrials = latest.trials.length > 0 || !incretin ? latest.trials : view.trials.groups
+  const recentTrials = latest.trials.length > 0 || !(incretin || enicepatide) ? latest.trials : view.trials.groups
     .flatMap(group => group.trials)
     .sort((a, b) => b.nctId.localeCompare(a.nctId))
     .slice(0, 3)
@@ -298,6 +304,10 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       { label: 'Elabela, another endogenous APJ agonist', href: '/catalog/elabela' },
     )
   }
+  if (enicepatide) {
+    const { inn95, inn133, gsrs, sid, paper, poster, slides } = enicepatideSources
+    references.push(inn95, inn133, gsrs, sid, paper, poster, slides)
+  }
   const pubmedSearch = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(peptide.name)}`
   const trialSearch = `https://clinicaltrials.gov/search?term=${encodeURIComponent(peptide.name)}`
   references.push(
@@ -305,7 +315,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { label: 'ClinicalTrials.gov search', href: trialSearch },
   )
 
-  const intro = introductions.get(slug)
+  const intro = introductions.get(slug) ?? posterStudies.get(slug)?.intro
   const hasSequence = !!inspectSequence(peptide.sequence, false)
   const sections = incretin ? [
     { id: 'identity', label: 'Sequence, structure & mass' },
@@ -326,11 +336,13 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
     { id: 'references', label: 'Further reading' },
   ] : [
     { id: 'identity', label: hasSequence ? 'Sequence & mass' : 'Structure & mass' },
+    ...(enicepatide ? [{ id: 'how-it-compares', label: 'Nearest neighbor' }] : []),
     { id: 'overview', label: 'Overview' },
     { id: 'compare-research', label: 'Compare research on ' + peptide.name },
     { id: 'specification', label: 'Specification' },
     ...(peptide.mechanism ? [{ id: 'mechanism', label: 'Mechanism' }] : []),
     ...(peptide.keyResearch?.length ? [{ id: 'evidence', label: 'Evidence' }] : []),
+    ...(enicepatide ? Enicepatide.sections : []),
     { id: 'production', label: 'Production' },
     ...(peptide.faqs?.length ? [{ id: 'questions', label: 'Questions' }] : []),
     ...(peptide.researchReference ? [{ id: 'sources', label: 'Product records' }] : []),
@@ -441,7 +453,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 loadBearing={isLoadBearing}
                 className="mt-4"
               />
-              {hasMap && !intro && <MapCollections slug={peptide.slug} />}
+              {inAtlas && !intro && <MapCollections slug={peptide.slug} />}
             </div>
             <div className={incretin ? 'min-w-0 self-center border-t-[3px] border-accent bg-surface p-3 shadow-sm sm:p-6' : 'min-w-0'}>
               {incretin && <p className="mb-3 text-micro text-accent">Compound identity</p>}
@@ -506,7 +518,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
           </div>
           <ResidueInspectionProvider key={peptide.slug}>
             <SequencePropertyStrip
-              grid={incretin ? sequenceGrid(incretin.slug) : undefined}
+              grid={incretin || enicepatide ? sequenceGrid(peptide.slug) : undefined}
               cTerm={peptide.slug === 'retatrutide' ? view.spec.find(row => row.key === 'cTerm')?.display : undefined} showProjection sequence={peptide.sequence} features={peptide.syntheticFeatures} structureHref="#monograph-structure" />
             <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
               <CompoundStructureCard inlineOnly
@@ -544,6 +556,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                   )}
                 </dl>
               )}
+              {enicepatide && <Enicepatide.Numbering />}
               {registry && (verification || differentForm) && (
                 <div className="mt-5 border-t border-hairline pt-4">
                   <div className="mb-2 flex items-center gap-2">
@@ -624,6 +637,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
       </section>
 
       {incretin && <IncretinOverview current={incretin} />}
+      {enicepatide && <Enicepatide.NearestNeighbor />}
 
       {/* ── Body grid ── */}
       <section>
@@ -661,7 +675,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 {(peptide.slug === 'thymosin-beta-4' || peptide.slug === 'tb-500') && (
                   <Link className="reference-link mt-3" href="/thymosin-beta-4">How thymosin β4 differs from the TB-500 fragment</Link>
                 )}
-                {hasMap && <RelatedStructures slug={peptide.slug} />}
+                {inAtlas && <RelatedStructures slug={peptide.slug} />}
               </div>
               <CompoundDossier view={view} compare={compareRows} embedded />
             </div>
@@ -680,7 +694,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
 
             {peptide.mechanism && (
               <Block id="mechanism" title="Mechanism">
-                {atlasSlug ? <AtlasMechanism slug={atlasSlug} name={peptide.name} /> : <PathwayDiagram peptide={peptide} />}
+                {atlasSlug ? <AtlasMechanism slug={atlasSlug} name={peptide.name} /> : enicepatide ? <Enicepatide.Mechanism /> : <PathwayDiagram peptide={peptide} />}
                 <p className="text-body text-ink-muted">
                   {peptide.mechanism}
                 </p>
@@ -690,7 +704,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
             {peptide.keyResearch && peptide.keyResearch.length > 0 && (
               <Block id="evidence" title="Key research findings">
                 {atlasSlug && <AtlasEvidence record={record} />}
-                {evidenceCompound ? (
+                {enicepatide ? <Enicepatide.EvidenceCards /> : evidenceCompound ? (
                   <ResearchFindings
                     compound={evidenceCompound}
                     findings={peptide.keyResearch}
@@ -723,6 +737,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                 </section>
               </>
             )}
+
+            {enicepatide && <><Enicepatide.Estimands /><Enicepatide.Safety /><Enicepatide.Pipeline /></>}
 
             {/* Per-peptide "born here" story — ties the synthesis pipeline to this molecule */}
             <PeptideStory peptide={peptide} />
@@ -893,7 +909,9 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
-            {incretin && (
+            {enicepatide && <Enicepatide.Literature />}
+
+            {(incretin || enicepatide) && (
               <Block id="reconstitution" title={`${peptide.name} reconstitution`}>
                 <p className="text-small text-ink-faint">
                   For laboratory calculations, use the documented peptide mass in milligrams.
@@ -923,6 +941,7 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
                       <p className="pb-4 text-body text-ink-muted">
                         {f.a}
                       </p>
+                      {f.basis && <p className="pb-2 text-small text-ink-muted"><strong>Evidence.</strong> {f.basis}</p>}
                       {f.sources && (
                         <div className="flex flex-wrap gap-x-4 pb-4 text-small">
                           {f.sources.map(source => (
@@ -966,7 +985,8 @@ export default async function PeptideDetailPage({ params }: RouteParams) {
               </Block>
             )}
 
-            {(incretin || related.length > 0) && (
+            {enicepatide && <Enicepatide.RelatedMaps />}
+            {!enicepatide && (incretin || related.length > 0) && (
               <Block id="related" title="Related peptides">
                 {incretin && (
                   <div className="flex flex-wrap gap-x-3 text-small text-accent underline [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">

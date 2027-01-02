@@ -4,6 +4,7 @@ import type { SpecRow } from '@/lib/compound-presenter'
 import { evidenceSnapshot } from '@/lib/evidence-snapshot'
 import { profileCorrections } from '@/lib/profile-history'
 import { introductions, readings } from './AtlanticHero'
+import { posterStudies } from './PosterStudies'
 
 const link = 'inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline'
 
@@ -16,7 +17,8 @@ export default function ProfileReview({ record, approval, hasFindings }: {
   const { citations, studies, pubmed, registry, verified, overdue } = evidenceSnapshot(record)
   const correction = profileCorrections.get(slug)
   const pmid = introductions.get(slug)?.pmid
-  const paper = pmid && readings.get(pmid)
+  const poster = posterStudies.get(slug)
+  const paper = poster ?? (pmid && readings.get(pmid))
   const antibody = slug === 'apitegromab'
 
   return (
@@ -40,7 +42,9 @@ export default function ProfileReview({ record, approval, hasFindings }: {
             ) : paper ? (
               <>
                 <p className="mt-2 text-ink-muted">{paper.limit}</p>
-                <a href={'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'} className={link}>Read the featured paper · PMID {pmid} ↗</a>
+                {poster
+                  ? <a href={poster.source.href} className={link}>Open the featured poster · {poster.source.label} ↗</a>
+                  : <a href={'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/'} className={link}>Read the featured paper · PMID {pmid} ↗</a>}
               </>
             ) : (
               <p className="mt-2 text-ink-muted">

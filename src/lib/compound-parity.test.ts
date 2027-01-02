@@ -212,7 +212,8 @@ describe('JSON ↔ .md ↔ JSON-LD byte identity (all slugs, over the .md HTTP h
         const field = record[f.key]
         const cell = mdCell(md, f.label)
         if (isUnavailable(field)) {
-          expect(cell, `${slug}.${f.key} md`).toBe(UNAVAILABLE_TEXT)
+          expect(cell, `${slug}.${f.key} md`).toBe(
+            f.key === 'pubchemCid' && slug === 'enicepatide' ? 'None (CID pending)' : UNAVAILABLE_TEXT)
           expect(f.ld(ld), `${slug}.${f.key} JSON-LD`).toBeUndefined()
           continue
         }

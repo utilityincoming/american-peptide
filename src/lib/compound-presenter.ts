@@ -160,7 +160,10 @@ export function presentCompound(record: CompoundRecord): CompoundView {
   type Field = NonNullable<CompoundRecord[FieldKey]>
   const row = (key: FieldKey, label: string, field: Field, display: (f: never) => string, opts: { mono?: boolean; href?: (f: never) => string | undefined; value?: (f: never) => string } = {}) => {
     if (isUnavailable(field)) {
-      spec.push({ key, label, display: UNAVAILABLE_TEXT, unavailable: true, mono: false, footnote: note(field.note ? `${field.reason} ${field.note}` : field.reason) })
+      // A deposited substance with no compound page is a gap at PubChem, not a secret.
+      const pending = key === 'pubchemCid' && record.identifiers?.some(item => item.label === 'PubChem substance')
+      const display = pending ? 'None (CID pending)' : UNAVAILABLE_TEXT
+      spec.push({ key, label, display, unavailable: true, mono: false, footnote: note(field.note ? `${field.reason} ${field.note}` : field.reason) })
       return
     }
     const f = field as never

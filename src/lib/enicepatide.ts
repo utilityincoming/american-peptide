@@ -2,7 +2,7 @@
 //
 // Most clinical results for this compound come from a congress poster and
 // company releases, so the source format travels with every figure here. The
-// page, its FAQ and the .md twin all read this file. Identifiers, approval,
+// page and the catalog FAQ read this file. Identifiers, approval,
 // trials and literature live in data/compounds/enicepatide.json.
 //
 // Dose labels name trial arms. They are never presented as a protocol.
@@ -25,8 +25,7 @@ export const sources = {
   drugsAtFda: { label: 'Drugs@FDA search', href: 'https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22ENICEPATIDE%22&limit=50' },
   fdaGlp1: { label: 'FDA unapproved GLP-1 statement', href: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss' },
   wada: { label: 'WADA Prohibited List', href: 'https://www.wada-ama.org/en/prohibited-list' },
-  tirzepatide: { label: 'Willard et al. 2020 · JCI Insight', href: 'https://doi.org/10.1172/jci.insight.140532' },
-  supplier: { label: 'MedChemExpress HY-P11237', href: 'https://www.medchemexpress.com/ct-388.html' },
+  tirzepatide: { label: 'JCI Insight 2020 · PMID 32730231', href: 'https://pubmed.ncbi.nlm.nih.gov/32730231/' },
 } as const
 
 export type SourceKey = keyof typeof sources
@@ -194,14 +193,14 @@ export const timeline: { when: string; text: string; source: { label: string; hr
   { when: 'May 2024', text: 'Phase 1b weight results announced.', source: sources.phase1b },
   { when: 'Jan 2026', text: 'Phase 2 obesity topline announced.', source: sources.obesity },
   { when: 'Mar 2026', text: 'ENITH-1 and ENITH-2 begin.', source: study('NCT07351045') },
+  { when: 'May 2026', text: 'ZYNERGY registers enicepatide with petrelintide, Zealand and Roche’s amylin analog.', source: study('NCT07589686') },
   { when: 'Jun 2026', text: 'Full Phase 2 obesity results presented at ADA.', source: sources.poster },
   { when: 'Sep 2026', text: 'Phase 2 type 2 diabetes topline announced.', source: sources.diabetes },
-  { when: '2026', text: 'ZYNERGY registers enicepatide with petrelintide, Zealand and Roche’s amylin analog.', source: study('NCT07589686') },
   { when: 'Dec 2026', text: 'A cardiovascular outcomes trial (Enith-MACE) and an open-label trial against tirzepatide (ENI-SPIRE-2) begin.', source: study('NCT07918846') },
   { when: '2028', text: 'Registry primary completion dates for ENITH-1 (March) and ENITH-2 (August). Sponsors often revise these.', source: study('NCT07351058'), planned: true },
 ]
 
-export const notations = [
+export const notations: { system: string; count: string; cap: string; sites: string; source?: { label: string; href: string } }[] = [
   {
     system: 'WHO INN (authoritative)',
     count: '38 positions',
@@ -214,7 +213,6 @@ export const notations = [
     count: 'Cap written as one unit, {3′CN,2′F-phenylisobutyric-βAla}, before 37 residues',
     cap: '3′-cyano, 2′-fluoro on the same ring',
     sites: 'No position numbers printed',
-    source: sources.supplier,
   },
 ]
 
@@ -300,3 +298,7 @@ export const questions: SourcedQuestion[] = [
     sources: [sources.wada, sources.drugsAtFda],
   },
 ]
+
+/** A signed figure with a true minus sign and one decimal. */
+export const points = (value: number) => (value < 0 ? '−' : '') + Math.abs(value).toFixed(1)
+export const interval = ([low, high]: [number, number]) => points(low) + ' to ' + points(high)
