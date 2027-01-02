@@ -183,7 +183,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={!canSend}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Send message
           <ArrowRight className="h-4 w-4" />
