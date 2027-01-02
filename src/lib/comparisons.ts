@@ -1,4 +1,5 @@
 import { pairKey } from './comparison-ids'
+import { arms, points } from './enicepatide'
 import { analyses, percent, trialCaption } from './estimands'
 import { getPeptideBySlug } from './peptides'
 
@@ -98,6 +99,19 @@ function weightTrial(slug: string, name: string): CompareTrial {
 function weightSummary(slug: string) {
   const study = analyses[slug]
   return percent(study.rows[1].value) + ' (' + trialCaption(study) + ')'
+}
+
+// Enicepatide's published mean is an efficacy estimate, while the approved drugs lead with the
+// analysis that counts people who stopped. Give both for each, so neither looks better by method.
+const topArm = arms[arms.length - 1]
+const enicepatideWeight = points(topArm.efficacy) + '% efficacy estimand; ' + points(topArm.regimen!.diff)
+  + ' points vs placebo, treatment-regimen estimand (Phase 2 poster · ' + topArm.label + ' · 48 weeks)'
+
+function weightBothWays(slug: string) {
+  const study = analyses[slug]
+  const [efficacy, featured] = study.rows
+  return percent(efficacy.value) + ' efficacy estimand; ' + percent(featured.value) + ' vs ' + percent(featured.placebo)
+    + ' placebo, ' + study.featuredAnalysis + ' estimand (' + trialCaption(study) + ')'
 }
 
 // Figures from the Glemway label, Table 3. The paper's treatment-policy analysis gives
@@ -1155,7 +1169,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Chain length', a: '38 amino acids', b: '39 amino acids' },
       massRow('enicepatide', 'tirzepatide'),
       { dim: 'Approval status', a: 'Investigational (Phase 3)', b: 'FDA approved (Mounjaro 2022 · Zepbound 2023)' },
-      { dim: 'Mean weight change in separate trials', a: '−22.7% (Phase 2 · 24 mg · 48 weeks, efficacy estimand, poster)', b: weightSummary('tirzepatide') },
+      { dim: 'Mean weight change in separate trials', a: enicepatideWeight, b: weightBothWays('tirzepatide') },
       { dim: 'PubChem record', a: 'CID pending · SID 518139746', b: 'Compound record on file' },
     ],
     proseSections: [
@@ -1176,7 +1190,7 @@ export const COMPARISONS: Comparison[] = [
         endpoint: 'Mean body-weight change (efficacy estimand)',
         result: '−22.7% vs −0.2% (placebo)',
         note: 'ADA 2026 congress poster 2813-LB, with no journal publication as of 2027-01-02. The treatment-regimen difference versus placebo was 18.3 points (95% CI 14.9 to 21.6). Weight was still falling at week 48.',
-        estimatesHref: '/catalog/enicepatide',
+        estimatesHref: '/catalog/enicepatide#estimands',
       },
       weightTrial('tirzepatide', 'Tirzepatide'),
     ],
@@ -1188,7 +1202,7 @@ export const COMPARISONS: Comparison[] = [
     },
     faqs: [
       { q: 'What is the difference between enicepatide and tirzepatide?', a: 'Both activate GIP and GLP-1 receptors. Residues 2–38 of enicepatide match residues 3–39 of tirzepatide, including the C20 fatty diacid. Enicepatide has 38 residues and favors GLP-1R in cell assays. Tirzepatide has 39 residues and favors GIPR. Tirzepatide is FDA-approved. Enicepatide is not.' },
-      { q: 'Which produces more weight loss?', a: 'No head-to-head obesity trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. SURMOUNT-1 reported −20.9% with tirzepatide 15 mg at 72 weeks under the treatment-regimen estimand. Those figures come from separate trials and cannot be ranked. NCT07889648 compares the two drugs in type 2 diabetes, with HbA1c as the primary outcome.' },
+      { q: 'Which produces more weight loss?', a: 'No head-to-head obesity trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. On the same kind of estimate, SURMOUNT-1 reported −22.5% with tirzepatide 15 mg at 72 weeks. Counting people who stopped, enicepatide was 18.3 points ahead of placebo, and tirzepatide averaged −20.9% against −3.1%. Those figures come from separate trials and cannot be ranked. NCT07889648 compares the two drugs in type 2 diabetes, with HbA1c as the primary outcome.' },
       { q: 'Is enicepatide approved?', a: 'No. Enicepatide is investigational and in Phase 3. Tirzepatide is FDA-approved as Mounjaro and Zepbound.' },
       { q: 'Why does enicepatide have no PubChem CID?', a: 'PubChem holds an FDA-deposited substance record (SID 518139746) and no compound record. The Chemistry verified badge stays withheld until a CID exists. The formula comes from the WHO INN lists.' },
     ],
@@ -1236,7 +1250,7 @@ export const COMPARISONS: Comparison[] = [
       { dim: 'Chain length', a: '38 amino acids', b: '31 amino acids' },
       massRow('enicepatide', 'semaglutide'),
       { dim: 'Approval status', a: 'Investigational (Phase 3)', b: 'FDA approved (Ozempic 2017 · Wegovy 2021)' },
-      { dim: 'Mean weight change in separate trials', a: '−22.7% (Phase 2 · 24 mg · 48 weeks, efficacy estimand, poster)', b: weightSummary('semaglutide') },
+      { dim: 'Mean weight change in separate trials', a: enicepatideWeight, b: weightBothWays('semaglutide') },
       { dim: 'PubChem record', a: 'CID pending · SID 518139746', b: 'Compound record on file' },
     ],
     proseSections: [
@@ -1257,7 +1271,7 @@ export const COMPARISONS: Comparison[] = [
         endpoint: 'Mean body-weight change (efficacy estimand)',
         result: '−22.7% vs −0.2% (placebo)',
         note: 'ADA 2026 congress poster 2813-LB, with no journal publication as of 2027-01-02. The treatment-regimen difference versus placebo was 18.3 points (95% CI 14.9 to 21.6). Weight was still falling at week 48.',
-        estimatesHref: '/catalog/enicepatide',
+        estimatesHref: '/catalog/enicepatide#estimands',
       },
       weightTrial('semaglutide', 'Semaglutide'),
     ],
@@ -1269,7 +1283,7 @@ export const COMPARISONS: Comparison[] = [
     },
     faqs: [
       { q: 'What is the difference between enicepatide and semaglutide?', a: 'Semaglutide activates only the GLP-1 receptor. Enicepatide activates GLP-1 and GIP receptors and was designed to favor cAMP signaling over β-arrestin-2. Semaglutide is FDA-approved. Enicepatide is investigational.' },
-      { q: 'Which produces more weight loss?', a: 'No head-to-head obesity trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. STEP 1 reported −14.9% with semaglutide 2.4 mg at 68 weeks under the treatment-policy estimand. Those figures come from separate trials and cannot be ranked. NCT07988188 compares the two drugs in type 2 diabetes, with HbA1c as the primary outcome.' },
+      { q: 'Which produces more weight loss?', a: 'No head-to-head obesity trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. On the same kind of estimate, STEP 1 reported −16.9% with semaglutide 2.4 mg at 68 weeks. Counting people who stopped, enicepatide was 18.3 points ahead of placebo, and semaglutide averaged −14.9% against −2.4%. Those figures come from separate trials and cannot be ranked. NCT07988188 compares the two drugs in type 2 diabetes, with HbA1c as the primary outcome.' },
       { q: 'Is enicepatide approved?', a: 'No. Enicepatide is investigational and in Phase 3. Semaglutide is FDA-approved as Ozempic, Wegovy, and Rybelsus.' },
       { q: 'Why does enicepatide have no PubChem CID?', a: 'PubChem holds an FDA-deposited substance record (SID 518139746) and no compound record. The Chemistry verified badge stays withheld until a CID exists.' },
     ],

@@ -77,12 +77,12 @@ export function NearestNeighbor() {
         <Table caption="Receptors, signaling, weight results and status"
           head={['Compound', 'Receptors', 'Signal bias', 'Largest weight result', 'Status']}
           rows={[
-            ['Enicepatide', 'GIP and GLP-1', 'cAMP-biased. β-arrestin-2 about 4% at GLP-1R and 28% at GIPR', `CT388-103 · ${points(arms[arms.length - 1].efficacy)}% at 48 weeks (highest arm, efficacy estimand, congress poster)`, 'Investigational · Phase 3'],
+            ['Enicepatide', 'GIP and GLP-1', 'cAMP-biased. β-arrestin-2 about 4% at GLP-1R and 28% at GIPR', `CT388-103 · ${points(arms[arms.length - 1].efficacy)}% at 48 weeks (highest arm, efficacy estimand, congress poster). Counting people who stopped, ${points(arms[arms.length - 1].regimen!.diff)} points vs placebo`, 'Investigational · Phase 3'],
             ...peers.map(p => [<Link key={p.slug} className={link} href={'/catalog/' + p.slug}>{p.name}</Link>, p.receptors, bias[p.slug], p.trial.includes('estimate') ? p.trial : `${p.trial} (${p.arm}, ${p.strategy} estimate)`, p.status]),
           ]} />
-        <p className="text-ink-muted">Each result comes from a different trial, population and length of treatment, so the rows cannot be ranked. No head-to-head trial of enicepatide has reported. Roche has registered two in type 2 diabetes, against tirzepatide (<a className="text-accent underline" href={trialHref('NCT07889648')}>NCT07889648</a>) and semaglutide (<a className="text-accent underline" href={trialHref('NCT07988188')}>NCT07988188</a>).</p>
+        <p className="text-ink-muted">Each result comes from a different trial, population and length of treatment, so the rows cannot be ranked. Efficacy estimates assume everyone stayed on treatment and run higher than the other kind. No head-to-head trial of enicepatide has reported. Roche has registered two in type 2 diabetes, against tirzepatide (<a className="text-accent underline" href={trialHref('NCT07889648')}>NCT07889648</a>) and semaglutide (<a className="text-accent underline" href={trialHref('NCT07988188')}>NCT07988188</a>).</p>
         <div className="flex flex-wrap gap-x-5">
-          {peers.map(p => <Link key={p.slug} className={link} href={comparisonHref(['enicepatide', p.slug])}>Enicepatide vs {p.name}</Link>)}
+          {peers.map(p => <Link key={p.slug} className={link} href={p.slug === 'retatrutide' ? comparisonHref(['enicepatide', p.slug]) : '/compare/enicepatide-vs-' + p.slug}>Enicepatide vs {p.name}</Link>)}
           <Source {...sources.paper} />
           <Source {...sources.tirzepatide} />
         </div>

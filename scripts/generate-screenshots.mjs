@@ -35,9 +35,9 @@ const PORT = await new Promise((resolve, reject) => {
 const BASE = `http://localhost:${PORT}`
 
 const SHOTS = [
-  { file: 'screenshot-wide-home.png', url: '/', w: 1920, h: 1080 },
-  { file: 'screenshot-narrow-home.png', url: '/', w: 1080, h: 1920 },
-  { file: 'screenshot-narrow-catalog.png', url: '/catalog', w: 1080, h: 1920 },
+  { file: 'screenshot-wide-home.png', url: '/', w: 1920, h: 1080, scale: 1 },
+  { file: 'screenshot-narrow-home.png', url: '/', w: 1080, h: 1920, scale: 3 },
+  { file: 'screenshot-narrow-catalog.png', url: '/catalog', w: 1080, h: 1920, scale: 3 },
 ]
 
 async function waitForServer(url, tries = 40) {
@@ -53,7 +53,7 @@ async function waitForServer(url, tries = 40) {
 
 // Serve the existing production build on its own (free) port. Keep stderr so a
 // startup failure is visible instead of silently hanging.
-const server = spawn('npx', ['next', 'start', '-p', String(PORT)], {
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(PORT)], {
   cwd: root,
   stdio: ['ignore', 'ignore', 'inherit'],
   env: { ...process.env, PORT: String(PORT) },
@@ -71,8 +71,8 @@ try {
   browser = await chromium.launch()
   for (const s of SHOTS) {
     const page = await browser.newPage({
-      viewport: { width: s.w, height: s.h },
-      deviceScaleFactor: 1,
+      viewport: { width: s.w / s.scale, height: s.h / s.scale },
+      deviceScaleFactor: s.scale,
     })
     await page.goto(BASE + s.url, { waitUntil: 'load', timeout: 60000 })
     // Wait until a real stylesheet has applied — a cold production server can
@@ -96,10 +96,9 @@ try {
     // Dismiss the research-use consent modal if it is showing.
     try {
       const btn = page.getByRole('button', { name: /I understand/i })
-      if (await btn.isVisible({ timeout: 2500 })) {
-        await btn.click()
-        await page.waitForTimeout(600)
-      }
+      await btn.waitFor({ timeout: 4000 }) // isVisible() returns at once and can miss it
+      await btn.click()
+      await page.waitForTimeout(600)
     } catch {}
     await page.waitForTimeout(1200)
     const buf = await page.screenshot()

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Enicepatide comparisons now give both weight estimates for each drug. They had set enicepatide's efficacy estimate beside the lower estimates that count people who stopped treatment, which made it look further ahead.
+- Comparison guides fit both compounds in the summary table on phones. The second column used to sit off screen.
+- Play Store and install-prompt screenshots now show the phone and tablet layouts. They had captured the desktop layout shrunk to phone size.
 - Enicepatide comparison evidence panels now list GLP-1R and GIP-R. The tirzepatide pair shares both receptors; the semaglutide pair shares GLP-1R.
 - Enicepatide comparison pages now describe NCT07889648 and NCT07988188 as type 2 diabetes HbA1c trials. Those studies will not rank the Phase 2 obesity poster against SURMOUNT-1 or STEP 1.
 - About, `/research`, the research-use gate, the contact form, and leftover tool controls now use Atlantic action colours in place of mint fills.

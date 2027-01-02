@@ -39,3 +39,19 @@ it('keeps the Phase 2 poster figures off a journal-trial footing', () => {
     expect(card.pmid).toBeUndefined()
   }
 })
+
+it('gives both estimands for both drugs, so neither looks better by method', () => {
+  for (const [slug, efficacy, featured] of [
+    ['enicepatide-vs-tirzepatide', '−22.5%', '−20.9% vs −3.1%'],
+    ['enicepatide-vs-semaglutide', '−16.9%', '−14.9% vs −2.4%'],
+  ]) {
+    const c = getComparison(slug)!
+    const row = c.atAGlance.find(item => item.dim === 'Mean weight change in separate trials')!
+    expect(row.a).toContain('−22.7% efficacy estimand')
+    expect(row.a).toContain('−18.3 points vs placebo, treatment-regimen estimand')
+    expect(row.b).toContain(efficacy + ' efficacy estimand')
+    expect(row.b).toContain(featured)
+    const answer = c.faqs.find(item => item.q === 'Which produces more weight loss?')!.a
+    for (const figure of ['−22.7%', '18.3 points', efficacy]) expect(answer).toContain(figure)
+  }
+})
