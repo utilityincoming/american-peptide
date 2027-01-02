@@ -28,16 +28,17 @@ const PORT = await new Promise((resolve, reject) => {
 })
 const BASE = `http://localhost:${PORT}`
 
+// Keep the compound page an FDA-approved drug: this art sits in a public store listing.
 const PHONE = [
   { file: 'play-assets/screenshots/1-home.png', url: '/', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/screenshots/2-catalog.png', url: '/catalog', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/screenshots/3-reconstitution-calculator.png', url: '/tools/reconstitution-calculator', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/screenshots/4-coa-decoder.png', url: '/tools/coa-decoder', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/screenshots/5-research-agent.png', url: '/research', w: 1080, h: 2160, scale: 3 },
-  { file: 'play-assets/screenshots/6-peptide-detail.png', url: '/catalog/enicepatide', w: 1080, h: 2160, scale: 3 },
+  { file: 'play-assets/screenshots/6-peptide-detail.png', url: '/catalog/semaglutide', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/store-screenshots/1-trust.png', url: '/', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/store-screenshots/2-catalog.png', url: '/catalog', w: 1080, h: 2160, scale: 3 },
-  { file: 'play-assets/store-screenshots/3-depth.png', url: '/catalog/enicepatide', w: 1080, h: 2160, scale: 3 },
+  { file: 'play-assets/store-screenshots/3-depth.png', url: '/catalog/semaglutide', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/store-screenshots/4-calculator.png', url: '/tools/reconstitution-calculator', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/store-screenshots/5-coa.png', url: '/tools/coa-decoder', w: 1080, h: 2160, scale: 3 },
   { file: 'play-assets/store-screenshots/6-agent.png', url: '/research', w: 1080, h: 2160, scale: 3 },
@@ -46,7 +47,7 @@ const PHONE = [
 const TABLET7 = [
   { file: 'play-assets/store-screenshots-tablet7/1-trust.png', url: '/', w: 1600, h: 2400, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet7/2-catalog.png', url: '/catalog', w: 1600, h: 2400, scale: 2 },
-  { file: 'play-assets/store-screenshots-tablet7/3-depth.png', url: '/catalog/enicepatide', w: 1600, h: 2400, scale: 2 },
+  { file: 'play-assets/store-screenshots-tablet7/3-depth.png', url: '/catalog/semaglutide', w: 1600, h: 2400, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet7/4-calculator.png', url: '/tools/reconstitution-calculator', w: 1600, h: 2400, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet7/5-coa.png', url: '/tools/coa-decoder', w: 1600, h: 2400, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet7/6-agent.png', url: '/research', w: 1600, h: 2400, scale: 2 },
@@ -55,7 +56,7 @@ const TABLET7 = [
 const TABLET10 = [
   { file: 'play-assets/store-screenshots-tablet10/1-overview.png', url: '/', w: 2000, h: 3000, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet10/2-catalog.png', url: '/catalog', w: 2000, h: 3000, scale: 2 },
-  { file: 'play-assets/store-screenshots-tablet10/3-depth.png', url: '/catalog/enicepatide', w: 2000, h: 3000, scale: 2 },
+  { file: 'play-assets/store-screenshots-tablet10/3-depth.png', url: '/catalog/semaglutide', w: 2000, h: 3000, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet10/4-design-lab.png', url: '/tools/design-lab', w: 2000, h: 3000, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet10/5-beta-calc.png', url: '/tools/reconstitution-calculator', w: 2000, h: 3000, scale: 2 },
   { file: 'play-assets/store-screenshots-tablet10/6-blend.png', url: '/tools/blend-calculator', w: 2000, h: 3000, scale: 2 },
