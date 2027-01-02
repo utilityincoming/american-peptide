@@ -595,7 +595,7 @@ export default function CoaDecoder({
                       <button
                         type="button"
                         onClick={gradeFromQuickEntry}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-4 py-2 text-xs font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-action px-4 py-2 text-xs font-semibold text-surface transition-colors hover:opacity-90"
                       >
                         <FileSearch className="h-3.5 w-3.5" />
                         Grade & Cross-Check Quick Entry
@@ -656,7 +656,7 @@ export default function CoaDecoder({
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-fill-strong">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#7EE0B5] to-[#D2FBE6]"
+                        className="h-full rounded-full bg-accent"
                         style={{ width: `${report.score.percent}%` }}
                       />
                     </div>

@@ -130,7 +130,7 @@ export default function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Dr. Ada Lovelace"
-            className="w-full rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+            className="w-full rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/40"
           />
         </div>
         <div>
@@ -151,7 +151,7 @@ export default function ContactForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={topic === 'correction' ? 'Optional for corrections' : 'you@lab.org'}
-              className="w-full rounded-xl border border-hairline bg-fill py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+              className="w-full rounded-xl border border-hairline bg-fill py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/40"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us what the Agent got wrong, the peptide we're missing, or what you'd like to build with the data…"
-          className="w-full resize-y rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-[#7EE0B5]/40"
+          className="w-full resize-y rounded-xl border border-hairline bg-fill px-3 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-subtle focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/40"
         />
       </div>
 
@@ -183,7 +183,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={!canSend}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Send message
           <ArrowRight className="h-4 w-4" />

@@ -451,7 +451,7 @@ export default function DesignLab({ presets: PRESETS }: { presets: DesignLabPres
             aria-labelledby="design-lab-ph"
             aria-valuetext={`pH ${ph.toFixed(1)}`}
             onChange={(e) => setPh(parseFloat(e.target.value))}
-            className="w-full accent-[#7EE0B5]"
+            className="w-full accent-accent"
           />
           <div className="mt-1 flex justify-between text-[10px] text-ink-subtle">
             <span>0 · acidic</span>

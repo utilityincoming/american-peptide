@@ -1134,7 +1134,7 @@ export const COMPARISONS: Comparison[] = [
     bPill: 'GIP/GLP-1R · FDA approved',
     metaTitle: 'Enicepatide vs Tirzepatide',
     metaDescription:
-      'Enicepatide (CT-388) and tirzepatide: separate Phase 2 and SURMOUNT-1 results, and why those averages cannot be ranked until NCT07889648 reports.',
+      'Enicepatide (CT-388) and tirzepatide: Phase 2 obesity and SURMOUNT-1 averages cannot be ranked. NCT07889648 is a type 2 diabetes HbA1c trial.',
     keywords: [
       'enicepatide vs tirzepatide',
       'CT-388 vs tirzepatide',
@@ -1163,7 +1163,7 @@ export const COMPARISONS: Comparison[] = [
         title: 'Same scaffold, opposite receptor balance',
         paragraphs: [
           'Enicepatide is about 28 times more potent at GLP-1R than at GIPR in cell assays (cAMP EC50 0.087 and 2.47 nM). Tirzepatide favors GIPR. Cell-assay potency is not a clinical ranking.',
-          'Roche has registered a head-to-head trial against tirzepatide (NCT07889648). Until that trial reports, the Phase 2 poster figure and SURMOUNT-1 cannot be ranked.',
+          'Roche has registered ENI-SPIRE-2 (NCT07889648), a Phase 3 type 2 diabetes trial against tirzepatide. Its primary outcome is HbA1c at week 72, with weight as a secondary measure. The Phase 2 obesity poster and SURMOUNT-1 averages cannot be ranked, and that diabetes study will not settle the ranking.',
         ],
       },
     ],
@@ -1183,12 +1183,12 @@ export const COMPARISONS: Comparison[] = [
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'The Phase 2 obesity poster and SURMOUNT-1 measured weight change in different populations, over different periods, and against placebo. Those averages cannot be ranked. NCT07889648 is the registered direct comparison. Tirzepatide is FDA-approved. Enicepatide is investigational.',
+        'The Phase 2 obesity poster and SURMOUNT-1 measured weight change in different populations, over different periods, and against placebo. Those averages cannot be ranked. NCT07889648 is a registered type 2 diabetes comparison with tirzepatide; it does not settle obesity ranking. Tirzepatide is FDA-approved. Enicepatide is investigational.',
       ],
     },
     faqs: [
       { q: 'What is the difference between enicepatide and tirzepatide?', a: 'Both activate GIP and GLP-1 receptors. Residues 2–38 of enicepatide match residues 3–39 of tirzepatide, including the C20 fatty diacid. Enicepatide has 38 residues and favors GLP-1R in cell assays. Tirzepatide has 39 residues and favors GIPR. Tirzepatide is FDA-approved. Enicepatide is not.' },
-      { q: 'Which produces more weight loss?', a: 'No head-to-head trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. SURMOUNT-1 reported −20.9% with tirzepatide 15 mg at 72 weeks under the treatment-regimen estimand. Those figures come from separate trials and cannot be ranked. Roche has registered NCT07889648.' },
+      { q: 'Which produces more weight loss?', a: 'No head-to-head obesity trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. SURMOUNT-1 reported −20.9% with tirzepatide 15 mg at 72 weeks under the treatment-regimen estimand. Those figures come from separate trials and cannot be ranked. NCT07889648 compares the two drugs in type 2 diabetes, with HbA1c as the primary outcome.' },
       { q: 'Is enicepatide approved?', a: 'No. Enicepatide is investigational and in Phase 3. Tirzepatide is FDA-approved as Mounjaro and Zepbound.' },
       { q: 'Why does enicepatide have no PubChem CID?', a: 'PubChem holds an FDA-deposited substance record (SID 518139746) and no compound record. The Chemistry verified badge stays withheld until a CID exists. The formula comes from the WHO INN lists.' },
     ],
@@ -1196,7 +1196,7 @@ export const COMPARISONS: Comparison[] = [
       { label: 'ADA 2026 poster 2813-LB', url: 'https://doi.org/10.2337/db26-2813-lb' },
       { label: 'Mol Metab 2026 · PMID 41319798', url: 'https://pubmed.ncbi.nlm.nih.gov/41319798/' },
       { label: 'WHO Recommended INN List 95', url: 'https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/rl95.pdf#page=57' },
-      { label: 'NCT07889648 · enicepatide vs tirzepatide', url: 'https://clinicaltrials.gov/study/NCT07889648' },
+      { label: 'NCT07889648 · ENI-SPIRE-2, type 2 diabetes', url: 'https://clinicaltrials.gov/study/NCT07889648' },
       { label: 'PubChem SID 518139746', url: 'https://pubchem.ncbi.nlm.nih.gov/substance/518139746' },
     ],
     relatedAreas: ['weight-loss'],
@@ -1215,7 +1215,7 @@ export const COMPARISONS: Comparison[] = [
     bPill: 'GLP-1R · FDA approved',
     metaTitle: 'Enicepatide vs Semaglutide',
     metaDescription:
-      'Enicepatide (CT-388) and semaglutide: separate Phase 2 poster and STEP 1 results, and why those averages cannot be ranked until NCT07988188 reports.',
+      'Enicepatide (CT-388) and semaglutide: Phase 2 poster and STEP 1 averages cannot be ranked. NCT07988188 is a type 2 diabetes HbA1c trial.',
     keywords: [
       'enicepatide vs semaglutide',
       'CT-388 vs semaglutide',
@@ -1244,7 +1244,7 @@ export const COMPARISONS: Comparison[] = [
         title: 'What a direct trial would have to settle',
         paragraphs: [
           'Enicepatide adds GIP-receptor activity to GLP-1 agonism. Semaglutide acts at GLP-1R only. That mechanistic difference does not establish a clinical ranking.',
-          'Roche has registered a head-to-head trial against semaglutide (NCT07988188). Until that trial reports, the Phase 2 poster and STEP 1 cannot be ranked.',
+          'Roche has registered ENI-SPIRE-3 (NCT07988188), a Phase 3 type 2 diabetes trial against semaglutide. Its primary outcome is HbA1c at week 52, with weight as a secondary measure. The Phase 2 poster and STEP 1 averages cannot be ranked, and that diabetes study will not settle the ranking.',
         ],
       },
     ],
@@ -1264,12 +1264,12 @@ export const COMPARISONS: Comparison[] = [
     verdict: {
       title: 'What the evidence supports',
       paragraphs: [
-        'CT388-103 and STEP 1 compared each compound with placebo in different programs. Their averages cannot establish superiority. NCT07988188 is the registered direct comparison. Semaglutide is FDA-approved. Enicepatide is investigational.',
+        'CT388-103 and STEP 1 compared each compound with placebo in different programs. Their averages cannot establish superiority. NCT07988188 is a registered type 2 diabetes comparison with semaglutide; it does not settle obesity ranking. Semaglutide is FDA-approved. Enicepatide is investigational.',
       ],
     },
     faqs: [
       { q: 'What is the difference between enicepatide and semaglutide?', a: 'Semaglutide activates only the GLP-1 receptor. Enicepatide activates GLP-1 and GIP receptors and was designed to favor cAMP signaling over β-arrestin-2. Semaglutide is FDA-approved. Enicepatide is investigational.' },
-      { q: 'Which produces more weight loss?', a: 'No head-to-head trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. STEP 1 reported −14.9% with semaglutide 2.4 mg at 68 weeks under the treatment-policy estimand. Those figures come from separate trials and cannot be ranked. Roche has registered NCT07988188.' },
+      { q: 'Which produces more weight loss?', a: 'No head-to-head obesity trial has reported. The Phase 2 poster reported −22.7% with enicepatide 24 mg at 48 weeks under the efficacy estimand. STEP 1 reported −14.9% with semaglutide 2.4 mg at 68 weeks under the treatment-policy estimand. Those figures come from separate trials and cannot be ranked. NCT07988188 compares the two drugs in type 2 diabetes, with HbA1c as the primary outcome.' },
       { q: 'Is enicepatide approved?', a: 'No. Enicepatide is investigational and in Phase 3. Semaglutide is FDA-approved as Ozempic, Wegovy, and Rybelsus.' },
       { q: 'Why does enicepatide have no PubChem CID?', a: 'PubChem holds an FDA-deposited substance record (SID 518139746) and no compound record. The Chemistry verified badge stays withheld until a CID exists.' },
     ],
@@ -1277,7 +1277,7 @@ export const COMPARISONS: Comparison[] = [
       { label: 'ADA 2026 poster 2813-LB', url: 'https://doi.org/10.2337/db26-2813-lb' },
       { label: 'Mol Metab 2026 · PMID 41319798', url: 'https://pubmed.ncbi.nlm.nih.gov/41319798/' },
       { label: 'WHO Recommended INN List 95', url: 'https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-(inn)/rl95.pdf#page=57' },
-      { label: 'NCT07988188 · enicepatide vs semaglutide', url: 'https://clinicaltrials.gov/study/NCT07988188' },
+      { label: 'NCT07988188 · ENI-SPIRE-3, type 2 diabetes', url: 'https://clinicaltrials.gov/study/NCT07988188' },
       { label: 'PubChem SID 518139746', url: 'https://pubchem.ncbi.nlm.nih.gov/substance/518139746' },
     ],
     relatedAreas: ['weight-loss'],
