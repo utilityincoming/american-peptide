@@ -139,6 +139,9 @@ const RECORDS: Record<string, StabilityRecord> = {
       { product: 'Novarel', window: '30 days refrigerated after mixing', url: dailymed('ac6918ff-9dc3-40d9-8619-54b26e4bdfc8') },
     ],
   },
+  hmg: {
+    labels: [{ product: 'Menopur', window: 'used immediately after mixing, with unused material discarded', url: dailymed('22c8db95-c3db-1770-8086-31356fbabe35') }],
+  },
   teriparatide: {
     labels: [{ product: 'Forteo', window: '28 days after the first use of the pen', url: dailymed('aae667c5-381f-4f92-93df-2ed6158d07b0') }],
   },
