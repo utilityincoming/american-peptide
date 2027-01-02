@@ -102,19 +102,10 @@ export default function CompatibilityGuidePage() {
 
       {/* ── Hero ── */}
       <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
         <div className="relative mx-auto max-w-5xl">
-          <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+          <h1 className="mb-4 max-w-3xl font-serif text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
             Peptide compatibility{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
+            <span className="text-accent">
               &amp; stability
             </span>
           </h1>
@@ -216,7 +207,7 @@ export default function CompatibilityGuidePage() {
       {/* ── Why blending multiplies risk ── */}
       <section className="border-t border-hairline px-6 py-14 md:px-10">
         <div className="mx-auto max-w-5xl">
-          <div className="rounded-2xl border border-accent/15 bg-gradient-to-br from-[#7EE0B5]/[0.06] to-transparent p-7 md:p-9">
+          <div className="rounded-2xl border border-accent/15 bg-gradient-to-br from-accent/[0.06] to-transparent p-7 md:p-9">
             <h2 className="mb-3 max-w-2xl text-2xl font-bold tracking-tight md:text-3xl">
               Why combining un-characterized peptides multiplies risk
             </h2>

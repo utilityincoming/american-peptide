@@ -6,6 +6,11 @@
 // trials and literature live in data/compounds/enicepatide.json.
 //
 // Dose labels name trial arms. They are never presented as a protocol.
+//
+// Record watch, checked 2027-01-02: PubChem still has SID 518139746 and no
+// CID; neither Phase 2 trial has a journal article; NCT07889648 and
+// NCT07988188 have not reported. When any of those change, update this file,
+// the catalog record, the comparison pages, and the CID-pending tests.
 
 export const CHECKED = '2027-01-02'
 
@@ -251,7 +256,7 @@ export const questions: SourcedQuestion[] = [
   },
   {
     q: 'How does enicepatide compare with tirzepatide?',
-    a: 'They are close structural relatives. Residues 2–38 of enicepatide match residues 3–39 of tirzepatide, including the C20 fatty diacid side chain. The N-terminus differs and the receptor balance inverts. Enicepatide is about 28 times more potent at GLP-1R than at GIPR (cAMP EC50 0.087 and 2.47 nM), while tirzepatide favors GIPR. No head-to-head trial has reported. Roche has registered one against tirzepatide (NCT07889648) and one against semaglutide (NCT07988188), so setting 22.5% beside SURMOUNT results cannot show which works better.',
+    a: 'They are close structural relatives. Residues 2–38 of enicepatide match residues 3–39 of tirzepatide, including the C20 fatty diacid side chain. The N-terminus differs and the receptor balance inverts. Enicepatide is about 28 times more potent at GLP-1R than at GIPR (cAMP EC50 0.087 and 2.47 nM), while tirzepatide favors GIPR. No head-to-head trial has reported. Roche has registered one against tirzepatide (NCT07889648) and one against semaglutide (NCT07988188), so setting 22.5% beside SURMOUNT results cannot show which works better. The comparison pages keep those separate-trial figures side by side and refuse to rank them.',
     basis: 'Preclinical (cell assays) · Clinical (trial registry)',
     sources: [sources.paper, sources.tirzepatide, study('NCT07889648'), study('NCT07988188')],
   },

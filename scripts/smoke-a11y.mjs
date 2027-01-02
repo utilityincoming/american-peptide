@@ -35,7 +35,7 @@ const PAGES = [
   '/research/citations', '/research/citations?compound=liraglutide',
   '/catalog', '/catalog?q=smaglutide', '/catalog/bpc-157', '/catalog/ghk-cu', '/catalog/semaglutide', '/catalog/enicepatide', '/catalog/igf-1',
   '/catalog/category/metabolic', '/catalog/compare?ids=bpc-157,tb-500',
-  '/compare/bpc-157-vs-tb-500', '/compare/cagrisema-vs-semaglutide', '/compounds', '/compounds/builder',
+  '/compare/bpc-157-vs-tb-500', '/compare/cagrisema-vs-semaglutide', '/compare/enicepatide-vs-tirzepatide', '/compounds', '/compounds/builder',
   '/glossary', '/glossary/dose-response', '/sources', '/sources/bpc-157',
   '/research-atlas/collections/gnrh', '/research-atlas/collections/vasopressin', '/research-atlas/collections/somatostatin',
   '/research-atlas/compare?ids=anserine,balenine', '/catalog/secretin-16129665', '/catalog/sincalide',

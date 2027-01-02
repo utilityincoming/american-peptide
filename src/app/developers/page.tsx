@@ -124,23 +124,14 @@ export default function DevelopersPage() {
 
       {/* ── Hero ── */}
       <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
         <div className="relative mx-auto max-w-5xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
             <Database className="h-3 w-3" />
             Open data · CC BY 4.0
           </div>
-          <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+          <h1 className="mb-4 max-w-3xl font-serif text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
             The open peptide
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
+            <span className="text-accent">
               {' catalog API'}
             </span>
           </h1>
@@ -151,7 +142,7 @@ export default function DevelopersPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/catalog"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#7EE0B5] px-5 py-2.5 text-sm font-semibold text-[#0E1512] transition-colors hover:bg-[#A6F0CC]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-action px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:opacity-90"
             >
               Browse the catalog
               <ArrowRight className="h-4 w-4" />

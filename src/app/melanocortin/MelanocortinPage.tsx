@@ -455,17 +455,7 @@ export default function MelanocortinPage({ sourcing, handoff }: { sourcing: Reac
 
       {/* Background */}
       <div aria-hidden className="pointer-events-none fixed inset-0 select-none">
-        <div
-          className="absolute inset-0 opacity-[0.08]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.18) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="absolute -top-40 right-1/3 h-[450px] w-[450px] rounded-full bg-[#7EE0B5] opacity-[0.06] blur-[130px]" />
-        <div className="absolute top-1/2 left-1/4 h-80 w-80 rounded-full bg-purple-500 opacity-[0.03] blur-[100px]" />
-        <div className="absolute bottom-0 right-1/2 h-96 w-96 rounded-full bg-amber-500 opacity-[0.025] blur-[120px]" />
+        <div className="absolute -top-40 right-1/3 h-[450px] w-[450px] rounded-full bg-[var(--crest-coral)] opacity-[0.06] blur-[130px]" />
       </div>
 
       {/* ── Page identity / metadata ── */}
@@ -485,15 +475,15 @@ export default function MelanocortinPage({ sourcing, handoff }: { sourcing: Reac
         <section className="mb-20 max-w-4xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3.5 py-1.5 text-xs font-medium text-accent">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7EE0B5] opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#7EE0B5]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--crest-coral)] opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--crest-coral)]" />
             </span>
             Therapeutic Class Review · Melanocortin System
           </div>
-          <h1 className="mb-5 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+          <h1 className="mb-5 font-serif text-4xl font-medium leading-tight tracking-tight md:text-6xl">
             Melanocortin Agonist
             <br />
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
+            <span className="text-accent">
               Research Hub
             </span>
           </h1>

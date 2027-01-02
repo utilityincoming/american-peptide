@@ -13,8 +13,8 @@ import { comparisonMarkdown } from './llms'
 import { mapEntry } from './map-entries'
 
 it.each([
-  ['semaglutide', 2, 'treatment-policy', '−14.9% vs −2.4%', '−16.9% vs −2.4%'],
-  ['tirzepatide', 4, 'treatment-regimen', '−20.9% vs −3.1%', '−22.5% vs −2.4%'],
+  ['semaglutide', 3, 'treatment-policy', '−14.9% vs −2.4%', '−16.9% vs −2.4%'],
+  ['tirzepatide', 5, 'treatment-regimen', '−20.9% vs −3.1%', '−22.5% vs −2.4%'],
   ['retatrutide', 2, 'treatment-policy', '−23.7% vs −4.6%', '−28.7% vs −2.1%'],
 ] as const)('keeps the featured %s analysis with its control in each comparison', (slug, count, analysis, result, alternative) => {
   const study = analyses[slug]

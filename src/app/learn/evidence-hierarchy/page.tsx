@@ -185,16 +185,14 @@ export default function EvidenceHierarchyPage() {
       </header>
 
       <section className="relative overflow-hidden border-b border-hairline px-6 py-14 md:px-10">
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-30"
-          style={{ backgroundImage: 'radial-gradient(circle, rgba(126,224,181,0.08) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
         <div className="relative mx-auto max-w-3xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent">
             Learning guide · evidence quality
           </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+          <h1 className="mb-4 font-serif text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
             How to read
             <br />
-            <span className="bg-gradient-to-r from-[var(--hue-green)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
+            <span className="text-accent">
               peptide research
             </span>
           </h1>

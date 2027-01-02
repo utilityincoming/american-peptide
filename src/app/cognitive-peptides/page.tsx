@@ -140,16 +140,14 @@ export default function CognitivePeptidesPage() {
       </header>
 
       <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40"
-          style={{ backgroundImage: 'radial-gradient(circle, rgba(129,140,248,0.10) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
         <div className="relative mx-auto max-w-4xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#818CF8]/25 bg-[#818CF8]/[0.08] px-3.5 py-1 text-[11px] font-medium text-accent-indigo">
             CNS research · 3 compounds · BBB considerations
           </div>
-          <h1 className="mb-4 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+          <h1 className="mb-4 font-serif text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
             Cognitive &amp; Nootropic
             <br />
-            <span className="bg-gradient-to-r from-[var(--accent-indigo)] to-[var(--hue-green)] bg-clip-text text-transparent">
+            <span className="text-accent">
               Peptide Research
             </span>
           </h1>

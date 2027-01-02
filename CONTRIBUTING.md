@@ -16,6 +16,12 @@ With Node.js 24+, run `npm ci`, then
 then `npm test`. The test replays the capture time for the request timestamp.
 Run `npm run lint` and `npm run build` before publishing.
 
+## Merge titles
+
+Squash-merge with the finished pull request title. Do not leave auto-merge
+set to an early WIP commit title. The squash subject on `main` should match
+what shipped, so `git log` stays usable for review and rollback.
+
 ## Publish a dataset release
 
 1. Run `node scripts/capture-catalog.mjs YYYY.MM.DD "Summary of changes"`

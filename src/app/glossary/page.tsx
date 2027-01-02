@@ -61,19 +61,10 @@ export default function GlossaryPage() {
 
       {/* ── Hero ── */}
       <section className="relative overflow-hidden border-b border-hairline px-6 py-16 md:px-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(126,224,181,0.10) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
         <div className="relative mx-auto max-w-5xl">
-          <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+          <h1 className="mb-4 max-w-3xl font-serif text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
             Peptide research{' '}
-            <span className="bg-gradient-to-r from-[var(--hue-green)] via-[var(--hue-mint)] to-[var(--hue-green)] bg-clip-text text-transparent">
+            <span className="text-accent">
               glossary
             </span>
           </h1>

@@ -4,12 +4,14 @@ PR 257 is the reference for the icon family. All four marks use a 24 × 24 viewB
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| Surface | `#F6F3EC` | `#121C18` |
-| Ink | `#1C2622` | `#F4F8F6` |
-| Accent | `#0F6B44` | `#7EE0B5` |
-| Raised panel | `#FFFFFF` | `#1A2822` |
+| Surface | `#FFFDF7` | `#0A1A2B` |
+| Ink | `#112F50` | `#F4F3EA` |
+| Accent | `#006492` | `#78D4FF` |
+| Crest coral | `#BB442F` | `#FF9B83` |
+| Seafoam | `#00675F` | `#86E3CF` |
+| Raised panel | `#FFFFFF` | `#132B42` |
 
-The SVGs inherit `currentColor` from their surfaces. The PR 257 homepage tile is a 48 px square with `rounded-xl` (12 px), accent at 10% fill and 20% border. The Agent avatar is a 28 px square with `rounded-md` (6 px) and accent at 15% fill. Use a 12 px corner radius for comparable icon tiles and a 16 px radius for larger panels. Use solid palette colors and plain geometric strokes in newly generated art. Keep mint highlights on dark surfaces and use deep green on cream. No gradients, shadows baked into files, or stock medical imagery.
+The SVGs inherit `currentColor` from their surfaces. The homepage tile is a 48 px square with `rounded-xl` (12 px), accent at 10% fill and 20% border. The Agent avatar is a 28 px square with `rounded-md` (6 px) and accent at 15% fill. Use a 12 px corner radius for comparable icon tiles and a 16 px radius for larger panels. Use solid Atlantic palette colors and plain geometric strokes in newly generated art. Keep seafoam highlights on navy surfaces and deep sea on ivory. No gradients, shadows baked into files, or stock medical imagery.
 
 ## Quality bar
 
