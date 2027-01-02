@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Text on `/research` no longer jumps on Linux when the web fonts load. Fallback fonts now match the real ones in size there too.
 - Added `/catalog/enicepatide` (CT-388), Roche's Phase 3 GIP and GLP-1 agonist. The page shows both Phase 2 estimands, labels poster and company-release results, and withholds the Chemistry verified badge because PubChem has no compound record. Its molecular map is drawn from the WHO INN structure.
 - Catalog storage fields no longer hurry people without a reason: "use quickly" and "within a short window" are gone from the compounds with nothing to cite, and a test now blocks urgency wording unless the compound carries a cited stability note. hMG keeps its prompt-use wording, which the Menopur label states.
 - Storage guidance is now exception-based. A short, cited list covers the compounds that genuinely keep badly in solution (glucagon, insulin, growth hormone, copper peptides, elabela) and the few with real in-use windows on FDA labels; everything else gets no stability claim at all. Removes the unsourced "use within weeks" line from the catalog's storage fields.
